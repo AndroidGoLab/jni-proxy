@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/loader"
@@ -99,4 +98,18 @@ func (s *ResourcesLoaderServer) RemoveProvider(ctx context.Context, req *pb.Remo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveProviderResponse{}, nil
+}
+
+func (s *ResourcesLoaderServer) ToString(ctx context.Context, req *pb.ResourcesLoaderToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

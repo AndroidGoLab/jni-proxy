@@ -48,6 +48,15 @@ func (c *ChangeLogTokenResponseClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeLogTokenResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeLogsResponseClient wraps the gRPC ChangeLogsResponseService client.
 type ChangeLogsResponseClient struct {
 	svc pb.ChangeLogsResponseServiceClient
@@ -114,6 +123,15 @@ func (c *ChangeLogsResponseClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeLogsResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeLogsResponseDeletedLogClient wraps the gRPC ChangeLogsResponseDeletedLogService client.
 type ChangeLogsResponseDeletedLogClient struct {
 	svc pb.ChangeLogsResponseDeletedLogServiceClient
@@ -140,6 +158,15 @@ func (c *ChangeLogsResponseDeletedLogClient) GetDeletedTime(ctx context.Context)
 	resp, err := c.svc.GetDeletedTime(ctx, &pb.GetDeletedTimeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChangeLogsResponseDeletedLogClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -192,6 +219,15 @@ func (c *ChangeLogsRequestClient) WriteToParcel(ctx context.Context, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeLogsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeLogsRequestBuilderClient wraps the gRPC ChangeLogsRequestBuilderService client.
 type ChangeLogsRequestBuilderClient struct {
 	svc pb.ChangeLogsRequestBuilderServiceClient
@@ -220,6 +256,15 @@ func (c *ChangeLogsRequestBuilderClient) SetPageSize(ctx context.Context, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChangeLogsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -263,6 +308,15 @@ func (c *ChangeLogTokenRequestClient) WriteToParcel(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeLogTokenRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeLogTokenRequestBuilderClient wraps the gRPC ChangeLogTokenRequestBuilderService client.
 type ChangeLogTokenRequestBuilderClient struct {
 	svc pb.ChangeLogTokenRequestBuilderServiceClient
@@ -291,6 +345,15 @@ func (c *ChangeLogTokenRequestBuilderClient) Build(ctx context.Context) (int64, 
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChangeLogTokenRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

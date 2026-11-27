@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/util"
@@ -64,6 +63,20 @@ func (s *CurrencyAmountServer) GetCurrency(ctx context.Context, req *pb.GetCurre
 	return &pb.GetCurrencyResponse{Result: handle}, nil
 }
 
+func (s *CurrencyAmountServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CurrencyAmount{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // IndianCalendarServer implements pb.IndianCalendarServiceServer.
 type IndianCalendarServer struct {
 	pb.UnimplementedIndianCalendarServiceServer
@@ -100,6 +113,20 @@ func (s *IndianCalendarServer) GetType(ctx context.Context, req *pb.GetTypeReque
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
+func (s *IndianCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IndianCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // OutputServer implements pb.OutputServiceServer.
 type OutputServer struct {
 	pb.UnimplementedOutputServiceServer
@@ -122,7 +149,7 @@ func (s *OutputServer) NewOutput(ctx context.Context, req *pb.NewOutputRequest) 
 	return &pb.NewOutputResponse{Result: handle}, nil
 }
 
-func (s *OutputServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *OutputServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -170,6 +197,20 @@ func (s *IllformedLocaleExceptionServer) GetErrorIndex(ctx context.Context, req 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorIndexResponse{Result: result}, nil
+}
+
+func (s *IllformedLocaleExceptionServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IllformedLocaleException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CopticCalendarServer implements pb.CopticCalendarServiceServer.
@@ -235,6 +276,20 @@ func (s *CopticCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
 
+func (s *CopticCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CopticCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BuddhistCalendarServer implements pb.BuddhistCalendarServiceServer.
 type BuddhistCalendarServer struct {
 	pb.UnimplementedBuddhistCalendarServiceServer
@@ -269,6 +324,20 @@ func (s *BuddhistCalendarServer) GetType(ctx context.Context, req *pb.GetTypeReq
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
+}
+
+func (s *BuddhistCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BuddhistCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ChineseCalendarServer implements pb.ChineseCalendarServiceServer.
@@ -374,6 +443,20 @@ func (s *ChineseCalendarServer) SetTemporalMonthCode(ctx context.Context, req *p
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
 
+func (s *ChineseCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChineseCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // JapaneseCalendarServer implements pb.JapaneseCalendarServiceServer.
 type JapaneseCalendarServer struct {
 	pb.UnimplementedJapaneseCalendarServiceServer
@@ -422,6 +505,20 @@ func (s *JapaneseCalendarServer) GetType(ctx context.Context, req *pb.GetTypeReq
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
+}
+
+func (s *JapaneseCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.JapaneseCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // HebrewCalendarServer implements pb.HebrewCalendarServiceServer.
@@ -527,6 +624,20 @@ func (s *HebrewCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
 
+func (s *HebrewCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HebrewCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EthiopicCalendarServer implements pb.EthiopicCalendarServiceServer.
 type EthiopicCalendarServer struct {
 	pb.UnimplementedEthiopicCalendarServiceServer
@@ -617,6 +728,56 @@ func (s *EthiopicCalendarServer) SetTemporalMonthCode(ctx context.Context, req *
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
 
+func (s *EthiopicCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EthiopicCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ICUUncheckedIOExceptionServer implements pb.ICUUncheckedIOExceptionServiceServer.
+type ICUUncheckedIOExceptionServer struct {
+	pb.UnimplementedICUUncheckedIOExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ICUUncheckedIOExceptionServer) NewICUUncheckedIOException(ctx context.Context, req *pb.NewICUUncheckedIOExceptionRequest) (*pb.NewICUUncheckedIOExceptionResponse, error) {
+	obj, err := jnipkg.NewICUUncheckedIOException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewICUUncheckedIOExceptionResponse{Result: handle}, nil
+}
+
+func (s *ICUUncheckedIOExceptionServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ICUUncheckedIOException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // IslamicCalendarServer implements pb.IslamicCalendarServiceServer.
 type IslamicCalendarServer struct {
 	pb.UnimplementedIslamicCalendarServiceServer
@@ -701,6 +862,20 @@ func (s *IslamicCalendarServer) SetCalculationType(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCalculationTypeResponse{}, nil
+}
+
+func (s *IslamicCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IslamicCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MeasureServer implements pb.MeasureServiceServer.
@@ -799,7 +974,7 @@ func (s *MeasureServer) HashCode(ctx context.Context, req *pb.MeasureHashCodeReq
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *MeasureServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *MeasureServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -966,6 +1141,20 @@ func (s *GregorianCalendarServer) SetGregorianChange(ctx context.Context, req *p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGregorianChangeResponse{}, nil
+}
+
+func (s *GregorianCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GregorianCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ULocaleServer implements pb.ULocaleServiceServer.
@@ -1650,7 +1839,7 @@ func (s *ULocaleServer) ToLocale(ctx context.Context, req *pb.ToLocaleRequest) (
 	return &pb.ToLocaleResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ULocaleServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2637,7 +2826,7 @@ func (s *DateIntervalServer) HashCode(ctx context.Context, req *pb.DateIntervalH
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DateIntervalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DateIntervalServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2687,6 +2876,20 @@ func (s *TaiwanCalendarServer) GetType(ctx context.Context, req *pb.GetTypeReque
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
+func (s *TaiwanCalendarServer) ToString(ctx context.Context, req *pb.CurrencyAmountToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TaiwanCalendar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // LinkifyServer implements pb.LinkifyServiceServer.
 type LinkifyServer struct {
 	pb.UnimplementedLinkifyServiceServer
@@ -2707,6 +2910,20 @@ func (s *LinkifyServer) NewLinkify(ctx context.Context, req *pb.NewLinkifyReques
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLinkifyResponse{Result: handle}, nil
+}
+
+func (s *LinkifyServer) ToString(ctx context.Context, req *pb.LinkifyToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Linkify{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *LinkifyServer) AddLinks2(ctx context.Context, req *pb.AddLinks2Request) (*pb.AddLinks2Response, error) {
@@ -2949,7 +3166,7 @@ func (s *Rfc822TokenServer) SetName(ctx context.Context, req *pb.SetNameRequest)
 	return &pb.SetNameResponse{}, nil
 }
 
-func (s *Rfc822TokenServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *Rfc822TokenServer) ToString(ctx context.Context, req *pb.LinkifyToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3076,6 +3293,20 @@ func (s *Rfc822TokenizerServer) TerminateToken(ctx context.Context, req *pb.Term
 		}
 	}
 	return &pb.TerminateTokenResponse{Result: handle}, nil
+}
+
+func (s *Rfc822TokenizerServer) ToString(ctx context.Context, req *pb.LinkifyToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Rfc822Tokenizer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *Rfc822TokenizerServer) Tokenize(ctx context.Context, req *pb.TokenizeRequest) (*pb.TokenizeResponse, error) {
@@ -3336,7 +3567,7 @@ func (s *SparseBooleanArrayServer) Size(ctx context.Context, req *pb.SizeRequest
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseBooleanArrayServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3554,7 +3785,7 @@ func (s *AtomicFileServer) StartWrite(ctx context.Context, req *pb.StartWriteReq
 	return &pb.StartWriteResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AtomicFileServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3696,7 +3927,7 @@ func (s *TypedValueServer) SetTo(ctx context.Context, req *pb.SetToRequest) (*pb
 	return &pb.SetToResponse{}, nil
 }
 
-func (s *TypedValueServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TypedValueServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3850,6 +4081,42 @@ func (s *TypedValueServer) DeriveDimension(ctx context.Context, req *pb.DeriveDi
 	return &pb.DeriveDimensionResponse{Result: result}, nil
 }
 
+// MutableShortServer implements pb.MutableShortServiceServer.
+type MutableShortServer struct {
+	pb.UnimplementedMutableShortServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableShortServer) NewMutableShort(ctx context.Context, req *pb.NewMutableShortRequest) (*pb.NewMutableShortResponse, error) {
+	obj, err := jnipkg3.NewMutableShort(s.Ctx.VM, int16(req.GetArg0()))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableShortResponse{Result: handle}, nil
+}
+
+func (s *MutableShortServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableShort{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CloseGuardServer implements pb.CloseGuardServiceServer.
 type CloseGuardServer struct {
 	pb.UnimplementedCloseGuardServiceServer
@@ -3911,6 +4178,20 @@ func (s *CloseGuardServer) WarnIfOpen(ctx context.Context, req *pb.WarnIfOpenReq
 	return &pb.WarnIfOpenResponse{}, nil
 }
 
+func (s *CloseGuardServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.CloseGuard{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RangeServer implements pb.RangeServiceServer.
 type RangeServer struct {
 	pb.UnimplementedRangeServiceServer
@@ -3961,12 +4242,48 @@ func (s *RangeServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHa
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *RangeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RangeServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg3.Range{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableFloatServer implements pb.MutableFloatServiceServer.
+type MutableFloatServer struct {
+	pb.UnimplementedMutableFloatServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableFloatServer) NewMutableFloat(ctx context.Context, req *pb.NewMutableFloatRequest) (*pb.NewMutableFloatResponse, error) {
+	obj, err := jnipkg3.NewMutableFloat(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableFloatResponse{Result: handle}, nil
+}
+
+func (s *MutableFloatServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableFloat{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.ToString()
 	if err != nil {
@@ -4703,6 +5020,56 @@ func (s *LogPrinterServer) Println(ctx context.Context, req *pb.PrintlnRequest) 
 	return &pb.PrintlnResponse{}, nil
 }
 
+func (s *LogPrinterServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.LogPrinter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableBooleanServer implements pb.MutableBooleanServiceServer.
+type MutableBooleanServer struct {
+	pb.UnimplementedMutableBooleanServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableBooleanServer) NewMutableBoolean(ctx context.Context, req *pb.NewMutableBooleanRequest) (*pb.NewMutableBooleanResponse, error) {
+	obj, err := jnipkg3.NewMutableBoolean(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableBooleanResponse{Result: handle}, nil
+}
+
+func (s *MutableBooleanServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableBoolean{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PrintWriterPrinterServer implements pb.PrintWriterPrinterServiceServer.
 type PrintWriterPrinterServer struct {
 	pb.UnimplementedPrintWriterPrinterServiceServer
@@ -4736,6 +5103,20 @@ func (s *PrintWriterPrinterServer) Println(ctx context.Context, req *pb.PrintlnR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
+}
+
+func (s *PrintWriterPrinterServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.PrintWriterPrinter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TimingLoggerServer implements pb.TimingLoggerServiceServer.
@@ -4810,6 +5191,56 @@ func (s *TimingLoggerServer) Reset2_1(ctx context.Context, req *pb.Reset2_1Reque
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Reset2_1Response{}, nil
+}
+
+func (s *TimingLoggerServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.TimingLogger{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableIntServer implements pb.MutableIntServiceServer.
+type MutableIntServer struct {
+	pb.UnimplementedMutableIntServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableIntServer) NewMutableInt(ctx context.Context, req *pb.NewMutableIntRequest) (*pb.NewMutableIntResponse, error) {
+	obj, err := jnipkg3.NewMutableInt(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableIntResponse{Result: handle}, nil
+}
+
+func (s *MutableIntServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableInt{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // JsonReaderServer implements pb.JsonReaderServiceServer.
@@ -5073,12 +5504,84 @@ func (s *JsonReaderServer) SkipValue(ctx context.Context, req *pb.SkipValueReque
 	return &pb.SkipValueResponse{}, nil
 }
 
-func (s *JsonReaderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *JsonReaderServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableDoubleServer implements pb.MutableDoubleServiceServer.
+type MutableDoubleServer struct {
+	pb.UnimplementedMutableDoubleServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableDoubleServer) NewMutableDouble(ctx context.Context, req *pb.NewMutableDoubleRequest) (*pb.NewMutableDoubleResponse, error) {
+	obj, err := jnipkg3.NewMutableDouble(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableDoubleResponse{Result: handle}, nil
+}
+
+func (s *MutableDoubleServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableDouble{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableLongServer implements pb.MutableLongServiceServer.
+type MutableLongServer struct {
+	pb.UnimplementedMutableLongServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableLongServer) NewMutableLong(ctx context.Context, req *pb.NewMutableLongRequest) (*pb.NewMutableLongResponse, error) {
+	obj, err := jnipkg3.NewMutableLong(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableLongResponse{Result: handle}, nil
+}
+
+func (s *MutableLongServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableLong{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.ToString()
 	if err != nil {
@@ -5281,7 +5784,7 @@ func (s *SparseLongArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseLongArrayServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5400,6 +5903,56 @@ func (s *EventLogTagsServer) Get1_1(ctx context.Context, req *pb.Get1_1Request) 
 	return &pb.Get1_1Response{Result: handle}, nil
 }
 
+func (s *EventLogTagsServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.EventLogTags{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AndroidRuntimeExceptionServer implements pb.AndroidRuntimeExceptionServiceServer.
+type AndroidRuntimeExceptionServer struct {
+	pb.UnimplementedAndroidRuntimeExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AndroidRuntimeExceptionServer) NewAndroidRuntimeException(ctx context.Context, req *pb.NewAndroidRuntimeExceptionRequest) (*pb.NewAndroidRuntimeExceptionResponse, error) {
+	obj, err := jnipkg3.NewAndroidRuntimeException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAndroidRuntimeExceptionResponse{Result: handle}, nil
+}
+
+func (s *AndroidRuntimeExceptionServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.AndroidRuntimeException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SizeFServer implements pb.SizeFServiceServer.
 type SizeFServer struct {
 	pb.UnimplementedSizeFServiceServer
@@ -5492,7 +6045,7 @@ func (s *SizeFServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHa
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SizeFServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5722,7 +6275,7 @@ func (s *SparseArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseArrayServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5951,7 +6504,7 @@ func (s *ArraySetServer) ToArray(ctx context.Context, req *pb.ToArrayRequest) (*
 	return &pb.ToArrayResponse{Result: handle}, nil
 }
 
-func (s *ArraySetServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ArraySetServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6172,7 +6725,7 @@ func (s *SparseIntArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseIntArrayServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6256,6 +6809,20 @@ func (s *PrintStreamPrinterServer) Println(ctx context.Context, req *pb.PrintlnR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
+}
+
+func (s *PrintStreamPrinterServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.PrintStreamPrinter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MonthDisplayHelperServer implements pb.MonthDisplayHelperServiceServer.
@@ -6467,6 +7034,20 @@ func (s *MonthDisplayHelperServer) PreviousMonth(ctx context.Context, req *pb.Pr
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PreviousMonthResponse{}, nil
+}
+
+func (s *MonthDisplayHelperServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MonthDisplayHelper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RationalServer implements pb.RationalServiceServer.
@@ -6687,7 +7268,7 @@ func (s *RationalServer) ShortValue(ctx context.Context, req *pb.ShortValueReque
 	return &pb.ShortValueResponse{Result: int32(result)}, nil
 }
 
-func (s *RationalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RationalServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7079,6 +7660,20 @@ func (s *JsonWriterServer) Value1_4(ctx context.Context, req *pb.Value1_4Request
 	return &pb.Value1_4Response{Result: handle}, nil
 }
 
+func (s *JsonWriterServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.JsonWriter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // Base64OutputStreamServer implements pb.Base64OutputStreamServiceServer.
 type Base64OutputStreamServer struct {
 	pb.UnimplementedBase64OutputStreamServiceServer
@@ -7138,6 +7733,92 @@ func (s *Base64OutputStreamServer) Write1_1(ctx context.Context, req *pb.Write1_
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write1_1Response{}, nil
+}
+
+func (s *Base64OutputStreamServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.Base64OutputStream{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableByteServer implements pb.MutableByteServiceServer.
+type MutableByteServer struct {
+	pb.UnimplementedMutableByteServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableByteServer) NewMutableByte(ctx context.Context, req *pb.NewMutableByteRequest) (*pb.NewMutableByteResponse, error) {
+	obj, err := jnipkg3.NewMutableByte(s.Ctx.VM, int8(req.GetArg0()))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableByteResponse{Result: handle}, nil
+}
+
+func (s *MutableByteServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableByte{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MutableCharServer implements pb.MutableCharServiceServer.
+type MutableCharServer struct {
+	pb.UnimplementedMutableCharServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MutableCharServer) NewMutableChar(ctx context.Context, req *pb.NewMutableCharRequest) (*pb.NewMutableCharResponse, error) {
+	obj, err := jnipkg3.NewMutableChar(s.Ctx.VM, uint16(req.GetArg0()))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMutableCharResponse{Result: handle}, nil
+}
+
+func (s *MutableCharServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MutableChar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SizeServer implements pb.SizeServiceServer.
@@ -7218,7 +7899,7 @@ func (s *SizeServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHas
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SizeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SizeServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7438,7 +8119,7 @@ func (s *ArrayMapServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.Siz
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ArrayMapServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7473,6 +8154,78 @@ func (s *ArrayMapServer) Values(ctx context.Context, req *pb.ArrayMapValuesReque
 		}
 	}
 	return &pb.ValuesResponse{Result: handle}, nil
+}
+
+// Base64DataExceptionServer implements pb.Base64DataExceptionServiceServer.
+type Base64DataExceptionServer struct {
+	pb.UnimplementedBase64DataExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *Base64DataExceptionServer) NewBase64DataException(ctx context.Context, req *pb.NewBase64DataExceptionRequest) (*pb.NewBase64DataExceptionResponse, error) {
+	obj, err := jnipkg3.NewBase64DataException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewBase64DataExceptionResponse{Result: handle}, nil
+}
+
+func (s *Base64DataExceptionServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.Base64DataException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AndroidExceptionServer implements pb.AndroidExceptionServiceServer.
+type AndroidExceptionServer struct {
+	pb.UnimplementedAndroidExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AndroidExceptionServer) NewAndroidException(ctx context.Context, req *pb.NewAndroidExceptionRequest) (*pb.NewAndroidExceptionResponse, error) {
+	obj, err := jnipkg3.NewAndroidException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAndroidExceptionResponse{Result: handle}, nil
+}
+
+func (s *AndroidExceptionServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.AndroidException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LongSparseArrayServer implements pb.LongSparseArrayServiceServer.
@@ -7614,7 +8367,7 @@ func (s *LongSparseArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *LongSparseArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *LongSparseArrayServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7782,6 +8535,20 @@ func (s *Base64InputStreamServer) Skip(ctx context.Context, req *pb.SkipRequest)
 	return &pb.SkipResponse{Result: result}, nil
 }
 
+func (s *Base64InputStreamServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.Base64InputStream{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StringBuilderPrinterServer implements pb.StringBuilderPrinterServiceServer.
 type StringBuilderPrinterServer struct {
 	pb.UnimplementedStringBuilderPrinterServiceServer
@@ -7815,6 +8582,20 @@ func (s *StringBuilderPrinterServer) Println(ctx context.Context, req *pb.Printl
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
+}
+
+func (s *StringBuilderPrinterServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.StringBuilderPrinter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LruCacheServer implements pb.LruCacheServiceServer.
@@ -7878,6 +8659,56 @@ func (s *LruCacheServer) TrimToSize(ctx context.Context, req *pb.TrimToSizeReque
 	return &pb.TrimToSizeResponse{}, nil
 }
 
+func (s *LruCacheServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.LruCache{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// NoSuchPropertyExceptionServer implements pb.NoSuchPropertyExceptionServiceServer.
+type NoSuchPropertyExceptionServer struct {
+	pb.UnimplementedNoSuchPropertyExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *NoSuchPropertyExceptionServer) NewNoSuchPropertyException(ctx context.Context, req *pb.NewNoSuchPropertyExceptionRequest) (*pb.NewNoSuchPropertyExceptionResponse, error) {
+	obj, err := jnipkg3.NewNoSuchPropertyException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewNoSuchPropertyExceptionResponse{Result: handle}, nil
+}
+
+func (s *NoSuchPropertyExceptionServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.NoSuchPropertyException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PairServer implements pb.PairServiceServer.
 type PairServer struct {
 	pb.UnimplementedPairServiceServer
@@ -7928,12 +8759,48 @@ func (s *PairServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHas
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PairServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PairServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg3.Pair{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MalformedJsonExceptionServer implements pb.MalformedJsonExceptionServiceServer.
+type MalformedJsonExceptionServer struct {
+	pb.UnimplementedMalformedJsonExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MalformedJsonExceptionServer) NewMalformedJsonException(ctx context.Context, req *pb.NewMalformedJsonExceptionRequest) (*pb.NewMalformedJsonExceptionResponse, error) {
+	obj, err := jnipkg3.NewMalformedJsonException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMalformedJsonExceptionResponse{Result: handle}, nil
+}
+
+func (s *MalformedJsonExceptionServer) ToString(ctx context.Context, req *pb.SparseBooleanArrayToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.MalformedJsonException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.ToString()
 	if err != nil {

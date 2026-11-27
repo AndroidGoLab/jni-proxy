@@ -323,6 +323,22 @@ var projectionVirtualDisplayCallbackOnStoppedCmd = &cobra.Command{
 	},
 }
 
+var projectionVirtualDisplayCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVirtualDisplayCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var projectionMediaProjectionManagerCmd = &cobra.Command{
 	Use:   "media-projection-manager",
 	Short: "MediaProjectionManagerService operations",
@@ -385,6 +401,22 @@ var projectionMediaProjectionManagerGetMediaProjectionCmd = &cobra.Command{
 	},
 }
 
+var projectionMediaProjectionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaProjectionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var projectionMediaProjectionCmd = &cobra.Command{
 	Use:   "media-projection",
 	Short: "MediaProjectionService operations",
@@ -418,6 +450,22 @@ var projectionMediaProjectionUnregisterCallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var projectionMediaProjectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaProjectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -487,6 +535,22 @@ var projectionMediaProjectionCallbackOnStopCmd = &cobra.Command{
 	},
 }
 
+var projectionMediaProjectionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaProjectionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	projectionMediaProjectionConfigCmd.AddCommand(projectionMediaProjectionConfigDescribeContentsCmd)
 	projectionMediaProjectionConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -515,6 +579,7 @@ func init() {
 	projectionVirtualDisplayCallbackCmd.AddCommand(projectionVirtualDisplayCallbackOnPausedCmd)
 	projectionVirtualDisplayCallbackCmd.AddCommand(projectionVirtualDisplayCallbackOnResumedCmd)
 	projectionVirtualDisplayCallbackCmd.AddCommand(projectionVirtualDisplayCallbackOnStoppedCmd)
+	projectionVirtualDisplayCallbackCmd.AddCommand(projectionVirtualDisplayCallbackToStringCmd)
 	projectionCmd.AddCommand(projectionVirtualDisplayCallbackCmd)
 	projectionMediaProjectionManagerCmd.AddCommand(projectionMediaProjectionManagerCreateScreenCaptureIntent0Cmd)
 	projectionMediaProjectionManagerCreateScreenCaptureIntent1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -522,10 +587,12 @@ func init() {
 	projectionMediaProjectionManagerGetMediaProjectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	projectionMediaProjectionManagerGetMediaProjectionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	projectionMediaProjectionManagerCmd.AddCommand(projectionMediaProjectionManagerGetMediaProjectionCmd)
+	projectionMediaProjectionManagerCmd.AddCommand(projectionMediaProjectionManagerToStringCmd)
 	projectionCmd.AddCommand(projectionMediaProjectionManagerCmd)
 	projectionMediaProjectionCmd.AddCommand(projectionMediaProjectionStopCmd)
 	projectionMediaProjectionUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	projectionMediaProjectionCmd.AddCommand(projectionMediaProjectionUnregisterCallbackCmd)
+	projectionMediaProjectionCmd.AddCommand(projectionMediaProjectionToStringCmd)
 	projectionCmd.AddCommand(projectionMediaProjectionCmd)
 	projectionMediaProjectionCallbackOnCapturedContentResizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	projectionMediaProjectionCallbackOnCapturedContentResizeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -533,6 +600,7 @@ func init() {
 	projectionMediaProjectionCallbackOnCapturedContentVisibilityChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	projectionMediaProjectionCallbackCmd.AddCommand(projectionMediaProjectionCallbackOnCapturedContentVisibilityChangedCmd)
 	projectionMediaProjectionCallbackCmd.AddCommand(projectionMediaProjectionCallbackOnStopCmd)
+	projectionMediaProjectionCallbackCmd.AddCommand(projectionMediaProjectionCallbackToStringCmd)
 	projectionCmd.AddCommand(projectionMediaProjectionCallbackCmd)
 	rootCmd.AddCommand(projectionCmd)
 }

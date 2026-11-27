@@ -55,6 +55,22 @@ var speechRecognitionSupportCallbackOnSupportResultCmd = &cobra.Command{
 	},
 }
 
+var speechRecognitionSupportCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionSupportCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognitionSupportCmd = &cobra.Command{
 	Use:   "recognition-support",
 	Short: "RecognitionSupportService operations",
@@ -303,6 +319,22 @@ var speechRecognitionSupportBuilderBuildCmd = &cobra.Command{
 		client := pb.NewRecognitionSupportBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var speechRecognitionSupportBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionSupportBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -565,6 +597,22 @@ var speechRecognitionPartBuilderSetTimestampMillisCmd = &cobra.Command{
 	},
 }
 
+var speechRecognitionPartBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionPartBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognitionListenerCmd = &cobra.Command{
 	Use:   "recognition-listener",
 	Short: "RecognitionListenerService operations",
@@ -731,6 +779,22 @@ var speechRecognitionListenerOnRmsChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnRmsChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var speechRecognitionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1045,6 +1109,22 @@ var speechRecognizerTriggerModelDownload3_1Cmd = &cobra.Command{
 	},
 }
 
+var speechRecognizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognizerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognizerCreateOnDeviceSpeechRecognizerCmd = &cobra.Command{
 	Use:   "create-on-device-speech-recognizer",
 	Short: "CreateOnDeviceSpeechRecognizer RPC",
@@ -1331,6 +1411,22 @@ var speechRecognitionServiceOnTriggerModelDownload3_2Cmd = &cobra.Command{
 	},
 }
 
+var speechRecognitionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognitionServiceCallbackCmd = &cobra.Command{
 	Use:   "recognition-service-callback",
 	Short: "RecognitionServiceCallbackService operations",
@@ -1568,6 +1664,22 @@ var speechRecognitionServiceCallbackSegmentResultsCmd = &cobra.Command{
 	},
 }
 
+var speechRecognitionServiceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionServiceCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognitionServiceSupportCallbackCmd = &cobra.Command{
 	Use:   "recognition-service-support-callback",
 	Short: "RecognitionServiceSupportCallbackService operations",
@@ -1604,6 +1716,22 @@ var speechRecognitionServiceSupportCallbackOnSupportResultCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSupportResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var speechRecognitionServiceSupportCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognitionServiceSupportCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1802,9 +1930,46 @@ var speechAlternativeSpanWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var speechRecognizerResultsIntentCmd = &cobra.Command{
+	Use:   "recognizer-results-intent",
+	Short: "RecognizerResultsIntentService operations",
+}
+
+var speechRecognizerResultsIntentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognizerResultsIntentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechRecognizerIntentCmd = &cobra.Command{
 	Use:   "recognizer-intent",
 	Short: "RecognizerIntentService operations",
+}
+
+var speechRecognizerIntentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecognizerIntentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var speechRecognizerIntentGetVoiceDetailsIntentCmd = &cobra.Command{
@@ -2687,6 +2852,25 @@ var speechTextToSpeechSynthesizeToFile4_1Cmd = &cobra.Command{
 	},
 }
 
+var speechTextToSpeechToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextToSpeechServiceClient(grpcConn)
+		req := &pb.TextToSpeechToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechTextToSpeechGetMaxSpeechInputLengthCmd = &cobra.Command{
 	Use:   "get-max-speech-input-length",
 	Short: "GetMaxSpeechInputLength RPC",
@@ -2699,6 +2883,27 @@ var speechTextToSpeechGetMaxSpeechInputLengthCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetMaxSpeechInputLength(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var speechTextToSpeechEngineCmd = &cobra.Command{
+	Use:   "text-to-speech-engine",
+	Short: "TextToSpeechEngineService operations",
+}
+
+var speechTextToSpeechEngineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextToSpeechEngineServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2751,6 +2956,22 @@ var speechTextToSpeechOnInitListenerOnInitCmd = &cobra.Command{
 	},
 }
 
+var speechTextToSpeechOnInitListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextToSpeechOnInitListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var speechTextToSpeechOnUtteranceCompletedListenerCmd = &cobra.Command{
 	Use:   "text-to-speech-on-utterance-completed-listener",
 	Short: "TextToSpeechOnUtteranceCompletedListenerService operations",
@@ -2768,6 +2989,22 @@ var speechTextToSpeechOnUtteranceCompletedListenerOnUtteranceCompletedCmd = &cob
 			req.Arg0 = v
 		}
 		resp, err := client.OnUtteranceCompleted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var speechTextToSpeechOnUtteranceCompletedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextToSpeechOnUtteranceCompletedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2850,11 +3087,28 @@ var speechModelDownloadListenerOnSuccessCmd = &cobra.Command{
 	},
 }
 
+var speechModelDownloadListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewModelDownloadListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	speechRecognitionSupportCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	speechRecognitionSupportCallbackCmd.AddCommand(speechRecognitionSupportCallbackOnErrorCmd)
 	speechRecognitionSupportCallbackOnSupportResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognitionSupportCallbackCmd.AddCommand(speechRecognitionSupportCallbackOnSupportResultCmd)
+	speechRecognitionSupportCallbackCmd.AddCommand(speechRecognitionSupportCallbackToStringCmd)
 	speechCmd.AddCommand(speechRecognitionSupportCallbackCmd)
 	speechRecognitionSupportCmd.AddCommand(speechRecognitionSupportDescribeContentsCmd)
 	speechRecognitionSupportEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2878,6 +3132,7 @@ func init() {
 	speechRecognitionSupportBuilderAddSupportedOnDeviceLanguageCmd.Flags().String("arg0", "", "arg0 (string)")
 	speechRecognitionSupportBuilderCmd.AddCommand(speechRecognitionSupportBuilderAddSupportedOnDeviceLanguageCmd)
 	speechRecognitionSupportBuilderCmd.AddCommand(speechRecognitionSupportBuilderBuildCmd)
+	speechRecognitionSupportBuilderCmd.AddCommand(speechRecognitionSupportBuilderToStringCmd)
 	speechCmd.AddCommand(speechRecognitionSupportBuilderCmd)
 	speechRecognitionPartCmd.AddCommand(speechRecognitionPartDescribeContentsCmd)
 	speechRecognitionPartEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2901,6 +3156,7 @@ func init() {
 	speechRecognitionPartBuilderCmd.AddCommand(speechRecognitionPartBuilderSetRawTextCmd)
 	speechRecognitionPartBuilderSetTimestampMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognitionPartBuilderCmd.AddCommand(speechRecognitionPartBuilderSetTimestampMillisCmd)
+	speechRecognitionPartBuilderCmd.AddCommand(speechRecognitionPartBuilderToStringCmd)
 	speechCmd.AddCommand(speechRecognitionPartBuilderCmd)
 	speechRecognitionListenerCmd.AddCommand(speechRecognitionListenerOnBeginningOfSpeechCmd)
 	speechRecognitionListenerOnBufferReceivedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2919,6 +3175,7 @@ func init() {
 	speechRecognitionListenerCmd.AddCommand(speechRecognitionListenerOnResultsCmd)
 	speechRecognitionListenerOnRmsChangedCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	speechRecognitionListenerCmd.AddCommand(speechRecognitionListenerOnRmsChangedCmd)
+	speechRecognitionListenerCmd.AddCommand(speechRecognitionListenerToStringCmd)
 	speechCmd.AddCommand(speechRecognitionListenerCmd)
 	speechAlternativeSpansNewAlternativeSpansCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechAlternativeSpansCmd.AddCommand(speechAlternativeSpansNewAlternativeSpansCmd)
@@ -2955,6 +3212,7 @@ func init() {
 	speechRecognizerTriggerModelDownload3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	speechRecognizerTriggerModelDownload3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	speechRecognizerCmd.AddCommand(speechRecognizerTriggerModelDownload3_1Cmd)
+	speechRecognizerCmd.AddCommand(speechRecognizerToStringCmd)
 	speechRecognizerCreateOnDeviceSpeechRecognizerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognizerCmd.AddCommand(speechRecognizerCreateOnDeviceSpeechRecognizerCmd)
 	speechRecognizerCreateSpeechRecognizer1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2989,6 +3247,7 @@ func init() {
 	speechRecognitionServiceOnTriggerModelDownload3_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	speechRecognitionServiceOnTriggerModelDownload3_2Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	speechRecognitionServiceCmd.AddCommand(speechRecognitionServiceOnTriggerModelDownload3_2Cmd)
+	speechRecognitionServiceCmd.AddCommand(speechRecognitionServiceToStringCmd)
 	speechCmd.AddCommand(speechRecognitionServiceCmd)
 	speechRecognitionServiceCallbackCmd.AddCommand(speechRecognitionServiceCallbackBeginningOfSpeechCmd)
 	speechRecognitionServiceCallbackBufferReceivedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3011,11 +3270,13 @@ func init() {
 	speechRecognitionServiceCallbackCmd.AddCommand(speechRecognitionServiceCallbackRmsChangedCmd)
 	speechRecognitionServiceCallbackSegmentResultsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognitionServiceCallbackCmd.AddCommand(speechRecognitionServiceCallbackSegmentResultsCmd)
+	speechRecognitionServiceCallbackCmd.AddCommand(speechRecognitionServiceCallbackToStringCmd)
 	speechCmd.AddCommand(speechRecognitionServiceCallbackCmd)
 	speechRecognitionServiceSupportCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	speechRecognitionServiceSupportCallbackCmd.AddCommand(speechRecognitionServiceSupportCallbackOnErrorCmd)
 	speechRecognitionServiceSupportCallbackOnSupportResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognitionServiceSupportCallbackCmd.AddCommand(speechRecognitionServiceSupportCallbackOnSupportResultCmd)
+	speechRecognitionServiceSupportCallbackCmd.AddCommand(speechRecognitionServiceSupportCallbackToStringCmd)
 	speechCmd.AddCommand(speechRecognitionServiceSupportCallbackCmd)
 	speechAlternativeSpanNewAlternativeSpanCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	speechAlternativeSpanNewAlternativeSpanCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -3041,6 +3302,9 @@ func init() {
 	speechAlternativeSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	speechAlternativeSpanCmd.AddCommand(speechAlternativeSpanWriteToParcelCmd)
 	speechCmd.AddCommand(speechAlternativeSpanCmd)
+	speechRecognizerResultsIntentCmd.AddCommand(speechRecognizerResultsIntentToStringCmd)
+	speechCmd.AddCommand(speechRecognizerResultsIntentCmd)
+	speechRecognizerIntentCmd.AddCommand(speechRecognizerIntentToStringCmd)
 	speechRecognizerIntentGetVoiceDetailsIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	speechRecognizerIntentCmd.AddCommand(speechRecognizerIntentGetVoiceDetailsIntentCmd)
 	speechCmd.AddCommand(speechRecognizerIntentCmd)
@@ -3169,16 +3433,22 @@ func init() {
 	speechTextToSpeechSynthesizeToFile4_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	speechTextToSpeechSynthesizeToFile4_1Cmd.Flags().String("arg3", "", "arg3 (string)")
 	speechTextToSpeechCmd.AddCommand(speechTextToSpeechSynthesizeToFile4_1Cmd)
+	speechTextToSpeechToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	speechTextToSpeechCmd.AddCommand(speechTextToSpeechToStringCmd)
 	speechTextToSpeechGetMaxSpeechInputLengthCmd.Flags().Int64("handle", 0, "handle (int64)")
 	speechTextToSpeechCmd.AddCommand(speechTextToSpeechGetMaxSpeechInputLengthCmd)
 	speechCmd.AddCommand(speechTextToSpeechCmd)
+	speechTextToSpeechEngineCmd.AddCommand(speechTextToSpeechEngineToStringCmd)
+	speechCmd.AddCommand(speechTextToSpeechEngineCmd)
 	speechTextToSpeechEngineInfoCmd.AddCommand(speechTextToSpeechEngineInfoToStringCmd)
 	speechCmd.AddCommand(speechTextToSpeechEngineInfoCmd)
 	speechTextToSpeechOnInitListenerOnInitCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	speechTextToSpeechOnInitListenerCmd.AddCommand(speechTextToSpeechOnInitListenerOnInitCmd)
+	speechTextToSpeechOnInitListenerCmd.AddCommand(speechTextToSpeechOnInitListenerToStringCmd)
 	speechCmd.AddCommand(speechTextToSpeechOnInitListenerCmd)
 	speechTextToSpeechOnUtteranceCompletedListenerOnUtteranceCompletedCmd.Flags().String("arg0", "", "arg0 (string)")
 	speechTextToSpeechOnUtteranceCompletedListenerCmd.AddCommand(speechTextToSpeechOnUtteranceCompletedListenerOnUtteranceCompletedCmd)
+	speechTextToSpeechOnUtteranceCompletedListenerCmd.AddCommand(speechTextToSpeechOnUtteranceCompletedListenerToStringCmd)
 	speechCmd.AddCommand(speechTextToSpeechOnUtteranceCompletedListenerCmd)
 	speechModelDownloadListenerOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	speechModelDownloadListenerCmd.AddCommand(speechModelDownloadListenerOnErrorCmd)
@@ -3186,6 +3456,7 @@ func init() {
 	speechModelDownloadListenerCmd.AddCommand(speechModelDownloadListenerOnProgressCmd)
 	speechModelDownloadListenerCmd.AddCommand(speechModelDownloadListenerOnScheduledCmd)
 	speechModelDownloadListenerCmd.AddCommand(speechModelDownloadListenerOnSuccessCmd)
+	speechModelDownloadListenerCmd.AddCommand(speechModelDownloadListenerToStringCmd)
 	speechCmd.AddCommand(speechModelDownloadListenerCmd)
 	rootCmd.AddCommand(speechCmd)
 }

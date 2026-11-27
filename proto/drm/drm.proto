@@ -6,6 +6,46 @@ package drm;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/drm";
 
+message NewStoreRequest {
+}
+
+message NewStoreResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
+message StoreActionToStringRequest {
+}
+
+message StoreConstraintsColumnsToStringRequest {
+}
+
+message StoreDrmObjectTypeToStringRequest {
+}
+
+message StorePlaybackToStringRequest {
+}
+
+message StoreRightsStatusToStringRequest {
+}
+
+message NewErrorEventRequest {
+  int32 arg0 = 1;
+  int32 arg1 = 2;
+  string arg2 = 3;
+}
+
+message NewErrorEventResponse {
+  int64 result = 1;
+}
+
 message NewManagerClientRequest {
   int64 arg0 = 1;
 }
@@ -278,6 +318,9 @@ message OnErrorRequest {
 message OnErrorResponse {
 }
 
+message ManagerClientOnErrorListenerToStringRequest {
+}
+
 message OnEventRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -286,12 +329,18 @@ message OnEventRequest {
 message OnEventResponse {
 }
 
+message ManagerClientOnEventListenerToStringRequest {
+}
+
 message OnInfoRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
 }
 
 message OnInfoResponse {
+}
+
+message ManagerClientOnInfoListenerToStringRequest {
 }
 
 message GetAccountIdRequest {
@@ -313,6 +362,9 @@ message GetSubscriptionIdRequest {
 
 message GetSubscriptionIdResponse {
   string result = 1;
+}
+
+message ProcessedDataToStringRequest {
 }
 
 message GetAttributeRequest {
@@ -342,6 +394,20 @@ message GetUniqueIdRequest {
 
 message GetUniqueIdResponse {
   int32 result = 1;
+}
+
+message EventToStringRequest {
+}
+
+message NewInfoStatusRequest {
+  int32 arg0 = 1;
+  int32 arg1 = 2;
+  int64 arg2 = 3;
+  string arg3 = 4;
+}
+
+message NewInfoStatusResponse {
+  int64 result = 1;
 }
 
 message NewSupportInfoRequest {
@@ -539,12 +605,35 @@ message UtilsExtendedMetadataParserIteratorRequest {
 message UtilsExtendedMetadataParserKeyIteratorRequest {
 }
 
+message UtilsExtendedMetadataParserToStringRequest {
+}
+
+message NewInfoEventRequest {
+  int32 arg0 = 1;
+  int32 arg1 = 2;
+  string arg2 = 3;
+}
+
+message NewInfoEventResponse {
+  int64 result = 1;
+}
+
 message NewInfoRequestRequest {
   int32 arg0 = 1;
   string arg1 = 2;
 }
 
 message NewInfoRequestResponse {
+  int64 result = 1;
+}
+
+message NewConvertedStatusRequest {
+  int32 arg0 = 1;
+  int64 arg1 = 2;
+  int32 arg2 = 3;
+}
+
+message NewConvertedStatusResponse {
   int64 result = 1;
 }
 
@@ -555,6 +644,36 @@ message NewInfoRequestOpRequest {
 
 message NewInfoRequestOpResponse {
   int64 result = 1;
+}
+
+service StoreService {
+  rpc NewStore (NewStoreRequest) returns (NewStoreResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service StoreActionService {
+  rpc ToString (StoreActionToStringRequest) returns (ToStringResponse);
+}
+
+service StoreConstraintsColumnsService {
+  rpc ToString (StoreConstraintsColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service StoreDrmObjectTypeService {
+  rpc ToString (StoreDrmObjectTypeToStringRequest) returns (ToStringResponse);
+}
+
+service StorePlaybackService {
+  rpc ToString (StorePlaybackToStringRequest) returns (ToStringResponse);
+}
+
+service StoreRightsStatusService {
+  rpc ToString (StoreRightsStatusToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorEventService {
+  rpc NewErrorEvent (NewErrorEventRequest) returns (NewErrorEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerClientService {
@@ -587,24 +706,29 @@ service ManagerClientService {
   rpc RemoveRights1 (RemoveRights1Request) returns (RemoveRights1Response);
   rpc RemoveRights1_1 (RemoveRights1_1Request) returns (RemoveRights1_1Response);
   rpc SaveRights (SaveRightsRequest) returns (SaveRightsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerClientOnErrorListenerService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ManagerClientOnErrorListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerClientOnEventListenerService {
   rpc OnEvent (OnEventRequest) returns (OnEventResponse);
+  rpc ToString (ManagerClientOnEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerClientOnInfoListenerService {
   rpc OnInfo (OnInfoRequest) returns (OnInfoResponse);
+  rpc ToString (ManagerClientOnInfoListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ProcessedDataService {
   rpc GetAccountId (GetAccountIdRequest) returns (GetAccountIdResponse);
   rpc GetData (GetDataRequest) returns (GetDataResponse);
   rpc GetSubscriptionId (GetSubscriptionIdRequest) returns (GetSubscriptionIdResponse);
+  rpc ToString (ProcessedDataToStringRequest) returns (ToStringResponse);
 }
 
 service EventService {
@@ -612,6 +736,12 @@ service EventService {
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc GetUniqueId (GetUniqueIdRequest) returns (GetUniqueIdResponse);
+  rpc ToString (EventToStringRequest) returns (ToStringResponse);
+}
+
+service InfoStatusService {
+  rpc NewInfoStatus (NewInfoStatusRequest) returns (NewInfoStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SupportInfoService {
@@ -625,6 +755,7 @@ service SupportInfoService {
   rpc GetMimeTypeIterator (GetMimeTypeIteratorRequest) returns (GetMimeTypeIteratorResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc SetDescription (SetDescriptionRequest) returns (SetDescriptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RightsService {
@@ -633,6 +764,7 @@ service RightsService {
   rpc GetData (RightsGetDataRequest) returns (GetDataResponse);
   rpc GetMimeType (GetMimeTypeRequest) returns (GetMimeTypeResponse);
   rpc GetSubscriptionId (RightsGetSubscriptionIdRequest) returns (GetSubscriptionIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InfoService {
@@ -644,10 +776,12 @@ service InfoService {
   rpc Iterator (IteratorRequest) returns (IteratorResponse);
   rpc KeyIterator (KeyIteratorRequest) returns (KeyIteratorResponse);
   rpc Put (PutRequest) returns (PutResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UtilsService {
   rpc NewUtils (NewUtilsRequest) returns (NewUtilsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetExtendedMetadataParser (GetExtendedMetadataParserRequest) returns (GetExtendedMetadataParserResponse);
 }
 
@@ -655,6 +789,12 @@ service UtilsExtendedMetadataParserService {
   rpc Get (UtilsExtendedMetadataParserGetRequest) returns (UtilsExtendedMetadataParserGetResponse);
   rpc Iterator (UtilsExtendedMetadataParserIteratorRequest) returns (IteratorResponse);
   rpc KeyIterator (UtilsExtendedMetadataParserKeyIteratorRequest) returns (KeyIteratorResponse);
+  rpc ToString (UtilsExtendedMetadataParserToStringRequest) returns (ToStringResponse);
+}
+
+service InfoEventService {
+  rpc NewInfoEvent (NewInfoEventRequest) returns (NewInfoEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InfoRequestService {
@@ -665,4 +805,10 @@ service InfoRequestService {
   rpc Iterator (IteratorRequest) returns (IteratorResponse);
   rpc KeyIterator (KeyIteratorRequest) returns (KeyIteratorResponse);
   rpc Put (PutRequest) returns (PutResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ConvertedStatusService {
+  rpc NewConvertedStatus (NewConvertedStatusRequest) returns (NewConvertedStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -20,6 +20,13 @@ message OnSupportResultRequest {
 message OnSupportResultResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -68,13 +75,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -945,6 +945,10 @@ message SynthesizeToFile4_1Response {
   int32 result = 1;
 }
 
+message TextToSpeechToStringRequest {
+  int64 handle = 1;
+}
+
 message GetMaxSpeechInputLengthRequest {
   int64 handle = 1;
 }
@@ -989,6 +993,7 @@ message OnSuccessResponse {
 service RecognitionSupportCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnSupportResult (OnSupportResultRequest) returns (OnSupportResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecognitionSupportService {
@@ -1009,6 +1014,7 @@ service RecognitionSupportBuilderService {
   rpc AddPendingOnDeviceLanguage (AddPendingOnDeviceLanguageRequest) returns (AddPendingOnDeviceLanguageResponse);
   rpc AddSupportedOnDeviceLanguage (AddSupportedOnDeviceLanguageRequest) returns (AddSupportedOnDeviceLanguageResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecognitionPartService {
@@ -1029,6 +1035,7 @@ service RecognitionPartBuilderService {
   rpc SetFormattedText (SetFormattedTextRequest) returns (SetFormattedTextResponse);
   rpc SetRawText (SetRawTextRequest) returns (SetRawTextResponse);
   rpc SetTimestampMillis (SetTimestampMillisRequest) returns (SetTimestampMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecognitionListenerService {
@@ -1041,6 +1048,7 @@ service RecognitionListenerService {
   rpc OnReadyForSpeech (OnReadyForSpeechRequest) returns (OnReadyForSpeechResponse);
   rpc OnResults (OnResultsRequest) returns (OnResultsResponse);
   rpc OnRmsChanged (OnRmsChangedRequest) returns (OnRmsChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AlternativeSpansService {
@@ -1062,6 +1070,7 @@ service RecognizerService {
   rpc StopListening (StopListeningRequest) returns (StopListeningResponse);
   rpc TriggerModelDownload1 (TriggerModelDownload1Request) returns (TriggerModelDownload1Response);
   rpc TriggerModelDownload3_1 (TriggerModelDownload3_1Request) returns (TriggerModelDownload3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateOnDeviceSpeechRecognizer (CreateOnDeviceSpeechRecognizerRequest) returns (CreateOnDeviceSpeechRecognizerResponse);
   rpc CreateSpeechRecognizer1 (CreateSpeechRecognizer1Request) returns (CreateSpeechRecognizer1Response);
   rpc CreateSpeechRecognizer2_1 (CreateSpeechRecognizer2_1Request) returns (CreateSpeechRecognizer2_1Response);
@@ -1079,6 +1088,7 @@ service RecognitionServiceService {
   rpc OnTriggerModelDownload1 (OnTriggerModelDownload1Request) returns (OnTriggerModelDownload1Response);
   rpc OnTriggerModelDownload2_1 (OnTriggerModelDownload2_1Request) returns (OnTriggerModelDownload2_1Response);
   rpc OnTriggerModelDownload3_2 (OnTriggerModelDownload3_2Request) returns (OnTriggerModelDownload3_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecognitionServiceCallbackService {
@@ -1095,11 +1105,13 @@ service RecognitionServiceCallbackService {
   rpc Results (ResultsRequest) returns (ResultsResponse);
   rpc RmsChanged (RmsChangedRequest) returns (RmsChangedResponse);
   rpc SegmentResults (SegmentResultsRequest) returns (SegmentResultsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecognitionServiceSupportCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnSupportResult (OnSupportResultRequest) returns (OnSupportResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AlternativeSpanService {
@@ -1114,7 +1126,12 @@ service AlternativeSpanService {
   rpc WriteToParcel (AlternativeSpanWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service RecognizerResultsIntentService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service RecognizerIntentService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetVoiceDetailsIntent (GetVoiceDetailsIntentRequest) returns (GetVoiceDetailsIntentResponse);
 }
 
@@ -1156,7 +1173,12 @@ service TextToSpeechService {
   rpc Stop (StopRequest) returns (StopResponse);
   rpc SynthesizeToFile4 (SynthesizeToFile4Request) returns (SynthesizeToFile4Response);
   rpc SynthesizeToFile4_1 (SynthesizeToFile4_1Request) returns (SynthesizeToFile4_1Response);
+  rpc ToString (TextToSpeechToStringRequest) returns (ToStringResponse);
   rpc GetMaxSpeechInputLength (GetMaxSpeechInputLengthRequest) returns (GetMaxSpeechInputLengthResponse);
+}
+
+service TextToSpeechEngineService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextToSpeechEngineInfoService {
@@ -1165,10 +1187,12 @@ service TextToSpeechEngineInfoService {
 
 service TextToSpeechOnInitListenerService {
   rpc OnInit (OnInitRequest) returns (OnInitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextToSpeechOnUtteranceCompletedListenerService {
   rpc OnUtteranceCompleted (OnUtteranceCompletedRequest) returns (OnUtteranceCompletedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ModelDownloadListenerService {
@@ -1176,4 +1200,5 @@ service ModelDownloadListenerService {
   rpc OnProgress (OnProgressRequest) returns (OnProgressResponse);
   rpc OnScheduled (OnScheduledRequest) returns (OnScheduledResponse);
   rpc OnSuccess (OnSuccessRequest) returns (OnSuccessResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

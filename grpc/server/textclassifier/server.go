@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/textclassifier"
@@ -96,6 +95,20 @@ func (s *TextClassificationManagerServer) SetTextClassifier(ctx context.Context,
 	return &pb.SetTextClassifierResponse{}, nil
 }
 
+func (s *TextClassificationManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewTextClassificationManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ConversationActionsServer implements pb.ConversationActionsServiceServer.
 type ConversationActionsServer struct {
 	pb.UnimplementedConversationActionsServiceServer
@@ -180,4 +193,18 @@ func (s *ConversationActionsServer) WriteToParcel(ctx context.Context, req *pb.C
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ConversationActionsServer) ToString(ctx context.Context, req *pb.ConversationActionsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConversationActions{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

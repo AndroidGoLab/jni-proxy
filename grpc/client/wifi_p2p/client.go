@@ -292,6 +292,15 @@ func (c *WifiP2pConfigBuilderClient) SetPccModeConnectionType(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pUsdBasedLocalServiceAdvertisementConfigClient wraps the gRPC WifiP2PUsdBasedLocalServiceAdvertisementConfigService client.
 type WifiP2pUsdBasedLocalServiceAdvertisementConfigClient struct {
 	svc pb.WifiP2PUsdBasedLocalServiceAdvertisementConfigServiceClient
@@ -368,6 +377,15 @@ func (c *WifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderClient) SetFrequen
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PUsdBasedLocalServiceAdvertisementConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -457,6 +475,15 @@ func (c *WifiP2pDiscoveryConfigBuilderClient) SetFrequencyMhz(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pDiscoveryConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PDiscoveryConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1198,6 +1225,15 @@ func (c *WifiP2pUsdBasedServiceDiscoveryConfigBuilderClient) SetFrequenciesMhz(c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pUsdBasedServiceDiscoveryConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PUsdBasedServiceDiscoveryConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pGroupClient wraps the gRPC WifiP2PGroupService client.
 type WifiP2pGroupClient struct {
 	svc pb.WifiP2PGroupServiceClient
@@ -1879,6 +1915,15 @@ func (c *WifiP2pManagerClient) UnregisterWifiP2PListener(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetP2PMaxAllowedVendorElementsLengthBytes calls the GetP2PMaxAllowedVendorElementsLengthBytes RPC.
 func (c *WifiP2pManagerClient) GetP2PMaxAllowedVendorElementsLengthBytes(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetP2PMaxAllowedVendorElementsLengthBytes(ctx, &pb.GetP2PMaxAllowedVendorElementsLengthBytesRequest{})
@@ -1914,6 +1959,15 @@ func (c *WifiP2pManagerActionListenerClient) OnSuccess(ctx context.Context) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerActionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerActionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerChannelClient wraps the gRPC WifiP2PManagerChannelService client.
 type WifiP2pManagerChannelClient struct {
 	svc pb.WifiP2PManagerChannelServiceClient
@@ -1932,6 +1986,15 @@ func (c *WifiP2pManagerChannelClient) Close(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerChannelClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerChannelToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerChannelListenerClient wraps the gRPC WifiP2PManagerChannelListenerService client.
 type WifiP2pManagerChannelListenerClient struct {
 	svc pb.WifiP2PManagerChannelListenerServiceClient
@@ -1948,6 +2011,15 @@ func NewWifiP2pManagerChannelListenerClient(cc grpc.ClientConnInterface) *WifiP2
 func (c *WifiP2pManagerChannelListenerClient) OnChannelDisconnected(ctx context.Context) error {
 	_, err := c.svc.OnChannelDisconnected(ctx, &pb.OnChannelDisconnectedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerChannelListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerChannelListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiP2pManagerConnectionInfoListenerClient wraps the gRPC WifiP2PManagerConnectionInfoListenerService client.
@@ -1970,6 +2042,15 @@ func (c *WifiP2pManagerConnectionInfoListenerClient) OnConnectionInfoAvailable(c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerConnectionInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerConnectionInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerDeviceInfoListenerClient wraps the gRPC WifiP2PManagerDeviceInfoListenerService client.
 type WifiP2pManagerDeviceInfoListenerClient struct {
 	svc pb.WifiP2PManagerDeviceInfoListenerServiceClient
@@ -1988,6 +2069,15 @@ func (c *WifiP2pManagerDeviceInfoListenerClient) OnDeviceInfoAvailable(ctx conte
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerDeviceInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerDeviceInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiP2pManagerDiscoveryStateListenerClient wraps the gRPC WifiP2PManagerDiscoveryStateListenerService client.
@@ -2010,6 +2100,15 @@ func (c *WifiP2pManagerDiscoveryStateListenerClient) OnDiscoveryStateAvailable(c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerDiscoveryStateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerDiscoveryStateListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerDnsSdServiceResponseListenerClient wraps the gRPC WifiP2PManagerDnsSdServiceResponseListenerService client.
 type WifiP2pManagerDnsSdServiceResponseListenerClient struct {
 	svc pb.WifiP2PManagerDnsSdServiceResponseListenerServiceClient
@@ -2030,6 +2129,36 @@ func (c *WifiP2pManagerDnsSdServiceResponseListenerClient) OnDnsSdServiceAvailab
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerDnsSdServiceResponseListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerDnsSdServiceResponseListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WifiP2pManagerDnsSdTxtRecordListenerClient wraps the gRPC WifiP2PManagerDnsSdTxtRecordListenerService client.
+type WifiP2pManagerDnsSdTxtRecordListenerClient struct {
+	svc pb.WifiP2PManagerDnsSdTxtRecordListenerServiceClient
+}
+
+// NewWifiP2pManagerDnsSdTxtRecordListenerClient creates a new WifiP2pManagerDnsSdTxtRecordListener client.
+func NewWifiP2pManagerDnsSdTxtRecordListenerClient(cc grpc.ClientConnInterface) *WifiP2pManagerDnsSdTxtRecordListenerClient {
+	return &WifiP2pManagerDnsSdTxtRecordListenerClient{
+		svc: pb.NewWifiP2PManagerDnsSdTxtRecordListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerDnsSdTxtRecordListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerDnsSdTxtRecordListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiP2pManagerExternalApproverRequestListenerClient wraps the gRPC WifiP2PManagerExternalApproverRequestListenerService client.
@@ -2080,6 +2209,15 @@ func (c *WifiP2pManagerExternalApproverRequestListenerClient) OnPinGenerated(ctx
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerExternalApproverRequestListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerExternalApproverRequestListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerGroupInfoListenerClient wraps the gRPC WifiP2PManagerGroupInfoListenerService client.
 type WifiP2pManagerGroupInfoListenerClient struct {
 	svc pb.WifiP2PManagerGroupInfoListenerServiceClient
@@ -2098,6 +2236,15 @@ func (c *WifiP2pManagerGroupInfoListenerClient) OnGroupInfoAvailable(ctx context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerGroupInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerGroupInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiP2pManagerNetworkInfoListenerClient wraps the gRPC WifiP2PManagerNetworkInfoListenerService client.
@@ -2120,6 +2267,15 @@ func (c *WifiP2pManagerNetworkInfoListenerClient) OnNetworkInfoAvailable(ctx con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerNetworkInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerNetworkInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerP2pStateListenerClient wraps the gRPC WifiP2PManagerP2PStateListenerService client.
 type WifiP2pManagerP2pStateListenerClient struct {
 	svc pb.WifiP2PManagerP2PStateListenerServiceClient
@@ -2138,6 +2294,15 @@ func (c *WifiP2pManagerP2pStateListenerClient) OnP2PStateAvailable(ctx context.C
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerP2pStateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerP2PStateListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiP2pManagerPeerListListenerClient wraps the gRPC WifiP2PManagerPeerListListenerService client.
@@ -2160,6 +2325,15 @@ func (c *WifiP2pManagerPeerListListenerClient) OnPeersAvailable(ctx context.Cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerPeerListListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerPeerListListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiP2pManagerServiceResponseListenerClient wraps the gRPC WifiP2PManagerServiceResponseListenerService client.
 type WifiP2pManagerServiceResponseListenerClient struct {
 	svc pb.WifiP2PManagerServiceResponseListenerServiceClient
@@ -2180,4 +2354,55 @@ func (c *WifiP2pManagerServiceResponseListenerClient) OnServiceAvailable(ctx con
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerServiceResponseListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerServiceResponseListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WifiP2pManagerUpnpServiceResponseListenerClient wraps the gRPC WifiP2PManagerUpnpServiceResponseListenerService client.
+type WifiP2pManagerUpnpServiceResponseListenerClient struct {
+	svc pb.WifiP2PManagerUpnpServiceResponseListenerServiceClient
+}
+
+// NewWifiP2pManagerUpnpServiceResponseListenerClient creates a new WifiP2pManagerUpnpServiceResponseListener client.
+func NewWifiP2pManagerUpnpServiceResponseListenerClient(cc grpc.ClientConnInterface) *WifiP2pManagerUpnpServiceResponseListenerClient {
+	return &WifiP2pManagerUpnpServiceResponseListenerClient{
+		svc: pb.NewWifiP2PManagerUpnpServiceResponseListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerUpnpServiceResponseListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerUpnpServiceResponseListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WifiP2pManagerWifiP2pListenerClient wraps the gRPC WifiP2PManagerWifiP2PListenerService client.
+type WifiP2pManagerWifiP2pListenerClient struct {
+	svc pb.WifiP2PManagerWifiP2PListenerServiceClient
+}
+
+// NewWifiP2pManagerWifiP2pListenerClient creates a new WifiP2pManagerWifiP2pListener client.
+func NewWifiP2pManagerWifiP2pListenerClient(cc grpc.ClientConnInterface) *WifiP2pManagerWifiP2pListenerClient {
+	return &WifiP2pManagerWifiP2pListenerClient{
+		svc: pb.NewWifiP2PManagerWifiP2PListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiP2pManagerWifiP2pListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WifiP2PManagerWifiP2PListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

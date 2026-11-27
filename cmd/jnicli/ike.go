@@ -100,6 +100,22 @@ var ikeSessionConfigurationIsIkeExtensionEnabledCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionConfigurationBuilderCmd = &cobra.Command{
 	Use:   "session-configuration-builder",
 	Short: "SessionConfigurationBuilderService operations",
@@ -245,6 +261,22 @@ var ikeSessionConfigurationBuilderSetRemoteApplicationVersionCmd = &cobra.Comman
 	},
 }
 
+var ikeSessionConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionConnectionInfoCmd = &cobra.Command{
 	Use:   "session-connection-info",
 	Short: "SessionConnectionInfoService operations",
@@ -332,6 +364,25 @@ var ikeSessionConnectionInfoGetRemoteAddressCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionConnectionInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConnectionInfoServiceClient(grpcConn)
+		req := &pb.SessionConnectionInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeChildSaProposalCmd = &cobra.Command{
 	Use:   "child-sa-proposal",
 	Short: "ChildSaProposalService operations",
@@ -365,6 +416,22 @@ var ikeChildSaProposalHashCodeCmd = &cobra.Command{
 		client := pb.NewChildSaProposalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeChildSaProposalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSaProposalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -485,6 +552,22 @@ var ikeChildSaProposalBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var ikeChildSaProposalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSaProposalBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeDerAsn1DnIdentificationCmd = &cobra.Command{
 	Use:   "der-asn1dn-identification",
 	Short: "DerAsn1DnIdentificationService operations",
@@ -543,6 +626,25 @@ var ikeDerAsn1DnIdentificationHashCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeDerAsn1DnIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDerAsn1DnIdentificationServiceClient(grpcConn)
+		req := &pb.DerAsn1DnIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -921,6 +1023,22 @@ var ikeSessionParamsHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionParamsBuilderCmd = &cobra.Command{
 	Use:   "session-params-builder",
 	Short: "SessionParamsBuilderService operations",
@@ -1220,6 +1338,22 @@ var ikeSessionParamsBuilderSetServerHostnameCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionParamsIkeAuthConfigCmd = &cobra.Command{
 	Use:   "session-params-ike-auth-config",
 	Short: "SessionParamsIkeAuthConfigService operations",
@@ -1253,6 +1387,22 @@ var ikeSessionParamsIkeAuthConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionParamsIkeAuthConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeSessionParamsIkeAuthConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsIkeAuthConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1348,6 +1498,22 @@ var ikeSessionParamsIkeAuthDigitalSignLocalConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionParamsIkeAuthDigitalSignLocalConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsIkeAuthDigitalSignLocalConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd = &cobra.Command{
 	Use:   "session-params-ike-auth-digital-sign-remote-config",
 	Short: "SessionParamsIkeAuthDigitalSignRemoteConfigService operations",
@@ -1397,6 +1563,22 @@ var ikeSessionParamsIkeAuthDigitalSignRemoteConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionParamsIkeAuthDigitalSignRemoteConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeSessionParamsIkeAuthDigitalSignRemoteConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsIkeAuthDigitalSignRemoteConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1460,6 +1642,22 @@ var ikeSessionParamsIkeAuthEapConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionParamsIkeAuthEapConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsIkeAuthEapConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionParamsIkeAuthPskConfigCmd = &cobra.Command{
 	Use:   "session-params-ike-auth-psk-config",
 	Short: "SessionParamsIkeAuthPskConfigService operations",
@@ -1509,6 +1707,22 @@ var ikeSessionParamsIkeAuthPskConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionParamsIkeAuthPskConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeSessionParamsIkeAuthPskConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionParamsIkeAuthPskConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1574,6 +1788,25 @@ var ikeRfc822AddrIdentificationHashCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeRfc822AddrIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRfc822AddrIdentificationServiceClient(grpcConn)
+		req := &pb.Rfc822AddrIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1655,6 +1888,25 @@ var ikeTrafficSelectorHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeTrafficSelectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrafficSelectorServiceClient(grpcConn)
+		req := &pb.TrafficSelectorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeChildSessionConfigurationCmd = &cobra.Command{
 	Use:   "child-session-configuration",
 	Short: "ChildSessionConfigurationService operations",
@@ -1692,6 +1944,22 @@ var ikeChildSessionConfigurationGetOutboundTrafficSelectorsCmd = &cobra.Command{
 	},
 }
 
+var ikeChildSessionConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSessionConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeChildSessionConfigurationBuilderCmd = &cobra.Command{
 	Use:   "child-session-configuration-builder",
 	Short: "ChildSessionConfigurationBuilderService operations",
@@ -1706,6 +1974,22 @@ var ikeChildSessionConfigurationBuilderBuildCmd = &cobra.Command{
 		client := pb.NewChildSessionConfigurationBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeChildSessionConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSessionConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1762,6 +2046,22 @@ var ikeIkeSaProposalHashCodeCmd = &cobra.Command{
 		client := pb.NewIkeSaProposalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeIkeSaProposalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeSaProposalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1910,6 +2210,22 @@ var ikeSaProposalBuilderBuildCmd = &cobra.Command{
 		client := pb.NewSaProposalBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeSaProposalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSaProposalBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2082,6 +2398,25 @@ var ikeSessionOpenChildSessionCmd = &cobra.Command{
 	},
 }
 
+var ikeSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionServiceClient(grpcConn)
+		req := &pb.SessionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeIpv4AddrIdentificationCmd = &cobra.Command{
 	Use:   "ipv4addr-identification",
 	Short: "Ipv4AddrIdentificationService operations",
@@ -2147,6 +2482,25 @@ var ikeIpv4AddrIdentificationHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeIpv4AddrIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpv4AddrIdentificationServiceClient(grpcConn)
+		req := &pb.Ipv4AddrIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeIpv6AddrIdentificationCmd = &cobra.Command{
 	Use:   "ipv6addr-identification",
 	Short: "Ipv6AddrIdentificationService operations",
@@ -2205,6 +2559,25 @@ var ikeIpv6AddrIdentificationHashCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeIpv6AddrIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpv6AddrIdentificationServiceClient(grpcConn)
+		req := &pb.Ipv6AddrIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2318,6 +2691,46 @@ var ikeTunnelConnectionParamsHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeTunnelConnectionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelConnectionParamsServiceClient(grpcConn)
+		req := &pb.TunnelConnectionParamsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeIdentificationCmd = &cobra.Command{
+	Use:   "identification",
+	Short: "IdentificationService operations",
+}
+
+var ikeIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIdentificationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeSessionCallbackCmd = &cobra.Command{
 	Use:   "session-callback",
 	Short: "SessionCallbackService operations",
@@ -2351,6 +2764,22 @@ var ikeSessionCallbackOnOpenedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnOpened(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2442,6 +2871,22 @@ var ikeChildSessionCallbackOnOpenedCmd = &cobra.Command{
 	},
 }
 
+var ikeChildSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeKeyIdIdentificationCmd = &cobra.Command{
 	Use:   "key-id-identification",
 	Short: "KeyIdIdentificationService operations",
@@ -2507,6 +2952,25 @@ var ikeKeyIdIdentificationHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeKeyIdIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyIdIdentificationServiceClient(grpcConn)
+		req := &pb.KeyIdIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeFqdnIdentificationCmd = &cobra.Command{
 	Use:   "fqdn-identification",
 	Short: "FqdnIdentificationService operations",
@@ -2565,6 +3029,25 @@ var ikeFqdnIdentificationHashCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeFqdnIdentificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFqdnIdentificationServiceClient(grpcConn)
+		req := &pb.FqdnIdentificationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2692,6 +3175,22 @@ var ikeChildSessionParamsHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ikeChildSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChildSessionParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeTunnelModeChildSessionParamsCmd = &cobra.Command{
 	Use:   "tunnel-mode-child-session-params",
 	Short: "TunnelModeChildSessionParamsService operations",
@@ -2741,6 +3240,22 @@ var ikeTunnelModeChildSessionParamsHashCodeCmd = &cobra.Command{
 		client := pb.NewTunnelModeChildSessionParamsServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2946,6 +3461,22 @@ var ikeTunnelModeChildSessionParamsBuilderSetLifetimeSecondsCmd = &cobra.Command
 	},
 }
 
+var ikeTunnelModeChildSessionParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressCmd = &cobra.Command{
 	Use:   "tunnel-mode-child-session-params-config-request-ipv4address",
 	Short: "TunnelModeChildSessionParamsConfigRequestIpv4AddressService operations",
@@ -2960,6 +3491,85 @@ var ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressGetAddressCmd = &cobr
 		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv4AddressServiceClient(grpcConn)
 		req := &pb.GetAddressRequest{}
 		resp, err := client.GetAddress(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv4AddressServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerCmd = &cobra.Command{
+	Use:   "tunnel-mode-child-session-params-config-request-ipv4dhcp-server",
+	Short: "TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerService operations",
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4DnsServerCmd = &cobra.Command{
+	Use:   "tunnel-mode-child-session-params-config-request-ipv4dns-server",
+	Short: "TunnelModeChildSessionParamsConfigRequestIpv4DnsServerService operations",
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4DnsServerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv4DnsServerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4NetmaskCmd = &cobra.Command{
+	Use:   "tunnel-mode-child-session-params-config-request-ipv4netmask",
+	Short: "TunnelModeChildSessionParamsConfigRequestIpv4NetmaskService operations",
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv4NetmaskToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv4NetmaskServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2997,6 +3607,85 @@ var ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressGetPrefixLengthCmd = 
 		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv6AddressServiceClient(grpcConn)
 		req := &pb.GetPrefixLengthRequest{}
 		resp, err := client.GetPrefixLength(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv6AddressServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv6DnsServerCmd = &cobra.Command{
+	Use:   "tunnel-mode-child-session-params-config-request-ipv6dns-server",
+	Short: "TunnelModeChildSessionParamsConfigRequestIpv6DnsServerService operations",
+}
+
+var ikeTunnelModeChildSessionParamsConfigRequestIpv6DnsServerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsConfigRequestIpv6DnsServerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTunnelModeChildSessionParamsTunnelModeChildConfigRequestCmd = &cobra.Command{
+	Use:   "tunnel-mode-child-session-params-tunnel-mode-child-config-request",
+	Short: "TunnelModeChildSessionParamsTunnelModeChildConfigRequestService operations",
+}
+
+var ikeTunnelModeChildSessionParamsTunnelModeChildConfigRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTunnelModeChildSessionParamsTunnelModeChildConfigRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ikeTransportModeChildSessionParamsCmd = &cobra.Command{
+	Use:   "transport-mode-child-session-params",
+	Short: "TransportModeChildSessionParamsService operations",
+}
+
+var ikeTransportModeChildSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportModeChildSessionParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3104,6 +3793,22 @@ var ikeTransportModeChildSessionParamsBuilderSetLifetimeSecondsCmd = &cobra.Comm
 	},
 }
 
+var ikeTransportModeChildSessionParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportModeChildSessionParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	ikeSessionConfigurationCmd.AddCommand(ikeSessionConfigurationGetEapInfoCmd)
 	ikeSessionConfigurationCmd.AddCommand(ikeSessionConfigurationGetIkeSessionConnectionInfoCmd)
@@ -3111,6 +3816,7 @@ func init() {
 	ikeSessionConfigurationCmd.AddCommand(ikeSessionConfigurationGetRemoteVendorIdsCmd)
 	ikeSessionConfigurationIsIkeExtensionEnabledCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeSessionConfigurationCmd.AddCommand(ikeSessionConfigurationIsIkeExtensionEnabledCmd)
+	ikeSessionConfigurationCmd.AddCommand(ikeSessionConfigurationToStringCmd)
 	ikeCmd.AddCommand(ikeSessionConfigurationCmd)
 	ikeSessionConfigurationBuilderAddIkeExtensionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeSessionConfigurationBuilderCmd.AddCommand(ikeSessionConfigurationBuilderAddIkeExtensionCmd)
@@ -3124,6 +3830,7 @@ func init() {
 	ikeSessionConfigurationBuilderCmd.AddCommand(ikeSessionConfigurationBuilderSetEapInfoCmd)
 	ikeSessionConfigurationBuilderSetRemoteApplicationVersionCmd.Flags().String("arg0", "", "arg0 (string)")
 	ikeSessionConfigurationBuilderCmd.AddCommand(ikeSessionConfigurationBuilderSetRemoteApplicationVersionCmd)
+	ikeSessionConfigurationBuilderCmd.AddCommand(ikeSessionConfigurationBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeSessionConfigurationBuilderCmd)
 	ikeSessionConnectionInfoNewSessionConnectionInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionConnectionInfoNewSessionConnectionInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3135,10 +3842,13 @@ func init() {
 	ikeSessionConnectionInfoCmd.AddCommand(ikeSessionConnectionInfoGetNetworkCmd)
 	ikeSessionConnectionInfoGetRemoteAddressCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeSessionConnectionInfoCmd.AddCommand(ikeSessionConnectionInfoGetRemoteAddressCmd)
+	ikeSessionConnectionInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeSessionConnectionInfoCmd.AddCommand(ikeSessionConnectionInfoToStringCmd)
 	ikeCmd.AddCommand(ikeSessionConnectionInfoCmd)
 	ikeChildSaProposalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeChildSaProposalCmd.AddCommand(ikeChildSaProposalEqualsCmd)
 	ikeChildSaProposalCmd.AddCommand(ikeChildSaProposalHashCodeCmd)
+	ikeChildSaProposalCmd.AddCommand(ikeChildSaProposalToStringCmd)
 	ikeChildSaProposalCmd.AddCommand(ikeChildSaProposalGetSupportedEncryptionAlgorithmsCmd)
 	ikeChildSaProposalCmd.AddCommand(ikeChildSaProposalGetSupportedIntegrityAlgorithmsCmd)
 	ikeCmd.AddCommand(ikeChildSaProposalCmd)
@@ -3150,6 +3860,7 @@ func init() {
 	ikeChildSaProposalBuilderAddIntegrityAlgorithmCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeChildSaProposalBuilderCmd.AddCommand(ikeChildSaProposalBuilderAddIntegrityAlgorithmCmd)
 	ikeChildSaProposalBuilderCmd.AddCommand(ikeChildSaProposalBuilderBuildCmd)
+	ikeChildSaProposalBuilderCmd.AddCommand(ikeChildSaProposalBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeChildSaProposalBuilderCmd)
 	ikeDerAsn1DnIdentificationNewDerAsn1DnIdentificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeDerAsn1DnIdentificationCmd.AddCommand(ikeDerAsn1DnIdentificationNewDerAsn1DnIdentificationCmd)
@@ -3158,6 +3869,8 @@ func init() {
 	ikeDerAsn1DnIdentificationCmd.AddCommand(ikeDerAsn1DnIdentificationEqualsCmd)
 	ikeDerAsn1DnIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeDerAsn1DnIdentificationCmd.AddCommand(ikeDerAsn1DnIdentificationHashCodeCmd)
+	ikeDerAsn1DnIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeDerAsn1DnIdentificationCmd.AddCommand(ikeDerAsn1DnIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeDerAsn1DnIdentificationCmd)
 	ikeSaProposalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSaProposalCmd.AddCommand(ikeSaProposalEqualsCmd)
@@ -3185,6 +3898,7 @@ func init() {
 	ikeSessionParamsHasIkeOptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeSessionParamsCmd.AddCommand(ikeSessionParamsHasIkeOptionCmd)
 	ikeSessionParamsCmd.AddCommand(ikeSessionParamsHashCodeCmd)
+	ikeSessionParamsCmd.AddCommand(ikeSessionParamsToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsCmd)
 	ikeSessionParamsBuilderAddIkeOptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeSessionParamsBuilderCmd.AddCommand(ikeSessionParamsBuilderAddIkeOptionCmd)
@@ -3219,10 +3933,12 @@ func init() {
 	ikeSessionParamsBuilderCmd.AddCommand(ikeSessionParamsBuilderSetRetransmissionTimeoutsMillisCmd)
 	ikeSessionParamsBuilderSetServerHostnameCmd.Flags().String("arg0", "", "arg0 (string)")
 	ikeSessionParamsBuilderCmd.AddCommand(ikeSessionParamsBuilderSetServerHostnameCmd)
+	ikeSessionParamsBuilderCmd.AddCommand(ikeSessionParamsBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsBuilderCmd)
 	ikeSessionParamsIkeAuthConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionParamsIkeAuthConfigCmd.AddCommand(ikeSessionParamsIkeAuthConfigEqualsCmd)
 	ikeSessionParamsIkeAuthConfigCmd.AddCommand(ikeSessionParamsIkeAuthConfigHashCodeCmd)
+	ikeSessionParamsIkeAuthConfigCmd.AddCommand(ikeSessionParamsIkeAuthConfigToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsIkeAuthConfigCmd)
 	ikeSessionParamsIkeAuthDigitalSignLocalConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigEqualsCmd)
@@ -3230,21 +3946,25 @@ func init() {
 	ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigGetIntermediateCertificatesCmd)
 	ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigGetPrivateKeyCmd)
 	ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigHashCodeCmd)
+	ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignLocalConfigCmd)
 	ikeSessionParamsIkeAuthDigitalSignRemoteConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignRemoteConfigEqualsCmd)
 	ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignRemoteConfigGetRemoteCaCertCmd)
 	ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignRemoteConfigHashCodeCmd)
+	ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignRemoteConfigToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsIkeAuthDigitalSignRemoteConfigCmd)
 	ikeSessionParamsIkeAuthEapConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionParamsIkeAuthEapConfigCmd.AddCommand(ikeSessionParamsIkeAuthEapConfigEqualsCmd)
 	ikeSessionParamsIkeAuthEapConfigCmd.AddCommand(ikeSessionParamsIkeAuthEapConfigGetEapConfigCmd)
 	ikeSessionParamsIkeAuthEapConfigCmd.AddCommand(ikeSessionParamsIkeAuthEapConfigHashCodeCmd)
+	ikeSessionParamsIkeAuthEapConfigCmd.AddCommand(ikeSessionParamsIkeAuthEapConfigToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsIkeAuthEapConfigCmd)
 	ikeSessionParamsIkeAuthPskConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionParamsIkeAuthPskConfigCmd.AddCommand(ikeSessionParamsIkeAuthPskConfigEqualsCmd)
 	ikeSessionParamsIkeAuthPskConfigCmd.AddCommand(ikeSessionParamsIkeAuthPskConfigGetPskCmd)
 	ikeSessionParamsIkeAuthPskConfigCmd.AddCommand(ikeSessionParamsIkeAuthPskConfigHashCodeCmd)
+	ikeSessionParamsIkeAuthPskConfigCmd.AddCommand(ikeSessionParamsIkeAuthPskConfigToStringCmd)
 	ikeCmd.AddCommand(ikeSessionParamsIkeAuthPskConfigCmd)
 	ikeRfc822AddrIdentificationNewRfc822AddrIdentificationCmd.Flags().String("arg0", "", "arg0 (string)")
 	ikeRfc822AddrIdentificationCmd.AddCommand(ikeRfc822AddrIdentificationNewRfc822AddrIdentificationCmd)
@@ -3253,6 +3973,8 @@ func init() {
 	ikeRfc822AddrIdentificationCmd.AddCommand(ikeRfc822AddrIdentificationEqualsCmd)
 	ikeRfc822AddrIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeRfc822AddrIdentificationCmd.AddCommand(ikeRfc822AddrIdentificationHashCodeCmd)
+	ikeRfc822AddrIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeRfc822AddrIdentificationCmd.AddCommand(ikeRfc822AddrIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeRfc822AddrIdentificationCmd)
 	ikeTrafficSelectorNewTrafficSelectorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeTrafficSelectorNewTrafficSelectorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -3264,16 +3986,21 @@ func init() {
 	ikeTrafficSelectorCmd.AddCommand(ikeTrafficSelectorEqualsCmd)
 	ikeTrafficSelectorHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeTrafficSelectorCmd.AddCommand(ikeTrafficSelectorHashCodeCmd)
+	ikeTrafficSelectorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeTrafficSelectorCmd.AddCommand(ikeTrafficSelectorToStringCmd)
 	ikeCmd.AddCommand(ikeTrafficSelectorCmd)
 	ikeChildSessionConfigurationCmd.AddCommand(ikeChildSessionConfigurationGetInboundTrafficSelectorsCmd)
 	ikeChildSessionConfigurationCmd.AddCommand(ikeChildSessionConfigurationGetOutboundTrafficSelectorsCmd)
+	ikeChildSessionConfigurationCmd.AddCommand(ikeChildSessionConfigurationToStringCmd)
 	ikeCmd.AddCommand(ikeChildSessionConfigurationCmd)
 	ikeChildSessionConfigurationBuilderCmd.AddCommand(ikeChildSessionConfigurationBuilderBuildCmd)
+	ikeChildSessionConfigurationBuilderCmd.AddCommand(ikeChildSessionConfigurationBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeChildSessionConfigurationBuilderCmd)
 	ikeIkeSaProposalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalEqualsCmd)
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalGetPseudorandomFunctionsCmd)
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalHashCodeCmd)
+	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalToStringCmd)
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalGetSupportedEncryptionAlgorithmsCmd)
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalGetSupportedIntegrityAlgorithmsCmd)
 	ikeIkeSaProposalCmd.AddCommand(ikeIkeSaProposalGetSupportedPseudorandomFunctionsCmd)
@@ -3288,6 +4015,7 @@ func init() {
 	ikeSaProposalBuilderAddPseudorandomFunctionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeSaProposalBuilderCmd.AddCommand(ikeSaProposalBuilderAddPseudorandomFunctionCmd)
 	ikeSaProposalBuilderCmd.AddCommand(ikeSaProposalBuilderBuildCmd)
+	ikeSaProposalBuilderCmd.AddCommand(ikeSaProposalBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeSaProposalBuilderCmd)
 	ikeSessionNewSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionNewSessionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3312,6 +4040,8 @@ func init() {
 	ikeSessionOpenChildSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionOpenChildSessionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ikeSessionCmd.AddCommand(ikeSessionOpenChildSessionCmd)
+	ikeSessionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeSessionCmd.AddCommand(ikeSessionToStringCmd)
 	ikeCmd.AddCommand(ikeSessionCmd)
 	ikeIpv4AddrIdentificationNewIpv4AddrIdentificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeIpv4AddrIdentificationCmd.AddCommand(ikeIpv4AddrIdentificationNewIpv4AddrIdentificationCmd)
@@ -3320,6 +4050,8 @@ func init() {
 	ikeIpv4AddrIdentificationCmd.AddCommand(ikeIpv4AddrIdentificationEqualsCmd)
 	ikeIpv4AddrIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeIpv4AddrIdentificationCmd.AddCommand(ikeIpv4AddrIdentificationHashCodeCmd)
+	ikeIpv4AddrIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeIpv4AddrIdentificationCmd.AddCommand(ikeIpv4AddrIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeIpv4AddrIdentificationCmd)
 	ikeIpv6AddrIdentificationNewIpv6AddrIdentificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeIpv6AddrIdentificationCmd.AddCommand(ikeIpv6AddrIdentificationNewIpv6AddrIdentificationCmd)
@@ -3328,6 +4060,8 @@ func init() {
 	ikeIpv6AddrIdentificationCmd.AddCommand(ikeIpv6AddrIdentificationEqualsCmd)
 	ikeIpv6AddrIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeIpv6AddrIdentificationCmd.AddCommand(ikeIpv6AddrIdentificationHashCodeCmd)
+	ikeIpv6AddrIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeIpv6AddrIdentificationCmd.AddCommand(ikeIpv6AddrIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeIpv6AddrIdentificationCmd)
 	ikeTunnelConnectionParamsNewTunnelConnectionParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeTunnelConnectionParamsNewTunnelConnectionParamsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3341,10 +4075,15 @@ func init() {
 	ikeTunnelConnectionParamsCmd.AddCommand(ikeTunnelConnectionParamsGetTunnelModeChildSessionParamsCmd)
 	ikeTunnelConnectionParamsHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeTunnelConnectionParamsCmd.AddCommand(ikeTunnelConnectionParamsHashCodeCmd)
+	ikeTunnelConnectionParamsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeTunnelConnectionParamsCmd.AddCommand(ikeTunnelConnectionParamsToStringCmd)
 	ikeCmd.AddCommand(ikeTunnelConnectionParamsCmd)
+	ikeIdentificationCmd.AddCommand(ikeIdentificationToStringCmd)
+	ikeCmd.AddCommand(ikeIdentificationCmd)
 	ikeSessionCallbackCmd.AddCommand(ikeSessionCallbackOnClosedCmd)
 	ikeSessionCallbackOnOpenedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeSessionCallbackCmd.AddCommand(ikeSessionCallbackOnOpenedCmd)
+	ikeSessionCallbackCmd.AddCommand(ikeSessionCallbackToStringCmd)
 	ikeCmd.AddCommand(ikeSessionCallbackCmd)
 	ikeChildSessionCallbackCmd.AddCommand(ikeChildSessionCallbackOnClosedCmd)
 	ikeChildSessionCallbackOnIpSecTransformCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3355,6 +4094,7 @@ func init() {
 	ikeChildSessionCallbackCmd.AddCommand(ikeChildSessionCallbackOnIpSecTransformDeletedCmd)
 	ikeChildSessionCallbackOnOpenedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeChildSessionCallbackCmd.AddCommand(ikeChildSessionCallbackOnOpenedCmd)
+	ikeChildSessionCallbackCmd.AddCommand(ikeChildSessionCallbackToStringCmd)
 	ikeCmd.AddCommand(ikeChildSessionCallbackCmd)
 	ikeKeyIdIdentificationNewKeyIdIdentificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeKeyIdIdentificationCmd.AddCommand(ikeKeyIdIdentificationNewKeyIdIdentificationCmd)
@@ -3363,6 +4103,8 @@ func init() {
 	ikeKeyIdIdentificationCmd.AddCommand(ikeKeyIdIdentificationEqualsCmd)
 	ikeKeyIdIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeKeyIdIdentificationCmd.AddCommand(ikeKeyIdIdentificationHashCodeCmd)
+	ikeKeyIdIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeKeyIdIdentificationCmd.AddCommand(ikeKeyIdIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeKeyIdIdentificationCmd)
 	ikeFqdnIdentificationNewFqdnIdentificationCmd.Flags().String("arg0", "", "arg0 (string)")
 	ikeFqdnIdentificationCmd.AddCommand(ikeFqdnIdentificationNewFqdnIdentificationCmd)
@@ -3371,6 +4113,8 @@ func init() {
 	ikeFqdnIdentificationCmd.AddCommand(ikeFqdnIdentificationEqualsCmd)
 	ikeFqdnIdentificationHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ikeFqdnIdentificationCmd.AddCommand(ikeFqdnIdentificationHashCodeCmd)
+	ikeFqdnIdentificationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ikeFqdnIdentificationCmd.AddCommand(ikeFqdnIdentificationToStringCmd)
 	ikeCmd.AddCommand(ikeFqdnIdentificationCmd)
 	ikeChildSessionParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeChildSessionParamsCmd.AddCommand(ikeChildSessionParamsEqualsCmd)
@@ -3380,11 +4124,13 @@ func init() {
 	ikeChildSessionParamsCmd.AddCommand(ikeChildSessionParamsGetOutboundTrafficSelectorsCmd)
 	ikeChildSessionParamsCmd.AddCommand(ikeChildSessionParamsGetSoftLifetimeSecondsCmd)
 	ikeChildSessionParamsCmd.AddCommand(ikeChildSessionParamsHashCodeCmd)
+	ikeChildSessionParamsCmd.AddCommand(ikeChildSessionParamsToStringCmd)
 	ikeCmd.AddCommand(ikeChildSessionParamsCmd)
 	ikeTunnelModeChildSessionParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeTunnelModeChildSessionParamsCmd.AddCommand(ikeTunnelModeChildSessionParamsEqualsCmd)
 	ikeTunnelModeChildSessionParamsCmd.AddCommand(ikeTunnelModeChildSessionParamsGetConfigurationRequestsCmd)
 	ikeTunnelModeChildSessionParamsCmd.AddCommand(ikeTunnelModeChildSessionParamsHashCodeCmd)
+	ikeTunnelModeChildSessionParamsCmd.AddCommand(ikeTunnelModeChildSessionParamsToStringCmd)
 	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsCmd)
 	ikeTunnelModeChildSessionParamsBuilderAddChildSaProposalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeTunnelModeChildSessionParamsBuilderCmd.AddCommand(ikeTunnelModeChildSessionParamsBuilderAddChildSaProposalCmd)
@@ -3407,12 +4153,27 @@ func init() {
 	ikeTunnelModeChildSessionParamsBuilderSetLifetimeSecondsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeTunnelModeChildSessionParamsBuilderSetLifetimeSecondsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ikeTunnelModeChildSessionParamsBuilderCmd.AddCommand(ikeTunnelModeChildSessionParamsBuilderSetLifetimeSecondsCmd)
+	ikeTunnelModeChildSessionParamsBuilderCmd.AddCommand(ikeTunnelModeChildSessionParamsBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsBuilderCmd)
 	ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressGetAddressCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressToStringCmd)
 	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4AddressCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerToStringCmd)
+	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv4DnsServerCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4DnsServerToStringCmd)
+	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4DnsServerCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv4NetmaskCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4NetmaskToStringCmd)
+	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv4NetmaskCmd)
 	ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressGetAddressCmd)
 	ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressGetPrefixLengthCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressToStringCmd)
 	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6AddressCmd)
+	ikeTunnelModeChildSessionParamsConfigRequestIpv6DnsServerCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6DnsServerToStringCmd)
+	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsConfigRequestIpv6DnsServerCmd)
+	ikeTunnelModeChildSessionParamsTunnelModeChildConfigRequestCmd.AddCommand(ikeTunnelModeChildSessionParamsTunnelModeChildConfigRequestToStringCmd)
+	ikeCmd.AddCommand(ikeTunnelModeChildSessionParamsTunnelModeChildConfigRequestCmd)
+	ikeTransportModeChildSessionParamsCmd.AddCommand(ikeTransportModeChildSessionParamsToStringCmd)
+	ikeCmd.AddCommand(ikeTransportModeChildSessionParamsCmd)
 	ikeTransportModeChildSessionParamsBuilderAddChildSaProposalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ikeTransportModeChildSessionParamsBuilderCmd.AddCommand(ikeTransportModeChildSessionParamsBuilderAddChildSaProposalCmd)
 	ikeTransportModeChildSessionParamsBuilderAddInboundTrafficSelectorsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3423,6 +4184,7 @@ func init() {
 	ikeTransportModeChildSessionParamsBuilderSetLifetimeSecondsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ikeTransportModeChildSessionParamsBuilderSetLifetimeSecondsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ikeTransportModeChildSessionParamsBuilderCmd.AddCommand(ikeTransportModeChildSessionParamsBuilderSetLifetimeSecondsCmd)
+	ikeTransportModeChildSessionParamsBuilderCmd.AddCommand(ikeTransportModeChildSessionParamsBuilderToStringCmd)
 	ikeCmd.AddCommand(ikeTransportModeChildSessionParamsBuilderCmd)
 	rootCmd.AddCommand(ikeCmd)
 }

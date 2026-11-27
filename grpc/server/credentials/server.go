@@ -59,3 +59,17 @@ func (s *CredentialManagerServer) UnregisterCredentialDescription(ctx context.Co
 	}
 	return &pb.UnregisterCredentialDescriptionResponse{}, nil
 }
+
+func (s *CredentialManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewCredentialManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}

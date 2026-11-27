@@ -17,6 +17,22 @@ var adservicesAdServicesStateCmd = &cobra.Command{
 	Short: "AdServicesStateService operations",
 }
 
+var adservicesAdServicesStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdServicesStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adservicesAdServicesStateIsAdServicesStateEnabledCmd = &cobra.Command{
 	Use:   "is-ad-services-state-enabled",
 	Short: "IsAdServicesStateEnabled RPC",
@@ -34,6 +50,7 @@ var adservicesAdServicesStateIsAdServicesStateEnabledCmd = &cobra.Command{
 }
 
 func init() {
+	adservicesAdServicesStateCmd.AddCommand(adservicesAdServicesStateToStringCmd)
 	adservicesAdServicesStateCmd.AddCommand(adservicesAdServicesStateIsAdServicesStateEnabledCmd)
 	adservicesCmd.AddCommand(adservicesAdServicesStateCmd)
 	rootCmd.AddCommand(adservicesCmd)

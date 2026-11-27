@@ -43,6 +43,15 @@ func (c *FontScaleConverterClient) ConvertSpToDp(ctx context.Context, arg0 float
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FontScaleConverterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ForScale calls the ForScale RPC.
 func (c *FontScaleConverterClient) ForScale(ctx context.Context, arg0 float32) (int64, error) {
 	resp, err := c.svc.ForScale(ctx, &pb.ForScaleRequest{
@@ -75,6 +84,15 @@ func NewObbScannerClient(cc grpc.ClientConnInterface) *ObbScannerClient {
 	return &ObbScannerClient{
 		svc: pb.NewObbScannerServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ObbScannerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetObbInfo calls the GetObbInfo RPC.
@@ -245,6 +263,15 @@ func (c *AssetManagerClient) OpenXmlResourceParser1_1(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AssetManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AssetManagerAssetInputStreamClient wraps the gRPC AssetManagerAssetInputStreamService client.
 type AssetManagerAssetInputStreamClient struct {
 	svc pb.AssetManagerAssetInputStreamServiceClient
@@ -335,6 +362,15 @@ func (c *AssetManagerAssetInputStreamClient) Skip(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AssetManagerAssetInputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -657,6 +693,15 @@ func (c *XmlResourceParserClient) GetAttributeNamespace(ctx context.Context, arg
 	resp, err := c.svc.GetAttributeNamespace(ctx, &pb.GetAttributeNamespaceRequest{
 		Arg0: arg0,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *XmlResourceParserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1444,6 +1489,15 @@ func (c *AssetFileDescriptorAutoCloseInputStreamClient) Skip(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AssetFileDescriptorAutoCloseInputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AssetFileDescriptorAutoCloseOutputStreamClient wraps the gRPC AssetFileDescriptorAutoCloseOutputStreamService client.
 type AssetFileDescriptorAutoCloseOutputStreamClient struct {
 	svc pb.AssetFileDescriptorAutoCloseOutputStreamServiceClient
@@ -1480,4 +1534,13 @@ func (c *AssetFileDescriptorAutoCloseOutputStreamClient) Write1_2(ctx context.Co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AssetFileDescriptorAutoCloseOutputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

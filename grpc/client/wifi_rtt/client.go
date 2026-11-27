@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// CivicLocationKeysClient wraps the gRPC CivicLocationKeysService client.
+type CivicLocationKeysClient struct {
+	svc pb.CivicLocationKeysServiceClient
+}
+
+// NewCivicLocationKeysClient creates a new CivicLocationKeys client.
+func NewCivicLocationKeysClient(cc grpc.ClientConnInterface) *CivicLocationKeysClient {
+	return &CivicLocationKeysClient{
+		svc: pb.NewCivicLocationKeysServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CivicLocationKeysClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ResponderLocationClient wraps the gRPC ResponderLocationService client.
 type ResponderLocationClient struct {
 	svc pb.ResponderLocationServiceClient
@@ -255,6 +276,15 @@ func (c *ResponderLocationClient) WriteToParcel(ctx context.Context, arg0 int64,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ResponderLocationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RangingResultClient wraps the gRPC RangingResultService client.
@@ -897,6 +927,15 @@ func (c *RangingResultBuilderClient) SetUnverifiedResponderLocation(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RangingResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SecureRangingConfigClient wraps the gRPC SecureRangingConfigService client.
 type SecureRangingConfigClient struct {
 	svc pb.SecureRangingConfigServiceClient
@@ -1026,6 +1065,15 @@ func (c *SecureRangingConfigBuilderClient) SetSecureHeLtfEnabled(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SecureRangingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiRttManagerClient wraps the gRPC WifiRttManagerService client.
 type WifiRttManagerClient struct {
 	svc pb.WifiRttManagerServiceClient
@@ -1064,6 +1112,15 @@ func (c *WifiRttManagerClient) StartRanging(ctx context.Context, arg0 int64, arg
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiRttManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RangingRequestClient wraps the gRPC RangingRequestService client.
@@ -1277,6 +1334,15 @@ func (c *RangingRequestBuilderClient) SetSecurityMode(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RangingRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RangingResultCallbackClient wraps the gRPC RangingResultCallbackService client.
 type RangingResultCallbackClient struct {
 	svc pb.RangingResultCallbackServiceClient
@@ -1295,6 +1361,15 @@ func (c *RangingResultCallbackClient) OnRangingFailure(ctx context.Context, arg0
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RangingResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ResponderConfigClient wraps the gRPC ResponderConfigService client.
@@ -1588,6 +1663,15 @@ func (c *ResponderConfigBuilderClient) SetSecureRangingConfig(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ResponderConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PasnConfigClient wraps the gRPC PasnConfigService client.
 type PasnConfigClient struct {
 	svc pb.PasnConfigServiceClient
@@ -1742,6 +1826,15 @@ func (c *PasnConfigBuilderClient) SetWifiSsid(ctx context.Context, arg0 int64) (
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PasnConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

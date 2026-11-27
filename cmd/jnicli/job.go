@@ -313,6 +313,22 @@ var jobWorkItemBuilderSetMinimumNetworkChunkBytesCmd = &cobra.Command{
 	},
 }
 
+var jobWorkItemBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkItemBuilderServiceClient(grpcConn)
+		req := &pb.WorkItemBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var jobPendingJobReasonsInfoCmd = &cobra.Command{
 	Use:   "pending-job-reasons-info",
 	Short: "PendingJobReasonsInfoService operations",
@@ -415,6 +431,25 @@ var jobPendingJobReasonsInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var jobPendingJobReasonsInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPendingJobReasonsInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1641,6 +1676,22 @@ var jobInfoBuilderSetUserInitiatedCmd = &cobra.Command{
 	},
 }
 
+var jobInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoBuilderServiceClient(grpcConn)
+		req := &pb.InfoBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var jobInfoTriggerContentUriCmd = &cobra.Command{
 	Use:   "info-trigger-content-uri",
 	Short: "InfoTriggerContentUriService operations",
@@ -1744,6 +1795,22 @@ var jobInfoTriggerContentUriWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var jobInfoTriggerContentUriToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoTriggerContentUriServiceClient(grpcConn)
+		req := &pb.InfoTriggerContentUriToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1988,6 +2055,22 @@ var jobServiceUpdateTransferredNetworkBytes3_1Cmd = &cobra.Command{
 	},
 }
 
+var jobServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var jobSchedulerCmd = &cobra.Command{
 	Use:   "scheduler",
 	Short: "SchedulerService operations",
@@ -2221,6 +2304,22 @@ var jobSchedulerScheduleCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Schedule(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var jobSchedulerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSchedulerServiceClient(grpcConn)
+		req := &pb.SchedulerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2514,6 +2613,22 @@ var jobParametersWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var jobParametersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParametersServiceClient(grpcConn)
+		req := &pb.ParametersToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var jobServiceEngineCmd = &cobra.Command{
 	Use:   "service-engine",
 	Short: "ServiceEngineService operations",
@@ -2698,6 +2813,22 @@ var jobServiceEngineUpdateTransferredNetworkBytesCmd = &cobra.Command{
 	},
 }
 
+var jobServiceEngineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceEngineServiceClient(grpcConn)
+		req := &pb.ServiceEngineToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	jobWorkItemNewWorkItemCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobWorkItemCmd.AddCommand(jobWorkItemNewWorkItemCmd)
@@ -2732,6 +2863,7 @@ func init() {
 	jobWorkItemBuilderCmd.AddCommand(jobWorkItemBuilderSetIntentCmd)
 	jobWorkItemBuilderSetMinimumNetworkChunkBytesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobWorkItemBuilderCmd.AddCommand(jobWorkItemBuilderSetMinimumNetworkChunkBytesCmd)
+	jobWorkItemBuilderCmd.AddCommand(jobWorkItemBuilderToStringCmd)
 	jobCmd.AddCommand(jobWorkItemBuilderCmd)
 	jobPendingJobReasonsInfoNewPendingJobReasonsInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobPendingJobReasonsInfoNewPendingJobReasonsInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2746,6 +2878,8 @@ func init() {
 	jobPendingJobReasonsInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobPendingJobReasonsInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	jobPendingJobReasonsInfoCmd.AddCommand(jobPendingJobReasonsInfoWriteToParcelCmd)
+	jobPendingJobReasonsInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	jobPendingJobReasonsInfoCmd.AddCommand(jobPendingJobReasonsInfoToStringCmd)
 	jobCmd.AddCommand(jobPendingJobReasonsInfoCmd)
 	jobInfoCmd.AddCommand(jobInfoDescribeContentsCmd)
 	jobInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2852,6 +2986,7 @@ func init() {
 	jobInfoBuilderCmd.AddCommand(jobInfoBuilderSetTriggerContentUpdateDelayCmd)
 	jobInfoBuilderSetUserInitiatedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	jobInfoBuilderCmd.AddCommand(jobInfoBuilderSetUserInitiatedCmd)
+	jobInfoBuilderCmd.AddCommand(jobInfoBuilderToStringCmd)
 	jobCmd.AddCommand(jobInfoBuilderCmd)
 	jobInfoTriggerContentUriCmd.AddCommand(jobInfoTriggerContentUriDescribeContentsCmd)
 	jobInfoTriggerContentUriEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2862,6 +2997,7 @@ func init() {
 	jobInfoTriggerContentUriWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobInfoTriggerContentUriWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	jobInfoTriggerContentUriCmd.AddCommand(jobInfoTriggerContentUriWriteToParcelCmd)
+	jobInfoTriggerContentUriCmd.AddCommand(jobInfoTriggerContentUriToStringCmd)
 	jobCmd.AddCommand(jobInfoTriggerContentUriCmd)
 	jobServiceJobFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobServiceJobFinishedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -2897,6 +3033,7 @@ func init() {
 	jobServiceUpdateTransferredNetworkBytes3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	jobServiceUpdateTransferredNetworkBytes3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	jobServiceCmd.AddCommand(jobServiceUpdateTransferredNetworkBytes3_1Cmd)
+	jobServiceCmd.AddCommand(jobServiceToStringCmd)
 	jobCmd.AddCommand(jobServiceCmd)
 	jobSchedulerCmd.AddCommand(jobSchedulerCanRunUserInitiatedJobsCmd)
 	jobSchedulerCancelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -2920,6 +3057,7 @@ func init() {
 	jobSchedulerCmd.AddCommand(jobSchedulerGetPendingJobReasonsHistoryCmd)
 	jobSchedulerScheduleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobSchedulerCmd.AddCommand(jobSchedulerScheduleCmd)
+	jobSchedulerCmd.AddCommand(jobSchedulerToStringCmd)
 	jobCmd.AddCommand(jobSchedulerCmd)
 	jobParametersCompleteWorkCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobParametersCmd.AddCommand(jobParametersCompleteWorkCmd)
@@ -2941,6 +3079,7 @@ func init() {
 	jobParametersWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	jobParametersWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	jobParametersCmd.AddCommand(jobParametersWriteToParcelCmd)
+	jobParametersCmd.AddCommand(jobParametersToStringCmd)
 	jobCmd.AddCommand(jobParametersCmd)
 	jobServiceEngineCmd.AddCommand(jobServiceEngineGetBinderCmd)
 	jobServiceEngineJobFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2967,6 +3106,7 @@ func init() {
 	jobServiceEngineUpdateTransferredNetworkBytesCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	jobServiceEngineUpdateTransferredNetworkBytesCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	jobServiceEngineCmd.AddCommand(jobServiceEngineUpdateTransferredNetworkBytesCmd)
+	jobServiceEngineCmd.AddCommand(jobServiceEngineToStringCmd)
 	jobCmd.AddCommand(jobServiceEngineCmd)
 	rootCmd.AddCommand(jobCmd)
 }

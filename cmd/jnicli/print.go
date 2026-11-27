@@ -108,6 +108,22 @@ var printDocumentAdapterOnWriteCmd = &cobra.Command{
 	},
 }
 
+var printDocumentAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentAdapterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printDocumentAdapterLayoutResultCallbackCmd = &cobra.Command{
 	Use:   "document-adapter-layout-result-callback",
 	Short: "DocumentAdapterLayoutResultCallbackService operations",
@@ -170,6 +186,22 @@ var printDocumentAdapterLayoutResultCallbackOnLayoutFinishedCmd = &cobra.Command
 	},
 }
 
+var printDocumentAdapterLayoutResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentAdapterLayoutResultCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printDocumentAdapterWriteResultCallbackCmd = &cobra.Command{
 	Use:   "document-adapter-write-result-callback",
 	Short: "DocumentAdapterWriteResultCallbackService operations",
@@ -222,6 +254,22 @@ var printDocumentAdapterWriteResultCallbackOnWriteFinishedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnWriteFinished(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var printDocumentAdapterWriteResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentAdapterWriteResultCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -361,7 +409,7 @@ var printPageRangeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPageRangeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PageRangeToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -477,7 +525,7 @@ var printErIdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewErIdServiceClient(grpcConn)
-		req := &pb.ErIdToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -573,6 +621,22 @@ var printManagerPrintCmd = &cobra.Command{
 	},
 }
 
+var printManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printJobIdCmd = &cobra.Command{
 	Use:   "job-id",
 	Short: "JobIdService operations",
@@ -644,6 +708,22 @@ var printJobIdWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var printJobIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJobIdServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -851,6 +931,22 @@ var printJobRestartCmd = &cobra.Command{
 	},
 }
 
+var printJobToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJobServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printDocumentInfoCmd = &cobra.Command{
 	Use:   "document-info",
 	Short: "DocumentInfoService operations",
@@ -978,7 +1074,7 @@ var printDocumentInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDocumentInfoServiceClient(grpcConn)
-		req := &pb.DocumentInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1061,6 +1157,22 @@ var printDocumentInfoBuilderSetPageCountCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPageCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var printDocumentInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1227,7 +1339,7 @@ var printErCapabilitiesInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewErCapabilitiesInfoServiceClient(grpcConn)
-		req := &pb.ErCapabilitiesInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1386,6 +1498,22 @@ var printErCapabilitiesInfoBuilderSetMinMarginsCmd = &cobra.Command{
 	},
 }
 
+var printErCapabilitiesInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErCapabilitiesInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printAttributesCmd = &cobra.Command{
 	Use:   "attributes",
 	Short: "AttributesService operations",
@@ -1529,7 +1657,7 @@ var printAttributesToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAttributesServiceClient(grpcConn)
-		req := &pb.AttributesToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1676,6 +1804,22 @@ var printAttributesBuilderSetResolutionCmd = &cobra.Command{
 	},
 }
 
+var printAttributesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttributesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printAttributesMarginsCmd = &cobra.Command{
 	Use:   "attributes-margins",
 	Short: "AttributesMarginsService operations",
@@ -1787,7 +1931,7 @@ var printAttributesMarginsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAttributesMarginsServiceClient(grpcConn)
-		req := &pb.AttributesMarginsToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1958,7 +2102,7 @@ var printAttributesMediaSizeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAttributesMediaSizeServiceClient(grpcConn)
-		req := &pb.AttributesMediaSizeToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2078,7 +2222,7 @@ var printAttributesResolutionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAttributesResolutionServiceClient(grpcConn)
-		req := &pb.AttributesResolutionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2300,7 +2444,7 @@ var printJobInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewJobInfoServiceClient(grpcConn)
-		req := &pb.JobInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2453,6 +2597,22 @@ var printJobInfoBuilderSetPagesCmd = &cobra.Command{
 	},
 }
 
+var printJobInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJobInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printErInfoCmd = &cobra.Command{
 	Use:   "er-info",
 	Short: "ErInfoService operations",
@@ -2596,7 +2756,7 @@ var printErInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewErInfoServiceClient(grpcConn)
-		req := &pb.ErInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2781,6 +2941,22 @@ var printErInfoBuilderSetStatusCmd = &cobra.Command{
 	},
 }
 
+var printErInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	printDocumentAdapterCmd.AddCommand(printDocumentAdapterOnFinishCmd)
 	printDocumentAdapterOnLayoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2795,6 +2971,7 @@ func init() {
 	printDocumentAdapterOnWriteCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	printDocumentAdapterOnWriteCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	printDocumentAdapterCmd.AddCommand(printDocumentAdapterOnWriteCmd)
+	printDocumentAdapterCmd.AddCommand(printDocumentAdapterToStringCmd)
 	printCmd.AddCommand(printDocumentAdapterCmd)
 	printDocumentAdapterLayoutResultCallbackCmd.AddCommand(printDocumentAdapterLayoutResultCallbackOnLayoutCancelledCmd)
 	printDocumentAdapterLayoutResultCallbackOnLayoutFailedCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -2802,12 +2979,14 @@ func init() {
 	printDocumentAdapterLayoutResultCallbackOnLayoutFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printDocumentAdapterLayoutResultCallbackOnLayoutFinishedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	printDocumentAdapterLayoutResultCallbackCmd.AddCommand(printDocumentAdapterLayoutResultCallbackOnLayoutFinishedCmd)
+	printDocumentAdapterLayoutResultCallbackCmd.AddCommand(printDocumentAdapterLayoutResultCallbackToStringCmd)
 	printCmd.AddCommand(printDocumentAdapterLayoutResultCallbackCmd)
 	printDocumentAdapterWriteResultCallbackCmd.AddCommand(printDocumentAdapterWriteResultCallbackOnWriteCancelledCmd)
 	printDocumentAdapterWriteResultCallbackOnWriteFailedCmd.Flags().String("arg0", "", "arg0 (string)")
 	printDocumentAdapterWriteResultCallbackCmd.AddCommand(printDocumentAdapterWriteResultCallbackOnWriteFailedCmd)
 	printDocumentAdapterWriteResultCallbackOnWriteFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printDocumentAdapterWriteResultCallbackCmd.AddCommand(printDocumentAdapterWriteResultCallbackOnWriteFinishedCmd)
+	printDocumentAdapterWriteResultCallbackCmd.AddCommand(printDocumentAdapterWriteResultCallbackToStringCmd)
 	printCmd.AddCommand(printDocumentAdapterWriteResultCallbackCmd)
 	printPageRangeNewPageRangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	printPageRangeNewPageRangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2847,6 +3026,7 @@ func init() {
 	printManagerPrintCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	printManagerPrintCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	printManagerCmd.AddCommand(printManagerPrintCmd)
+	printManagerCmd.AddCommand(printManagerToStringCmd)
 	printCmd.AddCommand(printManagerCmd)
 	printJobIdCmd.AddCommand(printJobIdDescribeContentsCmd)
 	printJobIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2855,6 +3035,7 @@ func init() {
 	printJobIdWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printJobIdWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	printJobIdCmd.AddCommand(printJobIdWriteToParcelCmd)
+	printJobIdCmd.AddCommand(printJobIdToStringCmd)
 	printCmd.AddCommand(printJobIdCmd)
 	printJobCmd.AddCommand(printJobCancelCmd)
 	printJobEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2869,6 +3050,7 @@ func init() {
 	printJobCmd.AddCommand(printJobIsQueuedCmd)
 	printJobCmd.AddCommand(printJobIsStartedCmd)
 	printJobCmd.AddCommand(printJobRestartCmd)
+	printJobCmd.AddCommand(printJobToStringCmd)
 	printCmd.AddCommand(printJobCmd)
 	printDocumentInfoCmd.AddCommand(printDocumentInfoDescribeContentsCmd)
 	printDocumentInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2888,6 +3070,7 @@ func init() {
 	printDocumentInfoBuilderCmd.AddCommand(printDocumentInfoBuilderSetContentTypeCmd)
 	printDocumentInfoBuilderSetPageCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	printDocumentInfoBuilderCmd.AddCommand(printDocumentInfoBuilderSetPageCountCmd)
+	printDocumentInfoBuilderCmd.AddCommand(printDocumentInfoBuilderToStringCmd)
 	printCmd.AddCommand(printDocumentInfoBuilderCmd)
 	printErCapabilitiesInfoCmd.AddCommand(printErCapabilitiesInfoDescribeContentsCmd)
 	printErCapabilitiesInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2919,6 +3102,7 @@ func init() {
 	printErCapabilitiesInfoBuilderCmd.AddCommand(printErCapabilitiesInfoBuilderSetDuplexModesCmd)
 	printErCapabilitiesInfoBuilderSetMinMarginsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printErCapabilitiesInfoBuilderCmd.AddCommand(printErCapabilitiesInfoBuilderSetMinMarginsCmd)
+	printErCapabilitiesInfoBuilderCmd.AddCommand(printErCapabilitiesInfoBuilderToStringCmd)
 	printCmd.AddCommand(printErCapabilitiesInfoBuilderCmd)
 	printAttributesCmd.AddCommand(printAttributesDescribeContentsCmd)
 	printAttributesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2945,6 +3129,7 @@ func init() {
 	printAttributesBuilderCmd.AddCommand(printAttributesBuilderSetMinMarginsCmd)
 	printAttributesBuilderSetResolutionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printAttributesBuilderCmd.AddCommand(printAttributesBuilderSetResolutionCmd)
+	printAttributesBuilderCmd.AddCommand(printAttributesBuilderToStringCmd)
 	printCmd.AddCommand(printAttributesBuilderCmd)
 	printAttributesMarginsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printAttributesMarginsCmd.AddCommand(printAttributesMarginsEqualsCmd)
@@ -3010,6 +3195,7 @@ func init() {
 	printJobInfoBuilderCmd.AddCommand(printJobInfoBuilderSetCopiesCmd)
 	printJobInfoBuilderSetPagesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printJobInfoBuilderCmd.AddCommand(printJobInfoBuilderSetPagesCmd)
+	printJobInfoBuilderCmd.AddCommand(printJobInfoBuilderToStringCmd)
 	printCmd.AddCommand(printJobInfoBuilderCmd)
 	printErInfoCmd.AddCommand(printErInfoDescribeContentsCmd)
 	printErInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3040,6 +3226,7 @@ func init() {
 	printErInfoBuilderCmd.AddCommand(printErInfoBuilderSetNameCmd)
 	printErInfoBuilderSetStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	printErInfoBuilderCmd.AddCommand(printErInfoBuilderSetStatusCmd)
+	printErInfoBuilderCmd.AddCommand(printErInfoBuilderToStringCmd)
 	printCmd.AddCommand(printErInfoBuilderCmd)
 	rootCmd.AddCommand(printCmd)
 }

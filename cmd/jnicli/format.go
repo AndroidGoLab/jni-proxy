@@ -641,6 +641,25 @@ var formatTerNewTerCmd = &cobra.Command{
 	},
 }
 
+var formatTerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var formatTerFormatFileSizeCmd = &cobra.Command{
 	Use:   "format-file-size",
 	Short: "FormatFileSize RPC",
@@ -727,6 +746,25 @@ var formatDateFormatNewDateFormatCmd = &cobra.Command{
 		client := pb.NewDateFormatServiceClient(grpcConn)
 		req := &pb.NewDateFormatRequest{}
 		resp, err := client.NewDateFormat(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var formatDateFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -980,6 +1018,25 @@ var formatDateUtilsNewDateUtilsCmd = &cobra.Command{
 		client := pb.NewDateUtilsServiceClient(grpcConn)
 		req := &pb.NewDateUtilsRequest{}
 		resp, err := client.NewDateUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var formatDateUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1544,6 +1601,8 @@ func init() {
 	formatTimeCmd.AddCommand(formatTimeIsEpochCmd)
 	formatCmd.AddCommand(formatTimeCmd)
 	formatTerCmd.AddCommand(formatTerNewTerCmd)
+	formatTerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	formatTerCmd.AddCommand(formatTerToStringCmd)
 	formatTerFormatFileSizeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	formatTerFormatFileSizeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	formatTerFormatFileSizeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1557,6 +1616,8 @@ func init() {
 	formatTerCmd.AddCommand(formatTerFormatShortFileSizeCmd)
 	formatCmd.AddCommand(formatTerCmd)
 	formatDateFormatCmd.AddCommand(formatDateFormatNewDateFormatCmd)
+	formatDateFormatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	formatDateFormatCmd.AddCommand(formatDateFormatToStringCmd)
 	formatDateFormatFormat2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	formatDateFormatFormat2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	formatDateFormatFormat2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1593,6 +1654,8 @@ func init() {
 	formatDateFormatCmd.AddCommand(formatDateFormatIs24HourFormatCmd)
 	formatCmd.AddCommand(formatDateFormatCmd)
 	formatDateUtilsCmd.AddCommand(formatDateUtilsNewDateUtilsCmd)
+	formatDateUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	formatDateUtilsCmd.AddCommand(formatDateUtilsToStringCmd)
 	formatDateUtilsFormatDateRange5Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	formatDateUtilsFormatDateRange5Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	formatDateUtilsFormatDateRange5Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")

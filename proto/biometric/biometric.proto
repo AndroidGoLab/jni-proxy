@@ -37,6 +37,13 @@ message GetStringsResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetButtonLabelRequest {
 }
 
@@ -334,12 +341,18 @@ service ManagerService {
   rpc CanAuthenticate1_1 (CanAuthenticate1_1Request) returns (CanAuthenticate1_1Response);
   rpc GetLastAuthenticationTime (GetLastAuthenticationTimeRequest) returns (GetLastAuthenticationTimeResponse);
   rpc GetStrings (GetStringsRequest) returns (GetStringsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ManagerAuthenticatorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerStringsService {
   rpc GetButtonLabel (GetButtonLabelRequest) returns (GetButtonLabelResponse);
   rpc GetPromptMessage (GetPromptMessageRequest) returns (GetPromptMessageResponse);
   rpc GetSettingName (GetSettingNameRequest) returns (GetSettingNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptService {
@@ -355,6 +368,7 @@ service PromptService {
   rpc GetSubtitle (GetSubtitleRequest) returns (GetSubtitleResponse);
   rpc GetTitle (GetTitleRequest) returns (GetTitleResponse);
   rpc IsConfirmationRequired (IsConfirmationRequiredRequest) returns (IsConfirmationRequiredResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptAuthenticationCallbackService {
@@ -362,11 +376,13 @@ service PromptAuthenticationCallbackService {
   rpc OnAuthenticationFailed (OnAuthenticationFailedRequest) returns (OnAuthenticationFailedResponse);
   rpc OnAuthenticationHelp (OnAuthenticationHelpRequest) returns (OnAuthenticationHelpResponse);
   rpc OnAuthenticationSucceeded (OnAuthenticationSucceededRequest) returns (OnAuthenticationSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptAuthenticationResultService {
   rpc GetAuthenticationType (GetAuthenticationTypeRequest) returns (GetAuthenticationTypeResponse);
   rpc GetCryptoObject (GetCryptoObjectRequest) returns (GetCryptoObjectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptBuilderService {
@@ -382,6 +398,7 @@ service PromptBuilderService {
   rpc SetNegativeButton (SetNegativeButtonRequest) returns (SetNegativeButtonResponse);
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptCryptoObjectService {
@@ -391,4 +408,5 @@ service PromptCryptoObjectService {
   rpc GetOperationHandle (GetOperationHandleRequest) returns (GetOperationHandleResponse);
   rpc GetPresentationSession (GetPresentationSessionRequest) returns (GetPresentationSessionResponse);
   rpc GetSignature (GetSignatureRequest) returns (GetSignatureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

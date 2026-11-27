@@ -17,6 +17,22 @@ var rtpAudioCodecCmd = &cobra.Command{
 	Short: "AudioCodecService operations",
 }
 
+var rtpAudioCodecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioCodecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rtpAudioCodecGetCodecCmd = &cobra.Command{
 	Use:   "get-codec",
 	Short: "GetCodec RPC",
@@ -176,6 +192,25 @@ var rtpAudioGroupSetModeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rtpAudioGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioGroupServiceClient(grpcConn)
+		req := &pb.AudioGroupToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -349,6 +384,25 @@ var rtpAudioStreamSetDtmfTypeCmd = &cobra.Command{
 	},
 }
 
+var rtpAudioStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioStreamServiceClient(grpcConn)
+		req := &pb.AudioStreamToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rtpStreamCmd = &cobra.Command{
 	Use:   "stream",
 	Short: "StreamService operations",
@@ -507,7 +561,24 @@ var rtpStreamSetModeCmd = &cobra.Command{
 	},
 }
 
+var rtpStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	rtpAudioCodecCmd.AddCommand(rtpAudioCodecToStringCmd)
 	rtpAudioCodecGetCodecCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rtpAudioCodecGetCodecCmd.Flags().String("arg1", "", "arg1 (string)")
 	rtpAudioCodecGetCodecCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -528,6 +599,8 @@ func init() {
 	rtpAudioGroupSetModeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	rtpAudioGroupSetModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rtpAudioGroupCmd.AddCommand(rtpAudioGroupSetModeCmd)
+	rtpAudioGroupToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	rtpAudioGroupCmd.AddCommand(rtpAudioGroupToStringCmd)
 	rtpCmd.AddCommand(rtpAudioGroupCmd)
 	rtpAudioStreamNewAudioStreamCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rtpAudioStreamCmd.AddCommand(rtpAudioStreamNewAudioStreamCmd)
@@ -548,6 +621,8 @@ func init() {
 	rtpAudioStreamSetDtmfTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	rtpAudioStreamSetDtmfTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rtpAudioStreamCmd.AddCommand(rtpAudioStreamSetDtmfTypeCmd)
+	rtpAudioStreamToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	rtpAudioStreamCmd.AddCommand(rtpAudioStreamToStringCmd)
 	rtpCmd.AddCommand(rtpAudioStreamCmd)
 	rtpStreamAssociateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rtpStreamAssociateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -561,6 +636,7 @@ func init() {
 	rtpStreamCmd.AddCommand(rtpStreamReleaseCmd)
 	rtpStreamSetModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rtpStreamCmd.AddCommand(rtpStreamSetModeCmd)
+	rtpStreamCmd.AddCommand(rtpStreamToStringCmd)
 	rtpCmd.AddCommand(rtpStreamCmd)
 	rootCmd.AddCommand(rtpCmd)
 }

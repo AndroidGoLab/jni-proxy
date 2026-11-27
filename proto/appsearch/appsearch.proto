@@ -6,6 +6,13 @@ package appsearch;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/appsearch";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetDatabaseNameRequest {
 }
 
@@ -38,12 +45,20 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message CommitBlobResponseToStringRequest {
+  int64 handle = 1;
+}
+
 message NewRemoveBlobResponseRequest {
   int64 arg0 = 1;
 }
 
 message NewRemoveBlobResponseResponse {
   int64 result = 1;
+}
+
+message RemoveBlobResponseToStringRequest {
+  int64 handle = 1;
 }
 
 message SearchSuggestionResultDescribeContentsRequest {
@@ -266,13 +281,6 @@ message GetStartResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message IsSuccessRequest {
 }
 
@@ -482,6 +490,10 @@ message GetSha256CertificateResponse {
 }
 
 message PackageIdentifierHashCodeRequest {
+  int64 handle = 1;
+}
+
+message PackageIdentifierToStringRequest {
   int64 handle = 1;
 }
 
@@ -1415,6 +1427,10 @@ message EmbeddingVectorHashCodeRequest {
   int64 handle = 1;
 }
 
+message EmbeddingVectorToStringRequest {
+  int64 handle = 1;
+}
+
 message GetSchemaResponseDescribeContentsRequest {
 }
 
@@ -1482,6 +1498,10 @@ message OpenBlobForWriteResponseCloseRequest {
   int64 handle = 1;
 }
 
+message OpenBlobForWriteResponseToStringRequest {
+  int64 handle = 1;
+}
+
 message NewOpenBlobForReadResponseRequest {
   int64 arg0 = 1;
 }
@@ -1491,6 +1511,10 @@ message NewOpenBlobForReadResponseResponse {
 }
 
 message OpenBlobForReadResponseCloseRequest {
+  int64 handle = 1;
+}
+
+message OpenBlobForReadResponseToStringRequest {
   int64 handle = 1;
 }
 
@@ -2107,20 +2131,27 @@ message CreateWithSha256Response {
   int64 result = 1;
 }
 
+service AppSearchManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service AppSearchManagerSearchContextService {
   rpc GetDatabaseName (GetDatabaseNameRequest) returns (GetDatabaseNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CommitBlobResponseService {
   rpc NewCommitBlobResponse (NewCommitBlobResponseRequest) returns (NewCommitBlobResponseResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CommitBlobResponseToStringRequest) returns (ToStringResponse);
 }
 
 service RemoveBlobResponseService {
   rpc NewRemoveBlobResponse (NewRemoveBlobResponseRequest) returns (NewRemoveBlobResponseResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (RemoveBlobResponseToStringRequest) returns (ToStringResponse);
 }
 
 service SearchSuggestionResultService {
@@ -2129,11 +2160,13 @@ service SearchSuggestionResultService {
   rpc GetSuggestedResult (GetSuggestedResultRequest) returns (GetSuggestedResultResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (SearchSuggestionResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchSuggestionResultBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetSuggestedResult (SetSuggestedResultRequest) returns (SetSuggestedResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchResultService {
@@ -2146,6 +2179,7 @@ service SearchResultService {
   rpc GetPackageName (GetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetRankingSignal (GetRankingSignalRequest) returns (GetRankingSignalResponse);
   rpc WriteToParcel (SearchResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchResultBuilderService {
@@ -2155,6 +2189,7 @@ service SearchResultBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetGenericDocument (SetGenericDocumentRequest) returns (SetGenericDocumentResponse);
   rpc SetRankingSignal (SetRankingSignalRequest) returns (SetRankingSignalResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchResultMatchInfoService {
@@ -2169,6 +2204,7 @@ service SearchResultMatchInfoService {
   rpc GetSubmatch (GetSubmatchRequest) returns (GetSubmatchResponse);
   rpc GetSubmatchRange (GetSubmatchRangeRequest) returns (GetSubmatchRangeResponse);
   rpc WriteToParcel (SearchResultMatchInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchResultMatchRangeService {
@@ -2184,16 +2220,22 @@ service AppSearchBatchResultService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service AppSearchBatchResultBuilderService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service RemoveByDocumentIdRequestService {
   rpc DescribeContents (RemoveByDocumentIdRequestDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetIds (GetIdsRequest) returns (GetIdsResponse);
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
   rpc WriteToParcel (RemoveByDocumentIdRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoveByDocumentIdRequestBuilderService {
   rpc AddIds (AddIdsRequest) returns (AddIdsResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SchemaVisibilityConfigService {
@@ -2204,6 +2246,7 @@ service SchemaVisibilityConfigService {
   rpc GetRequiredPermissions (GetRequiredPermissionsRequest) returns (GetRequiredPermissionsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (SchemaVisibilityConfigWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SchemaVisibilityConfigBuilderService {
@@ -2212,6 +2255,7 @@ service SchemaVisibilityConfigBuilderService {
   rpc ClearAllowedPackages (ClearAllowedPackagesRequest) returns (ClearAllowedPackagesResponse);
   rpc ClearRequiredPermissions (ClearRequiredPermissionsRequest) returns (ClearRequiredPermissionsResponse);
   rpc SetPubliclyVisibleTargetPackage (SetPubliclyVisibleTargetPackageRequest) returns (SetPubliclyVisibleTargetPackageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetByDocumentIdRequestService {
@@ -2219,11 +2263,13 @@ service GetByDocumentIdRequestService {
   rpc GetIds (GetIdsRequest) returns (GetIdsResponse);
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
   rpc WriteToParcel (GetByDocumentIdRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetByDocumentIdRequestBuilderService {
   rpc AddIds (AddIdsRequest) returns (AddIdsResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchResultService {
@@ -2242,21 +2288,25 @@ service ReportSystemUsageRequestService {
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
   rpc GetPackageName (GetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetUsageTimestampMillis (GetUsageTimestampMillisRequest) returns (GetUsageTimestampMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReportSystemUsageRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetUsageTimestampMillis (SetUsageTimestampMillisRequest) returns (SetUsageTimestampMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchResultsService {
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MigratorService {
   rpc OnDowngrade (OnDowngradeRequest) returns (OnDowngradeResponse);
   rpc OnUpgrade (OnUpgradeRequest) returns (OnUpgradeResponse);
   rpc ShouldMigrate (ShouldMigrateRequest) returns (ShouldMigrateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PackageIdentifierService {
@@ -2265,6 +2315,7 @@ service PackageIdentifierService {
   rpc GetPackageName (PackageIdentifierGetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetSha256Certificate (GetSha256CertificateRequest) returns (GetSha256CertificateResponse);
   rpc HashCode (PackageIdentifierHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (PackageIdentifierToStringRequest) returns (ToStringResponse);
 }
 
 service ReportUsageRequestService {
@@ -2273,22 +2324,26 @@ service ReportUsageRequestService {
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
   rpc GetUsageTimestampMillis (GetUsageTimestampMillisRequest) returns (GetUsageTimestampMillisResponse);
   rpc WriteToParcel (ReportUsageRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReportUsageRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetUsageTimestampMillis (SetUsageTimestampMillisRequest) returns (SetUsageTimestampMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PutDocumentsRequestService {
   rpc GetGenericDocuments (GetGenericDocumentsRequest) returns (GetGenericDocumentsResponse);
   rpc GetTakenActionGenericDocuments (GetTakenActionGenericDocumentsRequest) returns (GetTakenActionGenericDocumentsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PutDocumentsRequestBuilderService {
   rpc AddGenericDocuments (AddGenericDocumentsRequest) returns (AddGenericDocumentsResponse);
   rpc AddTakenActionGenericDocuments (AddTakenActionGenericDocumentsRequest) returns (AddTakenActionGenericDocumentsResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetSchemaRequestService {
@@ -2298,6 +2353,7 @@ service SetSchemaRequestService {
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsForceOverride (IsForceOverrideRequest) returns (IsForceOverrideResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetSchemaRequestBuilderService {
@@ -2314,6 +2370,11 @@ service SetSchemaRequestBuilderService {
   rpc SetSchemaTypeDisplayedBySystem (SetSchemaTypeDisplayedBySystemRequest) returns (SetSchemaTypeDisplayedBySystemResponse);
   rpc SetSchemaTypeVisibilityForPackage (SetSchemaTypeVisibilityForPackageRequest) returns (SetSchemaTypeVisibilityForPackageResponse);
   rpc SetVersion (SetVersionRequest) returns (SetVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service BatchResultCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetSchemaResponseService {
@@ -2323,6 +2384,7 @@ service SetSchemaResponseService {
   rpc GetMigratedTypes (GetMigratedTypesRequest) returns (GetMigratedTypesResponse);
   rpc GetMigrationFailures (GetMigrationFailuresRequest) returns (GetMigrationFailuresResponse);
   rpc WriteToParcel (SetSchemaResponseWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetSchemaResponseBuilderService {
@@ -2331,6 +2393,7 @@ service SetSchemaResponseBuilderService {
   rpc AddMigratedType (AddMigratedTypeRequest) returns (AddMigratedTypeResponse);
   rpc AddMigrationFailure (AddMigrationFailureRequest) returns (AddMigrationFailureResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetSchemaResponseMigrationFailureService {
@@ -2345,6 +2408,7 @@ service SetSchemaResponseMigrationFailureService {
 
 service SetBlobVisibilityRequestService {
   rpc GetNamespacesNotDisplayedBySystem (GetNamespacesNotDisplayedBySystemRequest) returns (GetNamespacesNotDisplayedBySystemResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetBlobVisibilityRequestBuilderService {
@@ -2352,6 +2416,7 @@ service SetBlobVisibilityRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ClearNamespaceVisibleToConfigs (ClearNamespaceVisibleToConfigsRequest) returns (ClearNamespaceVisibleToConfigsResponse);
   rpc SetNamespaceDisplayedBySystem (SetNamespaceDisplayedBySystemRequest) returns (SetNamespaceDisplayedBySystemResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GlobalSearchSessionService {
@@ -2359,6 +2424,7 @@ service GlobalSearchSessionService {
   rpc RegisterObserverCallback (RegisterObserverCallbackRequest) returns (RegisterObserverCallbackResponse);
   rpc Search (SearchRequest) returns (SearchResponse);
   rpc UnregisterObserverCallback (UnregisterObserverCallbackRequest) returns (UnregisterObserverCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StorageInfoService {
@@ -2369,6 +2435,7 @@ service StorageInfoService {
   rpc GetBlobsSizeBytes (GetBlobsSizeBytesRequest) returns (GetBlobsSizeBytesResponse);
   rpc GetSizeBytes (GetSizeBytesRequest) returns (GetSizeBytesResponse);
   rpc WriteToParcel (StorageInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StorageInfoBuilderService {
@@ -2378,6 +2445,7 @@ service StorageInfoBuilderService {
   rpc SetBlobsCount (SetBlobsCountRequest) returns (SetBlobsCountResponse);
   rpc SetBlobsSizeBytes (SetBlobsSizeBytesRequest) returns (SetBlobsSizeBytesResponse);
   rpc SetSizeBytes (SetSizeBytesRequest) returns (SetSizeBytesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GenericDocumentService {
@@ -2428,6 +2496,7 @@ service GenericDocumentBuilderService {
   rpc SetSchemaType (SetSchemaTypeRequest) returns (SetSchemaTypeResponse);
   rpc SetScore (SetScoreRequest) returns (SetScoreResponse);
   rpc SetTtlMillis (SetTtlMillisRequest) returns (SetTtlMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaService {
@@ -2441,8 +2510,13 @@ service AppSearchSchemaService {
   rpc WriteToParcel (AppSearchSchemaWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service AppSearchSchemaBlobHandlePropertyConfigService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service AppSearchSchemaBooleanPropertyConfigService {
   rpc IsScoringEnabled (IsScoringEnabledRequest) returns (IsScoringEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaBuilderService {
@@ -2452,26 +2526,35 @@ service AppSearchSchemaBuilderService {
   rpc ClearParentTypes (ClearParentTypesRequest) returns (ClearParentTypesResponse);
   rpc ClearProperties (ClearPropertiesRequest) returns (ClearPropertiesResponse);
   rpc SetSchemaType (SetSchemaTypeRequest) returns (SetSchemaTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AppSearchSchemaBytesPropertyConfigService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaDocumentPropertyConfigService {
   rpc GetIndexableNestedProperties (GetIndexableNestedPropertiesRequest) returns (GetIndexableNestedPropertiesResponse);
   rpc GetSchemaType (GetSchemaTypeRequest) returns (GetSchemaTypeResponse);
   rpc ShouldIndexNestedProperties (ShouldIndexNestedPropertiesRequest) returns (ShouldIndexNestedPropertiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaDoublePropertyConfigService {
   rpc IsScoringEnabled (IsScoringEnabledRequest) returns (IsScoringEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaEmbeddingPropertyConfigService {
   rpc GetIndexingType (GetIndexingTypeRequest) returns (GetIndexingTypeResponse);
   rpc GetQuantizationType (GetQuantizationTypeRequest) returns (GetQuantizationTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaLongPropertyConfigService {
   rpc GetIndexingType (GetIndexingTypeRequest) returns (GetIndexingTypeResponse);
   rpc IsScoringEnabled (IsScoringEnabledRequest) returns (IsScoringEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSchemaPropertyConfigService {
@@ -2486,6 +2569,7 @@ service AppSearchSchemaStringPropertyConfigService {
   rpc GetIndexingType (GetIndexingTypeRequest) returns (GetIndexingTypeResponse);
   rpc GetJoinableValueType (GetJoinableValueTypeRequest) returns (GetJoinableValueTypeResponse);
   rpc GetTokenizerType (GetTokenizerTypeRequest) returns (GetTokenizerTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinSpecService {
@@ -2496,6 +2580,7 @@ service JoinSpecService {
   rpc GetNestedQuery (GetNestedQueryRequest) returns (GetNestedQueryResponse);
   rpc GetNestedSearchSpec (GetNestedSearchSpecRequest) returns (GetNestedSearchSpecResponse);
   rpc WriteToParcel (JoinSpecWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinSpecBuilderService {
@@ -2504,6 +2589,7 @@ service JoinSpecBuilderService {
   rpc SetChildPropertyExpression (SetChildPropertyExpressionRequest) returns (SetChildPropertyExpressionResponse);
   rpc SetMaxJoinedResultCount (SetMaxJoinedResultCountRequest) returns (SetMaxJoinedResultCountResponse);
   rpc SetNestedSearch (SetNestedSearchRequest) returns (SetNestedSearchResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EmbeddingVectorService {
@@ -2514,6 +2600,7 @@ service EmbeddingVectorService {
   rpc GetValues (GetValuesRequest) returns (GetValuesResponse);
   rpc HashCode (EmbeddingVectorHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (EmbeddingVectorToStringRequest) returns (ToStringResponse);
 }
 
 service GetSchemaResponseService {
@@ -2522,6 +2609,7 @@ service GetSchemaResponseService {
   rpc GetSchemas (GetSchemasRequest) returns (GetSchemasResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (GetSchemaResponseWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetSchemaResponseBuilderService {
@@ -2536,6 +2624,7 @@ service GetSchemaResponseBuilderService {
   rpc ClearSchemas (ClearSchemasRequest) returns (ClearSchemasResponse);
   rpc SetPubliclyVisibleSchema (SetPubliclyVisibleSchemaRequest) returns (SetPubliclyVisibleSchemaResponse);
   rpc SetVersion (SetVersionRequest) returns (SetVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OpenBlobForWriteResponseService {
@@ -2543,10 +2632,12 @@ service OpenBlobForWriteResponseService {
   rpc Close (OpenBlobForWriteResponseCloseRequest) returns (CloseResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (OpenBlobForWriteResponseToStringRequest) returns (ToStringResponse);
 }
 
 service EnterpriseGlobalSearchSessionService {
   rpc Search (SearchRequest) returns (SearchResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OpenBlobForReadResponseService {
@@ -2554,6 +2645,7 @@ service OpenBlobForReadResponseService {
   rpc Close (OpenBlobForReadResponseCloseRequest) returns (CloseResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (OpenBlobForReadResponseToStringRequest) returns (ToStringResponse);
 }
 
 service SearchSpecService {
@@ -2585,6 +2677,7 @@ service SearchSpecService {
   rpc IsScorablePropertyRankingEnabled (IsScorablePropertyRankingEnabledRequest) returns (IsScorablePropertyRankingEnabledResponse);
   rpc IsVerbatimSearchEnabled (IsVerbatimSearchEnabledRequest) returns (IsVerbatimSearchEnabledResponse);
   rpc WriteToParcel (SearchSpecWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchSpecBuilderService {
@@ -2627,11 +2720,13 @@ service SearchSpecBuilderService {
   rpc SetSnippetCountPerProperty (SetSnippetCountPerPropertyRequest) returns (SetSnippetCountPerPropertyResponse);
   rpc SetTermMatch (SetTermMatchRequest) returns (SetTermMatchResponse);
   rpc SetVerbatimSearchEnabled (SetVerbatimSearchEnabledRequest) returns (SetVerbatimSearchEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Search (SearchRequest) returns (SearchResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PropertyPathService {
@@ -2662,6 +2757,7 @@ service SearchSuggestionSpecService {
   rpc GetRankingStrategy (GetRankingStrategyRequest) returns (GetRankingStrategyResponse);
   rpc GetSearchStringParameters (GetSearchStringParametersRequest) returns (GetSearchStringParametersResponse);
   rpc WriteToParcel (SearchSuggestionSpecWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchSuggestionSpecBuilderService {
@@ -2671,6 +2767,7 @@ service SearchSuggestionSpecBuilderService {
   rpc AddSearchStringParameters (AddSearchStringParametersRequest) returns (AddSearchStringParametersResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRankingStrategy (SetRankingStrategyRequest) returns (SetRankingStrategyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppSearchBlobHandleService {

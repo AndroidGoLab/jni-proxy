@@ -41,3 +41,12 @@ func (c *ReceiverClient) OnRequestPermission(ctx context.Context, arg0 int64, ar
 	})
 	return err
 }
+
+// ToString calls the ToString RPC.
+func (c *ReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

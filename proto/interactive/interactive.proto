@@ -64,6 +64,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewTvInteractiveAppViewRequest {
   int64 arg0 = 1;
 }
@@ -444,6 +452,9 @@ message TvInteractiveAppViewOnUnhandledInputEventListenerOnUnhandledInputEventRe
   int64 arg0 = 1;
 }
 
+message TvInteractiveAppViewOnUnhandledInputEventListenerToStringRequest {
+}
+
 message OnBiInteractiveAppCreatedRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -659,6 +670,9 @@ message OnTimeShiftCommandRequestRequest {
 message OnTimeShiftCommandRequestResponse {
 }
 
+message TvInteractiveAppViewTvInteractiveAppCallbackToStringRequest {
+}
+
 message GetAppLinkInfoListRequest {
 }
 
@@ -712,6 +726,9 @@ message UnregisterCallbackRequest {
 message UnregisterCallbackResponse {
 }
 
+message TvInteractiveAppManagerToStringRequest {
+}
+
 message OnInteractiveAppServiceAddedRequest {
   string arg0 = 1;
 }
@@ -741,6 +758,9 @@ message OnTvInteractiveAppServiceStateChangedRequest {
 }
 
 message OnTvInteractiveAppServiceStateChangedResponse {
+}
+
+message TvInteractiveAppManagerTvInteractiveAppCallbackToStringRequest {
 }
 
 message NotifyStateChangedRequest {
@@ -788,6 +808,9 @@ message OnUnregisterAppLinkInfoRequest {
 }
 
 message OnUnregisterAppLinkInfoResponse {
+}
+
+message TvInteractiveAppServiceToStringRequest {
 }
 
 message IsMediaViewEnabledRequest {
@@ -1422,6 +1445,9 @@ message SetVideoBoundsRequest {
 message SetVideoBoundsResponse {
 }
 
+message TvInteractiveAppServiceSessionToStringRequest {
+}
+
 message NewAppLinkInfoRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -1448,14 +1474,6 @@ message GetUriResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 service TvInteractiveAppServiceInfoService {
   rpc NewTvInteractiveAppServiceInfo (NewTvInteractiveAppServiceInfoRequest) returns (NewTvInteractiveAppServiceInfoResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -1464,6 +1482,7 @@ service TvInteractiveAppServiceInfoService {
   rpc GetServiceInfo (GetServiceInfoRequest) returns (GetServiceInfoResponse);
   rpc GetSupportedTypes (GetSupportedTypesRequest) returns (GetSupportedTypesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppViewService {
@@ -1512,10 +1531,12 @@ service TvInteractiveAppViewService {
   rpc SetZOrderOnTop (SetZOrderOnTopRequest) returns (SetZOrderOnTopResponse);
   rpc StartInteractiveApp (StartInteractiveAppRequest) returns (StartInteractiveAppResponse);
   rpc StopInteractiveApp (StopInteractiveAppRequest) returns (StopInteractiveAppResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppViewOnUnhandledInputEventListenerService {
   rpc OnUnhandledInputEvent (TvInteractiveAppViewOnUnhandledInputEventListenerOnUnhandledInputEventRequest) returns (OnUnhandledInputEventResponse);
+  rpc ToString (TvInteractiveAppViewOnUnhandledInputEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppViewTvInteractiveAppCallbackService {
@@ -1544,6 +1565,7 @@ service TvInteractiveAppViewTvInteractiveAppCallbackService {
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
   rpc OnTeletextAppStateChanged (OnTeletextAppStateChangedRequest) returns (OnTeletextAppStateChangedResponse);
   rpc OnTimeShiftCommandRequest (OnTimeShiftCommandRequestRequest) returns (OnTimeShiftCommandRequestResponse);
+  rpc ToString (TvInteractiveAppViewTvInteractiveAppCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppManagerService {
@@ -1554,6 +1576,7 @@ service TvInteractiveAppManagerService {
   rpc SendAppLinkCommand (SendAppLinkCommandRequest) returns (SendAppLinkCommandResponse);
   rpc UnregisterAppLinkInfo (UnregisterAppLinkInfoRequest) returns (UnregisterAppLinkInfoResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (TvInteractiveAppManagerToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppManagerTvInteractiveAppCallbackService {
@@ -1561,6 +1584,7 @@ service TvInteractiveAppManagerTvInteractiveAppCallbackService {
   rpc OnInteractiveAppServiceRemoved (OnInteractiveAppServiceRemovedRequest) returns (OnInteractiveAppServiceRemovedResponse);
   rpc OnInteractiveAppServiceUpdated (OnInteractiveAppServiceUpdatedRequest) returns (OnInteractiveAppServiceUpdatedResponse);
   rpc OnTvInteractiveAppServiceStateChanged (OnTvInteractiveAppServiceStateChangedRequest) returns (OnTvInteractiveAppServiceStateChangedResponse);
+  rpc ToString (TvInteractiveAppManagerTvInteractiveAppCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppServiceService {
@@ -1570,6 +1594,7 @@ service TvInteractiveAppServiceService {
   rpc OnCreateSession (OnCreateSessionRequest) returns (OnCreateSessionResponse);
   rpc OnRegisterAppLinkInfo (OnRegisterAppLinkInfoRequest) returns (OnRegisterAppLinkInfoResponse);
   rpc OnUnregisterAppLinkInfo (OnUnregisterAppLinkInfoRequest) returns (OnUnregisterAppLinkInfoResponse);
+  rpc ToString (TvInteractiveAppServiceToStringRequest) returns (ToStringResponse);
 }
 
 service TvInteractiveAppServiceSessionService {
@@ -1657,6 +1682,7 @@ service TvInteractiveAppServiceSessionService {
   rpc SetMediaViewEnabled (SetMediaViewEnabledRequest) returns (SetMediaViewEnabledResponse);
   rpc SetTvRecordingInfo (SetTvRecordingInfoRequest) returns (SetTvRecordingInfoResponse);
   rpc SetVideoBounds (SetVideoBoundsRequest) returns (SetVideoBoundsResponse);
+  rpc ToString (TvInteractiveAppServiceSessionToStringRequest) returns (ToStringResponse);
 }
 
 service AppLinkInfoService {

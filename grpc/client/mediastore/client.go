@@ -21,6 +21,17 @@ func NewMediaStoreClient(cc grpc.ClientConnInterface) *MediaStoreClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaStoreClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CanManageMedia calls the CanManageMedia RPC.
 func (c *MediaStoreClient) CanManageMedia(ctx context.Context, handle int64, arg0 int64) (bool, error) {
 	resp, err := c.svc.CanManageMedia(ctx, &pb.CanManageMediaRequest{
@@ -326,11 +337,41 @@ func NewMediaStoreAudioClient(cc grpc.ClientConnInterface) *MediaStoreAudioClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaStoreAudioClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreAudioToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyFor calls the KeyFor RPC.
 func (c *MediaStoreAudioClient) KeyFor(ctx context.Context, arg0 string) (string, error) {
 	resp, err := c.svc.KeyFor(ctx, &pb.KeyForRequest{
 		Arg0: arg0,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaStoreDownloadColumnsClient wraps the gRPC MediaStoreDownloadColumnsService client.
+type MediaStoreDownloadColumnsClient struct {
+	svc pb.MediaStoreDownloadColumnsServiceClient
+}
+
+// NewMediaStoreDownloadColumnsClient creates a new MediaStoreDownloadColumns client.
+func NewMediaStoreDownloadColumnsClient(cc grpc.ClientConnInterface) *MediaStoreDownloadColumnsClient {
+	return &MediaStoreDownloadColumnsClient{
+		svc: pb.NewMediaStoreDownloadColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStoreDownloadColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreDownloadColumnsToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -347,6 +388,15 @@ func NewMediaStoreDownloadsClient(cc grpc.ClientConnInterface) *MediaStoreDownlo
 	return &MediaStoreDownloadsClient{
 		svc: pb.NewMediaStoreDownloadsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStoreDownloadsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreDownloadsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetContentUri1 calls the GetContentUri1 RPC.
@@ -384,6 +434,15 @@ func NewMediaStoreFilesClient(cc grpc.ClientConnInterface) *MediaStoreFilesClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaStoreFilesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreFilesToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetContentUri1 calls the GetContentUri1 RPC.
 func (c *MediaStoreFilesClient) GetContentUri1(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.GetContentUri1(ctx, &pb.GetContentUri1Request{
@@ -407,6 +466,69 @@ func (c *MediaStoreFilesClient) GetContentUri2_1(ctx context.Context, arg0 strin
 	return resp.GetResult(), nil
 }
 
+// MediaStoreImagesClient wraps the gRPC MediaStoreImagesService client.
+type MediaStoreImagesClient struct {
+	svc pb.MediaStoreImagesServiceClient
+}
+
+// NewMediaStoreImagesClient creates a new MediaStoreImages client.
+func NewMediaStoreImagesClient(cc grpc.ClientConnInterface) *MediaStoreImagesClient {
+	return &MediaStoreImagesClient{
+		svc: pb.NewMediaStoreImagesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStoreImagesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreImagesToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaStoreMediaColumnsClient wraps the gRPC MediaStoreMediaColumnsService client.
+type MediaStoreMediaColumnsClient struct {
+	svc pb.MediaStoreMediaColumnsServiceClient
+}
+
+// NewMediaStoreMediaColumnsClient creates a new MediaStoreMediaColumns client.
+func NewMediaStoreMediaColumnsClient(cc grpc.ClientConnInterface) *MediaStoreMediaColumnsClient {
+	return &MediaStoreMediaColumnsClient{
+		svc: pb.NewMediaStoreMediaColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStoreMediaColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreMediaColumnsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaStorePickerMediaColumnsClient wraps the gRPC MediaStorePickerMediaColumnsService client.
+type MediaStorePickerMediaColumnsClient struct {
+	svc pb.MediaStorePickerMediaColumnsServiceClient
+}
+
+// NewMediaStorePickerMediaColumnsClient creates a new MediaStorePickerMediaColumns client.
+func NewMediaStorePickerMediaColumnsClient(cc grpc.ClientConnInterface) *MediaStorePickerMediaColumnsClient {
+	return &MediaStorePickerMediaColumnsClient{
+		svc: pb.NewMediaStorePickerMediaColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStorePickerMediaColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStorePickerMediaColumnsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaStoreVideoClient wraps the gRPC MediaStoreVideoService client.
 type MediaStoreVideoClient struct {
 	svc pb.MediaStoreVideoServiceClient
@@ -417,6 +539,15 @@ func NewMediaStoreVideoClient(cc grpc.ClientConnInterface) *MediaStoreVideoClien
 	return &MediaStoreVideoClient{
 		svc: pb.NewMediaStoreVideoServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStoreVideoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaStoreVideoToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Query calls the Query RPC.

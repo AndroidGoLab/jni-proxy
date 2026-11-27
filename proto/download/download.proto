@@ -84,6 +84,13 @@ message RemoveResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetMaxBytesOverMobileRequest {
   int64 arg0 = 1;
 }
@@ -255,6 +262,7 @@ service ManagerService {
   rpc OpenDownloadedFile (OpenDownloadedFileRequest) returns (OpenDownloadedFileResponse);
   rpc Query (QueryRequest) returns (QueryResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaxBytesOverMobile (GetMaxBytesOverMobileRequest) returns (GetMaxBytesOverMobileResponse);
   rpc GetRecommendedMaxBytesOverMobile (GetRecommendedMaxBytesOverMobileRequest) returns (GetRecommendedMaxBytesOverMobileResponse);
 }
@@ -262,6 +270,7 @@ service ManagerService {
 service ManagerQueryService {
   rpc SetFilterById (SetFilterByIdRequest) returns (SetFilterByIdResponse);
   rpc SetFilterByStatus (SetFilterByStatusRequest) returns (SetFilterByStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerRequestService {
@@ -281,4 +290,5 @@ service ManagerRequestService {
   rpc SetShowRunningNotification (SetShowRunningNotificationRequest) returns (SetShowRunningNotificationResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
   rpc SetVisibleInDownloadsUi (SetVisibleInDownloadsUiRequest) returns (SetVisibleInDownloadsUiResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

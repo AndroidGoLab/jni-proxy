@@ -433,6 +433,7 @@ service DeviceService {
 service DeviceBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetUuid (SetUuidRequest) returns (SetUuidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigService {
@@ -453,6 +454,7 @@ service SessionConfigBuilderService {
   rpc SetDataNotificationConfig (SetDataNotificationConfigRequest) returns (SetDataNotificationConfigResponse);
   rpc SetRangingMeasurementsLimit (SetRangingMeasurementsLimitRequest) returns (SetRangingMeasurementsLimitResponse);
   rpc SetSensorFusionParams (SetSensorFusionParamsRequest) returns (SetSensorFusionParamsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PreferenceService {
@@ -467,6 +469,7 @@ service PreferenceService {
 service PreferenceBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetSessionConfig (SetSessionConfigRequest) returns (SetSessionConfigResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorFusionParamsService {
@@ -481,6 +484,7 @@ service SensorFusionParamsService {
 service SensorFusionParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetSensorFusionEnabled (SetSensorFusionEnabledRequest) returns (SetSensorFusionEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionService {
@@ -500,6 +504,7 @@ service SessionCallbackService {
   rpc OnResults (OnResultsRequest) returns (OnResultsResponse);
   rpc OnStarted (OnStartedRequest) returns (OnStartedResponse);
   rpc OnStopped (OnStoppedRequest) returns (OnStoppedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilitiesService {
@@ -534,16 +539,19 @@ service DataService {
   rpc GetTimestampMillis (GetTimestampMillisRequest) returns (GetTimestampMillisResponse);
   rpc HasRssi (HasRssiRequest) returns (HasRssiResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
   rpc CreateRangingSession (CreateRangingSessionRequest) returns (CreateRangingSessionResponse);
   rpc RegisterCapabilitiesCallback (RegisterCapabilitiesCallbackRequest) returns (RegisterCapabilitiesCallbackResponse);
   rpc UnregisterCapabilitiesCallback (UnregisterCapabilitiesCallbackRequest) returns (UnregisterCapabilitiesCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerRangingCapabilitiesCallbackService {
   rpc OnRangingCapabilities (OnRangingCapabilitiesRequest) returns (OnRangingCapabilitiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataNotificationConfigService {
@@ -562,4 +570,5 @@ service DataNotificationConfigBuilderService {
   rpc SetNotificationConfigType (SetNotificationConfigTypeRequest) returns (SetNotificationConfigTypeResponse);
   rpc SetProximityFarCm (SetProximityFarCmRequest) returns (SetProximityFarCmResponse);
   rpc SetProximityNearCm (SetProximityNearCmRequest) returns (SetProximityNearCmResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

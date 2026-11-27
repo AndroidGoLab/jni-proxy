@@ -254,6 +254,22 @@ var credentialsGetCredentialRequestBuilderSetOriginCmd = &cobra.Command{
 	},
 }
 
+var credentialsGetCredentialRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetCredentialRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsClearCredentialStateExceptionCmd = &cobra.Command{
 	Use:   "clear-credential-state-exception",
 	Short: "ClearCredentialStateExceptionService operations",
@@ -290,6 +306,25 @@ var credentialsClearCredentialStateExceptionGetTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsClearCredentialStateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClearCredentialStateExceptionServiceClient(grpcConn)
+		req := &pb.ClearCredentialStateExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -483,6 +518,25 @@ var credentialsUnregisterCredentialDescriptionRequestWriteToParcelCmd = &cobra.C
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsUnregisterCredentialDescriptionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnregisterCredentialDescriptionRequestServiceClient(grpcConn)
+		req := &pb.UnregisterCredentialDescriptionRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -805,6 +859,22 @@ var credentialsCredentialManagerUnregisterCredentialDescriptionCmd = &cobra.Comm
 	},
 }
 
+var credentialsCredentialManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsRegisterCredentialDescriptionRequestCmd = &cobra.Command{
 	Use:   "register-credential-description-request",
 	Short: "RegisterCredentialDescriptionRequestService operations",
@@ -885,6 +955,25 @@ var credentialsRegisterCredentialDescriptionRequestWriteToParcelCmd = &cobra.Com
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsRegisterCredentialDescriptionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegisterCredentialDescriptionRequestServiceClient(grpcConn)
+		req := &pb.RegisterCredentialDescriptionRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1188,6 +1277,22 @@ var credentialsCreateCredentialRequestBuilderSetOriginCmd = &cobra.Command{
 	},
 }
 
+var credentialsCreateCredentialRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCreateCredentialRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsCreateCredentialExceptionCmd = &cobra.Command{
 	Use:   "create-credential-exception",
 	Short: "CreateCredentialExceptionService operations",
@@ -1224,6 +1329,25 @@ var credentialsCreateCredentialExceptionGetTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsCreateCredentialExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCreateCredentialExceptionServiceClient(grpcConn)
+		req := &pb.CreateCredentialExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1403,6 +1527,25 @@ var credentialsCredentialDescriptionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsCredentialDescriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialDescriptionServiceClient(grpcConn)
+		req := &pb.CredentialDescriptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsCreateCredentialResponseCmd = &cobra.Command{
 	Use:   "create-credential-response",
 	Short: "CreateCredentialResponseService operations",
@@ -1552,6 +1695,25 @@ var credentialsGetCredentialExceptionGetTypeCmd = &cobra.Command{
 	},
 }
 
+var credentialsGetCredentialExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetCredentialExceptionServiceClient(grpcConn)
+		req := &pb.GetCredentialExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsPrepareGetCredentialResponseCmd = &cobra.Command{
 	Use:   "prepare-get-credential-response",
 	Short: "PrepareGetCredentialResponseService operations",
@@ -1617,6 +1779,43 @@ var credentialsPrepareGetCredentialResponseHasRemoteResultsCmd = &cobra.Command{
 		client := pb.NewPrepareGetCredentialResponseServiceClient(grpcConn)
 		req := &pb.HasRemoteResultsRequest{}
 		resp, err := client.HasRemoteResults(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsPrepareGetCredentialResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrepareGetCredentialResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsPrepareGetCredentialResponsePendingGetCredentialHandleCmd = &cobra.Command{
+	Use:   "prepare-get-credential-response-pending-get-credential-handle",
+	Short: "PrepareGetCredentialResponsePendingGetCredentialHandleService operations",
+}
+
+var credentialsPrepareGetCredentialResponsePendingGetCredentialHandleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrepareGetCredentialResponsePendingGetCredentialHandleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1822,6 +2021,22 @@ var credentialsCredentialOptionBuilderSetIsSystemProviderRequiredCmd = &cobra.Co
 	},
 }
 
+var credentialsCredentialOptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialOptionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginGetCredentialResponseCmd = &cobra.Command{
 	Use:   "begin-get-credential-response",
 	Short: "BeginGetCredentialResponseService operations",
@@ -1963,6 +2178,25 @@ var credentialsBeginGetCredentialResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsBeginGetCredentialResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginGetCredentialResponseServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginGetCredentialResponseBuilderCmd = &cobra.Command{
 	Use:   "begin-get-credential-response-builder",
 	Short: "BeginGetCredentialResponseBuilderService operations",
@@ -2053,6 +2287,22 @@ var credentialsBeginGetCredentialResponseBuilderSetRemoteCredentialEntryCmd = &c
 			req.Arg0 = v
 		}
 		resp, err := client.SetRemoteCredentialEntry(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsBeginGetCredentialResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginGetCredentialResponseBuilderServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2170,7 +2420,7 @@ var credentialsCallingAppInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCallingAppInfoServiceClient(grpcConn)
-		req := &pb.CallingAppInfoToStringRequest{}
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2287,6 +2537,25 @@ var credentialsActionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2422,6 +2691,25 @@ var credentialsCredentialEntryWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsCredentialEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialEntryServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginCreateCredentialResponseCmd = &cobra.Command{
 	Use:   "begin-create-credential-response",
 	Short: "BeginCreateCredentialResponseService operations",
@@ -2525,6 +2813,25 @@ var credentialsBeginCreateCredentialResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsBeginCreateCredentialResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginCreateCredentialResponseServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginCreateCredentialResponseBuilderCmd = &cobra.Command{
 	Use:   "begin-create-credential-response-builder",
 	Short: "BeginCreateCredentialResponseBuilderService operations",
@@ -2577,6 +2884,22 @@ var credentialsBeginCreateCredentialResponseBuilderSetRemoteCreateEntryCmd = &co
 			req.Arg0 = v
 		}
 		resp, err := client.SetRemoteCreateEntry(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsBeginCreateCredentialResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginCreateCredentialResponseBuilderServiceClient(grpcConn)
+		req := &pb.BeginCreateCredentialResponseBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2664,6 +2987,25 @@ var credentialsCreateEntryWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsCreateEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCreateEntryServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2799,6 +3141,25 @@ var credentialsBeginCreateCredentialRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsBeginCreateCredentialRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginCreateCredentialRequestServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsCredentialProviderServiceCmd = &cobra.Command{
 	Use:   "credential-provider-service",
 	Short: "CredentialProviderServiceService operations",
@@ -2832,6 +3193,22 @@ var credentialsCredentialProviderServiceOnCreateCmd = &cobra.Command{
 		client := pb.NewCredentialProviderServiceServiceClient(grpcConn)
 		req := &pb.OnCreateRequest{}
 		resp, err := client.OnCreate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsCredentialProviderServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialProviderServiceServiceClient(grpcConn)
+		req := &pb.CredentialProviderServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2926,6 +3303,25 @@ var credentialsRemoteEntryWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsRemoteEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteEntryServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginGetCredentialRequestCmd = &cobra.Command{
 	Use:   "begin-get-credential-request",
 	Short: "BeginGetCredentialRequestService operations",
@@ -3001,6 +3397,22 @@ var credentialsBeginGetCredentialRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var credentialsBeginGetCredentialRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginGetCredentialRequestServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var credentialsBeginGetCredentialRequestBuilderCmd = &cobra.Command{
 	Use:   "begin-get-credential-request-builder",
 	Short: "BeginGetCredentialRequestBuilderService operations",
@@ -3053,6 +3465,22 @@ var credentialsBeginGetCredentialRequestBuilderSetCallingAppInfoCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.SetCallingAppInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var credentialsBeginGetCredentialRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBeginGetCredentialRequestBuilderServiceClient(grpcConn)
+		req := &pb.BeginGetCredentialRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3173,7 +3601,7 @@ var credentialsBeginGetCredentialOptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewBeginGetCredentialOptionServiceClient(grpcConn)
-		req := &pb.CallingAppInfoToStringRequest{}
+		req := &pb.BeginGetCredentialResponseToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -3233,11 +3661,14 @@ func init() {
 	credentialsGetCredentialRequestBuilderCmd.AddCommand(credentialsGetCredentialRequestBuilderSetAlwaysSendAppInfoToProviderCmd)
 	credentialsGetCredentialRequestBuilderSetOriginCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsGetCredentialRequestBuilderCmd.AddCommand(credentialsGetCredentialRequestBuilderSetOriginCmd)
+	credentialsGetCredentialRequestBuilderCmd.AddCommand(credentialsGetCredentialRequestBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsGetCredentialRequestBuilderCmd)
 	credentialsClearCredentialStateExceptionNewClearCredentialStateExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsClearCredentialStateExceptionCmd.AddCommand(credentialsClearCredentialStateExceptionNewClearCredentialStateExceptionCmd)
 	credentialsClearCredentialStateExceptionGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	credentialsClearCredentialStateExceptionCmd.AddCommand(credentialsClearCredentialStateExceptionGetTypeCmd)
+	credentialsClearCredentialStateExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsClearCredentialStateExceptionCmd.AddCommand(credentialsClearCredentialStateExceptionToStringCmd)
 	credentialsCmd.AddCommand(credentialsClearCredentialStateExceptionCmd)
 	credentialsGetCredentialResponseNewGetCredentialResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsGetCredentialResponseCmd.AddCommand(credentialsGetCredentialResponseNewGetCredentialResponseCmd)
@@ -3262,6 +3693,8 @@ func init() {
 	credentialsUnregisterCredentialDescriptionRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsUnregisterCredentialDescriptionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsUnregisterCredentialDescriptionRequestCmd.AddCommand(credentialsUnregisterCredentialDescriptionRequestWriteToParcelCmd)
+	credentialsUnregisterCredentialDescriptionRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsUnregisterCredentialDescriptionRequestCmd.AddCommand(credentialsUnregisterCredentialDescriptionRequestToStringCmd)
 	credentialsCmd.AddCommand(credentialsUnregisterCredentialDescriptionRequestCmd)
 	credentialsClearCredentialStateRequestNewClearCredentialStateRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsClearCredentialStateRequestCmd.AddCommand(credentialsClearCredentialStateRequestNewClearCredentialStateRequestCmd)
@@ -3300,6 +3733,7 @@ func init() {
 	credentialsCredentialManagerCmd.AddCommand(credentialsCredentialManagerRegisterCredentialDescriptionCmd)
 	credentialsCredentialManagerUnregisterCredentialDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCredentialManagerCmd.AddCommand(credentialsCredentialManagerUnregisterCredentialDescriptionCmd)
+	credentialsCredentialManagerCmd.AddCommand(credentialsCredentialManagerToStringCmd)
 	credentialsCmd.AddCommand(credentialsCredentialManagerCmd)
 	credentialsRegisterCredentialDescriptionRequestNewRegisterCredentialDescriptionRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsRegisterCredentialDescriptionRequestCmd.AddCommand(credentialsRegisterCredentialDescriptionRequestNewRegisterCredentialDescriptionRequestCmd)
@@ -3311,6 +3745,8 @@ func init() {
 	credentialsRegisterCredentialDescriptionRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsRegisterCredentialDescriptionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsRegisterCredentialDescriptionRequestCmd.AddCommand(credentialsRegisterCredentialDescriptionRequestWriteToParcelCmd)
+	credentialsRegisterCredentialDescriptionRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsRegisterCredentialDescriptionRequestCmd.AddCommand(credentialsRegisterCredentialDescriptionRequestToStringCmd)
 	credentialsCmd.AddCommand(credentialsRegisterCredentialDescriptionRequestCmd)
 	credentialsCreateCredentialRequestCmd.AddCommand(credentialsCreateCredentialRequestAlwaysSendAppInfoToProviderCmd)
 	credentialsCreateCredentialRequestCmd.AddCommand(credentialsCreateCredentialRequestDescribeContentsCmd)
@@ -3339,11 +3775,14 @@ func init() {
 	credentialsCreateCredentialRequestBuilderCmd.AddCommand(credentialsCreateCredentialRequestBuilderSetIsSystemProviderRequiredCmd)
 	credentialsCreateCredentialRequestBuilderSetOriginCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsCreateCredentialRequestBuilderCmd.AddCommand(credentialsCreateCredentialRequestBuilderSetOriginCmd)
+	credentialsCreateCredentialRequestBuilderCmd.AddCommand(credentialsCreateCredentialRequestBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsCreateCredentialRequestBuilderCmd)
 	credentialsCreateCredentialExceptionNewCreateCredentialExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsCreateCredentialExceptionCmd.AddCommand(credentialsCreateCredentialExceptionNewCreateCredentialExceptionCmd)
 	credentialsCreateCredentialExceptionGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	credentialsCreateCredentialExceptionCmd.AddCommand(credentialsCreateCredentialExceptionGetTypeCmd)
+	credentialsCreateCredentialExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsCreateCredentialExceptionCmd.AddCommand(credentialsCreateCredentialExceptionToStringCmd)
 	credentialsCmd.AddCommand(credentialsCreateCredentialExceptionCmd)
 	credentialsCredentialDescriptionNewCredentialDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsCredentialDescriptionNewCredentialDescriptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3366,6 +3805,8 @@ func init() {
 	credentialsCredentialDescriptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCredentialDescriptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsCredentialDescriptionCmd.AddCommand(credentialsCredentialDescriptionWriteToParcelCmd)
+	credentialsCredentialDescriptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsCredentialDescriptionCmd.AddCommand(credentialsCredentialDescriptionToStringCmd)
 	credentialsCmd.AddCommand(credentialsCredentialDescriptionCmd)
 	credentialsCreateCredentialResponseNewCreateCredentialResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCreateCredentialResponseCmd.AddCommand(credentialsCreateCredentialResponseNewCreateCredentialResponseCmd)
@@ -3384,13 +3825,18 @@ func init() {
 	credentialsGetCredentialExceptionCmd.AddCommand(credentialsGetCredentialExceptionNewGetCredentialExceptionCmd)
 	credentialsGetCredentialExceptionGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	credentialsGetCredentialExceptionCmd.AddCommand(credentialsGetCredentialExceptionGetTypeCmd)
+	credentialsGetCredentialExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsGetCredentialExceptionCmd.AddCommand(credentialsGetCredentialExceptionToStringCmd)
 	credentialsCmd.AddCommand(credentialsGetCredentialExceptionCmd)
 	credentialsPrepareGetCredentialResponseCmd.AddCommand(credentialsPrepareGetCredentialResponseGetPendingGetCredentialHandleCmd)
 	credentialsPrepareGetCredentialResponseCmd.AddCommand(credentialsPrepareGetCredentialResponseHasAuthenticationResultsCmd)
 	credentialsPrepareGetCredentialResponseHasCredentialResultsCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsPrepareGetCredentialResponseCmd.AddCommand(credentialsPrepareGetCredentialResponseHasCredentialResultsCmd)
 	credentialsPrepareGetCredentialResponseCmd.AddCommand(credentialsPrepareGetCredentialResponseHasRemoteResultsCmd)
+	credentialsPrepareGetCredentialResponseCmd.AddCommand(credentialsPrepareGetCredentialResponseToStringCmd)
 	credentialsCmd.AddCommand(credentialsPrepareGetCredentialResponseCmd)
+	credentialsPrepareGetCredentialResponsePendingGetCredentialHandleCmd.AddCommand(credentialsPrepareGetCredentialResponsePendingGetCredentialHandleToStringCmd)
+	credentialsCmd.AddCommand(credentialsPrepareGetCredentialResponsePendingGetCredentialHandleCmd)
 	credentialsCredentialOptionCmd.AddCommand(credentialsCredentialOptionDescribeContentsCmd)
 	credentialsCredentialOptionCmd.AddCommand(credentialsCredentialOptionGetAllowedProvidersCmd)
 	credentialsCredentialOptionCmd.AddCommand(credentialsCredentialOptionGetCandidateQueryDataCmd)
@@ -3407,6 +3853,7 @@ func init() {
 	credentialsCredentialOptionBuilderCmd.AddCommand(credentialsCredentialOptionBuilderBuildCmd)
 	credentialsCredentialOptionBuilderSetIsSystemProviderRequiredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	credentialsCredentialOptionBuilderCmd.AddCommand(credentialsCredentialOptionBuilderSetIsSystemProviderRequiredCmd)
+	credentialsCredentialOptionBuilderCmd.AddCommand(credentialsCredentialOptionBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsCredentialOptionBuilderCmd)
 	credentialsBeginGetCredentialResponseCmd.AddCommand(credentialsBeginGetCredentialResponseNewBeginGetCredentialResponseCmd)
 	credentialsBeginGetCredentialResponseDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3423,6 +3870,8 @@ func init() {
 	credentialsBeginGetCredentialResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsBeginGetCredentialResponseCmd.AddCommand(credentialsBeginGetCredentialResponseWriteToParcelCmd)
+	credentialsBeginGetCredentialResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsBeginGetCredentialResponseCmd.AddCommand(credentialsBeginGetCredentialResponseToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginGetCredentialResponseCmd)
 	credentialsBeginGetCredentialResponseBuilderAddActionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialResponseBuilderCmd.AddCommand(credentialsBeginGetCredentialResponseBuilderAddActionCmd)
@@ -3433,6 +3882,7 @@ func init() {
 	credentialsBeginGetCredentialResponseBuilderCmd.AddCommand(credentialsBeginGetCredentialResponseBuilderBuildCmd)
 	credentialsBeginGetCredentialResponseBuilderSetRemoteCredentialEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialResponseBuilderCmd.AddCommand(credentialsBeginGetCredentialResponseBuilderSetRemoteCredentialEntryCmd)
+	credentialsBeginGetCredentialResponseBuilderCmd.AddCommand(credentialsBeginGetCredentialResponseBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginGetCredentialResponseBuilderCmd)
 	credentialsCallingAppInfoNewCallingAppInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsCallingAppInfoNewCallingAppInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3462,6 +3912,8 @@ func init() {
 	credentialsActionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsActionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsActionCmd.AddCommand(credentialsActionWriteToParcelCmd)
+	credentialsActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsActionCmd.AddCommand(credentialsActionToStringCmd)
 	credentialsCmd.AddCommand(credentialsActionCmd)
 	credentialsCredentialEntryNewCredentialEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCredentialEntryNewCredentialEntryCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3478,6 +3930,8 @@ func init() {
 	credentialsCredentialEntryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCredentialEntryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsCredentialEntryCmd.AddCommand(credentialsCredentialEntryWriteToParcelCmd)
+	credentialsCredentialEntryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsCredentialEntryCmd.AddCommand(credentialsCredentialEntryToStringCmd)
 	credentialsCmd.AddCommand(credentialsCredentialEntryCmd)
 	credentialsBeginCreateCredentialResponseCmd.AddCommand(credentialsBeginCreateCredentialResponseNewBeginCreateCredentialResponseCmd)
 	credentialsBeginCreateCredentialResponseDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3490,12 +3944,15 @@ func init() {
 	credentialsBeginCreateCredentialResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginCreateCredentialResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsBeginCreateCredentialResponseCmd.AddCommand(credentialsBeginCreateCredentialResponseWriteToParcelCmd)
+	credentialsBeginCreateCredentialResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsBeginCreateCredentialResponseCmd.AddCommand(credentialsBeginCreateCredentialResponseToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginCreateCredentialResponseCmd)
 	credentialsBeginCreateCredentialResponseBuilderAddCreateEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginCreateCredentialResponseBuilderCmd.AddCommand(credentialsBeginCreateCredentialResponseBuilderAddCreateEntryCmd)
 	credentialsBeginCreateCredentialResponseBuilderCmd.AddCommand(credentialsBeginCreateCredentialResponseBuilderBuildCmd)
 	credentialsBeginCreateCredentialResponseBuilderSetRemoteCreateEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginCreateCredentialResponseBuilderCmd.AddCommand(credentialsBeginCreateCredentialResponseBuilderSetRemoteCreateEntryCmd)
+	credentialsBeginCreateCredentialResponseBuilderCmd.AddCommand(credentialsBeginCreateCredentialResponseBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginCreateCredentialResponseBuilderCmd)
 	credentialsCreateEntryNewCreateEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCreateEntryCmd.AddCommand(credentialsCreateEntryNewCreateEntryCmd)
@@ -3507,6 +3964,8 @@ func init() {
 	credentialsCreateEntryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCreateEntryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsCreateEntryCmd.AddCommand(credentialsCreateEntryWriteToParcelCmd)
+	credentialsCreateEntryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsCreateEntryCmd.AddCommand(credentialsCreateEntryToStringCmd)
 	credentialsCmd.AddCommand(credentialsCreateEntryCmd)
 	credentialsBeginCreateCredentialRequestNewBeginCreateCredentialRequestCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsBeginCreateCredentialRequestNewBeginCreateCredentialRequestCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3523,10 +3982,13 @@ func init() {
 	credentialsBeginCreateCredentialRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginCreateCredentialRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsBeginCreateCredentialRequestCmd.AddCommand(credentialsBeginCreateCredentialRequestWriteToParcelCmd)
+	credentialsBeginCreateCredentialRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsBeginCreateCredentialRequestCmd.AddCommand(credentialsBeginCreateCredentialRequestToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginCreateCredentialRequestCmd)
 	credentialsCredentialProviderServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsCredentialProviderServiceCmd.AddCommand(credentialsCredentialProviderServiceOnBindCmd)
 	credentialsCredentialProviderServiceCmd.AddCommand(credentialsCredentialProviderServiceOnCreateCmd)
+	credentialsCredentialProviderServiceCmd.AddCommand(credentialsCredentialProviderServiceToStringCmd)
 	credentialsCmd.AddCommand(credentialsCredentialProviderServiceCmd)
 	credentialsRemoteEntryNewRemoteEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsRemoteEntryCmd.AddCommand(credentialsRemoteEntryNewRemoteEntryCmd)
@@ -3538,6 +4000,8 @@ func init() {
 	credentialsRemoteEntryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsRemoteEntryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsRemoteEntryCmd.AddCommand(credentialsRemoteEntryWriteToParcelCmd)
+	credentialsRemoteEntryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	credentialsRemoteEntryCmd.AddCommand(credentialsRemoteEntryToStringCmd)
 	credentialsCmd.AddCommand(credentialsRemoteEntryCmd)
 	credentialsBeginGetCredentialRequestCmd.AddCommand(credentialsBeginGetCredentialRequestDescribeContentsCmd)
 	credentialsBeginGetCredentialRequestCmd.AddCommand(credentialsBeginGetCredentialRequestGetBeginGetCredentialOptionsCmd)
@@ -3545,12 +4009,14 @@ func init() {
 	credentialsBeginGetCredentialRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	credentialsBeginGetCredentialRequestCmd.AddCommand(credentialsBeginGetCredentialRequestWriteToParcelCmd)
+	credentialsBeginGetCredentialRequestCmd.AddCommand(credentialsBeginGetCredentialRequestToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginGetCredentialRequestCmd)
 	credentialsBeginGetCredentialRequestBuilderAddBeginGetCredentialOptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialRequestBuilderCmd.AddCommand(credentialsBeginGetCredentialRequestBuilderAddBeginGetCredentialOptionCmd)
 	credentialsBeginGetCredentialRequestBuilderCmd.AddCommand(credentialsBeginGetCredentialRequestBuilderBuildCmd)
 	credentialsBeginGetCredentialRequestBuilderSetCallingAppInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	credentialsBeginGetCredentialRequestBuilderCmd.AddCommand(credentialsBeginGetCredentialRequestBuilderSetCallingAppInfoCmd)
+	credentialsBeginGetCredentialRequestBuilderCmd.AddCommand(credentialsBeginGetCredentialRequestBuilderToStringCmd)
 	credentialsCmd.AddCommand(credentialsBeginGetCredentialRequestBuilderCmd)
 	credentialsBeginGetCredentialOptionNewBeginGetCredentialOptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	credentialsBeginGetCredentialOptionNewBeginGetCredentialOptionCmd.Flags().String("arg1", "", "arg1 (string)")

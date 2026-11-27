@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/recorder"
@@ -837,6 +836,20 @@ func (s *MediaRecorderServer) UnregisterAudioRecordingCallback(ctx context.Conte
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioRecordingCallbackResponse{}, nil
+}
+
+func (s *MediaRecorderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *MediaRecorderServer) GetAudioSourceMax(ctx context.Context, req *pb.GetAudioSourceMaxRequest) (*pb.GetAudioSourceMaxResponse, error) {

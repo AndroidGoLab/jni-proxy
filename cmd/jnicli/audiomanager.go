@@ -308,6 +308,22 @@ var audiomanagerAudioDeviceInfoIsSourceCmd = &cobra.Command{
 	},
 }
 
+var audiomanagerAudioDeviceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioDeviceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiomanagerAudioManagerCmd = &cobra.Command{
 	Use:   "audio-manager",
 	Short: "AudioManagerService operations",
@@ -2083,6 +2099,22 @@ var audiomanagerAudioManagerUnregisterRemoteControllerCmd = &cobra.Command{
 	},
 }
 
+var audiomanagerAudioManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiomanagerAudioManagerGetDirectPlaybackSupportCmd = &cobra.Command{
 	Use:   "get-direct-playback-support",
 	Short: "GetDirectPlaybackSupport RPC",
@@ -2165,6 +2197,48 @@ var audiomanagerAudioManagerIsOffloadedPlaybackSupportedCmd = &cobra.Command{
 	},
 }
 
+var audiomanagerAudioManagerAudioPlaybackCallbackCmd = &cobra.Command{
+	Use:   "audio-manager-audio-playback-callback",
+	Short: "AudioManagerAudioPlaybackCallbackService operations",
+}
+
+var audiomanagerAudioManagerAudioPlaybackCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerAudioPlaybackCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiomanagerAudioManagerAudioRecordingCallbackCmd = &cobra.Command{
+	Use:   "audio-manager-audio-recording-callback",
+	Short: "AudioManagerAudioRecordingCallbackService operations",
+}
+
+var audiomanagerAudioManagerAudioRecordingCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerAudioRecordingCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiomanagerAudioManagerOnAudioFocusChangeListenerCmd = &cobra.Command{
 	Use:   "audio-manager-on-audio-focus-change-listener",
 	Short: "AudioManagerOnAudioFocusChangeListenerService operations",
@@ -2182,6 +2256,22 @@ var audiomanagerAudioManagerOnAudioFocusChangeListenerOnAudioFocusChangeCmd = &c
 			req.Arg0 = v
 		}
 		resp, err := client.OnAudioFocusChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiomanagerAudioManagerOnAudioFocusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerOnAudioFocusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2213,6 +2303,22 @@ var audiomanagerAudioManagerOnCommunicationDeviceChangedListenerOnCommunicationD
 	},
 }
 
+var audiomanagerAudioManagerOnCommunicationDeviceChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerOnCommunicationDeviceChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiomanagerAudioManagerOnModeChangedListenerCmd = &cobra.Command{
 	Use:   "audio-manager-on-mode-changed-listener",
 	Short: "AudioManagerOnModeChangedListenerService operations",
@@ -2230,6 +2336,22 @@ var audiomanagerAudioManagerOnModeChangedListenerOnModeChangedCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.OnModeChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiomanagerAudioManagerOnModeChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerOnModeChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2267,6 +2389,22 @@ var audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerOnPreferred
 	},
 }
 
+var audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioManagerOnPreferredMixerAttributesChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	audiomanagerAudioDeviceInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioDeviceInfoCmd.AddCommand(audiomanagerAudioDeviceInfoEqualsCmd)
@@ -2287,6 +2425,7 @@ func init() {
 	audiomanagerAudioDeviceInfoCmd.AddCommand(audiomanagerAudioDeviceInfoHashCodeCmd)
 	audiomanagerAudioDeviceInfoCmd.AddCommand(audiomanagerAudioDeviceInfoIsSinkCmd)
 	audiomanagerAudioDeviceInfoCmd.AddCommand(audiomanagerAudioDeviceInfoIsSourceCmd)
+	audiomanagerAudioDeviceInfoCmd.AddCommand(audiomanagerAudioDeviceInfoToStringCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioDeviceInfoCmd)
 	audiomanagerAudioManagerAbandonAudioFocusCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerAbandonAudioFocusCmd)
@@ -2475,6 +2614,7 @@ func init() {
 	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerUnregisterRemoteControlClientCmd)
 	audiomanagerAudioManagerUnregisterRemoteControllerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerUnregisterRemoteControllerCmd)
+	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerToStringCmd)
 	audiomanagerAudioManagerGetDirectPlaybackSupportCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioManagerGetDirectPlaybackSupportCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerGetDirectPlaybackSupportCmd)
@@ -2486,19 +2626,27 @@ func init() {
 	audiomanagerAudioManagerIsOffloadedPlaybackSupportedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiomanagerAudioManagerCmd.AddCommand(audiomanagerAudioManagerIsOffloadedPlaybackSupportedCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioManagerCmd)
+	audiomanagerAudioManagerAudioPlaybackCallbackCmd.AddCommand(audiomanagerAudioManagerAudioPlaybackCallbackToStringCmd)
+	audiomanagerCmd.AddCommand(audiomanagerAudioManagerAudioPlaybackCallbackCmd)
+	audiomanagerAudioManagerAudioRecordingCallbackCmd.AddCommand(audiomanagerAudioManagerAudioRecordingCallbackToStringCmd)
+	audiomanagerCmd.AddCommand(audiomanagerAudioManagerAudioRecordingCallbackCmd)
 	audiomanagerAudioManagerOnAudioFocusChangeListenerOnAudioFocusChangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiomanagerAudioManagerOnAudioFocusChangeListenerCmd.AddCommand(audiomanagerAudioManagerOnAudioFocusChangeListenerOnAudioFocusChangeCmd)
+	audiomanagerAudioManagerOnAudioFocusChangeListenerCmd.AddCommand(audiomanagerAudioManagerOnAudioFocusChangeListenerToStringCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioManagerOnAudioFocusChangeListenerCmd)
 	audiomanagerAudioManagerOnCommunicationDeviceChangedListenerOnCommunicationDeviceChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioManagerOnCommunicationDeviceChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnCommunicationDeviceChangedListenerOnCommunicationDeviceChangedCmd)
+	audiomanagerAudioManagerOnCommunicationDeviceChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnCommunicationDeviceChangedListenerToStringCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioManagerOnCommunicationDeviceChangedListenerCmd)
 	audiomanagerAudioManagerOnModeChangedListenerOnModeChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiomanagerAudioManagerOnModeChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnModeChangedListenerOnModeChangedCmd)
+	audiomanagerAudioManagerOnModeChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnModeChangedListenerToStringCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioManagerOnModeChangedListenerCmd)
 	audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerOnPreferredMixerAttributesChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerOnPreferredMixerAttributesChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerOnPreferredMixerAttributesChangedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerOnPreferredMixerAttributesChangedCmd)
+	audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerCmd.AddCommand(audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerToStringCmd)
 	audiomanagerCmd.AddCommand(audiomanagerAudioManagerOnPreferredMixerAttributesChangedListenerCmd)
 	rootCmd.AddCommand(audiomanagerCmd)
 }

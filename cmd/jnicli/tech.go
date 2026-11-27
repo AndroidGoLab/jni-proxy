@@ -113,6 +113,22 @@ var techNfcBarcodeIsConnectedCmd = &cobra.Command{
 	},
 }
 
+var techNfcBarcodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcBarcodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var techNfcBarcodeGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -232,6 +248,22 @@ var techNdefFormatableIsConnectedCmd = &cobra.Command{
 		client := pb.NewNdefFormatableServiceClient(grpcConn)
 		req := &pb.IsConnectedRequest{}
 		resp, err := client.IsConnected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var techNdefFormatableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNdefFormatableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -454,6 +486,22 @@ var techMifareUltralightWritePageCmd = &cobra.Command{
 	},
 }
 
+var techMifareUltralightToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMifareUltralightServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var techMifareUltralightGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -637,6 +685,22 @@ var techNfcATransceiveCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Transceive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var techNfcAToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcAServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1090,6 +1154,22 @@ var techMifareClassicWriteBlockCmd = &cobra.Command{
 	},
 }
 
+var techMifareClassicToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMifareClassicServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var techMifareClassicGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -1238,6 +1318,22 @@ var techNfcVTransceiveCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Transceive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var techNfcVToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcVServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1400,6 +1496,22 @@ var techNfcBTransceiveCmd = &cobra.Command{
 	},
 }
 
+var techNfcBToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcBServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var techNfcBGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -1481,6 +1593,22 @@ var techTagTechnologyIsConnectedCmd = &cobra.Command{
 		client := pb.NewTagTechnologyServiceClient(grpcConn)
 		req := &pb.IsConnectedRequest{}
 		resp, err := client.IsConnected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var techTagTechnologyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTagTechnologyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1659,6 +1787,22 @@ var techNfcFTransceiveCmd = &cobra.Command{
 	},
 }
 
+var techNfcFToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcFServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var techNfcFGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -1685,6 +1829,7 @@ func init() {
 	techNfcBarcodeCmd.AddCommand(techNfcBarcodeGetTagCmd)
 	techNfcBarcodeCmd.AddCommand(techNfcBarcodeGetTypeCmd)
 	techNfcBarcodeCmd.AddCommand(techNfcBarcodeIsConnectedCmd)
+	techNfcBarcodeCmd.AddCommand(techNfcBarcodeToStringCmd)
 	techNfcBarcodeGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcBarcodeCmd.AddCommand(techNfcBarcodeGetCmd)
 	techCmd.AddCommand(techNfcBarcodeCmd)
@@ -1696,6 +1841,7 @@ func init() {
 	techNdefFormatableCmd.AddCommand(techNdefFormatableFormatReadOnlyCmd)
 	techNdefFormatableCmd.AddCommand(techNdefFormatableGetTagCmd)
 	techNdefFormatableCmd.AddCommand(techNdefFormatableIsConnectedCmd)
+	techNdefFormatableCmd.AddCommand(techNdefFormatableToStringCmd)
 	techNdefFormatableGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNdefFormatableCmd.AddCommand(techNdefFormatableGetCmd)
 	techCmd.AddCommand(techNdefFormatableCmd)
@@ -1715,6 +1861,7 @@ func init() {
 	techMifareUltralightWritePageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	techMifareUltralightWritePageCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	techMifareUltralightCmd.AddCommand(techMifareUltralightWritePageCmd)
+	techMifareUltralightCmd.AddCommand(techMifareUltralightToStringCmd)
 	techMifareUltralightGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techMifareUltralightCmd.AddCommand(techMifareUltralightGetCmd)
 	techCmd.AddCommand(techMifareUltralightCmd)
@@ -1730,6 +1877,7 @@ func init() {
 	techNfcACmd.AddCommand(techNfcASetTimeoutCmd)
 	techNfcATransceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcACmd.AddCommand(techNfcATransceiveCmd)
+	techNfcACmd.AddCommand(techNfcAToStringCmd)
 	techNfcAGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcACmd.AddCommand(techNfcAGetCmd)
 	techCmd.AddCommand(techNfcACmd)
@@ -1774,6 +1922,7 @@ func init() {
 	techMifareClassicWriteBlockCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	techMifareClassicWriteBlockCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	techMifareClassicCmd.AddCommand(techMifareClassicWriteBlockCmd)
+	techMifareClassicCmd.AddCommand(techMifareClassicToStringCmd)
 	techMifareClassicGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techMifareClassicCmd.AddCommand(techMifareClassicGetCmd)
 	techCmd.AddCommand(techMifareClassicCmd)
@@ -1786,6 +1935,7 @@ func init() {
 	techNfcVCmd.AddCommand(techNfcVIsConnectedCmd)
 	techNfcVTransceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcVCmd.AddCommand(techNfcVTransceiveCmd)
+	techNfcVCmd.AddCommand(techNfcVToStringCmd)
 	techNfcVGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcVCmd.AddCommand(techNfcVGetCmd)
 	techCmd.AddCommand(techNfcVCmd)
@@ -1798,6 +1948,7 @@ func init() {
 	techNfcBCmd.AddCommand(techNfcBIsConnectedCmd)
 	techNfcBTransceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcBCmd.AddCommand(techNfcBTransceiveCmd)
+	techNfcBCmd.AddCommand(techNfcBToStringCmd)
 	techNfcBGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcBCmd.AddCommand(techNfcBGetCmd)
 	techCmd.AddCommand(techNfcBCmd)
@@ -1805,6 +1956,7 @@ func init() {
 	techTagTechnologyCmd.AddCommand(techTagTechnologyConnectCmd)
 	techTagTechnologyCmd.AddCommand(techTagTechnologyGetTagCmd)
 	techTagTechnologyCmd.AddCommand(techTagTechnologyIsConnectedCmd)
+	techTagTechnologyCmd.AddCommand(techTagTechnologyToStringCmd)
 	techCmd.AddCommand(techTagTechnologyCmd)
 	techNfcFCmd.AddCommand(techNfcFCloseCmd)
 	techNfcFCmd.AddCommand(techNfcFConnectCmd)
@@ -1818,6 +1970,7 @@ func init() {
 	techNfcFCmd.AddCommand(techNfcFSetTimeoutCmd)
 	techNfcFTransceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcFCmd.AddCommand(techNfcFTransceiveCmd)
+	techNfcFCmd.AddCommand(techNfcFToStringCmd)
 	techNfcFGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	techNfcFCmd.AddCommand(techNfcFGetCmd)
 	techCmd.AddCommand(techNfcFCmd)

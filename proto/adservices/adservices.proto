@@ -6,6 +6,13 @@ package adservices;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/adservices";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message IsAdServicesStateEnabledRequest {
 }
 
@@ -14,5 +21,6 @@ message IsAdServicesStateEnabledResponse {
 }
 
 service AdServicesStateService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsAdServicesStateEnabled (IsAdServicesStateEnabledRequest) returns (IsAdServicesStateEnabledResponse);
 }

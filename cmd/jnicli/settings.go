@@ -33,6 +33,25 @@ var settingsSettingsNewSettingsCmd = &cobra.Command{
 	},
 }
 
+var settingsSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var settingsSettingsCanDrawOverlaysCmd = &cobra.Command{
 	Use:   "can-draw-overlays",
 	Short: "CanDrawOverlays RPC",
@@ -58,6 +77,22 @@ var settingsSettingsCanDrawOverlaysCmd = &cobra.Command{
 var settingsGlobalCmd = &cobra.Command{
 	Use:   "global",
 	Short: "GlobalService operations",
+}
+
+var settingsGlobalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGlobalServiceClient(grpcConn)
+		req := &pb.GlobalToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var settingsGlobalGetFloat2Cmd = &cobra.Command{
@@ -347,6 +382,22 @@ var settingsNameValueTableCmd = &cobra.Command{
 	Short: "NameValueTableService operations",
 }
 
+var settingsNameValueTableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNameValueTableServiceClient(grpcConn)
+		req := &pb.NameValueTableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var settingsNameValueTableGetUriForCmd = &cobra.Command{
 	Use:   "get-uri-for",
 	Short: "GetUriFor RPC",
@@ -369,9 +420,46 @@ var settingsNameValueTableGetUriForCmd = &cobra.Command{
 	},
 }
 
+var settingsPanelCmd = &cobra.Command{
+	Use:   "panel",
+	Short: "PanelService operations",
+}
+
+var settingsPanelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPanelServiceClient(grpcConn)
+		req := &pb.PanelToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var settingsSecureCmd = &cobra.Command{
 	Use:   "secure",
 	Short: "SecureService operations",
+}
+
+var settingsSecureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecureServiceClient(grpcConn)
+		req := &pb.SecureToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var settingsSecureGetFloat2Cmd = &cobra.Command{
@@ -703,9 +791,46 @@ var settingsSecureSetLocationProviderEnabledCmd = &cobra.Command{
 	},
 }
 
+var settingsSettingNotFoundExceptionCmd = &cobra.Command{
+	Use:   "setting-not-found-exception",
+	Short: "SettingNotFoundExceptionService operations",
+}
+
+var settingsSettingNotFoundExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.SettingNotFoundExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var settingsSystemCmd = &cobra.Command{
 	Use:   "system",
 	Short: "SystemService operations",
+}
+
+var settingsSystemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemServiceClient(grpcConn)
+		req := &pb.SystemToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var settingsSystemCanWriteCmd = &cobra.Command{
@@ -1096,10 +1221,13 @@ var settingsSystemSetShowGTalkServiceStatusCmd = &cobra.Command{
 
 func init() {
 	settingsSettingsCmd.AddCommand(settingsSettingsNewSettingsCmd)
+	settingsSettingsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	settingsSettingsCmd.AddCommand(settingsSettingsToStringCmd)
 	settingsSettingsCanDrawOverlaysCmd.Flags().Int64("handle", 0, "handle (int64)")
 	settingsSettingsCanDrawOverlaysCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	settingsSettingsCmd.AddCommand(settingsSettingsCanDrawOverlaysCmd)
 	settingsCmd.AddCommand(settingsSettingsCmd)
+	settingsGlobalCmd.AddCommand(settingsGlobalToStringCmd)
 	settingsGlobalGetFloat2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	settingsGlobalGetFloat2Cmd.Flags().String("arg1", "", "arg1 (string)")
 	settingsGlobalCmd.AddCommand(settingsGlobalGetFloat2Cmd)
@@ -1143,10 +1271,14 @@ func init() {
 	settingsGlobalPutStringCmd.Flags().String("arg2", "", "arg2 (string)")
 	settingsGlobalCmd.AddCommand(settingsGlobalPutStringCmd)
 	settingsCmd.AddCommand(settingsGlobalCmd)
+	settingsNameValueTableCmd.AddCommand(settingsNameValueTableToStringCmd)
 	settingsNameValueTableGetUriForCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	settingsNameValueTableGetUriForCmd.Flags().String("arg1", "", "arg1 (string)")
 	settingsNameValueTableCmd.AddCommand(settingsNameValueTableGetUriForCmd)
 	settingsCmd.AddCommand(settingsNameValueTableCmd)
+	settingsPanelCmd.AddCommand(settingsPanelToStringCmd)
+	settingsCmd.AddCommand(settingsPanelCmd)
+	settingsSecureCmd.AddCommand(settingsSecureToStringCmd)
 	settingsSecureGetFloat2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	settingsSecureGetFloat2Cmd.Flags().String("arg1", "", "arg1 (string)")
 	settingsSecureCmd.AddCommand(settingsSecureGetFloat2Cmd)
@@ -1197,6 +1329,9 @@ func init() {
 	settingsSecureSetLocationProviderEnabledCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	settingsSecureCmd.AddCommand(settingsSecureSetLocationProviderEnabledCmd)
 	settingsCmd.AddCommand(settingsSecureCmd)
+	settingsSettingNotFoundExceptionCmd.AddCommand(settingsSettingNotFoundExceptionToStringCmd)
+	settingsCmd.AddCommand(settingsSettingNotFoundExceptionCmd)
+	settingsSystemCmd.AddCommand(settingsSystemToStringCmd)
 	settingsSystemCanWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	settingsSystemCmd.AddCommand(settingsSystemCanWriteCmd)
 	settingsSystemGetConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

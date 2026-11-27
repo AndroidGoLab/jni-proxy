@@ -127,6 +127,22 @@ var rawResponderRangingConfigBuilderSetRawRangingDeviceCmd = &cobra.Command{
 	},
 }
 
+var rawResponderRangingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponderRangingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rawInitiatorRangingConfigCmd = &cobra.Command{
 	Use:   "initiator-ranging-config",
 	Short: "InitiatorRangingConfigService operations",
@@ -235,6 +251,22 @@ var rawInitiatorRangingConfigBuilderBuildCmd = &cobra.Command{
 		client := pb.NewInitiatorRangingConfigBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rawInitiatorRangingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInitiatorRangingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -497,6 +529,22 @@ var rawRangingDeviceBuilderSetUwbRangingParamsCmd = &cobra.Command{
 	},
 }
 
+var rawRangingDeviceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingDeviceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	rawResponderRangingConfigCmd.AddCommand(rawResponderRangingConfigDescribeContentsCmd)
 	rawResponderRangingConfigCmd.AddCommand(rawResponderRangingConfigGetRawRangingDeviceCmd)
@@ -508,6 +556,7 @@ func init() {
 	rawResponderRangingConfigBuilderCmd.AddCommand(rawResponderRangingConfigBuilderBuildCmd)
 	rawResponderRangingConfigBuilderSetRawRangingDeviceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rawResponderRangingConfigBuilderCmd.AddCommand(rawResponderRangingConfigBuilderSetRawRangingDeviceCmd)
+	rawResponderRangingConfigBuilderCmd.AddCommand(rawResponderRangingConfigBuilderToStringCmd)
 	rawCmd.AddCommand(rawResponderRangingConfigBuilderCmd)
 	rawInitiatorRangingConfigCmd.AddCommand(rawInitiatorRangingConfigDescribeContentsCmd)
 	rawInitiatorRangingConfigCmd.AddCommand(rawInitiatorRangingConfigGetRawRangingDevicesCmd)
@@ -519,6 +568,7 @@ func init() {
 	rawInitiatorRangingConfigBuilderAddRawRangingDeviceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rawInitiatorRangingConfigBuilderCmd.AddCommand(rawInitiatorRangingConfigBuilderAddRawRangingDeviceCmd)
 	rawInitiatorRangingConfigBuilderCmd.AddCommand(rawInitiatorRangingConfigBuilderBuildCmd)
+	rawInitiatorRangingConfigBuilderCmd.AddCommand(rawInitiatorRangingConfigBuilderToStringCmd)
 	rawCmd.AddCommand(rawInitiatorRangingConfigBuilderCmd)
 	rawRangingDeviceCmd.AddCommand(rawRangingDeviceDescribeContentsCmd)
 	rawRangingDeviceCmd.AddCommand(rawRangingDeviceGetBleRssiRangingParamsCmd)
@@ -542,6 +592,7 @@ func init() {
 	rawRangingDeviceBuilderCmd.AddCommand(rawRangingDeviceBuilderSetRttRangingParamsCmd)
 	rawRangingDeviceBuilderSetUwbRangingParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rawRangingDeviceBuilderCmd.AddCommand(rawRangingDeviceBuilderSetUwbRangingParamsCmd)
+	rawRangingDeviceBuilderCmd.AddCommand(rawRangingDeviceBuilderToStringCmd)
 	rawCmd.AddCommand(rawRangingDeviceBuilderCmd)
 	rootCmd.AddCommand(rawCmd)
 }

@@ -97,6 +97,15 @@ func (c *DeviceInfoClient) IsOperationSupported(ctx context.Context, arg0 int32)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventClient wraps the gRPC EventService client.
 type EventClient struct {
 	svc pb.EventServiceClient
@@ -195,6 +204,15 @@ func (c *EventClient) GetTransactionId(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetTransactionId(ctx, &pb.GetTransactionIdRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -463,6 +481,15 @@ func (c *ObjectInfoClient) GetThumbPixWidthLong(ctx context.Context) (int64, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ObjectInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ObjectInfoBuilderClient wraps the gRPC ObjectInfoBuilderService client.
 type ObjectInfoBuilderClient struct {
 	svc pb.ObjectInfoBuilderServiceClient
@@ -704,6 +731,15 @@ func (c *ObjectInfoBuilderClient) SetThumbPixWidth(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ObjectInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StorageInfoClient wraps the gRPC StorageInfoService client.
 type StorageInfoClient struct {
 	svc pb.StorageInfoServiceClient
@@ -755,6 +791,15 @@ func (c *StorageInfoClient) GetStorageId(ctx context.Context) (int32, error) {
 // GetVolumeIdentifier calls the GetVolumeIdentifier RPC.
 func (c *StorageInfoClient) GetVolumeIdentifier(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetVolumeIdentifier(ctx, &pb.GetVolumeIdentifierRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StorageInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1032,7 +1077,7 @@ func (c *DeviceClient) SendObjectInfo(ctx context.Context, handle int64, arg0 in
 
 // ToString calls the ToString RPC.
 func (c *DeviceClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.DeviceToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1051,6 +1096,17 @@ func NewConstantsClient(cc grpc.ClientConnInterface) *ConstantsClient {
 	return &ConstantsClient{
 		svc: pb.NewConstantsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ConstantsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConstantsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IsAbstractObject calls the IsAbstractObject RPC.

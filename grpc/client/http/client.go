@@ -48,6 +48,15 @@ func (c *ConnectionMigrationOptionsClient) GetPathDegradationMigration(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ConnectionMigrationOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConnectionMigrationOptionsBuilderClient wraps the gRPC ConnectionMigrationOptionsBuilderService client.
 type ConnectionMigrationOptionsBuilderClient struct {
 	svc pb.ConnectionMigrationOptionsBuilderServiceClient
@@ -98,6 +107,15 @@ func (c *ConnectionMigrationOptionsBuilderClient) SetPathDegradationMigration(ct
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConnectionMigrationOptionsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -230,6 +248,15 @@ func (c *UrlRequestClient) Start(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UrlRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UrlRequestBuilderClient wraps the gRPC UrlRequestBuilderService client.
 type UrlRequestBuilderClient struct {
 	svc pb.UrlRequestBuilderServiceClient
@@ -352,6 +379,15 @@ func (c *UrlRequestBuilderClient) SetUploadDataProvider(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UrlRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UrlRequestCallbackClient wraps the gRPC UrlRequestCallbackService client.
 type UrlRequestCallbackClient struct {
 	svc pb.UrlRequestCallbackServiceClient
@@ -411,6 +447,36 @@ func (c *UrlRequestCallbackClient) OnSucceeded(ctx context.Context, arg0 int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UrlRequestCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UrlRequestStatusClient wraps the gRPC UrlRequestStatusService client.
+type UrlRequestStatusClient struct {
+	svc pb.UrlRequestStatusServiceClient
+}
+
+// NewUrlRequestStatusClient creates a new UrlRequestStatus client.
+func NewUrlRequestStatusClient(cc grpc.ClientConnInterface) *UrlRequestStatusClient {
+	return &UrlRequestStatusClient{
+		svc: pb.NewUrlRequestStatusServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UrlRequestStatusClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UrlRequestStatusListenerClient wraps the gRPC UrlRequestStatusListenerService client.
 type UrlRequestStatusListenerClient struct {
 	svc pb.UrlRequestStatusListenerServiceClient
@@ -429,6 +495,15 @@ func (c *UrlRequestStatusListenerClient) OnStatus(ctx context.Context, arg0 int3
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *UrlRequestStatusListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // X509TrustManagerExtensionsClient wraps the gRPC X509TrustManagerExtensionsService client.
@@ -498,6 +573,17 @@ func (c *X509TrustManagerExtensionsClient) IsUserAddedCertificate(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *X509TrustManagerExtensionsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.X509TrustManagerExtensionsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UploadDataSinkClient wraps the gRPC UploadDataSinkService client.
 type UploadDataSinkClient struct {
 	svc pb.UploadDataSinkServiceClient
@@ -540,6 +626,38 @@ func (c *UploadDataSinkClient) OnRewindSucceeded(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UploadDataSinkClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExceptionClient wraps the gRPC ExceptionService client.
+type ExceptionClient struct {
+	svc pb.ExceptionServiceClient
+}
+
+// NewExceptionClient creates a new Exception client.
+func NewExceptionClient(cc grpc.ClientConnInterface) *ExceptionClient {
+	return &ExceptionClient{
+		svc: pb.NewExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UploadDataProviderClient wraps the gRPC UploadDataProviderService client.
 type UploadDataProviderClient struct {
 	svc pb.UploadDataProviderServiceClient
@@ -573,6 +691,15 @@ func (c *UploadDataProviderClient) Rewind(ctx context.Context, arg0 int64) error
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *UploadDataProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BidirectionalStreamClient wraps the gRPC BidirectionalStreamService client.
@@ -686,6 +813,15 @@ func (c *BidirectionalStreamClient) Start(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BidirectionalStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BidirectionalStreamBuilderClient wraps the gRPC BidirectionalStreamBuilderService client.
 type BidirectionalStreamBuilderClient struct {
 	svc pb.BidirectionalStreamBuilderServiceClient
@@ -774,6 +910,15 @@ func (c *BidirectionalStreamBuilderClient) SetTrafficStatsUid(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BidirectionalStreamBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BidirectionalStreamCallbackClient wraps the gRPC BidirectionalStreamCallbackService client.
 type BidirectionalStreamCallbackClient struct {
 	svc pb.BidirectionalStreamCallbackServiceClient
@@ -839,6 +984,36 @@ func (c *BidirectionalStreamCallbackClient) OnSucceeded(ctx context.Context, arg
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BidirectionalStreamCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// QuicExceptionClient wraps the gRPC QuicExceptionService client.
+type QuicExceptionClient struct {
+	svc pb.QuicExceptionServiceClient
+}
+
+// NewQuicExceptionClient creates a new QuicException client.
+func NewQuicExceptionClient(cc grpc.ClientConnInterface) *QuicExceptionClient {
+	return &QuicExceptionClient{
+		svc: pb.NewQuicExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *QuicExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EngineClient wraps the gRPC EngineService client.
@@ -911,6 +1086,15 @@ func (c *EngineClient) OpenConnection(ctx context.Context, arg0 int64) (int64, e
 func (c *EngineClient) Shutdown(ctx context.Context) error {
 	_, err := c.svc.Shutdown(ctx, &pb.ShutdownRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EngineClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetVersionString calls the GetVersionString RPC.
@@ -1076,6 +1260,15 @@ func (c *EngineBuilderClient) SetUserAgent(ctx context.Context, arg0 string) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EngineBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NetworkExceptionClient wraps the gRPC NetworkExceptionService client.
 type NetworkExceptionClient struct {
 	svc pb.NetworkExceptionServiceClient
@@ -1102,6 +1295,15 @@ func (c *NetworkExceptionClient) IsImmediatelyRetryable(ctx context.Context) (bo
 	resp, err := c.svc.IsImmediatelyRetryable(ctx, &pb.IsImmediatelyRetryableRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NetworkExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1177,7 +1379,30 @@ func (c *SslErrorClient) HasError(ctx context.Context, handle int64, arg0 int32)
 
 // ToString calls the ToString RPC.
 func (c *SslErrorClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SslErrorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InlineExecutionProhibitedExceptionClient wraps the gRPC InlineExecutionProhibitedExceptionService client.
+type InlineExecutionProhibitedExceptionClient struct {
+	svc pb.InlineExecutionProhibitedExceptionServiceClient
+}
+
+// NewInlineExecutionProhibitedExceptionClient creates a new InlineExecutionProhibitedException client.
+func NewInlineExecutionProhibitedExceptionClient(cc grpc.ClientConnInterface) *InlineExecutionProhibitedExceptionClient {
+	return &InlineExecutionProhibitedExceptionClient{
+		svc: pb.NewInlineExecutionProhibitedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InlineExecutionProhibitedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InlineExecutionProhibitedExceptionToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1239,6 +1464,15 @@ func (c *QuicOptionsClient) HasInMemoryServerConfigsCacheSize(ctx context.Contex
 	resp, err := c.svc.HasInMemoryServerConfigsCacheSize(ctx, &pb.HasInMemoryServerConfigsCacheSizeRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *QuicOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1308,6 +1542,36 @@ func (c *QuicOptionsBuilderClient) SetInMemoryServerConfigsCacheSize(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *QuicOptionsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CallbackExceptionClient wraps the gRPC CallbackExceptionService client.
+type CallbackExceptionClient struct {
+	svc pb.CallbackExceptionServiceClient
+}
+
+// NewCallbackExceptionClient creates a new CallbackException client.
+func NewCallbackExceptionClient(cc grpc.ClientConnInterface) *CallbackExceptionClient {
+	return &CallbackExceptionClient{
+		svc: pb.NewCallbackExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CallbackExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DnsOptionsClient wraps the gRPC DnsOptionsService client.
 type DnsOptionsClient struct {
 	svc pb.DnsOptionsServiceClient
@@ -1370,6 +1634,15 @@ func (c *DnsOptionsClient) GetUseHttpStackDnsResolver(ctx context.Context) (int3
 	resp, err := c.svc.GetUseHttpStackDnsResolver(ctx, &pb.GetUseHttpStackDnsResolverRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DnsOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1461,6 +1734,15 @@ func (c *DnsOptionsBuilderClient) SetUseHttpStackDnsResolver(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DnsOptionsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DnsOptionsStaleDnsOptionsClient wraps the gRPC DnsOptionsStaleDnsOptionsService client.
 type DnsOptionsStaleDnsOptionsClient struct {
 	svc pb.DnsOptionsStaleDnsOptionsServiceClient
@@ -1505,6 +1787,36 @@ func (c *DnsOptionsStaleDnsOptionsClient) GetUseStaleOnNameNotResolved(ctx conte
 	resp, err := c.svc.GetUseStaleOnNameNotResolved(ctx, &pb.GetUseStaleOnNameNotResolvedRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DnsOptionsStaleDnsOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// HeaderBlockClient wraps the gRPC HeaderBlockService client.
+type HeaderBlockClient struct {
+	svc pb.HeaderBlockServiceClient
+}
+
+// NewHeaderBlockClient creates a new HeaderBlock client.
+func NewHeaderBlockClient(cc grpc.ClientConnInterface) *HeaderBlockClient {
+	return &HeaderBlockClient{
+		svc: pb.NewHeaderBlockServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *HeaderBlockClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1592,6 +1904,15 @@ func (c *ResponseCacheClient) Size(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Size(ctx, &pb.SizeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ResponseCacheClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1696,7 +2017,7 @@ func (c *SslCertificateClient) GetX509Certificate(ctx context.Context, handle in
 
 // ToString calls the ToString RPC.
 func (c *SslCertificateClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SslCertificateToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1771,6 +2092,15 @@ func (c *SslCertificateDNameClient) GetOName(ctx context.Context) (string, error
 // GetUName calls the GetUName RPC.
 func (c *SslCertificateDNameClient) GetUName(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetUName(ctx, &pb.GetUNameRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SslCertificateDNameClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1857,6 +2187,15 @@ func (c *UrlResponseInfoClient) WasCached(ctx context.Context) (bool, error) {
 	resp, err := c.svc.WasCached(ctx, &pb.WasCachedRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UrlResponseInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

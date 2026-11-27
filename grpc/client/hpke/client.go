@@ -66,6 +66,17 @@ func (c *XdhKeySpecClient) HashCode(ctx context.Context, handle int64) (int32, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *XdhKeySpecClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpiClient wraps the gRPC SpiService client.
 type SpiClient struct {
 	svc pb.SpiServiceClient
@@ -157,6 +168,15 @@ func (c *SpiClient) GetEncapsulated(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetEncapsulated(ctx, &pb.GetEncapsulatedRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SpiClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SpiToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -87,6 +87,22 @@ var euiccDownloadableSubscriptionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var euiccDownloadableSubscriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadableSubscriptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var euiccDownloadableSubscriptionForActivationCodeCmd = &cobra.Command{
 	Use:   "for-activation-code",
 	Short: "ForActivationCode RPC",
@@ -158,6 +174,22 @@ var euiccDownloadableSubscriptionBuilderSetEncodedActivationCodeCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.SetEncodedActivationCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var euiccDownloadableSubscriptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadableSubscriptionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -245,6 +277,25 @@ var euiccInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var euiccInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoServiceClient(grpcConn)
+		req := &pb.InfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -506,6 +557,22 @@ var euiccManagerUpdateSubscriptionNicknameCmd = &cobra.Command{
 	},
 }
 
+var euiccManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	euiccDownloadableSubscriptionCmd.AddCommand(euiccDownloadableSubscriptionDescribeContentsCmd)
 	euiccDownloadableSubscriptionCmd.AddCommand(euiccDownloadableSubscriptionGetConfirmationCodeCmd)
@@ -513,6 +580,7 @@ func init() {
 	euiccDownloadableSubscriptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	euiccDownloadableSubscriptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	euiccDownloadableSubscriptionCmd.AddCommand(euiccDownloadableSubscriptionWriteToParcelCmd)
+	euiccDownloadableSubscriptionCmd.AddCommand(euiccDownloadableSubscriptionToStringCmd)
 	euiccDownloadableSubscriptionForActivationCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	euiccDownloadableSubscriptionCmd.AddCommand(euiccDownloadableSubscriptionForActivationCodeCmd)
 	euiccCmd.AddCommand(euiccDownloadableSubscriptionCmd)
@@ -521,6 +589,7 @@ func init() {
 	euiccDownloadableSubscriptionBuilderCmd.AddCommand(euiccDownloadableSubscriptionBuilderSetConfirmationCodeCmd)
 	euiccDownloadableSubscriptionBuilderSetEncodedActivationCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	euiccDownloadableSubscriptionBuilderCmd.AddCommand(euiccDownloadableSubscriptionBuilderSetEncodedActivationCodeCmd)
+	euiccDownloadableSubscriptionBuilderCmd.AddCommand(euiccDownloadableSubscriptionBuilderToStringCmd)
 	euiccCmd.AddCommand(euiccDownloadableSubscriptionBuilderCmd)
 	euiccInfoNewInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	euiccInfoCmd.AddCommand(euiccInfoNewInfoCmd)
@@ -532,6 +601,8 @@ func init() {
 	euiccInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	euiccInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	euiccInfoCmd.AddCommand(euiccInfoWriteToParcelCmd)
+	euiccInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	euiccInfoCmd.AddCommand(euiccInfoToStringCmd)
 	euiccCmd.AddCommand(euiccInfoCmd)
 	euiccManagerCreateForCardIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	euiccManagerCmd.AddCommand(euiccManagerCreateForCardIdCmd)
@@ -564,6 +635,7 @@ func init() {
 	euiccManagerUpdateSubscriptionNicknameCmd.Flags().String("arg1", "", "arg1 (string)")
 	euiccManagerUpdateSubscriptionNicknameCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	euiccManagerCmd.AddCommand(euiccManagerUpdateSubscriptionNicknameCmd)
+	euiccManagerCmd.AddCommand(euiccManagerToStringCmd)
 	euiccCmd.AddCommand(euiccManagerCmd)
 	rootCmd.AddCommand(euiccCmd)
 }

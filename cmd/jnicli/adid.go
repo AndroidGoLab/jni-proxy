@@ -17,6 +17,22 @@ var adidAdIdManagerCmd = &cobra.Command{
 	Short: "AdIdManagerService operations",
 }
 
+var adidAdIdManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdIdManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adidAdIdManagerGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -149,7 +165,7 @@ var adidAdIdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAdIdServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.AdIdToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -162,6 +178,7 @@ var adidAdIdToStringCmd = &cobra.Command{
 }
 
 func init() {
+	adidAdIdManagerCmd.AddCommand(adidAdIdManagerToStringCmd)
 	adidAdIdManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adidAdIdManagerCmd.AddCommand(adidAdIdManagerGetCmd)
 	adidCmd.AddCommand(adidAdIdManagerCmd)

@@ -52,6 +52,13 @@ message WithoutLocaleResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message WithExponentSignDisplayRequest {
   int64 arg0 = 1;
 }
@@ -262,13 +269,6 @@ message ToCharacterIteratorRequest {
 
 message ToCharacterIteratorResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WithRequest {
@@ -488,25 +488,34 @@ service LocalizedNumberFormatterService {
   rpc Format1_3 (Format1_3Request) returns (Format1_3Response);
   rpc ToFormat (ToFormatRequest) returns (ToFormatResponse);
   rpc WithoutLocale (WithoutLocaleRequest) returns (WithoutLocaleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScientificNotationService {
   rpc WithExponentSignDisplay (WithExponentSignDisplayRequest) returns (WithExponentSignDisplayResponse);
   rpc WithMinExponentDigits (WithMinExponentDigitsRequest) returns (WithMinExponentDigitsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UnlocalizedNumberRangeFormatterService {
   rpc Locale1 (Locale1Request) returns (Locale1Response);
   rpc Locale1_1 (Locale1_1Request) returns (Locale1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SimpleNotationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IntegerWidthService {
   rpc TruncateAt (TruncateAtRequest) returns (TruncateAtResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ZeroFillTo (ZeroFillToRequest) returns (ZeroFillToResponse);
 }
 
 service PrecisionService {
   rpc TrailingZeroDisplay (TrailingZeroDisplayRequest) returns (TrailingZeroDisplayResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Currency (CurrencyRequest) returns (CurrencyResponse);
   rpc FixedFraction (FixedFractionRequest) returns (FixedFractionResponse);
   rpc FixedSignificantDigits (FixedSignificantDigitsRequest) returns (FixedSignificantDigitsResponse);
@@ -534,22 +543,26 @@ service FormattedNumberService {
 }
 
 service RangeFormatterService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc With (WithRequest) returns (WithResponse);
   rpc WithLocale1 (WithLocale1Request) returns (WithLocale1Response);
   rpc WithLocale1_1 (WithLocale1_1Request) returns (WithLocale1_1Response);
 }
 
 service RangeFormatterRangeCollapseService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service RangeFormatterRangeIdentityFallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service RangeFormatterRangeIdentityResultService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -557,6 +570,7 @@ service RangeFormatterRangeIdentityResultService {
 service RangeFormatterSettingsService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LocalizedNumberRangeFormatterService {
@@ -564,6 +578,7 @@ service LocalizedNumberRangeFormatterService {
   rpc FormatRange2_1 (FormatRange2_1Request) returns (FormatRange2_1Response);
   rpc FormatRange2_2 (FormatRange2_2Request) returns (FormatRange2_2Response);
   rpc WithoutLocale (WithoutLocaleRequest) returns (WithoutLocaleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FormattedNumberRangeService {
@@ -583,13 +598,16 @@ service FormattedNumberRangeService {
 service FormatterSettingsService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CurrencyPrecisionService {
   rpc WithCurrency (WithCurrencyRequest) returns (WithCurrencyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NotationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CompactLong (CompactLongRequest) returns (CompactLongResponse);
   rpc CompactShort (CompactShortRequest) returns (CompactShortResponse);
   rpc Engineering (EngineeringRequest) returns (EngineeringResponse);
@@ -598,6 +616,7 @@ service NotationService {
 }
 
 service ScaleService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ByBigDecimal (ByBigDecimalRequest) returns (ByBigDecimalResponse);
   rpc ByDouble (ByDoubleRequest) returns (ByDoubleResponse);
   rpc ByDoubleAndPowerOfTen (ByDoubleAndPowerOfTenRequest) returns (ByDoubleAndPowerOfTenResponse);
@@ -608,46 +627,59 @@ service ScaleService {
 service UnlocalizedNumberFormatterService {
   rpc Locale1 (Locale1Request) returns (Locale1Response);
   rpc Locale1_1 (Locale1_1Request) returns (Locale1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FormatterService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc With (WithRequest) returns (WithResponse);
   rpc WithLocale1 (WithLocale1Request) returns (WithLocale1Response);
   rpc WithLocale1_1 (WithLocale1_1Request) returns (WithLocale1_1Response);
 }
 
 service FormatterDecimalSeparatorDisplayService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service FormatterGroupingStrategyService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service FormatterRoundingPriorityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service FormatterSignDisplayService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service FormatterTrailingZeroDisplayService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service FormatterUnitWidthService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service CompactNotationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FractionPrecisionService {
   rpc WithMaxDigits (WithMaxDigitsRequest) returns (WithMaxDigitsResponse);
   rpc WithMinDigits (WithMinDigitsRequest) returns (WithMinDigitsResponse);
   rpc WithSignificantDigits (WithSignificantDigitsRequest) returns (WithSignificantDigitsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

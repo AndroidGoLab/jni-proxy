@@ -32,6 +32,15 @@ func (c *CustomPrinterIconCallbackClient) OnCustomPrinterIconLoaded(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CustomPrinterIconCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PrintDocumentClient wraps the gRPC PrintDocumentService client.
 type PrintDocumentClient struct {
 	svc pb.PrintDocumentServiceClient
@@ -58,6 +67,15 @@ func (c *PrintDocumentClient) GetInfo(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInfo(ctx, &pb.GetInfoRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PrintDocumentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -101,6 +119,15 @@ func (c *PrintServiceClient) OnBind(ctx context.Context, arg0 int64) (int64, err
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PrintServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -344,6 +371,15 @@ func (c *PrintJobClient) Start(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PrintJobClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PrinterDiscoverySessionClient wraps the gRPC PrinterDiscoverySessionService client.
 type PrinterDiscoverySessionClient struct {
 	svc pb.PrinterDiscoverySessionServiceClient
@@ -428,4 +464,13 @@ func (c *PrinterDiscoverySessionClient) OnStopPrinterStateTracking(ctx context.C
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PrinterDiscoverySessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

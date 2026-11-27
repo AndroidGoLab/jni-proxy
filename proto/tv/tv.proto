@@ -59,6 +59,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewTsRequestRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -135,6 +143,9 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
+message ContentRatingToStringRequest {
+}
+
 message CreateRatingRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -190,6 +201,9 @@ message BroadcastInfoResponseWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message BroadcastInfoResponseToStringRequest {
+}
+
 message BroadcastInfoRequestDescribeContentsRequest {
 }
 
@@ -203,6 +217,9 @@ message GetOptionResponse {
 message BroadcastInfoRequestWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message BroadcastInfoRequestToStringRequest {
 }
 
 message NewSectionResponseRequest {
@@ -339,11 +356,7 @@ message LoadLabelResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
+message InputInfoToStringRequest {
 }
 
 message InputInfoWriteToParcelRequest {
@@ -388,6 +401,9 @@ message SetTunerCountRequest {
 
 message SetTunerCountResponse {
   int64 result = 1;
+}
+
+message InputInfoBuilderToStringRequest {
 }
 
 message NewDsmccResponseRequest {
@@ -439,6 +455,9 @@ message GetStreamEventNamesRequest {
 
 message GetStreamEventNamesResponse {
   int64 result = 1;
+}
+
+message ContractToStringRequest {
 }
 
 message BuildChannelLogoUri1Request {
@@ -621,12 +640,30 @@ message RequestChannelBrowsableRequest {
 message RequestChannelBrowsableResponse {
 }
 
+message ContractBaseTvColumnsToStringRequest {
+}
+
+message ContractChannelsToStringRequest {
+}
+
 message GetVideoResolutionRequest {
   string arg0 = 1;
 }
 
 message GetVideoResolutionResponse {
   string result = 1;
+}
+
+message ContractPreviewProgramsToStringRequest {
+}
+
+message ContractProgramsToStringRequest {
+}
+
+message ContractRecordedProgramsToStringRequest {
+}
+
+message ContractWatchNextProgramsToStringRequest {
 }
 
 message NewRecordingClientRequest {
@@ -771,6 +808,9 @@ message OnTunedRequest {
 }
 
 message OnTunedResponse {
+}
+
+message RecordingClientRecordingCallbackToStringRequest {
 }
 
 message NewTsResponseRequest {
@@ -1268,6 +1308,9 @@ message ViewOnUnhandledInputEventListenerOnUnhandledInputEventRequest {
   int64 arg0 = 1;
 }
 
+message ViewOnUnhandledInputEventListenerToStringRequest {
+}
+
 message OnTimeShiftCurrentPositionChangedRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -1282,6 +1325,9 @@ message OnTimeShiftStartPositionChangedRequest {
 }
 
 message OnTimeShiftStartPositionChangedResponse {
+}
+
+message ViewTimeShiftPositionCallbackToStringRequest {
 }
 
 message OnAitInfoUpdatedRequest {
@@ -1417,6 +1463,9 @@ message OnVideoUnavailableRequest {
 }
 
 message OnVideoUnavailableResponse {
+}
+
+message ViewTvInputCallbackToStringRequest {
 }
 
 message NewCommandRequestRequest {
@@ -1682,6 +1731,9 @@ message TrackInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message TrackInfoToStringRequest {
+}
+
 message SetAudioChannelCountRequest {
   int32 arg0 = 1;
 }
@@ -1802,6 +1854,9 @@ message SetVideoWidthResponse {
   int64 result = 1;
 }
 
+message TrackInfoBuilderToStringRequest {
+}
+
 message NewTableResponseRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -1869,6 +1924,9 @@ message SetTableUriRequest {
 
 message SetTableUriResponse {
   int64 result = 1;
+}
+
+message TableResponseBuilderToStringRequest {
 }
 
 message NewAdBufferRequest {
@@ -2173,6 +2231,9 @@ message OnCreateSession3_2Response {
   int64 result = 1;
 }
 
+message InputServiceToStringRequest {
+}
+
 message GetHardwareInputIdRequest {
 }
 
@@ -2199,6 +2260,9 @@ message OnSetSurfaceRequest {
 
 message OnSetSurfaceResponse {
   bool result = 1;
+}
+
+message InputServiceHardwareSessionToStringRequest {
 }
 
 message NotifyErrorRequest {
@@ -2284,6 +2348,9 @@ message OnTune2_1Request {
 }
 
 message OnTune2_1Response {
+}
+
+message InputServiceRecordingSessionToStringRequest {
 }
 
 message LayoutSurfaceRequest {
@@ -2693,6 +2760,9 @@ message SetOverlayViewEnabledRequest {
 message SetOverlayViewEnabledResponse {
 }
 
+message InputServiceSessionToStringRequest {
+}
+
 message NewTimelineResponseRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -2754,10 +2824,6 @@ message NewAitInfoResponse {
 }
 
 message AitInfoGetTypeRequest {
-  int64 handle = 1;
-}
-
-message AitInfoToStringRequest {
   int64 handle = 1;
 }
 
@@ -2830,6 +2896,9 @@ message UpdateTvInputInfoRequest {
 message UpdateTvInputInfoResponse {
 }
 
+message InputManagerToStringRequest {
+}
+
 message OnInputAddedRequest {
   string arg0 = 1;
 }
@@ -2866,6 +2935,9 @@ message OnTvInputInfoUpdatedRequest {
 message OnTvInputInfoUpdatedResponse {
 }
 
+message InputManagerTvInputCallbackToStringRequest {
+}
+
 message NewStreamEventRequestRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -2900,6 +2972,7 @@ service TableRequestService {
   rpc GetTableName (GetTableNameRequest) returns (GetTableNameResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TsRequestService {
@@ -2907,6 +2980,7 @@ service TsRequestService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetTsPid (GetTsPidRequest) returns (GetTsPidResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentRatingService {
@@ -2918,6 +2992,7 @@ service ContentRatingService {
   rpc GetRatingSystem (GetRatingSystemRequest) returns (GetRatingSystemResponse);
   rpc GetSubRatings (GetSubRatingsRequest) returns (GetSubRatingsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ContentRatingToStringRequest) returns (ToStringResponse);
   rpc CreateRating (CreateRatingRequest) returns (CreateRatingResponse);
   rpc UnflattenFromString (UnflattenFromStringRequest) returns (UnflattenFromStringResponse);
 }
@@ -2929,6 +3004,7 @@ service BroadcastInfoResponseService {
   rpc GetSequence (GetSequenceRequest) returns (GetSequenceResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (BroadcastInfoResponseWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (BroadcastInfoResponseToStringRequest) returns (ToStringResponse);
 }
 
 service BroadcastInfoRequestService {
@@ -2937,6 +3013,7 @@ service BroadcastInfoRequestService {
   rpc GetRequestId (GetRequestIdRequest) returns (GetRequestIdResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (BroadcastInfoRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (BroadcastInfoRequestToStringRequest) returns (ToStringResponse);
 }
 
 service SectionResponseService {
@@ -2946,6 +3023,7 @@ service SectionResponseService {
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputInfoService {
@@ -2967,7 +3045,7 @@ service InputInfoService {
   rpc LoadCustomLabel (LoadCustomLabelRequest) returns (LoadCustomLabelResponse);
   rpc LoadIcon (LoadIconRequest) returns (LoadIconResponse);
   rpc LoadLabel (LoadLabelRequest) returns (LoadLabelResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (InputInfoToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (InputInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2977,6 +3055,7 @@ service InputInfoBuilderService {
   rpc SetCanRecord (SetCanRecordRequest) returns (SetCanRecordResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetTunerCount (SetTunerCountRequest) returns (SetTunerCountResponse);
+  rpc ToString (InputInfoBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service DsmccResponseService {
@@ -2988,9 +3067,11 @@ service DsmccResponseService {
   rpc GetStreamEventIds (GetStreamEventIdsRequest) returns (GetStreamEventIdsResponse);
   rpc GetStreamEventNames (GetStreamEventNamesRequest) returns (GetStreamEventNamesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContractService {
+  rpc ToString (ContractToStringRequest) returns (ToStringResponse);
   rpc BuildChannelLogoUri1 (BuildChannelLogoUri1Request) returns (BuildChannelLogoUri1Response);
   rpc BuildChannelLogoUri1_1 (BuildChannelLogoUri1_1Request) returns (BuildChannelLogoUri1_1Response);
   rpc BuildChannelUri (BuildChannelUriRequest) returns (BuildChannelUriResponse);
@@ -3015,8 +3096,29 @@ service ContractService {
   rpc RequestChannelBrowsable (RequestChannelBrowsableRequest) returns (RequestChannelBrowsableResponse);
 }
 
+service ContractBaseTvColumnsService {
+  rpc ToString (ContractBaseTvColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractChannelsService {
+  rpc ToString (ContractChannelsToStringRequest) returns (ToStringResponse);
   rpc GetVideoResolution (GetVideoResolutionRequest) returns (GetVideoResolutionResponse);
+}
+
+service ContractPreviewProgramsService {
+  rpc ToString (ContractPreviewProgramsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractProgramsService {
+  rpc ToString (ContractProgramsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractRecordedProgramsService {
+  rpc ToString (ContractRecordedProgramsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractWatchNextProgramsService {
+  rpc ToString (ContractWatchNextProgramsToStringRequest) returns (ToStringResponse);
 }
 
 service RecordingClientService {
@@ -3033,6 +3135,7 @@ service RecordingClientService {
   rpc StopRecording (StopRecordingRequest) returns (StopRecordingResponse);
   rpc Tune2 (Tune2Request) returns (Tune2Response);
   rpc Tune3_1 (Tune3_1Request) returns (Tune3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecordingClientRecordingCallbackService {
@@ -3041,6 +3144,7 @@ service RecordingClientRecordingCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnRecordingStopped (OnRecordingStoppedRequest) returns (OnRecordingStoppedResponse);
   rpc OnTuned (OnTunedRequest) returns (OnTunedResponse);
+  rpc ToString (RecordingClientRecordingCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TsResponseService {
@@ -3048,6 +3152,7 @@ service TsResponseService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetSharedFilterToken (GetSharedFilterTokenRequest) returns (GetSharedFilterTokenResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CommandResponseService {
@@ -3056,6 +3161,7 @@ service CommandResponseService {
   rpc GetResponse (GetResponseRequest) returns (GetResponseResponse);
   rpc GetResponseType (GetResponseTypeRequest) returns (GetResponseTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdResponseService {
@@ -3065,6 +3171,7 @@ service AdResponseService {
   rpc GetId (AdResponseGetIdRequest) returns (AdResponseGetIdResponse);
   rpc GetResponseType (GetResponseTypeRequest) returns (AdResponseGetResponseTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdRequestService {
@@ -3080,6 +3187,7 @@ service AdRequestService {
   rpc GetStopTimeMillis (GetStopTimeMillisRequest) returns (GetStopTimeMillisResponse);
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SignalingDataRequestService {
@@ -3088,6 +3196,7 @@ service SignalingDataRequestService {
   rpc GetGroup (GetGroupRequest) returns (GetGroupResponse);
   rpc GetSignalingDataTypes (GetSignalingDataTypesRequest) returns (GetSignalingDataTypesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SectionRequestService {
@@ -3097,6 +3206,7 @@ service SectionRequestService {
   rpc GetTsPid (GetTsPidRequest) returns (GetTsPidResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewService {
@@ -3138,15 +3248,18 @@ service ViewService {
   rpc TimeShiftSetPlaybackParams (TimeShiftSetPlaybackParamsRequest) returns (TimeShiftSetPlaybackParamsResponse);
   rpc Tune2 (Tune2Request) returns (Tune2Response);
   rpc Tune3_1 (Tune3_1Request) returns (Tune3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnUnhandledInputEventListenerService {
   rpc OnUnhandledInputEvent (ViewOnUnhandledInputEventListenerOnUnhandledInputEventRequest) returns (OnUnhandledInputEventResponse);
+  rpc ToString (ViewOnUnhandledInputEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ViewTimeShiftPositionCallbackService {
   rpc OnTimeShiftCurrentPositionChanged (OnTimeShiftCurrentPositionChangedRequest) returns (OnTimeShiftCurrentPositionChangedResponse);
   rpc OnTimeShiftStartPositionChanged (OnTimeShiftStartPositionChangedRequest) returns (OnTimeShiftStartPositionChangedResponse);
+  rpc ToString (ViewTimeShiftPositionCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ViewTvInputCallbackService {
@@ -3169,6 +3282,7 @@ service ViewTvInputCallbackService {
   rpc OnVideoFreezeUpdated (OnVideoFreezeUpdatedRequest) returns (OnVideoFreezeUpdatedResponse);
   rpc OnVideoSizeChanged (OnVideoSizeChangedRequest) returns (OnVideoSizeChangedResponse);
   rpc OnVideoUnavailable (OnVideoUnavailableRequest) returns (OnVideoUnavailableResponse);
+  rpc ToString (ViewTvInputCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service CommandRequestService {
@@ -3179,6 +3293,7 @@ service CommandRequestService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StreamEventResponseService {
@@ -3188,6 +3303,7 @@ service StreamEventResponseService {
   rpc GetEventId (GetEventIdRequest) returns (GetEventIdResponse);
   rpc GetNptMillis (GetNptMillisRequest) returns (GetNptMillisResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimelineRequestService {
@@ -3196,6 +3312,7 @@ service TimelineRequestService {
   rpc GetIntervalMillis (GetIntervalMillisRequest) returns (GetIntervalMillisResponse);
   rpc GetSelector (GetSelectorRequest) returns (GetSelectorResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PesResponseService {
@@ -3203,6 +3320,7 @@ service PesResponseService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetSharedFilterToken (GetSharedFilterTokenRequest) returns (GetSharedFilterTokenResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SignalingDataInfoService {
@@ -3214,6 +3332,7 @@ service SignalingDataInfoService {
   rpc GetTable (GetTableRequest) returns (GetTableResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrackInfoService {
@@ -3238,6 +3357,7 @@ service TrackInfoService {
   rpc IsHardOfHearing (IsHardOfHearingRequest) returns (IsHardOfHearingResponse);
   rpc IsSpokenSubtitle (IsSpokenSubtitleRequest) returns (IsSpokenSubtitleResponse);
   rpc WriteToParcel (TrackInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TrackInfoToStringRequest) returns (ToStringResponse);
 }
 
 service TrackInfoBuilderService {
@@ -3257,6 +3377,7 @@ service TrackInfoBuilderService {
   rpc SetVideoHeight (SetVideoHeightRequest) returns (SetVideoHeightResponse);
   rpc SetVideoPixelAspectRatio (SetVideoPixelAspectRatioRequest) returns (SetVideoPixelAspectRatioResponse);
   rpc SetVideoWidth (SetVideoWidthRequest) returns (SetVideoWidthResponse);
+  rpc ToString (TrackInfoBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TableResponseService {
@@ -3268,6 +3389,7 @@ service TableResponseService {
   rpc GetTableUri (GetTableUriRequest) returns (GetTableUriResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TableResponseBuilderService {
@@ -3275,6 +3397,7 @@ service TableResponseBuilderService {
   rpc SetTableByteArray (SetTableByteArrayRequest) returns (SetTableByteArrayResponse);
   rpc SetTableSharedMemory (SetTableSharedMemoryRequest) returns (SetTableSharedMemoryResponse);
   rpc SetTableUri (SetTableUriRequest) returns (SetTableUriResponse);
+  rpc ToString (TableResponseBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service AdBufferService {
@@ -3288,6 +3411,7 @@ service AdBufferService {
   rpc GetPresentationTimeUs (GetPresentationTimeUsRequest) returns (GetPresentationTimeUsResponse);
   rpc GetSharedMemory (GetSharedMemoryRequest) returns (GetSharedMemoryResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SignalingDataResponseService {
@@ -3296,6 +3420,7 @@ service SignalingDataResponseService {
   rpc GetSignalingDataInfoList (GetSignalingDataInfoListRequest) returns (GetSignalingDataInfoListResponse);
   rpc GetSignalingDataTypes (GetSignalingDataTypesRequest) returns (GetSignalingDataTypesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PesRequestService {
@@ -3304,6 +3429,7 @@ service PesRequestService {
   rpc GetStreamId (GetStreamIdRequest) returns (GetStreamIdResponse);
   rpc GetTsPid (GetTsPidRequest) returns (GetTsPidResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecordingInfoService {
@@ -3326,6 +3452,7 @@ service RecordingInfoService {
   rpc SetDescription (RecordingInfoSetDescriptionRequest) returns (RecordingInfoSetDescriptionResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputServiceService {
@@ -3335,6 +3462,7 @@ service InputServiceService {
   rpc OnCreateSession1 (OnCreateSession1Request) returns (OnCreateSession1Response);
   rpc OnCreateSession2_1 (OnCreateSession2_1Request) returns (OnCreateSession2_1Response);
   rpc OnCreateSession3_2 (OnCreateSession3_2Request) returns (OnCreateSession3_2Response);
+  rpc ToString (InputServiceToStringRequest) returns (ToStringResponse);
 }
 
 service InputServiceHardwareSessionService {
@@ -3342,6 +3470,7 @@ service InputServiceHardwareSessionService {
   rpc OnHardwareVideoAvailable (OnHardwareVideoAvailableRequest) returns (OnHardwareVideoAvailableResponse);
   rpc OnHardwareVideoUnavailable (OnHardwareVideoUnavailableRequest) returns (OnHardwareVideoUnavailableResponse);
   rpc OnSetSurface (OnSetSurfaceRequest) returns (OnSetSurfaceResponse);
+  rpc ToString (InputServiceHardwareSessionToStringRequest) returns (ToStringResponse);
 }
 
 service InputServiceRecordingSessionService {
@@ -3357,6 +3486,7 @@ service InputServiceRecordingSessionService {
   rpc OnStopRecording (OnStopRecordingRequest) returns (OnStopRecordingResponse);
   rpc OnTune1 (OnTune1Request) returns (OnTune1Response);
   rpc OnTune2_1 (OnTune2_1Request) returns (OnTune2_1Response);
+  rpc ToString (InputServiceRecordingSessionToStringRequest) returns (ToStringResponse);
 }
 
 service InputServiceSessionService {
@@ -3420,6 +3550,7 @@ service InputServiceSessionService {
   rpc OnUnblockContent (OnUnblockContentRequest) returns (OnUnblockContentResponse);
   rpc SendTvInputSessionData (SendTvInputSessionDataRequest) returns (SendTvInputSessionDataResponse);
   rpc SetOverlayViewEnabled (SetOverlayViewEnabledRequest) returns (SetOverlayViewEnabledResponse);
+  rpc ToString (InputServiceSessionToStringRequest) returns (ToStringResponse);
 }
 
 service TimelineResponseService {
@@ -3431,6 +3562,7 @@ service TimelineResponseService {
   rpc GetUnitsPerTick (GetUnitsPerTickRequest) returns (GetUnitsPerTickResponse);
   rpc GetWallClock (GetWallClockRequest) returns (GetWallClockResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AitInfoService {
@@ -3438,7 +3570,7 @@ service AitInfoService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetType (AitInfoGetTypeRequest) returns (GetTypeResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
-  rpc ToString (AitInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -3447,6 +3579,7 @@ service DsmccRequestService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputManagerService {
@@ -3458,6 +3591,7 @@ service InputManagerService {
   rpc IsRatingBlocked (IsRatingBlockedRequest) returns (IsRatingBlockedResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
   rpc UpdateTvInputInfo (UpdateTvInputInfoRequest) returns (UpdateTvInputInfoResponse);
+  rpc ToString (InputManagerToStringRequest) returns (ToStringResponse);
 }
 
 service InputManagerTvInputCallbackService {
@@ -3466,6 +3600,7 @@ service InputManagerTvInputCallbackService {
   rpc OnInputStateChanged (OnInputStateChangedRequest) returns (OnInputStateChangedResponse);
   rpc OnInputUpdated (OnInputUpdatedRequest) returns (OnInputUpdatedResponse);
   rpc OnTvInputInfoUpdated (OnTvInputInfoUpdatedRequest) returns (OnTvInputInfoUpdatedResponse);
+  rpc ToString (InputManagerTvInputCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service StreamEventRequestService {
@@ -3474,4 +3609,5 @@ service StreamEventRequestService {
   rpc GetEventName (GetEventNameRequest) returns (GetEventNameResponse);
   rpc GetTargetUri (GetTargetUriRequest) returns (GetTargetUriResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

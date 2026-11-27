@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appsetid"
@@ -93,4 +92,18 @@ func (s *AppSetIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *AppSetIdServer) ToString(ctx context.Context, req *pb.AppSetIdToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppSetId{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

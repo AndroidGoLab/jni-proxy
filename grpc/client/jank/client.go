@@ -109,6 +109,17 @@ func (c *AppJankStatsClient) GetWidgetState(ctx context.Context, handle int64) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppJankStatsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RelativeFrameTimeHistogramClient wraps the gRPC RelativeFrameTimeHistogramService client.
 type RelativeFrameTimeHistogramClient struct {
 	svc pb.RelativeFrameTimeHistogramServiceClient
@@ -148,6 +159,17 @@ func (c *RelativeFrameTimeHistogramClient) GetBucketEndpointsMillis(ctx context.
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RelativeFrameTimeHistogramClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

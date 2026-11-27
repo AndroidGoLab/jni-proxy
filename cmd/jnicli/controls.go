@@ -17,6 +17,22 @@ var controlsDeviceTypesCmd = &cobra.Command{
 	Short: "DeviceTypesService operations",
 }
 
+var controlsDeviceTypesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceTypesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var controlsDeviceTypesValidDeviceTypeCmd = &cobra.Command{
 	Use:   "valid-device-type",
 	Short: "ValidDeviceType RPC",
@@ -104,6 +120,22 @@ var controlsProviderServiceOnUnbindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnbind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var controlsProviderServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -387,6 +419,22 @@ var controlsControlWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var controlsControlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var controlsControlStatefulBuilderCmd = &cobra.Command{
 	Use:   "control-stateful-builder",
 	Short: "ControlStatefulBuilderService operations",
@@ -655,6 +703,22 @@ var controlsControlStatefulBuilderSetZoneCmd = &cobra.Command{
 	},
 }
 
+var controlsControlStatefulBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlStatefulBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var controlsControlStatelessBuilderCmd = &cobra.Command{
 	Use:   "control-stateless-builder",
 	Short: "ControlStatelessBuilderService operations",
@@ -847,7 +911,24 @@ var controlsControlStatelessBuilderSetZoneCmd = &cobra.Command{
 	},
 }
 
+var controlsControlStatelessBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlStatelessBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	controlsDeviceTypesCmd.AddCommand(controlsDeviceTypesToStringCmd)
 	controlsDeviceTypesValidDeviceTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	controlsDeviceTypesCmd.AddCommand(controlsDeviceTypesValidDeviceTypeCmd)
 	controlsCmd.AddCommand(controlsDeviceTypesCmd)
@@ -857,6 +938,7 @@ func init() {
 	controlsProviderServiceCmd.AddCommand(controlsProviderServiceOnBindCmd)
 	controlsProviderServiceOnUnbindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	controlsProviderServiceCmd.AddCommand(controlsProviderServiceOnUnbindCmd)
+	controlsProviderServiceCmd.AddCommand(controlsProviderServiceToStringCmd)
 	controlsProviderServiceRequestAddControlCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	controlsProviderServiceRequestAddControlCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	controlsProviderServiceRequestAddControlCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -879,6 +961,7 @@ func init() {
 	controlsControlWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	controlsControlWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	controlsControlCmd.AddCommand(controlsControlWriteToParcelCmd)
+	controlsControlCmd.AddCommand(controlsControlToStringCmd)
 	controlsCmd.AddCommand(controlsControlCmd)
 	controlsControlStatefulBuilderCmd.AddCommand(controlsControlStatefulBuilderBuildCmd)
 	controlsControlStatefulBuilderSetAppIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -907,6 +990,7 @@ func init() {
 	controlsControlStatefulBuilderCmd.AddCommand(controlsControlStatefulBuilderSetTitleCmd)
 	controlsControlStatefulBuilderSetZoneCmd.Flags().String("arg0", "", "arg0 (string)")
 	controlsControlStatefulBuilderCmd.AddCommand(controlsControlStatefulBuilderSetZoneCmd)
+	controlsControlStatefulBuilderCmd.AddCommand(controlsControlStatefulBuilderToStringCmd)
 	controlsCmd.AddCommand(controlsControlStatefulBuilderCmd)
 	controlsControlStatelessBuilderCmd.AddCommand(controlsControlStatelessBuilderBuildCmd)
 	controlsControlStatelessBuilderSetAppIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -927,6 +1011,7 @@ func init() {
 	controlsControlStatelessBuilderCmd.AddCommand(controlsControlStatelessBuilderSetTitleCmd)
 	controlsControlStatelessBuilderSetZoneCmd.Flags().String("arg0", "", "arg0 (string)")
 	controlsControlStatelessBuilderCmd.AddCommand(controlsControlStatelessBuilderSetZoneCmd)
+	controlsControlStatelessBuilderCmd.AddCommand(controlsControlStatelessBuilderToStringCmd)
 	controlsCmd.AddCommand(controlsControlStatelessBuilderCmd)
 	rootCmd.AddCommand(controlsCmd)
 }

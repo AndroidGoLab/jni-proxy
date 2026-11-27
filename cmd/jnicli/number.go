@@ -125,6 +125,22 @@ var numberLocalizedNumberFormatterWithoutLocaleCmd = &cobra.Command{
 	},
 }
 
+var numberLocalizedNumberFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalizedNumberFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberScientificNotationCmd = &cobra.Command{
 	Use:   "scientific-notation",
 	Short: "ScientificNotationService operations",
@@ -161,6 +177,22 @@ var numberScientificNotationWithMinExponentDigitsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.WithMinExponentDigits(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberScientificNotationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScientificNotationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -211,6 +243,43 @@ var numberUnlocalizedNumberRangeFormatterLocale1_1Cmd = &cobra.Command{
 	},
 }
 
+var numberUnlocalizedNumberRangeFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnlocalizedNumberRangeFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberSimpleNotationCmd = &cobra.Command{
+	Use:   "simple-notation",
+	Short: "SimpleNotationService operations",
+}
+
+var numberSimpleNotationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSimpleNotationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberIntegerWidthCmd = &cobra.Command{
 	Use:   "integer-width",
 	Short: "IntegerWidthService operations",
@@ -228,6 +297,22 @@ var numberIntegerWidthTruncateAtCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.TruncateAt(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberIntegerWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntegerWidthServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -271,6 +356,22 @@ var numberPrecisionTrailingZeroDisplayCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.TrailingZeroDisplay(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberPrecisionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrecisionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -672,6 +773,22 @@ var numberRangeFormatterCmd = &cobra.Command{
 	Short: "RangeFormatterService operations",
 }
 
+var numberRangeFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberRangeFormatterWithCmd = &cobra.Command{
 	Use:   "with",
 	Short: "With RPC",
@@ -731,6 +848,22 @@ var numberRangeFormatterRangeCollapseCmd = &cobra.Command{
 	Short: "RangeFormatterRangeCollapseService operations",
 }
 
+var numberRangeFormatterRangeCollapseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeFormatterRangeCollapseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberRangeFormatterRangeCollapseValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -771,6 +904,22 @@ var numberRangeFormatterRangeIdentityFallbackCmd = &cobra.Command{
 	Short: "RangeFormatterRangeIdentityFallbackService operations",
 }
 
+var numberRangeFormatterRangeIdentityFallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeFormatterRangeIdentityFallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberRangeFormatterRangeIdentityFallbackValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -809,6 +958,22 @@ var numberRangeFormatterRangeIdentityFallbackValueOfCmd = &cobra.Command{
 var numberRangeFormatterRangeIdentityResultCmd = &cobra.Command{
 	Use:   "range-formatter-range-identity-result",
 	Short: "RangeFormatterRangeIdentityResultService operations",
+}
+
+var numberRangeFormatterRangeIdentityResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeFormatterRangeIdentityResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberRangeFormatterRangeIdentityResultValuesCmd = &cobra.Command{
@@ -879,6 +1044,22 @@ var numberRangeFormatterSettingsHashCodeCmd = &cobra.Command{
 		client := pb.NewRangeFormatterSettingsServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberRangeFormatterSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeFormatterSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -966,6 +1147,22 @@ var numberLocalizedNumberRangeFormatterWithoutLocaleCmd = &cobra.Command{
 		client := pb.NewLocalizedNumberRangeFormatterServiceClient(grpcConn)
 		req := &pb.WithoutLocaleRequest{}
 		resp, err := client.WithoutLocale(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberLocalizedNumberRangeFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalizedNumberRangeFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1209,6 +1406,22 @@ var numberFormatterSettingsHashCodeCmd = &cobra.Command{
 	},
 }
 
+var numberFormatterSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberCurrencyPrecisionCmd = &cobra.Command{
 	Use:   "currency-precision",
 	Short: "CurrencyPrecisionService operations",
@@ -1233,9 +1446,41 @@ var numberCurrencyPrecisionWithCurrencyCmd = &cobra.Command{
 	},
 }
 
+var numberCurrencyPrecisionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCurrencyPrecisionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberNotationCmd = &cobra.Command{
 	Use:   "notation",
 	Short: "NotationService operations",
+}
+
+var numberNotationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNotationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberNotationCompactLongCmd = &cobra.Command{
@@ -1321,6 +1566,22 @@ var numberNotationSimpleCmd = &cobra.Command{
 var numberScaleCmd = &cobra.Command{
 	Use:   "scale",
 	Short: "ScaleService operations",
+}
+
+var numberScaleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberScaleByBigDecimalCmd = &cobra.Command{
@@ -1461,9 +1722,41 @@ var numberUnlocalizedNumberFormatterLocale1_1Cmd = &cobra.Command{
 	},
 }
 
+var numberUnlocalizedNumberFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnlocalizedNumberFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberFormatterCmd = &cobra.Command{
 	Use:   "formatter",
 	Short: "FormatterService operations",
+}
+
+var numberFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberFormatterWithCmd = &cobra.Command{
@@ -1525,6 +1818,22 @@ var numberFormatterDecimalSeparatorDisplayCmd = &cobra.Command{
 	Short: "FormatterDecimalSeparatorDisplayService operations",
 }
 
+var numberFormatterDecimalSeparatorDisplayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterDecimalSeparatorDisplayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberFormatterDecimalSeparatorDisplayValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -1563,6 +1872,22 @@ var numberFormatterDecimalSeparatorDisplayValueOfCmd = &cobra.Command{
 var numberFormatterGroupingStrategyCmd = &cobra.Command{
 	Use:   "formatter-grouping-strategy",
 	Short: "FormatterGroupingStrategyService operations",
+}
+
+var numberFormatterGroupingStrategyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterGroupingStrategyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberFormatterGroupingStrategyValuesCmd = &cobra.Command{
@@ -1605,6 +1930,22 @@ var numberFormatterRoundingPriorityCmd = &cobra.Command{
 	Short: "FormatterRoundingPriorityService operations",
 }
 
+var numberFormatterRoundingPriorityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterRoundingPriorityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberFormatterRoundingPriorityValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -1643,6 +1984,22 @@ var numberFormatterRoundingPriorityValueOfCmd = &cobra.Command{
 var numberFormatterSignDisplayCmd = &cobra.Command{
 	Use:   "formatter-sign-display",
 	Short: "FormatterSignDisplayService operations",
+}
+
+var numberFormatterSignDisplayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterSignDisplayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var numberFormatterSignDisplayValuesCmd = &cobra.Command{
@@ -1685,6 +2042,22 @@ var numberFormatterTrailingZeroDisplayCmd = &cobra.Command{
 	Short: "FormatterTrailingZeroDisplayService operations",
 }
 
+var numberFormatterTrailingZeroDisplayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterTrailingZeroDisplayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberFormatterTrailingZeroDisplayValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -1725,6 +2098,22 @@ var numberFormatterUnitWidthCmd = &cobra.Command{
 	Short: "FormatterUnitWidthService operations",
 }
 
+var numberFormatterUnitWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatterUnitWidthServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var numberFormatterUnitWidthValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -1753,6 +2142,27 @@ var numberFormatterUnitWidthValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var numberCompactNotationCmd = &cobra.Command{
+	Use:   "compact-notation",
+	Short: "CompactNotationService operations",
+}
+
+var numberCompactNotationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCompactNotationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1828,6 +2238,22 @@ var numberFractionPrecisionWithSignificantDigitsCmd = &cobra.Command{
 	},
 }
 
+var numberFractionPrecisionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFractionPrecisionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	numberLocalizedNumberFormatterFormat1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberLocalizedNumberFormatterCmd.AddCommand(numberLocalizedNumberFormatterFormat1Cmd)
@@ -1839,24 +2265,31 @@ func init() {
 	numberLocalizedNumberFormatterCmd.AddCommand(numberLocalizedNumberFormatterFormat1_3Cmd)
 	numberLocalizedNumberFormatterCmd.AddCommand(numberLocalizedNumberFormatterToFormatCmd)
 	numberLocalizedNumberFormatterCmd.AddCommand(numberLocalizedNumberFormatterWithoutLocaleCmd)
+	numberLocalizedNumberFormatterCmd.AddCommand(numberLocalizedNumberFormatterToStringCmd)
 	numberCmd.AddCommand(numberLocalizedNumberFormatterCmd)
 	numberScientificNotationWithExponentSignDisplayCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberScientificNotationCmd.AddCommand(numberScientificNotationWithExponentSignDisplayCmd)
 	numberScientificNotationWithMinExponentDigitsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	numberScientificNotationCmd.AddCommand(numberScientificNotationWithMinExponentDigitsCmd)
+	numberScientificNotationCmd.AddCommand(numberScientificNotationToStringCmd)
 	numberCmd.AddCommand(numberScientificNotationCmd)
 	numberUnlocalizedNumberRangeFormatterLocale1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberUnlocalizedNumberRangeFormatterCmd.AddCommand(numberUnlocalizedNumberRangeFormatterLocale1Cmd)
 	numberUnlocalizedNumberRangeFormatterLocale1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberUnlocalizedNumberRangeFormatterCmd.AddCommand(numberUnlocalizedNumberRangeFormatterLocale1_1Cmd)
+	numberUnlocalizedNumberRangeFormatterCmd.AddCommand(numberUnlocalizedNumberRangeFormatterToStringCmd)
 	numberCmd.AddCommand(numberUnlocalizedNumberRangeFormatterCmd)
+	numberSimpleNotationCmd.AddCommand(numberSimpleNotationToStringCmd)
+	numberCmd.AddCommand(numberSimpleNotationCmd)
 	numberIntegerWidthTruncateAtCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	numberIntegerWidthCmd.AddCommand(numberIntegerWidthTruncateAtCmd)
+	numberIntegerWidthCmd.AddCommand(numberIntegerWidthToStringCmd)
 	numberIntegerWidthZeroFillToCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	numberIntegerWidthCmd.AddCommand(numberIntegerWidthZeroFillToCmd)
 	numberCmd.AddCommand(numberIntegerWidthCmd)
 	numberPrecisionTrailingZeroDisplayCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberPrecisionCmd.AddCommand(numberPrecisionTrailingZeroDisplayCmd)
+	numberPrecisionCmd.AddCommand(numberPrecisionToStringCmd)
 	numberPrecisionCurrencyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberPrecisionCmd.AddCommand(numberPrecisionCurrencyCmd)
 	numberPrecisionFixedFractionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1896,20 +2329,24 @@ func init() {
 	numberFormattedNumberCmd.AddCommand(numberFormattedNumberToCharacterIteratorCmd)
 	numberFormattedNumberCmd.AddCommand(numberFormattedNumberToStringCmd)
 	numberCmd.AddCommand(numberFormattedNumberCmd)
+	numberRangeFormatterCmd.AddCommand(numberRangeFormatterToStringCmd)
 	numberRangeFormatterCmd.AddCommand(numberRangeFormatterWithCmd)
 	numberRangeFormatterWithLocale1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberRangeFormatterCmd.AddCommand(numberRangeFormatterWithLocale1Cmd)
 	numberRangeFormatterWithLocale1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberRangeFormatterCmd.AddCommand(numberRangeFormatterWithLocale1_1Cmd)
 	numberCmd.AddCommand(numberRangeFormatterCmd)
+	numberRangeFormatterRangeCollapseCmd.AddCommand(numberRangeFormatterRangeCollapseToStringCmd)
 	numberRangeFormatterRangeCollapseCmd.AddCommand(numberRangeFormatterRangeCollapseValuesCmd)
 	numberRangeFormatterRangeCollapseValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberRangeFormatterRangeCollapseCmd.AddCommand(numberRangeFormatterRangeCollapseValueOfCmd)
 	numberCmd.AddCommand(numberRangeFormatterRangeCollapseCmd)
+	numberRangeFormatterRangeIdentityFallbackCmd.AddCommand(numberRangeFormatterRangeIdentityFallbackToStringCmd)
 	numberRangeFormatterRangeIdentityFallbackCmd.AddCommand(numberRangeFormatterRangeIdentityFallbackValuesCmd)
 	numberRangeFormatterRangeIdentityFallbackValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberRangeFormatterRangeIdentityFallbackCmd.AddCommand(numberRangeFormatterRangeIdentityFallbackValueOfCmd)
 	numberCmd.AddCommand(numberRangeFormatterRangeIdentityFallbackCmd)
+	numberRangeFormatterRangeIdentityResultCmd.AddCommand(numberRangeFormatterRangeIdentityResultToStringCmd)
 	numberRangeFormatterRangeIdentityResultCmd.AddCommand(numberRangeFormatterRangeIdentityResultValuesCmd)
 	numberRangeFormatterRangeIdentityResultValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberRangeFormatterRangeIdentityResultCmd.AddCommand(numberRangeFormatterRangeIdentityResultValueOfCmd)
@@ -1917,6 +2354,7 @@ func init() {
 	numberRangeFormatterSettingsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberRangeFormatterSettingsCmd.AddCommand(numberRangeFormatterSettingsEqualsCmd)
 	numberRangeFormatterSettingsCmd.AddCommand(numberRangeFormatterSettingsHashCodeCmd)
+	numberRangeFormatterSettingsCmd.AddCommand(numberRangeFormatterSettingsToStringCmd)
 	numberCmd.AddCommand(numberRangeFormatterSettingsCmd)
 	numberLocalizedNumberRangeFormatterFormatRange2Cmd.Flags().Float64("arg0", 0, "arg0 (float64)")
 	numberLocalizedNumberRangeFormatterFormatRange2Cmd.Flags().Float64("arg1", 0, "arg1 (float64)")
@@ -1928,6 +2366,7 @@ func init() {
 	numberLocalizedNumberRangeFormatterFormatRange2_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	numberLocalizedNumberRangeFormatterCmd.AddCommand(numberLocalizedNumberRangeFormatterFormatRange2_2Cmd)
 	numberLocalizedNumberRangeFormatterCmd.AddCommand(numberLocalizedNumberRangeFormatterWithoutLocaleCmd)
+	numberLocalizedNumberRangeFormatterCmd.AddCommand(numberLocalizedNumberRangeFormatterToStringCmd)
 	numberCmd.AddCommand(numberLocalizedNumberRangeFormatterCmd)
 	numberFormattedNumberRangeCharAtCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	numberFormattedNumberRangeCmd.AddCommand(numberFormattedNumberRangeCharAtCmd)
@@ -1949,16 +2388,20 @@ func init() {
 	numberFormatterSettingsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberFormatterSettingsCmd.AddCommand(numberFormatterSettingsEqualsCmd)
 	numberFormatterSettingsCmd.AddCommand(numberFormatterSettingsHashCodeCmd)
+	numberFormatterSettingsCmd.AddCommand(numberFormatterSettingsToStringCmd)
 	numberCmd.AddCommand(numberFormatterSettingsCmd)
 	numberCurrencyPrecisionWithCurrencyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberCurrencyPrecisionCmd.AddCommand(numberCurrencyPrecisionWithCurrencyCmd)
+	numberCurrencyPrecisionCmd.AddCommand(numberCurrencyPrecisionToStringCmd)
 	numberCmd.AddCommand(numberCurrencyPrecisionCmd)
+	numberNotationCmd.AddCommand(numberNotationToStringCmd)
 	numberNotationCmd.AddCommand(numberNotationCompactLongCmd)
 	numberNotationCmd.AddCommand(numberNotationCompactShortCmd)
 	numberNotationCmd.AddCommand(numberNotationEngineeringCmd)
 	numberNotationCmd.AddCommand(numberNotationScientificCmd)
 	numberNotationCmd.AddCommand(numberNotationSimpleCmd)
 	numberCmd.AddCommand(numberNotationCmd)
+	numberScaleCmd.AddCommand(numberScaleToStringCmd)
 	numberScaleByBigDecimalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberScaleCmd.AddCommand(numberScaleByBigDecimalCmd)
 	numberScaleByDoubleCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
@@ -1974,37 +2417,47 @@ func init() {
 	numberUnlocalizedNumberFormatterCmd.AddCommand(numberUnlocalizedNumberFormatterLocale1Cmd)
 	numberUnlocalizedNumberFormatterLocale1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberUnlocalizedNumberFormatterCmd.AddCommand(numberUnlocalizedNumberFormatterLocale1_1Cmd)
+	numberUnlocalizedNumberFormatterCmd.AddCommand(numberUnlocalizedNumberFormatterToStringCmd)
 	numberCmd.AddCommand(numberUnlocalizedNumberFormatterCmd)
+	numberFormatterCmd.AddCommand(numberFormatterToStringCmd)
 	numberFormatterCmd.AddCommand(numberFormatterWithCmd)
 	numberFormatterWithLocale1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberFormatterCmd.AddCommand(numberFormatterWithLocale1Cmd)
 	numberFormatterWithLocale1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	numberFormatterCmd.AddCommand(numberFormatterWithLocale1_1Cmd)
 	numberCmd.AddCommand(numberFormatterCmd)
+	numberFormatterDecimalSeparatorDisplayCmd.AddCommand(numberFormatterDecimalSeparatorDisplayToStringCmd)
 	numberFormatterDecimalSeparatorDisplayCmd.AddCommand(numberFormatterDecimalSeparatorDisplayValuesCmd)
 	numberFormatterDecimalSeparatorDisplayValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterDecimalSeparatorDisplayCmd.AddCommand(numberFormatterDecimalSeparatorDisplayValueOfCmd)
 	numberCmd.AddCommand(numberFormatterDecimalSeparatorDisplayCmd)
+	numberFormatterGroupingStrategyCmd.AddCommand(numberFormatterGroupingStrategyToStringCmd)
 	numberFormatterGroupingStrategyCmd.AddCommand(numberFormatterGroupingStrategyValuesCmd)
 	numberFormatterGroupingStrategyValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterGroupingStrategyCmd.AddCommand(numberFormatterGroupingStrategyValueOfCmd)
 	numberCmd.AddCommand(numberFormatterGroupingStrategyCmd)
+	numberFormatterRoundingPriorityCmd.AddCommand(numberFormatterRoundingPriorityToStringCmd)
 	numberFormatterRoundingPriorityCmd.AddCommand(numberFormatterRoundingPriorityValuesCmd)
 	numberFormatterRoundingPriorityValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterRoundingPriorityCmd.AddCommand(numberFormatterRoundingPriorityValueOfCmd)
 	numberCmd.AddCommand(numberFormatterRoundingPriorityCmd)
+	numberFormatterSignDisplayCmd.AddCommand(numberFormatterSignDisplayToStringCmd)
 	numberFormatterSignDisplayCmd.AddCommand(numberFormatterSignDisplayValuesCmd)
 	numberFormatterSignDisplayValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterSignDisplayCmd.AddCommand(numberFormatterSignDisplayValueOfCmd)
 	numberCmd.AddCommand(numberFormatterSignDisplayCmd)
+	numberFormatterTrailingZeroDisplayCmd.AddCommand(numberFormatterTrailingZeroDisplayToStringCmd)
 	numberFormatterTrailingZeroDisplayCmd.AddCommand(numberFormatterTrailingZeroDisplayValuesCmd)
 	numberFormatterTrailingZeroDisplayValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterTrailingZeroDisplayCmd.AddCommand(numberFormatterTrailingZeroDisplayValueOfCmd)
 	numberCmd.AddCommand(numberFormatterTrailingZeroDisplayCmd)
+	numberFormatterUnitWidthCmd.AddCommand(numberFormatterUnitWidthToStringCmd)
 	numberFormatterUnitWidthCmd.AddCommand(numberFormatterUnitWidthValuesCmd)
 	numberFormatterUnitWidthValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	numberFormatterUnitWidthCmd.AddCommand(numberFormatterUnitWidthValueOfCmd)
 	numberCmd.AddCommand(numberFormatterUnitWidthCmd)
+	numberCompactNotationCmd.AddCommand(numberCompactNotationToStringCmd)
+	numberCmd.AddCommand(numberCompactNotationCmd)
 	numberFractionPrecisionWithMaxDigitsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	numberFractionPrecisionCmd.AddCommand(numberFractionPrecisionWithMaxDigitsCmd)
 	numberFractionPrecisionWithMinDigitsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -2013,6 +2466,7 @@ func init() {
 	numberFractionPrecisionWithSignificantDigitsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	numberFractionPrecisionWithSignificantDigitsCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	numberFractionPrecisionCmd.AddCommand(numberFractionPrecisionWithSignificantDigitsCmd)
+	numberFractionPrecisionCmd.AddCommand(numberFractionPrecisionToStringCmd)
 	numberCmd.AddCommand(numberFractionPrecisionCmd)
 	rootCmd.AddCommand(numberCmd)
 }

@@ -33,8 +33,25 @@ var persistentdataPersistentDataBlockManagerIsFactoryResetProtectionActiveCmd = 
 	},
 }
 
+var persistentdataPersistentDataBlockManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersistentDataBlockManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	persistentdataPersistentDataBlockManagerCmd.AddCommand(persistentdataPersistentDataBlockManagerIsFactoryResetProtectionActiveCmd)
+	persistentdataPersistentDataBlockManagerCmd.AddCommand(persistentdataPersistentDataBlockManagerToStringCmd)
 	persistentdataCmd.AddCommand(persistentdataPersistentDataBlockManagerCmd)
 	rootCmd.AddCommand(persistentdataCmd)
 }

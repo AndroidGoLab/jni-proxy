@@ -6,6 +6,21 @@ package nfc;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/nfc";
 
+message NewTagLostExceptionRequest {
+}
+
+message NewTagLostExceptionResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewNdefRecordRequest {
   int64 arg0 = 1;
 }
@@ -84,14 +99,6 @@ message ToMimeTypeRequest {
 }
 
 message ToMimeTypeResponse {
-  string result = 1;
-}
-
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
   string result = 1;
 }
 
@@ -241,11 +248,17 @@ message GetRecordsResponse {
   int64 result = 1;
 }
 
+message EventToStringRequest {
+}
+
 message GetDefaultAdapterRequest {
 }
 
 message GetDefaultAdapterResponse {
   int64 result = 1;
+}
+
+message ManagerToStringRequest {
 }
 
 message CanMakeReadOnlyRequest {
@@ -328,6 +341,9 @@ message WriteNdefMessageRequest {
 }
 
 message WriteNdefMessageResponse {
+}
+
+message NdefToStringRequest {
 }
 
 message GetRequest {
@@ -429,6 +445,9 @@ message TransceiveRequest {
 
 message TransceiveResponse {
   int64 result = 1;
+}
+
+message IsoDepToStringRequest {
 }
 
 message DisableRequest {
@@ -573,6 +592,9 @@ message SetObserveModeEnabledResponse {
   bool result = 1;
 }
 
+message AdapterToStringRequest {
+}
+
 message AdapterGetDefaultAdapterRequest {
   int64 arg0 = 1;
 }
@@ -585,12 +607,18 @@ message CreateBeamUrisResponse {
   int64 result = 1;
 }
 
+message AdapterCreateBeamUrisCallbackToStringRequest {
+}
+
 message CreateNdefMessageRequest {
   int64 arg0 = 1;
 }
 
 message CreateNdefMessageResponse {
   int64 result = 1;
+}
+
+message AdapterCreateNdefMessageCallbackToStringRequest {
 }
 
 message OnNdefPushCompleteRequest {
@@ -600,10 +628,16 @@ message OnNdefPushCompleteRequest {
 message OnNdefPushCompleteResponse {
 }
 
+message AdapterOnNdefPushCompleteCallbackToStringRequest {
+}
+
 message OnTagRemovedRequest {
 }
 
 message OnTagRemovedResponse {
+}
+
+message AdapterOnTagRemovedListenerToStringRequest {
 }
 
 message OnTagDiscoveredRequest {
@@ -611,6 +645,21 @@ message OnTagDiscoveredRequest {
 }
 
 message OnTagDiscoveredResponse {
+}
+
+message AdapterReaderCallbackToStringRequest {
+}
+
+message NewFormatExceptionRequest {
+}
+
+message NewFormatExceptionResponse {
+  int64 result = 1;
+}
+
+service TagLostExceptionService {
+  rpc NewTagLostException (NewTagLostExceptionRequest) returns (NewTagLostExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NdefRecordService {
@@ -666,8 +715,13 @@ service NdefMessageService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service EventService {
+  rpc ToString (EventToStringRequest) returns (ToStringResponse);
+}
+
 service ManagerService {
   rpc GetDefaultAdapter (GetDefaultAdapterRequest) returns (GetDefaultAdapterResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
 }
 
 service NdefService {
@@ -683,6 +737,7 @@ service NdefService {
   rpc IsWritable (IsWritableRequest) returns (IsWritableResponse);
   rpc MakeReadOnly (MakeReadOnlyRequest) returns (MakeReadOnlyResponse);
   rpc WriteNdefMessage (WriteNdefMessageRequest) returns (WriteNdefMessageResponse);
+  rpc ToString (NdefToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -694,6 +749,7 @@ service AntennaInfoService {
   rpc GetDeviceWidth (GetDeviceWidthRequest) returns (GetDeviceWidthResponse);
   rpc IsDeviceFoldable (IsDeviceFoldableRequest) returns (IsDeviceFoldableResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IsoDepService {
@@ -708,6 +764,7 @@ service IsoDepService {
   rpc IsExtendedLengthApduSupported (IsExtendedLengthApduSupportedRequest) returns (IsExtendedLengthApduSupportedResponse);
   rpc SetTimeout (SetTimeoutRequest) returns (SetTimeoutResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
+  rpc ToString (IsoDepToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -731,25 +788,36 @@ service AdapterService {
   rpc ResetDiscoveryTechnology (ResetDiscoveryTechnologyRequest) returns (ResetDiscoveryTechnologyResponse);
   rpc SetDiscoveryTechnology (SetDiscoveryTechnologyRequest) returns (SetDiscoveryTechnologyResponse);
   rpc SetObserveModeEnabled (SetObserveModeEnabledRequest) returns (SetObserveModeEnabledResponse);
+  rpc ToString (AdapterToStringRequest) returns (ToStringResponse);
   rpc GetDefaultAdapter (AdapterGetDefaultAdapterRequest) returns (GetDefaultAdapterResponse);
 }
 
 service AdapterCreateBeamUrisCallbackService {
   rpc CreateBeamUris (CreateBeamUrisRequest) returns (CreateBeamUrisResponse);
+  rpc ToString (AdapterCreateBeamUrisCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterCreateNdefMessageCallbackService {
   rpc CreateNdefMessage (CreateNdefMessageRequest) returns (CreateNdefMessageResponse);
+  rpc ToString (AdapterCreateNdefMessageCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterOnNdefPushCompleteCallbackService {
   rpc OnNdefPushComplete (OnNdefPushCompleteRequest) returns (OnNdefPushCompleteResponse);
+  rpc ToString (AdapterOnNdefPushCompleteCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterOnTagRemovedListenerService {
   rpc OnTagRemoved (OnTagRemovedRequest) returns (OnTagRemovedResponse);
+  rpc ToString (AdapterOnTagRemovedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterReaderCallbackService {
   rpc OnTagDiscovered (OnTagDiscoveredRequest) returns (OnTagDiscoveredResponse);
+  rpc ToString (AdapterReaderCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service FormatExceptionService {
+  rpc NewFormatException (NewFormatExceptionRequest) returns (NewFormatExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -12,6 +12,46 @@ var sqliteCmd = &cobra.Command{
 	Short: "sqlite service operations",
 }
 
+var sqliteSQLiteDiskIOExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-disk-io-exception",
+	Short: "SQLiteDiskIOExceptionService operations",
+}
+
+var sqliteSQLiteDiskIOExceptionNewSQLiteDiskIOExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-disk-io-exception",
+	Short: "NewSQLiteDiskIOException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDiskIOExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteDiskIOExceptionRequest{}
+		resp, err := client.NewSQLiteDiskIOException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDiskIOExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDiskIOExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteProgramCmd = &cobra.Command{
 	Use:   "sq-lite-program",
 	Short: "SQLiteProgramService operations",
@@ -168,6 +208,22 @@ var sqliteSQLiteProgramGetUniqueIdCmd = &cobra.Command{
 		client := pb.NewSQLiteProgramServiceClient(grpcConn)
 		req := &pb.GetUniqueIdRequest{}
 		resp, err := client.GetUniqueId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteProgramToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteProgramServiceClient(grpcConn)
+		req := &pb.SQLiteProgramToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1400,7 +1456,7 @@ var sqliteSQLiteDatabaseToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSQLiteDatabaseServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SQLiteDatabaseToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1757,6 +1813,22 @@ var sqliteSQLiteDatabaseCursorFactoryNewCursorCmd = &cobra.Command{
 	},
 }
 
+var sqliteSQLiteDatabaseCursorFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseCursorFactoryServiceClient(grpcConn)
+		req := &pb.SQLiteDatabaseCursorFactoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteDatabaseOpenParamsCmd = &cobra.Command{
 	Use:   "sq-lite-database-open-params",
 	Short: "SQLiteDatabaseOpenParamsService operations",
@@ -1890,6 +1962,22 @@ var sqliteSQLiteDatabaseOpenParamsGetSynchronousModeCmd = &cobra.Command{
 	},
 }
 
+var sqliteSQLiteDatabaseOpenParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseOpenParamsServiceClient(grpcConn)
+		req := &pb.SQLiteDatabaseOpenParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteStatementCmd = &cobra.Command{
 	Use:   "sq-lite-statement",
 	Short: "SQLiteStatementService operations",
@@ -1998,7 +2086,207 @@ var sqliteSQLiteStatementToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSQLiteStatementServiceClient(grpcConn)
+		req := &pb.SQLiteStatementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteAbortExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-abort-exception",
+	Short: "SQLiteAbortExceptionService operations",
+}
+
+var sqliteSQLiteAbortExceptionNewSQLiteAbortExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-abort-exception",
+	Short: "NewSQLiteAbortException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteAbortExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteAbortExceptionRequest{}
+		resp, err := client.NewSQLiteAbortException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteAbortExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteAbortExceptionServiceClient(grpcConn)
 		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDoneExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-done-exception",
+	Short: "SQLiteDoneExceptionService operations",
+}
+
+var sqliteSQLiteDoneExceptionNewSQLiteDoneExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-done-exception",
+	Short: "NewSQLiteDoneException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDoneExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteDoneExceptionRequest{}
+		resp, err := client.NewSQLiteDoneException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDoneExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDoneExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteBlobTooBigExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-blob-too-big-exception",
+	Short: "SQLiteBlobTooBigExceptionService operations",
+}
+
+var sqliteSQLiteBlobTooBigExceptionNewSQLiteBlobTooBigExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-blob-too-big-exception",
+	Short: "NewSQLiteBlobTooBigException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteBlobTooBigExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteBlobTooBigExceptionRequest{}
+		resp, err := client.NewSQLiteBlobTooBigException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteBlobTooBigExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteBlobTooBigExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteConstraintExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-constraint-exception",
+	Short: "SQLiteConstraintExceptionService operations",
+}
+
+var sqliteSQLiteConstraintExceptionNewSQLiteConstraintExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-constraint-exception",
+	Short: "NewSQLiteConstraintException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteConstraintExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteConstraintExceptionRequest{}
+		resp, err := client.NewSQLiteConstraintException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteConstraintExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteConstraintExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteMisuseExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-misuse-exception",
+	Short: "SQLiteMisuseExceptionService operations",
+}
+
+var sqliteSQLiteMisuseExceptionNewSQLiteMisuseExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-misuse-exception",
+	Short: "NewSQLiteMisuseException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteMisuseExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteMisuseExceptionRequest{}
+		resp, err := client.NewSQLiteMisuseException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteMisuseExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteMisuseExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2246,6 +2534,102 @@ var sqliteSQLiteOpenHelperSetWriteAheadLoggingEnabledCmd = &cobra.Command{
 	},
 }
 
+var sqliteSQLiteOpenHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteOpenHelperServiceClient(grpcConn)
+		req := &pb.SQLiteOpenHelperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-exception",
+	Short: "SQLiteExceptionService operations",
+}
+
+var sqliteSQLiteExceptionNewSQLiteExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-exception",
+	Short: "NewSQLiteException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteExceptionRequest{}
+		resp, err := client.NewSQLiteException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteReadOnlyDatabaseExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-read-only-database-exception",
+	Short: "SQLiteReadOnlyDatabaseExceptionService operations",
+}
+
+var sqliteSQLiteReadOnlyDatabaseExceptionNewSQLiteReadOnlyDatabaseExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-read-only-database-exception",
+	Short: "NewSQLiteReadOnlyDatabaseException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteReadOnlyDatabaseExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteReadOnlyDatabaseExceptionRequest{}
+		resp, err := client.NewSQLiteReadOnlyDatabaseException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteReadOnlyDatabaseExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteReadOnlyDatabaseExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteTransactionListenerCmd = &cobra.Command{
 	Use:   "sq-lite-transaction-listener",
 	Short: "SQLiteTransactionListenerService operations",
@@ -2292,6 +2676,62 @@ var sqliteSQLiteTransactionListenerOnRollbackCmd = &cobra.Command{
 		client := pb.NewSQLiteTransactionListenerServiceClient(grpcConn)
 		req := &pb.OnRollbackRequest{}
 		resp, err := client.OnRollback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteTransactionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteTransactionListenerServiceClient(grpcConn)
+		req := &pb.SQLiteTransactionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteOutOfMemoryExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-out-of-memory-exception",
+	Short: "SQLiteOutOfMemoryExceptionService operations",
+}
+
+var sqliteSQLiteOutOfMemoryExceptionNewSQLiteOutOfMemoryExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-out-of-memory-exception",
+	Short: "NewSQLiteOutOfMemoryException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteOutOfMemoryExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteOutOfMemoryExceptionRequest{}
+		resp, err := client.NewSQLiteOutOfMemoryException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteOutOfMemoryExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteOutOfMemoryExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2396,6 +2836,22 @@ var sqliteSQLiteCursorDriverSetBindArgumentsCmd = &cobra.Command{
 	},
 }
 
+var sqliteSQLiteCursorDriverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteCursorDriverServiceClient(grpcConn)
+		req := &pb.SQLiteCursorDriverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteClosableCmd = &cobra.Command{
 	Use:   "sq-lite-closable",
 	Short: "SQLiteClosableService operations",
@@ -2458,6 +2914,222 @@ var sqliteSQLiteClosableReleaseReferenceFromContainerCmd = &cobra.Command{
 		client := pb.NewSQLiteClosableServiceClient(grpcConn)
 		req := &pb.ReleaseReferenceFromContainerRequest{}
 		resp, err := client.ReleaseReferenceFromContainer(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteClosableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteClosableServiceClient(grpcConn)
+		req := &pb.SQLiteClosableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteTableLockedExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-table-locked-exception",
+	Short: "SQLiteTableLockedExceptionService operations",
+}
+
+var sqliteSQLiteTableLockedExceptionNewSQLiteTableLockedExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-table-locked-exception",
+	Short: "NewSQLiteTableLockedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteTableLockedExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteTableLockedExceptionRequest{}
+		resp, err := client.NewSQLiteTableLockedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteTableLockedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteTableLockedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteCantOpenDatabaseExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-cant-open-database-exception",
+	Short: "SQLiteCantOpenDatabaseExceptionService operations",
+}
+
+var sqliteSQLiteCantOpenDatabaseExceptionNewSQLiteCantOpenDatabaseExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-cant-open-database-exception",
+	Short: "NewSQLiteCantOpenDatabaseException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteCantOpenDatabaseExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteCantOpenDatabaseExceptionRequest{}
+		resp, err := client.NewSQLiteCantOpenDatabaseException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteCantOpenDatabaseExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteCantOpenDatabaseExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteFullExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-full-exception",
+	Short: "SQLiteFullExceptionService operations",
+}
+
+var sqliteSQLiteFullExceptionNewSQLiteFullExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-full-exception",
+	Short: "NewSQLiteFullException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteFullExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteFullExceptionRequest{}
+		resp, err := client.NewSQLiteFullException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteFullExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteFullExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatabaseLockedExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-database-locked-exception",
+	Short: "SQLiteDatabaseLockedExceptionService operations",
+}
+
+var sqliteSQLiteDatabaseLockedExceptionNewSQLiteDatabaseLockedExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-database-locked-exception",
+	Short: "NewSQLiteDatabaseLockedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseLockedExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteDatabaseLockedExceptionRequest{}
+		resp, err := client.NewSQLiteDatabaseLockedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatabaseLockedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseLockedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatabaseCorruptExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-database-corrupt-exception",
+	Short: "SQLiteDatabaseCorruptExceptionService operations",
+}
+
+var sqliteSQLiteDatabaseCorruptExceptionNewSQLiteDatabaseCorruptExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-database-corrupt-exception",
+	Short: "NewSQLiteDatabaseCorruptException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseCorruptExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteDatabaseCorruptExceptionRequest{}
+		resp, err := client.NewSQLiteDatabaseCorruptException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatabaseCorruptExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatabaseCorruptExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2967,7 +3639,47 @@ var sqliteSQLiteRawStatementToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSQLiteRawStatementServiceClient(grpcConn)
+		req := &pb.SQLiteRawStatementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatatypeMismatchExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-datatype-mismatch-exception",
+	Short: "SQLiteDatatypeMismatchExceptionService operations",
+}
+
+var sqliteSQLiteDatatypeMismatchExceptionNewSQLiteDatatypeMismatchExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-datatype-mismatch-exception",
+	Short: "NewSQLiteDatatypeMismatchException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatatypeMismatchExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteDatatypeMismatchExceptionRequest{}
+		resp, err := client.NewSQLiteDatatypeMismatchException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteDatatypeMismatchExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteDatatypeMismatchExceptionServiceClient(grpcConn)
 		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2988,7 +3700,47 @@ var sqliteSQLiteQueryToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSQLiteQueryServiceClient(grpcConn)
+		req := &pb.SQLiteQueryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteAccessPermExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-access-perm-exception",
+	Short: "SQLiteAccessPermExceptionService operations",
+}
+
+var sqliteSQLiteAccessPermExceptionNewSQLiteAccessPermExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-access-perm-exception",
+	Short: "NewSQLiteAccessPermException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteAccessPermExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteAccessPermExceptionRequest{}
+		resp, err := client.NewSQLiteAccessPermException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteAccessPermExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteAccessPermExceptionServiceClient(grpcConn)
 		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3247,6 +3999,65 @@ var sqliteSQLiteCursorSetWindowCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetWindow(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteCursorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionCmd = &cobra.Command{
+	Use:   "sq-lite-bind-or-column-index-out-of-range-exception",
+	Short: "SQLiteBindOrColumnIndexOutOfRangeExceptionService operations",
+}
+
+var sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionNewSQLiteBindOrColumnIndexOutOfRangeExceptionCmd = &cobra.Command{
+	Use:   "new-sq-lite-bind-or-column-index-out-of-range-exception",
+	Short: "NewSQLiteBindOrColumnIndexOutOfRangeException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionRequest{}
+		resp, err := client.NewSQLiteBindOrColumnIndexOutOfRangeException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3924,6 +4735,25 @@ var sqliteSQLiteQueryBuilderUpdateCmd = &cobra.Command{
 	},
 }
 
+var sqliteSQLiteQueryBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLiteQueryBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sqliteSQLiteQueryBuilderAppendColumnsCmd = &cobra.Command{
 	Use:   "append-columns",
 	Short: "AppendColumns RPC",
@@ -3993,6 +4823,10 @@ var sqliteSQLiteQueryBuilderBuildQueryStringCmd = &cobra.Command{
 }
 
 func init() {
+	sqliteSQLiteDiskIOExceptionCmd.AddCommand(sqliteSQLiteDiskIOExceptionNewSQLiteDiskIOExceptionCmd)
+	sqliteSQLiteDiskIOExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteDiskIOExceptionCmd.AddCommand(sqliteSQLiteDiskIOExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteDiskIOExceptionCmd)
 	sqliteSQLiteProgramBindAllArgsAsStringsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sqliteSQLiteProgramCmd.AddCommand(sqliteSQLiteProgramBindAllArgsAsStringsCmd)
 	sqliteSQLiteProgramBindBlobCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4011,6 +4845,7 @@ func init() {
 	sqliteSQLiteProgramCmd.AddCommand(sqliteSQLiteProgramBindStringCmd)
 	sqliteSQLiteProgramCmd.AddCommand(sqliteSQLiteProgramClearBindingsCmd)
 	sqliteSQLiteProgramCmd.AddCommand(sqliteSQLiteProgramGetUniqueIdCmd)
+	sqliteSQLiteProgramCmd.AddCommand(sqliteSQLiteProgramToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteProgramCmd)
 	sqliteSQLiteDatabaseCmd.AddCommand(sqliteSQLiteDatabaseBeginTransactionCmd)
 	sqliteSQLiteDatabaseCmd.AddCommand(sqliteSQLiteDatabaseBeginTransactionNonExclusiveCmd)
@@ -4225,6 +5060,7 @@ func init() {
 	sqliteSQLiteDatabaseCursorFactoryNewCursorCmd.Flags().String("arg2", "", "arg2 (string)")
 	sqliteSQLiteDatabaseCursorFactoryNewCursorCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	sqliteSQLiteDatabaseCursorFactoryCmd.AddCommand(sqliteSQLiteDatabaseCursorFactoryNewCursorCmd)
+	sqliteSQLiteDatabaseCursorFactoryCmd.AddCommand(sqliteSQLiteDatabaseCursorFactoryToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteDatabaseCursorFactoryCmd)
 	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsGetCursorFactoryCmd)
 	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsGetErrorHandlerCmd)
@@ -4234,6 +5070,7 @@ func init() {
 	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsGetLookasideSlotSizeCmd)
 	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsGetOpenFlagsCmd)
 	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsGetSynchronousModeCmd)
+	sqliteSQLiteDatabaseOpenParamsCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteDatabaseOpenParamsCmd)
 	sqliteSQLiteStatementCmd.AddCommand(sqliteSQLiteStatementExecuteCmd)
 	sqliteSQLiteStatementCmd.AddCommand(sqliteSQLiteStatementExecuteInsertCmd)
@@ -4243,6 +5080,26 @@ func init() {
 	sqliteSQLiteStatementCmd.AddCommand(sqliteSQLiteStatementSimpleQueryForStringCmd)
 	sqliteSQLiteStatementCmd.AddCommand(sqliteSQLiteStatementToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteStatementCmd)
+	sqliteSQLiteAbortExceptionCmd.AddCommand(sqliteSQLiteAbortExceptionNewSQLiteAbortExceptionCmd)
+	sqliteSQLiteAbortExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteAbortExceptionCmd.AddCommand(sqliteSQLiteAbortExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteAbortExceptionCmd)
+	sqliteSQLiteDoneExceptionCmd.AddCommand(sqliteSQLiteDoneExceptionNewSQLiteDoneExceptionCmd)
+	sqliteSQLiteDoneExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteDoneExceptionCmd.AddCommand(sqliteSQLiteDoneExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteDoneExceptionCmd)
+	sqliteSQLiteBlobTooBigExceptionCmd.AddCommand(sqliteSQLiteBlobTooBigExceptionNewSQLiteBlobTooBigExceptionCmd)
+	sqliteSQLiteBlobTooBigExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteBlobTooBigExceptionCmd.AddCommand(sqliteSQLiteBlobTooBigExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteBlobTooBigExceptionCmd)
+	sqliteSQLiteConstraintExceptionCmd.AddCommand(sqliteSQLiteConstraintExceptionNewSQLiteConstraintExceptionCmd)
+	sqliteSQLiteConstraintExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteConstraintExceptionCmd.AddCommand(sqliteSQLiteConstraintExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteConstraintExceptionCmd)
+	sqliteSQLiteMisuseExceptionCmd.AddCommand(sqliteSQLiteMisuseExceptionNewSQLiteMisuseExceptionCmd)
+	sqliteSQLiteMisuseExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteMisuseExceptionCmd.AddCommand(sqliteSQLiteMisuseExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteMisuseExceptionCmd)
 	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperGetDatabaseNameCmd)
 	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperGetReadableDatabaseCmd)
 	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperGetWritableDatabaseCmd)
@@ -4269,11 +5126,25 @@ func init() {
 	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperSetOpenParamsCmd)
 	sqliteSQLiteOpenHelperSetWriteAheadLoggingEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperSetWriteAheadLoggingEnabledCmd)
+	sqliteSQLiteOpenHelperCmd.AddCommand(sqliteSQLiteOpenHelperToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteOpenHelperCmd)
+	sqliteSQLiteExceptionCmd.AddCommand(sqliteSQLiteExceptionNewSQLiteExceptionCmd)
+	sqliteSQLiteExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteExceptionCmd.AddCommand(sqliteSQLiteExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteExceptionCmd)
+	sqliteSQLiteReadOnlyDatabaseExceptionCmd.AddCommand(sqliteSQLiteReadOnlyDatabaseExceptionNewSQLiteReadOnlyDatabaseExceptionCmd)
+	sqliteSQLiteReadOnlyDatabaseExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteReadOnlyDatabaseExceptionCmd.AddCommand(sqliteSQLiteReadOnlyDatabaseExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteReadOnlyDatabaseExceptionCmd)
 	sqliteSQLiteTransactionListenerCmd.AddCommand(sqliteSQLiteTransactionListenerOnBeginCmd)
 	sqliteSQLiteTransactionListenerCmd.AddCommand(sqliteSQLiteTransactionListenerOnCommitCmd)
 	sqliteSQLiteTransactionListenerCmd.AddCommand(sqliteSQLiteTransactionListenerOnRollbackCmd)
+	sqliteSQLiteTransactionListenerCmd.AddCommand(sqliteSQLiteTransactionListenerToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteTransactionListenerCmd)
+	sqliteSQLiteOutOfMemoryExceptionCmd.AddCommand(sqliteSQLiteOutOfMemoryExceptionNewSQLiteOutOfMemoryExceptionCmd)
+	sqliteSQLiteOutOfMemoryExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteOutOfMemoryExceptionCmd.AddCommand(sqliteSQLiteOutOfMemoryExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteOutOfMemoryExceptionCmd)
 	sqliteSQLiteCursorDriverCmd.AddCommand(sqliteSQLiteCursorDriverCursorClosedCmd)
 	sqliteSQLiteCursorDriverCmd.AddCommand(sqliteSQLiteCursorDriverCursorDeactivatedCmd)
 	sqliteSQLiteCursorDriverCursorRequeriedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4283,12 +5154,34 @@ func init() {
 	sqliteSQLiteCursorDriverCmd.AddCommand(sqliteSQLiteCursorDriverQueryCmd)
 	sqliteSQLiteCursorDriverSetBindArgumentsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sqliteSQLiteCursorDriverCmd.AddCommand(sqliteSQLiteCursorDriverSetBindArgumentsCmd)
+	sqliteSQLiteCursorDriverCmd.AddCommand(sqliteSQLiteCursorDriverToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteCursorDriverCmd)
 	sqliteSQLiteClosableCmd.AddCommand(sqliteSQLiteClosableAcquireReferenceCmd)
 	sqliteSQLiteClosableCmd.AddCommand(sqliteSQLiteClosableCloseCmd)
 	sqliteSQLiteClosableCmd.AddCommand(sqliteSQLiteClosableReleaseReferenceCmd)
 	sqliteSQLiteClosableCmd.AddCommand(sqliteSQLiteClosableReleaseReferenceFromContainerCmd)
+	sqliteSQLiteClosableCmd.AddCommand(sqliteSQLiteClosableToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteClosableCmd)
+	sqliteSQLiteTableLockedExceptionCmd.AddCommand(sqliteSQLiteTableLockedExceptionNewSQLiteTableLockedExceptionCmd)
+	sqliteSQLiteTableLockedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteTableLockedExceptionCmd.AddCommand(sqliteSQLiteTableLockedExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteTableLockedExceptionCmd)
+	sqliteSQLiteCantOpenDatabaseExceptionCmd.AddCommand(sqliteSQLiteCantOpenDatabaseExceptionNewSQLiteCantOpenDatabaseExceptionCmd)
+	sqliteSQLiteCantOpenDatabaseExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteCantOpenDatabaseExceptionCmd.AddCommand(sqliteSQLiteCantOpenDatabaseExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteCantOpenDatabaseExceptionCmd)
+	sqliteSQLiteFullExceptionCmd.AddCommand(sqliteSQLiteFullExceptionNewSQLiteFullExceptionCmd)
+	sqliteSQLiteFullExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteFullExceptionCmd.AddCommand(sqliteSQLiteFullExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteFullExceptionCmd)
+	sqliteSQLiteDatabaseLockedExceptionCmd.AddCommand(sqliteSQLiteDatabaseLockedExceptionNewSQLiteDatabaseLockedExceptionCmd)
+	sqliteSQLiteDatabaseLockedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteDatabaseLockedExceptionCmd.AddCommand(sqliteSQLiteDatabaseLockedExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteDatabaseLockedExceptionCmd)
+	sqliteSQLiteDatabaseCorruptExceptionCmd.AddCommand(sqliteSQLiteDatabaseCorruptExceptionNewSQLiteDatabaseCorruptExceptionCmd)
+	sqliteSQLiteDatabaseCorruptExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteDatabaseCorruptExceptionCmd.AddCommand(sqliteSQLiteDatabaseCorruptExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteDatabaseCorruptExceptionCmd)
 	sqliteSQLiteRawStatementBindBlob2Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	sqliteSQLiteRawStatementBindBlob2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	sqliteSQLiteRawStatementCmd.AddCommand(sqliteSQLiteRawStatementBindBlob2Cmd)
@@ -4346,8 +5239,16 @@ func init() {
 	sqliteSQLiteRawStatementCmd.AddCommand(sqliteSQLiteRawStatementStepCmd)
 	sqliteSQLiteRawStatementCmd.AddCommand(sqliteSQLiteRawStatementToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteRawStatementCmd)
+	sqliteSQLiteDatatypeMismatchExceptionCmd.AddCommand(sqliteSQLiteDatatypeMismatchExceptionNewSQLiteDatatypeMismatchExceptionCmd)
+	sqliteSQLiteDatatypeMismatchExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteDatatypeMismatchExceptionCmd.AddCommand(sqliteSQLiteDatatypeMismatchExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteDatatypeMismatchExceptionCmd)
 	sqliteSQLiteQueryCmd.AddCommand(sqliteSQLiteQueryToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteQueryCmd)
+	sqliteSQLiteAccessPermExceptionCmd.AddCommand(sqliteSQLiteAccessPermExceptionNewSQLiteAccessPermExceptionCmd)
+	sqliteSQLiteAccessPermExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteAccessPermExceptionCmd.AddCommand(sqliteSQLiteAccessPermExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteAccessPermExceptionCmd)
 	sqliteSQLiteCursorNewSQLiteCursorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sqliteSQLiteCursorNewSQLiteCursorCmd.Flags().String("arg1", "", "arg1 (string)")
 	sqliteSQLiteCursorNewSQLiteCursorCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -4380,7 +5281,13 @@ func init() {
 	sqliteSQLiteCursorSetWindowCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sqliteSQLiteCursorSetWindowCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sqliteSQLiteCursorCmd.AddCommand(sqliteSQLiteCursorSetWindowCmd)
+	sqliteSQLiteCursorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteCursorCmd.AddCommand(sqliteSQLiteCursorToStringCmd)
 	sqliteCmd.AddCommand(sqliteSQLiteCursorCmd)
+	sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionCmd.AddCommand(sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionNewSQLiteBindOrColumnIndexOutOfRangeExceptionCmd)
+	sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionCmd.AddCommand(sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionToStringCmd)
+	sqliteCmd.AddCommand(sqliteSQLiteBindOrColumnIndexOutOfRangeExceptionCmd)
 	sqliteSQLiteQueryBuilderCmd.AddCommand(sqliteSQLiteQueryBuilderNewSQLiteQueryBuilderCmd)
 	sqliteSQLiteQueryBuilderAppendWhereCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sqliteSQLiteQueryBuilderAppendWhereCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -4490,6 +5397,8 @@ func init() {
 	sqliteSQLiteQueryBuilderUpdateCmd.Flags().String("arg2", "", "arg2 (string)")
 	sqliteSQLiteQueryBuilderUpdateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	sqliteSQLiteQueryBuilderCmd.AddCommand(sqliteSQLiteQueryBuilderUpdateCmd)
+	sqliteSQLiteQueryBuilderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sqliteSQLiteQueryBuilderCmd.AddCommand(sqliteSQLiteQueryBuilderToStringCmd)
 	sqliteSQLiteQueryBuilderAppendColumnsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sqliteSQLiteQueryBuilderAppendColumnsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sqliteSQLiteQueryBuilderAppendColumnsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")

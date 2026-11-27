@@ -93,6 +93,22 @@ var midiInputPortOnSendCmd = &cobra.Command{
 	},
 }
 
+var midiInputPortToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputPortServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiUmpDeviceServiceCmd = &cobra.Command{
 	Use:   "ump-device-service",
 	Short: "UmpDeviceServiceService operations",
@@ -209,6 +225,22 @@ var midiUmpDeviceServiceOnGetInputPortReceiversCmd = &cobra.Command{
 		client := pb.NewUmpDeviceServiceServiceClient(grpcConn)
 		req := &pb.OnGetInputPortReceiversRequest{}
 		resp, err := client.OnGetInputPortReceivers(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var midiUmpDeviceServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUmpDeviceServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -604,6 +636,22 @@ var midiDeviceInfoPortInfoGetTypeCmd = &cobra.Command{
 	},
 }
 
+var midiDeviceInfoPortInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceInfoPortInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiDeviceServiceCmd = &cobra.Command{
 	Use:   "device-service",
 	Short: "DeviceServiceService operations",
@@ -720,6 +768,22 @@ var midiDeviceServiceOnGetInputPortReceiversCmd = &cobra.Command{
 		client := pb.NewDeviceServiceServiceClient(grpcConn)
 		req := &pb.OnGetInputPortReceiversRequest{}
 		resp, err := client.OnGetInputPortReceivers(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var midiDeviceServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -861,6 +925,22 @@ var midiDeviceMidiConnectionCloseCmd = &cobra.Command{
 	},
 }
 
+var midiDeviceMidiConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceMidiConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiSenderCmd = &cobra.Command{
 	Use:   "sender",
 	Short: "SenderService operations",
@@ -935,6 +1015,22 @@ var midiSenderOnDisconnectCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDisconnect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var midiSenderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSenderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1076,6 +1172,22 @@ var midiReceiverSend4_1Cmd = &cobra.Command{
 	},
 }
 
+var midiReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -1160,6 +1272,22 @@ var midiManagerUnregisterDeviceCallbackCmd = &cobra.Command{
 	},
 }
 
+var midiManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiManagerDeviceCallbackCmd = &cobra.Command{
 	Use:   "manager-device-callback",
 	Short: "ManagerDeviceCallbackService operations",
@@ -1222,6 +1350,22 @@ var midiManagerDeviceCallbackOnDeviceStatusChangedCmd = &cobra.Command{
 	},
 }
 
+var midiManagerDeviceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerDeviceCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var midiManagerOnDeviceOpenedListenerCmd = &cobra.Command{
 	Use:   "manager-on-device-opened-listener",
 	Short: "ManagerOnDeviceOpenedListenerService operations",
@@ -1239,6 +1383,22 @@ var midiManagerOnDeviceOpenedListenerOnDeviceOpenedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDeviceOpened(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var midiManagerOnDeviceOpenedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnDeviceOpenedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1321,6 +1481,22 @@ var midiOutputPortOnDisconnectCmd = &cobra.Command{
 	},
 }
 
+var midiOutputPortToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutputPortServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	midiInputPortCmd.AddCommand(midiInputPortCloseCmd)
 	midiInputPortCmd.AddCommand(midiInputPortGetPortNumberCmd)
@@ -1330,6 +1506,7 @@ func init() {
 	midiInputPortOnSendCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	midiInputPortOnSendCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	midiInputPortCmd.AddCommand(midiInputPortOnSendCmd)
+	midiInputPortCmd.AddCommand(midiInputPortToStringCmd)
 	midiCmd.AddCommand(midiInputPortCmd)
 	midiUmpDeviceServiceCmd.AddCommand(midiUmpDeviceServiceGetDeviceInfoCmd)
 	midiUmpDeviceServiceCmd.AddCommand(midiUmpDeviceServiceGetOutputPortReceiversCmd)
@@ -1340,6 +1517,7 @@ func init() {
 	midiUmpDeviceServiceOnDeviceStatusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiUmpDeviceServiceCmd.AddCommand(midiUmpDeviceServiceOnDeviceStatusChangedCmd)
 	midiUmpDeviceServiceCmd.AddCommand(midiUmpDeviceServiceOnGetInputPortReceiversCmd)
+	midiUmpDeviceServiceCmd.AddCommand(midiUmpDeviceServiceToStringCmd)
 	midiCmd.AddCommand(midiUmpDeviceServiceCmd)
 	midiDeviceStatusCmd.AddCommand(midiDeviceStatusDescribeContentsCmd)
 	midiDeviceStatusCmd.AddCommand(midiDeviceStatusGetDeviceInfoCmd)
@@ -1372,6 +1550,7 @@ func init() {
 	midiDeviceInfoPortInfoCmd.AddCommand(midiDeviceInfoPortInfoGetNameCmd)
 	midiDeviceInfoPortInfoCmd.AddCommand(midiDeviceInfoPortInfoGetPortNumberCmd)
 	midiDeviceInfoPortInfoCmd.AddCommand(midiDeviceInfoPortInfoGetTypeCmd)
+	midiDeviceInfoPortInfoCmd.AddCommand(midiDeviceInfoPortInfoToStringCmd)
 	midiCmd.AddCommand(midiDeviceInfoPortInfoCmd)
 	midiDeviceServiceCmd.AddCommand(midiDeviceServiceGetDeviceInfoCmd)
 	midiDeviceServiceCmd.AddCommand(midiDeviceServiceGetOutputPortReceiversCmd)
@@ -1382,6 +1561,7 @@ func init() {
 	midiDeviceServiceOnDeviceStatusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiDeviceServiceCmd.AddCommand(midiDeviceServiceOnDeviceStatusChangedCmd)
 	midiDeviceServiceCmd.AddCommand(midiDeviceServiceOnGetInputPortReceiversCmd)
+	midiDeviceServiceCmd.AddCommand(midiDeviceServiceToStringCmd)
 	midiCmd.AddCommand(midiDeviceServiceCmd)
 	midiDeviceCmd.AddCommand(midiDeviceCloseCmd)
 	midiDeviceConnectPortsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1395,6 +1575,7 @@ func init() {
 	midiDeviceCmd.AddCommand(midiDeviceToStringCmd)
 	midiCmd.AddCommand(midiDeviceCmd)
 	midiDeviceMidiConnectionCmd.AddCommand(midiDeviceMidiConnectionCloseCmd)
+	midiDeviceMidiConnectionCmd.AddCommand(midiDeviceMidiConnectionToStringCmd)
 	midiCmd.AddCommand(midiDeviceMidiConnectionCmd)
 	midiSenderConnectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiSenderCmd.AddCommand(midiSenderConnectCmd)
@@ -1404,6 +1585,7 @@ func init() {
 	midiSenderCmd.AddCommand(midiSenderOnConnectCmd)
 	midiSenderOnDisconnectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiSenderCmd.AddCommand(midiSenderOnDisconnectCmd)
+	midiSenderCmd.AddCommand(midiSenderToStringCmd)
 	midiCmd.AddCommand(midiSenderCmd)
 	midiReceiverCmd.AddCommand(midiReceiverFlushCmd)
 	midiReceiverCmd.AddCommand(midiReceiverGetMaxMessageSizeCmd)
@@ -1422,6 +1604,7 @@ func init() {
 	midiReceiverSend4_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	midiReceiverSend4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	midiReceiverCmd.AddCommand(midiReceiverSend4_1Cmd)
+	midiReceiverCmd.AddCommand(midiReceiverToStringCmd)
 	midiCmd.AddCommand(midiReceiverCmd)
 	midiManagerCmd.AddCommand(midiManagerGetDevicesCmd)
 	midiManagerGetDevicesForTransportCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1432,6 +1615,7 @@ func init() {
 	midiManagerCmd.AddCommand(midiManagerRegisterDeviceCallbackCmd)
 	midiManagerUnregisterDeviceCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiManagerCmd.AddCommand(midiManagerUnregisterDeviceCallbackCmd)
+	midiManagerCmd.AddCommand(midiManagerToStringCmd)
 	midiCmd.AddCommand(midiManagerCmd)
 	midiManagerDeviceCallbackOnDeviceAddedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiManagerDeviceCallbackCmd.AddCommand(midiManagerDeviceCallbackOnDeviceAddedCmd)
@@ -1439,9 +1623,11 @@ func init() {
 	midiManagerDeviceCallbackCmd.AddCommand(midiManagerDeviceCallbackOnDeviceRemovedCmd)
 	midiManagerDeviceCallbackOnDeviceStatusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiManagerDeviceCallbackCmd.AddCommand(midiManagerDeviceCallbackOnDeviceStatusChangedCmd)
+	midiManagerDeviceCallbackCmd.AddCommand(midiManagerDeviceCallbackToStringCmd)
 	midiCmd.AddCommand(midiManagerDeviceCallbackCmd)
 	midiManagerOnDeviceOpenedListenerOnDeviceOpenedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiManagerOnDeviceOpenedListenerCmd.AddCommand(midiManagerOnDeviceOpenedListenerOnDeviceOpenedCmd)
+	midiManagerOnDeviceOpenedListenerCmd.AddCommand(midiManagerOnDeviceOpenedListenerToStringCmd)
 	midiCmd.AddCommand(midiManagerOnDeviceOpenedListenerCmd)
 	midiOutputPortCmd.AddCommand(midiOutputPortCloseCmd)
 	midiOutputPortCmd.AddCommand(midiOutputPortGetPortNumberCmd)
@@ -1449,6 +1635,7 @@ func init() {
 	midiOutputPortCmd.AddCommand(midiOutputPortOnConnectCmd)
 	midiOutputPortOnDisconnectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	midiOutputPortCmd.AddCommand(midiOutputPortOnDisconnectCmd)
+	midiOutputPortCmd.AddCommand(midiOutputPortToStringCmd)
 	midiCmd.AddCommand(midiOutputPortCmd)
 	rootCmd.AddCommand(midiCmd)
 }

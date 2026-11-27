@@ -697,6 +697,7 @@ service ApnSettingBuilderService {
   rpc SetProxyPort (SetProxyPortRequest) returns (SetProxyPortResponse);
   rpc SetRoamingProtocol (SetRoamingProtocolRequest) returns (SetRoamingProtocolResponse);
   rpc SetUser (SetUserRequest) returns (SetUserResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouteSelectionDescriptorService {
@@ -726,6 +727,7 @@ service TrafficDescriptorBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDataNetworkName (SetDataNetworkNameRequest) returns (SetDataNetworkNameResponse);
   rpc SetOsAppId (SetOsAppIdRequest) returns (SetOsAppIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkSliceInfoService {
@@ -748,6 +750,7 @@ service NetworkSliceInfoBuilderService {
   rpc SetSliceDifferentiator (SetSliceDifferentiatorRequest) returns (SetSliceDifferentiatorResponse);
   rpc SetSliceServiceType (SetSliceServiceTypeRequest) returns (SetSliceServiceTypeResponse);
   rpc SetStatus (SetStatusRequest) returns (SetStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkSlicingConfigService {

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/bluetooth"
@@ -145,6 +144,20 @@ func (s *HidDeviceAppSdpSettingsServer) WriteToParcel(ctx context.Context, req *
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *HidDeviceAppSdpSettingsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HidDeviceAppSdpSettings{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // HidDeviceAppQosSettingsServer implements pb.HidDeviceAppQosSettingsServiceServer.
 type HidDeviceAppQosSettingsServer struct {
 	pb.UnimplementedHidDeviceAppQosSettingsServiceServer
@@ -278,6 +291,20 @@ func (s *HidDeviceAppQosSettingsServer) WriteToParcel(ctx context.Context, req *
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *HidDeviceAppQosSettingsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HidDeviceAppQosSettings{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ManagerServer implements pb.ManagerServiceServer.
 type ManagerServer struct {
 	pb.UnimplementedManagerServiceServer
@@ -389,6 +416,20 @@ func (s *ManagerServer) OpenGattServer(ctx context.Context, req *pb.OpenGattServ
 		}
 	}
 	return &pb.OpenGattServerResponse{Result: handle}, nil
+}
+
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LeAudioCodecStatusServer implements pb.LeAudioCodecStatusServiceServer.
@@ -621,7 +662,7 @@ func (s *LeAudioCodecStatusServer) IsOutputCodecConfigSelectable(ctx context.Con
 	return &pb.IsOutputCodecConfigSelectableResponse{Result: result}, nil
 }
 
-func (s *LeAudioCodecStatusServer) ToString(ctx context.Context, req *pb.LeAudioCodecStatusToStringRequest) (*pb.ToStringResponse, error) {
+func (s *LeAudioCodecStatusServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1011,6 +1052,20 @@ func (s *GattCharacteristicServer) WriteToParcel(ctx context.Context, req *pb.Wr
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *GattCharacteristicServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GattCharacteristic{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // GattServiceServer implements pb.GattServiceServiceServer.
 type GattServiceServer struct {
 	pb.UnimplementedGattServiceServiceServer
@@ -1208,6 +1263,20 @@ func (s *GattServiceServer) WriteToParcel(ctx context.Context, req *pb.WriteToPa
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *GattServiceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GattService{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // GattDescriptorServer implements pb.GattDescriptorServiceServer.
 type GattDescriptorServer struct {
 	pb.UnimplementedGattDescriptorServiceServer
@@ -1354,6 +1423,20 @@ func (s *GattDescriptorServer) WriteToParcel(ctx context.Context, req *pb.WriteT
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *GattDescriptorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GattDescriptor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SocketExceptionServer implements pb.SocketExceptionServiceServer.
 type SocketExceptionServer struct {
 	pb.UnimplementedSocketExceptionServiceServer
@@ -1388,4 +1471,18 @@ func (s *SocketExceptionServer) GetErrorCode(ctx context.Context, req *pb.GetErr
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorCodeResponse{Result: result}, nil
+}
+
+func (s *SocketExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SocketException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

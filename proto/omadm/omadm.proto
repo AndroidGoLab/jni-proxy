@@ -6,6 +6,13 @@ package omadm;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/omadm";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ParseMoTextRequest {
   string arg0 = 1;
 }
@@ -15,5 +22,6 @@ message ParseMoTextResponse {
 }
 
 service PpsMoParserService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ParseMoText (ParseMoTextRequest) returns (ParseMoTextResponse);
 }

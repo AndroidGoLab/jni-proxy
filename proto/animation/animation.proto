@@ -24,6 +24,14 @@ message EvaluateResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnAnimationCancelRequest {
   int64 arg0 = 1;
 }
@@ -64,6 +72,9 @@ message OnAnimationStartRequest {
 }
 
 message OnAnimationStartResponse {
+}
+
+message AnimatorListenerAdapterToStringRequest {
 }
 
 message NewValueAnimatorRequest {
@@ -348,14 +359,6 @@ message StartRequest {
 message StartResponse {
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message SetDuration1_1Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -484,11 +487,20 @@ message OnAnimationUpdateRequest {
 message OnAnimationUpdateResponse {
 }
 
+message ValueAnimatorAnimatorUpdateListenerToStringRequest {
+}
+
 message OnChangedRequest {
   float arg0 = 1;
 }
 
 message OnChangedResponse {
+}
+
+message ValueAnimatorDurationScaleChangeListenerToStringRequest {
+}
+
+message TypeEvaluatorToStringRequest {
 }
 
 message NewObjectAnimatorRequest {
@@ -696,6 +708,9 @@ message GetInterpolationResponse {
   float result = 1;
 }
 
+message TimeInterpolatorToStringRequest {
+}
+
 message KeyframeClone0Request {
 }
 
@@ -749,6 +764,9 @@ message SetValueResponse {
 }
 
 message KeyframeClone0_1Request {
+}
+
+message KeyframeToStringRequest {
 }
 
 message OfFloat1Request {
@@ -1002,6 +1020,9 @@ message OnTimeUpdateRequest {
 message OnTimeUpdateResponse {
 }
 
+message TimeAnimatorTimeListenerToStringRequest {
+}
+
 message NewFloatArrayEvaluatorRequest {
 }
 
@@ -1232,6 +1253,9 @@ message StartTransitionRequest {
 message StartTransitionResponse {
 }
 
+message LayoutTransitionTransitionListenerToStringRequest {
+}
+
 message NewPointFEvaluatorRequest {
 }
 
@@ -1318,11 +1342,17 @@ message WithResponse {
   int64 result = 1;
 }
 
+message AnimatorSetBuilderToStringRequest {
+}
+
 message NewIntArrayEvaluatorRequest {
 }
 
 message NewIntArrayEvaluatorResponse {
   int64 result = 1;
+}
+
+message TypeConverterToStringRequest {
 }
 
 message NewRectEvaluatorRequest {
@@ -1445,6 +1475,18 @@ message AnimatorStartRequest {
 message AnimatorClone0_1Request {
 }
 
+message AnimatorToStringRequest {
+}
+
+message AnimatorAnimatorListenerToStringRequest {
+}
+
+message AnimatorAnimatorPauseListenerToStringRequest {
+}
+
+message BidirectionalTypeConverterToStringRequest {
+}
+
 message NewStateListAnimatorRequest {
 }
 
@@ -1547,6 +1589,9 @@ message WillOverlapRequest {
 
 message WillOverlapResponse {
   bool result = 1;
+}
+
+message GridLayoutAnimationControllerAnimationParametersToStringRequest {
 }
 
 message NewRotateAnimationRequest {
@@ -1892,6 +1937,9 @@ message NewPathInterpolatorResponse {
   int64 result = 1;
 }
 
+message BaseInterpolatorToStringRequest {
+}
+
 message NewAlphaAnimationRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1926,6 +1974,9 @@ message NewAnticipateOvershootInterpolatorRequest {
 
 message NewAnticipateOvershootInterpolatorResponse {
   int64 result = 1;
+}
+
+message InterpolatorToStringRequest {
 }
 
 message NewAnticipateInterpolatorRequest {
@@ -2044,6 +2095,9 @@ message SetOrderRequest {
 }
 
 message SetOrderResponse {
+}
+
+message LayoutAnimationControllerAnimationParametersToStringRequest {
 }
 
 message NewAccelerateDecelerateInterpolatorRequest {
@@ -2307,6 +2361,15 @@ message AnimationWillChangeBoundsRequest {
 message AnimationWillChangeTransformationMatrixRequest {
 }
 
+message AnimationToStringRequest {
+}
+
+message AnimationListenerToStringRequest {
+}
+
+message DescriptionToStringRequest {
+}
+
 message NewTranslateAnimationRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -2319,6 +2382,7 @@ message NewTranslateAnimationResponse {
 service ArgbEvaluatorService {
   rpc NewArgbEvaluator (NewArgbEvaluatorRequest) returns (NewArgbEvaluatorResponse);
   rpc Evaluate (EvaluateRequest) returns (EvaluateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorListenerAdapterService {
@@ -2328,6 +2392,7 @@ service AnimatorListenerAdapterService {
   rpc OnAnimationRepeat (OnAnimationRepeatRequest) returns (OnAnimationRepeatResponse);
   rpc OnAnimationResume (OnAnimationResumeRequest) returns (OnAnimationResumeResponse);
   rpc OnAnimationStart (OnAnimationStartRequest) returns (OnAnimationStartResponse);
+  rpc ToString (AnimatorListenerAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service ValueAnimatorService {
@@ -2386,10 +2451,16 @@ service ValueAnimatorService {
 
 service ValueAnimatorAnimatorUpdateListenerService {
   rpc OnAnimationUpdate (OnAnimationUpdateRequest) returns (OnAnimationUpdateResponse);
+  rpc ToString (ValueAnimatorAnimatorUpdateListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ValueAnimatorDurationScaleChangeListenerService {
   rpc OnChanged (OnChangedRequest) returns (OnChangedResponse);
+  rpc ToString (ValueAnimatorDurationScaleChangeListenerToStringRequest) returns (ToStringResponse);
+}
+
+service TypeEvaluatorService {
+  rpc ToString (TypeEvaluatorToStringRequest) returns (ToStringResponse);
 }
 
 service ObjectAnimatorService {
@@ -2429,6 +2500,7 @@ service ObjectAnimatorService {
 
 service TimeInterpolatorService {
   rpc GetInterpolation (GetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (TimeInterpolatorToStringRequest) returns (ToStringResponse);
 }
 
 service KeyframeService {
@@ -2442,6 +2514,7 @@ service KeyframeService {
   rpc SetInterpolator (KeyframeSetInterpolatorRequest) returns (SetInterpolatorResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
   rpc Clone0_1 (KeyframeClone0_1Request) returns (Clone0_1Response);
+  rpc ToString (KeyframeToStringRequest) returns (ToStringResponse);
   rpc OfFloat1 (OfFloat1Request) returns (OfFloat1Response);
   rpc OfFloat2_1 (OfFloat2_1Request) returns (OfFloat2_1Response);
   rpc OfInt1 (OfInt1Request) returns (OfInt1Response);
@@ -2454,10 +2527,12 @@ service IntEvaluatorService {
   rpc NewIntEvaluator (NewIntEvaluatorRequest) returns (NewIntEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorInflaterService {
   rpc NewAnimatorInflater (NewAnimatorInflaterRequest) returns (NewAnimatorInflaterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc LoadAnimator (LoadAnimatorRequest) returns (LoadAnimatorResponse);
   rpc LoadStateListAnimator (LoadStateListAnimatorRequest) returns (LoadStateListAnimatorResponse);
 }
@@ -2491,16 +2566,19 @@ service TimeAnimatorService {
   rpc SetCurrentPlayTime (SetCurrentPlayTimeRequest) returns (SetCurrentPlayTimeResponse);
   rpc SetTimeListener (SetTimeListenerRequest) returns (SetTimeListenerResponse);
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimeAnimatorTimeListenerService {
   rpc OnTimeUpdate (OnTimeUpdateRequest) returns (OnTimeUpdateResponse);
+  rpc ToString (TimeAnimatorTimeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service FloatArrayEvaluatorService {
   rpc NewFloatArrayEvaluator (NewFloatArrayEvaluatorRequest) returns (NewFloatArrayEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutTransitionService {
@@ -2531,23 +2609,27 @@ service LayoutTransitionService {
   rpc SetStartDelay (LayoutTransitionSetStartDelayRequest) returns (SetStartDelayResponse);
   rpc ShowChild2 (ShowChild2Request) returns (ShowChild2Response);
   rpc ShowChild3_1 (ShowChild3_1Request) returns (ShowChild3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutTransitionTransitionListenerService {
   rpc EndTransition (EndTransitionRequest) returns (EndTransitionResponse);
   rpc StartTransition (StartTransitionRequest) returns (StartTransitionResponse);
+  rpc ToString (LayoutTransitionTransitionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service PointFEvaluatorService {
   rpc NewPointFEvaluator (NewPointFEvaluatorRequest) returns (NewPointFEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FloatEvaluatorService {
   rpc NewFloatEvaluator (NewFloatEvaluatorRequest) returns (NewFloatEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorSetService {
@@ -2588,18 +2670,25 @@ service AnimatorSetBuilderService {
   rpc After1_1 (After1_1Request) returns (After1_1Response);
   rpc Before (BeforeRequest) returns (BeforeResponse);
   rpc With (WithRequest) returns (WithResponse);
+  rpc ToString (AnimatorSetBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service IntArrayEvaluatorService {
   rpc NewIntArrayEvaluator (NewIntArrayEvaluatorRequest) returns (NewIntArrayEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TypeConverterService {
+  rpc ToString (TypeConverterToStringRequest) returns (ToStringResponse);
 }
 
 service RectEvaluatorService {
   rpc NewRectEvaluator (NewRectEvaluatorRequest) returns (NewRectEvaluatorResponse);
   rpc Evaluate3 (Evaluate3Request) returns (Evaluate3Response);
   rpc Evaluate3_1 (Evaluate3_1Request) returns (Evaluate3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorService {
@@ -2629,6 +2718,7 @@ service AnimatorService {
   rpc SetupStartValues (AnimatorSetupStartValuesRequest) returns (SetupStartValuesResponse);
   rpc Start (AnimatorStartRequest) returns (StartResponse);
   rpc Clone0_1 (AnimatorClone0_1Request) returns (Clone0_1Response);
+  rpc ToString (AnimatorToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorAnimatorListenerService {
@@ -2636,11 +2726,17 @@ service AnimatorAnimatorListenerService {
   rpc OnAnimationEnd (OnAnimationEndRequest) returns (OnAnimationEndResponse);
   rpc OnAnimationRepeat (OnAnimationRepeatRequest) returns (OnAnimationRepeatResponse);
   rpc OnAnimationStart (OnAnimationStartRequest) returns (OnAnimationStartResponse);
+  rpc ToString (AnimatorAnimatorListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatorAnimatorPauseListenerService {
   rpc OnAnimationPause (OnAnimationPauseRequest) returns (OnAnimationPauseResponse);
   rpc OnAnimationResume (OnAnimationResumeRequest) returns (OnAnimationResumeResponse);
+  rpc ToString (AnimatorAnimatorPauseListenerToStringRequest) returns (ToStringResponse);
+}
+
+service BidirectionalTypeConverterService {
+  rpc ToString (BidirectionalTypeConverterToStringRequest) returns (ToStringResponse);
 }
 
 service StateListAnimatorService {
@@ -2649,6 +2745,7 @@ service StateListAnimatorService {
   rpc Clone0 (Clone0Request) returns (Clone0Response);
   rpc JumpToCurrentState (JumpToCurrentStateRequest) returns (JumpToCurrentStateResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GridLayoutAnimationControllerService {
@@ -2662,16 +2759,23 @@ service GridLayoutAnimationControllerService {
   rpc SetDirectionPriority (SetDirectionPriorityRequest) returns (SetDirectionPriorityResponse);
   rpc SetRowDelay (SetRowDelayRequest) returns (SetRowDelayResponse);
   rpc WillOverlap (WillOverlapRequest) returns (WillOverlapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service GridLayoutAnimationControllerAnimationParametersService {
+  rpc ToString (GridLayoutAnimationControllerAnimationParametersToStringRequest) returns (ToStringResponse);
 }
 
 service RotateAnimationService {
   rpc NewRotateAnimation (NewRotateAnimationRequest) returns (NewRotateAnimationResponse);
   rpc Initialize (InitializeRequest) returns (InitializeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CycleInterpolatorService {
   rpc NewCycleInterpolator (NewCycleInterpolatorRequest) returns (NewCycleInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetService {
@@ -2694,11 +2798,13 @@ service SetService {
   rpc SetStartTime (SetStartTimeRequest) returns (SetStartTimeResponse);
   rpc WillChangeBounds (WillChangeBoundsRequest) returns (WillChangeBoundsResponse);
   rpc WillChangeTransformationMatrix (WillChangeTransformationMatrixRequest) returns (WillChangeTransformationMatrixResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DecelerateInterpolatorService {
   rpc NewDecelerateInterpolator (NewDecelerateInterpolatorRequest) returns (NewDecelerateInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransformationService {
@@ -2718,10 +2824,12 @@ service TransformationService {
 service OvershootInterpolatorService {
   rpc NewOvershootInterpolator (NewOvershootInterpolatorRequest) returns (NewOvershootInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UtilsService {
   rpc NewUtils (NewUtilsRequest) returns (NewUtilsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CurrentAnimationTimeMillis (CurrentAnimationTimeMillisRequest) returns (CurrentAnimationTimeMillisResponse);
   rpc LoadAnimation (LoadAnimationRequest) returns (LoadAnimationResponse);
   rpc LoadInterpolator (LoadInterpolatorRequest) returns (LoadInterpolatorResponse);
@@ -2734,37 +2842,52 @@ service UtilsService {
 service PathInterpolatorService {
   rpc NewPathInterpolator (NewPathInterpolatorRequest) returns (NewPathInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service BaseInterpolatorService {
+  rpc ToString (BaseInterpolatorToStringRequest) returns (ToStringResponse);
 }
 
 service AlphaAnimationService {
   rpc NewAlphaAnimation (NewAlphaAnimationRequest) returns (NewAlphaAnimationResponse);
   rpc WillChangeBounds (WillChangeBoundsRequest) returns (WillChangeBoundsResponse);
   rpc WillChangeTransformationMatrix (WillChangeTransformationMatrixRequest) returns (WillChangeTransformationMatrixResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BounceInterpolatorService {
   rpc NewBounceInterpolator (NewBounceInterpolatorRequest) returns (NewBounceInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LinearInterpolatorService {
   rpc NewLinearInterpolator (NewLinearInterpolatorRequest) returns (NewLinearInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnticipateOvershootInterpolatorService {
   rpc NewAnticipateOvershootInterpolator (NewAnticipateOvershootInterpolatorRequest) returns (NewAnticipateOvershootInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InterpolatorService {
+  rpc ToString (InterpolatorToStringRequest) returns (ToStringResponse);
 }
 
 service AnticipateInterpolatorService {
   rpc NewAnticipateInterpolator (NewAnticipateInterpolatorRequest) returns (NewAnticipateInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScaleAnimationService {
   rpc NewScaleAnimation (NewScaleAnimationRequest) returns (NewScaleAnimationResponse);
   rpc Initialize (InitializeRequest) returns (InitializeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutAnimationControllerService {
@@ -2783,16 +2906,23 @@ service LayoutAnimationControllerService {
   rpc SetOrder (SetOrderRequest) returns (SetOrderResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc WillOverlap (WillOverlapRequest) returns (WillOverlapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service LayoutAnimationControllerAnimationParametersService {
+  rpc ToString (LayoutAnimationControllerAnimationParametersToStringRequest) returns (ToStringResponse);
 }
 
 service AccelerateDecelerateInterpolatorService {
   rpc NewAccelerateDecelerateInterpolator (NewAccelerateDecelerateInterpolatorRequest) returns (NewAccelerateDecelerateInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AccelerateInterpolatorService {
   rpc NewAccelerateInterpolator (NewAccelerateInterpolatorRequest) returns (NewAccelerateInterpolatorResponse);
   rpc GetInterpolation (CycleInterpolatorGetInterpolationRequest) returns (GetInterpolationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimationService {
@@ -2841,15 +2971,22 @@ service AnimationService {
   rpc StartNow (StartNowRequest) returns (StartNowResponse);
   rpc WillChangeBounds (AnimationWillChangeBoundsRequest) returns (WillChangeBoundsResponse);
   rpc WillChangeTransformationMatrix (AnimationWillChangeTransformationMatrixRequest) returns (WillChangeTransformationMatrixResponse);
+  rpc ToString (AnimationToStringRequest) returns (ToStringResponse);
 }
 
 service AnimationListenerService {
   rpc OnAnimationEnd (OnAnimationEndRequest) returns (OnAnimationEndResponse);
   rpc OnAnimationRepeat (OnAnimationRepeatRequest) returns (OnAnimationRepeatResponse);
   rpc OnAnimationStart (OnAnimationStartRequest) returns (OnAnimationStartResponse);
+  rpc ToString (AnimationListenerToStringRequest) returns (ToStringResponse);
+}
+
+service DescriptionService {
+  rpc ToString (DescriptionToStringRequest) returns (ToStringResponse);
 }
 
 service TranslateAnimationService {
   rpc NewTranslateAnimation (NewTranslateAnimationRequest) returns (NewTranslateAnimationResponse);
   rpc Initialize (InitializeRequest) returns (InitializeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

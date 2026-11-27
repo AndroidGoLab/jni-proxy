@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/observer"
@@ -146,7 +145,7 @@ func (s *DocumentChangeInfoServer) HashCode(ctx context.Context, req *pb.HashCod
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DocumentChangeInfoServer) ToString(ctx context.Context, req *pb.DocumentChangeInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -261,7 +260,7 @@ func (s *SchemaChangeInfoServer) HashCode(ctx context.Context, req *pb.HashCodeR
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SchemaChangeInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SchemaChangeInfoServer) ToString(ctx context.Context, req *pb.SchemaChangeInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

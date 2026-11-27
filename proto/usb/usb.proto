@@ -133,6 +133,13 @@ message SetInterfaceResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -188,13 +195,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -258,6 +258,10 @@ message SetClientDataRequest {
 message SetClientDataResponse {
 }
 
+message RequestToStringRequest {
+  int64 handle = 1;
+}
+
 message GetAlternateSettingRequest {
 }
 
@@ -309,6 +313,17 @@ message GetNameRequest {
 
 message GetNameResponse {
   string result = 1;
+}
+
+message NewConstantsRequest {
+}
+
+message NewConstantsResponse {
+  int64 result = 1;
+}
+
+message ConstantsToStringRequest {
+  int64 handle = 1;
 }
 
 message GetAddressRequest {
@@ -583,6 +598,7 @@ service DeviceConnectionService {
   rpc RequestWait1_1 (RequestWait1_1Request) returns (RequestWait1_1Response);
   rpc SetConfiguration (SetConfigurationRequest) returns (SetConfigurationResponse);
   rpc SetInterface (SetInterfaceRequest) returns (SetInterfaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AccessoryService {
@@ -607,6 +623,7 @@ service RequestService {
   rpc GetEndpoint (GetEndpointRequest) returns (GetEndpointResponse);
   rpc Initialize (InitializeRequest) returns (InitializeResponse);
   rpc SetClientData (SetClientDataRequest) returns (SetClientDataResponse);
+  rpc ToString (RequestToStringRequest) returns (ToStringResponse);
 }
 
 service InterfaceService {
@@ -621,6 +638,11 @@ service InterfaceService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service ConstantsService {
+  rpc NewConstants (NewConstantsRequest) returns (NewConstantsResponse);
+  rpc ToString (ConstantsToStringRequest) returns (ToStringResponse);
 }
 
 service EndpointService {
@@ -684,4 +706,5 @@ service ManagerService {
   rpc OpenDevice (OpenDeviceRequest) returns (OpenDeviceResponse);
   rpc RequestPermission2 (RequestPermission2Request) returns (RequestPermission2Response);
   rpc RequestPermission2_1 (RequestPermission2_1Request) returns (RequestPermission2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

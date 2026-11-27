@@ -126,6 +126,13 @@ message UnregisterCallbackRequest {
 message UnregisterCallbackResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnConnectionAddedRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -252,13 +259,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -496,6 +496,10 @@ message QueryLocationExceptionWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message QueryLocationExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message OnBindRequest {
@@ -795,6 +799,10 @@ message StatusHintsWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message StatusHintsToStringRequest {
+  int64 handle = 1;
 }
 
 message AnswerRequest {
@@ -1332,6 +1340,10 @@ message PhoneAccountSuggestionWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message PhoneAccountSuggestionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewCallEndpointExceptionRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -1349,6 +1361,10 @@ message CallEndpointExceptionWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message CallEndpointExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message NewConnectionRequestRequest {
@@ -1506,6 +1522,10 @@ message CallExceptionWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message CallExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message NewCallEndpointRequest {
@@ -3079,6 +3099,10 @@ message GatewayInfoWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message GatewayInfoToStringRequest {
+  int64 handle = 1;
+}
+
 message NewCallAudioStateRequest {
   bool arg0 = 1;
   int32 arg1 = 2;
@@ -3176,6 +3200,7 @@ service RemoteConferenceService {
   rpc Swap (SwapRequest) returns (SwapResponse);
   rpc Unhold (UnholdRequest) returns (UnholdResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteConferenceCallbackService {
@@ -3187,6 +3212,7 @@ service RemoteConferenceCallbackService {
   rpc OnDisconnected (OnDisconnectedRequest) returns (OnDisconnectedResponse);
   rpc OnExtrasChanged (OnExtrasChangedRequest) returns (OnExtrasChangedResponse);
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallAttributesService {
@@ -3207,6 +3233,7 @@ service CallAttributesBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCallCapabilities (SetCallCapabilitiesRequest) returns (SetCallCapabilitiesResponse);
   rpc SetCallType (SetCallTypeRequest) returns (SetCallTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PhoneAccountService {
@@ -3245,6 +3272,7 @@ service PhoneAccountBuilderService {
   rpc SetIcon (SetIconRequest) returns (SetIconResponse);
   rpc SetShortDescription (SetShortDescriptionRequest) returns (SetShortDescriptionResponse);
   rpc SetSubscriptionAddress (SetSubscriptionAddressRequest) returns (SetSubscriptionAddressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service QueryLocationExceptionService {
@@ -3252,6 +3280,7 @@ service QueryLocationExceptionService {
   rpc DescribeContents (QueryLocationExceptionDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
   rpc WriteToParcel (QueryLocationExceptionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (QueryLocationExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service CallScreeningServiceService {
@@ -3259,6 +3288,7 @@ service CallScreeningServiceService {
   rpc OnScreenCall (OnScreenCallRequest) returns (OnScreenCallResponse);
   rpc OnUnbind (OnUnbindRequest) returns (OnUnbindResponse);
   rpc RespondToCall (RespondToCallRequest) returns (RespondToCallResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallScreeningServiceCallResponseService {
@@ -3270,6 +3300,7 @@ service CallScreeningServiceCallResponseService {
   rpc GetSkipCallLog (GetSkipCallLogRequest) returns (GetSkipCallLogResponse);
   rpc GetSkipNotification (GetSkipNotificationRequest) returns (GetSkipNotificationResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VideoProfileService {
@@ -3295,6 +3326,7 @@ service VideoProfileCameraCapabilitiesService {
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc IsZoomSupported (IsZoomSupportedRequest) returns (IsZoomSupportedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PhoneAccountHandleService {
@@ -3318,6 +3350,7 @@ service StatusHintsService {
   rpc GetLabel (StatusHintsGetLabelRequest) returns (GetLabelResponse);
   rpc HashCode (StatusHintsHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (StatusHintsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (StatusHintsToStringRequest) returns (ToStringResponse);
 }
 
 service CallService {
@@ -3374,6 +3407,7 @@ service CallCallbackService {
   rpc OnRttStatusChanged (OnRttStatusChangedRequest) returns (OnRttStatusChangedResponse);
   rpc OnStateChanged (CallCallbackOnStateChangedRequest) returns (OnStateChangedResponse);
   rpc OnVideoCallChanged (OnVideoCallChangedRequest) returns (OnVideoCallChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallDetailsService {
@@ -3415,6 +3449,11 @@ service CallRttCallService {
   rpc ReadImmediately (ReadImmediatelyRequest) returns (ReadImmediatelyResponse);
   rpc SetRttMode (SetRttModeRequest) returns (SetRttModeResponse);
   rpc Write (WriteRequest) returns (WriteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallControlCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PhoneAccountSuggestionService {
@@ -3426,6 +3465,7 @@ service PhoneAccountSuggestionService {
   rpc HashCode (PhoneAccountSuggestionHashCodeRequest) returns (HashCodeResponse);
   rpc ShouldAutoSelect (ShouldAutoSelectRequest) returns (ShouldAutoSelectResponse);
   rpc WriteToParcel (PhoneAccountSuggestionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PhoneAccountSuggestionToStringRequest) returns (ToStringResponse);
 }
 
 service CallEndpointExceptionService {
@@ -3433,6 +3473,7 @@ service CallEndpointExceptionService {
   rpc DescribeContents (CallEndpointExceptionDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
   rpc WriteToParcel (CallEndpointExceptionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CallEndpointExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionRequestService {
@@ -3448,6 +3489,10 @@ service ConnectionRequestService {
   rpc IsRequestingRtt (IsRequestingRttRequest) returns (IsRequestingRttResponse);
   rpc ToString (ConnectionRequestToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ConnectionRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service ConferenceableService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DisconnectCauseService {
@@ -3467,6 +3512,7 @@ service DisconnectCauseService {
 service CallControlService {
   rpc GetCallId (GetCallIdRequest) returns (GetCallIdResponse);
   rpc SendEvent (SendEventRequest) returns (SendEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallExceptionService {
@@ -3474,6 +3520,7 @@ service CallExceptionService {
   rpc DescribeContents (CallExceptionDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
   rpc WriteToParcel (CallExceptionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CallExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service CallEndpointService {
@@ -3496,6 +3543,7 @@ service CallRedirectionServiceService {
   rpc OnUnbind (OnUnbindRequest) returns (OnUnbindResponse);
   rpc PlaceCallUnmodified (PlaceCallUnmodifiedRequest) returns (PlaceCallUnmodifiedResponse);
   rpc RedirectCall (RedirectCallRequest) returns (RedirectCallResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConferenceService {
@@ -3561,6 +3609,7 @@ service CallEventCallbackService {
   rpc OnCallStreamingFailed (OnCallStreamingFailedRequest) returns (OnCallStreamingFailedResponse);
   rpc OnEvent (OnEventRequest) returns (OnEventResponse);
   rpc OnMuteStateChanged (OnMuteStateChangedRequest) returns (OnMuteStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InCallServiceService {
@@ -3582,6 +3631,7 @@ service InCallServiceService {
   rpc RequestBluetoothAudio (RequestBluetoothAudioRequest) returns (RequestBluetoothAudioResponse);
   rpc SetAudioRoute (SetAudioRouteRequest) returns (SetAudioRouteResponse);
   rpc SetMuted (SetMutedRequest) returns (SetMutedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InCallServiceVideoCallService {
@@ -3597,6 +3647,7 @@ service InCallServiceVideoCallService {
   rpc SetPreviewSurface (SetPreviewSurfaceRequest) returns (SetPreviewSurfaceResponse);
   rpc SetZoom (SetZoomRequest) returns (SetZoomResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteConnectionService {
@@ -3629,6 +3680,7 @@ service RemoteConnectionService {
   rpc StopDtmfTone (StopDtmfToneRequest) returns (StopDtmfToneResponse);
   rpc Unhold (UnholdRequest) returns (UnholdResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteConnectionCallbackService {
@@ -3649,6 +3701,7 @@ service RemoteConnectionCallbackService {
   rpc OnVideoProviderChanged (OnVideoProviderChangedRequest) returns (OnVideoProviderChangedResponse);
   rpc OnVideoStateChanged (OnVideoStateChangedRequest) returns (OnVideoStateChangedResponse);
   rpc OnVoipAudioChanged (OnVoipAudioChangedRequest) returns (OnVoipAudioChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteConnectionVideoProviderService {
@@ -3664,6 +3717,7 @@ service RemoteConnectionVideoProviderService {
   rpc SetPreviewSurface (SetPreviewSurfaceRequest) returns (SetPreviewSurfaceResponse);
   rpc SetZoom (SetZoomRequest) returns (SetZoomResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionService {
@@ -3747,6 +3801,7 @@ service ConnectionService {
   rpc SetStatusHints (SetStatusHintsRequest) returns (SetStatusHintsResponse);
   rpc SetVideoProvider (ConnectionSetVideoProviderRequest) returns (SetVideoProviderResponse);
   rpc SetVideoState (ConnectionSetVideoStateRequest) returns (SetVideoStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CapabilitiesToString (CapabilitiesToStringRequest) returns (CapabilitiesToStringResponse);
   rpc CreateCanceledConnection (CreateCanceledConnectionRequest) returns (CreateCanceledConnectionResponse);
   rpc CreateFailedConnection (CreateFailedConnectionRequest) returns (CreateFailedConnectionResponse);
@@ -3754,10 +3809,15 @@ service ConnectionService {
   rpc StateToString (StateToStringRequest) returns (StateToStringResponse);
 }
 
+service ConnectionRttModifyStatusService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ConnectionRttTextStreamService {
   rpc Read (ReadRequest) returns (ReadResponse);
   rpc ReadImmediately (ReadImmediatelyRequest) returns (ReadImmediatelyResponse);
   rpc Write (WriteRequest) returns (WriteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionVideoProviderService {
@@ -3778,6 +3838,7 @@ service ConnectionVideoProviderService {
   rpc ReceiveSessionModifyRequest (ReceiveSessionModifyRequestRequest) returns (ReceiveSessionModifyRequestResponse);
   rpc ReceiveSessionModifyResponse (ReceiveSessionModifyResponseRequest) returns (ReceiveSessionModifyResponseResponse);
   rpc SetCallDataUsage (SetCallDataUsageRequest) returns (SetCallDataUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -3817,6 +3878,7 @@ service ManagerService {
   rpc ShowInCallScreen (ShowInCallScreenRequest) returns (ShowInCallScreenResponse);
   rpc SilenceRinger (SilenceRingerRequest) returns (SilenceRingerResponse);
   rpc UnregisterPhoneAccount (UnregisterPhoneAccountRequest) returns (UnregisterPhoneAccountResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionServiceService {
@@ -3848,6 +3910,7 @@ service ConnectionServiceService {
   rpc OnRemoteConferenceAdded (OnRemoteConferenceAddedRequest) returns (OnRemoteConferenceAddedResponse);
   rpc OnRemoteExistingConnectionAdded (OnRemoteExistingConnectionAddedRequest) returns (OnRemoteExistingConnectionAddedResponse);
   rpc OnUnbind (OnUnbindRequest) returns (OnUnbindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GatewayInfoService {
@@ -3858,6 +3921,7 @@ service GatewayInfoService {
   rpc GetOriginalAddress (GetOriginalAddressRequest) returns (GetOriginalAddressResponse);
   rpc IsEmpty (IsEmptyRequest) returns (IsEmptyResponse);
   rpc WriteToParcel (GatewayInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (GatewayInfoToStringRequest) returns (ToStringResponse);
 }
 
 service CallAudioStateService {

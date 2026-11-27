@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/params"
@@ -107,6 +106,20 @@ func (s *MultiResolutionStreamInfoServer) HashCode(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *MultiResolutionStreamInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MultiResolutionStreamInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputConfigurationServer implements pb.InputConfigurationServiceServer.
@@ -528,6 +541,20 @@ func (s *DynamicRangeProfilesServer) IsExtraLatencyPresent(ctx context.Context, 
 	return &pb.IsExtraLatencyPresentResponse{Result: result}, nil
 }
 
+func (s *DynamicRangeProfilesServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DynamicRangeProfiles{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CapabilityServer implements pb.CapabilityServiceServer.
 type CapabilityServer struct {
 	pb.UnimplementedCapabilityServiceServer
@@ -840,6 +867,20 @@ func (s *ExtensionSessionConfigurationServer) SetPostviewOutputConfiguration(ctx
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostviewOutputConfigurationResponse{}, nil
+}
+
+func (s *ExtensionSessionConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExtensionSessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // OisSampleServer implements pb.OisSampleServiceServer.
@@ -1161,6 +1202,20 @@ func (s *ColorSpaceProfilesServer) GetSupportedImageFormatsForColorSpace(ctx con
 		}
 	}
 	return &pb.GetSupportedImageFormatsForColorSpaceResponse{Result: handle}, nil
+}
+
+func (s *ColorSpaceProfilesServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ColorSpaceProfiles{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // OutputConfigurationServer implements pb.OutputConfigurationServiceServer.
@@ -1554,6 +1609,20 @@ func (s *OutputConfigurationServer) WriteToParcel(ctx context.Context, req *pb.W
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *OutputConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *OutputConfigurationServer) CreateInstancesForMultiResolutionOutput(ctx context.Context, req *pb.CreateInstancesForMultiResolutionOutputRequest) (*pb.CreateInstancesForMultiResolutionOutputResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1869,6 +1938,20 @@ func (s *SessionConfigurationServer) WriteToParcel(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *SessionConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TonemapCurveServer implements pb.TonemapCurveServiceServer.

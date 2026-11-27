@@ -109,6 +109,15 @@ func (c *DeviceBuilderClient) SetUuid(ctx context.Context, arg0 int64) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigClient wraps the gRPC SessionConfigService client.
 type SessionConfigClient struct {
 	svc pb.SessionConfigServiceClient
@@ -269,6 +278,15 @@ func (c *SessionConfigBuilderClient) SetSensorFusionParams(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PreferenceClient wraps the gRPC PreferenceService client.
 type PreferenceClient struct {
 	svc pb.PreferenceServiceClient
@@ -363,6 +381,15 @@ func (c *PreferenceBuilderClient) SetSessionConfig(ctx context.Context, arg0 int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PreferenceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -463,6 +490,15 @@ func (c *SensorFusionParamsBuilderClient) SetSensorFusionEnabled(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SensorFusionParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -594,6 +630,15 @@ func (c *SessionCallbackClient) OnStopped(ctx context.Context, arg0 int64, arg1 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CapabilitiesClient wraps the gRPC CapabilitiesService client.
@@ -842,6 +887,15 @@ func (c *DataClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -883,6 +937,15 @@ func (c *ManagerClient) UnregisterCapabilitiesCallback(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerRangingCapabilitiesCallbackClient wraps the gRPC ManagerRangingCapabilitiesCallbackService client.
 type ManagerRangingCapabilitiesCallbackClient struct {
 	svc pb.ManagerRangingCapabilitiesCallbackServiceClient
@@ -901,6 +964,15 @@ func (c *ManagerRangingCapabilitiesCallbackClient) OnRangingCapabilities(ctx con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerRangingCapabilitiesCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DataNotificationConfigClient wraps the gRPC DataNotificationConfigService client.
@@ -1039,6 +1111,15 @@ func (c *DataNotificationConfigBuilderClient) SetProximityNearCm(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DataNotificationConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

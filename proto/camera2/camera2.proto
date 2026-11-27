@@ -14,6 +14,13 @@ message CreateHighSpeedRequestListResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetCameraIdRequest {
 }
 
@@ -69,13 +76,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message AbortCapturesRequest {
@@ -420,6 +420,10 @@ message CameraAccessExceptionGetReasonRequest {
   int64 handle = 1;
 }
 
+message CameraAccessExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 message OnIdleRequest {
   int64 arg0 = 1;
 }
@@ -569,6 +573,10 @@ message WriteInputStreamRequest {
 message WriteInputStreamResponse {
 }
 
+message DngCreatorToStringRequest {
+  int64 handle = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -671,6 +679,10 @@ message SetOnImageAvailableListenerRequest {
 }
 
 message SetOnImageAvailableListenerResponse {
+}
+
+message MultiResolutionImageReaderToStringRequest {
+  int64 handle = 1;
 }
 
 message CaptureRequest {
@@ -834,6 +846,7 @@ message IsPostviewAvailableResponse {
 
 service CameraConstrainedHighSpeedCaptureSessionService {
   rpc CreateHighSpeedRequestList (CreateHighSpeedRequestListRequest) returns (CreateHighSpeedRequestListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureResultService {
@@ -842,6 +855,7 @@ service CaptureResultService {
   rpc GetKeys (GetKeysRequest) returns (GetKeysResponse);
   rpc GetRequest (GetRequestRequest) returns (GetRequestResponse);
   rpc GetSequenceId (GetSequenceIdRequest) returns (GetSequenceIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureResultKeyService {
@@ -853,6 +867,7 @@ service CaptureResultKeyService {
 
 service CameraMetadataService {
   rpc GetKeys (GetKeysRequest) returns (GetKeysResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraCaptureSessionService {
@@ -867,6 +882,7 @@ service CameraCaptureSessionService {
   rpc StopRepeating (StopRepeatingRequest) returns (StopRepeatingResponse);
   rpc SupportsOfflineProcessing (SupportsOfflineProcessingRequest) returns (SupportsOfflineProcessingResponse);
   rpc UpdateOutputConfiguration (UpdateOutputConfigurationRequest) returns (UpdateOutputConfigurationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraCaptureSessionCaptureCallbackService {
@@ -878,6 +894,7 @@ service CameraCaptureSessionCaptureCallbackService {
   rpc OnCaptureSequenceCompleted (OnCaptureSequenceCompletedRequest) returns (OnCaptureSequenceCompletedResponse);
   rpc OnCaptureStarted (OnCaptureStartedRequest) returns (OnCaptureStartedResponse);
   rpc OnReadoutStarted (OnReadoutStartedRequest) returns (OnReadoutStartedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraCaptureSessionStateCallbackService {
@@ -888,6 +905,7 @@ service CameraCaptureSessionStateCallbackService {
   rpc OnConfigured (OnConfiguredRequest) returns (OnConfiguredResponse);
   rpc OnReady (OnReadyRequest) returns (OnReadyResponse);
   rpc OnSurfacePrepared (OnSurfacePreparedRequest) returns (OnSurfacePreparedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureFailureService {
@@ -897,10 +915,12 @@ service CaptureFailureService {
   rpc GetRequest (GetRequestRequest) returns (GetRequestResponse);
   rpc GetSequenceId (GetSequenceIdRequest) returns (GetSequenceIdResponse);
   rpc WasImageCaptured (WasImageCapturedRequest) returns (WasImageCapturedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TotalCaptureResultService {
   rpc GetPartialResults (GetPartialResultsRequest) returns (GetPartialResultsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraDeviceService {
@@ -913,6 +933,7 @@ service CameraDeviceService {
   rpc GetId (GetIdRequest) returns (GetIdResponse);
   rpc IsSessionConfigurationSupported (IsSessionConfigurationSupportedRequest) returns (IsSessionConfigurationSupportedResponse);
   rpc SetCameraAudioRestriction (SetCameraAudioRestrictionRequest) returns (SetCameraAudioRestrictionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraDeviceCameraDeviceSetupService {
@@ -921,6 +942,7 @@ service CameraDeviceCameraDeviceSetupService {
   rpc GetSessionCharacteristics (GetSessionCharacteristicsRequest) returns (GetSessionCharacteristicsResponse);
   rpc IsSessionConfigurationSupported (IsSessionConfigurationSupportedRequest) returns (IsSessionConfigurationSupportedResponse);
   rpc OpenCamera (OpenCameraRequest) returns (OpenCameraResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraDeviceStateCallbackService {
@@ -928,15 +950,18 @@ service CameraDeviceStateCallbackService {
   rpc OnDisconnected (OnDisconnectedRequest) returns (OnDisconnectedResponse);
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnOpened (OnOpenedRequest) returns (OnOpenedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraAccessExceptionService {
   rpc NewCameraAccessException (NewCameraAccessExceptionRequest) returns (NewCameraAccessExceptionResponse);
   rpc GetReason (CameraAccessExceptionGetReasonRequest) returns (GetReasonResponse);
+  rpc ToString (CameraAccessExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service CameraOfflineSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraOfflineSessionCameraOfflineSessionCallbackService {
@@ -945,6 +970,7 @@ service CameraOfflineSessionCameraOfflineSessionCallbackService {
   rpc OnIdle (OnIdleRequest) returns (OnIdleResponse);
   rpc OnReady (OnReadyRequest) returns (OnReadyResponse);
   rpc OnSwitchFailed (OnSwitchFailedRequest) returns (OnSwitchFailedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraCharacteristicsService {
@@ -957,6 +983,7 @@ service CameraCharacteristicsService {
   rpc GetKeysNeedingPermission (GetKeysNeedingPermissionRequest) returns (GetKeysNeedingPermissionResponse);
   rpc GetPhysicalCameraIds (GetPhysicalCameraIdsRequest) returns (GetPhysicalCameraIdsResponse);
   rpc GetRecommendedStreamConfigurationMap (GetRecommendedStreamConfigurationMapRequest) returns (GetRecommendedStreamConfigurationMapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraCharacteristicsKeyService {
@@ -976,6 +1003,7 @@ service DngCreatorService {
   rpc SetThumbnail1_1 (SetThumbnail1_1Request) returns (SetThumbnail1_1Response);
   rpc WriteImage (WriteImageRequest) returns (WriteImageResponse);
   rpc WriteInputStream (WriteInputStreamRequest) returns (WriteInputStreamResponse);
+  rpc ToString (DngCreatorToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureRequestService {
@@ -986,6 +1014,7 @@ service CaptureRequestService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsReprocess (IsReprocessRequest) returns (IsReprocessResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureRequestBuilderService {
@@ -993,6 +1022,7 @@ service CaptureRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc RemoveTarget (RemoveTargetRequest) returns (RemoveTargetResponse);
   rpc SetTag (SetTagRequest) returns (SetTagResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptureRequestKeyService {
@@ -1009,6 +1039,7 @@ service MultiResolutionImageReaderService {
   rpc GetStreamInfoForImageReader (GetStreamInfoForImageReaderRequest) returns (GetStreamInfoForImageReaderResponse);
   rpc GetSurface (GetSurfaceRequest) returns (GetSurfaceResponse);
   rpc SetOnImageAvailableListener (SetOnImageAvailableListenerRequest) returns (SetOnImageAvailableListenerResponse);
+  rpc ToString (MultiResolutionImageReaderToStringRequest) returns (ToStringResponse);
 }
 
 service CameraExtensionSessionService {
@@ -1018,6 +1049,7 @@ service CameraExtensionSessionService {
   rpc GetRealtimeStillCaptureLatency (GetRealtimeStillCaptureLatencyRequest) returns (GetRealtimeStillCaptureLatencyResponse);
   rpc SetRepeatingRequest (SetRepeatingRequestRequest) returns (SetRepeatingRequestResponse);
   rpc StopRepeating (StopRepeatingRequest) returns (StopRepeatingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraExtensionSessionExtensionCaptureCallbackService {
@@ -1029,12 +1061,14 @@ service CameraExtensionSessionExtensionCaptureCallbackService {
   rpc OnCaptureSequenceAborted (OnCaptureSequenceAbortedRequest) returns (OnCaptureSequenceAbortedResponse);
   rpc OnCaptureSequenceCompleted (CameraExtensionSessionExtensionCaptureCallbackOnCaptureSequenceCompletedRequest) returns (OnCaptureSequenceCompletedResponse);
   rpc OnCaptureStarted (CameraExtensionSessionExtensionCaptureCallbackOnCaptureStartedRequest) returns (OnCaptureStartedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraExtensionSessionStateCallbackService {
   rpc OnClosed (OnClosedRequest) returns (OnClosedResponse);
   rpc OnConfigureFailed (OnConfigureFailedRequest) returns (OnConfigureFailedResponse);
   rpc OnConfigured (OnConfiguredRequest) returns (OnConfiguredResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraExtensionSessionStillCaptureLatencyService {
@@ -1055,4 +1089,5 @@ service CameraExtensionCharacteristicsService {
   rpc GetSupportedExtensions (GetSupportedExtensionsRequest) returns (GetSupportedExtensionsResponse);
   rpc IsCaptureProcessProgressAvailable (IsCaptureProcessProgressAvailableRequest) returns (IsCaptureProcessProgressAvailableResponse);
   rpc IsPostviewAvailable (IsPostviewAvailableRequest) returns (IsPostviewAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

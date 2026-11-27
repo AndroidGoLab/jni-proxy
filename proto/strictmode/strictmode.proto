@@ -6,11 +6,31 @@ package strictmode;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/strictmode";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetNumberOfInstancesRequest {
 }
 
 message GetNumberOfInstancesResponse {
   int64 result = 1;
+}
+
+message NewIncorrectContextUseViolationRequest {
+  string arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewIncorrectContextUseViolationResponse {
+  int64 result = 1;
+}
+
+message IncorrectContextUseViolationToStringRequest {
+  int64 handle = 1;
 }
 
 message HashCodeRequest {
@@ -43,16 +63,104 @@ message GetIntentResponse {
   int64 result = 1;
 }
 
+message UnsafeIntentLaunchViolationToStringRequest {
+  int64 handle = 1;
+}
+
+service SqliteObjectLeakedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DiskWriteViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service NonSdkApiUsedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service LeakedClosableViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service NetworkViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ExplicitGcViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ServiceConnectionLeakedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service InstanceCountViolationService {
   rpc GetNumberOfInstances (GetNumberOfInstancesRequest) returns (GetNumberOfInstancesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service IncorrectContextUseViolationService {
+  rpc NewIncorrectContextUseViolation (NewIncorrectContextUseViolationRequest) returns (NewIncorrectContextUseViolationResponse);
+  rpc ToString (IncorrectContextUseViolationToStringRequest) returns (ToStringResponse);
+}
+
+service WebViewMethodCalledOnWrongThreadViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViolationService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc SetStackTrace (SetStackTraceRequest) returns (SetStackTraceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UnsafeIntentLaunchViolationService {
   rpc NewUnsafeIntentLaunchViolation (NewUnsafeIntentLaunchViolationRequest) returns (NewUnsafeIntentLaunchViolationResponse);
   rpc GetIntent (GetIntentRequest) returns (GetIntentResponse);
+  rpc ToString (UnsafeIntentLaunchViolationToStringRequest) returns (ToStringResponse);
+}
+
+service ContentUriWithoutPermissionViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UnbufferedIoViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CleartextNetworkViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ImplicitDirectBootViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UntaggedSocketViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ResourceMismatchViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service FileUriExposedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CredentialProtectedWhileLockedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service IntentReceiverLeakedViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CustomViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DiskReadViolationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

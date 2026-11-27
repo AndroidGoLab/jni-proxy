@@ -139,6 +139,15 @@ func (c *InteractionSessionServiceClient) OnTrimMemory(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionServiceClient wraps the gRPC InteractionServiceService client.
 type InteractionServiceClient struct {
 	svc pb.InteractionServiceServiceClient
@@ -243,6 +252,17 @@ func (c *InteractionServiceClient) ShowSession(ctx context.Context, handle int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InteractionServiceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IsActiveService calls the IsActiveService RPC.
@@ -776,6 +796,17 @@ func (c *InteractionSessionClient) UnregisterVisibleActivityCallback(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InteractionSessionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionSessionAbortVoiceRequestClient wraps the gRPC InteractionSessionAbortVoiceRequestService client.
 type InteractionSessionAbortVoiceRequestClient struct {
 	svc pb.InteractionSessionAbortVoiceRequestServiceClient
@@ -814,6 +845,15 @@ func (c *InteractionSessionAbortVoiceRequestClient) SendAbortResult(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionAbortVoiceRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionSessionActivityIdClient wraps the gRPC InteractionSessionActivityIdService client.
 type InteractionSessionActivityIdClient struct {
 	svc pb.InteractionSessionActivityIdServiceClient
@@ -842,6 +882,15 @@ func (c *InteractionSessionActivityIdClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionSessionActivityIdClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -921,6 +970,15 @@ func (c *InteractionSessionAssistStateClient) IsFocused(ctx context.Context) (bo
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionAssistStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionSessionCommandRequestClient wraps the gRPC InteractionSessionCommandRequestService client.
 type InteractionSessionCommandRequestClient struct {
 	svc pb.InteractionSessionCommandRequestServiceClient
@@ -956,6 +1014,15 @@ func (c *InteractionSessionCommandRequestClient) SendResult(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionSessionCommandRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InteractionSessionCompleteVoiceRequestClient wraps the gRPC InteractionSessionCompleteVoiceRequestService client.
@@ -996,6 +1063,15 @@ func (c *InteractionSessionCompleteVoiceRequestClient) SendCompleteResult(ctx co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionCompleteVoiceRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionSessionConfirmationRequestClient wraps the gRPC InteractionSessionConfirmationRequestService client.
 type InteractionSessionConfirmationRequestClient struct {
 	svc pb.InteractionSessionConfirmationRequestServiceClient
@@ -1033,6 +1109,36 @@ func (c *InteractionSessionConfirmationRequestClient) SendConfirmationResult(ctx
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionSessionConfirmationRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InteractionSessionInsetsClient wraps the gRPC InteractionSessionInsetsService client.
+type InteractionSessionInsetsClient struct {
+	svc pb.InteractionSessionInsetsServiceClient
+}
+
+// NewInteractionSessionInsetsClient creates a new InteractionSessionInsets client.
+func NewInteractionSessionInsetsClient(cc grpc.ClientConnInterface) *InteractionSessionInsetsClient {
+	return &InteractionSessionInsetsClient{
+		svc: pb.NewInteractionSessionInsetsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionSessionInsetsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InteractionSessionPickOptionRequestClient wraps the gRPC InteractionSessionPickOptionRequestService client.
@@ -1092,6 +1198,15 @@ func (c *InteractionSessionPickOptionRequestClient) SendPickOptionResult(ctx con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InteractionSessionPickOptionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InteractionSessionRequestClient wraps the gRPC InteractionSessionRequestService client.
 type InteractionSessionRequestClient struct {
 	svc pb.InteractionSessionRequestServiceClient
@@ -1148,6 +1263,27 @@ func (c *InteractionSessionRequestClient) IsActive(ctx context.Context) (bool, e
 
 // ToString calls the ToString RPC.
 func (c *InteractionSessionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InteractionSessionVisibleActivityCallbackClient wraps the gRPC InteractionSessionVisibleActivityCallbackService client.
+type InteractionSessionVisibleActivityCallbackClient struct {
+	svc pb.InteractionSessionVisibleActivityCallbackServiceClient
+}
+
+// NewInteractionSessionVisibleActivityCallbackClient creates a new InteractionSessionVisibleActivityCallback client.
+func NewInteractionSessionVisibleActivityCallbackClient(cc grpc.ClientConnInterface) *InteractionSessionVisibleActivityCallbackClient {
+	return &InteractionSessionVisibleActivityCallbackClient{
+		svc: pb.NewInteractionSessionVisibleActivityCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InteractionSessionVisibleActivityCallbackClient) ToString(ctx context.Context) (string, error) {
 	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err

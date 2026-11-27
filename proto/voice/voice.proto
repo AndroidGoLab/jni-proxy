@@ -175,6 +175,10 @@ message ShowSessionRequest {
 message ShowSessionResponse {
 }
 
+message InteractionServiceToStringRequest {
+  int64 handle = 1;
+}
+
 message IsActiveServiceRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -597,6 +601,10 @@ message UnregisterVisibleActivityCallbackRequest {
 message UnregisterVisibleActivityCallbackResponse {
 }
 
+message InteractionSessionToStringRequest {
+  int64 handle = 1;
+}
+
 message GetMessageRequest {
 }
 
@@ -776,6 +784,7 @@ service InteractionSessionServiceService {
   rpc OnLowMemory (OnLowMemoryRequest) returns (OnLowMemoryResponse);
   rpc OnNewSession (OnNewSessionRequest) returns (OnNewSessionResponse);
   rpc OnTrimMemory (OnTrimMemoryRequest) returns (OnTrimMemoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionServiceService {
@@ -790,6 +799,7 @@ service InteractionServiceService {
   rpc SetDisabledShowContext (SetDisabledShowContextRequest) returns (SetDisabledShowContextResponse);
   rpc SetUiHints (SetUiHintsRequest) returns (SetUiHintsResponse);
   rpc ShowSession (ShowSessionRequest) returns (ShowSessionResponse);
+  rpc ToString (InteractionServiceToStringRequest) returns (ToStringResponse);
   rpc IsActiveService (IsActiveServiceRequest) returns (IsActiveServiceResponse);
 }
 
@@ -847,17 +857,20 @@ service InteractionSessionService {
   rpc StartAssistantActivity2_1 (StartAssistantActivity2_1Request) returns (StartAssistantActivity2_1Response);
   rpc StartVoiceActivity (StartVoiceActivityRequest) returns (StartVoiceActivityResponse);
   rpc UnregisterVisibleActivityCallback (UnregisterVisibleActivityCallbackRequest) returns (UnregisterVisibleActivityCallbackResponse);
+  rpc ToString (InteractionSessionToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionAbortVoiceRequestService {
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
   rpc GetVoicePrompt (GetVoicePromptRequest) returns (GetVoicePromptResponse);
   rpc SendAbortResult (SendAbortResultRequest) returns (SendAbortResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionActivityIdService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionAssistStateService {
@@ -868,24 +881,32 @@ service InteractionSessionAssistStateService {
   rpc GetCount (GetCountRequest) returns (GetCountResponse);
   rpc GetIndex (GetIndexRequest) returns (GetIndexResponse);
   rpc IsFocused (IsFocusedRequest) returns (IsFocusedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionCommandRequestService {
   rpc GetCommand (GetCommandRequest) returns (GetCommandResponse);
   rpc SendIntermediateResult (SendIntermediateResultRequest) returns (SendIntermediateResultResponse);
   rpc SendResult (SendResultRequest) returns (SendResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionCompleteVoiceRequestService {
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
   rpc GetVoicePrompt (GetVoicePromptRequest) returns (GetVoicePromptResponse);
   rpc SendCompleteResult (SendCompleteResultRequest) returns (SendCompleteResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionConfirmationRequestService {
   rpc GetPrompt (GetPromptRequest) returns (GetPromptResponse);
   rpc GetVoicePrompt (GetVoicePromptRequest) returns (GetVoicePromptResponse);
   rpc SendConfirmationResult (SendConfirmationResultRequest) returns (SendConfirmationResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InteractionSessionInsetsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionPickOptionRequestService {
@@ -894,6 +915,7 @@ service InteractionSessionPickOptionRequestService {
   rpc GetVoicePrompt (GetVoicePromptRequest) returns (GetVoicePromptResponse);
   rpc SendIntermediatePickOptionResult (SendIntermediatePickOptionResultRequest) returns (SendIntermediatePickOptionResultResponse);
   rpc SendPickOptionResult (SendPickOptionResultRequest) returns (SendPickOptionResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InteractionSessionRequestService {
@@ -902,5 +924,9 @@ service InteractionSessionRequestService {
   rpc GetCallingUid (GetCallingUidRequest) returns (GetCallingUidResponse);
   rpc GetExtras (GetExtrasRequest) returns (GetExtrasResponse);
   rpc IsActive (IsActiveRequest) returns (IsActiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InteractionSessionVisibleActivityCallbackService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

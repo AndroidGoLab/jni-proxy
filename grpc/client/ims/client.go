@@ -41,6 +41,15 @@ func (c *StateCallbackClient) OnUnavailable(ctx context.Context, arg0 int32) err
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -86,6 +95,15 @@ func (c *ManagerClient) GetProvisioningManager(ctx context.Context, arg0 int32) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RegistrationManagerClient wraps the gRPC RegistrationManagerService client.
 type RegistrationManagerClient struct {
 	svc pb.RegistrationManagerServiceClient
@@ -113,6 +131,15 @@ func (c *RegistrationManagerClient) UnregisterImsRegistrationCallback(ctx contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RegistrationManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RegistrationManagerRegistrationCallbackClient wraps the gRPC RegistrationManagerRegistrationCallbackService client.
@@ -176,6 +203,15 @@ func (c *RegistrationManagerRegistrationCallbackClient) OnUnregistered(ctx conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RegistrationManagerRegistrationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RcsUceAdapterClient wraps the gRPC RcsUceAdapterService client.
 type RcsUceAdapterClient struct {
 	svc pb.RcsUceAdapterServiceClient
@@ -193,6 +229,15 @@ func (c *RcsUceAdapterClient) IsUceSettingEnabled(ctx context.Context) (bool, er
 	resp, err := c.svc.IsUceSettingEnabled(ctx, &pb.IsUceSettingEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RcsUceAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -374,6 +419,15 @@ func (c *RcsManagerClient) UnregisterImsStateCallback(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RcsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MmTelManagerClient wraps the gRPC MmTelManagerService client.
 type MmTelManagerClient struct {
 	svc pb.MmTelManagerServiceClient
@@ -500,6 +554,15 @@ func (c *MmTelManagerClient) UnregisterMmTelCapabilityCallback(ctx context.Conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MmTelManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MmTelManagerCapabilityCallbackClient wraps the gRPC MmTelManagerCapabilityCallbackService client.
 type MmTelManagerCapabilityCallbackClient struct {
 	svc pb.MmTelManagerCapabilityCallbackServiceClient
@@ -520,6 +583,15 @@ func (c *MmTelManagerCapabilityCallbackClient) OnCapabilitiesStatusChanged(ctx c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MmTelManagerCapabilityCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExceptionClient wraps the gRPC ExceptionService client.
 type ExceptionClient struct {
 	svc pb.ExceptionServiceClient
@@ -537,6 +609,15 @@ func (c *ExceptionClient) GetCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetCode(ctx, &pb.GetCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -638,6 +719,15 @@ func (c *ProvisioningManagerClient) UnregisterFeatureProvisioningChangedCallback
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ProvisioningManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProvisioningManagerFeatureProvisioningCallbackClient wraps the gRPC ProvisioningManagerFeatureProvisioningCallbackService client.
 type ProvisioningManagerFeatureProvisioningCallbackClient struct {
 	svc pb.ProvisioningManagerFeatureProvisioningCallbackServiceClient
@@ -668,6 +758,15 @@ func (c *ProvisioningManagerFeatureProvisioningCallbackClient) OnRcsFeatureProvi
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ProvisioningManagerFeatureProvisioningCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ReasonInfoClient wraps the gRPC ReasonInfoService client.

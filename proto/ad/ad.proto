@@ -56,6 +56,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewTvAdViewRequest {
   int64 arg0 = 1;
 }
@@ -291,6 +299,9 @@ message TvAdViewOnUnhandledInputEventListenerOnUnhandledInputEventRequest {
   int64 arg0 = 1;
 }
 
+message TvAdViewOnUnhandledInputEventListenerToStringRequest {
+}
+
 message OnRequestCurrentChannelUriRequest {
   string arg0 = 1;
 }
@@ -339,6 +350,9 @@ message OnStateChangedRequest {
 message OnStateChangedResponse {
 }
 
+message TvAdViewTvAdCallbackToStringRequest {
+}
+
 message GetTvAdServiceListRequest {
 }
 
@@ -369,6 +383,9 @@ message UnregisterCallbackRequest {
 message UnregisterCallbackResponse {
 }
 
+message TvAdManagerToStringRequest {
+}
+
 message OnAdServiceAddedRequest {
   string arg0 = 1;
 }
@@ -388,6 +405,9 @@ message OnAdServiceUpdatedRequest {
 }
 
 message OnAdServiceUpdatedResponse {
+}
+
+message TvAdManagerTvAdServiceCallbackToStringRequest {
 }
 
 message OnAppLinkCommandRequest {
@@ -412,6 +432,9 @@ message OnCreateSessionRequest {
 
 message OnCreateSessionResponse {
   int64 result = 1;
+}
+
+message TvAdServiceToStringRequest {
 }
 
 message IsMediaViewEnabledRequest {
@@ -658,6 +681,9 @@ message SetMediaViewEnabledRequest {
 message SetMediaViewEnabledResponse {
 }
 
+message TvAdServiceSessionToStringRequest {
+}
+
 service TvAdServiceInfoService {
   rpc NewTvAdServiceInfo (NewTvAdServiceInfoRequest) returns (NewTvAdServiceInfoResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -665,6 +691,7 @@ service TvAdServiceInfoService {
   rpc GetServiceInfo (GetServiceInfoRequest) returns (GetServiceInfoResponse);
   rpc GetSupportedTypes (GetSupportedTypesRequest) returns (GetSupportedTypesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdViewService {
@@ -696,10 +723,12 @@ service TvAdViewService {
   rpc SetZOrderOnTop (SetZOrderOnTopRequest) returns (SetZOrderOnTopResponse);
   rpc StartAdService (StartAdServiceRequest) returns (StartAdServiceResponse);
   rpc StopAdService (StopAdServiceRequest) returns (StopAdServiceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdViewOnUnhandledInputEventListenerService {
   rpc OnUnhandledInputEvent (TvAdViewOnUnhandledInputEventListenerOnUnhandledInputEventRequest) returns (OnUnhandledInputEventResponse);
+  rpc ToString (TvAdViewOnUnhandledInputEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdViewTvAdCallbackService {
@@ -709,6 +738,7 @@ service TvAdViewTvAdCallbackService {
   rpc OnRequestSigning (OnRequestSigningRequest) returns (OnRequestSigningResponse);
   rpc OnRequestTrackInfoList (OnRequestTrackInfoListRequest) returns (OnRequestTrackInfoListResponse);
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
+  rpc ToString (TvAdViewTvAdCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdManagerService {
@@ -716,18 +746,21 @@ service TvAdManagerService {
   rpc RegisterCallback (RegisterCallbackRequest) returns (RegisterCallbackResponse);
   rpc SendAppLinkCommand (SendAppLinkCommandRequest) returns (SendAppLinkCommandResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (TvAdManagerToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdManagerTvAdServiceCallbackService {
   rpc OnAdServiceAdded (OnAdServiceAddedRequest) returns (OnAdServiceAddedResponse);
   rpc OnAdServiceRemoved (OnAdServiceRemovedRequest) returns (OnAdServiceRemovedResponse);
   rpc OnAdServiceUpdated (OnAdServiceUpdatedRequest) returns (OnAdServiceUpdatedResponse);
+  rpc ToString (TvAdManagerTvAdServiceCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdServiceService {
   rpc OnAppLinkCommand (OnAppLinkCommandRequest) returns (OnAppLinkCommandResponse);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnCreateSession (OnCreateSessionRequest) returns (OnCreateSessionResponse);
+  rpc ToString (TvAdServiceToStringRequest) returns (ToStringResponse);
 }
 
 service TvAdServiceSessionService {
@@ -763,4 +796,5 @@ service TvAdServiceSessionService {
   rpc RequestTrackInfoList (RequestTrackInfoListRequest) returns (RequestTrackInfoListResponse);
   rpc SendTvAdSessionData (SendTvAdSessionDataRequest) returns (SendTvAdSessionDataResponse);
   rpc SetMediaViewEnabled (SetMediaViewEnabledRequest) returns (SetMediaViewEnabledResponse);
+  rpc ToString (TvAdServiceSessionToStringRequest) returns (ToStringResponse);
 }

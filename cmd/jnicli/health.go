@@ -12,6 +12,27 @@ var healthCmd = &cobra.Command{
 	Short: "health service operations",
 }
 
+var healthUidHealthStatsCmd = &cobra.Command{
+	Use:   "uid-health-stats",
+	Short: "UidHealthStatsService operations",
+}
+
+var healthUidHealthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUidHealthStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var healthTimerStatCmd = &cobra.Command{
 	Use:   "timer-stat",
 	Short: "TimerStatService operations",
@@ -152,6 +173,88 @@ var healthTimerStatWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var healthTimerStatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimerStatServiceClient(grpcConn)
+		req := &pb.TimerStatToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var healthPackageHealthStatsCmd = &cobra.Command{
+	Use:   "package-health-stats",
+	Short: "PackageHealthStatsService operations",
+}
+
+var healthPackageHealthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageHealthStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var healthPidHealthStatsCmd = &cobra.Command{
+	Use:   "pid-health-stats",
+	Short: "PidHealthStatsService operations",
+}
+
+var healthPidHealthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPidHealthStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var healthServiceHealthStatsCmd = &cobra.Command{
+	Use:   "service-health-stats",
+	Short: "ServiceHealthStatsService operations",
+}
+
+var healthServiceHealthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceHealthStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -526,6 +629,22 @@ var healthStatsHasTimersCmd = &cobra.Command{
 	},
 }
 
+var healthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var healthSystemHealthManagerCmd = &cobra.Command{
 	Use:   "system-health-manager",
 	Short: "SystemHealthManagerService operations",
@@ -671,7 +790,46 @@ var healthSystemHealthManagerTakeUidSnapshotsCmd = &cobra.Command{
 	},
 }
 
+var healthSystemHealthManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemHealthManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var healthProcessHealthStatsCmd = &cobra.Command{
+	Use:   "process-health-stats",
+	Short: "ProcessHealthStatsService operations",
+}
+
+var healthProcessHealthStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProcessHealthStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	healthUidHealthStatsCmd.AddCommand(healthUidHealthStatsToStringCmd)
+	healthCmd.AddCommand(healthUidHealthStatsCmd)
 	healthTimerStatCmd.AddCommand(healthTimerStatNewTimerStatCmd)
 	healthTimerStatDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	healthTimerStatCmd.AddCommand(healthTimerStatDescribeContentsCmd)
@@ -689,7 +847,15 @@ func init() {
 	healthTimerStatWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	healthTimerStatWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	healthTimerStatCmd.AddCommand(healthTimerStatWriteToParcelCmd)
+	healthTimerStatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	healthTimerStatCmd.AddCommand(healthTimerStatToStringCmd)
 	healthCmd.AddCommand(healthTimerStatCmd)
+	healthPackageHealthStatsCmd.AddCommand(healthPackageHealthStatsToStringCmd)
+	healthCmd.AddCommand(healthPackageHealthStatsCmd)
+	healthPidHealthStatsCmd.AddCommand(healthPidHealthStatsToStringCmd)
+	healthCmd.AddCommand(healthPidHealthStatsCmd)
+	healthServiceHealthStatsCmd.AddCommand(healthServiceHealthStatsToStringCmd)
+	healthCmd.AddCommand(healthServiceHealthStatsCmd)
 	healthStatsCmd.AddCommand(healthStatsGetDataTypeCmd)
 	healthStatsGetMeasurementCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	healthStatsCmd.AddCommand(healthStatsGetMeasurementCmd)
@@ -724,6 +890,7 @@ func init() {
 	healthStatsCmd.AddCommand(healthStatsHasTimerCmd)
 	healthStatsHasTimersCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	healthStatsCmd.AddCommand(healthStatsHasTimersCmd)
+	healthStatsCmd.AddCommand(healthStatsToStringCmd)
 	healthCmd.AddCommand(healthStatsCmd)
 	healthSystemHealthManagerGetCpuHeadroomCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	healthSystemHealthManagerCmd.AddCommand(healthSystemHealthManagerGetCpuHeadroomCmd)
@@ -737,6 +904,9 @@ func init() {
 	healthSystemHealthManagerCmd.AddCommand(healthSystemHealthManagerTakeUidSnapshotCmd)
 	healthSystemHealthManagerTakeUidSnapshotsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	healthSystemHealthManagerCmd.AddCommand(healthSystemHealthManagerTakeUidSnapshotsCmd)
+	healthSystemHealthManagerCmd.AddCommand(healthSystemHealthManagerToStringCmd)
 	healthCmd.AddCommand(healthSystemHealthManagerCmd)
+	healthProcessHealthStatsCmd.AddCommand(healthProcessHealthStatsToStringCmd)
+	healthCmd.AddCommand(healthProcessHealthStatsCmd)
 	rootCmd.AddCommand(healthCmd)
 }

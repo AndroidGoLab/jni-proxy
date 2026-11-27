@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/print"
@@ -109,7 +108,7 @@ func (s *PageRangeServer) HashCode(ctx context.Context, req *pb.HashCodeRequest)
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PageRangeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PageRangeServer) ToString(ctx context.Context, req *pb.PageRangeToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -201,4 +200,18 @@ func (s *ManagerServer) Print(ctx context.Context, req *pb.PrintRequest) (*pb.Pr
 		}
 	}
 	return &pb.PrintResponse{Result: handle}, nil
+}
+
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

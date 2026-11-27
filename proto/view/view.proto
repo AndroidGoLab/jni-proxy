@@ -42,6 +42,13 @@ message RemoveVsyncCallbackRequest {
 message RemoveVsyncCallbackResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetInstanceRequest {
 }
 
@@ -409,6 +416,10 @@ message SetTheme1_1Request {
 }
 
 message SetTheme1_1Response {
+}
+
+message ContextThemeWrapperToStringRequest {
+  int64 handle = 1;
 }
 
 message AddOnControllableInsetsChangedListenerRequest {
@@ -1442,13 +1453,6 @@ message SetSourceRequest {
 }
 
 message SetSourceResponse {
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message TransformRequest {
@@ -2653,6 +2657,10 @@ message SetStylusScaleEnabledRequest {
 message SetStylusScaleEnabledResponse {
 }
 
+message ScaleGestureDetectorToStringRequest {
+  int64 handle = 1;
+}
+
 message OnScaleRequest {
   int64 arg0 = 1;
 }
@@ -2709,6 +2717,10 @@ message RecordRequest {
 }
 
 message RecordResponse {
+}
+
+message MotionPredictorToStringRequest {
+  int64 handle = 1;
 }
 
 message GetDownTimeNanosRequest {
@@ -3530,6 +3542,10 @@ message GetSurfaceResponse {
   int64 result = 1;
 }
 
+message ScrollCaptureSessionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewFrameMetricsRequest {
   int64 arg0 = 1;
 }
@@ -3545,6 +3561,10 @@ message GetMetricRequest {
 
 message GetMetricResponse {
   int64 result = 1;
+}
+
+message FrameMetricsToStringRequest {
+  int64 handle = 1;
 }
 
 message GetDisplayIdRequest {
@@ -3724,6 +3744,10 @@ message NewDebugRequest {
 
 message NewDebugResponse {
   int64 result = 1;
+}
+
+message DebugToStringRequest {
+  int64 handle = 1;
 }
 
 message DumpCapturedViewRequest {
@@ -4496,6 +4520,10 @@ message TransferTouchGestureToHostResponse {
   bool result = 1;
 }
 
+message SurfaceControlViewHostToStringRequest {
+  int64 handle = 1;
+}
+
 message GetInputTransferTokenRequest {
 }
 
@@ -4912,6 +4940,10 @@ message SetOnDoubleTapListenerRequest {
 message SetOnDoubleTapListenerResponse {
 }
 
+message GestureDetectorToStringRequest {
+  int64 handle = 1;
+}
+
 message OnContextClickRequest {
   int64 arg0 = 1;
 }
@@ -5038,6 +5070,10 @@ message KeyboardShortcutInfoWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message KeyboardShortcutInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message FindNearestTouchableRequest {
@@ -5690,6 +5726,10 @@ message NewGravityRequest {
 
 message NewGravityResponse {
   int64 result = 1;
+}
+
+message GravityToStringRequest {
+  int64 handle = 1;
 }
 
 message Apply5Request {
@@ -6683,6 +6723,10 @@ message ShouldShowMenuShortcutsWhenKeyboardPresentResponse {
   bool result = 1;
 }
 
+message ConfigurationToStringRequest {
+  int64 handle = 1;
+}
+
 message ConfigurationGetRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -7193,6 +7237,10 @@ message UnlockCanvasAndPostRequest {
 }
 
 message UnlockCanvasAndPostResponse {
+}
+
+message TextureViewToStringRequest {
+  int64 handle = 1;
 }
 
 message OnSurfaceTextureAvailableRequest {
@@ -8412,6 +8460,10 @@ message GetInputDeviceResponse {
   int64 result = 1;
 }
 
+message SearchEventToStringRequest {
+  int64 handle = 1;
+}
+
 message GetOutlineRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -8476,6 +8528,10 @@ message KeyboardShortcutGroupWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message KeyboardShortcutGroupToStringRequest {
+  int64 handle = 1;
 }
 
 message OnScrollCaptureEndRequest {
@@ -8593,6 +8649,10 @@ message InflateRequest {
 }
 
 message InflateResponse {
+}
+
+message MenuInflaterToStringRequest {
+  int64 handle = 1;
 }
 
 message CanDetectOrientationRequest {
@@ -8865,6 +8925,10 @@ message SetFractionRequest {
 message SetFractionResponse {
 }
 
+message WindowInsetsAnimationToStringRequest {
+  int64 handle = 1;
+}
+
 message GetLowerBoundRequest {
 }
 
@@ -8915,6 +8979,17 @@ message OnStartRequest {
 
 message OnStartResponse {
   int64 result = 1;
+}
+
+message NewInflateExceptionRequest {
+}
+
+message NewInflateExceptionResponse {
+  int64 result = 1;
+}
+
+message InflateExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message NewStubRequest {
@@ -8988,6 +9063,10 @@ message SetOnInflateListenerResponse {
 message StubSetVisibilityRequest {
   int64 handle = 1;
   int32 arg0 = 2;
+}
+
+message StubToStringRequest {
+  int64 handle = 1;
 }
 
 message OnInflateRequest {
@@ -9069,6 +9148,10 @@ message OnTouchExplorationHoverEventResponse {
   bool result = 1;
 }
 
+message TouchDelegateToStringRequest {
+  int64 handle = 1;
+}
+
 message OnInputEventRequest {
   int64 arg0 = 1;
 }
@@ -9083,27 +9166,32 @@ service ChoreographerService {
   rpc PostVsyncCallback (PostVsyncCallbackRequest) returns (PostVsyncCallbackResponse);
   rpc RemoveFrameCallback (RemoveFrameCallbackRequest) returns (RemoveFrameCallbackResponse);
   rpc RemoveVsyncCallback (RemoveVsyncCallbackRequest) returns (RemoveVsyncCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service ChoreographerFrameCallbackService {
   rpc DoFrame (DoFrameRequest) returns (DoFrameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChoreographerFrameDataService {
   rpc GetFrameTimeNanos (GetFrameTimeNanosRequest) returns (GetFrameTimeNanosResponse);
   rpc GetFrameTimelines (GetFrameTimelinesRequest) returns (GetFrameTimelinesResponse);
   rpc GetPreferredFrameTimeline (GetPreferredFrameTimelineRequest) returns (GetPreferredFrameTimelineResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChoreographerFrameTimelineService {
   rpc GetDeadlineNanos (GetDeadlineNanosRequest) returns (GetDeadlineNanosResponse);
   rpc GetExpectedPresentationTimeNanos (GetExpectedPresentationTimeNanosRequest) returns (GetExpectedPresentationTimeNanosResponse);
   rpc GetVsyncId (GetVsyncIdRequest) returns (GetVsyncIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChoreographerVsyncCallbackService {
   rpc OnVsync (OnVsyncRequest) returns (OnVsyncResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverService {
@@ -9132,43 +9220,53 @@ service TreeObserverService {
   rpc RemoveOnWindowFocusChangeListener (RemoveOnWindowFocusChangeListenerRequest) returns (RemoveOnWindowFocusChangeListenerResponse);
   rpc RemoveOnWindowVisibilityChangeListener (RemoveOnWindowVisibilityChangeListenerRequest) returns (RemoveOnWindowVisibilityChangeListenerResponse);
   rpc UnregisterFrameCommitCallback (UnregisterFrameCommitCallbackRequest) returns (UnregisterFrameCommitCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnDrawListenerService {
   rpc OnDraw (OnDrawRequest) returns (OnDrawResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnGlobalFocusChangeListenerService {
   rpc OnGlobalFocusChanged (OnGlobalFocusChangedRequest) returns (OnGlobalFocusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnGlobalLayoutListenerService {
   rpc OnGlobalLayout (OnGlobalLayoutRequest) returns (OnGlobalLayoutResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnPreDrawListenerService {
   rpc OnPreDraw (OnPreDrawRequest) returns (OnPreDrawResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnScrollChangedListenerService {
   rpc OnScrollChanged (OnScrollChangedRequest) returns (OnScrollChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnTouchModeChangeListenerService {
   rpc OnTouchModeChanged (OnTouchModeChangedRequest) returns (OnTouchModeChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnWindowAttachListenerService {
   rpc OnWindowAttached (OnWindowAttachedRequest) returns (OnWindowAttachedResponse);
   rpc OnWindowDetached (OnWindowDetachedRequest) returns (OnWindowDetachedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnWindowFocusChangeListenerService {
   rpc OnWindowFocusChanged (OnWindowFocusChangedRequest) returns (OnWindowFocusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TreeObserverOnWindowVisibilityChangeListenerService {
   rpc OnWindowVisibilityChanged (OnWindowVisibilityChangedRequest) returns (OnWindowVisibilityChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContextThemeWrapperService {
@@ -9180,6 +9278,7 @@ service ContextThemeWrapperService {
   rpc GetTheme (GetThemeRequest) returns (GetThemeResponse);
   rpc SetTheme1 (SetTheme1Request) returns (SetTheme1Response);
   rpc SetTheme1_1 (SetTheme1_1Request) returns (SetTheme1_1Response);
+  rpc ToString (ContextThemeWrapperToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsControllerService {
@@ -9192,10 +9291,12 @@ service WindowInsetsControllerService {
   rpc SetSystemBarsAppearance (SetSystemBarsAppearanceRequest) returns (SetSystemBarsAppearanceResponse);
   rpc SetSystemBarsBehavior (SetSystemBarsBehaviorRequest) returns (SetSystemBarsBehaviorResponse);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsControllerOnControllableInsetsChangedListenerService {
   rpc OnControllableInsetsChanged (OnControllableInsetsChangedRequest) returns (OnControllableInsetsChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutInflaterService {
@@ -9214,19 +9315,23 @@ service LayoutInflaterService {
   rpc SetFactory (SetFactoryRequest) returns (SetFactoryResponse);
   rpc SetFactory2 (SetFactory2Request) returns (SetFactory2Response);
   rpc SetFilter (SetFilterRequest) returns (SetFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc From (FromRequest) returns (FromResponse);
 }
 
 service LayoutInflaterFactoryService {
   rpc OnCreateView (LayoutInflaterFactoryOnCreateViewRequest) returns (OnCreateViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutInflaterFactory2Service {
   rpc OnCreateView (LayoutInflaterFactory2OnCreateViewRequest) returns (OnCreateViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayoutInflaterFilterService {
   rpc OnLoadClass (OnLoadClassRequest) returns (OnLoadClassResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionModeService {
@@ -9252,6 +9357,7 @@ service ActionModeService {
   rpc SetTitle1_1 (SetTitle1_1Request) returns (SetTitle1_1Response);
   rpc SetTitleOptionalHint (SetTitleOptionalHintRequest) returns (SetTitleOptionalHintResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionModeCallbackService {
@@ -9259,10 +9365,12 @@ service ActionModeCallbackService {
   rpc OnCreateActionMode (OnCreateActionModeRequest) returns (OnCreateActionModeResponse);
   rpc OnDestroyActionMode (OnDestroyActionModeRequest) returns (OnDestroyActionModeResponse);
   rpc OnPrepareActionMode (OnPrepareActionModeRequest) returns (OnPrepareActionModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionModeCallback2Service {
   rpc OnGetContentRect (OnGetContentRectRequest) returns (OnGetContentRectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MotionEventService {
@@ -9367,6 +9475,7 @@ service MotionEventPointerCoordsService {
   rpc GetAxisValue (GetAxisValueRequest) returns (GetAxisValueResponse);
   rpc IsResampled (IsResampledRequest) returns (IsResampledResponse);
   rpc SetAxisValue (SetAxisValueRequest) returns (SetAxisValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MotionEventPointerPropertiesService {
@@ -9374,6 +9483,7 @@ service MotionEventPointerPropertiesService {
   rpc CopyFrom (CopyFromRequest) returns (CopyFromResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyEventService {
@@ -9442,6 +9552,7 @@ service KeyEventCallbackService {
   rpc OnKeyLongPress (OnKeyLongPressRequest) returns (OnKeyLongPressResponse);
   rpc OnKeyMultiple (OnKeyMultipleRequest) returns (OnKeyMultipleResponse);
   rpc OnKeyUp (OnKeyUpRequest) returns (OnKeyUpResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyEventDispatcherStateService {
@@ -9451,25 +9562,30 @@ service KeyEventDispatcherStateService {
   rpc Reset0 (Reset0Request) returns (Reset0Response);
   rpc Reset1_1 (Reset1_1Request) returns (Reset1_1Response);
   rpc StartTracking (KeyEventDispatcherStateStartTrackingRequest) returns (StartTrackingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttachedSurfaceControlService {
   rpc ApplyTransactionOnDraw (ApplyTransactionOnDrawRequest) returns (ApplyTransactionOnDrawResponse);
   rpc BuildReparentTransaction (BuildReparentTransactionRequest) returns (BuildReparentTransactionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttachedSurfaceControlOnBufferTransformHintChangedListenerService {
   rpc OnBufferTransformHintChanged (OnBufferTransformHintChangedRequest) returns (OnBufferTransformHintChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GroupOverlayService {
   rpc Add (AddRequest) returns (AddResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CollapsibleActionViewService {
   rpc OnActionViewCollapsed (OnActionViewCollapsedRequest) returns (OnActionViewCollapsedResponse);
   rpc OnActionViewExpanded (OnActionViewExpandedRequest) returns (OnActionViewExpandedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowAnimationFrameStatsService {
@@ -9520,10 +9636,12 @@ service InputDeviceMotionRangeService {
   rpc GetResolution (GetResolutionRequest) returns (GetResolutionResponse);
   rpc GetSource (GetSourceRequest) returns (GetSourceResponse);
   rpc IsFromSource (IsFromSourceRequest) returns (IsFromSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputDeviceViewBehaviorService {
   rpc ShouldSmoothScroll (ShouldSmoothScrollRequest) returns (ShouldSmoothScrollResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScaleGestureDetectorService {
@@ -9545,18 +9663,21 @@ service ScaleGestureDetectorService {
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc SetQuickScaleEnabled (SetQuickScaleEnabledRequest) returns (SetQuickScaleEnabledResponse);
   rpc SetStylusScaleEnabled (SetStylusScaleEnabledRequest) returns (SetStylusScaleEnabledResponse);
+  rpc ToString (ScaleGestureDetectorToStringRequest) returns (ToStringResponse);
 }
 
 service ScaleGestureDetectorOnScaleGestureListenerService {
   rpc OnScale (OnScaleRequest) returns (OnScaleResponse);
   rpc OnScaleBegin (OnScaleBeginRequest) returns (OnScaleBeginResponse);
   rpc OnScaleEnd (OnScaleEndRequest) returns (OnScaleEndResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScaleGestureDetectorSimpleOnScaleGestureListenerService {
   rpc OnScale (OnScaleRequest) returns (OnScaleResponse);
   rpc OnScaleBegin (OnScaleBeginRequest) returns (OnScaleBeginResponse);
   rpc OnScaleEnd (OnScaleEndRequest) returns (OnScaleEndResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MotionPredictorService {
@@ -9564,12 +9685,14 @@ service MotionPredictorService {
   rpc IsPredictionAvailable (IsPredictionAvailableRequest) returns (IsPredictionAvailableResponse);
   rpc Predict (PredictRequest) returns (PredictResponse);
   rpc Record (RecordRequest) returns (RecordResponse);
+  rpc ToString (MotionPredictorToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayService {
   rpc Add (AddRequest) returns (AddResponse);
   rpc Clear (ClearRequest) returns (ClearResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VerifiedKeyEventService {
@@ -9584,6 +9707,7 @@ service VerifiedKeyEventService {
   rpc GetScanCode (VerifiedKeyEventGetScanCodeRequest) returns (GetScanCodeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MenuService {
@@ -9611,6 +9735,7 @@ service MenuService {
   rpc SetGroupVisible (SetGroupVisibleRequest) returns (SetGroupVisibleResponse);
   rpc SetQwertyMode (SetQwertyModeRequest) returns (SetQwertyModeResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VerifiedMotionEventService {
@@ -9625,6 +9750,7 @@ service VerifiedMotionEventService {
   rpc GetRawY (GetRawYRequest) returns (GetRawYResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FrameStatsService {
@@ -9633,6 +9759,7 @@ service FrameStatsService {
   rpc GetFramePresentedTimeNano (GetFramePresentedTimeNanoRequest) returns (GetFramePresentedTimeNanoResponse);
   rpc GetRefreshPeriodNano (GetRefreshPeriodNanoRequest) returns (GetRefreshPeriodNanoResponse);
   rpc GetStartTimeNano (GetStartTimeNanoRequest) returns (GetStartTimeNanoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsService {
@@ -9692,13 +9819,16 @@ service WindowInsetsBuilderService {
   rpc SetSystemWindowInsets (SetSystemWindowInsetsRequest) returns (SetSystemWindowInsetsResponse);
   rpc SetTappableElementInsets (SetTappableElementInsetsRequest) returns (SetTappableElementInsetsResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsSideService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc All (AllRequest) returns (AllResponse);
 }
 
 service WindowInsetsTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CaptionBar (CaptionBarRequest) returns (CaptionBarResponse);
   rpc DisplayCutout (DisplayCutoutRequest) returns (DisplayCutoutResponse);
   rpc Ime (ImeRequest) returns (ImeResponse);
@@ -9716,11 +9846,13 @@ service ScrollCaptureSessionService {
   rpc GetPositionInWindow (GetPositionInWindowRequest) returns (GetPositionInWindowResponse);
   rpc GetScrollBounds (GetScrollBoundsRequest) returns (GetScrollBoundsResponse);
   rpc GetSurface (GetSurfaceRequest) returns (GetSurfaceResponse);
+  rpc ToString (ScrollCaptureSessionToStringRequest) returns (ToStringResponse);
 }
 
 service FrameMetricsService {
   rpc NewFrameMetrics (NewFrameMetricsRequest) returns (NewFrameMetricsResponse);
   rpc GetMetric (GetMetricRequest) returns (GetMetricResponse);
+  rpc ToString (FrameMetricsToStringRequest) returns (ToStringResponse);
 }
 
 service VerifiedInputEventService {
@@ -9732,6 +9864,7 @@ service VerifiedInputEventService {
   rpc GetSource (GetSourceRequest) returns (GetSourceResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyCharacterMapService {
@@ -9748,10 +9881,19 @@ service KeyCharacterMapService {
   rpc GetNumber (KeyCharacterMapGetNumberRequest) returns (GetNumberResponse);
   rpc IsPrintingKey (KeyCharacterMapIsPrintingKeyRequest) returns (IsPrintingKeyResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc DeviceHasKey (DeviceHasKeyRequest) returns (DeviceHasKeyResponse);
   rpc DeviceHasKeys (DeviceHasKeysRequest) returns (DeviceHasKeysResponse);
   rpc GetDeadChar (KeyCharacterMapGetDeadCharRequest) returns (GetDeadCharResponse);
   rpc Load (LoadRequest) returns (LoadResponse);
+}
+
+service KeyCharacterMapKeyDataService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service KeyCharacterMapUnavailableExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsAnimationControllerService {
@@ -9765,16 +9907,19 @@ service WindowInsetsAnimationControllerService {
   rpc IsCancelled (IsCancelledRequest) returns (IsCancelledResponse);
   rpc IsFinished (IsFinishedRequest) returns (IsFinishedResponse);
   rpc SetInsetsAndAlpha (SetInsetsAndAlphaRequest) returns (SetInsetsAndAlphaResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbsSavedStateService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetSuperState (GetSuperStateRequest) returns (GetSuperStateResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DebugService {
   rpc NewDebug (NewDebugRequest) returns (NewDebugResponse);
+  rpc ToString (DebugToStringRequest) returns (ToStringResponse);
   rpc DumpCapturedView (DumpCapturedViewRequest) returns (DumpCapturedViewResponse);
   rpc StartHierarchyTracing (StartHierarchyTracingRequest) returns (StartHierarchyTracingResponse);
   rpc StartRecyclerTracing (StartRecyclerTracingRequest) returns (StartRecyclerTracingResponse);
@@ -9786,6 +9931,7 @@ service DebugService {
 
 service DebugCapturedViewPropertyService {
   rpc RetrieveReturn (RetrieveReturnRequest) returns (RetrieveReturnResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DebugExportedPropertyService {
@@ -9798,6 +9944,7 @@ service DebugExportedPropertyService {
   rpc Mapping (MappingRequest) returns (MappingResponse);
   rpc Prefix (PrefixRequest) returns (PrefixResponse);
   rpc ResolveId (ResolveIdRequest) returns (ResolveIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DebugFlagToStringService {
@@ -9805,9 +9952,11 @@ service DebugFlagToStringService {
   rpc Mask (MaskRequest) returns (MaskResponse);
   rpc Name (NameRequest) returns (NameResponse);
   rpc OutputIf (OutputIfRequest) returns (OutputIfResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DebugHierarchyTraceTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -9815,9 +9964,11 @@ service DebugHierarchyTraceTypeService {
 service DebugIntToStringService {
   rpc From (DebugIntToStringFromRequest) returns (DebugIntToStringFromResponse);
   rpc To (ToRequest) returns (ToResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DebugRecyclerTraceTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -9842,10 +9993,12 @@ service ActionProviderService {
   rpc OverridesItemVisibility (OverridesItemVisibilityRequest) returns (OverridesItemVisibilityResponse);
   rpc RefreshVisibility (RefreshVisibilityRequest) returns (RefreshVisibilityResponse);
   rpc SetVisibilityListener (SetVisibilityListenerRequest) returns (SetVisibilityListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionProviderVisibilityListenerService {
   rpc OnActionProviderVisibilityChanged (OnActionProviderVisibilityChangedRequest) returns (OnActionProviderVisibilityChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParentService {
@@ -9893,6 +10046,7 @@ service ParentService {
   rpc ShowContextMenuForChild3_1 (ShowContextMenuForChild3_1Request) returns (ShowContextMenuForChild3_1Response);
   rpc StartActionModeForChild2 (StartActionModeForChild2Request) returns (StartActionModeForChild2Response);
   rpc StartActionModeForChild3_1 (StartActionModeForChild3_1Request) returns (StartActionModeForChild3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SubMenuService {
@@ -9905,9 +10059,11 @@ service SubMenuService {
   rpc SetHeaderView (SetHeaderViewRequest) returns (SetHeaderViewResponse);
   rpc SetIcon1 (SetIcon1Request) returns (SetIcon1Response);
   rpc SetIcon1_1 (SetIcon1_1Request) returns (SetIcon1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimationUtilsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateCircularReveal (CreateCircularRevealRequest) returns (CreateCircularRevealResponse);
 }
 
@@ -9919,6 +10075,7 @@ service SurfaceControlViewHostService {
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
   rpc SetView (SetViewRequest) returns (SetViewResponse);
   rpc TransferTouchGestureToHost (TransferTouchGestureToHostRequest) returns (TransferTouchGestureToHostResponse);
+  rpc ToString (SurfaceControlViewHostToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlViewHostSurfacePackageService {
@@ -9974,15 +10131,18 @@ service MenuItemService {
   rpc SetTitle1_1 (SetTitle1_1Request) returns (MenuItemSetTitle1_1Response);
   rpc SetTitleCondensed (SetTitleCondensedRequest) returns (SetTitleCondensedResponse);
   rpc SetVisible (MenuItemSetVisibleRequest) returns (SetVisibleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MenuItemOnActionExpandListenerService {
   rpc OnMenuItemActionCollapse (OnMenuItemActionCollapseRequest) returns (OnMenuItemActionCollapseResponse);
   rpc OnMenuItemActionExpand (OnMenuItemActionExpandRequest) returns (OnMenuItemActionExpandResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MenuItemOnMenuItemClickListenerService {
   rpc OnMenuItemClick (OnMenuItemClickRequest) returns (OnMenuItemClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RoundedCornerService {
@@ -10005,16 +10165,19 @@ service GestureDetectorService {
   rpc SetContextClickListener (SetContextClickListenerRequest) returns (SetContextClickListenerResponse);
   rpc SetIsLongpressEnabled (SetIsLongpressEnabledRequest) returns (SetIsLongpressEnabledResponse);
   rpc SetOnDoubleTapListener (SetOnDoubleTapListenerRequest) returns (SetOnDoubleTapListenerResponse);
+  rpc ToString (GestureDetectorToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDetectorOnContextClickListenerService {
   rpc OnContextClick (OnContextClickRequest) returns (OnContextClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDetectorOnDoubleTapListenerService {
   rpc OnDoubleTap (OnDoubleTapRequest) returns (OnDoubleTapResponse);
   rpc OnDoubleTapEvent (OnDoubleTapEventRequest) returns (OnDoubleTapEventResponse);
   rpc OnSingleTapConfirmed (OnSingleTapConfirmedRequest) returns (OnSingleTapConfirmedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDetectorOnGestureListenerService {
@@ -10024,6 +10187,7 @@ service GestureDetectorOnGestureListenerService {
   rpc OnScroll (OnScrollRequest) returns (OnScrollResponse);
   rpc OnShowPress (OnShowPressRequest) returns (OnShowPressResponse);
   rpc OnSingleTapUp (OnSingleTapUpRequest) returns (OnSingleTapUpResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDetectorSimpleOnGestureListenerService {
@@ -10037,6 +10201,7 @@ service GestureDetectorSimpleOnGestureListenerService {
   rpc OnShowPress (OnShowPressRequest) returns (OnShowPressResponse);
   rpc OnSingleTapConfirmed (OnSingleTapConfirmedRequest) returns (OnSingleTapConfirmedResponse);
   rpc OnSingleTapUp (OnSingleTapUpRequest) returns (OnSingleTapUpResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContextMenuService {
@@ -10046,6 +10211,11 @@ service ContextMenuService {
   rpc SetHeaderTitle1 (SetHeaderTitle1Request) returns (SetHeaderTitle1Response);
   rpc SetHeaderTitle1_1 (SetHeaderTitle1_1Request) returns (SetHeaderTitle1_1Response);
   rpc SetHeaderView (SetHeaderViewRequest) returns (SetHeaderViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContextMenuContextMenuInfoService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyboardShortcutInfoService {
@@ -10056,6 +10226,7 @@ service KeyboardShortcutInfoService {
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
   rpc GetModifiers (GetModifiersRequest) returns (GetModifiersResponse);
   rpc WriteToParcel (KeyboardShortcutInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (KeyboardShortcutInfoToStringRequest) returns (ToStringResponse);
 }
 
 service FocusFinderService {
@@ -10063,6 +10234,7 @@ service FocusFinderService {
   rpc FindNextFocus (FindNextFocusRequest) returns (FindNextFocusResponse);
   rpc FindNextFocusFromRect (FindNextFocusFromRectRequest) returns (FindNextFocusFromRectResponse);
   rpc FindNextKeyboardNavigationCluster (FindNextKeyboardNavigationClusterRequest) returns (FindNextKeyboardNavigationClusterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -10134,10 +10306,12 @@ service StructureService {
   rpc SetTransformation (SetTransformationRequest) returns (SetTransformationResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
   rpc SetWebDomain (SetWebDomainRequest) returns (SetWebDomainResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StructureHtmlInfoService {
   rpc GetTag (GetTagRequest) returns (StructureHtmlInfoGetTagResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayCutoutService {
@@ -10167,10 +10341,12 @@ service DisplayCutoutBuilderService {
   rpc SetCutoutPath (SetCutoutPathRequest) returns (SetCutoutPathResponse);
   rpc SetSafeInsets (SetSafeInsetsRequest) returns (SetSafeInsetsResponse);
   rpc SetWaterfallInsets (SetWaterfallInsetsRequest) returns (SetWaterfallInsetsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GravityService {
   rpc NewGravity (NewGravityRequest) returns (NewGravityResponse);
+  rpc ToString (GravityToStringRequest) returns (ToStringResponse);
   rpc Apply5 (Apply5Request) returns (Apply5Response);
   rpc Apply6_1 (Apply6_1Request) returns (Apply6_1Response);
   rpc Apply7_2 (Apply7_2Request) returns (Apply7_2Response);
@@ -10186,6 +10362,7 @@ service ScrollFeedbackProviderService {
   rpc OnScrollLimit (OnScrollLimitRequest) returns (OnScrollLimitResponse);
   rpc OnScrollProgress (OnScrollProgressRequest) returns (OnScrollProgressResponse);
   rpc OnSnapToItem (OnSnapToItemRequest) returns (OnSnapToItemResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateProvider (CreateProviderRequest) returns (CreateProviderResponse);
 }
 
@@ -10227,6 +10404,11 @@ service PropertyAnimatorService {
   rpc YBy (YByRequest) returns (YByResponse);
   rpc Z (ZRequest) returns (ZResponse);
   rpc ZBy (ZByRequest) returns (ZByResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service HapticFeedbackConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlService {
@@ -10246,6 +10428,7 @@ service SurfaceControlBuilderService {
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc SetOpaque (SetOpaqueRequest) returns (SurfaceControlBuilderSetOpaqueResponse);
   rpc SetParent (SetParentRequest) returns (SetParentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlJankDataService {
@@ -10256,9 +10439,14 @@ service SurfaceControlJankDataService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service SurfaceControlOnJankDataListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SurfaceControlOnJankDataListenerRegistrationService {
   rpc Flush (FlushRequest) returns (FlushResponse);
   rpc RemoveAfter (RemoveAfterRequest) returns (RemoveAfterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlTransactionService {
@@ -10293,15 +10481,22 @@ service SurfaceControlTransactionService {
   rpc SetScale (SetScaleRequest) returns (SetScaleResponse);
   rpc SetVisibility (SurfaceControlTransactionSetVisibilityRequest) returns (SurfaceControlTransactionSetVisibilityResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlTransactionCommittedListenerService {
   rpc OnTransactionCommitted (OnTransactionCommittedRequest) returns (OnTransactionCommittedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlTransactionStatsService {
   rpc GetLatchTimeNanos (GetLatchTimeNanosRequest) returns (GetLatchTimeNanosResponse);
   rpc GetPresentFence (GetPresentFenceRequest) returns (GetPresentFenceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SurfaceControlTrustedPresentationThresholdsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigurationService {
@@ -10329,6 +10524,7 @@ service ConfigurationService {
   rpc GetScaledWindowTouchSlop (GetScaledWindowTouchSlopRequest) returns (GetScaledWindowTouchSlopResponse);
   rpc HasPermanentMenuKey (HasPermanentMenuKeyRequest) returns (HasPermanentMenuKeyResponse);
   rpc ShouldShowMenuShortcutsWhenKeyboardPresent (ShouldShowMenuShortcutsWhenKeyboardPresentRequest) returns (ShouldShowMenuShortcutsWhenKeyboardPresentResponse);
+  rpc ToString (ConfigurationToStringRequest) returns (ToStringResponse);
   rpc Get (ConfigurationGetRequest) returns (ConfigurationGetResponse);
   rpc GetAmbiguousGestureMultiplier (GetAmbiguousGestureMultiplierRequest) returns (GetAmbiguousGestureMultiplierResponse);
   rpc GetDefaultActionModeHideDuration (GetDefaultActionModeHideDurationRequest) returns (GetDefaultActionModeHideDurationResponse);
@@ -10381,6 +10577,7 @@ service ContentInfoBuilderService {
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
   rpc SetLinkUri (SetLinkUriRequest) returns (SetLinkUriResponse);
   rpc SetSource (SetSourceRequest) returns (ContentInfoBuilderSetSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputEventService {
@@ -10390,20 +10587,28 @@ service InputEventService {
   rpc GetEventTime (GetEventTimeRequest) returns (GetEventTimeResponse);
   rpc GetSource (GetSourceRequest) returns (GetSourceResponse);
   rpc IsFromSource (IsFromSourceRequest) returns (IsFromSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PixelCopyService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PixelCopyOnPixelCopyFinishedListenerService {
   rpc OnPixelCopyFinished (OnPixelCopyFinishedRequest) returns (OnPixelCopyFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PixelCopyRequestService {
   rpc GetDestinationBitmap (GetDestinationBitmapRequest) returns (GetDestinationBitmapResponse);
   rpc GetSourceRect (GetSourceRectRequest) returns (GetSourceRectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PixelCopyResultService {
   rpc GetBitmap (GetBitmapRequest) returns (GetBitmapResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextureViewService {
@@ -10431,6 +10636,7 @@ service TextureViewService {
   rpc SetSurfaceTextureListener (SetSurfaceTextureListenerRequest) returns (SetSurfaceTextureListenerResponse);
   rpc SetTransform (SetTransformRequest) returns (SetTransformResponse);
   rpc UnlockCanvasAndPost (UnlockCanvasAndPostRequest) returns (UnlockCanvasAndPostResponse);
+  rpc ToString (TextureViewToStringRequest) returns (ToStringResponse);
 }
 
 service TextureViewSurfaceTextureListenerService {
@@ -10438,6 +10644,7 @@ service TextureViewSurfaceTextureListenerService {
   rpc OnSurfaceTextureDestroyed (OnSurfaceTextureDestroyedRequest) returns (OnSurfaceTextureDestroyedResponse);
   rpc OnSurfaceTextureSizeChanged (OnSurfaceTextureSizeChangedRequest) returns (OnSurfaceTextureSizeChangedResponse);
   rpc OnSurfaceTextureUpdated (OnSurfaceTextureUpdatedRequest) returns (OnSurfaceTextureUpdatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowService {
@@ -10580,6 +10787,7 @@ service WindowService {
   rpc TakeSurface (TakeSurfaceRequest) returns (TakeSurfaceResponse);
   rpc TogglePanel (TogglePanelRequest) returns (TogglePanelResponse);
   rpc UnregisterScrollCaptureCallback (UnregisterScrollCaptureCallbackRequest) returns (UnregisterScrollCaptureCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultFeatures (GetDefaultFeaturesRequest) returns (GetDefaultFeaturesResponse);
 }
 
@@ -10607,26 +10815,32 @@ service WindowCallbackService {
   rpc OnWindowFocusChanged (OnWindowFocusChangedRequest) returns (OnWindowFocusChangedResponse);
   rpc OnWindowStartingActionMode1 (OnWindowStartingActionMode1Request) returns (OnWindowStartingActionMode1Response);
   rpc OnWindowStartingActionMode2_1 (OnWindowStartingActionMode2_1Request) returns (OnWindowStartingActionMode2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowOnFrameMetricsAvailableListenerService {
   rpc OnFrameMetricsAvailable (OnFrameMetricsAvailableRequest) returns (OnFrameMetricsAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowOnRestrictedCaptionAreaChangedListenerService {
   rpc OnRestrictedCaptionAreaChanged (OnRestrictedCaptionAreaChangedRequest) returns (OnRestrictedCaptionAreaChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchEventService {
   rpc NewSearchEvent (NewSearchEventRequest) returns (NewSearchEventResponse);
   rpc GetInputDevice (GetInputDeviceRequest) returns (GetInputDeviceResponse);
+  rpc ToString (SearchEventToStringRequest) returns (ToStringResponse);
 }
 
 service OutlineProviderService {
   rpc GetOutline (GetOutlineRequest) returns (GetOutlineResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SoundEffectConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetConstantForFocusDirection (GetConstantForFocusDirectionRequest) returns (GetConstantForFocusDirectionResponse);
   rpc GetContantForFocusDirection (GetContantForFocusDirectionRequest) returns (GetContantForFocusDirectionResponse);
 }
@@ -10647,11 +10861,13 @@ service KeyboardShortcutGroupService {
   rpc GetItems (GetItemsRequest) returns (GetItemsResponse);
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
   rpc WriteToParcel (KeyboardShortcutGroupWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (KeyboardShortcutGroupToStringRequest) returns (ToStringResponse);
 }
 
 service ScrollCaptureCallbackService {
   rpc OnScrollCaptureEnd (OnScrollCaptureEndRequest) returns (OnScrollCaptureEndResponse);
   rpc OnScrollCaptureStart (OnScrollCaptureStartRequest) returns (OnScrollCaptureStartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VelocityTrackerService {
@@ -10667,12 +10883,14 @@ service VelocityTrackerService {
   rpc GetYVelocity1_1 (GetYVelocity1_1Request) returns (GetYVelocity1_1Response);
   rpc IsAxisSupported (IsAxisSupportedRequest) returns (IsAxisSupportedResponse);
   rpc Recycle (RecycleRequest) returns (RecycleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Obtain (ObtainRequest) returns (ObtainResponse);
 }
 
 service MenuInflaterService {
   rpc NewMenuInflater (NewMenuInflaterRequest) returns (NewMenuInflaterResponse);
   rpc Inflate (InflateRequest) returns (InflateResponse);
+  rpc ToString (MenuInflaterToStringRequest) returns (ToStringResponse);
 }
 
 service OrientationEventListenerService {
@@ -10680,6 +10898,7 @@ service OrientationEventListenerService {
   rpc Disable (DisableRequest) returns (DisableResponse);
   rpc Enable (EnableRequest) returns (EnableResponse);
   rpc OnOrientationChanged (OnOrientationChangedRequest) returns (OnOrientationChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OrientationListenerService {
@@ -10688,21 +10907,29 @@ service OrientationListenerService {
   rpc OnAccuracyChanged (OnAccuracyChangedRequest) returns (OnAccuracyChangedResponse);
   rpc OnOrientationChanged (OnOrientationChangedRequest) returns (OnOrientationChangedResponse);
   rpc OnSensorChanged (OnSensorChangedRequest) returns (OnSensorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
   rpc AddView (AddViewRequest) returns (AddViewResponse);
   rpc RemoveView (RemoveViewRequest) returns (RemoveViewResponse);
   rpc UpdateViewLayout (UpdateViewLayoutRequest) returns (UpdateViewLayoutResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OnReceiveContentListenerService {
   rpc OnReceiveContent (OnReceiveContentRequest) returns (OnReceiveContentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InputQueueService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputQueueCallbackService {
   rpc OnInputQueueCreated (OnInputQueueCreatedRequest) returns (OnInputQueueCreatedResponse);
   rpc OnInputQueueDestroyed (OnInputQueueDestroyedRequest) returns (OnInputQueueDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScrollCaptureTargetService {
@@ -10722,6 +10949,7 @@ service WindowInsetsAnimationControlListenerService {
   rpc OnCancelled (OnCancelledRequest) returns (OnCancelledResponse);
   rpc OnFinished (OnFinishedRequest) returns (OnFinishedResponse);
   rpc OnReady (OnReadyRequest) returns (OnReadyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowIdService {
@@ -10738,6 +10966,7 @@ service WindowIdService {
 service WindowIdFocusObserverService {
   rpc OnFocusGained (OnFocusGainedRequest) returns (OnFocusGainedResponse);
   rpc OnFocusLost (OnFocusLostRequest) returns (OnFocusLostResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsAnimationService {
@@ -10750,6 +10979,7 @@ service WindowInsetsAnimationService {
   rpc GetTypeMask (GetTypeMaskRequest) returns (GetTypeMaskResponse);
   rpc SetAlpha (WindowInsetsAnimationSetAlphaRequest) returns (SetAlphaResponse);
   rpc SetFraction (SetFractionRequest) returns (SetFractionResponse);
+  rpc ToString (WindowInsetsAnimationToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInsetsAnimationBoundsService {
@@ -10764,6 +10994,12 @@ service WindowInsetsAnimationCallbackService {
   rpc OnEnd (OnEndRequest) returns (OnEndResponse);
   rpc OnPrepare (OnPrepareRequest) returns (OnPrepareResponse);
   rpc OnStart (OnStartRequest) returns (OnStartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InflateExceptionService {
+  rpc NewInflateException (NewInflateExceptionRequest) returns (NewInflateExceptionResponse);
+  rpc ToString (InflateExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service StubService {
@@ -10778,10 +11014,12 @@ service StubService {
   rpc SetLayoutResource (SetLayoutResourceRequest) returns (SetLayoutResourceResponse);
   rpc SetOnInflateListener (SetOnInflateListenerRequest) returns (SetOnInflateListenerResponse);
   rpc SetVisibility (StubSetVisibilityRequest) returns (SetVisibilityResponse);
+  rpc ToString (StubToStringRequest) returns (ToStringResponse);
 }
 
 service StubOnInflateListenerService {
   rpc OnInflate (OnInflateRequest) returns (OnInflateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DragEventService {
@@ -10801,6 +11039,7 @@ service DragAndDropPermissionsService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc Release (DragAndDropPermissionsReleaseRequest) returns (ReleaseResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TouchDelegateService {
@@ -10808,8 +11047,10 @@ service TouchDelegateService {
   rpc GetTouchDelegateInfo (GetTouchDelegateInfoRequest) returns (GetTouchDelegateInfoResponse);
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc OnTouchExplorationHoverEvent (OnTouchExplorationHoverEventRequest) returns (OnTouchExplorationHoverEventResponse);
+  rpc ToString (TouchDelegateToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceControlInputReceiverService {
   rpc OnInputEvent (OnInputEventRequest) returns (OnInputEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

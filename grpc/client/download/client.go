@@ -123,6 +123,15 @@ func (c *ManagerClient) Remove(ctx context.Context, arg0 int64) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetMaxBytesOverMobile calls the GetMaxBytesOverMobile RPC.
 func (c *ManagerClient) GetMaxBytesOverMobile(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.GetMaxBytesOverMobile(ctx, &pb.GetMaxBytesOverMobileRequest{
@@ -175,6 +184,15 @@ func (c *ManagerQueryClient) SetFilterByStatus(ctx context.Context, arg0 int32) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerQueryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -362,6 +380,15 @@ func (c *ManagerRequestClient) SetVisibleInDownloadsUi(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

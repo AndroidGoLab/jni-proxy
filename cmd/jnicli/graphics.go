@@ -1598,6 +1598,22 @@ var graphicsRegionOpCmd = &cobra.Command{
 	Short: "RegionOpService operations",
 }
 
+var graphicsRegionOpToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegionOpServiceClient(grpcConn)
+		req := &pb.RegionOpToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsRegionOpValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -1626,6 +1642,46 @@ var graphicsRegionOpValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDrawFilterCmd = &cobra.Command{
+	Use:   "draw-filter",
+	Short: "DrawFilterService operations",
+}
+
+var graphicsDrawFilterNewDrawFilterCmd = &cobra.Command{
+	Use:   "new-draw-filter",
+	Short: "NewDrawFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrawFilterServiceClient(grpcConn)
+		req := &pb.NewDrawFilterRequest{}
+		resp, err := client.NewDrawFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDrawFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrawFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1881,6 +1937,25 @@ var graphicsSurfaceTextureUpdateTexImageCmd = &cobra.Command{
 	},
 }
 
+var graphicsSurfaceTextureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceTextureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsSurfaceTextureOnFrameAvailableListenerCmd = &cobra.Command{
 	Use:   "surface-texture-on-frame-available-listener",
 	Short: "SurfaceTextureOnFrameAvailableListenerService operations",
@@ -1898,6 +1973,83 @@ var graphicsSurfaceTextureOnFrameAvailableListenerOnFrameAvailableCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.OnFrameAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSurfaceTextureOnFrameAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceTextureOnFrameAvailableListenerServiceClient(grpcConn)
+		req := &pb.SurfaceTextureOnFrameAvailableListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSurfaceTextureOutOfResourcesExceptionCmd = &cobra.Command{
+	Use:   "surface-texture-out-of-resources-exception",
+	Short: "SurfaceTextureOutOfResourcesExceptionService operations",
+}
+
+var graphicsSurfaceTextureOutOfResourcesExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceTextureOutOfResourcesExceptionServiceClient(grpcConn)
+		req := &pb.SurfaceTextureOutOfResourcesExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsColorFilterCmd = &cobra.Command{
+	Use:   "color-filter",
+	Short: "ColorFilterService operations",
+}
+
+var graphicsColorFilterNewColorFilterCmd = &cobra.Command{
+	Use:   "new-color-filter",
+	Short: "NewColorFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorFilterServiceClient(grpcConn)
+		req := &pb.NewColorFilterRequest{}
+		resp, err := client.NewColorFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2208,6 +2360,25 @@ var graphicsColorMatrixSetYUV2RGBCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.SetYUV2RGB(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsColorMatrixToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorMatrixServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3960,6 +4131,22 @@ var graphicsRecordingCanvasSetDensityCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetDensity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRecordingCanvasToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordingCanvasServiceClient(grpcConn)
+		req := &pb.RecordingCanvasToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6020,6 +6207,22 @@ var graphicsMatrixScaleToFitCmd = &cobra.Command{
 	Short: "MatrixScaleToFitService operations",
 }
 
+var graphicsMatrixScaleToFitToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrixScaleToFitServiceClient(grpcConn)
+		req := &pb.MatrixScaleToFitToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsMatrixScaleToFitValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -6048,6 +6251,46 @@ var graphicsMatrixScaleToFitValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPathEffectCmd = &cobra.Command{
+	Use:   "path-effect",
+	Short: "PathEffectService operations",
+}
+
+var graphicsPathEffectNewPathEffectCmd = &cobra.Command{
+	Use:   "new-path-effect",
+	Short: "NewPathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathEffectServiceClient(grpcConn)
+		req := &pb.NewPathEffectRequest{}
+		resp, err := client.NewPathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6353,6 +6596,25 @@ var graphicsHardwareRendererStopCmd = &cobra.Command{
 	},
 }
 
+var graphicsHardwareRendererToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwareRendererServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsHardwareRendererIsDrawingEnabledCmd = &cobra.Command{
 	Use:   "is-drawing-enabled",
 	Short: "IsDrawingEnabled RPC",
@@ -6468,6 +6730,62 @@ var graphicsHardwareRendererFrameRenderRequestSyncAndDrawCmd = &cobra.Command{
 		client := pb.NewHardwareRendererFrameRenderRequestServiceClient(grpcConn)
 		req := &pb.SyncAndDrawRequest{}
 		resp, err := client.SyncAndDraw(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsHardwareRendererFrameRenderRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwareRendererFrameRenderRequestServiceClient(grpcConn)
+		req := &pb.HardwareRendererFrameRenderRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsMaskFilterCmd = &cobra.Command{
+	Use:   "mask-filter",
+	Short: "MaskFilterService operations",
+}
+
+var graphicsMaskFilterNewMaskFilterCmd = &cobra.Command{
+	Use:   "new-mask-filter",
+	Short: "NewMaskFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMaskFilterServiceClient(grpcConn)
+		req := &pb.NewMaskFilterRequest{}
+		resp, err := client.NewMaskFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsMaskFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMaskFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6928,6 +7246,25 @@ var graphicsRuntimeColorFilterSetIntUniform2_4Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetIntUniform2_4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRuntimeColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRuntimeColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8666,9 +9003,44 @@ var graphicsPathTransform2_1Cmd = &cobra.Command{
 	},
 }
 
+var graphicsPathToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPathDirectionCmd = &cobra.Command{
 	Use:   "path-direction",
 	Short: "PathDirectionService operations",
+}
+
+var graphicsPathDirectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathDirectionServiceClient(grpcConn)
+		req := &pb.PathDirectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsPathDirectionValuesCmd = &cobra.Command{
@@ -8711,6 +9083,22 @@ var graphicsPathFillTypeCmd = &cobra.Command{
 	Short: "PathFillTypeService operations",
 }
 
+var graphicsPathFillTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathFillTypeServiceClient(grpcConn)
+		req := &pb.PathFillTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPathFillTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -8749,6 +9137,22 @@ var graphicsPathFillTypeValueOfCmd = &cobra.Command{
 var graphicsPathOpCmd = &cobra.Command{
 	Use:   "path-op",
 	Short: "PathOpService operations",
+}
+
+var graphicsPathOpToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathOpServiceClient(grpcConn)
+		req := &pb.PathOpToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsPathOpValuesCmd = &cobra.Command{
@@ -8976,6 +9380,68 @@ var graphicsPathMeasureSetPathCmd = &cobra.Command{
 	},
 }
 
+var graphicsPathMeasureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathMeasureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPorterDuffXfermodeCmd = &cobra.Command{
+	Use:   "porter-duff-xfermode",
+	Short: "PorterDuffXfermodeService operations",
+}
+
+var graphicsPorterDuffXfermodeNewPorterDuffXfermodeCmd = &cobra.Command{
+	Use:   "new-porter-duff-xfermode",
+	Short: "NewPorterDuffXfermode RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffXfermodeServiceClient(grpcConn)
+		req := &pb.NewPorterDuffXfermodeRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewPorterDuffXfermode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPorterDuffXfermodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffXfermodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPorterDuffColorFilterCmd = &cobra.Command{
 	Use:   "porter-duff-color-filter",
 	Short: "PorterDuffColorFilterService operations",
@@ -9044,9 +9510,84 @@ var graphicsPorterDuffColorFilterHashCodeCmd = &cobra.Command{
 	},
 }
 
+var graphicsPorterDuffColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPorterDuffCmd = &cobra.Command{
+	Use:   "porter-duff",
+	Short: "PorterDuffService operations",
+}
+
+var graphicsPorterDuffNewPorterDuffCmd = &cobra.Command{
+	Use:   "new-porter-duff",
+	Short: "NewPorterDuff RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffServiceClient(grpcConn)
+		req := &pb.NewPorterDuffRequest{}
+		resp, err := client.NewPorterDuff(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPorterDuffToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPorterDuffModeCmd = &cobra.Command{
 	Use:   "porter-duff-mode",
 	Short: "PorterDuffModeService operations",
+}
+
+var graphicsPorterDuffModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPorterDuffModeServiceClient(grpcConn)
+		req := &pb.PorterDuffModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsPorterDuffModeValuesCmd = &cobra.Command{
@@ -9087,6 +9628,22 @@ var graphicsPorterDuffModeValueOfCmd = &cobra.Command{
 var graphicsBlendModeCmd = &cobra.Command{
 	Use:   "blend-mode",
 	Short: "BlendModeService operations",
+}
+
+var graphicsBlendModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlendModeServiceClient(grpcConn)
+		req := &pb.BlendModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsBlendModeValuesCmd = &cobra.Command{
@@ -9148,6 +9705,22 @@ var graphicsPostProcessorOnPostProcessCmd = &cobra.Command{
 	},
 }
 
+var graphicsPostProcessorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPostProcessorServiceClient(grpcConn)
+		req := &pb.PostProcessorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsColorMatrixColorFilterCmd = &cobra.Command{
 	Use:   "color-matrix-color-filter",
 	Short: "ColorMatrixColorFilterService operations",
@@ -9187,6 +9760,25 @@ var graphicsColorMatrixColorFilterGetColorMatrixCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetColorMatrix(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsColorMatrixColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorMatrixColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10828,9 +11420,114 @@ var graphicsPointWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var graphicsPaintFlagsDrawFilterCmd = &cobra.Command{
+	Use:   "paint-flags-draw-filter",
+	Short: "PaintFlagsDrawFilterService operations",
+}
+
+var graphicsPaintFlagsDrawFilterNewPaintFlagsDrawFilterCmd = &cobra.Command{
+	Use:   "new-paint-flags-draw-filter",
+	Short: "NewPaintFlagsDrawFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintFlagsDrawFilterServiceClient(grpcConn)
+		req := &pb.NewPaintFlagsDrawFilterRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewPaintFlagsDrawFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPaintFlagsDrawFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintFlagsDrawFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsCornerPathEffectCmd = &cobra.Command{
+	Use:   "corner-path-effect",
+	Short: "CornerPathEffectService operations",
+}
+
+var graphicsCornerPathEffectNewCornerPathEffectCmd = &cobra.Command{
+	Use:   "new-corner-path-effect",
+	Short: "NewCornerPathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCornerPathEffectServiceClient(grpcConn)
+		req := &pb.NewCornerPathEffectRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCornerPathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsCornerPathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCornerPathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsMeshSpecificationCmd = &cobra.Command{
 	Use:   "mesh-specification",
 	Short: "MeshSpecificationService operations",
+}
+
+var graphicsMeshSpecificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeshSpecificationServiceClient(grpcConn)
+		req := &pb.MeshSpecificationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsMeshSpecificationMake5Cmd = &cobra.Command{
@@ -11198,6 +11895,22 @@ var graphicsMovieWidthCmd = &cobra.Command{
 	},
 }
 
+var graphicsMovieToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMovieServiceClient(grpcConn)
+		req := &pb.MovieToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsMovieDecodeByteArrayCmd = &cobra.Command{
 	Use:   "decode-byte-array",
 	Short: "DecodeByteArray RPC",
@@ -11420,6 +12133,25 @@ var graphicsHardwareBufferRendererSetLightSourceGeometryCmd = &cobra.Command{
 	},
 }
 
+var graphicsHardwareBufferRendererToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwareBufferRendererServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsHardwareBufferRendererRenderRequestCmd = &cobra.Command{
 	Use:   "hardware-buffer-renderer-render-request",
 	Short: "HardwareBufferRendererRenderRequestService operations",
@@ -11463,6 +12195,22 @@ var graphicsHardwareBufferRendererRenderRequestSetColorSpaceCmd = &cobra.Command
 	},
 }
 
+var graphicsHardwareBufferRendererRenderRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwareBufferRendererRenderRequestServiceClient(grpcConn)
+		req := &pb.HardwareBufferRendererRenderRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsHardwareBufferRendererRenderResultCmd = &cobra.Command{
 	Use:   "hardware-buffer-renderer-render-result",
 	Short: "HardwareBufferRendererRenderResultService operations",
@@ -11493,6 +12241,22 @@ var graphicsHardwareBufferRendererRenderResultGetStatusCmd = &cobra.Command{
 		client := pb.NewHardwareBufferRendererRenderResultServiceClient(grpcConn)
 		req := &pb.GetStatusRequest{}
 		resp, err := client.GetStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsHardwareBufferRendererRenderResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwareBufferRendererRenderResultServiceClient(grpcConn)
+		req := &pb.HardwareBufferRendererRenderResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11820,6 +12584,22 @@ var graphicsPathIteratorNext0_2Cmd = &cobra.Command{
 	},
 }
 
+var graphicsPathIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathIteratorServiceClient(grpcConn)
+		req := &pb.PathIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPathIteratorSegmentCmd = &cobra.Command{
 	Use:   "path-iterator-segment",
 	Short: "PathIteratorSegmentService operations",
@@ -11866,6 +12646,120 @@ var graphicsPathIteratorSegmentGetVerbCmd = &cobra.Command{
 		client := pb.NewPathIteratorSegmentServiceClient(grpcConn)
 		req := &pb.GetVerbRequest{}
 		resp, err := client.GetVerb(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPathIteratorSegmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathIteratorSegmentServiceClient(grpcConn)
+		req := &pb.PathIteratorSegmentToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsEmbossMaskFilterCmd = &cobra.Command{
+	Use:   "emboss-mask-filter",
+	Short: "EmbossMaskFilterService operations",
+}
+
+var graphicsEmbossMaskFilterNewEmbossMaskFilterCmd = &cobra.Command{
+	Use:   "new-emboss-mask-filter",
+	Short: "NewEmbossMaskFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbossMaskFilterServiceClient(grpcConn)
+		req := &pb.NewEmbossMaskFilterRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		resp, err := client.NewEmbossMaskFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsEmbossMaskFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbossMaskFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSumPathEffectCmd = &cobra.Command{
+	Use:   "sum-path-effect",
+	Short: "SumPathEffectService operations",
+}
+
+var graphicsSumPathEffectNewSumPathEffectCmd = &cobra.Command{
+	Use:   "new-sum-path-effect",
+	Short: "NewSumPathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSumPathEffectServiceClient(grpcConn)
+		req := &pb.NewSumPathEffectRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewSumPathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSumPathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSumPathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12211,6 +13105,25 @@ var graphicsCameraTranslateCmd = &cobra.Command{
 	},
 }
 
+var graphicsCameraToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsParcelableColorSpaceCmd = &cobra.Command{
 	Use:   "parcelable-color-space",
 	Short: "ParcelableColorSpaceService operations",
@@ -12332,6 +13245,25 @@ var graphicsParcelableColorSpaceWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsParcelableColorSpaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelableColorSpaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12758,6 +13690,132 @@ var graphicsMeshSetIntUniform2_4Cmd = &cobra.Command{
 	},
 }
 
+var graphicsMeshToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeshServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsXfermodeCmd = &cobra.Command{
+	Use:   "xfermode",
+	Short: "XfermodeService operations",
+}
+
+var graphicsXfermodeNewXfermodeCmd = &cobra.Command{
+	Use:   "new-xfermode",
+	Short: "NewXfermode RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXfermodeServiceClient(grpcConn)
+		req := &pb.NewXfermodeRequest{}
+		resp, err := client.NewXfermode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsXfermodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXfermodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRadialGradientCmd = &cobra.Command{
+	Use:   "radial-gradient",
+	Short: "RadialGradientService operations",
+}
+
+var graphicsRadialGradientNewRadialGradientCmd = &cobra.Command{
+	Use:   "new-radial-gradient",
+	Short: "NewRadialGradient RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRadialGradientServiceClient(grpcConn)
+		req := &pb.NewRadialGradientRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg4"); err == nil {
+			req.Arg4 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg5"); err == nil {
+			req.Arg5 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg6"); err == nil {
+			req.Arg6 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg7"); err == nil {
+			req.Arg7 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg8"); err == nil {
+			req.Arg8 = v
+		}
+		resp, err := client.NewRadialGradient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRadialGradientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRadialGradientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageDecoderCmd = &cobra.Command{
 	Use:   "image-decoder",
 	Short: "ImageDecoderService operations",
@@ -13119,6 +14177,22 @@ var graphicsImageDecoderSetUnpremultipliedRequiredCmd = &cobra.Command{
 	},
 }
 
+var graphicsImageDecoderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderServiceClient(grpcConn)
+		req := &pb.ImageDecoderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageDecoderCreateSource2Cmd = &cobra.Command{
 	Use:   "create-source2",
 	Short: "CreateSource2 RPC",
@@ -13386,6 +14460,22 @@ var graphicsImageDecoderDecodeExceptionGetSourceCmd = &cobra.Command{
 	},
 }
 
+var graphicsImageDecoderDecodeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderDecodeExceptionServiceClient(grpcConn)
+		req := &pb.ImageDecoderDecodeExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageDecoderImageInfoCmd = &cobra.Command{
 	Use:   "image-decoder-image-info",
 	Short: "ImageDecoderImageInfoService operations",
@@ -13455,6 +14545,22 @@ var graphicsImageDecoderImageInfoIsAnimatedCmd = &cobra.Command{
 	},
 }
 
+var graphicsImageDecoderImageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderImageInfoServiceClient(grpcConn)
+		req := &pb.ImageDecoderImageInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageDecoderOnHeaderDecodedListenerCmd = &cobra.Command{
 	Use:   "image-decoder-on-header-decoded-listener",
 	Short: "ImageDecoderOnHeaderDecodedListenerService operations",
@@ -13485,6 +14591,22 @@ var graphicsImageDecoderOnHeaderDecodedListenerOnHeaderDecodedCmd = &cobra.Comma
 	},
 }
 
+var graphicsImageDecoderOnHeaderDecodedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderOnHeaderDecodedListenerServiceClient(grpcConn)
+		req := &pb.ImageDecoderOnHeaderDecodedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageDecoderOnPartialImageListenerCmd = &cobra.Command{
 	Use:   "image-decoder-on-partial-image-listener",
 	Short: "ImageDecoderOnPartialImageListenerService operations",
@@ -13502,6 +14624,43 @@ var graphicsImageDecoderOnPartialImageListenerOnPartialImageCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnPartialImage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsImageDecoderOnPartialImageListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderOnPartialImageListenerServiceClient(grpcConn)
+		req := &pb.ImageDecoderOnPartialImageListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsImageDecoderSourceCmd = &cobra.Command{
+	Use:   "image-decoder-source",
+	Short: "ImageDecoderSourceService operations",
+}
+
+var graphicsImageDecoderSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageDecoderSourceServiceClient(grpcConn)
+		req := &pb.ImageDecoderSourceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13708,6 +14867,25 @@ var graphicsYuvImageGetYuvFormatCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetYuvFormat(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsYuvImageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewYuvImageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14168,6 +15346,25 @@ var graphicsRuntimeXfermodeSetIntUniform2_4Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetIntUniform2_4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRuntimeXfermodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRuntimeXfermodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14660,6 +15857,25 @@ var graphicsRuntimeShaderSetIntUniform2_4Cmd = &cobra.Command{
 	},
 }
 
+var graphicsRuntimeShaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRuntimeShaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsImageFormatCmd = &cobra.Command{
 	Use:   "image-format",
 	Short: "ImageFormatService operations",
@@ -14674,6 +15890,25 @@ var graphicsImageFormatNewImageFormatCmd = &cobra.Command{
 		client := pb.NewImageFormatServiceClient(grpcConn)
 		req := &pb.NewImageFormatRequest{}
 		resp, err := client.NewImageFormat(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsImageFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14768,6 +16003,25 @@ var graphicsLightingColorFilterGetColorMultiplyCmd = &cobra.Command{
 	},
 }
 
+var graphicsLightingColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLightingColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsBitmapRegionDecoderCmd = &cobra.Command{
 	Use:   "bitmap-region-decoder",
 	Short: "BitmapRegionDecoderService operations",
@@ -14852,6 +16106,22 @@ var graphicsBitmapRegionDecoderRecycleCmd = &cobra.Command{
 		client := pb.NewBitmapRegionDecoderServiceClient(grpcConn)
 		req := &pb.RecycleRequest{}
 		resp, err := client.Recycle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsBitmapRegionDecoderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapRegionDecoderServiceClient(grpcConn)
+		req := &pb.BitmapRegionDecoderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15573,6 +16843,22 @@ var graphicsColorSpaceAdaptationCmd = &cobra.Command{
 	Short: "ColorSpaceAdaptationService operations",
 }
 
+var graphicsColorSpaceAdaptationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceAdaptationServiceClient(grpcConn)
+		req := &pb.ColorSpaceAdaptationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsColorSpaceAdaptationValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -15705,6 +16991,22 @@ var graphicsColorSpaceConnectorTransform1_1Cmd = &cobra.Command{
 	},
 }
 
+var graphicsColorSpaceConnectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceConnectorServiceClient(grpcConn)
+		req := &pb.ColorSpaceConnectorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsColorSpaceModelCmd = &cobra.Command{
 	Use:   "color-space-model",
 	Short: "ColorSpaceModelService operations",
@@ -15719,6 +17021,22 @@ var graphicsColorSpaceModelGetComponentCountCmd = &cobra.Command{
 		client := pb.NewColorSpaceModelServiceClient(grpcConn)
 		req := &pb.ColorSpaceModelGetComponentCountRequest{}
 		resp, err := client.GetComponentCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsColorSpaceModelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceModelServiceClient(grpcConn)
+		req := &pb.ColorSpaceModelToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15766,6 +17084,22 @@ var graphicsColorSpaceNamedCmd = &cobra.Command{
 	Short: "ColorSpaceNamedService operations",
 }
 
+var graphicsColorSpaceNamedToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceNamedServiceClient(grpcConn)
+		req := &pb.ColorSpaceNamedToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsColorSpaceNamedValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -15804,6 +17138,22 @@ var graphicsColorSpaceNamedValueOfCmd = &cobra.Command{
 var graphicsColorSpaceRenderIntentCmd = &cobra.Command{
 	Use:   "color-space-render-intent",
 	Short: "ColorSpaceRenderIntentService operations",
+}
+
+var graphicsColorSpaceRenderIntentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceRenderIntentServiceClient(grpcConn)
+		req := &pb.ColorSpaceRenderIntentToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsColorSpaceRenderIntentValuesCmd = &cobra.Command{
@@ -16265,6 +17615,22 @@ var graphicsColorSpaceRgbToXyzCmd = &cobra.Command{
 	},
 }
 
+var graphicsColorSpaceRgbToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceRgbServiceClient(grpcConn)
+		req := &pb.ColorSpaceRgbToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPictureCmd = &cobra.Command{
 	Use:   "picture",
 	Short: "PictureService operations",
@@ -16402,6 +17768,25 @@ var graphicsPictureRequiresHardwareAccelerationCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.RequiresHardwareAcceleration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPictureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16917,9 +18302,44 @@ var graphicsGainmapWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var graphicsGainmapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGainmapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsRenderEffectCmd = &cobra.Command{
 	Use:   "render-effect",
 	Short: "RenderEffectService operations",
+}
+
+var graphicsRenderEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderEffectServiceClient(grpcConn)
+		req := &pb.RenderEffectToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsRenderEffectCreateBitmapEffect1Cmd = &cobra.Command{
@@ -17188,6 +18608,67 @@ var graphicsRenderEffectCreateShaderEffectCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.CreateShaderEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsLinearGradientCmd = &cobra.Command{
+	Use:   "linear-gradient",
+	Short: "LinearGradientService operations",
+}
+
+var graphicsLinearGradientNewLinearGradientCmd = &cobra.Command{
+	Use:   "new-linear-gradient",
+	Short: "NewLinearGradient RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinearGradientServiceClient(grpcConn)
+		req := &pb.NewLinearGradientRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg4"); err == nil {
+			req.Arg4 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg5"); err == nil {
+			req.Arg5 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg6"); err == nil {
+			req.Arg6 = v
+		}
+		resp, err := client.NewLinearGradient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsLinearGradientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinearGradientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17611,9 +19092,234 @@ var graphicsOutlineSetRoundRect5_1Cmd = &cobra.Command{
 	},
 }
 
+var graphicsOutlineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutlineServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsComposePathEffectCmd = &cobra.Command{
+	Use:   "compose-path-effect",
+	Short: "ComposePathEffectService operations",
+}
+
+var graphicsComposePathEffectNewComposePathEffectCmd = &cobra.Command{
+	Use:   "new-compose-path-effect",
+	Short: "NewComposePathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComposePathEffectServiceClient(grpcConn)
+		req := &pb.NewComposePathEffectRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewComposePathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsComposePathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComposePathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSweepGradientCmd = &cobra.Command{
+	Use:   "sweep-gradient",
+	Short: "SweepGradientService operations",
+}
+
+var graphicsSweepGradientNewSweepGradientCmd = &cobra.Command{
+	Use:   "new-sweep-gradient",
+	Short: "NewSweepGradient RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSweepGradientServiceClient(grpcConn)
+		req := &pb.NewSweepGradientRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		resp, err := client.NewSweepGradient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsSweepGradientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSweepGradientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDashPathEffectCmd = &cobra.Command{
+	Use:   "dash-path-effect",
+	Short: "DashPathEffectService operations",
+}
+
+var graphicsDashPathEffectNewDashPathEffectCmd = &cobra.Command{
+	Use:   "new-dash-path-effect",
+	Short: "NewDashPathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDashPathEffectServiceClient(grpcConn)
+		req := &pb.NewDashPathEffectRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewDashPathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDashPathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDashPathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsBlurMaskFilterCmd = &cobra.Command{
+	Use:   "blur-mask-filter",
+	Short: "BlurMaskFilterService operations",
+}
+
+var graphicsBlurMaskFilterNewBlurMaskFilterCmd = &cobra.Command{
+	Use:   "new-blur-mask-filter",
+	Short: "NewBlurMaskFilter RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlurMaskFilterServiceClient(grpcConn)
+		req := &pb.NewBlurMaskFilterRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewBlurMaskFilter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsBlurMaskFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlurMaskFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsBlurMaskFilterBlurCmd = &cobra.Command{
 	Use:   "blur-mask-filter-blur",
 	Short: "BlurMaskFilterBlurService operations",
+}
+
+var graphicsBlurMaskFilterBlurToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlurMaskFilterBlurServiceClient(grpcConn)
+		req := &pb.BlurMaskFilterBlurToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsBlurMaskFilterBlurValuesCmd = &cobra.Command{
@@ -17665,6 +19371,25 @@ var graphicsPixelFormatNewPixelFormatCmd = &cobra.Command{
 		client := pb.NewPixelFormatServiceClient(grpcConn)
 		req := &pb.NewPixelFormatRequest{}
 		resp, err := client.NewPixelFormat(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPixelFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPixelFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17733,6 +19458,25 @@ var graphicsBitmapFactoryNewBitmapFactoryCmd = &cobra.Command{
 		client := pb.NewBitmapFactoryServiceClient(grpcConn)
 		req := &pb.NewBitmapFactoryRequest{}
 		resp, err := client.NewBitmapFactory(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsBitmapFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18054,9 +19798,93 @@ var graphicsBitmapFactoryOptionsRequestCancelDecodeCmd = &cobra.Command{
 	},
 }
 
+var graphicsBitmapFactoryOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapFactoryOptionsServiceClient(grpcConn)
+		req := &pb.BitmapFactoryOptionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPathDashPathEffectCmd = &cobra.Command{
+	Use:   "path-dash-path-effect",
+	Short: "PathDashPathEffectService operations",
+}
+
+var graphicsPathDashPathEffectNewPathDashPathEffectCmd = &cobra.Command{
+	Use:   "new-path-dash-path-effect",
+	Short: "NewPathDashPathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathDashPathEffectServiceClient(grpcConn)
+		req := &pb.NewPathDashPathEffectRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		resp, err := client.NewPathDashPathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsPathDashPathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathDashPathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsPathDashPathEffectStyleCmd = &cobra.Command{
 	Use:   "path-dash-path-effect-style",
 	Short: "PathDashPathEffectStyleService operations",
+}
+
+var graphicsPathDashPathEffectStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathDashPathEffectStyleServiceClient(grpcConn)
+		req := &pb.PathDashPathEffectStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsPathDashPathEffectStyleValuesCmd = &cobra.Command{
@@ -18376,6 +20204,25 @@ var graphicsNinePatchSetPaintCmd = &cobra.Command{
 	},
 }
 
+var graphicsNinePatchToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNinePatchServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsNinePatchIsNinePatchChunkCmd = &cobra.Command{
 	Use:   "is-nine-patch-chunk",
 	Short: "IsNinePatchChunk RPC",
@@ -18437,6 +20284,71 @@ var graphicsRegionIteratorNextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Next(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsRegionIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegionIteratorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDiscretePathEffectCmd = &cobra.Command{
+	Use:   "discrete-path-effect",
+	Short: "DiscretePathEffectService operations",
+}
+
+var graphicsDiscretePathEffectNewDiscretePathEffectCmd = &cobra.Command{
+	Use:   "new-discrete-path-effect",
+	Short: "NewDiscretePathEffect RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiscretePathEffectServiceClient(grpcConn)
+		req := &pb.NewDiscretePathEffectRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetFloat32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewDiscretePathEffect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsDiscretePathEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiscretePathEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19871,6 +21783,25 @@ var graphicsRenderNodeSetUseCompositingLayerCmd = &cobra.Command{
 	},
 }
 
+var graphicsRenderNodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderNodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsBitmapShaderCmd = &cobra.Command{
 	Use:   "bitmap-shader",
 	Short: "BitmapShaderService operations",
@@ -20005,6 +21936,25 @@ var graphicsBitmapShaderSetOverrideGainmapCmd = &cobra.Command{
 	},
 }
 
+var graphicsBitmapShaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapShaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsShaderCmd = &cobra.Command{
 	Use:   "shader",
 	Short: "ShaderService operations",
@@ -20070,9 +22020,44 @@ var graphicsShaderSetLocalMatrixCmd = &cobra.Command{
 	},
 }
 
+var graphicsShaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsShaderTileModeCmd = &cobra.Command{
 	Use:   "shader-tile-mode",
 	Short: "ShaderTileModeService operations",
+}
+
+var graphicsShaderTileModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShaderTileModeServiceClient(grpcConn)
+		req := &pb.ShaderTileModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsShaderTileModeValuesCmd = &cobra.Command{
@@ -20625,6 +22610,25 @@ var graphicsBlendModeColorFilterHashCodeCmd = &cobra.Command{
 	},
 }
 
+var graphicsBlendModeColorFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlendModeColorFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsInterpolatorCmd = &cobra.Command{
 	Use:   "interpolator",
 	Short: "InterpolatorService operations",
@@ -20865,9 +22869,44 @@ var graphicsInterpolatorTimeToValues2_1Cmd = &cobra.Command{
 	},
 }
 
+var graphicsInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var graphicsInterpolatorResultCmd = &cobra.Command{
 	Use:   "interpolator-result",
 	Short: "InterpolatorResultService operations",
+}
+
+var graphicsInterpolatorResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInterpolatorResultServiceClient(grpcConn)
+		req := &pb.InterpolatorResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var graphicsInterpolatorResultValuesCmd = &cobra.Command{
@@ -20898,6 +22937,55 @@ var graphicsInterpolatorResultValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsComposeShaderCmd = &cobra.Command{
+	Use:   "compose-shader",
+	Short: "ComposeShaderService operations",
+}
+
+var graphicsComposeShaderNewComposeShaderCmd = &cobra.Command{
+	Use:   "new-compose-shader",
+	Short: "NewComposeShader RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComposeShaderServiceClient(grpcConn)
+		req := &pb.NewComposeShaderRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		resp, err := client.NewComposeShader(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var graphicsComposeShaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComposeShaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21137,10 +23225,15 @@ func init() {
 	graphicsRegionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsRegionCmd.AddCommand(graphicsRegionWriteToParcelCmd)
 	graphicsCmd.AddCommand(graphicsRegionCmd)
+	graphicsRegionOpCmd.AddCommand(graphicsRegionOpToStringCmd)
 	graphicsRegionOpCmd.AddCommand(graphicsRegionOpValuesCmd)
 	graphicsRegionOpValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRegionOpCmd.AddCommand(graphicsRegionOpValueOfCmd)
 	graphicsCmd.AddCommand(graphicsRegionOpCmd)
+	graphicsDrawFilterCmd.AddCommand(graphicsDrawFilterNewDrawFilterCmd)
+	graphicsDrawFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsDrawFilterCmd.AddCommand(graphicsDrawFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsDrawFilterCmd)
 	graphicsSurfaceTextureNewSurfaceTextureCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	graphicsSurfaceTextureCmd.AddCommand(graphicsSurfaceTextureNewSurfaceTextureCmd)
 	graphicsSurfaceTextureAttachToGLContextCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -21170,10 +23263,19 @@ func init() {
 	graphicsSurfaceTextureCmd.AddCommand(graphicsSurfaceTextureSetOnFrameAvailableListenerCmd)
 	graphicsSurfaceTextureUpdateTexImageCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsSurfaceTextureCmd.AddCommand(graphicsSurfaceTextureUpdateTexImageCmd)
+	graphicsSurfaceTextureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsSurfaceTextureCmd.AddCommand(graphicsSurfaceTextureToStringCmd)
 	graphicsCmd.AddCommand(graphicsSurfaceTextureCmd)
 	graphicsSurfaceTextureOnFrameAvailableListenerOnFrameAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsSurfaceTextureOnFrameAvailableListenerCmd.AddCommand(graphicsSurfaceTextureOnFrameAvailableListenerOnFrameAvailableCmd)
+	graphicsSurfaceTextureOnFrameAvailableListenerCmd.AddCommand(graphicsSurfaceTextureOnFrameAvailableListenerToStringCmd)
 	graphicsCmd.AddCommand(graphicsSurfaceTextureOnFrameAvailableListenerCmd)
+	graphicsSurfaceTextureOutOfResourcesExceptionCmd.AddCommand(graphicsSurfaceTextureOutOfResourcesExceptionToStringCmd)
+	graphicsCmd.AddCommand(graphicsSurfaceTextureOutOfResourcesExceptionCmd)
+	graphicsColorFilterCmd.AddCommand(graphicsColorFilterNewColorFilterCmd)
+	graphicsColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsColorFilterCmd.AddCommand(graphicsColorFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsColorFilterCmd)
 	graphicsColorMatrixCmd.AddCommand(graphicsColorMatrixNewColorMatrixCmd)
 	graphicsColorMatrixEqualsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsColorMatrixEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -21215,6 +23317,8 @@ func init() {
 	graphicsColorMatrixCmd.AddCommand(graphicsColorMatrixSetScaleCmd)
 	graphicsColorMatrixSetYUV2RGBCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsColorMatrixCmd.AddCommand(graphicsColorMatrixSetYUV2RGBCmd)
+	graphicsColorMatrixToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsColorMatrixCmd.AddCommand(graphicsColorMatrixToStringCmd)
 	graphicsCmd.AddCommand(graphicsColorMatrixCmd)
 	graphicsRecordingCanvasCmd.AddCommand(graphicsRecordingCanvasDisableZCmd)
 	graphicsRecordingCanvasDrawARGBCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -21521,6 +23625,7 @@ func init() {
 	graphicsRecordingCanvasCmd.AddCommand(graphicsRecordingCanvasSetBitmapCmd)
 	graphicsRecordingCanvasSetDensityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsRecordingCanvasCmd.AddCommand(graphicsRecordingCanvasSetDensityCmd)
+	graphicsRecordingCanvasCmd.AddCommand(graphicsRecordingCanvasToStringCmd)
 	graphicsCmd.AddCommand(graphicsRecordingCanvasCmd)
 	graphicsRectFCmd.AddCommand(graphicsRectFNewRectFCmd)
 	graphicsRectFCenterXCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -21835,10 +23940,15 @@ func init() {
 	graphicsMatrixToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsMatrixCmd.AddCommand(graphicsMatrixToStringCmd)
 	graphicsCmd.AddCommand(graphicsMatrixCmd)
+	graphicsMatrixScaleToFitCmd.AddCommand(graphicsMatrixScaleToFitToStringCmd)
 	graphicsMatrixScaleToFitCmd.AddCommand(graphicsMatrixScaleToFitValuesCmd)
 	graphicsMatrixScaleToFitValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsMatrixScaleToFitCmd.AddCommand(graphicsMatrixScaleToFitValueOfCmd)
 	graphicsCmd.AddCommand(graphicsMatrixScaleToFitCmd)
+	graphicsPathEffectCmd.AddCommand(graphicsPathEffectNewPathEffectCmd)
+	graphicsPathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPathEffectCmd.AddCommand(graphicsPathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsPathEffectCmd)
 	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererNewHardwareRendererCmd)
 	graphicsHardwareRendererClearContentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererClearContentCmd)
@@ -21876,6 +23986,8 @@ func init() {
 	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererStartCmd)
 	graphicsHardwareRendererStopCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererStopCmd)
+	graphicsHardwareRendererToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererToStringCmd)
 	graphicsHardwareRendererIsDrawingEnabledCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsHardwareRendererCmd.AddCommand(graphicsHardwareRendererIsDrawingEnabledCmd)
 	graphicsHardwareRendererSetDrawingEnabledCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -21890,7 +24002,12 @@ func init() {
 	graphicsHardwareRendererFrameRenderRequestSetWaitForPresentCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	graphicsHardwareRendererFrameRenderRequestCmd.AddCommand(graphicsHardwareRendererFrameRenderRequestSetWaitForPresentCmd)
 	graphicsHardwareRendererFrameRenderRequestCmd.AddCommand(graphicsHardwareRendererFrameRenderRequestSyncAndDrawCmd)
+	graphicsHardwareRendererFrameRenderRequestCmd.AddCommand(graphicsHardwareRendererFrameRenderRequestToStringCmd)
 	graphicsCmd.AddCommand(graphicsHardwareRendererFrameRenderRequestCmd)
+	graphicsMaskFilterCmd.AddCommand(graphicsMaskFilterNewMaskFilterCmd)
+	graphicsMaskFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsMaskFilterCmd.AddCommand(graphicsMaskFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsMaskFilterCmd)
 	graphicsRuntimeColorFilterNewRuntimeColorFilterCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeColorFilterCmd.AddCommand(graphicsRuntimeColorFilterNewRuntimeColorFilterCmd)
 	graphicsRuntimeColorFilterSetColorUniform2Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -21969,6 +24086,8 @@ func init() {
 	graphicsRuntimeColorFilterSetIntUniform2_4Cmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeColorFilterSetIntUniform2_4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsRuntimeColorFilterCmd.AddCommand(graphicsRuntimeColorFilterSetIntUniform2_4Cmd)
+	graphicsRuntimeColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRuntimeColorFilterCmd.AddCommand(graphicsRuntimeColorFilterToStringCmd)
 	graphicsCmd.AddCommand(graphicsRuntimeColorFilterCmd)
 	graphicsPointFCmd.AddCommand(graphicsPointFNewPointFCmd)
 	graphicsPointFDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -22250,15 +24369,20 @@ func init() {
 	graphicsPathTransform2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsPathTransform2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsPathCmd.AddCommand(graphicsPathTransform2_1Cmd)
+	graphicsPathToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPathCmd.AddCommand(graphicsPathToStringCmd)
 	graphicsCmd.AddCommand(graphicsPathCmd)
+	graphicsPathDirectionCmd.AddCommand(graphicsPathDirectionToStringCmd)
 	graphicsPathDirectionCmd.AddCommand(graphicsPathDirectionValuesCmd)
 	graphicsPathDirectionValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsPathDirectionCmd.AddCommand(graphicsPathDirectionValueOfCmd)
 	graphicsCmd.AddCommand(graphicsPathDirectionCmd)
+	graphicsPathFillTypeCmd.AddCommand(graphicsPathFillTypeToStringCmd)
 	graphicsPathFillTypeCmd.AddCommand(graphicsPathFillTypeValuesCmd)
 	graphicsPathFillTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsPathFillTypeCmd.AddCommand(graphicsPathFillTypeValueOfCmd)
 	graphicsCmd.AddCommand(graphicsPathFillTypeCmd)
+	graphicsPathOpCmd.AddCommand(graphicsPathOpToStringCmd)
 	graphicsPathOpCmd.AddCommand(graphicsPathOpValuesCmd)
 	graphicsPathOpValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsPathOpCmd.AddCommand(graphicsPathOpValueOfCmd)
@@ -22290,7 +24414,14 @@ func init() {
 	graphicsPathMeasureSetPathCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsPathMeasureSetPathCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	graphicsPathMeasureCmd.AddCommand(graphicsPathMeasureSetPathCmd)
+	graphicsPathMeasureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPathMeasureCmd.AddCommand(graphicsPathMeasureToStringCmd)
 	graphicsCmd.AddCommand(graphicsPathMeasureCmd)
+	graphicsPorterDuffXfermodeNewPorterDuffXfermodeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsPorterDuffXfermodeCmd.AddCommand(graphicsPorterDuffXfermodeNewPorterDuffXfermodeCmd)
+	graphicsPorterDuffXfermodeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPorterDuffXfermodeCmd.AddCommand(graphicsPorterDuffXfermodeToStringCmd)
+	graphicsCmd.AddCommand(graphicsPorterDuffXfermodeCmd)
 	graphicsPorterDuffColorFilterNewPorterDuffColorFilterCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsPorterDuffColorFilterNewPorterDuffColorFilterCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsPorterDuffColorFilterCmd.AddCommand(graphicsPorterDuffColorFilterNewPorterDuffColorFilterCmd)
@@ -22299,23 +24430,34 @@ func init() {
 	graphicsPorterDuffColorFilterCmd.AddCommand(graphicsPorterDuffColorFilterEqualsCmd)
 	graphicsPorterDuffColorFilterHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsPorterDuffColorFilterCmd.AddCommand(graphicsPorterDuffColorFilterHashCodeCmd)
+	graphicsPorterDuffColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPorterDuffColorFilterCmd.AddCommand(graphicsPorterDuffColorFilterToStringCmd)
 	graphicsCmd.AddCommand(graphicsPorterDuffColorFilterCmd)
+	graphicsPorterDuffCmd.AddCommand(graphicsPorterDuffNewPorterDuffCmd)
+	graphicsPorterDuffToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPorterDuffCmd.AddCommand(graphicsPorterDuffToStringCmd)
+	graphicsCmd.AddCommand(graphicsPorterDuffCmd)
+	graphicsPorterDuffModeCmd.AddCommand(graphicsPorterDuffModeToStringCmd)
 	graphicsPorterDuffModeCmd.AddCommand(graphicsPorterDuffModeValuesCmd)
 	graphicsPorterDuffModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsPorterDuffModeCmd.AddCommand(graphicsPorterDuffModeValueOfCmd)
 	graphicsCmd.AddCommand(graphicsPorterDuffModeCmd)
+	graphicsBlendModeCmd.AddCommand(graphicsBlendModeToStringCmd)
 	graphicsBlendModeCmd.AddCommand(graphicsBlendModeValuesCmd)
 	graphicsBlendModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsBlendModeCmd.AddCommand(graphicsBlendModeValueOfCmd)
 	graphicsCmd.AddCommand(graphicsBlendModeCmd)
 	graphicsPostProcessorOnPostProcessCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsPostProcessorCmd.AddCommand(graphicsPostProcessorOnPostProcessCmd)
+	graphicsPostProcessorCmd.AddCommand(graphicsPostProcessorToStringCmd)
 	graphicsCmd.AddCommand(graphicsPostProcessorCmd)
 	graphicsColorMatrixColorFilterNewColorMatrixColorFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsColorMatrixColorFilterCmd.AddCommand(graphicsColorMatrixColorFilterNewColorMatrixColorFilterCmd)
 	graphicsColorMatrixColorFilterGetColorMatrixCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsColorMatrixColorFilterGetColorMatrixCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsColorMatrixColorFilterCmd.AddCommand(graphicsColorMatrixColorFilterGetColorMatrixCmd)
+	graphicsColorMatrixColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsColorMatrixColorFilterCmd.AddCommand(graphicsColorMatrixColorFilterToStringCmd)
 	graphicsCmd.AddCommand(graphicsColorMatrixColorFilterCmd)
 	graphicsColorCmd.AddCommand(graphicsColorNewColorCmd)
 	graphicsColorAlpha0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -22557,6 +24699,18 @@ func init() {
 	graphicsPointWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsPointCmd.AddCommand(graphicsPointWriteToParcelCmd)
 	graphicsCmd.AddCommand(graphicsPointCmd)
+	graphicsPaintFlagsDrawFilterNewPaintFlagsDrawFilterCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	graphicsPaintFlagsDrawFilterNewPaintFlagsDrawFilterCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	graphicsPaintFlagsDrawFilterCmd.AddCommand(graphicsPaintFlagsDrawFilterNewPaintFlagsDrawFilterCmd)
+	graphicsPaintFlagsDrawFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPaintFlagsDrawFilterCmd.AddCommand(graphicsPaintFlagsDrawFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsPaintFlagsDrawFilterCmd)
+	graphicsCornerPathEffectNewCornerPathEffectCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsCornerPathEffectCmd.AddCommand(graphicsCornerPathEffectNewCornerPathEffectCmd)
+	graphicsCornerPathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsCornerPathEffectCmd.AddCommand(graphicsCornerPathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsCornerPathEffectCmd)
+	graphicsMeshSpecificationCmd.AddCommand(graphicsMeshSpecificationToStringCmd)
 	graphicsMeshSpecificationMake5Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsMeshSpecificationMake5Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsMeshSpecificationMake5Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -22603,6 +24757,7 @@ func init() {
 	graphicsMovieSetTimeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsMovieCmd.AddCommand(graphicsMovieSetTimeCmd)
 	graphicsMovieCmd.AddCommand(graphicsMovieWidthCmd)
+	graphicsMovieCmd.AddCommand(graphicsMovieToStringCmd)
 	graphicsMovieDecodeByteArrayCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsMovieDecodeByteArrayCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsMovieDecodeByteArrayCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -22633,14 +24788,18 @@ func init() {
 	graphicsHardwareBufferRendererSetLightSourceGeometryCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
 	graphicsHardwareBufferRendererSetLightSourceGeometryCmd.Flags().Float32("arg3", 0, "arg3 (float32)")
 	graphicsHardwareBufferRendererCmd.AddCommand(graphicsHardwareBufferRendererSetLightSourceGeometryCmd)
+	graphicsHardwareBufferRendererToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsHardwareBufferRendererCmd.AddCommand(graphicsHardwareBufferRendererToStringCmd)
 	graphicsCmd.AddCommand(graphicsHardwareBufferRendererCmd)
 	graphicsHardwareBufferRendererRenderRequestSetBufferTransformCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsHardwareBufferRendererRenderRequestCmd.AddCommand(graphicsHardwareBufferRendererRenderRequestSetBufferTransformCmd)
 	graphicsHardwareBufferRendererRenderRequestSetColorSpaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsHardwareBufferRendererRenderRequestCmd.AddCommand(graphicsHardwareBufferRendererRenderRequestSetColorSpaceCmd)
+	graphicsHardwareBufferRendererRenderRequestCmd.AddCommand(graphicsHardwareBufferRendererRenderRequestToStringCmd)
 	graphicsCmd.AddCommand(graphicsHardwareBufferRendererRenderRequestCmd)
 	graphicsHardwareBufferRendererRenderResultCmd.AddCommand(graphicsHardwareBufferRendererRenderResultGetFenceCmd)
 	graphicsHardwareBufferRendererRenderResultCmd.AddCommand(graphicsHardwareBufferRendererRenderResultGetStatusCmd)
+	graphicsHardwareBufferRendererRenderResultCmd.AddCommand(graphicsHardwareBufferRendererRenderResultToStringCmd)
 	graphicsCmd.AddCommand(graphicsHardwareBufferRendererRenderResultCmd)
 	graphicsInsetsCmd.AddCommand(graphicsInsetsDescribeContentsCmd)
 	graphicsInsetsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -22677,11 +24836,27 @@ func init() {
 	graphicsPathIteratorCmd.AddCommand(graphicsPathIteratorNext2_1Cmd)
 	graphicsPathIteratorCmd.AddCommand(graphicsPathIteratorPeekCmd)
 	graphicsPathIteratorCmd.AddCommand(graphicsPathIteratorNext0_2Cmd)
+	graphicsPathIteratorCmd.AddCommand(graphicsPathIteratorToStringCmd)
 	graphicsCmd.AddCommand(graphicsPathIteratorCmd)
 	graphicsPathIteratorSegmentCmd.AddCommand(graphicsPathIteratorSegmentGetConicWeightCmd)
 	graphicsPathIteratorSegmentCmd.AddCommand(graphicsPathIteratorSegmentGetPointsCmd)
 	graphicsPathIteratorSegmentCmd.AddCommand(graphicsPathIteratorSegmentGetVerbCmd)
+	graphicsPathIteratorSegmentCmd.AddCommand(graphicsPathIteratorSegmentToStringCmd)
 	graphicsCmd.AddCommand(graphicsPathIteratorSegmentCmd)
+	graphicsEmbossMaskFilterNewEmbossMaskFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsEmbossMaskFilterNewEmbossMaskFilterCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsEmbossMaskFilterNewEmbossMaskFilterCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
+	graphicsEmbossMaskFilterNewEmbossMaskFilterCmd.Flags().Float32("arg3", 0, "arg3 (float32)")
+	graphicsEmbossMaskFilterCmd.AddCommand(graphicsEmbossMaskFilterNewEmbossMaskFilterCmd)
+	graphicsEmbossMaskFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsEmbossMaskFilterCmd.AddCommand(graphicsEmbossMaskFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsEmbossMaskFilterCmd)
+	graphicsSumPathEffectNewSumPathEffectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsSumPathEffectNewSumPathEffectCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	graphicsSumPathEffectCmd.AddCommand(graphicsSumPathEffectNewSumPathEffectCmd)
+	graphicsSumPathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsSumPathEffectCmd.AddCommand(graphicsSumPathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsSumPathEffectCmd)
 	graphicsCameraCmd.AddCommand(graphicsCameraNewCameraCmd)
 	graphicsCameraApplyToCanvasCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsCameraApplyToCanvasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -22728,6 +24903,8 @@ func init() {
 	graphicsCameraTranslateCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	graphicsCameraTranslateCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
 	graphicsCameraCmd.AddCommand(graphicsCameraTranslateCmd)
+	graphicsCameraToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsCameraCmd.AddCommand(graphicsCameraToStringCmd)
 	graphicsCmd.AddCommand(graphicsCameraCmd)
 	graphicsParcelableColorSpaceNewParcelableColorSpaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsParcelableColorSpaceCmd.AddCommand(graphicsParcelableColorSpaceNewParcelableColorSpaceCmd)
@@ -22744,6 +24921,8 @@ func init() {
 	graphicsParcelableColorSpaceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsParcelableColorSpaceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsParcelableColorSpaceCmd.AddCommand(graphicsParcelableColorSpaceWriteToParcelCmd)
+	graphicsParcelableColorSpaceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsParcelableColorSpaceCmd.AddCommand(graphicsParcelableColorSpaceToStringCmd)
 	graphicsParcelableColorSpaceIsParcelableCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsParcelableColorSpaceIsParcelableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsParcelableColorSpaceCmd.AddCommand(graphicsParcelableColorSpaceIsParcelableCmd)
@@ -22818,7 +24997,26 @@ func init() {
 	graphicsMeshSetIntUniform2_4Cmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsMeshSetIntUniform2_4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsMeshCmd.AddCommand(graphicsMeshSetIntUniform2_4Cmd)
+	graphicsMeshToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsMeshCmd.AddCommand(graphicsMeshToStringCmd)
 	graphicsCmd.AddCommand(graphicsMeshCmd)
+	graphicsXfermodeCmd.AddCommand(graphicsXfermodeNewXfermodeCmd)
+	graphicsXfermodeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsXfermodeCmd.AddCommand(graphicsXfermodeToStringCmd)
+	graphicsCmd.AddCommand(graphicsXfermodeCmd)
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg3", 0, "arg3 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg4", 0, "arg4 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Float32("arg5", 0, "arg5 (float32)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Int64("arg6", 0, "arg6 (int64)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Int64("arg7", 0, "arg7 (int64)")
+	graphicsRadialGradientNewRadialGradientCmd.Flags().Int64("arg8", 0, "arg8 (int64)")
+	graphicsRadialGradientCmd.AddCommand(graphicsRadialGradientNewRadialGradientCmd)
+	graphicsRadialGradientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRadialGradientCmd.AddCommand(graphicsRadialGradientToStringCmd)
+	graphicsCmd.AddCommand(graphicsRadialGradientCmd)
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderCloseCmd)
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderGetAllocatorCmd)
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderGetCropCmd)
@@ -22851,6 +25049,7 @@ func init() {
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderSetTargetSizeCmd)
 	graphicsImageDecoderSetUnpremultipliedRequiredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderSetUnpremultipliedRequiredCmd)
+	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderToStringCmd)
 	graphicsImageDecoderCreateSource2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsImageDecoderCreateSource2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsImageDecoderCmd.AddCommand(graphicsImageDecoderCreateSource2Cmd)
@@ -22883,20 +25082,26 @@ func init() {
 	graphicsCmd.AddCommand(graphicsImageDecoderCmd)
 	graphicsImageDecoderDecodeExceptionCmd.AddCommand(graphicsImageDecoderDecodeExceptionGetErrorCmd)
 	graphicsImageDecoderDecodeExceptionCmd.AddCommand(graphicsImageDecoderDecodeExceptionGetSourceCmd)
+	graphicsImageDecoderDecodeExceptionCmd.AddCommand(graphicsImageDecoderDecodeExceptionToStringCmd)
 	graphicsCmd.AddCommand(graphicsImageDecoderDecodeExceptionCmd)
 	graphicsImageDecoderImageInfoCmd.AddCommand(graphicsImageDecoderImageInfoGetColorSpaceCmd)
 	graphicsImageDecoderImageInfoCmd.AddCommand(graphicsImageDecoderImageInfoGetMimeTypeCmd)
 	graphicsImageDecoderImageInfoCmd.AddCommand(graphicsImageDecoderImageInfoGetSizeCmd)
 	graphicsImageDecoderImageInfoCmd.AddCommand(graphicsImageDecoderImageInfoIsAnimatedCmd)
+	graphicsImageDecoderImageInfoCmd.AddCommand(graphicsImageDecoderImageInfoToStringCmd)
 	graphicsCmd.AddCommand(graphicsImageDecoderImageInfoCmd)
 	graphicsImageDecoderOnHeaderDecodedListenerOnHeaderDecodedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsImageDecoderOnHeaderDecodedListenerOnHeaderDecodedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsImageDecoderOnHeaderDecodedListenerOnHeaderDecodedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	graphicsImageDecoderOnHeaderDecodedListenerCmd.AddCommand(graphicsImageDecoderOnHeaderDecodedListenerOnHeaderDecodedCmd)
+	graphicsImageDecoderOnHeaderDecodedListenerCmd.AddCommand(graphicsImageDecoderOnHeaderDecodedListenerToStringCmd)
 	graphicsCmd.AddCommand(graphicsImageDecoderOnHeaderDecodedListenerCmd)
 	graphicsImageDecoderOnPartialImageListenerOnPartialImageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsImageDecoderOnPartialImageListenerCmd.AddCommand(graphicsImageDecoderOnPartialImageListenerOnPartialImageCmd)
+	graphicsImageDecoderOnPartialImageListenerCmd.AddCommand(graphicsImageDecoderOnPartialImageListenerToStringCmd)
 	graphicsCmd.AddCommand(graphicsImageDecoderOnPartialImageListenerCmd)
+	graphicsImageDecoderSourceCmd.AddCommand(graphicsImageDecoderSourceToStringCmd)
+	graphicsCmd.AddCommand(graphicsImageDecoderSourceCmd)
 	graphicsYuvImageNewYuvImageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsYuvImageNewYuvImageCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsYuvImageNewYuvImageCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -22925,6 +25130,8 @@ func init() {
 	graphicsYuvImageCmd.AddCommand(graphicsYuvImageGetYuvDataCmd)
 	graphicsYuvImageGetYuvFormatCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsYuvImageCmd.AddCommand(graphicsYuvImageGetYuvFormatCmd)
+	graphicsYuvImageToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsYuvImageCmd.AddCommand(graphicsYuvImageToStringCmd)
 	graphicsCmd.AddCommand(graphicsYuvImageCmd)
 	graphicsRuntimeXfermodeNewRuntimeXfermodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeXfermodeCmd.AddCommand(graphicsRuntimeXfermodeNewRuntimeXfermodeCmd)
@@ -23004,6 +25211,8 @@ func init() {
 	graphicsRuntimeXfermodeSetIntUniform2_4Cmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeXfermodeSetIntUniform2_4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsRuntimeXfermodeCmd.AddCommand(graphicsRuntimeXfermodeSetIntUniform2_4Cmd)
+	graphicsRuntimeXfermodeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRuntimeXfermodeCmd.AddCommand(graphicsRuntimeXfermodeToStringCmd)
 	graphicsCmd.AddCommand(graphicsRuntimeXfermodeCmd)
 	graphicsRuntimeShaderNewRuntimeShaderCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeShaderCmd.AddCommand(graphicsRuntimeShaderNewRuntimeShaderCmd)
@@ -23087,8 +25296,12 @@ func init() {
 	graphicsRuntimeShaderSetIntUniform2_4Cmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRuntimeShaderSetIntUniform2_4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsRuntimeShaderCmd.AddCommand(graphicsRuntimeShaderSetIntUniform2_4Cmd)
+	graphicsRuntimeShaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRuntimeShaderCmd.AddCommand(graphicsRuntimeShaderToStringCmd)
 	graphicsCmd.AddCommand(graphicsRuntimeShaderCmd)
 	graphicsImageFormatCmd.AddCommand(graphicsImageFormatNewImageFormatCmd)
+	graphicsImageFormatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsImageFormatCmd.AddCommand(graphicsImageFormatToStringCmd)
 	graphicsImageFormatGetBitsPerPixelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsImageFormatGetBitsPerPixelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsImageFormatCmd.AddCommand(graphicsImageFormatGetBitsPerPixelCmd)
@@ -23100,6 +25313,8 @@ func init() {
 	graphicsLightingColorFilterCmd.AddCommand(graphicsLightingColorFilterGetColorAddCmd)
 	graphicsLightingColorFilterGetColorMultiplyCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsLightingColorFilterCmd.AddCommand(graphicsLightingColorFilterGetColorMultiplyCmd)
+	graphicsLightingColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsLightingColorFilterCmd.AddCommand(graphicsLightingColorFilterToStringCmd)
 	graphicsCmd.AddCommand(graphicsLightingColorFilterCmd)
 	graphicsBitmapRegionDecoderDecodeRegionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsBitmapRegionDecoderDecodeRegionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -23108,6 +25323,7 @@ func init() {
 	graphicsBitmapRegionDecoderCmd.AddCommand(graphicsBitmapRegionDecoderGetWidthCmd)
 	graphicsBitmapRegionDecoderCmd.AddCommand(graphicsBitmapRegionDecoderIsRecycledCmd)
 	graphicsBitmapRegionDecoderCmd.AddCommand(graphicsBitmapRegionDecoderRecycleCmd)
+	graphicsBitmapRegionDecoderCmd.AddCommand(graphicsBitmapRegionDecoderToStringCmd)
 	graphicsBitmapRegionDecoderNewInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsBitmapRegionDecoderCmd.AddCommand(graphicsBitmapRegionDecoderNewInstance1Cmd)
 	graphicsBitmapRegionDecoderNewInstance3_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -23193,6 +25409,7 @@ func init() {
 	graphicsColorSpaceMatchCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsColorSpaceCmd.AddCommand(graphicsColorSpaceMatchCmd)
 	graphicsCmd.AddCommand(graphicsColorSpaceCmd)
+	graphicsColorSpaceAdaptationCmd.AddCommand(graphicsColorSpaceAdaptationToStringCmd)
 	graphicsColorSpaceAdaptationCmd.AddCommand(graphicsColorSpaceAdaptationValuesCmd)
 	graphicsColorSpaceAdaptationValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsColorSpaceAdaptationCmd.AddCommand(graphicsColorSpaceAdaptationValueOfCmd)
@@ -23206,16 +25423,20 @@ func init() {
 	graphicsColorSpaceConnectorCmd.AddCommand(graphicsColorSpaceConnectorTransform3Cmd)
 	graphicsColorSpaceConnectorTransform1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsColorSpaceConnectorCmd.AddCommand(graphicsColorSpaceConnectorTransform1_1Cmd)
+	graphicsColorSpaceConnectorCmd.AddCommand(graphicsColorSpaceConnectorToStringCmd)
 	graphicsCmd.AddCommand(graphicsColorSpaceConnectorCmd)
 	graphicsColorSpaceModelCmd.AddCommand(graphicsColorSpaceModelGetComponentCountCmd)
+	graphicsColorSpaceModelCmd.AddCommand(graphicsColorSpaceModelToStringCmd)
 	graphicsColorSpaceModelCmd.AddCommand(graphicsColorSpaceModelValuesCmd)
 	graphicsColorSpaceModelValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsColorSpaceModelCmd.AddCommand(graphicsColorSpaceModelValueOfCmd)
 	graphicsCmd.AddCommand(graphicsColorSpaceModelCmd)
+	graphicsColorSpaceNamedCmd.AddCommand(graphicsColorSpaceNamedToStringCmd)
 	graphicsColorSpaceNamedCmd.AddCommand(graphicsColorSpaceNamedValuesCmd)
 	graphicsColorSpaceNamedValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsColorSpaceNamedCmd.AddCommand(graphicsColorSpaceNamedValueOfCmd)
 	graphicsCmd.AddCommand(graphicsColorSpaceNamedCmd)
+	graphicsColorSpaceRenderIntentCmd.AddCommand(graphicsColorSpaceRenderIntentToStringCmd)
 	graphicsColorSpaceRenderIntentCmd.AddCommand(graphicsColorSpaceRenderIntentValuesCmd)
 	graphicsColorSpaceRenderIntentValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsColorSpaceRenderIntentCmd.AddCommand(graphicsColorSpaceRenderIntentValueOfCmd)
@@ -23260,6 +25481,7 @@ func init() {
 	graphicsColorSpaceRgbCmd.AddCommand(graphicsColorSpaceRgbToLinear1_1Cmd)
 	graphicsColorSpaceRgbToXyzCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsColorSpaceRgbCmd.AddCommand(graphicsColorSpaceRgbToXyzCmd)
+	graphicsColorSpaceRgbCmd.AddCommand(graphicsColorSpaceRgbToStringCmd)
 	graphicsCmd.AddCommand(graphicsColorSpaceRgbCmd)
 	graphicsPictureCmd.AddCommand(graphicsPictureNewPictureCmd)
 	graphicsPictureBeginRecordingCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -23277,6 +25499,8 @@ func init() {
 	graphicsPictureCmd.AddCommand(graphicsPictureGetWidthCmd)
 	graphicsPictureRequiresHardwareAccelerationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsPictureCmd.AddCommand(graphicsPictureRequiresHardwareAccelerationCmd)
+	graphicsPictureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPictureCmd.AddCommand(graphicsPictureToStringCmd)
 	graphicsCmd.AddCommand(graphicsPictureCmd)
 	graphicsGainmapNewGainmapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsGainmapCmd.AddCommand(graphicsGainmapNewGainmapCmd)
@@ -23346,7 +25570,10 @@ func init() {
 	graphicsGainmapWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsGainmapWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	graphicsGainmapCmd.AddCommand(graphicsGainmapWriteToParcelCmd)
+	graphicsGainmapToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsGainmapCmd.AddCommand(graphicsGainmapToStringCmd)
 	graphicsCmd.AddCommand(graphicsGainmapCmd)
+	graphicsRenderEffectCmd.AddCommand(graphicsRenderEffectToStringCmd)
 	graphicsRenderEffectCreateBitmapEffect1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsRenderEffectCmd.AddCommand(graphicsRenderEffectCreateBitmapEffect1Cmd)
 	graphicsRenderEffectCreateBitmapEffect3_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -23387,6 +25614,17 @@ func init() {
 	graphicsRenderEffectCreateShaderEffectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsRenderEffectCmd.AddCommand(graphicsRenderEffectCreateShaderEffectCmd)
 	graphicsCmd.AddCommand(graphicsRenderEffectCmd)
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Float32("arg3", 0, "arg3 (float32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
+	graphicsLinearGradientNewLinearGradientCmd.Flags().Int64("arg6", 0, "arg6 (int64)")
+	graphicsLinearGradientCmd.AddCommand(graphicsLinearGradientNewLinearGradientCmd)
+	graphicsLinearGradientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsLinearGradientCmd.AddCommand(graphicsLinearGradientToStringCmd)
+	graphicsCmd.AddCommand(graphicsLinearGradientCmd)
 	graphicsOutlineCmd.AddCommand(graphicsOutlineNewOutlineCmd)
 	graphicsOutlineCanClipCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsOutlineCmd.AddCommand(graphicsOutlineCanClipCmd)
@@ -23446,12 +25684,43 @@ func init() {
 	graphicsOutlineSetRoundRect5_1Cmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	graphicsOutlineSetRoundRect5_1Cmd.Flags().Float32("arg4", 0, "arg4 (float32)")
 	graphicsOutlineCmd.AddCommand(graphicsOutlineSetRoundRect5_1Cmd)
+	graphicsOutlineToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsOutlineCmd.AddCommand(graphicsOutlineToStringCmd)
 	graphicsCmd.AddCommand(graphicsOutlineCmd)
+	graphicsComposePathEffectNewComposePathEffectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsComposePathEffectNewComposePathEffectCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	graphicsComposePathEffectCmd.AddCommand(graphicsComposePathEffectNewComposePathEffectCmd)
+	graphicsComposePathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsComposePathEffectCmd.AddCommand(graphicsComposePathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsComposePathEffectCmd)
+	graphicsSweepGradientNewSweepGradientCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsSweepGradientNewSweepGradientCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsSweepGradientNewSweepGradientCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
+	graphicsSweepGradientNewSweepGradientCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
+	graphicsSweepGradientCmd.AddCommand(graphicsSweepGradientNewSweepGradientCmd)
+	graphicsSweepGradientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsSweepGradientCmd.AddCommand(graphicsSweepGradientToStringCmd)
+	graphicsCmd.AddCommand(graphicsSweepGradientCmd)
+	graphicsDashPathEffectNewDashPathEffectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsDashPathEffectNewDashPathEffectCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsDashPathEffectCmd.AddCommand(graphicsDashPathEffectNewDashPathEffectCmd)
+	graphicsDashPathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsDashPathEffectCmd.AddCommand(graphicsDashPathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsDashPathEffectCmd)
+	graphicsBlurMaskFilterNewBlurMaskFilterCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsBlurMaskFilterNewBlurMaskFilterCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	graphicsBlurMaskFilterCmd.AddCommand(graphicsBlurMaskFilterNewBlurMaskFilterCmd)
+	graphicsBlurMaskFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsBlurMaskFilterCmd.AddCommand(graphicsBlurMaskFilterToStringCmd)
+	graphicsCmd.AddCommand(graphicsBlurMaskFilterCmd)
+	graphicsBlurMaskFilterBlurCmd.AddCommand(graphicsBlurMaskFilterBlurToStringCmd)
 	graphicsBlurMaskFilterBlurCmd.AddCommand(graphicsBlurMaskFilterBlurValuesCmd)
 	graphicsBlurMaskFilterBlurValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsBlurMaskFilterBlurCmd.AddCommand(graphicsBlurMaskFilterBlurValueOfCmd)
 	graphicsCmd.AddCommand(graphicsBlurMaskFilterBlurCmd)
 	graphicsPixelFormatCmd.AddCommand(graphicsPixelFormatNewPixelFormatCmd)
+	graphicsPixelFormatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPixelFormatCmd.AddCommand(graphicsPixelFormatToStringCmd)
 	graphicsPixelFormatFormatHasAlphaCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsPixelFormatFormatHasAlphaCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsPixelFormatCmd.AddCommand(graphicsPixelFormatFormatHasAlphaCmd)
@@ -23461,6 +25730,8 @@ func init() {
 	graphicsPixelFormatCmd.AddCommand(graphicsPixelFormatGetPixelFormatInfoCmd)
 	graphicsCmd.AddCommand(graphicsPixelFormatCmd)
 	graphicsBitmapFactoryCmd.AddCommand(graphicsBitmapFactoryNewBitmapFactoryCmd)
+	graphicsBitmapFactoryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsBitmapFactoryCmd.AddCommand(graphicsBitmapFactoryToStringCmd)
 	graphicsBitmapFactoryDecodeByteArray3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsBitmapFactoryDecodeByteArray3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsBitmapFactoryDecodeByteArray3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -23513,7 +25784,17 @@ func init() {
 	graphicsBitmapFactoryCmd.AddCommand(graphicsBitmapFactoryDecodeStream3_1Cmd)
 	graphicsCmd.AddCommand(graphicsBitmapFactoryCmd)
 	graphicsBitmapFactoryOptionsCmd.AddCommand(graphicsBitmapFactoryOptionsRequestCancelDecodeCmd)
+	graphicsBitmapFactoryOptionsCmd.AddCommand(graphicsBitmapFactoryOptionsToStringCmd)
 	graphicsCmd.AddCommand(graphicsBitmapFactoryOptionsCmd)
+	graphicsPathDashPathEffectNewPathDashPathEffectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsPathDashPathEffectNewPathDashPathEffectCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsPathDashPathEffectNewPathDashPathEffectCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
+	graphicsPathDashPathEffectNewPathDashPathEffectCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
+	graphicsPathDashPathEffectCmd.AddCommand(graphicsPathDashPathEffectNewPathDashPathEffectCmd)
+	graphicsPathDashPathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsPathDashPathEffectCmd.AddCommand(graphicsPathDashPathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsPathDashPathEffectCmd)
+	graphicsPathDashPathEffectStyleCmd.AddCommand(graphicsPathDashPathEffectStyleToStringCmd)
 	graphicsPathDashPathEffectStyleCmd.AddCommand(graphicsPathDashPathEffectStyleValuesCmd)
 	graphicsPathDashPathEffectStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsPathDashPathEffectStyleCmd.AddCommand(graphicsPathDashPathEffectStyleValueOfCmd)
@@ -23554,6 +25835,8 @@ func init() {
 	graphicsNinePatchSetPaintCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsNinePatchSetPaintCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsNinePatchCmd.AddCommand(graphicsNinePatchSetPaintCmd)
+	graphicsNinePatchToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsNinePatchCmd.AddCommand(graphicsNinePatchToStringCmd)
 	graphicsNinePatchIsNinePatchChunkCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsNinePatchIsNinePatchChunkCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsNinePatchCmd.AddCommand(graphicsNinePatchIsNinePatchChunkCmd)
@@ -23563,7 +25846,15 @@ func init() {
 	graphicsRegionIteratorNextCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsRegionIteratorNextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsRegionIteratorCmd.AddCommand(graphicsRegionIteratorNextCmd)
+	graphicsRegionIteratorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRegionIteratorCmd.AddCommand(graphicsRegionIteratorToStringCmd)
 	graphicsCmd.AddCommand(graphicsRegionIteratorCmd)
+	graphicsDiscretePathEffectNewDiscretePathEffectCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	graphicsDiscretePathEffectNewDiscretePathEffectCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
+	graphicsDiscretePathEffectCmd.AddCommand(graphicsDiscretePathEffectNewDiscretePathEffectCmd)
+	graphicsDiscretePathEffectToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsDiscretePathEffectCmd.AddCommand(graphicsDiscretePathEffectToStringCmd)
+	graphicsCmd.AddCommand(graphicsDiscretePathEffectCmd)
 	graphicsRenderNodeNewRenderNodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsRenderNodeCmd.AddCommand(graphicsRenderNodeNewRenderNodeCmd)
 	graphicsRenderNodeBeginRecording0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -23739,6 +26030,8 @@ func init() {
 	graphicsRenderNodeSetUseCompositingLayerCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	graphicsRenderNodeSetUseCompositingLayerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsRenderNodeCmd.AddCommand(graphicsRenderNodeSetUseCompositingLayerCmd)
+	graphicsRenderNodeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsRenderNodeCmd.AddCommand(graphicsRenderNodeToStringCmd)
 	graphicsCmd.AddCommand(graphicsRenderNodeCmd)
 	graphicsBitmapShaderNewBitmapShaderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsBitmapShaderNewBitmapShaderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -23757,6 +26050,8 @@ func init() {
 	graphicsBitmapShaderSetOverrideGainmapCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsBitmapShaderSetOverrideGainmapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsBitmapShaderCmd.AddCommand(graphicsBitmapShaderSetOverrideGainmapCmd)
+	graphicsBitmapShaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsBitmapShaderCmd.AddCommand(graphicsBitmapShaderToStringCmd)
 	graphicsCmd.AddCommand(graphicsBitmapShaderCmd)
 	graphicsShaderCmd.AddCommand(graphicsShaderNewShaderCmd)
 	graphicsShaderGetLocalMatrixCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -23765,7 +26060,10 @@ func init() {
 	graphicsShaderSetLocalMatrixCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsShaderSetLocalMatrixCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	graphicsShaderCmd.AddCommand(graphicsShaderSetLocalMatrixCmd)
+	graphicsShaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsShaderCmd.AddCommand(graphicsShaderToStringCmd)
 	graphicsCmd.AddCommand(graphicsShaderCmd)
+	graphicsShaderTileModeCmd.AddCommand(graphicsShaderTileModeToStringCmd)
 	graphicsShaderTileModeCmd.AddCommand(graphicsShaderTileModeValuesCmd)
 	graphicsShaderTileModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsShaderTileModeCmd.AddCommand(graphicsShaderTileModeValueOfCmd)
@@ -23844,6 +26142,8 @@ func init() {
 	graphicsBlendModeColorFilterCmd.AddCommand(graphicsBlendModeColorFilterGetModeCmd)
 	graphicsBlendModeColorFilterHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	graphicsBlendModeColorFilterCmd.AddCommand(graphicsBlendModeColorFilterHashCodeCmd)
+	graphicsBlendModeColorFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsBlendModeColorFilterCmd.AddCommand(graphicsBlendModeColorFilterToStringCmd)
 	graphicsCmd.AddCommand(graphicsBlendModeColorFilterCmd)
 	graphicsInterpolatorNewInterpolatorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsInterpolatorCmd.AddCommand(graphicsInterpolatorNewInterpolatorCmd)
@@ -23880,10 +26180,20 @@ func init() {
 	graphicsInterpolatorTimeToValues2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	graphicsInterpolatorTimeToValues2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	graphicsInterpolatorCmd.AddCommand(graphicsInterpolatorTimeToValues2_1Cmd)
+	graphicsInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsInterpolatorCmd.AddCommand(graphicsInterpolatorToStringCmd)
 	graphicsCmd.AddCommand(graphicsInterpolatorCmd)
+	graphicsInterpolatorResultCmd.AddCommand(graphicsInterpolatorResultToStringCmd)
 	graphicsInterpolatorResultCmd.AddCommand(graphicsInterpolatorResultValuesCmd)
 	graphicsInterpolatorResultValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	graphicsInterpolatorResultCmd.AddCommand(graphicsInterpolatorResultValueOfCmd)
 	graphicsCmd.AddCommand(graphicsInterpolatorResultCmd)
+	graphicsComposeShaderNewComposeShaderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	graphicsComposeShaderNewComposeShaderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	graphicsComposeShaderNewComposeShaderCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
+	graphicsComposeShaderCmd.AddCommand(graphicsComposeShaderNewComposeShaderCmd)
+	graphicsComposeShaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	graphicsComposeShaderCmd.AddCommand(graphicsComposeShaderToStringCmd)
+	graphicsCmd.AddCommand(graphicsComposeShaderCmd)
 	rootCmd.AddCommand(graphicsCmd)
 }

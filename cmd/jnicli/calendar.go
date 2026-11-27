@@ -17,6 +17,22 @@ var calendarContractCmd = &cobra.Command{
 	Short: "ContractService operations",
 }
 
+var calendarContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractStartViewCalendarEventInManagedProfileCmd = &cobra.Command{
 	Use:   "start-view-calendar-event-in-managed-profile",
 	Short: "StartViewCalendarEventInManagedProfile RPC",
@@ -56,6 +72,22 @@ var calendarContractAttendeesCmd = &cobra.Command{
 	Short: "ContractAttendeesService operations",
 }
 
+var calendarContractAttendeesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractAttendeesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractAttendeesQueryCmd = &cobra.Command{
 	Use:   "query",
 	Short: "Query RPC",
@@ -81,9 +113,151 @@ var calendarContractAttendeesQueryCmd = &cobra.Command{
 	},
 }
 
+var calendarContractAttendeesColumnsCmd = &cobra.Command{
+	Use:   "contract-attendees-columns",
+	Short: "ContractAttendeesColumnsService operations",
+}
+
+var calendarContractAttendeesColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractAttendeesColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarAlertsCmd = &cobra.Command{
+	Use:   "contract-calendar-alerts",
+	Short: "ContractCalendarAlertsService operations",
+}
+
+var calendarContractCalendarAlertsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarAlertsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarAlertsColumnsCmd = &cobra.Command{
+	Use:   "contract-calendar-alerts-columns",
+	Short: "ContractCalendarAlertsColumnsService operations",
+}
+
+var calendarContractCalendarAlertsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarAlertsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarCacheCmd = &cobra.Command{
+	Use:   "contract-calendar-cache",
+	Short: "ContractCalendarCacheService operations",
+}
+
+var calendarContractCalendarCacheToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarCacheServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarCacheColumnsCmd = &cobra.Command{
+	Use:   "contract-calendar-cache-columns",
+	Short: "ContractCalendarCacheColumnsService operations",
+}
+
+var calendarContractCalendarCacheColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarCacheColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarColumnsCmd = &cobra.Command{
+	Use:   "contract-calendar-columns",
+	Short: "ContractCalendarColumnsService operations",
+}
+
+var calendarContractCalendarColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractCalendarEntityCmd = &cobra.Command{
 	Use:   "contract-calendar-entity",
 	Short: "ContractCalendarEntityService operations",
+}
+
+var calendarContractCalendarEntityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarEntityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var calendarContractCalendarEntityNewEntityIteratorCmd = &cobra.Command{
@@ -105,9 +279,109 @@ var calendarContractCalendarEntityNewEntityIteratorCmd = &cobra.Command{
 	},
 }
 
+var calendarContractCalendarSyncColumnsCmd = &cobra.Command{
+	Use:   "contract-calendar-sync-columns",
+	Short: "ContractCalendarSyncColumnsService operations",
+}
+
+var calendarContractCalendarSyncColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarSyncColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractCalendarsCmd = &cobra.Command{
+	Use:   "contract-calendars",
+	Short: "ContractCalendarsService operations",
+}
+
+var calendarContractCalendarsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCalendarsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractColorsCmd = &cobra.Command{
+	Use:   "contract-colors",
+	Short: "ContractColorsService operations",
+}
+
+var calendarContractColorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractColorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractColorsColumnsCmd = &cobra.Command{
+	Use:   "contract-colors-columns",
+	Short: "ContractColorsColumnsService operations",
+}
+
+var calendarContractColorsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractColorsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractEventDaysCmd = &cobra.Command{
 	Use:   "contract-event-days",
 	Short: "ContractEventDaysService operations",
+}
+
+var calendarContractEventDaysToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractEventDaysServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var calendarContractEventDaysQueryCmd = &cobra.Command{
@@ -138,9 +412,88 @@ var calendarContractEventDaysQueryCmd = &cobra.Command{
 	},
 }
 
+var calendarContractEventDaysColumnsCmd = &cobra.Command{
+	Use:   "contract-event-days-columns",
+	Short: "ContractEventDaysColumnsService operations",
+}
+
+var calendarContractEventDaysColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractEventDaysColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractEventsCmd = &cobra.Command{
+	Use:   "contract-events",
+	Short: "ContractEventsService operations",
+}
+
+var calendarContractEventsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractEventsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractEventsColumnsCmd = &cobra.Command{
+	Use:   "contract-events-columns",
+	Short: "ContractEventsColumnsService operations",
+}
+
+var calendarContractEventsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractEventsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractEventsEntityCmd = &cobra.Command{
 	Use:   "contract-events-entity",
 	Short: "ContractEventsEntityService operations",
+}
+
+var calendarContractEventsEntityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractEventsEntityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var calendarContractEventsEntityNewEntityIterator2Cmd = &cobra.Command{
@@ -187,9 +540,67 @@ var calendarContractEventsEntityNewEntityIterator2_1Cmd = &cobra.Command{
 	},
 }
 
+var calendarContractExtendedPropertiesCmd = &cobra.Command{
+	Use:   "contract-extended-properties",
+	Short: "ContractExtendedPropertiesService operations",
+}
+
+var calendarContractExtendedPropertiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractExtendedPropertiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractExtendedPropertiesColumnsCmd = &cobra.Command{
+	Use:   "contract-extended-properties-columns",
+	Short: "ContractExtendedPropertiesColumnsService operations",
+}
+
+var calendarContractExtendedPropertiesColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractExtendedPropertiesColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractInstancesCmd = &cobra.Command{
 	Use:   "contract-instances",
 	Short: "ContractInstancesService operations",
+}
+
+var calendarContractInstancesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractInstancesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var calendarContractInstancesQuery4Cmd = &cobra.Command{
@@ -256,6 +667,22 @@ var calendarContractRemindersCmd = &cobra.Command{
 	Short: "ContractRemindersService operations",
 }
 
+var calendarContractRemindersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRemindersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var calendarContractRemindersQueryCmd = &cobra.Command{
 	Use:   "query",
 	Short: "Query RPC",
@@ -281,7 +708,71 @@ var calendarContractRemindersQueryCmd = &cobra.Command{
 	},
 }
 
+var calendarContractRemindersColumnsCmd = &cobra.Command{
+	Use:   "contract-reminders-columns",
+	Short: "ContractRemindersColumnsService operations",
+}
+
+var calendarContractRemindersColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRemindersColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractSyncColumnsCmd = &cobra.Command{
+	Use:   "contract-sync-columns",
+	Short: "ContractSyncColumnsService operations",
+}
+
+var calendarContractSyncColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSyncColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var calendarContractSyncStateCmd = &cobra.Command{
+	Use:   "contract-sync-state",
+	Short: "ContractSyncStateService operations",
+}
+
+var calendarContractSyncStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSyncStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	calendarContractCmd.AddCommand(calendarContractToStringCmd)
 	calendarContractStartViewCalendarEventInManagedProfileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractStartViewCalendarEventInManagedProfileCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractStartViewCalendarEventInManagedProfileCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -290,20 +781,50 @@ func init() {
 	calendarContractStartViewCalendarEventInManagedProfileCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	calendarContractCmd.AddCommand(calendarContractStartViewCalendarEventInManagedProfileCmd)
 	calendarCmd.AddCommand(calendarContractCmd)
+	calendarContractAttendeesCmd.AddCommand(calendarContractAttendeesToStringCmd)
 	calendarContractAttendeesQueryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractAttendeesQueryCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractAttendeesQueryCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	calendarContractAttendeesCmd.AddCommand(calendarContractAttendeesQueryCmd)
 	calendarCmd.AddCommand(calendarContractAttendeesCmd)
+	calendarContractAttendeesColumnsCmd.AddCommand(calendarContractAttendeesColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractAttendeesColumnsCmd)
+	calendarContractCalendarAlertsCmd.AddCommand(calendarContractCalendarAlertsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarAlertsCmd)
+	calendarContractCalendarAlertsColumnsCmd.AddCommand(calendarContractCalendarAlertsColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarAlertsColumnsCmd)
+	calendarContractCalendarCacheCmd.AddCommand(calendarContractCalendarCacheToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarCacheCmd)
+	calendarContractCalendarCacheColumnsCmd.AddCommand(calendarContractCalendarCacheColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarCacheColumnsCmd)
+	calendarContractCalendarColumnsCmd.AddCommand(calendarContractCalendarColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarColumnsCmd)
+	calendarContractCalendarEntityCmd.AddCommand(calendarContractCalendarEntityToStringCmd)
 	calendarContractCalendarEntityNewEntityIteratorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractCalendarEntityCmd.AddCommand(calendarContractCalendarEntityNewEntityIteratorCmd)
 	calendarCmd.AddCommand(calendarContractCalendarEntityCmd)
+	calendarContractCalendarSyncColumnsCmd.AddCommand(calendarContractCalendarSyncColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarSyncColumnsCmd)
+	calendarContractCalendarsCmd.AddCommand(calendarContractCalendarsToStringCmd)
+	calendarCmd.AddCommand(calendarContractCalendarsCmd)
+	calendarContractColorsCmd.AddCommand(calendarContractColorsToStringCmd)
+	calendarCmd.AddCommand(calendarContractColorsCmd)
+	calendarContractColorsColumnsCmd.AddCommand(calendarContractColorsColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractColorsColumnsCmd)
+	calendarContractEventDaysCmd.AddCommand(calendarContractEventDaysToStringCmd)
 	calendarContractEventDaysQueryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractEventDaysQueryCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	calendarContractEventDaysQueryCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	calendarContractEventDaysQueryCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	calendarContractEventDaysCmd.AddCommand(calendarContractEventDaysQueryCmd)
 	calendarCmd.AddCommand(calendarContractEventDaysCmd)
+	calendarContractEventDaysColumnsCmd.AddCommand(calendarContractEventDaysColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractEventDaysColumnsCmd)
+	calendarContractEventsCmd.AddCommand(calendarContractEventsToStringCmd)
+	calendarCmd.AddCommand(calendarContractEventsCmd)
+	calendarContractEventsColumnsCmd.AddCommand(calendarContractEventsColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractEventsColumnsCmd)
+	calendarContractEventsEntityCmd.AddCommand(calendarContractEventsEntityToStringCmd)
 	calendarContractEventsEntityNewEntityIterator2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractEventsEntityNewEntityIterator2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractEventsEntityCmd.AddCommand(calendarContractEventsEntityNewEntityIterator2Cmd)
@@ -311,6 +832,11 @@ func init() {
 	calendarContractEventsEntityNewEntityIterator2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractEventsEntityCmd.AddCommand(calendarContractEventsEntityNewEntityIterator2_1Cmd)
 	calendarCmd.AddCommand(calendarContractEventsEntityCmd)
+	calendarContractExtendedPropertiesCmd.AddCommand(calendarContractExtendedPropertiesToStringCmd)
+	calendarCmd.AddCommand(calendarContractExtendedPropertiesCmd)
+	calendarContractExtendedPropertiesColumnsCmd.AddCommand(calendarContractExtendedPropertiesColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractExtendedPropertiesColumnsCmd)
+	calendarContractInstancesCmd.AddCommand(calendarContractInstancesToStringCmd)
 	calendarContractInstancesQuery4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractInstancesQuery4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractInstancesQuery4Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -323,10 +849,17 @@ func init() {
 	calendarContractInstancesQuery5_1Cmd.Flags().String("arg4", "", "arg4 (string)")
 	calendarContractInstancesCmd.AddCommand(calendarContractInstancesQuery5_1Cmd)
 	calendarCmd.AddCommand(calendarContractInstancesCmd)
+	calendarContractRemindersCmd.AddCommand(calendarContractRemindersToStringCmd)
 	calendarContractRemindersQueryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	calendarContractRemindersQueryCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	calendarContractRemindersQueryCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	calendarContractRemindersCmd.AddCommand(calendarContractRemindersQueryCmd)
 	calendarCmd.AddCommand(calendarContractRemindersCmd)
+	calendarContractRemindersColumnsCmd.AddCommand(calendarContractRemindersColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractRemindersColumnsCmd)
+	calendarContractSyncColumnsCmd.AddCommand(calendarContractSyncColumnsToStringCmd)
+	calendarCmd.AddCommand(calendarContractSyncColumnsCmd)
+	calendarContractSyncStateCmd.AddCommand(calendarContractSyncStateToStringCmd)
+	calendarCmd.AddCommand(calendarContractSyncStateCmd)
 	rootCmd.AddCommand(calendarCmd)
 }

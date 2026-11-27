@@ -49,6 +49,43 @@ var connectReadRecordsResponseGetRecordsCmd = &cobra.Command{
 	},
 }
 
+var connectReadRecordsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectHealthPermissionsCmd = &cobra.Command{
+	Use:   "health-permissions",
+	Short: "HealthPermissionsService operations",
+}
+
+var connectHealthPermissionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthPermissionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectLocalTimeRangeFilterCmd = &cobra.Command{
 	Use:   "local-time-range-filter",
 	Short: "LocalTimeRangeFilterService operations",
@@ -137,6 +174,22 @@ var connectLocalTimeRangeFilterIsBoundedCmd = &cobra.Command{
 	},
 }
 
+var connectLocalTimeRangeFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalTimeRangeFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectLocalTimeRangeFilterBuilderCmd = &cobra.Command{
 	Use:   "local-time-range-filter-builder",
 	Short: "LocalTimeRangeFilterBuilderService operations",
@@ -189,6 +242,22 @@ var connectLocalTimeRangeFilterBuilderSetStartTimeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStartTime(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectLocalTimeRangeFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalTimeRangeFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -350,7 +419,7 @@ var connectMedicalResourceIdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMedicalResourceIdServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.MedicalResourceIdToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -475,7 +544,7 @@ var connectReadMedicalResourcesPageRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewReadMedicalResourcesPageRequestServiceClient(grpcConn)
-		req := &pb.ReadMedicalResourcesPageRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -543,6 +612,43 @@ var connectReadMedicalResourcesPageRequestBuilderSetPageTokenCmd = &cobra.Comman
 	},
 }
 
+var connectReadMedicalResourcesPageRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadMedicalResourcesPageRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectTimeRangeFilterCmd = &cobra.Command{
+	Use:   "time-range-filter",
+	Short: "TimeRangeFilterService operations",
+}
+
+var connectTimeRangeFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeRangeFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectReadRecordsRequestCmd = &cobra.Command{
 	Use:   "read-records-request",
 	Short: "ReadRecordsRequestService operations",
@@ -557,6 +663,22 @@ var connectReadRecordsRequestGetRecordTypeCmd = &cobra.Command{
 		client := pb.NewReadRecordsRequestServiceClient(grpcConn)
 		req := &pb.GetRecordTypeRequest{}
 		resp, err := client.GetRecordType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectReadRecordsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -642,6 +764,22 @@ var connectReadRecordsRequestUsingFiltersIsAscendingCmd = &cobra.Command{
 		client := pb.NewReadRecordsRequestUsingFiltersServiceClient(grpcConn)
 		req := &pb.IsAscendingRequest{}
 		resp, err := client.IsAscending(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectReadRecordsRequestUsingFiltersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsRequestUsingFiltersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -765,6 +903,22 @@ var connectReadRecordsRequestUsingFiltersBuilderSetTimeRangeFilterCmd = &cobra.C
 	},
 }
 
+var connectReadRecordsRequestUsingFiltersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsRequestUsingFiltersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectAggregateRecordsGroupedByDurationResponseCmd = &cobra.Command{
 	Use:   "aggregate-records-grouped-by-duration-response",
 	Short: "AggregateRecordsGroupedByDurationResponseService operations",
@@ -802,6 +956,43 @@ var connectAggregateRecordsGroupedByDurationResponseGetStartTimeCmd = &cobra.Com
 	},
 }
 
+var connectAggregateRecordsGroupedByDurationResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregateRecordsGroupedByDurationResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectAggregateRecordsResponseCmd = &cobra.Command{
+	Use:   "aggregate-records-response",
+	Short: "AggregateRecordsResponseService operations",
+}
+
+var connectAggregateRecordsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregateRecordsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectHealthConnectExceptionCmd = &cobra.Command{
 	Use:   "health-connect-exception",
 	Short: "HealthConnectExceptionService operations",
@@ -816,6 +1007,22 @@ var connectHealthConnectExceptionGetErrorCodeCmd = &cobra.Command{
 		client := pb.NewHealthConnectExceptionServiceClient(grpcConn)
 		req := &pb.GetErrorCodeRequest{}
 		resp, err := client.GetErrorCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectHealthConnectExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthConnectExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -918,7 +1125,7 @@ var connectDeleteMedicalResourcesRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDeleteMedicalResourcesRequestServiceClient(grpcConn)
-		req := &pb.DeleteMedicalResourcesRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1040,6 +1247,22 @@ var connectDeleteMedicalResourcesRequestBuilderClearMedicalResourceTypesCmd = &c
 	},
 }
 
+var connectDeleteMedicalResourcesRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeleteMedicalResourcesRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectCreateMedicalDataSourceRequestCmd = &cobra.Command{
 	Use:   "create-medical-data-source-request",
 	Short: "CreateMedicalDataSourceRequestService operations",
@@ -1151,7 +1374,7 @@ var connectCreateMedicalDataSourceRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCreateMedicalDataSourceRequestServiceClient(grpcConn)
-		req := &pb.CreateMedicalDataSourceRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1260,6 +1483,22 @@ var connectCreateMedicalDataSourceRequestBuilderSetFhirVersionCmd = &cobra.Comma
 	},
 }
 
+var connectCreateMedicalDataSourceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCreateMedicalDataSourceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectAggregateRecordsGroupedByPeriodResponseCmd = &cobra.Command{
 	Use:   "aggregate-records-grouped-by-period-response",
 	Short: "AggregateRecordsGroupedByPeriodResponseService operations",
@@ -1297,6 +1536,22 @@ var connectAggregateRecordsGroupedByPeriodResponseGetStartTimeCmd = &cobra.Comma
 	},
 }
 
+var connectAggregateRecordsGroupedByPeriodResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregateRecordsGroupedByPeriodResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectInsertRecordsResponseCmd = &cobra.Command{
 	Use:   "insert-records-response",
 	Short: "InsertRecordsResponseService operations",
@@ -1311,6 +1566,22 @@ var connectInsertRecordsResponseGetRecordsCmd = &cobra.Command{
 		client := pb.NewInsertRecordsResponseServiceClient(grpcConn)
 		req := &pb.GetRecordsRequest{}
 		resp, err := client.GetRecords(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectInsertRecordsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsertRecordsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1397,7 +1668,7 @@ var connectGetMedicalDataSourcesRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewGetMedicalDataSourcesRequestServiceClient(grpcConn)
-		req := &pb.GetMedicalDataSourcesRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1477,6 +1748,22 @@ var connectGetMedicalDataSourcesRequestBuilderClearPackageNamesCmd = &cobra.Comm
 		client := pb.NewGetMedicalDataSourcesRequestBuilderServiceClient(grpcConn)
 		req := &pb.ClearPackageNamesRequest{}
 		resp, err := client.ClearPackageNames(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectGetMedicalDataSourcesRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetMedicalDataSourcesRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1595,7 +1882,7 @@ var connectUpsertMedicalResourceRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUpsertMedicalResourceRequestServiceClient(grpcConn)
-		req := &pb.UpsertMedicalResourceRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1704,6 +1991,22 @@ var connectUpsertMedicalResourceRequestBuilderSetFhirVersionCmd = &cobra.Command
 	},
 }
 
+var connectUpsertMedicalResourceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpsertMedicalResourceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectAggregateRecordsRequestCmd = &cobra.Command{
 	Use:   "aggregate-records-request",
 	Short: "AggregateRecordsRequestService operations",
@@ -1757,6 +2060,22 @@ var connectAggregateRecordsRequestGetTimeRangeFilterCmd = &cobra.Command{
 	},
 }
 
+var connectAggregateRecordsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregateRecordsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectAggregateRecordsRequestBuilderCmd = &cobra.Command{
 	Use:   "aggregate-records-request-builder",
 	Short: "AggregateRecordsRequestBuilderService operations",
@@ -1790,6 +2109,22 @@ var connectAggregateRecordsRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewAggregateRecordsRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectAggregateRecordsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregateRecordsRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1885,6 +2220,22 @@ var connectTimeInstantRangeFilterIsBoundedCmd = &cobra.Command{
 	},
 }
 
+var connectTimeInstantRangeFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeInstantRangeFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectTimeInstantRangeFilterBuilderCmd = &cobra.Command{
 	Use:   "time-instant-range-filter-builder",
 	Short: "TimeInstantRangeFilterBuilderService operations",
@@ -1944,6 +2295,43 @@ var connectTimeInstantRangeFilterBuilderSetStartTimeCmd = &cobra.Command{
 	},
 }
 
+var connectTimeInstantRangeFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeInstantRangeFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectHealthConnectManagerCmd = &cobra.Command{
+	Use:   "health-connect-manager",
+	Short: "HealthConnectManagerService operations",
+}
+
+var connectHealthConnectManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthConnectManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectReadMedicalResourcesRequestCmd = &cobra.Command{
 	Use:   "read-medical-resources-request",
 	Short: "ReadMedicalResourcesRequestService operations",
@@ -1958,6 +2346,22 @@ var connectReadMedicalResourcesRequestGetPageSizeCmd = &cobra.Command{
 		client := pb.NewReadMedicalResourcesRequestServiceClient(grpcConn)
 		req := &pb.GetPageSizeRequest{}
 		resp, err := client.GetPageSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectReadMedicalResourcesRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadMedicalResourcesRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2044,7 +2448,7 @@ var connectReadMedicalResourcesInitialRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewReadMedicalResourcesInitialRequestServiceClient(grpcConn)
-		req := &pb.ReadMedicalResourcesInitialRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2140,6 +2544,22 @@ var connectReadMedicalResourcesInitialRequestBuilderSetPageSizeCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.SetPageSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectReadMedicalResourcesInitialRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadMedicalResourcesInitialRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2301,7 +2721,7 @@ var connectReadMedicalResourcesResponseToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewReadMedicalResourcesResponseServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ReadMedicalResourcesResponseToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2352,6 +2772,22 @@ var connectReadRecordsRequestUsingIdsGetRecordIdFiltersCmd = &cobra.Command{
 		client := pb.NewReadRecordsRequestUsingIdsServiceClient(grpcConn)
 		req := &pb.GetRecordIdFiltersRequest{}
 		resp, err := client.GetRecordIdFilters(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var connectReadRecordsRequestUsingIdsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsRequestUsingIdsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2418,6 +2854,22 @@ var connectReadRecordsRequestUsingIdsBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var connectReadRecordsRequestUsingIdsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReadRecordsRequestUsingIdsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var connectRecordIdFilterCmd = &cobra.Command{
 	Use:   "record-id-filter",
 	Short: "RecordIdFilterService operations",
@@ -2455,22 +2907,43 @@ var connectRecordIdFilterGetIdCmd = &cobra.Command{
 	},
 }
 
+var connectRecordIdFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordIdFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	connectReadRecordsResponseCmd.AddCommand(connectReadRecordsResponseGetNextPageTokenCmd)
 	connectReadRecordsResponseCmd.AddCommand(connectReadRecordsResponseGetRecordsCmd)
+	connectReadRecordsResponseCmd.AddCommand(connectReadRecordsResponseToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsResponseCmd)
+	connectHealthPermissionsCmd.AddCommand(connectHealthPermissionsToStringCmd)
+	connectCmd.AddCommand(connectHealthPermissionsCmd)
 	connectLocalTimeRangeFilterEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterEqualsCmd)
 	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterGetEndTimeCmd)
 	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterGetStartTimeCmd)
 	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterHashCodeCmd)
 	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterIsBoundedCmd)
+	connectLocalTimeRangeFilterCmd.AddCommand(connectLocalTimeRangeFilterToStringCmd)
 	connectCmd.AddCommand(connectLocalTimeRangeFilterCmd)
 	connectLocalTimeRangeFilterBuilderCmd.AddCommand(connectLocalTimeRangeFilterBuilderBuildCmd)
 	connectLocalTimeRangeFilterBuilderSetEndTimeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectLocalTimeRangeFilterBuilderCmd.AddCommand(connectLocalTimeRangeFilterBuilderSetEndTimeCmd)
 	connectLocalTimeRangeFilterBuilderSetStartTimeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectLocalTimeRangeFilterBuilderCmd.AddCommand(connectLocalTimeRangeFilterBuilderSetStartTimeCmd)
+	connectLocalTimeRangeFilterBuilderCmd.AddCommand(connectLocalTimeRangeFilterBuilderToStringCmd)
 	connectCmd.AddCommand(connectLocalTimeRangeFilterBuilderCmd)
 	connectMedicalResourceIdNewMedicalResourceIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	connectMedicalResourceIdNewMedicalResourceIdCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2511,14 +2984,19 @@ func init() {
 	connectReadMedicalResourcesPageRequestBuilderCmd.AddCommand(connectReadMedicalResourcesPageRequestBuilderSetPageSizeCmd)
 	connectReadMedicalResourcesPageRequestBuilderSetPageTokenCmd.Flags().String("arg0", "", "arg0 (string)")
 	connectReadMedicalResourcesPageRequestBuilderCmd.AddCommand(connectReadMedicalResourcesPageRequestBuilderSetPageTokenCmd)
+	connectReadMedicalResourcesPageRequestBuilderCmd.AddCommand(connectReadMedicalResourcesPageRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectReadMedicalResourcesPageRequestBuilderCmd)
+	connectTimeRangeFilterCmd.AddCommand(connectTimeRangeFilterToStringCmd)
+	connectCmd.AddCommand(connectTimeRangeFilterCmd)
 	connectReadRecordsRequestCmd.AddCommand(connectReadRecordsRequestGetRecordTypeCmd)
+	connectReadRecordsRequestCmd.AddCommand(connectReadRecordsRequestToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsRequestCmd)
 	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersGetDataOriginsCmd)
 	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersGetPageSizeCmd)
 	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersGetPageTokenCmd)
 	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersGetTimeRangeFilterCmd)
 	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersIsAscendingCmd)
+	connectReadRecordsRequestUsingFiltersCmd.AddCommand(connectReadRecordsRequestUsingFiltersToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsRequestUsingFiltersCmd)
 	connectReadRecordsRequestUsingFiltersBuilderAddDataOriginsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectReadRecordsRequestUsingFiltersBuilderCmd.AddCommand(connectReadRecordsRequestUsingFiltersBuilderAddDataOriginsCmd)
@@ -2531,11 +3009,16 @@ func init() {
 	connectReadRecordsRequestUsingFiltersBuilderCmd.AddCommand(connectReadRecordsRequestUsingFiltersBuilderSetPageTokenCmd)
 	connectReadRecordsRequestUsingFiltersBuilderSetTimeRangeFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectReadRecordsRequestUsingFiltersBuilderCmd.AddCommand(connectReadRecordsRequestUsingFiltersBuilderSetTimeRangeFilterCmd)
+	connectReadRecordsRequestUsingFiltersBuilderCmd.AddCommand(connectReadRecordsRequestUsingFiltersBuilderToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsRequestUsingFiltersBuilderCmd)
 	connectAggregateRecordsGroupedByDurationResponseCmd.AddCommand(connectAggregateRecordsGroupedByDurationResponseGetEndTimeCmd)
 	connectAggregateRecordsGroupedByDurationResponseCmd.AddCommand(connectAggregateRecordsGroupedByDurationResponseGetStartTimeCmd)
+	connectAggregateRecordsGroupedByDurationResponseCmd.AddCommand(connectAggregateRecordsGroupedByDurationResponseToStringCmd)
 	connectCmd.AddCommand(connectAggregateRecordsGroupedByDurationResponseCmd)
+	connectAggregateRecordsResponseCmd.AddCommand(connectAggregateRecordsResponseToStringCmd)
+	connectCmd.AddCommand(connectAggregateRecordsResponseCmd)
 	connectHealthConnectExceptionCmd.AddCommand(connectHealthConnectExceptionGetErrorCodeCmd)
+	connectHealthConnectExceptionCmd.AddCommand(connectHealthConnectExceptionToStringCmd)
 	connectCmd.AddCommand(connectHealthConnectExceptionCmd)
 	connectDeleteMedicalResourcesRequestCmd.AddCommand(connectDeleteMedicalResourcesRequestDescribeContentsCmd)
 	connectDeleteMedicalResourcesRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2555,6 +3038,7 @@ func init() {
 	connectDeleteMedicalResourcesRequestBuilderCmd.AddCommand(connectDeleteMedicalResourcesRequestBuilderBuildCmd)
 	connectDeleteMedicalResourcesRequestBuilderCmd.AddCommand(connectDeleteMedicalResourcesRequestBuilderClearDataSourceIdsCmd)
 	connectDeleteMedicalResourcesRequestBuilderCmd.AddCommand(connectDeleteMedicalResourcesRequestBuilderClearMedicalResourceTypesCmd)
+	connectDeleteMedicalResourcesRequestBuilderCmd.AddCommand(connectDeleteMedicalResourcesRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectDeleteMedicalResourcesRequestBuilderCmd)
 	connectCreateMedicalDataSourceRequestCmd.AddCommand(connectCreateMedicalDataSourceRequestDescribeContentsCmd)
 	connectCreateMedicalDataSourceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2575,11 +3059,14 @@ func init() {
 	connectCreateMedicalDataSourceRequestBuilderCmd.AddCommand(connectCreateMedicalDataSourceRequestBuilderSetFhirBaseUriCmd)
 	connectCreateMedicalDataSourceRequestBuilderSetFhirVersionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectCreateMedicalDataSourceRequestBuilderCmd.AddCommand(connectCreateMedicalDataSourceRequestBuilderSetFhirVersionCmd)
+	connectCreateMedicalDataSourceRequestBuilderCmd.AddCommand(connectCreateMedicalDataSourceRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectCreateMedicalDataSourceRequestBuilderCmd)
 	connectAggregateRecordsGroupedByPeriodResponseCmd.AddCommand(connectAggregateRecordsGroupedByPeriodResponseGetEndTimeCmd)
 	connectAggregateRecordsGroupedByPeriodResponseCmd.AddCommand(connectAggregateRecordsGroupedByPeriodResponseGetStartTimeCmd)
+	connectAggregateRecordsGroupedByPeriodResponseCmd.AddCommand(connectAggregateRecordsGroupedByPeriodResponseToStringCmd)
 	connectCmd.AddCommand(connectAggregateRecordsGroupedByPeriodResponseCmd)
 	connectInsertRecordsResponseCmd.AddCommand(connectInsertRecordsResponseGetRecordsCmd)
+	connectInsertRecordsResponseCmd.AddCommand(connectInsertRecordsResponseToStringCmd)
 	connectCmd.AddCommand(connectInsertRecordsResponseCmd)
 	connectGetMedicalDataSourcesRequestCmd.AddCommand(connectGetMedicalDataSourcesRequestDescribeContentsCmd)
 	connectGetMedicalDataSourcesRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2595,6 +3082,7 @@ func init() {
 	connectGetMedicalDataSourcesRequestBuilderCmd.AddCommand(connectGetMedicalDataSourcesRequestBuilderAddPackageNameCmd)
 	connectGetMedicalDataSourcesRequestBuilderCmd.AddCommand(connectGetMedicalDataSourcesRequestBuilderBuildCmd)
 	connectGetMedicalDataSourcesRequestBuilderCmd.AddCommand(connectGetMedicalDataSourcesRequestBuilderClearPackageNamesCmd)
+	connectGetMedicalDataSourcesRequestBuilderCmd.AddCommand(connectGetMedicalDataSourcesRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectGetMedicalDataSourcesRequestBuilderCmd)
 	connectUpsertMedicalResourceRequestCmd.AddCommand(connectUpsertMedicalResourceRequestDescribeContentsCmd)
 	connectUpsertMedicalResourceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2615,14 +3103,17 @@ func init() {
 	connectUpsertMedicalResourceRequestBuilderCmd.AddCommand(connectUpsertMedicalResourceRequestBuilderSetDataSourceIdCmd)
 	connectUpsertMedicalResourceRequestBuilderSetFhirVersionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectUpsertMedicalResourceRequestBuilderCmd.AddCommand(connectUpsertMedicalResourceRequestBuilderSetFhirVersionCmd)
+	connectUpsertMedicalResourceRequestBuilderCmd.AddCommand(connectUpsertMedicalResourceRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectUpsertMedicalResourceRequestBuilderCmd)
 	connectAggregateRecordsRequestCmd.AddCommand(connectAggregateRecordsRequestGetAggregationTypesCmd)
 	connectAggregateRecordsRequestCmd.AddCommand(connectAggregateRecordsRequestGetDataOriginsFiltersCmd)
 	connectAggregateRecordsRequestCmd.AddCommand(connectAggregateRecordsRequestGetTimeRangeFilterCmd)
+	connectAggregateRecordsRequestCmd.AddCommand(connectAggregateRecordsRequestToStringCmd)
 	connectCmd.AddCommand(connectAggregateRecordsRequestCmd)
 	connectAggregateRecordsRequestBuilderAddDataOriginsFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectAggregateRecordsRequestBuilderCmd.AddCommand(connectAggregateRecordsRequestBuilderAddDataOriginsFilterCmd)
 	connectAggregateRecordsRequestBuilderCmd.AddCommand(connectAggregateRecordsRequestBuilderBuildCmd)
+	connectAggregateRecordsRequestBuilderCmd.AddCommand(connectAggregateRecordsRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectAggregateRecordsRequestBuilderCmd)
 	connectTimeInstantRangeFilterEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectTimeInstantRangeFilterCmd.AddCommand(connectTimeInstantRangeFilterEqualsCmd)
@@ -2630,14 +3121,19 @@ func init() {
 	connectTimeInstantRangeFilterCmd.AddCommand(connectTimeInstantRangeFilterGetStartTimeCmd)
 	connectTimeInstantRangeFilterCmd.AddCommand(connectTimeInstantRangeFilterHashCodeCmd)
 	connectTimeInstantRangeFilterCmd.AddCommand(connectTimeInstantRangeFilterIsBoundedCmd)
+	connectTimeInstantRangeFilterCmd.AddCommand(connectTimeInstantRangeFilterToStringCmd)
 	connectCmd.AddCommand(connectTimeInstantRangeFilterCmd)
 	connectTimeInstantRangeFilterBuilderCmd.AddCommand(connectTimeInstantRangeFilterBuilderBuildCmd)
 	connectTimeInstantRangeFilterBuilderSetEndTimeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectTimeInstantRangeFilterBuilderCmd.AddCommand(connectTimeInstantRangeFilterBuilderSetEndTimeCmd)
 	connectTimeInstantRangeFilterBuilderSetStartTimeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectTimeInstantRangeFilterBuilderCmd.AddCommand(connectTimeInstantRangeFilterBuilderSetStartTimeCmd)
+	connectTimeInstantRangeFilterBuilderCmd.AddCommand(connectTimeInstantRangeFilterBuilderToStringCmd)
 	connectCmd.AddCommand(connectTimeInstantRangeFilterBuilderCmd)
+	connectHealthConnectManagerCmd.AddCommand(connectHealthConnectManagerToStringCmd)
+	connectCmd.AddCommand(connectHealthConnectManagerCmd)
 	connectReadMedicalResourcesRequestCmd.AddCommand(connectReadMedicalResourcesRequestGetPageSizeCmd)
+	connectReadMedicalResourcesRequestCmd.AddCommand(connectReadMedicalResourcesRequestToStringCmd)
 	connectCmd.AddCommand(connectReadMedicalResourcesRequestCmd)
 	connectReadMedicalResourcesInitialRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectReadMedicalResourcesInitialRequestCmd.AddCommand(connectReadMedicalResourcesInitialRequestEqualsCmd)
@@ -2654,6 +3150,7 @@ func init() {
 	connectReadMedicalResourcesInitialRequestBuilderCmd.AddCommand(connectReadMedicalResourcesInitialRequestBuilderSetMedicalResourceTypeCmd)
 	connectReadMedicalResourcesInitialRequestBuilderSetPageSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	connectReadMedicalResourcesInitialRequestBuilderCmd.AddCommand(connectReadMedicalResourcesInitialRequestBuilderSetPageSizeCmd)
+	connectReadMedicalResourcesInitialRequestBuilderCmd.AddCommand(connectReadMedicalResourcesInitialRequestBuilderToStringCmd)
 	connectCmd.AddCommand(connectReadMedicalResourcesInitialRequestBuilderCmd)
 	connectReadMedicalResourcesResponseNewReadMedicalResourcesResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	connectReadMedicalResourcesResponseNewReadMedicalResourcesResponseCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2680,15 +3177,18 @@ func init() {
 	connectReadMedicalResourcesResponseCmd.AddCommand(connectReadMedicalResourcesResponseWriteToParcelCmd)
 	connectCmd.AddCommand(connectReadMedicalResourcesResponseCmd)
 	connectReadRecordsRequestUsingIdsCmd.AddCommand(connectReadRecordsRequestUsingIdsGetRecordIdFiltersCmd)
+	connectReadRecordsRequestUsingIdsCmd.AddCommand(connectReadRecordsRequestUsingIdsToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsRequestUsingIdsCmd)
 	connectReadRecordsRequestUsingIdsBuilderAddClientRecordIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	connectReadRecordsRequestUsingIdsBuilderCmd.AddCommand(connectReadRecordsRequestUsingIdsBuilderAddClientRecordIdCmd)
 	connectReadRecordsRequestUsingIdsBuilderAddIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	connectReadRecordsRequestUsingIdsBuilderCmd.AddCommand(connectReadRecordsRequestUsingIdsBuilderAddIdCmd)
 	connectReadRecordsRequestUsingIdsBuilderCmd.AddCommand(connectReadRecordsRequestUsingIdsBuilderBuildCmd)
+	connectReadRecordsRequestUsingIdsBuilderCmd.AddCommand(connectReadRecordsRequestUsingIdsBuilderToStringCmd)
 	connectCmd.AddCommand(connectReadRecordsRequestUsingIdsBuilderCmd)
 	connectRecordIdFilterCmd.AddCommand(connectRecordIdFilterGetClientRecordIdCmd)
 	connectRecordIdFilterCmd.AddCommand(connectRecordIdFilterGetIdCmd)
+	connectRecordIdFilterCmd.AddCommand(connectRecordIdFilterToStringCmd)
 	connectCmd.AddCommand(connectRecordIdFilterCmd)
 	rootCmd.AddCommand(connectCmd)
 }

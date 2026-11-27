@@ -55,6 +55,22 @@ var vrListenerServiceOnCurrentVrActivityChangedCmd = &cobra.Command{
 	},
 }
 
+var vrListenerServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vrListenerServiceIsVrModePackageEnabledCmd = &cobra.Command{
 	Use:   "is-vr-mode-package-enabled",
 	Short: "IsVrModePackageEnabled RPC",
@@ -82,6 +98,7 @@ func init() {
 	vrListenerServiceCmd.AddCommand(vrListenerServiceOnBindCmd)
 	vrListenerServiceOnCurrentVrActivityChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vrListenerServiceCmd.AddCommand(vrListenerServiceOnCurrentVrActivityChangedCmd)
+	vrListenerServiceCmd.AddCommand(vrListenerServiceToStringCmd)
 	vrListenerServiceIsVrModePackageEnabledCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vrListenerServiceIsVrModePackageEnabledCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	vrListenerServiceCmd.AddCommand(vrListenerServiceIsVrModePackageEnabledCmd)

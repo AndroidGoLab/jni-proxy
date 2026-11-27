@@ -55,6 +55,22 @@ var observerCallbackOnSchemaChangedCmd = &cobra.Command{
 	},
 }
 
+var observerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var observerDocumentChangeInfoCmd = &cobra.Command{
 	Use:   "document-change-info",
 	Short: "DocumentChangeInfoService operations",
@@ -234,7 +250,7 @@ var observerDocumentChangeInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDocumentChangeInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DocumentChangeInfoToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -381,7 +397,7 @@ var observerSchemaChangeInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSchemaChangeInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SchemaChangeInfoToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -452,6 +468,22 @@ var observerSpecWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var observerSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var observerSpecBuilderCmd = &cobra.Command{
 	Use:   "spec-builder",
 	Short: "SpecBuilderService operations",
@@ -492,11 +524,28 @@ var observerSpecBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var observerSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	observerCallbackOnDocumentChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	observerCallbackCmd.AddCommand(observerCallbackOnDocumentChangedCmd)
 	observerCallbackOnSchemaChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	observerCallbackCmd.AddCommand(observerCallbackOnSchemaChangedCmd)
+	observerCallbackCmd.AddCommand(observerCallbackToStringCmd)
 	observerCmd.AddCommand(observerCallbackCmd)
 	observerDocumentChangeInfoNewDocumentChangeInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	observerDocumentChangeInfoNewDocumentChangeInfoCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -545,10 +594,12 @@ func init() {
 	observerSpecWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	observerSpecWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	observerSpecCmd.AddCommand(observerSpecWriteToParcelCmd)
+	observerSpecCmd.AddCommand(observerSpecToStringCmd)
 	observerCmd.AddCommand(observerSpecCmd)
 	observerSpecBuilderAddFilterSchemasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	observerSpecBuilderCmd.AddCommand(observerSpecBuilderAddFilterSchemasCmd)
 	observerSpecBuilderCmd.AddCommand(observerSpecBuilderBuildCmd)
+	observerSpecBuilderCmd.AddCommand(observerSpecBuilderToStringCmd)
 	observerCmd.AddCommand(observerSpecBuilderCmd)
 	rootCmd.AddCommand(observerCmd)
 }

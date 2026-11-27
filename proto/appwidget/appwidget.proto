@@ -78,6 +78,14 @@ message OnUpdateRequest {
 message OnUpdateResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewAppWidgetHostViewRequest {
   int64 arg0 = 1;
 }
@@ -483,6 +491,9 @@ message UpdateAppWidgetProviderInfoRequest {
 message UpdateAppWidgetProviderInfoResponse {
 }
 
+message AppWidgetManagerToStringRequest {
+}
+
 message GetInstanceRequest {
   int64 arg0 = 1;
 }
@@ -568,14 +579,6 @@ message LoadPreviewImageResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -602,6 +605,7 @@ service AppWidgetProviderService {
   rpc OnReceive (OnReceiveRequest) returns (OnReceiveResponse);
   rpc OnRestored (OnRestoredRequest) returns (OnRestoredResponse);
   rpc OnUpdate (OnUpdateRequest) returns (OnUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppWidgetHostViewService {
@@ -619,6 +623,7 @@ service AppWidgetHostViewService {
   rpc UpdateAppWidgetOptions (UpdateAppWidgetOptionsRequest) returns (UpdateAppWidgetOptionsResponse);
   rpc UpdateAppWidgetSize (UpdateAppWidgetSizeRequest) returns (UpdateAppWidgetSizeResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultPaddingForWidget (GetDefaultPaddingForWidgetRequest) returns (GetDefaultPaddingForWidgetResponse);
 }
 
@@ -633,6 +638,7 @@ service AppWidgetHostService {
   rpc StartAppWidgetConfigureActivityForResult (StartAppWidgetConfigureActivityForResultRequest) returns (StartAppWidgetConfigureActivityForResultResponse);
   rpc StartListening (StartListeningRequest) returns (StartListeningResponse);
   rpc StopListening (StopListeningRequest) returns (StopListeningResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc DeleteAllHosts (DeleteAllHostsRequest) returns (DeleteAllHostsResponse);
 }
 
@@ -660,6 +666,7 @@ service AppWidgetManagerService {
   rpc UpdateAppWidget2_2 (UpdateAppWidget2_2Request) returns (UpdateAppWidget2_2Response);
   rpc UpdateAppWidgetOptions (AppWidgetManagerUpdateAppWidgetOptionsRequest) returns (UpdateAppWidgetOptionsResponse);
   rpc UpdateAppWidgetProviderInfo (UpdateAppWidgetProviderInfoRequest) returns (UpdateAppWidgetProviderInfoResponse);
+  rpc ToString (AppWidgetManagerToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 

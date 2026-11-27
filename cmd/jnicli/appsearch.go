@@ -12,6 +12,27 @@ var appsearchCmd = &cobra.Command{
 	Short: "appsearch service operations",
 }
 
+var appsearchAppSearchManagerCmd = &cobra.Command{
+	Use:   "app-search-manager",
+	Short: "AppSearchManagerService operations",
+}
+
+var appsearchAppSearchManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchManagerSearchContextCmd = &cobra.Command{
 	Use:   "app-search-manager-search-context",
 	Short: "AppSearchManagerSearchContextService operations",
@@ -26,6 +47,22 @@ var appsearchAppSearchManagerSearchContextGetDatabaseNameCmd = &cobra.Command{
 		client := pb.NewAppSearchManagerSearchContextServiceClient(grpcConn)
 		req := &pb.GetDatabaseNameRequest{}
 		resp, err := client.GetDatabaseName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchManagerSearchContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchManagerSearchContextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -101,6 +138,25 @@ var appsearchCommitBlobResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchCommitBlobResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCommitBlobResponseServiceClient(grpcConn)
+		req := &pb.CommitBlobResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchRemoveBlobResponseCmd = &cobra.Command{
 	Use:   "remove-blob-response",
 	Short: "RemoveBlobResponseService operations",
@@ -162,6 +218,25 @@ var appsearchRemoveBlobResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchRemoveBlobResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveBlobResponseServiceClient(grpcConn)
+		req := &pb.RemoveBlobResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -263,6 +338,22 @@ var appsearchSearchSuggestionResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSearchSuggestionResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSuggestionResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSearchSuggestionResultBuilderCmd = &cobra.Command{
 	Use:   "search-suggestion-result-builder",
 	Short: "SearchSuggestionResultBuilderService operations",
@@ -296,6 +387,22 @@ var appsearchSearchSuggestionResultBuilderSetSuggestedResultCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.SetSuggestedResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSearchSuggestionResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSuggestionResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -458,6 +565,22 @@ var appsearchSearchResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSearchResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSearchResultBuilderCmd = &cobra.Command{
 	Use:   "search-result-builder",
 	Short: "SearchResultBuilderService operations",
@@ -567,6 +690,22 @@ var appsearchSearchResultBuilderSetRankingSignalCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRankingSignal(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSearchResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -761,6 +900,22 @@ var appsearchSearchResultMatchInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSearchResultMatchInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchResultMatchInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSearchResultMatchRangeCmd = &cobra.Command{
 	Use:   "search-result-match-range",
 	Short: "SearchResultMatchRangeService operations",
@@ -886,6 +1041,27 @@ var appsearchAppSearchBatchResultToStringCmd = &cobra.Command{
 	},
 }
 
+var appsearchAppSearchBatchResultBuilderCmd = &cobra.Command{
+	Use:   "app-search-batch-result-builder",
+	Short: "AppSearchBatchResultBuilderService operations",
+}
+
+var appsearchAppSearchBatchResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchBatchResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchRemoveByDocumentIdRequestCmd = &cobra.Command{
 	Use:   "remove-by-document-id-request",
 	Short: "RemoveByDocumentIdRequestService operations",
@@ -961,6 +1137,22 @@ var appsearchRemoveByDocumentIdRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchRemoveByDocumentIdRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveByDocumentIdRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchRemoveByDocumentIdRequestBuilderCmd = &cobra.Command{
 	Use:   "remove-by-document-id-request-builder",
 	Short: "RemoveByDocumentIdRequestBuilderService operations",
@@ -994,6 +1186,22 @@ var appsearchRemoveByDocumentIdRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewRemoveByDocumentIdRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchRemoveByDocumentIdRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveByDocumentIdRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1127,6 +1335,22 @@ var appsearchSchemaVisibilityConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSchemaVisibilityConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSchemaVisibilityConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSchemaVisibilityConfigBuilderCmd = &cobra.Command{
 	Use:   "schema-visibility-config-builder",
 	Short: "SchemaVisibilityConfigBuilderService operations",
@@ -1218,6 +1442,22 @@ var appsearchSchemaVisibilityConfigBuilderSetPubliclyVisibleTargetPackageCmd = &
 	},
 }
 
+var appsearchSchemaVisibilityConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSchemaVisibilityConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchGetByDocumentIdRequestCmd = &cobra.Command{
 	Use:   "get-by-document-id-request",
 	Short: "GetByDocumentIdRequestService operations",
@@ -1293,6 +1533,22 @@ var appsearchGetByDocumentIdRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchGetByDocumentIdRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetByDocumentIdRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchGetByDocumentIdRequestBuilderCmd = &cobra.Command{
 	Use:   "get-by-document-id-request-builder",
 	Short: "GetByDocumentIdRequestBuilderService operations",
@@ -1326,6 +1582,22 @@ var appsearchGetByDocumentIdRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewGetByDocumentIdRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchGetByDocumentIdRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetByDocumentIdRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1538,6 +1810,22 @@ var appsearchReportSystemUsageRequestGetUsageTimestampMillisCmd = &cobra.Command
 	},
 }
 
+var appsearchReportSystemUsageRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportSystemUsageRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchReportSystemUsageRequestBuilderCmd = &cobra.Command{
 	Use:   "report-system-usage-request-builder",
 	Short: "ReportSystemUsageRequestBuilderService operations",
@@ -1578,6 +1866,22 @@ var appsearchReportSystemUsageRequestBuilderSetUsageTimestampMillisCmd = &cobra.
 	},
 }
 
+var appsearchReportSystemUsageRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportSystemUsageRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSearchResultsCmd = &cobra.Command{
 	Use:   "search-results",
 	Short: "SearchResultsService operations",
@@ -1592,6 +1896,22 @@ var appsearchSearchResultsCloseCmd = &cobra.Command{
 		client := pb.NewSearchResultsServiceClient(grpcConn)
 		req := &pb.CloseRequest{}
 		resp, err := client.Close(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSearchResultsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchResultsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1669,6 +1989,22 @@ var appsearchMigratorShouldMigrateCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.ShouldMigrate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchMigratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMigratorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1782,6 +2118,25 @@ var appsearchPackageIdentifierHashCodeCmd = &cobra.Command{
 	},
 }
 
+var appsearchPackageIdentifierToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageIdentifierServiceClient(grpcConn)
+		req := &pb.PackageIdentifierToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchReportUsageRequestCmd = &cobra.Command{
 	Use:   "report-usage-request",
 	Short: "ReportUsageRequestService operations",
@@ -1873,6 +2228,22 @@ var appsearchReportUsageRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchReportUsageRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportUsageRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchReportUsageRequestBuilderCmd = &cobra.Command{
 	Use:   "report-usage-request-builder",
 	Short: "ReportUsageRequestBuilderService operations",
@@ -1913,6 +2284,22 @@ var appsearchReportUsageRequestBuilderSetUsageTimestampMillisCmd = &cobra.Comman
 	},
 }
 
+var appsearchReportUsageRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportUsageRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchPutDocumentsRequestCmd = &cobra.Command{
 	Use:   "put-documents-request",
 	Short: "PutDocumentsRequestService operations",
@@ -1943,6 +2330,22 @@ var appsearchPutDocumentsRequestGetTakenActionGenericDocumentsCmd = &cobra.Comma
 		client := pb.NewPutDocumentsRequestServiceClient(grpcConn)
 		req := &pb.GetTakenActionGenericDocumentsRequest{}
 		resp, err := client.GetTakenActionGenericDocuments(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchPutDocumentsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPutDocumentsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2002,6 +2405,22 @@ var appsearchPutDocumentsRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewPutDocumentsRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchPutDocumentsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPutDocumentsRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2106,6 +2525,22 @@ var appsearchSetSchemaRequestIsForceOverrideCmd = &cobra.Command{
 		client := pb.NewSetSchemaRequestServiceClient(grpcConn)
 		req := &pb.IsForceOverrideRequest{}
 		resp, err := client.IsForceOverride(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSetSchemaRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetSchemaRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2374,6 +2809,43 @@ var appsearchSetSchemaRequestBuilderSetVersionCmd = &cobra.Command{
 	},
 }
 
+var appsearchSetSchemaRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetSchemaRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchBatchResultCallbackCmd = &cobra.Command{
+	Use:   "batch-result-callback",
+	Short: "BatchResultCallbackService operations",
+}
+
+var appsearchBatchResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBatchResultCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSetSchemaResponseCmd = &cobra.Command{
 	Use:   "set-schema-response",
 	Short: "SetSchemaResponseService operations",
@@ -2481,6 +2953,22 @@ var appsearchSetSchemaResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSetSchemaResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetSchemaResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSetSchemaResponseBuilderCmd = &cobra.Command{
 	Use:   "set-schema-response-builder",
 	Short: "SetSchemaResponseBuilderService operations",
@@ -2571,6 +3059,22 @@ var appsearchSetSchemaResponseBuilderBuildCmd = &cobra.Command{
 		client := pb.NewSetSchemaResponseBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSetSchemaResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetSchemaResponseBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2722,6 +3226,22 @@ var appsearchSetBlobVisibilityRequestGetNamespacesNotDisplayedBySystemCmd = &cob
 	},
 }
 
+var appsearchSetBlobVisibilityRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetBlobVisibilityRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSetBlobVisibilityRequestBuilderCmd = &cobra.Command{
 	Use:   "set-blob-visibility-request-builder",
 	Short: "SetBlobVisibilityRequestBuilderService operations",
@@ -2799,6 +3319,22 @@ var appsearchSetBlobVisibilityRequestBuilderSetNamespaceDisplayedBySystemCmd = &
 			req.Arg1 = v
 		}
 		resp, err := client.SetNamespaceDisplayedBySystem(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSetBlobVisibilityRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetBlobVisibilityRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2892,6 +3428,22 @@ var appsearchGlobalSearchSessionUnregisterObserverCallbackCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.UnregisterObserverCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchGlobalSearchSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGlobalSearchSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3022,6 +3574,22 @@ var appsearchStorageInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchStorageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorageInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchStorageInfoBuilderCmd = &cobra.Command{
 	Use:   "storage-info-builder",
 	Short: "StorageInfoBuilderService operations",
@@ -3131,6 +3699,22 @@ var appsearchStorageInfoBuilderSetSizeBytesCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSizeBytes(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchStorageInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorageInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3975,6 +4559,22 @@ var appsearchGenericDocumentBuilderSetTtlMillisCmd = &cobra.Command{
 	},
 }
 
+var appsearchGenericDocumentBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGenericDocumentBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSchemaCmd = &cobra.Command{
 	Use:   "app-search-schema",
 	Short: "AppSearchSchemaService operations",
@@ -4117,6 +4717,27 @@ var appsearchAppSearchSchemaWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchAppSearchSchemaBlobHandlePropertyConfigCmd = &cobra.Command{
+	Use:   "app-search-schema-blob-handle-property-config",
+	Short: "AppSearchSchemaBlobHandlePropertyConfigService operations",
+}
+
+var appsearchAppSearchSchemaBlobHandlePropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaBlobHandlePropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSchemaBooleanPropertyConfigCmd = &cobra.Command{
 	Use:   "app-search-schema-boolean-property-config",
 	Short: "AppSearchSchemaBooleanPropertyConfigService operations",
@@ -4131,6 +4752,22 @@ var appsearchAppSearchSchemaBooleanPropertyConfigIsScoringEnabledCmd = &cobra.Co
 		client := pb.NewAppSearchSchemaBooleanPropertyConfigServiceClient(grpcConn)
 		req := &pb.IsScoringEnabledRequest{}
 		resp, err := client.IsScoringEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchSchemaBooleanPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaBooleanPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4248,6 +4885,43 @@ var appsearchAppSearchSchemaBuilderSetSchemaTypeCmd = &cobra.Command{
 	},
 }
 
+var appsearchAppSearchSchemaBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchSchemaBytesPropertyConfigCmd = &cobra.Command{
+	Use:   "app-search-schema-bytes-property-config",
+	Short: "AppSearchSchemaBytesPropertyConfigService operations",
+}
+
+var appsearchAppSearchSchemaBytesPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaBytesPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSchemaDocumentPropertyConfigCmd = &cobra.Command{
 	Use:   "app-search-schema-document-property-config",
 	Short: "AppSearchSchemaDocumentPropertyConfigService operations",
@@ -4301,6 +4975,22 @@ var appsearchAppSearchSchemaDocumentPropertyConfigShouldIndexNestedPropertiesCmd
 	},
 }
 
+var appsearchAppSearchSchemaDocumentPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaDocumentPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSchemaDoublePropertyConfigCmd = &cobra.Command{
 	Use:   "app-search-schema-double-property-config",
 	Short: "AppSearchSchemaDoublePropertyConfigService operations",
@@ -4315,6 +5005,22 @@ var appsearchAppSearchSchemaDoublePropertyConfigIsScoringEnabledCmd = &cobra.Com
 		client := pb.NewAppSearchSchemaDoublePropertyConfigServiceClient(grpcConn)
 		req := &pb.IsScoringEnabledRequest{}
 		resp, err := client.IsScoringEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchSchemaDoublePropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaDoublePropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4359,6 +5065,22 @@ var appsearchAppSearchSchemaEmbeddingPropertyConfigGetQuantizationTypeCmd = &cob
 	},
 }
 
+var appsearchAppSearchSchemaEmbeddingPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaEmbeddingPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSchemaLongPropertyConfigCmd = &cobra.Command{
 	Use:   "app-search-schema-long-property-config",
 	Short: "AppSearchSchemaLongPropertyConfigService operations",
@@ -4389,6 +5111,22 @@ var appsearchAppSearchSchemaLongPropertyConfigIsScoringEnabledCmd = &cobra.Comma
 		client := pb.NewAppSearchSchemaLongPropertyConfigServiceClient(grpcConn)
 		req := &pb.IsScoringEnabledRequest{}
 		resp, err := client.IsScoringEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchSchemaLongPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaLongPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4537,6 +5275,22 @@ var appsearchAppSearchSchemaStringPropertyConfigGetTokenizerTypeCmd = &cobra.Com
 	},
 }
 
+var appsearchAppSearchSchemaStringPropertyConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSchemaStringPropertyConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchJoinSpecCmd = &cobra.Command{
 	Use:   "join-spec",
 	Short: "JoinSpecService operations",
@@ -4660,6 +5414,22 @@ var appsearchJoinSpecWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchJoinSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchJoinSpecBuilderCmd = &cobra.Command{
 	Use:   "join-spec-builder",
 	Short: "JoinSpecBuilderService operations",
@@ -4753,6 +5523,22 @@ var appsearchJoinSpecBuilderSetNestedSearchCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetNestedSearch(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchJoinSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4910,6 +5696,25 @@ var appsearchEmbeddingVectorWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchEmbeddingVectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddingVectorServiceClient(grpcConn)
+		req := &pb.EmbeddingVectorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchGetSchemaResponseCmd = &cobra.Command{
 	Use:   "get-schema-response",
 	Short: "GetSchemaResponseService operations",
@@ -4994,6 +5799,22 @@ var appsearchGetSchemaResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchGetSchemaResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetSchemaResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5212,6 +6033,22 @@ var appsearchGetSchemaResponseBuilderSetVersionCmd = &cobra.Command{
 	},
 }
 
+var appsearchGetSchemaResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetSchemaResponseBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchOpenBlobForWriteResponseCmd = &cobra.Command{
 	Use:   "open-blob-for-write-response",
 	Short: "OpenBlobForWriteResponseService operations",
@@ -5299,6 +6136,25 @@ var appsearchOpenBlobForWriteResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchOpenBlobForWriteResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpenBlobForWriteResponseServiceClient(grpcConn)
+		req := &pb.OpenBlobForWriteResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchEnterpriseGlobalSearchSessionCmd = &cobra.Command{
 	Use:   "enterprise-global-search-session",
 	Short: "EnterpriseGlobalSearchSessionService operations",
@@ -5319,6 +6175,22 @@ var appsearchEnterpriseGlobalSearchSessionSearchCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Search(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchEnterpriseGlobalSearchSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnterpriseGlobalSearchSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5406,6 +6278,25 @@ var appsearchOpenBlobForReadResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchOpenBlobForReadResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpenBlobForReadResponseServiceClient(grpcConn)
+		req := &pb.OpenBlobForReadResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5865,6 +6756,22 @@ var appsearchSearchSpecWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSearchSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6579,6 +7486,22 @@ var appsearchSearchSpecBuilderSetVerbatimSearchEnabledCmd = &cobra.Command{
 	},
 }
 
+var appsearchSearchSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchAppSearchSessionCmd = &cobra.Command{
 	Use:   "app-search-session",
 	Short: "AppSearchSessionService operations",
@@ -6615,6 +7538,22 @@ var appsearchAppSearchSessionSearchCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Search(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchAppSearchSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7018,6 +7957,22 @@ var appsearchSearchSuggestionSpecWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appsearchSearchSuggestionSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSuggestionSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsearchSearchSuggestionSpecBuilderCmd = &cobra.Command{
 	Use:   "search-suggestion-spec-builder",
 	Short: "SearchSuggestionSpecBuilderService operations",
@@ -7130,6 +8085,22 @@ var appsearchSearchSuggestionSpecBuilderSetRankingStrategyCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRankingStrategy(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appsearchSearchSuggestionSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchSuggestionSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7324,7 +8295,10 @@ var appsearchAppSearchBlobHandleCreateWithSha256Cmd = &cobra.Command{
 }
 
 func init() {
+	appsearchAppSearchManagerCmd.AddCommand(appsearchAppSearchManagerToStringCmd)
+	appsearchCmd.AddCommand(appsearchAppSearchManagerCmd)
 	appsearchAppSearchManagerSearchContextCmd.AddCommand(appsearchAppSearchManagerSearchContextGetDatabaseNameCmd)
+	appsearchAppSearchManagerSearchContextCmd.AddCommand(appsearchAppSearchManagerSearchContextToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchManagerSearchContextCmd)
 	appsearchCommitBlobResponseNewCommitBlobResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchCommitBlobResponseCmd.AddCommand(appsearchCommitBlobResponseNewCommitBlobResponseCmd)
@@ -7334,6 +8308,8 @@ func init() {
 	appsearchCommitBlobResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchCommitBlobResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchCommitBlobResponseCmd.AddCommand(appsearchCommitBlobResponseWriteToParcelCmd)
+	appsearchCommitBlobResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchCommitBlobResponseCmd.AddCommand(appsearchCommitBlobResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchCommitBlobResponseCmd)
 	appsearchRemoveBlobResponseNewRemoveBlobResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchRemoveBlobResponseCmd.AddCommand(appsearchRemoveBlobResponseNewRemoveBlobResponseCmd)
@@ -7343,6 +8319,8 @@ func init() {
 	appsearchRemoveBlobResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchRemoveBlobResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchRemoveBlobResponseCmd.AddCommand(appsearchRemoveBlobResponseWriteToParcelCmd)
+	appsearchRemoveBlobResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchRemoveBlobResponseCmd.AddCommand(appsearchRemoveBlobResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchRemoveBlobResponseCmd)
 	appsearchSearchSuggestionResultCmd.AddCommand(appsearchSearchSuggestionResultDescribeContentsCmd)
 	appsearchSearchSuggestionResultEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7352,10 +8330,12 @@ func init() {
 	appsearchSearchSuggestionResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchSuggestionResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSearchSuggestionResultCmd.AddCommand(appsearchSearchSuggestionResultWriteToParcelCmd)
+	appsearchSearchSuggestionResultCmd.AddCommand(appsearchSearchSuggestionResultToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSuggestionResultCmd)
 	appsearchSearchSuggestionResultBuilderCmd.AddCommand(appsearchSearchSuggestionResultBuilderBuildCmd)
 	appsearchSearchSuggestionResultBuilderSetSuggestedResultCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSearchSuggestionResultBuilderCmd.AddCommand(appsearchSearchSuggestionResultBuilderSetSuggestedResultCmd)
+	appsearchSearchSuggestionResultBuilderCmd.AddCommand(appsearchSearchSuggestionResultBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSuggestionResultBuilderCmd)
 	appsearchSearchResultCmd.AddCommand(appsearchSearchResultDescribeContentsCmd)
 	appsearchSearchResultCmd.AddCommand(appsearchSearchResultGetDatabaseNameCmd)
@@ -7368,6 +8348,7 @@ func init() {
 	appsearchSearchResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSearchResultCmd.AddCommand(appsearchSearchResultWriteToParcelCmd)
+	appsearchSearchResultCmd.AddCommand(appsearchSearchResultToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchResultCmd)
 	appsearchSearchResultBuilderAddInformationalRankingSignalCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
 	appsearchSearchResultBuilderCmd.AddCommand(appsearchSearchResultBuilderAddInformationalRankingSignalCmd)
@@ -7380,6 +8361,7 @@ func init() {
 	appsearchSearchResultBuilderCmd.AddCommand(appsearchSearchResultBuilderSetGenericDocumentCmd)
 	appsearchSearchResultBuilderSetRankingSignalCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
 	appsearchSearchResultBuilderCmd.AddCommand(appsearchSearchResultBuilderSetRankingSignalCmd)
+	appsearchSearchResultBuilderCmd.AddCommand(appsearchSearchResultBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchResultBuilderCmd)
 	appsearchSearchResultMatchInfoCmd.AddCommand(appsearchSearchResultMatchInfoDescribeContentsCmd)
 	appsearchSearchResultMatchInfoCmd.AddCommand(appsearchSearchResultMatchInfoGetExactMatchCmd)
@@ -7394,6 +8376,7 @@ func init() {
 	appsearchSearchResultMatchInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchResultMatchInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSearchResultMatchInfoCmd.AddCommand(appsearchSearchResultMatchInfoWriteToParcelCmd)
+	appsearchSearchResultMatchInfoCmd.AddCommand(appsearchSearchResultMatchInfoToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchResultMatchInfoCmd)
 	appsearchSearchResultMatchRangeEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchResultMatchRangeCmd.AddCommand(appsearchSearchResultMatchRangeEqualsCmd)
@@ -7405,16 +8388,20 @@ func init() {
 	appsearchAppSearchBatchResultCmd.AddCommand(appsearchAppSearchBatchResultIsSuccessCmd)
 	appsearchAppSearchBatchResultCmd.AddCommand(appsearchAppSearchBatchResultToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchBatchResultCmd)
+	appsearchAppSearchBatchResultBuilderCmd.AddCommand(appsearchAppSearchBatchResultBuilderToStringCmd)
+	appsearchCmd.AddCommand(appsearchAppSearchBatchResultBuilderCmd)
 	appsearchRemoveByDocumentIdRequestCmd.AddCommand(appsearchRemoveByDocumentIdRequestDescribeContentsCmd)
 	appsearchRemoveByDocumentIdRequestCmd.AddCommand(appsearchRemoveByDocumentIdRequestGetIdsCmd)
 	appsearchRemoveByDocumentIdRequestCmd.AddCommand(appsearchRemoveByDocumentIdRequestGetNamespaceCmd)
 	appsearchRemoveByDocumentIdRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchRemoveByDocumentIdRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchRemoveByDocumentIdRequestCmd.AddCommand(appsearchRemoveByDocumentIdRequestWriteToParcelCmd)
+	appsearchRemoveByDocumentIdRequestCmd.AddCommand(appsearchRemoveByDocumentIdRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchRemoveByDocumentIdRequestCmd)
 	appsearchRemoveByDocumentIdRequestBuilderAddIdsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchRemoveByDocumentIdRequestBuilderCmd.AddCommand(appsearchRemoveByDocumentIdRequestBuilderAddIdsCmd)
 	appsearchRemoveByDocumentIdRequestBuilderCmd.AddCommand(appsearchRemoveByDocumentIdRequestBuilderBuildCmd)
+	appsearchRemoveByDocumentIdRequestBuilderCmd.AddCommand(appsearchRemoveByDocumentIdRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchRemoveByDocumentIdRequestBuilderCmd)
 	appsearchSchemaVisibilityConfigCmd.AddCommand(appsearchSchemaVisibilityConfigDescribeContentsCmd)
 	appsearchSchemaVisibilityConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7426,6 +8413,7 @@ func init() {
 	appsearchSchemaVisibilityConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSchemaVisibilityConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSchemaVisibilityConfigCmd.AddCommand(appsearchSchemaVisibilityConfigWriteToParcelCmd)
+	appsearchSchemaVisibilityConfigCmd.AddCommand(appsearchSchemaVisibilityConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchSchemaVisibilityConfigCmd)
 	appsearchSchemaVisibilityConfigBuilderAddAllowedPackageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSchemaVisibilityConfigBuilderCmd.AddCommand(appsearchSchemaVisibilityConfigBuilderAddAllowedPackageCmd)
@@ -7434,6 +8422,7 @@ func init() {
 	appsearchSchemaVisibilityConfigBuilderCmd.AddCommand(appsearchSchemaVisibilityConfigBuilderClearRequiredPermissionsCmd)
 	appsearchSchemaVisibilityConfigBuilderSetPubliclyVisibleTargetPackageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSchemaVisibilityConfigBuilderCmd.AddCommand(appsearchSchemaVisibilityConfigBuilderSetPubliclyVisibleTargetPackageCmd)
+	appsearchSchemaVisibilityConfigBuilderCmd.AddCommand(appsearchSchemaVisibilityConfigBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSchemaVisibilityConfigBuilderCmd)
 	appsearchGetByDocumentIdRequestCmd.AddCommand(appsearchGetByDocumentIdRequestDescribeContentsCmd)
 	appsearchGetByDocumentIdRequestCmd.AddCommand(appsearchGetByDocumentIdRequestGetIdsCmd)
@@ -7441,10 +8430,12 @@ func init() {
 	appsearchGetByDocumentIdRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGetByDocumentIdRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchGetByDocumentIdRequestCmd.AddCommand(appsearchGetByDocumentIdRequestWriteToParcelCmd)
+	appsearchGetByDocumentIdRequestCmd.AddCommand(appsearchGetByDocumentIdRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchGetByDocumentIdRequestCmd)
 	appsearchGetByDocumentIdRequestBuilderAddIdsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGetByDocumentIdRequestBuilderCmd.AddCommand(appsearchGetByDocumentIdRequestBuilderAddIdsCmd)
 	appsearchGetByDocumentIdRequestBuilderCmd.AddCommand(appsearchGetByDocumentIdRequestBuilderBuildCmd)
+	appsearchGetByDocumentIdRequestBuilderCmd.AddCommand(appsearchGetByDocumentIdRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchGetByDocumentIdRequestBuilderCmd)
 	appsearchAppSearchResultEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchAppSearchResultCmd.AddCommand(appsearchAppSearchResultEqualsCmd)
@@ -7460,12 +8451,15 @@ func init() {
 	appsearchReportSystemUsageRequestCmd.AddCommand(appsearchReportSystemUsageRequestGetNamespaceCmd)
 	appsearchReportSystemUsageRequestCmd.AddCommand(appsearchReportSystemUsageRequestGetPackageNameCmd)
 	appsearchReportSystemUsageRequestCmd.AddCommand(appsearchReportSystemUsageRequestGetUsageTimestampMillisCmd)
+	appsearchReportSystemUsageRequestCmd.AddCommand(appsearchReportSystemUsageRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchReportSystemUsageRequestCmd)
 	appsearchReportSystemUsageRequestBuilderCmd.AddCommand(appsearchReportSystemUsageRequestBuilderBuildCmd)
 	appsearchReportSystemUsageRequestBuilderSetUsageTimestampMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchReportSystemUsageRequestBuilderCmd.AddCommand(appsearchReportSystemUsageRequestBuilderSetUsageTimestampMillisCmd)
+	appsearchReportSystemUsageRequestBuilderCmd.AddCommand(appsearchReportSystemUsageRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchReportSystemUsageRequestBuilderCmd)
 	appsearchSearchResultsCmd.AddCommand(appsearchSearchResultsCloseCmd)
+	appsearchSearchResultsCmd.AddCommand(appsearchSearchResultsToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchResultsCmd)
 	appsearchMigratorOnDowngradeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appsearchMigratorOnDowngradeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7478,6 +8472,7 @@ func init() {
 	appsearchMigratorShouldMigrateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appsearchMigratorShouldMigrateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchMigratorCmd.AddCommand(appsearchMigratorShouldMigrateCmd)
+	appsearchMigratorCmd.AddCommand(appsearchMigratorToStringCmd)
 	appsearchCmd.AddCommand(appsearchMigratorCmd)
 	appsearchPackageIdentifierNewPackageIdentifierCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchPackageIdentifierNewPackageIdentifierCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -7491,6 +8486,8 @@ func init() {
 	appsearchPackageIdentifierCmd.AddCommand(appsearchPackageIdentifierGetSha256CertificateCmd)
 	appsearchPackageIdentifierHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appsearchPackageIdentifierCmd.AddCommand(appsearchPackageIdentifierHashCodeCmd)
+	appsearchPackageIdentifierToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchPackageIdentifierCmd.AddCommand(appsearchPackageIdentifierToStringCmd)
 	appsearchCmd.AddCommand(appsearchPackageIdentifierCmd)
 	appsearchReportUsageRequestCmd.AddCommand(appsearchReportUsageRequestDescribeContentsCmd)
 	appsearchReportUsageRequestCmd.AddCommand(appsearchReportUsageRequestGetDocumentIdCmd)
@@ -7499,19 +8496,23 @@ func init() {
 	appsearchReportUsageRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchReportUsageRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchReportUsageRequestCmd.AddCommand(appsearchReportUsageRequestWriteToParcelCmd)
+	appsearchReportUsageRequestCmd.AddCommand(appsearchReportUsageRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchReportUsageRequestCmd)
 	appsearchReportUsageRequestBuilderCmd.AddCommand(appsearchReportUsageRequestBuilderBuildCmd)
 	appsearchReportUsageRequestBuilderSetUsageTimestampMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchReportUsageRequestBuilderCmd.AddCommand(appsearchReportUsageRequestBuilderSetUsageTimestampMillisCmd)
+	appsearchReportUsageRequestBuilderCmd.AddCommand(appsearchReportUsageRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchReportUsageRequestBuilderCmd)
 	appsearchPutDocumentsRequestCmd.AddCommand(appsearchPutDocumentsRequestGetGenericDocumentsCmd)
 	appsearchPutDocumentsRequestCmd.AddCommand(appsearchPutDocumentsRequestGetTakenActionGenericDocumentsCmd)
+	appsearchPutDocumentsRequestCmd.AddCommand(appsearchPutDocumentsRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchPutDocumentsRequestCmd)
 	appsearchPutDocumentsRequestBuilderAddGenericDocumentsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchPutDocumentsRequestBuilderCmd.AddCommand(appsearchPutDocumentsRequestBuilderAddGenericDocumentsCmd)
 	appsearchPutDocumentsRequestBuilderAddTakenActionGenericDocumentsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchPutDocumentsRequestBuilderCmd.AddCommand(appsearchPutDocumentsRequestBuilderAddTakenActionGenericDocumentsCmd)
 	appsearchPutDocumentsRequestBuilderCmd.AddCommand(appsearchPutDocumentsRequestBuilderBuildCmd)
+	appsearchPutDocumentsRequestBuilderCmd.AddCommand(appsearchPutDocumentsRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchPutDocumentsRequestBuilderCmd)
 	appsearchSetSchemaRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSetSchemaRequestCmd.AddCommand(appsearchSetSchemaRequestEqualsCmd)
@@ -7520,6 +8521,7 @@ func init() {
 	appsearchSetSchemaRequestCmd.AddCommand(appsearchSetSchemaRequestGetVersionCmd)
 	appsearchSetSchemaRequestCmd.AddCommand(appsearchSetSchemaRequestHashCodeCmd)
 	appsearchSetSchemaRequestCmd.AddCommand(appsearchSetSchemaRequestIsForceOverrideCmd)
+	appsearchSetSchemaRequestCmd.AddCommand(appsearchSetSchemaRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetSchemaRequestCmd)
 	appsearchSetSchemaRequestBuilderAddSchemaTypeVisibleToConfigCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSetSchemaRequestBuilderAddSchemaTypeVisibleToConfigCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -7550,7 +8552,10 @@ func init() {
 	appsearchSetSchemaRequestBuilderCmd.AddCommand(appsearchSetSchemaRequestBuilderSetSchemaTypeVisibilityForPackageCmd)
 	appsearchSetSchemaRequestBuilderSetVersionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appsearchSetSchemaRequestBuilderCmd.AddCommand(appsearchSetSchemaRequestBuilderSetVersionCmd)
+	appsearchSetSchemaRequestBuilderCmd.AddCommand(appsearchSetSchemaRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetSchemaRequestBuilderCmd)
+	appsearchBatchResultCallbackCmd.AddCommand(appsearchBatchResultCallbackToStringCmd)
+	appsearchCmd.AddCommand(appsearchBatchResultCallbackCmd)
 	appsearchSetSchemaResponseCmd.AddCommand(appsearchSetSchemaResponseDescribeContentsCmd)
 	appsearchSetSchemaResponseCmd.AddCommand(appsearchSetSchemaResponseGetDeletedTypesCmd)
 	appsearchSetSchemaResponseCmd.AddCommand(appsearchSetSchemaResponseGetIncompatibleTypesCmd)
@@ -7559,6 +8564,7 @@ func init() {
 	appsearchSetSchemaResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSetSchemaResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSetSchemaResponseCmd.AddCommand(appsearchSetSchemaResponseWriteToParcelCmd)
+	appsearchSetSchemaResponseCmd.AddCommand(appsearchSetSchemaResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetSchemaResponseCmd)
 	appsearchSetSchemaResponseBuilderAddDeletedTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSetSchemaResponseBuilderCmd.AddCommand(appsearchSetSchemaResponseBuilderAddDeletedTypeCmd)
@@ -7569,6 +8575,7 @@ func init() {
 	appsearchSetSchemaResponseBuilderAddMigrationFailureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSetSchemaResponseBuilderCmd.AddCommand(appsearchSetSchemaResponseBuilderAddMigrationFailureCmd)
 	appsearchSetSchemaResponseBuilderCmd.AddCommand(appsearchSetSchemaResponseBuilderBuildCmd)
+	appsearchSetSchemaResponseBuilderCmd.AddCommand(appsearchSetSchemaResponseBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetSchemaResponseBuilderCmd)
 	appsearchSetSchemaResponseMigrationFailureCmd.AddCommand(appsearchSetSchemaResponseMigrationFailureDescribeContentsCmd)
 	appsearchSetSchemaResponseMigrationFailureCmd.AddCommand(appsearchSetSchemaResponseMigrationFailureGetAppSearchResultCmd)
@@ -7581,6 +8588,7 @@ func init() {
 	appsearchSetSchemaResponseMigrationFailureCmd.AddCommand(appsearchSetSchemaResponseMigrationFailureWriteToParcelCmd)
 	appsearchCmd.AddCommand(appsearchSetSchemaResponseMigrationFailureCmd)
 	appsearchSetBlobVisibilityRequestCmd.AddCommand(appsearchSetBlobVisibilityRequestGetNamespacesNotDisplayedBySystemCmd)
+	appsearchSetBlobVisibilityRequestCmd.AddCommand(appsearchSetBlobVisibilityRequestToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetBlobVisibilityRequestCmd)
 	appsearchSetBlobVisibilityRequestBuilderAddNamespaceVisibleToConfigCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSetBlobVisibilityRequestBuilderAddNamespaceVisibleToConfigCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -7591,6 +8599,7 @@ func init() {
 	appsearchSetBlobVisibilityRequestBuilderSetNamespaceDisplayedBySystemCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSetBlobVisibilityRequestBuilderSetNamespaceDisplayedBySystemCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	appsearchSetBlobVisibilityRequestBuilderCmd.AddCommand(appsearchSetBlobVisibilityRequestBuilderSetNamespaceDisplayedBySystemCmd)
+	appsearchSetBlobVisibilityRequestBuilderCmd.AddCommand(appsearchSetBlobVisibilityRequestBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSetBlobVisibilityRequestBuilderCmd)
 	appsearchGlobalSearchSessionCmd.AddCommand(appsearchGlobalSearchSessionCloseCmd)
 	appsearchGlobalSearchSessionRegisterObserverCallbackCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -7604,6 +8613,7 @@ func init() {
 	appsearchGlobalSearchSessionUnregisterObserverCallbackCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchGlobalSearchSessionUnregisterObserverCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appsearchGlobalSearchSessionCmd.AddCommand(appsearchGlobalSearchSessionUnregisterObserverCallbackCmd)
+	appsearchGlobalSearchSessionCmd.AddCommand(appsearchGlobalSearchSessionToStringCmd)
 	appsearchCmd.AddCommand(appsearchGlobalSearchSessionCmd)
 	appsearchStorageInfoCmd.AddCommand(appsearchStorageInfoDescribeContentsCmd)
 	appsearchStorageInfoCmd.AddCommand(appsearchStorageInfoGetAliveDocumentsCountCmd)
@@ -7614,6 +8624,7 @@ func init() {
 	appsearchStorageInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchStorageInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchStorageInfoCmd.AddCommand(appsearchStorageInfoWriteToParcelCmd)
+	appsearchStorageInfoCmd.AddCommand(appsearchStorageInfoToStringCmd)
 	appsearchCmd.AddCommand(appsearchStorageInfoCmd)
 	appsearchStorageInfoBuilderCmd.AddCommand(appsearchStorageInfoBuilderBuildCmd)
 	appsearchStorageInfoBuilderSetAliveDocumentsCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -7626,6 +8637,7 @@ func init() {
 	appsearchStorageInfoBuilderCmd.AddCommand(appsearchStorageInfoBuilderSetBlobsSizeBytesCmd)
 	appsearchStorageInfoBuilderSetSizeBytesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchStorageInfoBuilderCmd.AddCommand(appsearchStorageInfoBuilderSetSizeBytesCmd)
+	appsearchStorageInfoBuilderCmd.AddCommand(appsearchStorageInfoBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchStorageInfoBuilderCmd)
 	appsearchGenericDocumentEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGenericDocumentCmd.AddCommand(appsearchGenericDocumentEqualsCmd)
@@ -7713,6 +8725,7 @@ func init() {
 	appsearchGenericDocumentBuilderCmd.AddCommand(appsearchGenericDocumentBuilderSetScoreCmd)
 	appsearchGenericDocumentBuilderSetTtlMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGenericDocumentBuilderCmd.AddCommand(appsearchGenericDocumentBuilderSetTtlMillisCmd)
+	appsearchGenericDocumentBuilderCmd.AddCommand(appsearchGenericDocumentBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchGenericDocumentBuilderCmd)
 	appsearchAppSearchSchemaCmd.AddCommand(appsearchAppSearchSchemaDescribeContentsCmd)
 	appsearchAppSearchSchemaEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7726,7 +8739,10 @@ func init() {
 	appsearchAppSearchSchemaWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchAppSearchSchemaCmd.AddCommand(appsearchAppSearchSchemaWriteToParcelCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaCmd)
+	appsearchAppSearchSchemaBlobHandlePropertyConfigCmd.AddCommand(appsearchAppSearchSchemaBlobHandlePropertyConfigToStringCmd)
+	appsearchCmd.AddCommand(appsearchAppSearchSchemaBlobHandlePropertyConfigCmd)
 	appsearchAppSearchSchemaBooleanPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaBooleanPropertyConfigIsScoringEnabledCmd)
+	appsearchAppSearchSchemaBooleanPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaBooleanPropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaBooleanPropertyConfigCmd)
 	appsearchAppSearchSchemaBuilderAddParentTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchAppSearchSchemaBuilderCmd.AddCommand(appsearchAppSearchSchemaBuilderAddParentTypeCmd)
@@ -7737,18 +8753,25 @@ func init() {
 	appsearchAppSearchSchemaBuilderCmd.AddCommand(appsearchAppSearchSchemaBuilderClearPropertiesCmd)
 	appsearchAppSearchSchemaBuilderSetSchemaTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchAppSearchSchemaBuilderCmd.AddCommand(appsearchAppSearchSchemaBuilderSetSchemaTypeCmd)
+	appsearchAppSearchSchemaBuilderCmd.AddCommand(appsearchAppSearchSchemaBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaBuilderCmd)
+	appsearchAppSearchSchemaBytesPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaBytesPropertyConfigToStringCmd)
+	appsearchCmd.AddCommand(appsearchAppSearchSchemaBytesPropertyConfigCmd)
 	appsearchAppSearchSchemaDocumentPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDocumentPropertyConfigGetIndexableNestedPropertiesCmd)
 	appsearchAppSearchSchemaDocumentPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDocumentPropertyConfigGetSchemaTypeCmd)
 	appsearchAppSearchSchemaDocumentPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDocumentPropertyConfigShouldIndexNestedPropertiesCmd)
+	appsearchAppSearchSchemaDocumentPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDocumentPropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaDocumentPropertyConfigCmd)
 	appsearchAppSearchSchemaDoublePropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDoublePropertyConfigIsScoringEnabledCmd)
+	appsearchAppSearchSchemaDoublePropertyConfigCmd.AddCommand(appsearchAppSearchSchemaDoublePropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaDoublePropertyConfigCmd)
 	appsearchAppSearchSchemaEmbeddingPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaEmbeddingPropertyConfigGetIndexingTypeCmd)
 	appsearchAppSearchSchemaEmbeddingPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaEmbeddingPropertyConfigGetQuantizationTypeCmd)
+	appsearchAppSearchSchemaEmbeddingPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaEmbeddingPropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaEmbeddingPropertyConfigCmd)
 	appsearchAppSearchSchemaLongPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaLongPropertyConfigGetIndexingTypeCmd)
 	appsearchAppSearchSchemaLongPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaLongPropertyConfigIsScoringEnabledCmd)
+	appsearchAppSearchSchemaLongPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaLongPropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaLongPropertyConfigCmd)
 	appsearchAppSearchSchemaPropertyConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchAppSearchSchemaPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaPropertyConfigEqualsCmd)
@@ -7760,6 +8783,7 @@ func init() {
 	appsearchAppSearchSchemaStringPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaStringPropertyConfigGetIndexingTypeCmd)
 	appsearchAppSearchSchemaStringPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaStringPropertyConfigGetJoinableValueTypeCmd)
 	appsearchAppSearchSchemaStringPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaStringPropertyConfigGetTokenizerTypeCmd)
+	appsearchAppSearchSchemaStringPropertyConfigCmd.AddCommand(appsearchAppSearchSchemaStringPropertyConfigToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSchemaStringPropertyConfigCmd)
 	appsearchJoinSpecCmd.AddCommand(appsearchJoinSpecDescribeContentsCmd)
 	appsearchJoinSpecCmd.AddCommand(appsearchJoinSpecGetAggregationScoringStrategyCmd)
@@ -7770,6 +8794,7 @@ func init() {
 	appsearchJoinSpecWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchJoinSpecWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchJoinSpecCmd.AddCommand(appsearchJoinSpecWriteToParcelCmd)
+	appsearchJoinSpecCmd.AddCommand(appsearchJoinSpecToStringCmd)
 	appsearchCmd.AddCommand(appsearchJoinSpecCmd)
 	appsearchJoinSpecBuilderCmd.AddCommand(appsearchJoinSpecBuilderBuildCmd)
 	appsearchJoinSpecBuilderSetAggregationScoringStrategyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -7781,6 +8806,7 @@ func init() {
 	appsearchJoinSpecBuilderSetNestedSearchCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchJoinSpecBuilderSetNestedSearchCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appsearchJoinSpecBuilderCmd.AddCommand(appsearchJoinSpecBuilderSetNestedSearchCmd)
+	appsearchJoinSpecBuilderCmd.AddCommand(appsearchJoinSpecBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchJoinSpecBuilderCmd)
 	appsearchEmbeddingVectorNewEmbeddingVectorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchEmbeddingVectorNewEmbeddingVectorCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -7800,6 +8826,8 @@ func init() {
 	appsearchEmbeddingVectorWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchEmbeddingVectorWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchEmbeddingVectorCmd.AddCommand(appsearchEmbeddingVectorWriteToParcelCmd)
+	appsearchEmbeddingVectorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchEmbeddingVectorCmd.AddCommand(appsearchEmbeddingVectorToStringCmd)
 	appsearchCmd.AddCommand(appsearchEmbeddingVectorCmd)
 	appsearchGetSchemaResponseCmd.AddCommand(appsearchGetSchemaResponseDescribeContentsCmd)
 	appsearchGetSchemaResponseCmd.AddCommand(appsearchGetSchemaResponseGetSchemaTypesNotDisplayedBySystemCmd)
@@ -7808,6 +8836,7 @@ func init() {
 	appsearchGetSchemaResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGetSchemaResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchGetSchemaResponseCmd.AddCommand(appsearchGetSchemaResponseWriteToParcelCmd)
+	appsearchGetSchemaResponseCmd.AddCommand(appsearchGetSchemaResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchGetSchemaResponseCmd)
 	appsearchGetSchemaResponseBuilderAddSchemaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchGetSchemaResponseBuilderCmd.AddCommand(appsearchGetSchemaResponseBuilderAddSchemaCmd)
@@ -7830,6 +8859,7 @@ func init() {
 	appsearchGetSchemaResponseBuilderCmd.AddCommand(appsearchGetSchemaResponseBuilderSetPubliclyVisibleSchemaCmd)
 	appsearchGetSchemaResponseBuilderSetVersionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appsearchGetSchemaResponseBuilderCmd.AddCommand(appsearchGetSchemaResponseBuilderSetVersionCmd)
+	appsearchGetSchemaResponseBuilderCmd.AddCommand(appsearchGetSchemaResponseBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchGetSchemaResponseBuilderCmd)
 	appsearchOpenBlobForWriteResponseNewOpenBlobForWriteResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchOpenBlobForWriteResponseCmd.AddCommand(appsearchOpenBlobForWriteResponseNewOpenBlobForWriteResponseCmd)
@@ -7841,10 +8871,13 @@ func init() {
 	appsearchOpenBlobForWriteResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchOpenBlobForWriteResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchOpenBlobForWriteResponseCmd.AddCommand(appsearchOpenBlobForWriteResponseWriteToParcelCmd)
+	appsearchOpenBlobForWriteResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchOpenBlobForWriteResponseCmd.AddCommand(appsearchOpenBlobForWriteResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchOpenBlobForWriteResponseCmd)
 	appsearchEnterpriseGlobalSearchSessionSearchCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchEnterpriseGlobalSearchSessionSearchCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appsearchEnterpriseGlobalSearchSessionCmd.AddCommand(appsearchEnterpriseGlobalSearchSessionSearchCmd)
+	appsearchEnterpriseGlobalSearchSessionCmd.AddCommand(appsearchEnterpriseGlobalSearchSessionToStringCmd)
 	appsearchCmd.AddCommand(appsearchEnterpriseGlobalSearchSessionCmd)
 	appsearchOpenBlobForReadResponseNewOpenBlobForReadResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchOpenBlobForReadResponseCmd.AddCommand(appsearchOpenBlobForReadResponseNewOpenBlobForReadResponseCmd)
@@ -7856,6 +8889,8 @@ func init() {
 	appsearchOpenBlobForReadResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchOpenBlobForReadResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchOpenBlobForReadResponseCmd.AddCommand(appsearchOpenBlobForReadResponseWriteToParcelCmd)
+	appsearchOpenBlobForReadResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsearchOpenBlobForReadResponseCmd.AddCommand(appsearchOpenBlobForReadResponseToStringCmd)
 	appsearchCmd.AddCommand(appsearchOpenBlobForReadResponseCmd)
 	appsearchSearchSpecCmd.AddCommand(appsearchSearchSpecDescribeContentsCmd)
 	appsearchSearchSpecCmd.AddCommand(appsearchSearchSpecGetAdvancedRankingExpressionCmd)
@@ -7887,6 +8922,7 @@ func init() {
 	appsearchSearchSpecWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchSpecWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSearchSpecCmd.AddCommand(appsearchSearchSpecWriteToParcelCmd)
+	appsearchSearchSpecCmd.AddCommand(appsearchSearchSpecToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSpecCmd)
 	appsearchSearchSpecBuilderAddEmbeddingParametersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchSpecBuilderCmd.AddCommand(appsearchSearchSpecBuilderAddEmbeddingParametersCmd)
@@ -7953,11 +8989,13 @@ func init() {
 	appsearchSearchSpecBuilderCmd.AddCommand(appsearchSearchSpecBuilderSetTermMatchCmd)
 	appsearchSearchSpecBuilderSetVerbatimSearchEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appsearchSearchSpecBuilderCmd.AddCommand(appsearchSearchSpecBuilderSetVerbatimSearchEnabledCmd)
+	appsearchSearchSpecBuilderCmd.AddCommand(appsearchSearchSpecBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSpecBuilderCmd)
 	appsearchAppSearchSessionCmd.AddCommand(appsearchAppSearchSessionCloseCmd)
 	appsearchAppSearchSessionSearchCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchAppSearchSessionSearchCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appsearchAppSearchSessionCmd.AddCommand(appsearchAppSearchSessionSearchCmd)
+	appsearchAppSearchSessionCmd.AddCommand(appsearchAppSearchSessionToStringCmd)
 	appsearchCmd.AddCommand(appsearchAppSearchSessionCmd)
 	appsearchPropertyPathNewPropertyPathCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchPropertyPathCmd.AddCommand(appsearchPropertyPathNewPropertyPathCmd)
@@ -7997,6 +9035,7 @@ func init() {
 	appsearchSearchSuggestionSpecWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsearchSearchSuggestionSpecWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appsearchSearchSuggestionSpecCmd.AddCommand(appsearchSearchSuggestionSpecWriteToParcelCmd)
+	appsearchSearchSuggestionSpecCmd.AddCommand(appsearchSearchSuggestionSpecToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSuggestionSpecCmd)
 	appsearchSearchSuggestionSpecBuilderAddFilterDocumentIdsCmd.Flags().String("arg0", "", "arg0 (string)")
 	appsearchSearchSuggestionSpecBuilderAddFilterDocumentIdsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -8010,6 +9049,7 @@ func init() {
 	appsearchSearchSuggestionSpecBuilderCmd.AddCommand(appsearchSearchSuggestionSpecBuilderBuildCmd)
 	appsearchSearchSuggestionSpecBuilderSetRankingStrategyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appsearchSearchSuggestionSpecBuilderCmd.AddCommand(appsearchSearchSuggestionSpecBuilderSetRankingStrategyCmd)
+	appsearchSearchSuggestionSpecBuilderCmd.AddCommand(appsearchSearchSuggestionSpecBuilderToStringCmd)
 	appsearchCmd.AddCommand(appsearchSearchSuggestionSpecBuilderCmd)
 	appsearchAppSearchBlobHandleCmd.AddCommand(appsearchAppSearchBlobHandleDescribeContentsCmd)
 	appsearchAppSearchBlobHandleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

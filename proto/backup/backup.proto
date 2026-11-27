@@ -29,6 +29,13 @@ message WriteNewStateDescriptionRequest {
 message WriteNewStateDescriptionResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetQuotaRequest {
 }
 
@@ -138,6 +145,10 @@ message OnRestoreRequest {
 message OnRestoreResponse {
 }
 
+message AgentHelperToStringRequest {
+  int64 handle = 1;
+}
+
 message NewManagerRequest {
   int64 arg0 = 1;
 }
@@ -169,6 +180,10 @@ message RequestRestoreRequest {
 
 message RequestRestoreResponse {
   int32 result = 1;
+}
+
+message ManagerToStringRequest {
+  int64 handle = 1;
 }
 
 message DataChanged1_1Request {
@@ -203,6 +218,10 @@ message SharedPreferencesBackupHelperRestoreEntityRequest {
 message SharedPreferencesBackupHelperWriteNewStateDescriptionRequest {
   int64 handle = 1;
   int64 arg0 = 2;
+}
+
+message SharedPreferencesBackupHelperToStringRequest {
+  int64 handle = 1;
 }
 
 message WriteEntityDataRequest {
@@ -358,15 +377,21 @@ message FileBackupHelperWriteNewStateDescriptionRequest {
   int64 arg0 = 2;
 }
 
+message FileBackupHelperToStringRequest {
+  int64 handle = 1;
+}
+
 service HelperService {
   rpc PerformBackup (PerformBackupRequest) returns (PerformBackupResponse);
   rpc RestoreEntity (RestoreEntityRequest) returns (RestoreEntityResponse);
   rpc WriteNewStateDescription (WriteNewStateDescriptionRequest) returns (WriteNewStateDescriptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FullBackupDataOutputService {
   rpc GetQuota (GetQuotaRequest) returns (GetQuotaResponse);
   rpc GetTransportFlags (GetTransportFlagsRequest) returns (GetTransportFlagsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataInputService {
@@ -375,12 +400,14 @@ service DataInputService {
   rpc ReadEntityData (ReadEntityDataRequest) returns (ReadEntityDataResponse);
   rpc ReadNextHeader (ReadNextHeaderRequest) returns (ReadNextHeaderResponse);
   rpc SkipEntityData (SkipEntityDataRequest) returns (SkipEntityDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RestoreObserverService {
   rpc OnUpdate (OnUpdateRequest) returns (OnUpdateResponse);
   rpc RestoreFinished (RestoreFinishedRequest) returns (RestoreFinishedResponse);
   rpc RestoreStarting (RestoreStartingRequest) returns (RestoreStartingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AgentHelperService {
@@ -388,6 +415,7 @@ service AgentHelperService {
   rpc AddHelper (AddHelperRequest) returns (AddHelperResponse);
   rpc OnBackup (OnBackupRequest) returns (OnBackupResponse);
   rpc OnRestore (OnRestoreRequest) returns (OnRestoreResponse);
+  rpc ToString (AgentHelperToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -395,6 +423,7 @@ service ManagerService {
   rpc DataChanged0 (DataChanged0Request) returns (DataChanged0Response);
   rpc GetUserForAncestralSerialNumber (GetUserForAncestralSerialNumberRequest) returns (GetUserForAncestralSerialNumberResponse);
   rpc RequestRestore (RequestRestoreRequest) returns (RequestRestoreResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
   rpc DataChanged1_1 (DataChanged1_1Request) returns (DataChanged1_1Response);
 }
 
@@ -403,6 +432,7 @@ service SharedPreferencesBackupHelperService {
   rpc PerformBackup (SharedPreferencesBackupHelperPerformBackupRequest) returns (PerformBackupResponse);
   rpc RestoreEntity (SharedPreferencesBackupHelperRestoreEntityRequest) returns (RestoreEntityResponse);
   rpc WriteNewStateDescription (SharedPreferencesBackupHelperWriteNewStateDescriptionRequest) returns (WriteNewStateDescriptionResponse);
+  rpc ToString (SharedPreferencesBackupHelperToStringRequest) returns (ToStringResponse);
 }
 
 service DataOutputService {
@@ -410,6 +440,7 @@ service DataOutputService {
   rpc GetTransportFlags (GetTransportFlagsRequest) returns (GetTransportFlagsResponse);
   rpc WriteEntityData (WriteEntityDataRequest) returns (WriteEntityDataResponse);
   rpc WriteEntityHeader (WriteEntityHeaderRequest) returns (WriteEntityHeaderResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AgentService {
@@ -423,6 +454,7 @@ service AgentService {
   rpc OnRestore3_1 (OnRestore3_1Request) returns (OnRestore3_1Response);
   rpc OnRestoreFile (OnRestoreFileRequest) returns (OnRestoreFileResponse);
   rpc OnRestoreFinished (OnRestoreFinishedRequest) returns (OnRestoreFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataInputStreamService {
@@ -431,6 +463,7 @@ service DataInputStreamService {
   rpc Read1_1 (Read1_1Request) returns (Read1_1Response);
   rpc Read3_2 (Read3_2Request) returns (Read3_2Response);
   rpc Size (SizeRequest) returns (SizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FileBackupHelperService {
@@ -438,4 +471,5 @@ service FileBackupHelperService {
   rpc PerformBackup (FileBackupHelperPerformBackupRequest) returns (PerformBackupResponse);
   rpc RestoreEntity (FileBackupHelperRestoreEntityRequest) returns (RestoreEntityResponse);
   rpc WriteNewStateDescription (FileBackupHelperWriteNewStateDescriptionRequest) returns (WriteNewStateDescriptionResponse);
+  rpc ToString (FileBackupHelperToStringRequest) returns (ToStringResponse);
 }

@@ -32,6 +32,15 @@ func (c *AppFunctionServiceClient) OnBind(ctx context.Context, arg0 int64) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppFunctionServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppFunctionExceptionClient wraps the gRPC AppFunctionExceptionService client.
 type AppFunctionExceptionClient struct {
 	svc pb.AppFunctionExceptionServiceClient
@@ -109,6 +118,17 @@ func (c *AppFunctionExceptionClient) WriteToParcel(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AppFunctionExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AppFunctionExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExecuteAppFunctionRequestClient wraps the gRPC ExecuteAppFunctionRequestService client.
 type ExecuteAppFunctionRequestClient struct {
 	svc pb.ExecuteAppFunctionRequestServiceClient
@@ -175,6 +195,15 @@ func (c *ExecuteAppFunctionRequestClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ExecuteAppFunctionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExecuteAppFunctionRequestBuilderClient wraps the gRPC ExecuteAppFunctionRequestBuilderService client.
 type ExecuteAppFunctionRequestBuilderClient struct {
 	svc pb.ExecuteAppFunctionRequestBuilderServiceClient
@@ -214,6 +243,36 @@ func (c *ExecuteAppFunctionRequestBuilderClient) SetParameters(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExecuteAppFunctionRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AppFunctionManagerClient wraps the gRPC AppFunctionManagerService client.
+type AppFunctionManagerClient struct {
+	svc pb.AppFunctionManagerServiceClient
+}
+
+// NewAppFunctionManagerClient creates a new AppFunctionManager client.
+func NewAppFunctionManagerClient(cc grpc.ClientConnInterface) *AppFunctionManagerClient {
+	return &AppFunctionManagerClient{
+		svc: pb.NewAppFunctionManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AppFunctionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -271,4 +330,15 @@ func (c *ExecuteAppFunctionResponseClient) WriteToParcel(ctx context.Context, ha
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ExecuteAppFunctionResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ExecuteAppFunctionResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

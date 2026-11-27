@@ -96,6 +96,40 @@ func (c *ArcMotionClient) SetMinimumVerticalAngle(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ArcMotionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AutoTransitionClient wraps the gRPC AutoTransitionService client.
+type AutoTransitionClient struct {
+	svc pb.AutoTransitionServiceClient
+}
+
+// NewAutoTransitionClient creates a new AutoTransition client.
+func NewAutoTransitionClient(cc grpc.ClientConnInterface) *AutoTransitionClient {
+	return &AutoTransitionClient{
+		svc: pb.NewAutoTransitionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AutoTransitionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InflaterClient wraps the gRPC InflaterService client.
 type InflaterClient struct {
 	svc pb.InflaterServiceClient
@@ -127,6 +161,15 @@ func (c *InflaterClient) InflateTransitionManager(ctx context.Context, arg0 int3
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InflaterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InflaterToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -231,6 +274,15 @@ func (c *PropagationClient) GetStartDelay(ctx context.Context, arg0 int64, arg1 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PropagationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PropagationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CircularPropagationClient wraps the gRPC CircularPropagationService client.
 type CircularPropagationClient struct {
 	svc pb.CircularPropagationServiceClient
@@ -265,6 +317,17 @@ func (c *CircularPropagationClient) SetPropagationSpeed(ctx context.Context, han
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CircularPropagationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SidePropagationClient wraps the gRPC SidePropagationService client.
@@ -310,6 +373,17 @@ func (c *SidePropagationClient) SetSide(ctx context.Context, handle int64, arg0 
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SidePropagationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TransitionClient wraps the gRPC TransitionService client.
@@ -812,6 +886,15 @@ func (c *EpicenterCallbackClient) OnGetEpicenter(ctx context.Context, arg0 int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EpicenterCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EpicenterCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TransitionListenerClient wraps the gRPC TransitionListenerService client.
 type TransitionListenerClient struct {
 	svc pb.TransitionListenerServiceClient
@@ -864,6 +947,15 @@ func (c *TransitionListenerClient) OnTransitionStart(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TransitionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TransitionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -904,6 +996,17 @@ func (c *ManagerClient) TransitionTo(ctx context.Context, handle int64, arg0 int
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BeginDelayedTransition1 calls the BeginDelayedTransition1 RPC.
@@ -1101,6 +1204,15 @@ func (c *VisibilityClient) SetMode(ctx context.Context, arg0 int32) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VisibilityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VisibilityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SceneClient wraps the gRPC SceneService client.
 type SceneClient struct {
 	svc pb.SceneServiceClient
@@ -1156,6 +1268,17 @@ func (c *SceneClient) SetExitAction(ctx context.Context, handle int64, arg0 int6
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SceneClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetCurrentScene calls the GetCurrentScene RPC.
@@ -1279,6 +1402,17 @@ func (c *ChangeTransformClient) SetReparentWithOverlay(ctx context.Context, hand
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeTransformClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeScrollClient wraps the gRPC ChangeScrollService client.
 type ChangeScrollClient struct {
 	svc pb.ChangeScrollServiceClient
@@ -1330,6 +1464,17 @@ func (c *ChangeScrollClient) GetTransitionProperties(ctx context.Context, handle
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChangeScrollClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1418,6 +1563,17 @@ func (c *ChangeBoundsClient) SetResizeClip(ctx context.Context, handle int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeBoundsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FadeClient wraps the gRPC FadeService client.
 type FadeClient struct {
 	svc pb.FadeServiceClient
@@ -1465,6 +1621,17 @@ func (c *FadeClient) OnDisappear(ctx context.Context, handle int64, arg0 int64, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FadeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1521,6 +1688,15 @@ func (c *ListenerAdapterClient) OnTransitionStart(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ListenerAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ListenerAdapterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PathMotionClient wraps the gRPC PathMotionService client.
 type PathMotionClient struct {
 	svc pb.PathMotionServiceClient
@@ -1543,6 +1719,15 @@ func (c *PathMotionClient) GetPath(ctx context.Context, arg0 float32, arg1 float
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PathMotionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathMotionToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1609,6 +1794,15 @@ func (c *VisibilityPropagationClient) GetViewY(ctx context.Context, arg0 int64) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *VisibilityPropagationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VisibilityPropagationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChangeImageTransformClient wraps the gRPC ChangeImageTransformService client.
 type ChangeImageTransformClient struct {
 	svc pb.ChangeImageTransformServiceClient
@@ -1664,6 +1858,17 @@ func (c *ChangeImageTransformClient) GetTransitionProperties(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChangeImageTransformClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PatternPathMotionClient wraps the gRPC PatternPathMotionService client.
 type PatternPathMotionClient struct {
 	svc pb.PatternPathMotionServiceClient
@@ -1709,6 +1914,17 @@ func (c *PatternPathMotionClient) SetPatternPath(ctx context.Context, handle int
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PatternPathMotionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ChangeClipBoundsClient wraps the gRPC ChangeClipBoundsService client.
@@ -1762,6 +1978,17 @@ func (c *ChangeClipBoundsClient) GetTransitionProperties(ctx context.Context, ha
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChangeClipBoundsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2290,6 +2517,17 @@ func (c *SetClient) Clone0_2(ctx context.Context, handle int64) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SlideClient wraps the gRPC SlideService client.
 type SlideClient struct {
 	svc pb.SlideServiceClient
@@ -2370,6 +2608,17 @@ func (c *SlideClient) SetSlideEdge(ctx context.Context, handle int64, arg0 int32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SlideClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExplodeClient wraps the gRPC ExplodeService client.
 type ExplodeClient struct {
 	svc pb.ExplodeServiceClient
@@ -2426,6 +2675,17 @@ func (c *ExplodeClient) OnDisappear(ctx context.Context, handle int64, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExplodeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

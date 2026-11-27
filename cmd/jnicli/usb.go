@@ -331,6 +331,22 @@ var usbDeviceConnectionSetInterfaceCmd = &cobra.Command{
 	},
 }
 
+var usbDeviceConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usbAccessoryCmd = &cobra.Command{
 	Use:   "accessory",
 	Short: "AccessoryService operations",
@@ -665,6 +681,25 @@ var usbRequestSetClientDataCmd = &cobra.Command{
 	},
 }
 
+var usbRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestServiceClient(grpcConn)
+		req := &pb.RequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usbInterfaceCmd = &cobra.Command{
 	Use:   "interface",
 	Short: "InterfaceService operations",
@@ -848,6 +883,46 @@ var usbInterfaceWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usbConstantsCmd = &cobra.Command{
+	Use:   "constants",
+	Short: "ConstantsService operations",
+}
+
+var usbConstantsNewConstantsCmd = &cobra.Command{
+	Use:   "new-constants",
+	Short: "NewConstants RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConstantsServiceClient(grpcConn)
+		req := &pb.NewConstantsRequest{}
+		resp, err := client.NewConstants(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usbConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConstantsServiceClient(grpcConn)
+		req := &pb.ConstantsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1757,6 +1832,22 @@ var usbManagerRequestPermission2_1Cmd = &cobra.Command{
 	},
 }
 
+var usbManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	usbDeviceConnectionBulkTransfer4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usbDeviceConnectionBulkTransfer4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1802,6 +1893,7 @@ func init() {
 	usbDeviceConnectionCmd.AddCommand(usbDeviceConnectionSetConfigurationCmd)
 	usbDeviceConnectionSetInterfaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usbDeviceConnectionCmd.AddCommand(usbDeviceConnectionSetInterfaceCmd)
+	usbDeviceConnectionCmd.AddCommand(usbDeviceConnectionToStringCmd)
 	usbCmd.AddCommand(usbDeviceConnectionCmd)
 	usbAccessoryCmd.AddCommand(usbAccessoryDescribeContentsCmd)
 	usbAccessoryEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1834,6 +1926,8 @@ func init() {
 	usbRequestSetClientDataCmd.Flags().Int64("handle", 0, "handle (int64)")
 	usbRequestSetClientDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usbRequestCmd.AddCommand(usbRequestSetClientDataCmd)
+	usbRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	usbRequestCmd.AddCommand(usbRequestToStringCmd)
 	usbCmd.AddCommand(usbRequestCmd)
 	usbInterfaceCmd.AddCommand(usbInterfaceDescribeContentsCmd)
 	usbInterfaceCmd.AddCommand(usbInterfaceGetAlternateSettingCmd)
@@ -1850,6 +1944,10 @@ func init() {
 	usbInterfaceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usbInterfaceCmd.AddCommand(usbInterfaceWriteToParcelCmd)
 	usbCmd.AddCommand(usbInterfaceCmd)
+	usbConstantsCmd.AddCommand(usbConstantsNewConstantsCmd)
+	usbConstantsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	usbConstantsCmd.AddCommand(usbConstantsToStringCmd)
+	usbCmd.AddCommand(usbConstantsCmd)
 	usbEndpointCmd.AddCommand(usbEndpointDescribeContentsCmd)
 	usbEndpointCmd.AddCommand(usbEndpointGetAddressCmd)
 	usbEndpointCmd.AddCommand(usbEndpointGetAttributesCmd)
@@ -1926,6 +2024,7 @@ func init() {
 	usbManagerRequestPermission2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usbManagerRequestPermission2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	usbManagerCmd.AddCommand(usbManagerRequestPermission2_1Cmd)
+	usbManagerCmd.AddCommand(usbManagerToStringCmd)
 	usbCmd.AddCommand(usbManagerCmd)
 	rootCmd.AddCommand(usbCmd)
 }

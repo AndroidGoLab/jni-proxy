@@ -86,6 +86,17 @@ func (c *TvInteractiveAppServiceInfoClient) WriteToParcel(ctx context.Context, h
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppServiceInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvInteractiveAppViewClient wraps the gRPC TvInteractiveAppViewService client.
 type TvInteractiveAppViewClient struct {
 	svc pb.TvInteractiveAppViewServiceClient
@@ -520,6 +531,17 @@ func (c *TvInteractiveAppViewClient) StopInteractiveApp(ctx context.Context, han
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvInteractiveAppViewOnUnhandledInputEventListenerClient wraps the gRPC TvInteractiveAppViewOnUnhandledInputEventListenerService client.
 type TvInteractiveAppViewOnUnhandledInputEventListenerClient struct {
 	svc pb.TvInteractiveAppViewOnUnhandledInputEventListenerServiceClient
@@ -539,6 +561,15 @@ func (c *TvInteractiveAppViewOnUnhandledInputEventListenerClient) OnUnhandledInp
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppViewOnUnhandledInputEventListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppViewOnUnhandledInputEventListenerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -795,6 +826,15 @@ func (c *TvInteractiveAppViewTvInteractiveAppCallbackClient) OnTimeShiftCommandR
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppViewTvInteractiveAppCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppViewTvInteractiveAppCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvInteractiveAppManagerClient wraps the gRPC TvInteractiveAppManagerService client.
 type TvInteractiveAppManagerClient struct {
 	svc pb.TvInteractiveAppManagerServiceClient
@@ -869,6 +909,15 @@ func (c *TvInteractiveAppManagerClient) UnregisterCallback(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvInteractiveAppManagerTvInteractiveAppCallbackClient wraps the gRPC TvInteractiveAppManagerTvInteractiveAppCallbackService client.
 type TvInteractiveAppManagerTvInteractiveAppCallbackClient struct {
 	svc pb.TvInteractiveAppManagerTvInteractiveAppCallbackServiceClient
@@ -914,6 +963,15 @@ func (c *TvInteractiveAppManagerTvInteractiveAppCallbackClient) OnTvInteractiveA
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppManagerTvInteractiveAppCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppManagerTvInteractiveAppCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TvInteractiveAppServiceClient wraps the gRPC TvInteractiveAppServiceService client.
@@ -983,6 +1041,15 @@ func (c *TvInteractiveAppServiceClient) OnUnregisterAppLinkInfo(ctx context.Cont
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TvInteractiveAppServiceSessionClient wraps the gRPC TvInteractiveAppServiceSessionService client.
@@ -1714,6 +1781,15 @@ func (c *TvInteractiveAppServiceSessionClient) SetVideoBounds(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TvInteractiveAppServiceSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvInteractiveAppServiceSessionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AppLinkInfoClient wraps the gRPC AppLinkInfoService client.

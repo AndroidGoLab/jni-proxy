@@ -25,6 +25,13 @@ message OnUnavailableRequest {
 message OnUnavailableResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetImsMmTelManagerRequest {
   int32 arg0 = 1;
 }
@@ -183,13 +190,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -463,17 +463,20 @@ service StateCallbackService {
   rpc OnAvailable (OnAvailableRequest) returns (OnAvailableResponse);
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnUnavailable (OnUnavailableRequest) returns (OnUnavailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
   rpc GetImsMmTelManager (GetImsMmTelManagerRequest) returns (GetImsMmTelManagerResponse);
   rpc GetImsRcsManager (GetImsRcsManagerRequest) returns (GetImsRcsManagerResponse);
   rpc GetProvisioningManager (GetProvisioningManagerRequest) returns (GetProvisioningManagerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RegistrationManagerService {
   rpc RegisterImsRegistrationCallback (RegisterImsRegistrationCallbackRequest) returns (RegisterImsRegistrationCallbackResponse);
   rpc UnregisterImsRegistrationCallback (UnregisterImsRegistrationCallbackRequest) returns (UnregisterImsRegistrationCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RegistrationManagerRegistrationCallbackService {
@@ -483,10 +486,12 @@ service RegistrationManagerRegistrationCallbackService {
   rpc OnRegistering1_1 (OnRegistering1_1Request) returns (OnRegistering1_1Response);
   rpc OnTechnologyChangeFailed (OnTechnologyChangeFailedRequest) returns (OnTechnologyChangeFailedResponse);
   rpc OnUnregistered (OnUnregisteredRequest) returns (OnUnregisteredResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RcsUceAdapterService {
   rpc IsUceSettingEnabled (IsUceSettingEnabledRequest) returns (IsUceSettingEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SipDetailsService {
@@ -510,6 +515,7 @@ service RcsManagerService {
   rpc RegisterImsStateCallback (RegisterImsStateCallbackRequest) returns (RegisterImsStateCallbackResponse);
   rpc UnregisterImsRegistrationCallback (UnregisterImsRegistrationCallbackRequest) returns (UnregisterImsRegistrationCallbackResponse);
   rpc UnregisterImsStateCallback (UnregisterImsStateCallbackRequest) returns (UnregisterImsStateCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MmTelManagerService {
@@ -526,14 +532,17 @@ service MmTelManagerService {
   rpc UnregisterImsRegistrationCallback (UnregisterImsRegistrationCallbackRequest) returns (UnregisterImsRegistrationCallbackResponse);
   rpc UnregisterImsStateCallback (UnregisterImsStateCallbackRequest) returns (UnregisterImsStateCallbackResponse);
   rpc UnregisterMmTelCapabilityCallback (UnregisterMmTelCapabilityCallbackRequest) returns (UnregisterMmTelCapabilityCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MmTelManagerCapabilityCallbackService {
   rpc OnCapabilitiesStatusChanged (OnCapabilitiesStatusChangedRequest) returns (OnCapabilitiesStatusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExceptionService {
   rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProvisioningManagerService {
@@ -545,11 +554,13 @@ service ProvisioningManagerService {
   rpc SetProvisioningStatusForCapability (SetProvisioningStatusForCapabilityRequest) returns (SetProvisioningStatusForCapabilityResponse);
   rpc SetRcsProvisioningStatusForCapability (SetRcsProvisioningStatusForCapabilityRequest) returns (SetRcsProvisioningStatusForCapabilityResponse);
   rpc UnregisterFeatureProvisioningChangedCallback (UnregisterFeatureProvisioningChangedCallbackRequest) returns (UnregisterFeatureProvisioningChangedCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProvisioningManagerFeatureProvisioningCallbackService {
   rpc OnFeatureProvisioningChanged (OnFeatureProvisioningChangedRequest) returns (OnFeatureProvisioningChangedResponse);
   rpc OnRcsFeatureProvisioningChanged (OnRcsFeatureProvisioningChangedRequest) returns (OnRcsFeatureProvisioningChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReasonInfoService {

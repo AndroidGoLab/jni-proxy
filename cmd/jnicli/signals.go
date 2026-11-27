@@ -124,9 +124,41 @@ var signalsUpdateSignalsRequestBuilderSetUpdateUriCmd = &cobra.Command{
 	},
 }
 
+var signalsUpdateSignalsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpdateSignalsRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var signalsProtectedSignalsManagerCmd = &cobra.Command{
 	Use:   "protected-signals-manager",
 	Short: "ProtectedSignalsManagerService operations",
+}
+
+var signalsProtectedSignalsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProtectedSignalsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var signalsProtectedSignalsManagerGetCmd = &cobra.Command{
@@ -158,7 +190,9 @@ func init() {
 	signalsUpdateSignalsRequestBuilderCmd.AddCommand(signalsUpdateSignalsRequestBuilderBuildCmd)
 	signalsUpdateSignalsRequestBuilderSetUpdateUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	signalsUpdateSignalsRequestBuilderCmd.AddCommand(signalsUpdateSignalsRequestBuilderSetUpdateUriCmd)
+	signalsUpdateSignalsRequestBuilderCmd.AddCommand(signalsUpdateSignalsRequestBuilderToStringCmd)
 	signalsCmd.AddCommand(signalsUpdateSignalsRequestBuilderCmd)
+	signalsProtectedSignalsManagerCmd.AddCommand(signalsProtectedSignalsManagerToStringCmd)
 	signalsProtectedSignalsManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	signalsProtectedSignalsManagerCmd.AddCommand(signalsProtectedSignalsManagerGetCmd)
 	signalsCmd.AddCommand(signalsProtectedSignalsManagerCmd)

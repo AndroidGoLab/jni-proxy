@@ -36,6 +36,22 @@ var appfunctionsAppFunctionServiceOnBindCmd = &cobra.Command{
 	},
 }
 
+var appfunctionsAppFunctionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppFunctionServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appfunctionsAppFunctionExceptionCmd = &cobra.Command{
 	Use:   "app-function-exception",
 	Short: "AppFunctionExceptionService operations",
@@ -183,6 +199,25 @@ var appfunctionsAppFunctionExceptionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appfunctionsAppFunctionExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppFunctionExceptionServiceClient(grpcConn)
+		req := &pb.AppFunctionExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appfunctionsExecuteAppFunctionRequestCmd = &cobra.Command{
 	Use:   "execute-app-function-request",
 	Short: "ExecuteAppFunctionRequestService operations",
@@ -290,6 +325,22 @@ var appfunctionsExecuteAppFunctionRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appfunctionsExecuteAppFunctionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteAppFunctionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appfunctionsExecuteAppFunctionRequestBuilderCmd = &cobra.Command{
 	Use:   "execute-app-function-request-builder",
 	Short: "ExecuteAppFunctionRequestBuilderService operations",
@@ -342,6 +393,43 @@ var appfunctionsExecuteAppFunctionRequestBuilderSetParametersCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.SetParameters(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appfunctionsExecuteAppFunctionRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteAppFunctionRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appfunctionsAppFunctionManagerCmd = &cobra.Command{
+	Use:   "app-function-manager",
+	Short: "AppFunctionManagerService operations",
+}
+
+var appfunctionsAppFunctionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppFunctionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -455,9 +543,29 @@ var appfunctionsExecuteAppFunctionResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appfunctionsExecuteAppFunctionResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteAppFunctionResponseServiceClient(grpcConn)
+		req := &pb.ExecuteAppFunctionResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	appfunctionsAppFunctionServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsAppFunctionServiceCmd.AddCommand(appfunctionsAppFunctionServiceOnBindCmd)
+	appfunctionsAppFunctionServiceCmd.AddCommand(appfunctionsAppFunctionServiceToStringCmd)
 	appfunctionsCmd.AddCommand(appfunctionsAppFunctionServiceCmd)
 	appfunctionsAppFunctionExceptionNewAppFunctionExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appfunctionsAppFunctionExceptionNewAppFunctionExceptionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -476,6 +584,8 @@ func init() {
 	appfunctionsAppFunctionExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsAppFunctionExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appfunctionsAppFunctionExceptionCmd.AddCommand(appfunctionsAppFunctionExceptionWriteToParcelCmd)
+	appfunctionsAppFunctionExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appfunctionsAppFunctionExceptionCmd.AddCommand(appfunctionsAppFunctionExceptionToStringCmd)
 	appfunctionsCmd.AddCommand(appfunctionsAppFunctionExceptionCmd)
 	appfunctionsExecuteAppFunctionRequestCmd.AddCommand(appfunctionsExecuteAppFunctionRequestDescribeContentsCmd)
 	appfunctionsExecuteAppFunctionRequestCmd.AddCommand(appfunctionsExecuteAppFunctionRequestGetExtrasCmd)
@@ -485,13 +595,17 @@ func init() {
 	appfunctionsExecuteAppFunctionRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsExecuteAppFunctionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appfunctionsExecuteAppFunctionRequestCmd.AddCommand(appfunctionsExecuteAppFunctionRequestWriteToParcelCmd)
+	appfunctionsExecuteAppFunctionRequestCmd.AddCommand(appfunctionsExecuteAppFunctionRequestToStringCmd)
 	appfunctionsCmd.AddCommand(appfunctionsExecuteAppFunctionRequestCmd)
 	appfunctionsExecuteAppFunctionRequestBuilderCmd.AddCommand(appfunctionsExecuteAppFunctionRequestBuilderBuildCmd)
 	appfunctionsExecuteAppFunctionRequestBuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsExecuteAppFunctionRequestBuilderCmd.AddCommand(appfunctionsExecuteAppFunctionRequestBuilderSetExtrasCmd)
 	appfunctionsExecuteAppFunctionRequestBuilderSetParametersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsExecuteAppFunctionRequestBuilderCmd.AddCommand(appfunctionsExecuteAppFunctionRequestBuilderSetParametersCmd)
+	appfunctionsExecuteAppFunctionRequestBuilderCmd.AddCommand(appfunctionsExecuteAppFunctionRequestBuilderToStringCmd)
 	appfunctionsCmd.AddCommand(appfunctionsExecuteAppFunctionRequestBuilderCmd)
+	appfunctionsAppFunctionManagerCmd.AddCommand(appfunctionsAppFunctionManagerToStringCmd)
+	appfunctionsCmd.AddCommand(appfunctionsAppFunctionManagerCmd)
 	appfunctionsExecuteAppFunctionResponseNewExecuteAppFunctionResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsExecuteAppFunctionResponseCmd.AddCommand(appfunctionsExecuteAppFunctionResponseNewExecuteAppFunctionResponseCmd)
 	appfunctionsExecuteAppFunctionResponseDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -504,6 +618,8 @@ func init() {
 	appfunctionsExecuteAppFunctionResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appfunctionsExecuteAppFunctionResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appfunctionsExecuteAppFunctionResponseCmd.AddCommand(appfunctionsExecuteAppFunctionResponseWriteToParcelCmd)
+	appfunctionsExecuteAppFunctionResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appfunctionsExecuteAppFunctionResponseCmd.AddCommand(appfunctionsExecuteAppFunctionResponseToStringCmd)
 	appfunctionsCmd.AddCommand(appfunctionsExecuteAppFunctionResponseCmd)
 	rootCmd.AddCommand(appfunctionsCmd)
 }

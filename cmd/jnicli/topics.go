@@ -164,6 +164,22 @@ var topicsManagerCmd = &cobra.Command{
 	Short: "ManagerService operations",
 }
 
+var topicsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var topicsManagerGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -402,6 +418,22 @@ var topicsGetTopicsResponseHashCodeCmd = &cobra.Command{
 	},
 }
 
+var topicsGetTopicsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetTopicsResponseServiceClient(grpcConn)
+		req := &pb.GetTopicsResponseToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var topicsGetTopicsResponseBuilderCmd = &cobra.Command{
 	Use:   "get-topics-response-builder",
 	Short: "GetTopicsResponseBuilderService operations",
@@ -416,6 +448,22 @@ var topicsGetTopicsResponseBuilderBuildCmd = &cobra.Command{
 		client := pb.NewGetTopicsResponseBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var topicsGetTopicsResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetTopicsResponseBuilderServiceClient(grpcConn)
+		req := &pb.GetTopicsResponseBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -453,6 +501,22 @@ var topicsGetTopicsRequestShouldRecordObservationCmd = &cobra.Command{
 		client := pb.NewGetTopicsRequestServiceClient(grpcConn)
 		req := &pb.ShouldRecordObservationRequest{}
 		resp, err := client.ShouldRecordObservation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var topicsGetTopicsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetTopicsRequestServiceClient(grpcConn)
+		req := &pb.GetTopicsRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -519,6 +583,22 @@ var topicsGetTopicsRequestBuilderSetShouldRecordObservationCmd = &cobra.Command{
 	},
 }
 
+var topicsGetTopicsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetTopicsRequestBuilderServiceClient(grpcConn)
+		req := &pb.GetTopicsRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	topicsEncryptedTopicNewEncryptedTopicCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	topicsEncryptedTopicNewEncryptedTopicCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -538,6 +618,7 @@ func init() {
 	topicsEncryptedTopicToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	topicsEncryptedTopicCmd.AddCommand(topicsEncryptedTopicToStringCmd)
 	topicsCmd.AddCommand(topicsEncryptedTopicCmd)
+	topicsManagerCmd.AddCommand(topicsManagerToStringCmd)
 	topicsManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	topicsManagerCmd.AddCommand(topicsManagerGetCmd)
 	topicsCmd.AddCommand(topicsManagerCmd)
@@ -564,17 +645,21 @@ func init() {
 	topicsGetTopicsResponseCmd.AddCommand(topicsGetTopicsResponseGetEncryptedTopicsCmd)
 	topicsGetTopicsResponseCmd.AddCommand(topicsGetTopicsResponseGetTopicsCmd)
 	topicsGetTopicsResponseCmd.AddCommand(topicsGetTopicsResponseHashCodeCmd)
+	topicsGetTopicsResponseCmd.AddCommand(topicsGetTopicsResponseToStringCmd)
 	topicsCmd.AddCommand(topicsGetTopicsResponseCmd)
 	topicsGetTopicsResponseBuilderCmd.AddCommand(topicsGetTopicsResponseBuilderBuildCmd)
+	topicsGetTopicsResponseBuilderCmd.AddCommand(topicsGetTopicsResponseBuilderToStringCmd)
 	topicsCmd.AddCommand(topicsGetTopicsResponseBuilderCmd)
 	topicsGetTopicsRequestCmd.AddCommand(topicsGetTopicsRequestGetAdsSdkNameCmd)
 	topicsGetTopicsRequestCmd.AddCommand(topicsGetTopicsRequestShouldRecordObservationCmd)
+	topicsGetTopicsRequestCmd.AddCommand(topicsGetTopicsRequestToStringCmd)
 	topicsCmd.AddCommand(topicsGetTopicsRequestCmd)
 	topicsGetTopicsRequestBuilderCmd.AddCommand(topicsGetTopicsRequestBuilderBuildCmd)
 	topicsGetTopicsRequestBuilderSetAdsSdkNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	topicsGetTopicsRequestBuilderCmd.AddCommand(topicsGetTopicsRequestBuilderSetAdsSdkNameCmd)
 	topicsGetTopicsRequestBuilderSetShouldRecordObservationCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	topicsGetTopicsRequestBuilderCmd.AddCommand(topicsGetTopicsRequestBuilderSetShouldRecordObservationCmd)
+	topicsGetTopicsRequestBuilderCmd.AddCommand(topicsGetTopicsRequestBuilderToStringCmd)
 	topicsCmd.AddCommand(topicsGetTopicsRequestBuilderCmd)
 	rootCmd.AddCommand(topicsCmd)
 }

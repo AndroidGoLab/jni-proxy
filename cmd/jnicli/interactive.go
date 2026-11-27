@@ -159,6 +159,25 @@ var interactiveTvInteractiveAppServiceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var interactiveTvInteractiveAppServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppServiceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var interactiveTvInteractiveAppViewCmd = &cobra.Command{
 	Use:   "tv-interactive-app-view",
 	Short: "TvInteractiveAppViewService operations",
@@ -1184,6 +1203,25 @@ var interactiveTvInteractiveAppViewStopInteractiveAppCmd = &cobra.Command{
 	},
 }
 
+var interactiveTvInteractiveAppViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var interactiveTvInteractiveAppViewOnUnhandledInputEventListenerCmd = &cobra.Command{
 	Use:   "tv-interactive-app-view-on-unhandled-input-event-listener",
 	Short: "TvInteractiveAppViewOnUnhandledInputEventListenerService operations",
@@ -1201,6 +1239,22 @@ var interactiveTvInteractiveAppViewOnUnhandledInputEventListenerOnUnhandledInput
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnhandledInputEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var interactiveTvInteractiveAppViewOnUnhandledInputEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppViewOnUnhandledInputEventListenerServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppViewOnUnhandledInputEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1808,6 +1862,22 @@ var interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnTimeShiftCommandReq
 	},
 }
 
+var interactiveTvInteractiveAppViewTvInteractiveAppCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppViewTvInteractiveAppCallbackServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppViewTvInteractiveAppCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var interactiveTvInteractiveAppManagerCmd = &cobra.Command{
 	Use:   "tv-interactive-app-manager",
 	Short: "TvInteractiveAppManagerService operations",
@@ -1952,6 +2022,22 @@ var interactiveTvInteractiveAppManagerUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var interactiveTvInteractiveAppManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppManagerServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var interactiveTvInteractiveAppManagerTvInteractiveAppCallbackCmd = &cobra.Command{
 	Use:   "tv-interactive-app-manager-tv-interactive-app-callback",
 	Short: "TvInteractiveAppManagerTvInteractiveAppCallbackService operations",
@@ -2035,6 +2121,22 @@ var interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnTvInteractiveApp
 			req.Arg3 = v
 		}
 		resp, err := client.OnTvInteractiveAppServiceStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var interactiveTvInteractiveAppManagerTvInteractiveAppCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppManagerTvInteractiveAppCallbackServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppManagerTvInteractiveAppCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2163,6 +2265,22 @@ var interactiveTvInteractiveAppServiceOnUnregisterAppLinkInfoCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnregisterAppLinkInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var interactiveTvInteractiveAppServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppServiceServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3873,6 +3991,22 @@ var interactiveTvInteractiveAppServiceSessionSetVideoBoundsCmd = &cobra.Command{
 	},
 }
 
+var interactiveTvInteractiveAppServiceSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvInteractiveAppServiceSessionServiceClient(grpcConn)
+		req := &pb.TvInteractiveAppServiceSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var interactiveAppLinkInfoCmd = &cobra.Command{
 	Use:   "app-link-info",
 	Short: "AppLinkInfoService operations",
@@ -4022,6 +4156,8 @@ func init() {
 	interactiveTvInteractiveAppServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	interactiveTvInteractiveAppServiceInfoCmd.AddCommand(interactiveTvInteractiveAppServiceInfoWriteToParcelCmd)
+	interactiveTvInteractiveAppServiceInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	interactiveTvInteractiveAppServiceInfoCmd.AddCommand(interactiveTvInteractiveAppServiceInfoToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppServiceInfoCmd)
 	interactiveTvInteractiveAppViewNewTvInteractiveAppViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppViewCmd.AddCommand(interactiveTvInteractiveAppViewNewTvInteractiveAppViewCmd)
@@ -4168,9 +4304,12 @@ func init() {
 	interactiveTvInteractiveAppViewCmd.AddCommand(interactiveTvInteractiveAppViewStartInteractiveAppCmd)
 	interactiveTvInteractiveAppViewStopInteractiveAppCmd.Flags().Int64("handle", 0, "handle (int64)")
 	interactiveTvInteractiveAppViewCmd.AddCommand(interactiveTvInteractiveAppViewStopInteractiveAppCmd)
+	interactiveTvInteractiveAppViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	interactiveTvInteractiveAppViewCmd.AddCommand(interactiveTvInteractiveAppViewToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppViewCmd)
 	interactiveTvInteractiveAppViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppViewOnUnhandledInputEventListenerCmd.AddCommand(interactiveTvInteractiveAppViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd)
+	interactiveTvInteractiveAppViewOnUnhandledInputEventListenerCmd.AddCommand(interactiveTvInteractiveAppViewOnUnhandledInputEventListenerToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppViewOnUnhandledInputEventListenerCmd)
 	interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnBiInteractiveAppCreatedCmd.Flags().String("arg0", "", "arg0 (string)")
 	interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnBiInteractiveAppCreatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4262,6 +4401,7 @@ func init() {
 	interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnTimeShiftCommandRequestCmd.Flags().String("arg1", "", "arg1 (string)")
 	interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnTimeShiftCommandRequestCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	interactiveTvInteractiveAppViewTvInteractiveAppCallbackCmd.AddCommand(interactiveTvInteractiveAppViewTvInteractiveAppCallbackOnTimeShiftCommandRequestCmd)
+	interactiveTvInteractiveAppViewTvInteractiveAppCallbackCmd.AddCommand(interactiveTvInteractiveAppViewTvInteractiveAppCallbackToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppViewTvInteractiveAppCallbackCmd)
 	interactiveTvInteractiveAppManagerCmd.AddCommand(interactiveTvInteractiveAppManagerGetAppLinkInfoListCmd)
 	interactiveTvInteractiveAppManagerCmd.AddCommand(interactiveTvInteractiveAppManagerGetTvInteractiveAppServiceListCmd)
@@ -4279,6 +4419,7 @@ func init() {
 	interactiveTvInteractiveAppManagerCmd.AddCommand(interactiveTvInteractiveAppManagerUnregisterAppLinkInfoCmd)
 	interactiveTvInteractiveAppManagerUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppManagerCmd.AddCommand(interactiveTvInteractiveAppManagerUnregisterCallbackCmd)
+	interactiveTvInteractiveAppManagerCmd.AddCommand(interactiveTvInteractiveAppManagerToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppManagerCmd)
 	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnInteractiveAppServiceAddedCmd.Flags().String("arg0", "", "arg0 (string)")
 	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackCmd.AddCommand(interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnInteractiveAppServiceAddedCmd)
@@ -4291,6 +4432,7 @@ func init() {
 	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnTvInteractiveAppServiceStateChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnTvInteractiveAppServiceStateChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackCmd.AddCommand(interactiveTvInteractiveAppManagerTvInteractiveAppCallbackOnTvInteractiveAppServiceStateChangedCmd)
+	interactiveTvInteractiveAppManagerTvInteractiveAppCallbackCmd.AddCommand(interactiveTvInteractiveAppManagerTvInteractiveAppCallbackToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppManagerTvInteractiveAppCallbackCmd)
 	interactiveTvInteractiveAppServiceNotifyStateChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	interactiveTvInteractiveAppServiceNotifyStateChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4307,6 +4449,7 @@ func init() {
 	interactiveTvInteractiveAppServiceCmd.AddCommand(interactiveTvInteractiveAppServiceOnRegisterAppLinkInfoCmd)
 	interactiveTvInteractiveAppServiceOnUnregisterAppLinkInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppServiceCmd.AddCommand(interactiveTvInteractiveAppServiceOnUnregisterAppLinkInfoCmd)
+	interactiveTvInteractiveAppServiceCmd.AddCommand(interactiveTvInteractiveAppServiceToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppServiceCmd)
 	interactiveTvInteractiveAppServiceSessionCmd.AddCommand(interactiveTvInteractiveAppServiceSessionIsMediaViewEnabledCmd)
 	interactiveTvInteractiveAppServiceSessionLayoutSurfaceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4510,6 +4653,7 @@ func init() {
 	interactiveTvInteractiveAppServiceSessionCmd.AddCommand(interactiveTvInteractiveAppServiceSessionSetTvRecordingInfoCmd)
 	interactiveTvInteractiveAppServiceSessionSetVideoBoundsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	interactiveTvInteractiveAppServiceSessionCmd.AddCommand(interactiveTvInteractiveAppServiceSessionSetVideoBoundsCmd)
+	interactiveTvInteractiveAppServiceSessionCmd.AddCommand(interactiveTvInteractiveAppServiceSessionToStringCmd)
 	interactiveCmd.AddCommand(interactiveTvInteractiveAppServiceSessionCmd)
 	interactiveAppLinkInfoNewAppLinkInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	interactiveAppLinkInfoNewAppLinkInfoCmd.Flags().String("arg1", "", "arg1 (string)")

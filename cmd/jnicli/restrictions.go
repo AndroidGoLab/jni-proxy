@@ -70,6 +70,22 @@ var restrictionsReceiverOnRequestPermissionCmd = &cobra.Command{
 	},
 }
 
+var restrictionsReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	restrictionsReceiverOnReceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	restrictionsReceiverOnReceiveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -80,6 +96,7 @@ func init() {
 	restrictionsReceiverOnRequestPermissionCmd.Flags().String("arg3", "", "arg3 (string)")
 	restrictionsReceiverOnRequestPermissionCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	restrictionsReceiverCmd.AddCommand(restrictionsReceiverOnRequestPermissionCmd)
+	restrictionsReceiverCmd.AddCommand(restrictionsReceiverToStringCmd)
 	restrictionsCmd.AddCommand(restrictionsReceiverCmd)
 	rootCmd.AddCommand(restrictionsCmd)
 }

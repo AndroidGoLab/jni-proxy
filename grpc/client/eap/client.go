@@ -30,6 +30,15 @@ func (c *InfoClient) GetEapMethodType(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AkaInfoClient wraps the gRPC AkaInfoService client.
 type AkaInfoClient struct {
 	svc pb.AkaInfoServiceClient
@@ -47,6 +56,15 @@ func (c *AkaInfoClient) GetReauthId(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetReauthId(ctx, &pb.GetReauthIdRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AkaInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -79,6 +97,15 @@ func (c *AkaInfoBuilderClient) SetReauthId(ctx context.Context, arg0 int64) (int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AkaInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -165,6 +192,15 @@ func (c *SessionConfigClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -276,6 +312,15 @@ func (c *SessionConfigBuilderClient) SetEapTtlsConfig(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigEapAkaConfigClient wraps the gRPC SessionConfigEapAkaConfigService client.
 type SessionConfigEapAkaConfigClient struct {
 	svc pb.SessionConfigEapAkaConfigServiceClient
@@ -335,6 +380,15 @@ func (c *SessionConfigEapAkaConfigClient) HashCode(ctx context.Context) (int32, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapAkaConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigEapAkaOptionClient wraps the gRPC SessionConfigEapAkaOptionService client.
 type SessionConfigEapAkaOptionClient struct {
 	svc pb.SessionConfigEapAkaOptionServiceClient
@@ -372,6 +426,15 @@ func (c *SessionConfigEapAkaOptionClient) HashCode(ctx context.Context) (int32, 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapAkaOptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -426,6 +489,15 @@ func (c *SessionConfigEapAkaPrimeConfigClient) HashCode(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapAkaPrimeConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigEapMethodConfigClient wraps the gRPC SessionConfigEapMethodConfigService client.
 type SessionConfigEapMethodConfigClient struct {
 	svc pb.SessionConfigEapMethodConfigServiceClient
@@ -463,6 +535,15 @@ func (c *SessionConfigEapMethodConfigClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapMethodConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -517,6 +598,15 @@ func (c *SessionConfigEapMsChapV2ConfigClient) HashCode(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapMsChapV2ConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigEapSimConfigClient wraps the gRPC SessionConfigEapSimConfigService client.
 type SessionConfigEapSimConfigClient struct {
 	svc pb.SessionConfigEapSimConfigServiceClient
@@ -567,6 +657,15 @@ func (c *SessionConfigEapSimConfigClient) HashCode(ctx context.Context) (int32, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapSimConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigEapTtlsConfigClient wraps the gRPC SessionConfigEapTtlsConfigService client.
 type SessionConfigEapTtlsConfigClient struct {
 	svc pb.SessionConfigEapTtlsConfigServiceClient
@@ -613,6 +712,15 @@ func (c *SessionConfigEapTtlsConfigClient) HashCode(ctx context.Context) (int32,
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionConfigEapTtlsConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

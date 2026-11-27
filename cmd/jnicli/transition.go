@@ -193,6 +193,71 @@ var transitionArcMotionSetMinimumVerticalAngleCmd = &cobra.Command{
 	},
 }
 
+var transitionArcMotionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArcMotionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionAutoTransitionCmd = &cobra.Command{
+	Use:   "auto-transition",
+	Short: "AutoTransitionService operations",
+}
+
+var transitionAutoTransitionNewAutoTransitionCmd = &cobra.Command{
+	Use:   "new-auto-transition",
+	Short: "NewAutoTransition RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAutoTransitionServiceClient(grpcConn)
+		req := &pb.NewAutoTransitionRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewAutoTransition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionAutoTransitionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAutoTransitionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionInflaterCmd = &cobra.Command{
 	Use:   "inflater",
 	Short: "InflaterService operations",
@@ -232,6 +297,22 @@ var transitionInflaterInflateTransitionManagerCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.InflateTransitionManager(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionInflaterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInflaterServiceClient(grpcConn)
+		req := &pb.InflaterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -407,6 +488,22 @@ var transitionPropagationGetStartDelayCmd = &cobra.Command{
 	},
 }
 
+var transitionPropagationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropagationServiceClient(grpcConn)
+		req := &pb.PropagationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionCircularPropagationCmd = &cobra.Command{
 	Use:   "circular-propagation",
 	Short: "CircularPropagationService operations",
@@ -474,6 +571,25 @@ var transitionCircularPropagationSetPropagationSpeedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPropagationSpeed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionCircularPropagationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCircularPropagationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -570,6 +686,25 @@ var transitionSidePropagationSetSideCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSide(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionSidePropagationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSidePropagationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1462,6 +1597,22 @@ var transitionEpicenterCallbackOnGetEpicenterCmd = &cobra.Command{
 	},
 }
 
+var transitionEpicenterCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEpicenterCallbackServiceClient(grpcConn)
+		req := &pb.EpicenterCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionTransitionListenerCmd = &cobra.Command{
 	Use:   "transition-listener",
 	Short: "TransitionListenerService operations",
@@ -1562,6 +1713,22 @@ var transitionTransitionListenerOnTransitionStartCmd = &cobra.Command{
 	},
 }
 
+var transitionTransitionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransitionListenerServiceClient(grpcConn)
+		req := &pb.TransitionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -1651,6 +1818,25 @@ var transitionManagerTransitionToCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.TransitionTo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2052,6 +2238,22 @@ var transitionVisibilitySetModeCmd = &cobra.Command{
 	},
 }
 
+var transitionVisibilityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisibilityServiceClient(grpcConn)
+		req := &pb.VisibilityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionSceneCmd = &cobra.Command{
 	Use:   "scene",
 	Short: "SceneService operations",
@@ -2170,6 +2372,25 @@ var transitionSceneSetExitActionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetExitAction(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionSceneToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSceneServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2427,6 +2648,25 @@ var transitionChangeTransformSetReparentWithOverlayCmd = &cobra.Command{
 	},
 }
 
+var transitionChangeTransformToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeTransformServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionChangeScrollCmd = &cobra.Command{
 	Use:   "change-scroll",
 	Short: "ChangeScrollService operations",
@@ -2538,6 +2778,25 @@ var transitionChangeScrollGetTransitionPropertiesCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetTransitionProperties(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionChangeScrollToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeScrollServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2726,6 +2985,25 @@ var transitionChangeBoundsSetResizeClipCmd = &cobra.Command{
 	},
 }
 
+var transitionChangeBoundsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeBoundsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionFadeCmd = &cobra.Command{
 	Use:   "fade",
 	Short: "FadeService operations",
@@ -2837,6 +3115,25 @@ var transitionFadeOnDisappearCmd = &cobra.Command{
 	},
 }
 
+var transitionFadeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFadeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionListenerAdapterCmd = &cobra.Command{
 	Use:   "listener-adapter",
 	Short: "ListenerAdapterService operations",
@@ -2937,6 +3234,22 @@ var transitionListenerAdapterOnTransitionStartCmd = &cobra.Command{
 	},
 }
 
+var transitionListenerAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerAdapterServiceClient(grpcConn)
+		req := &pb.ListenerAdapterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionPathMotionCmd = &cobra.Command{
 	Use:   "path-motion",
 	Short: "PathMotionService operations",
@@ -2963,6 +3276,22 @@ var transitionPathMotionGetPathCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.GetPath(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionPathMotionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathMotionServiceClient(grpcConn)
+		req := &pb.PathMotionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3060,6 +3389,22 @@ var transitionVisibilityPropagationGetViewYCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetViewY(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionVisibilityPropagationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisibilityPropagationServiceClient(grpcConn)
+		req := &pb.VisibilityPropagationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3185,6 +3530,25 @@ var transitionChangeImageTransformGetTransitionPropertiesCmd = &cobra.Command{
 	},
 }
 
+var transitionChangeImageTransformToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeImageTransformServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionPatternPathMotionCmd = &cobra.Command{
 	Use:   "pattern-path-motion",
 	Short: "PatternPathMotionService operations",
@@ -3277,6 +3641,25 @@ var transitionPatternPathMotionSetPatternPathCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPatternPath(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionPatternPathMotionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPatternPathMotionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3395,6 +3778,25 @@ var transitionChangeClipBoundsGetTransitionPropertiesCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetTransitionProperties(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var transitionChangeClipBoundsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeClipBoundsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4394,6 +4796,25 @@ var transitionSetClone0_2Cmd = &cobra.Command{
 	},
 }
 
+var transitionSetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionSlideCmd = &cobra.Command{
 	Use:   "slide",
 	Short: "SlideService operations",
@@ -4568,6 +4989,25 @@ var transitionSlideSetSlideEdgeCmd = &cobra.Command{
 	},
 }
 
+var transitionSlideToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSlideServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var transitionExplodeCmd = &cobra.Command{
 	Use:   "explode",
 	Short: "ExplodeService operations",
@@ -4701,6 +5141,25 @@ var transitionExplodeOnDisappearCmd = &cobra.Command{
 	},
 }
 
+var transitionExplodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExplodeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	transitionArcMotionNewArcMotionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionArcMotionNewArcMotionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4726,12 +5185,21 @@ func init() {
 	transitionArcMotionSetMinimumVerticalAngleCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionArcMotionSetMinimumVerticalAngleCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	transitionArcMotionCmd.AddCommand(transitionArcMotionSetMinimumVerticalAngleCmd)
+	transitionArcMotionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionArcMotionCmd.AddCommand(transitionArcMotionToStringCmd)
 	transitionCmd.AddCommand(transitionArcMotionCmd)
+	transitionAutoTransitionNewAutoTransitionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	transitionAutoTransitionNewAutoTransitionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	transitionAutoTransitionCmd.AddCommand(transitionAutoTransitionNewAutoTransitionCmd)
+	transitionAutoTransitionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionAutoTransitionCmd.AddCommand(transitionAutoTransitionToStringCmd)
+	transitionCmd.AddCommand(transitionAutoTransitionCmd)
 	transitionInflaterInflateTransitionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	transitionInflaterCmd.AddCommand(transitionInflaterInflateTransitionCmd)
 	transitionInflaterInflateTransitionManagerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	transitionInflaterInflateTransitionManagerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	transitionInflaterCmd.AddCommand(transitionInflaterInflateTransitionManagerCmd)
+	transitionInflaterCmd.AddCommand(transitionInflaterToStringCmd)
 	transitionInflaterFromCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionInflaterCmd.AddCommand(transitionInflaterFromCmd)
 	transitionCmd.AddCommand(transitionInflaterCmd)
@@ -4752,6 +5220,7 @@ func init() {
 	transitionPropagationGetStartDelayCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	transitionPropagationGetStartDelayCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	transitionPropagationCmd.AddCommand(transitionPropagationGetStartDelayCmd)
+	transitionPropagationCmd.AddCommand(transitionPropagationToStringCmd)
 	transitionCmd.AddCommand(transitionPropagationCmd)
 	transitionCircularPropagationCmd.AddCommand(transitionCircularPropagationNewCircularPropagationCmd)
 	transitionCircularPropagationGetStartDelayCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4763,6 +5232,8 @@ func init() {
 	transitionCircularPropagationSetPropagationSpeedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionCircularPropagationSetPropagationSpeedCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	transitionCircularPropagationCmd.AddCommand(transitionCircularPropagationSetPropagationSpeedCmd)
+	transitionCircularPropagationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionCircularPropagationCmd.AddCommand(transitionCircularPropagationToStringCmd)
 	transitionCmd.AddCommand(transitionCircularPropagationCmd)
 	transitionSidePropagationCmd.AddCommand(transitionSidePropagationNewSidePropagationCmd)
 	transitionSidePropagationGetStartDelayCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4777,6 +5248,8 @@ func init() {
 	transitionSidePropagationSetSideCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionSidePropagationSetSideCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	transitionSidePropagationCmd.AddCommand(transitionSidePropagationSetSideCmd)
+	transitionSidePropagationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionSidePropagationCmd.AddCommand(transitionSidePropagationToStringCmd)
 	transitionCmd.AddCommand(transitionSidePropagationCmd)
 	transitionTransitionAddListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionTransitionCmd.AddCommand(transitionTransitionAddListenerCmd)
@@ -4867,6 +5340,7 @@ func init() {
 	transitionCmd.AddCommand(transitionTransitionCmd)
 	transitionEpicenterCallbackOnGetEpicenterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionEpicenterCallbackCmd.AddCommand(transitionEpicenterCallbackOnGetEpicenterCmd)
+	transitionEpicenterCallbackCmd.AddCommand(transitionEpicenterCallbackToStringCmd)
 	transitionCmd.AddCommand(transitionEpicenterCallbackCmd)
 	transitionTransitionListenerOnTransitionCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionTransitionListenerCmd.AddCommand(transitionTransitionListenerOnTransitionCancelCmd)
@@ -4878,6 +5352,7 @@ func init() {
 	transitionTransitionListenerCmd.AddCommand(transitionTransitionListenerOnTransitionResumeCmd)
 	transitionTransitionListenerOnTransitionStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionTransitionListenerCmd.AddCommand(transitionTransitionListenerOnTransitionStartCmd)
+	transitionTransitionListenerCmd.AddCommand(transitionTransitionListenerToStringCmd)
 	transitionCmd.AddCommand(transitionTransitionListenerCmd)
 	transitionManagerCmd.AddCommand(transitionManagerNewManagerCmd)
 	transitionManagerSetTransition3Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4892,6 +5367,8 @@ func init() {
 	transitionManagerTransitionToCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionManagerTransitionToCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionManagerCmd.AddCommand(transitionManagerTransitionToCmd)
+	transitionManagerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionManagerCmd.AddCommand(transitionManagerToStringCmd)
 	transitionManagerBeginDelayedTransition1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionManagerBeginDelayedTransition1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionManagerCmd.AddCommand(transitionManagerBeginDelayedTransition1Cmd)
@@ -4949,6 +5426,7 @@ func init() {
 	transitionVisibilityCmd.AddCommand(transitionVisibilityOnDisappear4_1Cmd)
 	transitionVisibilitySetModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	transitionVisibilityCmd.AddCommand(transitionVisibilitySetModeCmd)
+	transitionVisibilityCmd.AddCommand(transitionVisibilityToStringCmd)
 	transitionCmd.AddCommand(transitionVisibilityCmd)
 	transitionSceneNewSceneCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionSceneCmd.AddCommand(transitionSceneNewSceneCmd)
@@ -4964,6 +5442,8 @@ func init() {
 	transitionSceneSetExitActionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionSceneSetExitActionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionSceneCmd.AddCommand(transitionSceneSetExitActionCmd)
+	transitionSceneToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionSceneCmd.AddCommand(transitionSceneToStringCmd)
 	transitionSceneGetCurrentSceneCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionSceneGetCurrentSceneCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionSceneCmd.AddCommand(transitionSceneGetCurrentSceneCmd)
@@ -4999,6 +5479,8 @@ func init() {
 	transitionChangeTransformSetReparentWithOverlayCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionChangeTransformSetReparentWithOverlayCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	transitionChangeTransformCmd.AddCommand(transitionChangeTransformSetReparentWithOverlayCmd)
+	transitionChangeTransformToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionChangeTransformCmd.AddCommand(transitionChangeTransformToStringCmd)
 	transitionCmd.AddCommand(transitionChangeTransformCmd)
 	transitionChangeScrollNewChangeScrollCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionChangeScrollNewChangeScrollCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5016,6 +5498,8 @@ func init() {
 	transitionChangeScrollCmd.AddCommand(transitionChangeScrollCreateAnimatorCmd)
 	transitionChangeScrollGetTransitionPropertiesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionChangeScrollCmd.AddCommand(transitionChangeScrollGetTransitionPropertiesCmd)
+	transitionChangeScrollToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionChangeScrollCmd.AddCommand(transitionChangeScrollToStringCmd)
 	transitionCmd.AddCommand(transitionChangeScrollCmd)
 	transitionChangeBoundsNewChangeBoundsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionChangeBoundsNewChangeBoundsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5041,6 +5525,8 @@ func init() {
 	transitionChangeBoundsSetResizeClipCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionChangeBoundsSetResizeClipCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	transitionChangeBoundsCmd.AddCommand(transitionChangeBoundsSetResizeClipCmd)
+	transitionChangeBoundsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionChangeBoundsCmd.AddCommand(transitionChangeBoundsToStringCmd)
 	transitionCmd.AddCommand(transitionChangeBoundsCmd)
 	transitionFadeNewFadeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionFadeNewFadeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5060,6 +5546,8 @@ func init() {
 	transitionFadeOnDisappearCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	transitionFadeOnDisappearCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	transitionFadeCmd.AddCommand(transitionFadeOnDisappearCmd)
+	transitionFadeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionFadeCmd.AddCommand(transitionFadeToStringCmd)
 	transitionCmd.AddCommand(transitionFadeCmd)
 	transitionListenerAdapterOnTransitionCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionListenerAdapterCmd.AddCommand(transitionListenerAdapterOnTransitionCancelCmd)
@@ -5071,12 +5559,14 @@ func init() {
 	transitionListenerAdapterCmd.AddCommand(transitionListenerAdapterOnTransitionResumeCmd)
 	transitionListenerAdapterOnTransitionStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionListenerAdapterCmd.AddCommand(transitionListenerAdapterOnTransitionStartCmd)
+	transitionListenerAdapterCmd.AddCommand(transitionListenerAdapterToStringCmd)
 	transitionCmd.AddCommand(transitionListenerAdapterCmd)
 	transitionPathMotionGetPathCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	transitionPathMotionGetPathCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	transitionPathMotionGetPathCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
 	transitionPathMotionGetPathCmd.Flags().Float32("arg3", 0, "arg3 (float32)")
 	transitionPathMotionCmd.AddCommand(transitionPathMotionGetPathCmd)
+	transitionPathMotionCmd.AddCommand(transitionPathMotionToStringCmd)
 	transitionCmd.AddCommand(transitionPathMotionCmd)
 	transitionVisibilityPropagationCaptureValuesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionVisibilityPropagationCmd.AddCommand(transitionVisibilityPropagationCaptureValuesCmd)
@@ -5087,6 +5577,7 @@ func init() {
 	transitionVisibilityPropagationCmd.AddCommand(transitionVisibilityPropagationGetViewXCmd)
 	transitionVisibilityPropagationGetViewYCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionVisibilityPropagationCmd.AddCommand(transitionVisibilityPropagationGetViewYCmd)
+	transitionVisibilityPropagationCmd.AddCommand(transitionVisibilityPropagationToStringCmd)
 	transitionCmd.AddCommand(transitionVisibilityPropagationCmd)
 	transitionChangeImageTransformNewChangeImageTransformCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionChangeImageTransformNewChangeImageTransformCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5104,6 +5595,8 @@ func init() {
 	transitionChangeImageTransformCmd.AddCommand(transitionChangeImageTransformCreateAnimatorCmd)
 	transitionChangeImageTransformGetTransitionPropertiesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionChangeImageTransformCmd.AddCommand(transitionChangeImageTransformGetTransitionPropertiesCmd)
+	transitionChangeImageTransformToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionChangeImageTransformCmd.AddCommand(transitionChangeImageTransformToStringCmd)
 	transitionCmd.AddCommand(transitionChangeImageTransformCmd)
 	transitionPatternPathMotionNewPatternPathMotionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionPatternPathMotionNewPatternPathMotionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5119,6 +5612,8 @@ func init() {
 	transitionPatternPathMotionSetPatternPathCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionPatternPathMotionSetPatternPathCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionPatternPathMotionCmd.AddCommand(transitionPatternPathMotionSetPatternPathCmd)
+	transitionPatternPathMotionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionPatternPathMotionCmd.AddCommand(transitionPatternPathMotionToStringCmd)
 	transitionCmd.AddCommand(transitionPatternPathMotionCmd)
 	transitionChangeClipBoundsNewChangeClipBoundsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionChangeClipBoundsNewChangeClipBoundsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5136,6 +5631,8 @@ func init() {
 	transitionChangeClipBoundsCmd.AddCommand(transitionChangeClipBoundsCreateAnimatorCmd)
 	transitionChangeClipBoundsGetTransitionPropertiesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionChangeClipBoundsCmd.AddCommand(transitionChangeClipBoundsGetTransitionPropertiesCmd)
+	transitionChangeClipBoundsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionChangeClipBoundsCmd.AddCommand(transitionChangeClipBoundsToStringCmd)
 	transitionCmd.AddCommand(transitionChangeClipBoundsCmd)
 	transitionSetNewSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionSetNewSetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5271,6 +5768,8 @@ func init() {
 	transitionSetCmd.AddCommand(transitionSetAddListener1_1Cmd)
 	transitionSetClone0_2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionSetCmd.AddCommand(transitionSetClone0_2Cmd)
+	transitionSetToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionSetCmd.AddCommand(transitionSetToStringCmd)
 	transitionCmd.AddCommand(transitionSetCmd)
 	transitionSlideNewSlideCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionSlideNewSlideCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5298,6 +5797,8 @@ func init() {
 	transitionSlideSetSlideEdgeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	transitionSlideSetSlideEdgeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	transitionSlideCmd.AddCommand(transitionSlideSetSlideEdgeCmd)
+	transitionSlideToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionSlideCmd.AddCommand(transitionSlideToStringCmd)
 	transitionCmd.AddCommand(transitionSlideCmd)
 	transitionExplodeNewExplodeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	transitionExplodeNewExplodeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5320,6 +5821,8 @@ func init() {
 	transitionExplodeOnDisappearCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	transitionExplodeOnDisappearCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	transitionExplodeCmd.AddCommand(transitionExplodeOnDisappearCmd)
+	transitionExplodeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	transitionExplodeCmd.AddCommand(transitionExplodeToStringCmd)
 	transitionCmd.AddCommand(transitionExplodeCmd)
 	rootCmd.AddCommand(transitionCmd)
 }

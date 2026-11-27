@@ -190,6 +190,15 @@ func NewConfigParserClient(cc grpc.ClientConnInterface) *ConfigParserClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ConfigParserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConfigParserToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParsePasspointConfig calls the ParsePasspointConfig RPC.
 func (c *ConfigParserClient) ParsePasspointConfig(ctx context.Context, arg0 string, arg1 int64) (int64, error) {
 	resp, err := c.svc.ParsePasspointConfig(ctx, &pb.ParsePasspointConfigRequest{

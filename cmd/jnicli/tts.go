@@ -166,6 +166,22 @@ var ttsSynthesisCallbackStartCmd = &cobra.Command{
 	},
 }
 
+var ttsSynthesisCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSynthesisCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ttsVoiceCmd = &cobra.Command{
 	Use:   "voice",
 	Short: "VoiceService operations",
@@ -386,7 +402,7 @@ var ttsVoiceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewVoiceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.VoiceToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -640,6 +656,25 @@ var ttsSynthesisRequestGetVoiceNameCmd = &cobra.Command{
 	},
 }
 
+var ttsSynthesisRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSynthesisRequestServiceClient(grpcConn)
+		req := &pb.SynthesisRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ttsUtteranceProgressListenerCmd = &cobra.Command{
 	Use:   "utterance-progress-listener",
 	Short: "UtteranceProgressListenerService operations",
@@ -824,6 +859,22 @@ var ttsUtteranceProgressListenerOnStopCmd = &cobra.Command{
 	},
 }
 
+var ttsUtteranceProgressListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtteranceProgressListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ttsTextToSpeechServiceCmd = &cobra.Command{
 	Use:   "text-to-speech-service",
 	Short: "TextToSpeechServiceService operations",
@@ -959,6 +1010,22 @@ var ttsTextToSpeechServiceOnLoadVoiceCmd = &cobra.Command{
 	},
 }
 
+var ttsTextToSpeechServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextToSpeechServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	ttsSynthesisCallbackAudioAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ttsSynthesisCallbackAudioAvailableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -975,6 +1042,7 @@ func init() {
 	ttsSynthesisCallbackStartCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ttsSynthesisCallbackStartCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	ttsSynthesisCallbackCmd.AddCommand(ttsSynthesisCallbackStartCmd)
+	ttsSynthesisCallbackCmd.AddCommand(ttsSynthesisCallbackToStringCmd)
 	ttsCmd.AddCommand(ttsSynthesisCallbackCmd)
 	ttsVoiceNewVoiceCmd.Flags().String("arg0", "", "arg0 (string)")
 	ttsVoiceNewVoiceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1032,6 +1100,8 @@ func init() {
 	ttsSynthesisRequestCmd.AddCommand(ttsSynthesisRequestGetVariantCmd)
 	ttsSynthesisRequestGetVoiceNameCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ttsSynthesisRequestCmd.AddCommand(ttsSynthesisRequestGetVoiceNameCmd)
+	ttsSynthesisRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ttsSynthesisRequestCmd.AddCommand(ttsSynthesisRequestToStringCmd)
 	ttsCmd.AddCommand(ttsSynthesisRequestCmd)
 	ttsUtteranceProgressListenerOnAudioAvailableCmd.Flags().String("arg0", "", "arg0 (string)")
 	ttsUtteranceProgressListenerOnAudioAvailableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1058,6 +1128,7 @@ func init() {
 	ttsUtteranceProgressListenerOnStopCmd.Flags().String("arg0", "", "arg0 (string)")
 	ttsUtteranceProgressListenerOnStopCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	ttsUtteranceProgressListenerCmd.AddCommand(ttsUtteranceProgressListenerOnStopCmd)
+	ttsUtteranceProgressListenerCmd.AddCommand(ttsUtteranceProgressListenerToStringCmd)
 	ttsCmd.AddCommand(ttsUtteranceProgressListenerCmd)
 	ttsTextToSpeechServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ttsTextToSpeechServiceCmd.AddCommand(ttsTextToSpeechServiceOnBindCmd)
@@ -1072,6 +1143,7 @@ func init() {
 	ttsTextToSpeechServiceCmd.AddCommand(ttsTextToSpeechServiceOnIsValidVoiceNameCmd)
 	ttsTextToSpeechServiceOnLoadVoiceCmd.Flags().String("arg0", "", "arg0 (string)")
 	ttsTextToSpeechServiceCmd.AddCommand(ttsTextToSpeechServiceOnLoadVoiceCmd)
+	ttsTextToSpeechServiceCmd.AddCommand(ttsTextToSpeechServiceToStringCmd)
 	ttsCmd.AddCommand(ttsTextToSpeechServiceCmd)
 	rootCmd.AddCommand(ttsCmd)
 }

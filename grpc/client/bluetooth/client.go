@@ -97,6 +97,17 @@ func (c *HidDeviceAppSdpSettingsClient) WriteToParcel(ctx context.Context, handl
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HidDeviceAppSdpSettingsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CsipSetCoordinatorClient wraps the gRPC CsipSetCoordinatorService client.
 type CsipSetCoordinatorClient struct {
 	svc pb.CsipSetCoordinatorServiceClient
@@ -142,6 +153,15 @@ func (c *CsipSetCoordinatorClient) GetDevicesMatchingConnectionStates(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CsipSetCoordinatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CsipSetCoordinatorToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -211,6 +231,15 @@ func (c *A2dpClient) IsA2DpPlaying(ctx context.Context, arg0 int64) (bool, error
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *A2dpClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.A2DpToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -314,6 +343,17 @@ func (c *HidDeviceAppQosSettingsClient) WriteToParcel(ctx context.Context, handl
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HidDeviceAppQosSettingsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HealthCallbackClient wraps the gRPC HealthCallbackService client.
 type HealthCallbackClient struct {
 	svc pb.HealthCallbackServiceClient
@@ -346,6 +386,15 @@ func (c *HealthCallbackClient) OnHealthChannelStateChange(ctx context.Context, a
 		Arg5: arg5,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *HealthCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HealthCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerClient wraps the gRPC ManagerService client.
@@ -412,6 +461,15 @@ func (c *ManagerClient) OpenGattServer(ctx context.Context, arg0 int64, arg1 int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -544,6 +602,15 @@ func (c *HidDeviceClient) UnregisterApp(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HidDeviceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HidDeviceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HidDeviceCallbackClient wraps the gRPC HidDeviceCallbackService client.
 type HidDeviceCallbackClient struct {
 	svc pb.HidDeviceCallbackServiceClient
@@ -623,6 +690,15 @@ func (c *HidDeviceCallbackClient) OnVirtualCableUnplug(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HidDeviceCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HidDeviceCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ServerSocketClient wraps the gRPC ServerSocketService client.
 type ServerSocketClient struct {
 	svc pb.ServerSocketServiceClient
@@ -672,7 +748,7 @@ func (c *ServerSocketClient) GetPsm(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *ServerSocketClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ServerSocketToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -768,7 +844,7 @@ func (c *SocketClient) IsConnected(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *SocketClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SocketToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -913,7 +989,7 @@ func (c *LeAudioCodecStatusClient) IsOutputCodecConfigSelectable(ctx context.Con
 
 // ToString calls the ToString RPC.
 func (c *LeAudioCodecStatusClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.LeAudioCodecStatusToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1177,6 +1253,17 @@ func (c *GattCharacteristicClient) WriteToParcel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattCharacteristicClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HealthAppConfigurationClient wraps the gRPC HealthAppConfigurationService client.
 type HealthAppConfigurationClient struct {
 	svc pb.HealthAppConfigurationServiceClient
@@ -1232,6 +1319,15 @@ func (c *HealthAppConfigurationClient) WriteToParcel(ctx context.Context, arg0 i
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *HealthAppConfigurationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HealthAppConfigurationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AdapterClient wraps the gRPC AdapterService client.
@@ -1642,6 +1738,15 @@ func (c *AdapterClient) StopLeScan(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CheckBluetoothAddress calls the CheckBluetoothAddress RPC.
 func (c *AdapterClient) CheckBluetoothAddress(ctx context.Context, arg0 string) (bool, error) {
 	resp, err := c.svc.CheckBluetoothAddress(ctx, &pb.CheckBluetoothAddressRequest{
@@ -1673,6 +1778,36 @@ func (c *AdapterLeScanCallbackClient) OnLeScan(ctx context.Context, arg0 int64, 
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdapterLeScanCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterLeScanCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AssignedNumbersClient wraps the gRPC AssignedNumbersService client.
+type AssignedNumbersClient struct {
+	svc pb.AssignedNumbersServiceClient
+}
+
+// NewAssignedNumbersClient creates a new AssignedNumbers client.
+func NewAssignedNumbersClient(cc grpc.ClientConnInterface) *AssignedNumbersClient {
+	return &AssignedNumbersClient{
+		svc: pb.NewAssignedNumbersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AssignedNumbersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AssignedNumbersToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GattServerClient wraps the gRPC GattServerService client.
@@ -1853,6 +1988,15 @@ func (c *GattServerClient) SetPreferredPhy(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattServerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GattServerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LeAudioClient wraps the gRPC LeAudioService client.
 type LeAudioClient struct {
 	svc pb.LeAudioServiceClient
@@ -1920,6 +2064,15 @@ func (c *LeAudioClient) GetGroupId(ctx context.Context, arg0 int64) (int32, erro
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LeAudioClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LeAudioToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2057,7 +2210,7 @@ func (c *LeAudioCodecConfigClient) HashCode(ctx context.Context) (int32, error) 
 
 // ToString calls the ToString RPC.
 func (c *LeAudioCodecConfigClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.LeAudioCodecConfigToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2189,6 +2342,15 @@ func (c *LeAudioCodecConfigBuilderClient) SetSampleRate(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LeAudioCodecConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LeAudioCodecConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2335,7 +2497,7 @@ func (c *CodecConfigClient) IsMandatoryCodec(ctx context.Context) (bool, error) 
 
 // ToString calls the ToString RPC.
 func (c *CodecConfigClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.CodecConfigToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2482,6 +2644,15 @@ func (c *CodecConfigBuilderClient) SetSampleRate(ctx context.Context, arg0 int32
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CodecConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CodecConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GattServerCallbackClient wraps the gRPC GattServerCallbackService client.
 type GattServerCallbackClient struct {
 	svc pb.GattServerCallbackServiceClient
@@ -2613,6 +2784,15 @@ func (c *GattServerCallbackClient) OnServiceAdded(ctx context.Context, arg0 int3
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattServerCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GattServerCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeadsetClient wraps the gRPC HeadsetService client.
 type HeadsetClient struct {
 	svc pb.HeadsetServiceClient
@@ -2720,6 +2900,15 @@ func (c *HeadsetClient) StopVoiceRecognition(ctx context.Context, arg0 int64) (b
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HeadsetClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HeadsetToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2996,7 +3185,7 @@ func (c *DeviceClient) SetPin(ctx context.Context, arg0 int64) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *DeviceClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.DeviceToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3058,6 +3247,15 @@ func (c *DeviceBluetoothAddressClient) WriteToParcel(ctx context.Context, arg0 i
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceBluetoothAddressClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DeviceBluetoothAddressToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GattClient wraps the gRPC GattService client.
@@ -3322,6 +3520,36 @@ func (c *GattClient) WriteDescriptor2_1(ctx context.Context, arg0 int64, arg1 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GattClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GattToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// StatusCodesClient wraps the gRPC StatusCodesService client.
+type StatusCodesClient struct {
+	svc pb.StatusCodesServiceClient
+}
+
+// NewStatusCodesClient creates a new StatusCodes client.
+func NewStatusCodesClient(cc grpc.ClientConnInterface) *StatusCodesClient {
+	return &StatusCodesClient{
+		svc: pb.NewStatusCodesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StatusCodesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StatusCodesToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CodecStatusClient wraps the gRPC CodecStatusService client.
 type CodecStatusClient struct {
 	svc pb.CodecStatusServiceClient
@@ -3403,7 +3631,7 @@ func (c *CodecStatusClient) IsCodecConfigSelectable(ctx context.Context, arg0 in
 
 // ToString calls the ToString RPC.
 func (c *CodecStatusClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.CodecStatusToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3447,6 +3675,15 @@ func (c *CodecStatusBuilderClient) SetCodecConfig(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CodecStatusBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CodecStatusBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3519,7 +3756,7 @@ func (c *SocketSettingsClient) IsEncryptionRequired(ctx context.Context) (bool, 
 
 // ToString calls the ToString RPC.
 func (c *SocketSettingsClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SocketSettingsToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3609,6 +3846,15 @@ func (c *SocketSettingsBuilderClient) SetSocketType(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SocketSettingsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SocketSettingsBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3737,6 +3983,17 @@ func (c *GattServiceClient) WriteToParcel(ctx context.Context, handle int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ClassClient wraps the gRPC ClassService client.
 type ClassClient struct {
 	svc pb.ClassServiceClient
@@ -3820,7 +4077,7 @@ func (c *ClassClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *ClassClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ClassToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3834,6 +4091,48 @@ func (c *ClassClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32)
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ClassDeviceClient wraps the gRPC ClassDeviceService client.
+type ClassDeviceClient struct {
+	svc pb.ClassDeviceServiceClient
+}
+
+// NewClassDeviceClient creates a new ClassDevice client.
+func NewClassDeviceClient(cc grpc.ClientConnInterface) *ClassDeviceClient {
+	return &ClassDeviceClient{
+		svc: pb.NewClassDeviceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ClassDeviceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ClassDeviceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ClassServiceClient wraps the gRPC ClassServiceService client.
+type ClassServiceClient struct {
+	svc pb.ClassServiceServiceClient
+}
+
+// NewClassServiceClient creates a new ClassService client.
+func NewClassServiceClient(cc grpc.ClientConnInterface) *ClassServiceClient {
+	return &ClassServiceClient{
+		svc: pb.NewClassServiceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ClassServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ClassServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // HealthClient wraps the gRPC HealthService client.
@@ -3940,6 +4239,15 @@ func (c *HealthClient) UnregisterAppConfiguration(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HealthClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HealthToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GattDescriptorClient wraps the gRPC GattDescriptorService client.
 type GattDescriptorClient struct {
 	svc pb.GattDescriptorServiceClient
@@ -4029,6 +4337,17 @@ func (c *GattDescriptorClient) WriteToParcel(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattDescriptorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProfileClient wraps the gRPC ProfileService client.
 type ProfileClient struct {
 	svc pb.ProfileServiceClient
@@ -4072,6 +4391,15 @@ func (c *ProfileClient) GetDevicesMatchingConnectionStates(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ProfileToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProfileServiceListenerClient wraps the gRPC ProfileServiceListenerService client.
 type ProfileServiceListenerClient struct {
 	svc pb.ProfileServiceListenerServiceClient
@@ -4101,6 +4429,15 @@ func (c *ProfileServiceListenerClient) OnServiceDisconnected(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ProfileServiceListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ProfileServiceListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SocketExceptionClient wraps the gRPC SocketExceptionService client.
 type SocketExceptionClient struct {
 	svc pb.SocketExceptionServiceClient
@@ -4120,6 +4457,17 @@ func (c *SocketExceptionClient) GetErrorCode(ctx context.Context, handle int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SocketExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4163,6 +4511,15 @@ func (c *HearingAidClient) GetDevicesMatchingConnectionStates(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HearingAidClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HearingAidToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4338,6 +4695,15 @@ func (c *GattCallbackClient) OnServicesDiscovered(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GattCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GattCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CodecTypeClient wraps the gRPC CodecTypeService client.
 type CodecTypeClient struct {
 	svc pb.CodecTypeServiceClient
@@ -4408,7 +4774,7 @@ func (c *CodecTypeClient) IsMandatoryCodec(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *CodecTypeClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.CodecTypeToStringRequest{})
 	if err != nil {
 		return "", err
 	}

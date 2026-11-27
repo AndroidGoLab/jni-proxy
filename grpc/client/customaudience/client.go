@@ -307,6 +307,15 @@ func (c *CustomAudienceBuilderClient) SetUserBiddingSignals(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CustomAudienceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveCustomAudienceOverrideRequestClient wraps the gRPC RemoveCustomAudienceOverrideRequestService client.
 type RemoveCustomAudienceOverrideRequestClient struct {
 	svc pb.RemoveCustomAudienceOverrideRequestServiceClient
@@ -333,6 +342,17 @@ func (c *RemoveCustomAudienceOverrideRequestClient) GetBuyer(ctx context.Context
 // GetName calls the GetName RPC.
 func (c *RemoveCustomAudienceOverrideRequestClient) GetName(ctx context.Context, handle int64) (string, error) {
 	resp, err := c.svc.GetName(ctx, &pb.RemoveCustomAudienceOverrideRequestGetNameRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveCustomAudienceOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RemoveCustomAudienceOverrideRequestToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -380,6 +400,15 @@ func (c *RemoveCustomAudienceOverrideRequestBuilderClient) SetName(ctx context.C
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveCustomAudienceOverrideRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -533,6 +562,15 @@ func (c *PartialCustomAudienceBuilderClient) SetUserBiddingSignals(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PartialCustomAudienceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScheduleCustomAudienceUpdateRequestClient wraps the gRPC ScheduleCustomAudienceUpdateRequestService client.
 type ScheduleCustomAudienceUpdateRequestClient struct {
 	svc pb.ScheduleCustomAudienceUpdateRequestServiceClient
@@ -660,6 +698,15 @@ func (c *ScheduleCustomAudienceUpdateRequestBuilderClient) SetUpdateUri(ctx cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ScheduleCustomAudienceUpdateRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -826,6 +873,36 @@ func (c *FetchAndJoinCustomAudienceRequestBuilderClient) SetUserBiddingSignals(c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FetchAndJoinCustomAudienceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TestCustomAudienceManagerClient wraps the gRPC TestCustomAudienceManagerService client.
+type TestCustomAudienceManagerClient struct {
+	svc pb.TestCustomAudienceManagerServiceClient
+}
+
+// NewTestCustomAudienceManagerClient creates a new TestCustomAudienceManager client.
+func NewTestCustomAudienceManagerClient(cc grpc.ClientConnInterface) *TestCustomAudienceManagerClient {
+	return &TestCustomAudienceManagerClient{
+		svc: pb.NewTestCustomAudienceManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TestCustomAudienceManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AddCustomAudienceOverrideRequestClient wraps the gRPC AddCustomAudienceOverrideRequestService client.
 type AddCustomAudienceOverrideRequestClient struct {
 	svc pb.AddCustomAudienceOverrideRequestServiceClient
@@ -889,6 +966,17 @@ func (c *AddCustomAudienceOverrideRequestClient) GetTrustedBiddingSignals(ctx co
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AddCustomAudienceOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AddCustomAudienceOverrideRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -969,6 +1057,15 @@ func (c *AddCustomAudienceOverrideRequestBuilderClient) SetTrustedBiddingSignals
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AddCustomAudienceOverrideRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LeaveCustomAudienceRequestClient wraps the gRPC LeaveCustomAudienceRequestService client.
 type LeaveCustomAudienceRequestClient struct {
 	svc pb.LeaveCustomAudienceRequestServiceClient
@@ -1019,6 +1116,15 @@ func (c *LeaveCustomAudienceRequestClient) HashCode(ctx context.Context) (int32,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LeaveCustomAudienceRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LeaveCustomAudienceRequestBuilderClient wraps the gRPC LeaveCustomAudienceRequestBuilderService client.
 type LeaveCustomAudienceRequestBuilderClient struct {
 	svc pb.LeaveCustomAudienceRequestBuilderServiceClient
@@ -1058,6 +1164,15 @@ func (c *LeaveCustomAudienceRequestBuilderClient) SetName(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LeaveCustomAudienceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1103,6 +1218,15 @@ func (c *JoinCustomAudienceRequestClient) HashCode(ctx context.Context) (int32, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *JoinCustomAudienceRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JoinCustomAudienceRequestBuilderClient wraps the gRPC JoinCustomAudienceRequestBuilderService client.
 type JoinCustomAudienceRequestBuilderClient struct {
 	svc pb.JoinCustomAudienceRequestBuilderServiceClient
@@ -1135,6 +1259,15 @@ func (c *JoinCustomAudienceRequestBuilderClient) SetCustomAudience(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *JoinCustomAudienceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CustomAudienceManagerClient wraps the gRPC CustomAudienceManagerService client.
 type CustomAudienceManagerClient struct {
 	svc pb.CustomAudienceManagerServiceClient
@@ -1152,6 +1285,15 @@ func (c *CustomAudienceManagerClient) GetTestCustomAudienceManager(ctx context.C
 	resp, err := c.svc.GetTestCustomAudienceManager(ctx, &pb.GetTestCustomAudienceManagerRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CustomAudienceManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1235,6 +1377,15 @@ func (c *TrustedBiddingDataClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TrustedBiddingDataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TrustedBiddingDataBuilderClient wraps the gRPC TrustedBiddingDataBuilderService client.
 type TrustedBiddingDataBuilderClient struct {
 	svc pb.TrustedBiddingDataBuilderServiceClient
@@ -1263,6 +1414,15 @@ func (c *TrustedBiddingDataBuilderClient) SetTrustedBiddingUri(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TrustedBiddingDataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

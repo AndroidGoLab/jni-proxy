@@ -429,7 +429,13 @@ message GetTabStopResponse {
   int32 result = 1;
 }
 
+message TabStopSpanToStringRequest {
+}
+
 message TabStopSpanStandardToStringRequest {
+}
+
+message UpdateLayoutToStringRequest {
 }
 
 message NewSubscriptSpanRequest {
@@ -494,6 +500,9 @@ message CreateNoHyphenationSpanResponse {
   int64 result = 1;
 }
 
+message UpdateAppearanceToStringRequest {
+}
+
 message NewSpanRequest {
   int64 arg0 = 1;
 }
@@ -549,6 +558,9 @@ message BuildResponse {
   int64 result = 1;
 }
 
+message TtsSpanBuilderToStringRequest {
+}
+
 message SetNumber1Request {
   string arg0 = 1;
 }
@@ -563,6 +575,9 @@ message SetNumber1_1Request {
 
 message SetNumber1_1Response {
   int64 result = 1;
+}
+
+message TtsSpanCardinalBuilderToStringRequest {
 }
 
 message SetDayRequest {
@@ -595,6 +610,9 @@ message SetYearRequest {
 
 message SetYearResponse {
   int64 result = 1;
+}
+
+message TtsSpanDateBuilderToStringRequest {
 }
 
 message SetArgumentsFromDoubleRequest {
@@ -631,12 +649,18 @@ message SetIntegerPart1_1Response {
   int64 result = 1;
 }
 
+message TtsSpanDecimalBuilderToStringRequest {
+}
+
 message SetDigitsRequest {
   string arg0 = 1;
 }
 
 message SetDigitsResponse {
   int64 result = 1;
+}
+
+message TtsSpanDigitsBuilderToStringRequest {
 }
 
 message SetHoursRequest {
@@ -661,6 +685,9 @@ message SetSecondsRequest {
 
 message SetSecondsResponse {
   int64 result = 1;
+}
+
+message TtsSpanDurationBuilderToStringRequest {
 }
 
 message SetDomainRequest {
@@ -736,6 +763,9 @@ message SetUsernameResponse {
   int64 result = 1;
 }
 
+message TtsSpanElectronicBuilderToStringRequest {
+}
+
 message SetDenominator1Request {
   string arg0 = 1;
 }
@@ -768,12 +798,18 @@ message SetNumerator1_1Response {
   int64 result = 1;
 }
 
+message TtsSpanFractionBuilderToStringRequest {
+}
+
 message SetUnitRequest {
   string arg0 = 1;
 }
 
 message SetUnitResponse {
   int64 result = 1;
+}
+
+message TtsSpanMeasureBuilderToStringRequest {
 }
 
 message SetCurrencyRequest {
@@ -790,6 +826,15 @@ message SetQuantityRequest {
 
 message SetQuantityResponse {
   int64 result = 1;
+}
+
+message TtsSpanMoneyBuilderToStringRequest {
+}
+
+message TtsSpanOrdinalBuilderToStringRequest {
+}
+
+message TtsSpanSemioticClassBuilderToStringRequest {
 }
 
 message SetCountryCodeRequest {
@@ -816,6 +861,9 @@ message SetNumberPartsResponse {
   int64 result = 1;
 }
 
+message TtsSpanTelephoneBuilderToStringRequest {
+}
+
 message SetTextRequest {
   string arg0 = 1;
 }
@@ -824,12 +872,21 @@ message SetTextResponse {
   int64 result = 1;
 }
 
+message TtsSpanTextBuilderToStringRequest {
+}
+
+message TtsSpanTimeBuilderToStringRequest {
+}
+
 message SetVerbatimRequest {
   string arg0 = 1;
 }
 
 message SetVerbatimResponse {
   int64 result = 1;
+}
+
+message TtsSpanVerbatimBuilderToStringRequest {
 }
 
 message NewRelativeSizeSpanRequest {
@@ -846,6 +903,9 @@ message GetSizeChangeRequest {
 
 message GetSizeChangeResponse {
   float result = 1;
+}
+
+message ParagraphStyleToStringRequest {
 }
 
 message NewEasyEditSpanRequest {
@@ -917,6 +977,9 @@ message ReplacementSpanUpdateMeasureStateRequest {
   int64 arg0 = 1;
 }
 
+message ReplacementSpanToStringRequest {
+}
+
 message LineHeightSpanChooseHeightRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -924,6 +987,9 @@ message LineHeightSpanChooseHeightRequest {
   int32 arg3 = 4;
   int32 arg4 = 5;
   int64 arg5 = 6;
+}
+
+message LineHeightSpanToStringRequest {
 }
 
 message LineHeightSpanStandardChooseHeightRequest {
@@ -953,6 +1019,9 @@ message LineHeightSpanStandardWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LineHeightSpanStandardToStringRequest {
+}
+
 message LineHeightSpanWithDensityChooseHeightRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -963,11 +1032,17 @@ message LineHeightSpanWithDensityChooseHeightRequest {
   int64 arg6 = 7;
 }
 
+message LineHeightSpanWithDensityToStringRequest {
+}
+
 message GetAlignmentRequest {
 }
 
 message GetAlignmentResponse {
   int64 result = 1;
+}
+
+message AlignmentSpanToStringRequest {
 }
 
 message AlignmentSpanStandardDescribeContentsRequest {
@@ -1001,6 +1076,9 @@ message DrawBackgroundRequest {
 message DrawBackgroundResponse {
 }
 
+message LineBackgroundSpanToStringRequest {
+}
+
 message LineBackgroundSpanStandardDescribeContentsRequest {
 }
 
@@ -1013,6 +1091,9 @@ message LineBackgroundSpanStandardGetSpanTypeIdRequest {
 message LineBackgroundSpanStandardWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message LineBackgroundSpanStandardToStringRequest {
 }
 
 message NewDrawableMarginSpanRequest {
@@ -1066,11 +1147,17 @@ message LeadingMarginSpanGetLeadingMarginRequest {
   bool arg0 = 1;
 }
 
+message LeadingMarginSpanToStringRequest {
+}
+
 message GetLeadingMarginLineCountRequest {
 }
 
 message GetLeadingMarginLineCountResponse {
   int32 result = 1;
+}
+
+message LeadingMarginSpanLeadingMarginSpan2ToStringRequest {
 }
 
 message LeadingMarginSpanStandardDescribeContentsRequest {
@@ -1103,6 +1190,9 @@ message LeadingMarginSpanStandardWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LeadingMarginSpanStandardToStringRequest {
+}
+
 message GetUnderlyingRequest {
 }
 
@@ -1114,12 +1204,18 @@ message CharacterStyleUpdateDrawStateRequest {
   int64 arg0 = 1;
 }
 
+message CharacterStyleToStringRequest {
+}
+
 message WrapRequest {
   int64 arg0 = 1;
 }
 
 message WrapResponse {
   int64 result = 1;
+}
+
+message WrapTogetherSpanToStringRequest {
 }
 
 message NewMaskFilterSpanRequest {
@@ -1190,6 +1286,9 @@ message GetUnderlying0_1Request {
 
 message GetUnderlying0_1Response {
   int64 result = 1;
+}
+
+message MetricAffectingSpanToStringRequest {
 }
 
 message NewLocaleSpanRequest {
@@ -1304,6 +1403,7 @@ service SuggestionSpanService {
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
   rpc UpdateDrawState (UpdateDrawStateRequest) returns (UpdateDrawStateResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextAppearanceSpanService {
@@ -1364,11 +1464,16 @@ service DynamicDrawableSpanService {
 
 service TabStopSpanService {
   rpc GetTabStop (GetTabStopRequest) returns (GetTabStopResponse);
+  rpc ToString (TabStopSpanToStringRequest) returns (ToStringResponse);
 }
 
 service TabStopSpanStandardService {
   rpc GetTabStop (GetTabStopRequest) returns (GetTabStopResponse);
   rpc ToString (TabStopSpanStandardToStringRequest) returns (ToStringResponse);
+}
+
+service UpdateLayoutService {
+  rpc ToString (UpdateLayoutToStringRequest) returns (ToStringResponse);
 }
 
 service SubscriptSpanService {
@@ -1389,6 +1494,7 @@ service SuggestionRangeSpanService {
   rpc SetBackgroundColor (SetBackgroundColorRequest) returns (SetBackgroundColorResponse);
   rpc UpdateDrawState (UpdateDrawStateRequest) returns (UpdateDrawStateResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LineBreakConfigSpanService {
@@ -1402,6 +1508,10 @@ service LineBreakConfigSpanService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc CreateNoBreakSpan (CreateNoBreakSpanRequest) returns (CreateNoBreakSpanResponse);
   rpc CreateNoHyphenationSpan (CreateNoHyphenationSpanRequest) returns (CreateNoHyphenationSpanResponse);
+}
+
+service UpdateAppearanceService {
+  rpc ToString (UpdateAppearanceToStringRequest) returns (ToStringResponse);
 }
 
 service SpanService {
@@ -1423,15 +1533,18 @@ service TtsSpanService {
   rpc GetSpanTypeId (GetSpanTypeIdRequest) returns (GetSpanTypeIdResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (TtsSpanBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanCardinalBuilderService {
   rpc SetNumber1 (SetNumber1Request) returns (SetNumber1Response);
   rpc SetNumber1_1 (SetNumber1_1Request) returns (SetNumber1_1Response);
+  rpc ToString (TtsSpanCardinalBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanDateBuilderService {
@@ -1439,6 +1552,7 @@ service TtsSpanDateBuilderService {
   rpc SetMonth (SetMonthRequest) returns (SetMonthResponse);
   rpc SetWeekday (SetWeekdayRequest) returns (SetWeekdayResponse);
   rpc SetYear (SetYearRequest) returns (SetYearResponse);
+  rpc ToString (TtsSpanDateBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanDecimalBuilderService {
@@ -1446,16 +1560,19 @@ service TtsSpanDecimalBuilderService {
   rpc SetFractionalPart (SetFractionalPartRequest) returns (SetFractionalPartResponse);
   rpc SetIntegerPart1 (SetIntegerPart1Request) returns (SetIntegerPart1Response);
   rpc SetIntegerPart1_1 (SetIntegerPart1_1Request) returns (SetIntegerPart1_1Response);
+  rpc ToString (TtsSpanDecimalBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanDigitsBuilderService {
   rpc SetDigits (SetDigitsRequest) returns (SetDigitsResponse);
+  rpc ToString (TtsSpanDigitsBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanDurationBuilderService {
   rpc SetHours (SetHoursRequest) returns (SetHoursResponse);
   rpc SetMinutes (SetMinutesRequest) returns (SetMinutesResponse);
   rpc SetSeconds (SetSecondsRequest) returns (SetSecondsResponse);
+  rpc ToString (TtsSpanDurationBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanElectronicBuilderService {
@@ -1468,6 +1585,7 @@ service TtsSpanElectronicBuilderService {
   rpc SetProtocol (SetProtocolRequest) returns (SetProtocolResponse);
   rpc SetQueryString (SetQueryStringRequest) returns (SetQueryStringResponse);
   rpc SetUsername (SetUsernameRequest) returns (SetUsernameResponse);
+  rpc ToString (TtsSpanElectronicBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanFractionBuilderService {
@@ -1477,6 +1595,7 @@ service TtsSpanFractionBuilderService {
   rpc SetIntegerPart1_1 (SetIntegerPart1_1Request) returns (SetIntegerPart1_1Response);
   rpc SetNumerator1 (SetNumerator1Request) returns (SetNumerator1Response);
   rpc SetNumerator1_1 (SetNumerator1_1Request) returns (SetNumerator1_1Response);
+  rpc ToString (TtsSpanFractionBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanMeasureBuilderService {
@@ -1490,6 +1609,7 @@ service TtsSpanMeasureBuilderService {
   rpc SetNumerator1 (SetNumerator1Request) returns (SetNumerator1Response);
   rpc SetNumerator1_1 (SetNumerator1_1Request) returns (SetNumerator1_1Response);
   rpc SetUnit (SetUnitRequest) returns (SetUnitResponse);
+  rpc ToString (TtsSpanMeasureBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanMoneyBuilderService {
@@ -1498,31 +1618,41 @@ service TtsSpanMoneyBuilderService {
   rpc SetIntegerPart1 (SetIntegerPart1Request) returns (SetIntegerPart1Response);
   rpc SetIntegerPart1_1 (SetIntegerPart1_1Request) returns (SetIntegerPart1_1Response);
   rpc SetQuantity (SetQuantityRequest) returns (SetQuantityResponse);
+  rpc ToString (TtsSpanMoneyBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanOrdinalBuilderService {
   rpc SetNumber1 (SetNumber1Request) returns (SetNumber1Response);
   rpc SetNumber1_1 (SetNumber1_1Request) returns (SetNumber1_1Response);
+  rpc ToString (TtsSpanOrdinalBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service TtsSpanSemioticClassBuilderService {
+  rpc ToString (TtsSpanSemioticClassBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanTelephoneBuilderService {
   rpc SetCountryCode (SetCountryCodeRequest) returns (SetCountryCodeResponse);
   rpc SetExtension (SetExtensionRequest) returns (SetExtensionResponse);
   rpc SetNumberParts (SetNumberPartsRequest) returns (SetNumberPartsResponse);
+  rpc ToString (TtsSpanTelephoneBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanTextBuilderService {
   rpc SetText (SetTextRequest) returns (SetTextResponse);
+  rpc ToString (TtsSpanTextBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanTimeBuilderService {
   rpc SetHours (SetHoursRequest) returns (SetHoursResponse);
   rpc SetMinutes (SetMinutesRequest) returns (SetMinutesResponse);
   rpc SetSeconds (SetSecondsRequest) returns (SetSecondsResponse);
+  rpc ToString (TtsSpanTimeBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TtsSpanVerbatimBuilderService {
   rpc SetVerbatim (SetVerbatimRequest) returns (SetVerbatimResponse);
+  rpc ToString (TtsSpanVerbatimBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service RelativeSizeSpanService {
@@ -1536,11 +1666,16 @@ service RelativeSizeSpanService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service ParagraphStyleService {
+  rpc ToString (ParagraphStyleToStringRequest) returns (ToStringResponse);
+}
+
 service EasyEditSpanService {
   rpc NewEasyEditSpan (NewEasyEditSpanRequest) returns (NewEasyEditSpanResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetSpanTypeId (GetSpanTypeIdRequest) returns (GetSpanTypeIdResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service URLSpanService {
@@ -1570,10 +1705,12 @@ service ReplacementSpanService {
   rpc SetContentDescription (SetContentDescriptionRequest) returns (SetContentDescriptionResponse);
   rpc UpdateDrawState (ReplacementSpanUpdateDrawStateRequest) returns (UpdateDrawStateResponse);
   rpc UpdateMeasureState (ReplacementSpanUpdateMeasureStateRequest) returns (UpdateMeasureStateResponse);
+  rpc ToString (ReplacementSpanToStringRequest) returns (ToStringResponse);
 }
 
 service LineHeightSpanService {
   rpc ChooseHeight (LineHeightSpanChooseHeightRequest) returns (ChooseHeightResponse);
+  rpc ToString (LineHeightSpanToStringRequest) returns (ToStringResponse);
 }
 
 service LineHeightSpanStandardService {
@@ -1582,14 +1719,17 @@ service LineHeightSpanStandardService {
   rpc GetHeight (GetHeightRequest) returns (GetHeightResponse);
   rpc GetSpanTypeId (LineHeightSpanStandardGetSpanTypeIdRequest) returns (GetSpanTypeIdResponse);
   rpc WriteToParcel (LineHeightSpanStandardWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LineHeightSpanStandardToStringRequest) returns (ToStringResponse);
 }
 
 service LineHeightSpanWithDensityService {
   rpc ChooseHeight (LineHeightSpanWithDensityChooseHeightRequest) returns (ChooseHeightResponse);
+  rpc ToString (LineHeightSpanWithDensityToStringRequest) returns (ToStringResponse);
 }
 
 service AlignmentSpanService {
   rpc GetAlignment (GetAlignmentRequest) returns (GetAlignmentResponse);
+  rpc ToString (AlignmentSpanToStringRequest) returns (ToStringResponse);
 }
 
 service AlignmentSpanStandardService {
@@ -1602,6 +1742,7 @@ service AlignmentSpanStandardService {
 
 service LineBackgroundSpanService {
   rpc DrawBackground (DrawBackgroundRequest) returns (DrawBackgroundResponse);
+  rpc ToString (LineBackgroundSpanToStringRequest) returns (ToStringResponse);
 }
 
 service LineBackgroundSpanStandardService {
@@ -1610,6 +1751,7 @@ service LineBackgroundSpanStandardService {
   rpc GetColor (LineBackgroundSpanStandardGetColorRequest) returns (GetColorResponse);
   rpc GetSpanTypeId (LineBackgroundSpanStandardGetSpanTypeIdRequest) returns (GetSpanTypeIdResponse);
   rpc WriteToParcel (LineBackgroundSpanStandardWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LineBackgroundSpanStandardToStringRequest) returns (ToStringResponse);
 }
 
 service DrawableMarginSpanService {
@@ -1637,10 +1779,12 @@ service AbsoluteSizeSpanService {
 service LeadingMarginSpanService {
   rpc DrawLeadingMargin (LeadingMarginSpanDrawLeadingMarginRequest) returns (DrawLeadingMarginResponse);
   rpc GetLeadingMargin (LeadingMarginSpanGetLeadingMarginRequest) returns (GetLeadingMarginResponse);
+  rpc ToString (LeadingMarginSpanToStringRequest) returns (ToStringResponse);
 }
 
 service LeadingMarginSpanLeadingMarginSpan2Service {
   rpc GetLeadingMarginLineCount (GetLeadingMarginLineCountRequest) returns (GetLeadingMarginLineCountResponse);
+  rpc ToString (LeadingMarginSpanLeadingMarginSpan2ToStringRequest) returns (ToStringResponse);
 }
 
 service LeadingMarginSpanStandardService {
@@ -1649,12 +1793,18 @@ service LeadingMarginSpanStandardService {
   rpc GetLeadingMargin (LeadingMarginSpanStandardGetLeadingMarginRequest) returns (GetLeadingMarginResponse);
   rpc GetSpanTypeId (LeadingMarginSpanStandardGetSpanTypeIdRequest) returns (GetSpanTypeIdResponse);
   rpc WriteToParcel (LeadingMarginSpanStandardWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LeadingMarginSpanStandardToStringRequest) returns (ToStringResponse);
 }
 
 service CharacterStyleService {
   rpc GetUnderlying (GetUnderlyingRequest) returns (GetUnderlyingResponse);
   rpc UpdateDrawState (CharacterStyleUpdateDrawStateRequest) returns (UpdateDrawStateResponse);
+  rpc ToString (CharacterStyleToStringRequest) returns (ToStringResponse);
   rpc Wrap (WrapRequest) returns (WrapResponse);
+}
+
+service WrapTogetherSpanService {
+  rpc ToString (WrapTogetherSpanToStringRequest) returns (ToStringResponse);
 }
 
 service MaskFilterSpanService {
@@ -1708,6 +1858,7 @@ service MetricAffectingSpanService {
   rpc GetUnderlying0 (GetUnderlying0Request) returns (GetUnderlying0Response);
   rpc UpdateMeasureState (MetricAffectingSpanUpdateMeasureStateRequest) returns (UpdateMeasureStateResponse);
   rpc GetUnderlying0_1 (GetUnderlying0_1Request) returns (GetUnderlying0_1Response);
+  rpc ToString (MetricAffectingSpanToStringRequest) returns (ToStringResponse);
 }
 
 service LocaleSpanService {

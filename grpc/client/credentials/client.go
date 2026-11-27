@@ -138,6 +138,15 @@ func (c *GetCredentialRequestBuilderClient) SetOrigin(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GetCredentialRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ClearCredentialStateExceptionClient wraps the gRPC ClearCredentialStateExceptionService client.
 type ClearCredentialStateExceptionClient struct {
 	svc pb.ClearCredentialStateExceptionServiceClient
@@ -153,6 +162,17 @@ func NewClearCredentialStateExceptionClient(cc grpc.ClientConnInterface) *ClearC
 // GetType calls the GetType RPC.
 func (c *ClearCredentialStateExceptionClient) GetType(ctx context.Context, handle int64) (string, error) {
 	resp, err := c.svc.GetType(ctx, &pb.GetTypeRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ClearCredentialStateExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ClearCredentialStateExceptionToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -258,6 +278,17 @@ func (c *UnregisterCredentialDescriptionRequestClient) WriteToParcel(ctx context
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *UnregisterCredentialDescriptionRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UnregisterCredentialDescriptionRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ClearCredentialStateRequestClient wraps the gRPC ClearCredentialStateRequestService client.
@@ -420,6 +451,15 @@ func (c *CredentialManagerClient) UnregisterCredentialDescription(ctx context.Co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RegisterCredentialDescriptionRequestClient wraps the gRPC RegisterCredentialDescriptionRequestService client.
 type RegisterCredentialDescriptionRequestClient struct {
 	svc pb.RegisterCredentialDescriptionRequestServiceClient
@@ -462,6 +502,17 @@ func (c *RegisterCredentialDescriptionRequestClient) WriteToParcel(ctx context.C
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RegisterCredentialDescriptionRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RegisterCredentialDescriptionRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateCredentialRequestClient wraps the gRPC CreateCredentialRequestService client.
@@ -611,6 +662,15 @@ func (c *CreateCredentialRequestBuilderClient) SetOrigin(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CreateCredentialRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateCredentialExceptionClient wraps the gRPC CreateCredentialExceptionService client.
 type CreateCredentialExceptionClient struct {
 	svc pb.CreateCredentialExceptionServiceClient
@@ -626,6 +686,17 @@ func NewCreateCredentialExceptionClient(cc grpc.ClientConnInterface) *CreateCred
 // GetType calls the GetType RPC.
 func (c *CreateCredentialExceptionClient) GetType(ctx context.Context, handle int64) (string, error) {
 	resp, err := c.svc.GetType(ctx, &pb.GetTypeRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CreateCredentialExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CreateCredentialExceptionToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -723,6 +794,17 @@ func (c *CredentialDescriptionClient) WriteToParcel(ctx context.Context, handle 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialDescriptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialDescriptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateCredentialResponseClient wraps the gRPC CreateCredentialResponseService client.
 type CreateCredentialResponseClient struct {
 	svc pb.CreateCredentialResponseServiceClient
@@ -801,6 +883,17 @@ func (c *GetCredentialExceptionClient) GetType(ctx context.Context, handle int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GetCredentialExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetCredentialExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PrepareGetCredentialResponseClient wraps the gRPC PrepareGetCredentialResponseService client.
 type PrepareGetCredentialResponseClient struct {
 	svc pb.PrepareGetCredentialResponseServiceClient
@@ -847,6 +940,36 @@ func (c *PrepareGetCredentialResponseClient) HasRemoteResults(ctx context.Contex
 	resp, err := c.svc.HasRemoteResults(ctx, &pb.HasRemoteResultsRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PrepareGetCredentialResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PrepareGetCredentialResponsePendingGetCredentialHandleClient wraps the gRPC PrepareGetCredentialResponsePendingGetCredentialHandleService client.
+type PrepareGetCredentialResponsePendingGetCredentialHandleClient struct {
+	svc pb.PrepareGetCredentialResponsePendingGetCredentialHandleServiceClient
+}
+
+// NewPrepareGetCredentialResponsePendingGetCredentialHandleClient creates a new PrepareGetCredentialResponsePendingGetCredentialHandle client.
+func NewPrepareGetCredentialResponsePendingGetCredentialHandleClient(cc grpc.ClientConnInterface) *PrepareGetCredentialResponsePendingGetCredentialHandleClient {
+	return &PrepareGetCredentialResponsePendingGetCredentialHandleClient{
+		svc: pb.NewPrepareGetCredentialResponsePendingGetCredentialHandleServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PrepareGetCredentialResponsePendingGetCredentialHandleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -978,6 +1101,15 @@ func (c *CredentialOptionBuilderClient) SetIsSystemProviderRequired(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialOptionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BeginGetCredentialResponseClient wraps the gRPC BeginGetCredentialResponseService client.
 type BeginGetCredentialResponseClient struct {
 	svc pb.BeginGetCredentialResponseServiceClient
@@ -1055,6 +1187,17 @@ func (c *BeginGetCredentialResponseClient) WriteToParcel(ctx context.Context, ha
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BeginGetCredentialResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BeginGetCredentialResponseBuilderClient wraps the gRPC BeginGetCredentialResponseBuilderService client.
 type BeginGetCredentialResponseBuilderClient struct {
 	svc pb.BeginGetCredentialResponseBuilderServiceClient
@@ -1120,6 +1263,15 @@ func (c *BeginGetCredentialResponseBuilderClient) SetRemoteCredentialEntry(ctx c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BeginGetCredentialResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CallingAppInfoClient wraps the gRPC CallingAppInfoService client.
 type CallingAppInfoClient struct {
 	svc pb.CallingAppInfoServiceClient
@@ -1178,7 +1330,7 @@ func (c *CallingAppInfoClient) GetSigningInfo(ctx context.Context, handle int64)
 
 // ToString calls the ToString RPC.
 func (c *CallingAppInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CallingAppInfoToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1239,6 +1391,17 @@ func (c *ActionClient) WriteToParcel(ctx context.Context, handle int64, arg0 int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ActionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CredentialEntryClient wraps the gRPC CredentialEntryService client.
@@ -1307,6 +1470,17 @@ func (c *CredentialEntryClient) WriteToParcel(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialEntryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BeginCreateCredentialResponseClient wraps the gRPC BeginCreateCredentialResponseService client.
 type BeginCreateCredentialResponseClient struct {
 	svc pb.BeginCreateCredentialResponseServiceClient
@@ -1362,6 +1536,17 @@ func (c *BeginCreateCredentialResponseClient) WriteToParcel(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BeginCreateCredentialResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BeginCreateCredentialResponseBuilderClient wraps the gRPC BeginCreateCredentialResponseBuilderService client.
 type BeginCreateCredentialResponseBuilderClient struct {
 	svc pb.BeginCreateCredentialResponseBuilderServiceClient
@@ -1401,6 +1586,15 @@ func (c *BeginCreateCredentialResponseBuilderClient) SetRemoteCreateEntry(ctx co
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BeginCreateCredentialResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginCreateCredentialResponseBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1447,6 +1641,17 @@ func (c *CreateEntryClient) WriteToParcel(ctx context.Context, handle int64, arg
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CreateEntryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BeginCreateCredentialRequestClient wraps the gRPC BeginCreateCredentialRequestService client.
@@ -1515,6 +1720,17 @@ func (c *BeginCreateCredentialRequestClient) WriteToParcel(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BeginCreateCredentialRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CredentialProviderServiceClient wraps the gRPC CredentialProviderServiceService client.
 type CredentialProviderServiceClient struct {
 	svc pb.CredentialProviderServiceServiceClient
@@ -1542,6 +1758,15 @@ func (c *CredentialProviderServiceClient) OnBind(ctx context.Context, arg0 int64
 func (c *CredentialProviderServiceClient) OnCreate(ctx context.Context) error {
 	_, err := c.svc.OnCreate(ctx, &pb.OnCreateRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialProviderServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialProviderServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RemoteEntryClient wraps the gRPC RemoteEntryService client.
@@ -1586,6 +1811,17 @@ func (c *RemoteEntryClient) WriteToParcel(ctx context.Context, handle int64, arg
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoteEntryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BeginGetCredentialRequestClient wraps the gRPC BeginGetCredentialRequestService client.
@@ -1636,6 +1872,15 @@ func (c *BeginGetCredentialRequestClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BeginGetCredentialRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialRequestToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BeginGetCredentialRequestBuilderClient wraps the gRPC BeginGetCredentialRequestBuilderService client.
 type BeginGetCredentialRequestBuilderClient struct {
 	svc pb.BeginGetCredentialRequestBuilderServiceClient
@@ -1675,6 +1920,15 @@ func (c *BeginGetCredentialRequestBuilderClient) SetCallingAppInfo(ctx context.C
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BeginGetCredentialRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialRequestBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1737,7 +1991,7 @@ func (c *BeginGetCredentialOptionClient) GetType(ctx context.Context, handle int
 
 // ToString calls the ToString RPC.
 func (c *BeginGetCredentialOptionClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CallingAppInfoToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.BeginGetCredentialResponseToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {

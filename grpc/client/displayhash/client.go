@@ -164,6 +164,15 @@ func (c *DisplayHashResultCallbackClient) OnDisplayHashResult(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DisplayHashResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DisplayHashResultCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DisplayHashManagerClient wraps the gRPC DisplayHashManagerService client.
 type DisplayHashManagerClient struct {
 	svc pb.DisplayHashManagerServiceClient
@@ -192,6 +201,15 @@ func (c *DisplayHashManagerClient) VerifyDisplayHash(ctx context.Context, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DisplayHashManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DisplayHashManagerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

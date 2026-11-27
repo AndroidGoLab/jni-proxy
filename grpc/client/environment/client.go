@@ -21,6 +21,17 @@ func NewEnvironmentClient(cc grpc.ClientConnInterface) *EnvironmentClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *EnvironmentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDataDirectory calls the GetDataDirectory RPC.
 func (c *EnvironmentClient) GetDataDirectory(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetDataDirectory(ctx, &pb.GetDataDirectoryRequest{

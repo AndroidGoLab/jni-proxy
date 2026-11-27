@@ -123,6 +123,15 @@ func (c *ManagerClient) RequestDismissKeyguard(ctx context.Context, arg0 int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerKeyguardDismissCallbackClient wraps the gRPC ManagerKeyguardDismissCallbackService client.
 type ManagerKeyguardDismissCallbackClient struct {
 	svc pb.ManagerKeyguardDismissCallbackServiceClient
@@ -153,6 +162,15 @@ func (c *ManagerKeyguardDismissCallbackClient) OnDismissSucceeded(ctx context.Co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerKeyguardDismissCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerKeyguardLockClient wraps the gRPC ManagerKeyguardLockService client.
 type ManagerKeyguardLockClient struct {
 	svc pb.ManagerKeyguardLockServiceClient
@@ -177,6 +195,15 @@ func (c *ManagerKeyguardLockClient) ReenableKeyguard(ctx context.Context) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerKeyguardLockClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerKeyguardLockedStateListenerClient wraps the gRPC ManagerKeyguardLockedStateListenerService client.
 type ManagerKeyguardLockedStateListenerClient struct {
 	svc pb.ManagerKeyguardLockedStateListenerServiceClient
@@ -197,6 +224,15 @@ func (c *ManagerKeyguardLockedStateListenerClient) OnKeyguardLockedStateChanged(
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerKeyguardLockedStateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnKeyguardExitResultClient wraps the gRPC ManagerOnKeyguardExitResultService client.
 type ManagerOnKeyguardExitResultClient struct {
 	svc pb.ManagerOnKeyguardExitResultServiceClient
@@ -215,4 +251,13 @@ func (c *ManagerOnKeyguardExitResultClient) OnKeyguardExitResult(ctx context.Con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnKeyguardExitResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

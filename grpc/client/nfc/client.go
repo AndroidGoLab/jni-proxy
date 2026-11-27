@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// TagLostExceptionClient wraps the gRPC TagLostExceptionService client.
+type TagLostExceptionClient struct {
+	svc pb.TagLostExceptionServiceClient
+}
+
+// NewTagLostExceptionClient creates a new TagLostException client.
+func NewTagLostExceptionClient(cc grpc.ClientConnInterface) *TagLostExceptionClient {
+	return &TagLostExceptionClient{
+		svc: pb.NewTagLostExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TagLostExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NdefRecordClient wraps the gRPC NdefRecordService client.
 type NdefRecordClient struct {
 	svc pb.NdefRecordServiceClient
@@ -475,6 +498,27 @@ func (c *NdefMessageClient) WriteToParcel(ctx context.Context, handle int64, arg
 	return err
 }
 
+// EventClient wraps the gRPC EventService client.
+type EventClient struct {
+	svc pb.EventServiceClient
+}
+
+// NewEventClient creates a new Event client.
+func NewEventClient(cc grpc.ClientConnInterface) *EventClient {
+	return &EventClient{
+		svc: pb.NewEventServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EventToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -492,6 +536,15 @@ func (c *ManagerClient) GetDefaultAdapter(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetDefaultAdapter(ctx, &pb.GetDefaultAdapterRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -609,6 +662,15 @@ func (c *NdefClient) WriteNdefMessage(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *NdefClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.NdefToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *NdefClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -695,6 +757,17 @@ func (c *AntennaInfoClient) WriteToParcel(ctx context.Context, handle int64, arg
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AntennaInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IsoDepClient wraps the gRPC IsoDepService client.
@@ -799,6 +872,15 @@ func (c *IsoDepClient) Transceive(ctx context.Context, arg0 int64) (int64, error
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IsoDepClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IsoDepToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1001,6 +1083,15 @@ func (c *AdapterClient) SetObserveModeEnabled(ctx context.Context, arg0 bool) (b
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultAdapter calls the GetDefaultAdapter RPC.
 func (c *AdapterClient) GetDefaultAdapter(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.GetDefaultAdapter(ctx, &pb.AdapterGetDefaultAdapterRequest{
@@ -1035,6 +1126,15 @@ func (c *AdapterCreateBeamUrisCallbackClient) CreateBeamUris(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdapterCreateBeamUrisCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterCreateBeamUrisCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdapterCreateNdefMessageCallbackClient wraps the gRPC AdapterCreateNdefMessageCallbackService client.
 type AdapterCreateNdefMessageCallbackClient struct {
 	svc pb.AdapterCreateNdefMessageCallbackServiceClient
@@ -1054,6 +1154,15 @@ func (c *AdapterCreateNdefMessageCallbackClient) CreateNdefMessage(ctx context.C
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AdapterCreateNdefMessageCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterCreateNdefMessageCallbackToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1078,6 +1187,15 @@ func (c *AdapterOnNdefPushCompleteCallbackClient) OnNdefPushComplete(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdapterOnNdefPushCompleteCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterOnNdefPushCompleteCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdapterOnTagRemovedListenerClient wraps the gRPC AdapterOnTagRemovedListenerService client.
 type AdapterOnTagRemovedListenerClient struct {
 	svc pb.AdapterOnTagRemovedListenerServiceClient
@@ -1094,6 +1212,15 @@ func NewAdapterOnTagRemovedListenerClient(cc grpc.ClientConnInterface) *AdapterO
 func (c *AdapterOnTagRemovedListenerClient) OnTagRemoved(ctx context.Context) error {
 	_, err := c.svc.OnTagRemoved(ctx, &pb.OnTagRemovedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdapterOnTagRemovedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterOnTagRemovedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AdapterReaderCallbackClient wraps the gRPC AdapterReaderCallbackService client.
@@ -1114,4 +1241,36 @@ func (c *AdapterReaderCallbackClient) OnTagDiscovered(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdapterReaderCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdapterReaderCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// FormatExceptionClient wraps the gRPC FormatExceptionService client.
+type FormatExceptionClient struct {
+	svc pb.FormatExceptionServiceClient
+}
+
+// NewFormatExceptionClient creates a new FormatException client.
+func NewFormatExceptionClient(cc grpc.ClientConnInterface) *FormatExceptionClient {
+	return &FormatExceptionClient{
+		svc: pb.NewFormatExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FormatExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

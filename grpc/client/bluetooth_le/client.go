@@ -76,6 +76,15 @@ func (c *BluetoothLeScannerClient) StopScan1_1(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BluetoothLeScannerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScanResultClient wraps the gRPC ScanResultService client.
 type ScanResultClient struct {
 	svc pb.ScanResultServiceClient
@@ -318,4 +327,13 @@ func (c *BluetoothLeAdvertiserClient) StopAdvertisingSet(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BluetoothLeAdvertiserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

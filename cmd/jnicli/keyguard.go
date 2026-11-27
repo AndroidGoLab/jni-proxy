@@ -220,6 +220,22 @@ var keyguardManagerRequestDismissKeyguardCmd = &cobra.Command{
 	},
 }
 
+var keyguardManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keyguardManagerKeyguardDismissCallbackCmd = &cobra.Command{
 	Use:   "manager-keyguard-dismiss-callback",
 	Short: "ManagerKeyguardDismissCallbackService operations",
@@ -273,6 +289,22 @@ var keyguardManagerKeyguardDismissCallbackOnDismissSucceededCmd = &cobra.Command
 	},
 }
 
+var keyguardManagerKeyguardDismissCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerKeyguardDismissCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keyguardManagerKeyguardLockCmd = &cobra.Command{
 	Use:   "manager-keyguard-lock",
 	Short: "ManagerKeyguardLockService operations",
@@ -310,6 +342,22 @@ var keyguardManagerKeyguardLockReenableKeyguardCmd = &cobra.Command{
 	},
 }
 
+var keyguardManagerKeyguardLockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerKeyguardLockServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keyguardManagerKeyguardLockedStateListenerCmd = &cobra.Command{
 	Use:   "manager-keyguard-locked-state-listener",
 	Short: "ManagerKeyguardLockedStateListenerService operations",
@@ -327,6 +375,22 @@ var keyguardManagerKeyguardLockedStateListenerOnKeyguardLockedStateChangedCmd = 
 			req.Arg0 = v
 		}
 		resp, err := client.OnKeyguardLockedStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keyguardManagerKeyguardLockedStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerKeyguardLockedStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -358,6 +422,22 @@ var keyguardManagerOnKeyguardExitResultOnKeyguardExitResultCmd = &cobra.Command{
 	},
 }
 
+var keyguardManagerOnKeyguardExitResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnKeyguardExitResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	keyguardManagerAddKeyguardLockedStateListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	keyguardManagerAddKeyguardLockedStateListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -379,19 +459,24 @@ func init() {
 	keyguardManagerRequestDismissKeyguardCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	keyguardManagerRequestDismissKeyguardCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	keyguardManagerCmd.AddCommand(keyguardManagerRequestDismissKeyguardCmd)
+	keyguardManagerCmd.AddCommand(keyguardManagerToStringCmd)
 	keyguardCmd.AddCommand(keyguardManagerCmd)
 	keyguardManagerKeyguardDismissCallbackCmd.AddCommand(keyguardManagerKeyguardDismissCallbackOnDismissCancelledCmd)
 	keyguardManagerKeyguardDismissCallbackCmd.AddCommand(keyguardManagerKeyguardDismissCallbackOnDismissErrorCmd)
 	keyguardManagerKeyguardDismissCallbackCmd.AddCommand(keyguardManagerKeyguardDismissCallbackOnDismissSucceededCmd)
+	keyguardManagerKeyguardDismissCallbackCmd.AddCommand(keyguardManagerKeyguardDismissCallbackToStringCmd)
 	keyguardCmd.AddCommand(keyguardManagerKeyguardDismissCallbackCmd)
 	keyguardManagerKeyguardLockCmd.AddCommand(keyguardManagerKeyguardLockDisableKeyguardCmd)
 	keyguardManagerKeyguardLockCmd.AddCommand(keyguardManagerKeyguardLockReenableKeyguardCmd)
+	keyguardManagerKeyguardLockCmd.AddCommand(keyguardManagerKeyguardLockToStringCmd)
 	keyguardCmd.AddCommand(keyguardManagerKeyguardLockCmd)
 	keyguardManagerKeyguardLockedStateListenerOnKeyguardLockedStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	keyguardManagerKeyguardLockedStateListenerCmd.AddCommand(keyguardManagerKeyguardLockedStateListenerOnKeyguardLockedStateChangedCmd)
+	keyguardManagerKeyguardLockedStateListenerCmd.AddCommand(keyguardManagerKeyguardLockedStateListenerToStringCmd)
 	keyguardCmd.AddCommand(keyguardManagerKeyguardLockedStateListenerCmd)
 	keyguardManagerOnKeyguardExitResultOnKeyguardExitResultCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	keyguardManagerOnKeyguardExitResultCmd.AddCommand(keyguardManagerOnKeyguardExitResultOnKeyguardExitResultCmd)
+	keyguardManagerOnKeyguardExitResultCmd.AddCommand(keyguardManagerOnKeyguardExitResultToStringCmd)
 	keyguardCmd.AddCommand(keyguardManagerOnKeyguardExitResultCmd)
 	rootCmd.AddCommand(keyguardCmd)
 }

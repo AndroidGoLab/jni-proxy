@@ -17,6 +17,22 @@ var openglGLUtilsCmd = &cobra.Command{
 	Short: "GLUtilsService operations",
 }
 
+var openglGLUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLUtilsGetEGLErrorStringCmd = &cobra.Command{
 	Use:   "get-egl-error-string",
 	Short: "GetEGLErrorString RPC",
@@ -259,6 +275,22 @@ var openglEGLImageEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLImageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLImageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglEGLSyncCmd = &cobra.Command{
 	Use:   "egl-sync",
 	Short: "EGLSyncService operations",
@@ -283,6 +315,22 @@ var openglEGLSyncEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLSyncToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLSyncServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglETC1Cmd = &cobra.Command{
 	Use:   "etc1",
 	Short: "ETC1Service operations",
@@ -297,6 +345,25 @@ var openglETC1NewETC1Cmd = &cobra.Command{
 		client := pb.NewETC1ServiceClient(grpcConn)
 		req := &pb.NewETC1Request{}
 		resp, err := client.NewETC1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglETC1ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewETC1ServiceClient(grpcConn)
+		req := &pb.ETC1ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -571,6 +638,25 @@ var openglVisibilityNewVisibilityCmd = &cobra.Command{
 	},
 }
 
+var openglVisibilityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisibilityServiceClient(grpcConn)
+		req := &pb.VisibilityToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglVisibilityComputeBoundingSphereCmd = &cobra.Command{
 	Use:   "compute-bounding-sphere",
 	Short: "ComputeBoundingSphere RPC",
@@ -712,6 +798,65 @@ var openglEGLConfigEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLExceptionCmd = &cobra.Command{
+	Use:   "gl-exception",
+	Short: "GLExceptionService operations",
+}
+
+var openglGLExceptionNewGLExceptionCmd = &cobra.Command{
+	Use:   "new-gl-exception",
+	Short: "NewGLException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLExceptionServiceClient(grpcConn)
+		req := &pb.NewGLExceptionRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewGLException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLExceptionServiceClient(grpcConn)
+		req := &pb.GLExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES11Cmd = &cobra.Command{
 	Use:   "gles11",
 	Short: "GLES11Service operations",
@@ -726,6 +871,25 @@ var openglGLES11NewGLES11Cmd = &cobra.Command{
 		client := pb.NewGLES11ServiceClient(grpcConn)
 		req := &pb.NewGLES11Request{}
 		resp, err := client.NewGLES11(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLES11ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES11ServiceClient(grpcConn)
+		req := &pb.GLES11ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2676,6 +2840,22 @@ var openglGLES32Cmd = &cobra.Command{
 	Short: "GLES32Service operations",
 }
 
+var openglGLES32ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES32ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES32GlBlendBarrierCmd = &cobra.Command{
 	Use:   "gl-blend-barrier",
 	Short: "GlBlendBarrier RPC",
@@ -4394,6 +4574,22 @@ var openglGLES32DebugProcOnMessageCmd = &cobra.Command{
 	},
 }
 
+var openglGLES32DebugProcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES32DebugProcServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglEGL14Cmd = &cobra.Command{
 	Use:   "egl14",
 	Short: "EGL14Service operations",
@@ -4408,6 +4604,25 @@ var openglEGL14NewEGL14Cmd = &cobra.Command{
 		client := pb.NewEGL14ServiceClient(grpcConn)
 		req := &pb.NewEGL14Request{}
 		resp, err := client.NewEGL14(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglEGL14ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGL14ServiceClient(grpcConn)
+		req := &pb.EGL14ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5329,6 +5544,25 @@ var openglGLES10NewGLES10Cmd = &cobra.Command{
 		client := pb.NewGLES10ServiceClient(grpcConn)
 		req := &pb.NewGLES10Request{}
 		resp, err := client.NewGLES10(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLES10ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES10ServiceClient(grpcConn)
+		req := &pb.GLES10ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8720,6 +8954,25 @@ var openglGLDebugHelperNewGLDebugHelperCmd = &cobra.Command{
 	},
 }
 
+var openglGLDebugHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLDebugHelperServiceClient(grpcConn)
+		req := &pb.GLDebugHelperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLDebugHelperWrap3Cmd = &cobra.Command{
 	Use:   "wrap3",
 	Short: "Wrap3 RPC",
@@ -8779,6 +9032,22 @@ var openglGLDebugHelperWrap3_1Cmd = &cobra.Command{
 var openglGLES31Cmd = &cobra.Command{
 	Use:   "gles31",
 	Short: "GLES31Service operations",
+}
+
+var openglGLES31ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES31ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var openglGLES31GlActiveShaderProgramCmd = &cobra.Command{
@@ -11619,6 +11888,25 @@ var openglEGLExtNewEGLExtCmd = &cobra.Command{
 	},
 }
 
+var openglEGLExtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLExtServiceClient(grpcConn)
+		req := &pb.EGLExtToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglEGLExtEglDupNativeFenceFDANDROIDCmd = &cobra.Command{
 	Use:   "egl-dup-native-fence-fdandroid",
 	Short: "EglDupNativeFenceFDANDROID RPC",
@@ -11696,6 +11984,22 @@ var openglEGLSurfaceEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLSurfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLSurfaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglETC1UtilCmd = &cobra.Command{
 	Use:   "etc1util",
 	Short: "ETC1UtilService operations",
@@ -11710,6 +12014,25 @@ var openglETC1UtilNewETC1UtilCmd = &cobra.Command{
 		client := pb.NewETC1UtilServiceClient(grpcConn)
 		req := &pb.NewETC1UtilRequest{}
 		resp, err := client.NewETC1Util(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglETC1UtilToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewETC1UtilServiceClient(grpcConn)
+		req := &pb.ETC1UtilToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11944,6 +12267,22 @@ var openglETC1UtilETC1TextureGetWidthCmd = &cobra.Command{
 	},
 }
 
+var openglETC1UtilETC1TextureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewETC1UtilETC1TextureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglMatrixCmd = &cobra.Command{
 	Use:   "matrix",
 	Short: "MatrixService operations",
@@ -11958,6 +12297,25 @@ var openglMatrixNewMatrixCmd = &cobra.Command{
 		client := pb.NewMatrixServiceClient(grpcConn)
 		req := &pb.NewMatrixRequest{}
 		resp, err := client.NewMatrix(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglMatrixToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrixServiceClient(grpcConn)
+		req := &pb.MatrixToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12686,6 +13044,22 @@ var openglEGLDisplayEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLDisplayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLDisplayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES20Cmd = &cobra.Command{
 	Use:   "gles20",
 	Short: "GLES20Service operations",
@@ -12700,6 +13074,25 @@ var openglGLES20NewGLES20Cmd = &cobra.Command{
 		client := pb.NewGLES20ServiceClient(grpcConn)
 		req := &pb.NewGLES20Request{}
 		resp, err := client.NewGLES20(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLES20ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES20ServiceClient(grpcConn)
+		req := &pb.GLES20ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18108,6 +18501,25 @@ var openglGLES10ExtNewGLES10ExtCmd = &cobra.Command{
 	},
 }
 
+var openglGLES10ExtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES10ExtServiceClient(grpcConn)
+		req := &pb.GLES10ExtToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES10ExtGlQueryMatrixxOES4Cmd = &cobra.Command{
 	Use:   "gl-query-matrixx-oes4",
 	Short: "GlQueryMatrixxOES4 RPC",
@@ -18703,6 +19115,25 @@ var openglGLSurfaceViewSurfaceRedrawNeededAsyncCmd = &cobra.Command{
 	},
 }
 
+var openglGLSurfaceViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewServiceClient(grpcConn)
+		req := &pb.GLSurfaceViewToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLSurfaceViewEGLConfigChooserCmd = &cobra.Command{
 	Use:   "gl-surface-view-egl-config-chooser",
 	Short: "GLSurfaceViewEGLConfigChooserService operations",
@@ -18723,6 +19154,22 @@ var openglGLSurfaceViewEGLConfigChooserChooseConfigCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.ChooseConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLSurfaceViewEGLConfigChooserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewEGLConfigChooserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18778,6 +19225,22 @@ var openglGLSurfaceViewEGLContextFactoryDestroyContextCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.DestroyContext(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLSurfaceViewEGLContextFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewEGLContextFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18843,6 +19306,22 @@ var openglGLSurfaceViewEGLWindowSurfaceFactoryDestroySurfaceCmd = &cobra.Command
 	},
 }
 
+var openglGLSurfaceViewEGLWindowSurfaceFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewEGLWindowSurfaceFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLSurfaceViewGLWrapperCmd = &cobra.Command{
 	Use:   "gl-surface-view-gl-wrapper",
 	Short: "GLSurfaceViewGLWrapperService operations",
@@ -18860,6 +19339,22 @@ var openglGLSurfaceViewGLWrapperWrapCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Wrap(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLSurfaceViewGLWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewGLWrapperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18938,6 +19433,22 @@ var openglGLSurfaceViewRendererOnSurfaceCreatedCmd = &cobra.Command{
 	},
 }
 
+var openglGLSurfaceViewRendererToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLSurfaceViewRendererServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLUCmd = &cobra.Command{
 	Use:   "glu",
 	Short: "GLUService operations",
@@ -18952,6 +19463,25 @@ var openglGLUNewGLUCmd = &cobra.Command{
 		client := pb.NewGLUServiceClient(grpcConn)
 		req := &pb.NewGLURequest{}
 		resp, err := client.NewGLU(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLUToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLUServiceClient(grpcConn)
+		req := &pb.GLUToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19216,6 +19746,25 @@ var openglGLES11ExtNewGLES11ExtCmd = &cobra.Command{
 		client := pb.NewGLES11ExtServiceClient(grpcConn)
 		req := &pb.NewGLES11ExtRequest{}
 		resp, err := client.NewGLES11Ext(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLES11ExtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES11ExtServiceClient(grpcConn)
+		req := &pb.GLES11ExtToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22588,6 +23137,22 @@ var openglEGLObjectHandleHashCodeCmd = &cobra.Command{
 	},
 }
 
+var openglEGLObjectHandleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLObjectHandleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES30Cmd = &cobra.Command{
 	Use:   "gles30",
 	Short: "GLES30Service operations",
@@ -22602,6 +23167,25 @@ var openglGLES30NewGLES30Cmd = &cobra.Command{
 		client := pb.NewGLES30ServiceClient(grpcConn)
 		req := &pb.NewGLES30Request{}
 		resp, err := client.NewGLES30(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var openglGLES30ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES30ServiceClient(grpcConn)
+		req := &pb.GLES30ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27612,6 +28196,22 @@ var openglGLES31ExtCmd = &cobra.Command{
 	Short: "GLES31ExtService operations",
 }
 
+var openglGLES31ExtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES31ExtServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglGLES31ExtGlBlendBarrierKHRCmd = &cobra.Command{
 	Use:   "gl-blend-barrier-khr",
 	Short: "GlBlendBarrierKHR RPC",
@@ -28955,6 +29555,22 @@ var openglGLES31ExtDebugProcKHROnMessageCmd = &cobra.Command{
 	},
 }
 
+var openglGLES31ExtDebugProcKHRToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGLES31ExtDebugProcKHRServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglEGLContextCmd = &cobra.Command{
 	Use:   "egl-context",
 	Short: "EGLContextService operations",
@@ -28979,9 +29595,41 @@ var openglEGLContextEqualsCmd = &cobra.Command{
 	},
 }
 
+var openglEGLContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGLContextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var openglEGL15Cmd = &cobra.Command{
 	Use:   "egl15",
 	Short: "EGL15Service operations",
+}
+
+var openglEGL15ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEGL15ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var openglEGL15EglClientWaitSyncCmd = &cobra.Command{
@@ -29265,6 +29913,7 @@ var openglEGL15EglWaitSyncCmd = &cobra.Command{
 }
 
 func init() {
+	openglGLUtilsCmd.AddCommand(openglGLUtilsToStringCmd)
 	openglGLUtilsGetEGLErrorStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLUtilsCmd.AddCommand(openglGLUtilsGetEGLErrorStringCmd)
 	openglGLUtilsGetInternalFormatCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29306,11 +29955,15 @@ func init() {
 	openglCmd.AddCommand(openglGLUtilsCmd)
 	openglEGLImageEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLImageCmd.AddCommand(openglEGLImageEqualsCmd)
+	openglEGLImageCmd.AddCommand(openglEGLImageToStringCmd)
 	openglCmd.AddCommand(openglEGLImageCmd)
 	openglEGLSyncEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLSyncCmd.AddCommand(openglEGLSyncEqualsCmd)
+	openglEGLSyncCmd.AddCommand(openglEGLSyncToStringCmd)
 	openglCmd.AddCommand(openglEGLSyncCmd)
 	openglETC1Cmd.AddCommand(openglETC1NewETC1Cmd)
+	openglETC1ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglETC1Cmd.AddCommand(openglETC1ToStringCmd)
 	openglETC1DecodeBlockCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglETC1DecodeBlockCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglETC1DecodeBlockCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29356,6 +30009,8 @@ func init() {
 	openglETC1Cmd.AddCommand(openglETC1IsValidCmd)
 	openglCmd.AddCommand(openglETC1Cmd)
 	openglVisibilityCmd.AddCommand(openglVisibilityNewVisibilityCmd)
+	openglVisibilityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglVisibilityCmd.AddCommand(openglVisibilityToStringCmd)
 	openglVisibilityComputeBoundingSphereCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglVisibilityComputeBoundingSphereCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglVisibilityComputeBoundingSphereCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -29385,8 +30040,16 @@ func init() {
 	openglCmd.AddCommand(openglVisibilityCmd)
 	openglEGLConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLConfigCmd.AddCommand(openglEGLConfigEqualsCmd)
+	openglEGLConfigCmd.AddCommand(openglEGLConfigToStringCmd)
 	openglCmd.AddCommand(openglEGLConfigCmd)
+	openglGLExceptionNewGLExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	openglGLExceptionCmd.AddCommand(openglGLExceptionNewGLExceptionCmd)
+	openglGLExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLExceptionCmd.AddCommand(openglGLExceptionToStringCmd)
+	openglCmd.AddCommand(openglGLExceptionCmd)
 	openglGLES11Cmd.AddCommand(openglGLES11NewGLES11Cmd)
+	openglGLES11ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES11Cmd.AddCommand(openglGLES11ToStringCmd)
 	openglGLES11GlBindBufferCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES11GlBindBufferCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES11GlBindBufferCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -29735,6 +30398,7 @@ func init() {
 	openglGLES11GlVertexPointerCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	openglGLES11Cmd.AddCommand(openglGLES11GlVertexPointerCmd)
 	openglCmd.AddCommand(openglGLES11Cmd)
+	openglGLES32Cmd.AddCommand(openglGLES32ToStringCmd)
 	openglGLES32Cmd.AddCommand(openglGLES32GlBlendBarrierCmd)
 	openglGLES32GlBlendEquationSeparateiCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES32GlBlendEquationSeparateiCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -30047,8 +30711,11 @@ func init() {
 	openglGLES32DebugProcOnMessageCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	openglGLES32DebugProcOnMessageCmd.Flags().String("arg4", "", "arg4 (string)")
 	openglGLES32DebugProcCmd.AddCommand(openglGLES32DebugProcOnMessageCmd)
+	openglGLES32DebugProcCmd.AddCommand(openglGLES32DebugProcToStringCmd)
 	openglCmd.AddCommand(openglGLES32DebugProcCmd)
 	openglEGL14Cmd.AddCommand(openglEGL14NewEGL14Cmd)
+	openglEGL14ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglEGL14Cmd.AddCommand(openglEGL14ToStringCmd)
 	openglEGL14EglBindAPICmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglEGL14EglBindAPICmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglEGL14Cmd.AddCommand(openglEGL14EglBindAPICmd)
@@ -30208,6 +30875,8 @@ func init() {
 	openglEGL14Cmd.AddCommand(openglEGL14EglWaitNativeCmd)
 	openglCmd.AddCommand(openglEGL14Cmd)
 	openglGLES10Cmd.AddCommand(openglGLES10NewGLES10Cmd)
+	openglGLES10ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES10Cmd.AddCommand(openglGLES10ToStringCmd)
 	openglGLES10GlActiveTextureCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES10GlActiveTextureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES10Cmd.AddCommand(openglGLES10GlActiveTextureCmd)
@@ -30798,6 +31467,8 @@ func init() {
 	openglGLES10Cmd.AddCommand(openglGLES10GlViewportCmd)
 	openglCmd.AddCommand(openglGLES10Cmd)
 	openglGLDebugHelperCmd.AddCommand(openglGLDebugHelperNewGLDebugHelperCmd)
+	openglGLDebugHelperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLDebugHelperCmd.AddCommand(openglGLDebugHelperToStringCmd)
 	openglGLDebugHelperWrap3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLDebugHelperWrap3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLDebugHelperWrap3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -30809,6 +31480,7 @@ func init() {
 	openglGLDebugHelperWrap3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	openglGLDebugHelperCmd.AddCommand(openglGLDebugHelperWrap3_1Cmd)
 	openglCmd.AddCommand(openglGLDebugHelperCmd)
+	openglGLES31Cmd.AddCommand(openglGLES31ToStringCmd)
 	openglGLES31GlActiveShaderProgramCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES31GlActiveShaderProgramCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	openglGLES31Cmd.AddCommand(openglGLES31GlActiveShaderProgramCmd)
@@ -31321,6 +31993,8 @@ func init() {
 	openglGLES31Cmd.AddCommand(openglGLES31GlVertexBindingDivisorCmd)
 	openglCmd.AddCommand(openglGLES31Cmd)
 	openglEGLExtCmd.AddCommand(openglEGLExtNewEGLExtCmd)
+	openglEGLExtToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglEGLExtCmd.AddCommand(openglEGLExtToStringCmd)
 	openglEGLExtEglDupNativeFenceFDANDROIDCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglEGLExtEglDupNativeFenceFDANDROIDCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLExtEglDupNativeFenceFDANDROIDCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -31333,8 +32007,11 @@ func init() {
 	openglCmd.AddCommand(openglEGLExtCmd)
 	openglEGLSurfaceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLSurfaceCmd.AddCommand(openglEGLSurfaceEqualsCmd)
+	openglEGLSurfaceCmd.AddCommand(openglEGLSurfaceToStringCmd)
 	openglCmd.AddCommand(openglEGLSurfaceCmd)
 	openglETC1UtilCmd.AddCommand(openglETC1UtilNewETC1UtilCmd)
+	openglETC1UtilToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglETC1UtilCmd.AddCommand(openglETC1UtilToStringCmd)
 	openglETC1UtilCompressTextureCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglETC1UtilCompressTextureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglETC1UtilCompressTextureCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -31371,8 +32048,11 @@ func init() {
 	openglETC1UtilETC1TextureCmd.AddCommand(openglETC1UtilETC1TextureGetDataCmd)
 	openglETC1UtilETC1TextureCmd.AddCommand(openglETC1UtilETC1TextureGetHeightCmd)
 	openglETC1UtilETC1TextureCmd.AddCommand(openglETC1UtilETC1TextureGetWidthCmd)
+	openglETC1UtilETC1TextureCmd.AddCommand(openglETC1UtilETC1TextureToStringCmd)
 	openglCmd.AddCommand(openglETC1UtilETC1TextureCmd)
 	openglMatrixCmd.AddCommand(openglMatrixNewMatrixCmd)
+	openglMatrixToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglMatrixCmd.AddCommand(openglMatrixToStringCmd)
 	openglMatrixFrustumMCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglMatrixFrustumMCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglMatrixFrustumMCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -31526,8 +32206,11 @@ func init() {
 	openglCmd.AddCommand(openglMatrixCmd)
 	openglEGLDisplayEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLDisplayCmd.AddCommand(openglEGLDisplayEqualsCmd)
+	openglEGLDisplayCmd.AddCommand(openglEGLDisplayToStringCmd)
 	openglCmd.AddCommand(openglEGLDisplayCmd)
 	openglGLES20Cmd.AddCommand(openglGLES20NewGLES20Cmd)
+	openglGLES20ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES20Cmd.AddCommand(openglGLES20ToStringCmd)
 	openglGLES20GlActiveTextureCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES20GlActiveTextureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES20Cmd.AddCommand(openglGLES20GlActiveTextureCmd)
@@ -32500,6 +33183,8 @@ func init() {
 	openglGLES20Cmd.AddCommand(openglGLES20GlViewportCmd)
 	openglCmd.AddCommand(openglGLES20Cmd)
 	openglGLES10ExtCmd.AddCommand(openglGLES10ExtNewGLES10ExtCmd)
+	openglGLES10ExtToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES10ExtCmd.AddCommand(openglGLES10ExtToStringCmd)
 	openglGLES10ExtGlQueryMatrixxOES4Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES10ExtGlQueryMatrixxOES4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLES10ExtGlQueryMatrixxOES4Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -32585,10 +33270,13 @@ func init() {
 	openglGLSurfaceViewSurfaceRedrawNeededAsyncCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewSurfaceRedrawNeededAsyncCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglGLSurfaceViewCmd.AddCommand(openglGLSurfaceViewSurfaceRedrawNeededAsyncCmd)
+	openglGLSurfaceViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLSurfaceViewCmd.AddCommand(openglGLSurfaceViewToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewCmd)
 	openglGLSurfaceViewEGLConfigChooserChooseConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewEGLConfigChooserChooseConfigCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglGLSurfaceViewEGLConfigChooserCmd.AddCommand(openglGLSurfaceViewEGLConfigChooserChooseConfigCmd)
+	openglGLSurfaceViewEGLConfigChooserCmd.AddCommand(openglGLSurfaceViewEGLConfigChooserToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewEGLConfigChooserCmd)
 	openglGLSurfaceViewEGLContextFactoryCreateContextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewEGLContextFactoryCreateContextCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -32598,6 +33286,7 @@ func init() {
 	openglGLSurfaceViewEGLContextFactoryDestroyContextCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglGLSurfaceViewEGLContextFactoryDestroyContextCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	openglGLSurfaceViewEGLContextFactoryCmd.AddCommand(openglGLSurfaceViewEGLContextFactoryDestroyContextCmd)
+	openglGLSurfaceViewEGLContextFactoryCmd.AddCommand(openglGLSurfaceViewEGLContextFactoryToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewEGLContextFactoryCmd)
 	openglGLSurfaceViewEGLWindowSurfaceFactoryCreateWindowSurfaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewEGLWindowSurfaceFactoryCreateWindowSurfaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -32608,9 +33297,11 @@ func init() {
 	openglGLSurfaceViewEGLWindowSurfaceFactoryDestroySurfaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglGLSurfaceViewEGLWindowSurfaceFactoryDestroySurfaceCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	openglGLSurfaceViewEGLWindowSurfaceFactoryCmd.AddCommand(openglGLSurfaceViewEGLWindowSurfaceFactoryDestroySurfaceCmd)
+	openglGLSurfaceViewEGLWindowSurfaceFactoryCmd.AddCommand(openglGLSurfaceViewEGLWindowSurfaceFactoryToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewEGLWindowSurfaceFactoryCmd)
 	openglGLSurfaceViewGLWrapperWrapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewGLWrapperCmd.AddCommand(openglGLSurfaceViewGLWrapperWrapCmd)
+	openglGLSurfaceViewGLWrapperCmd.AddCommand(openglGLSurfaceViewGLWrapperToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewGLWrapperCmd)
 	openglGLSurfaceViewRendererOnDrawFrameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewRendererCmd.AddCommand(openglGLSurfaceViewRendererOnDrawFrameCmd)
@@ -32621,8 +33312,11 @@ func init() {
 	openglGLSurfaceViewRendererOnSurfaceCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglGLSurfaceViewRendererOnSurfaceCreatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglGLSurfaceViewRendererCmd.AddCommand(openglGLSurfaceViewRendererOnSurfaceCreatedCmd)
+	openglGLSurfaceViewRendererCmd.AddCommand(openglGLSurfaceViewRendererToStringCmd)
 	openglCmd.AddCommand(openglGLSurfaceViewRendererCmd)
 	openglGLUCmd.AddCommand(openglGLUNewGLUCmd)
+	openglGLUToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLUCmd.AddCommand(openglGLUToStringCmd)
 	openglGLUGluErrorStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLUGluErrorStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLUCmd.AddCommand(openglGLUGluErrorStringCmd)
@@ -32680,6 +33374,8 @@ func init() {
 	openglGLUCmd.AddCommand(openglGLUGluUnProjectCmd)
 	openglCmd.AddCommand(openglGLUCmd)
 	openglGLES11ExtCmd.AddCommand(openglGLES11ExtNewGLES11ExtCmd)
+	openglGLES11ExtToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES11ExtCmd.AddCommand(openglGLES11ExtToStringCmd)
 	openglGLES11ExtGlAlphaFuncxOESCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES11ExtGlAlphaFuncxOESCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES11ExtGlAlphaFuncxOESCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -33268,8 +33964,11 @@ func init() {
 	openglEGLObjectHandleCmd.AddCommand(openglEGLObjectHandleGetHandleCmd)
 	openglEGLObjectHandleCmd.AddCommand(openglEGLObjectHandleGetNativeHandleCmd)
 	openglEGLObjectHandleCmd.AddCommand(openglEGLObjectHandleHashCodeCmd)
+	openglEGLObjectHandleCmd.AddCommand(openglEGLObjectHandleToStringCmd)
 	openglCmd.AddCommand(openglEGLObjectHandleCmd)
 	openglGLES30Cmd.AddCommand(openglGLES30NewGLES30Cmd)
+	openglGLES30ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	openglGLES30Cmd.AddCommand(openglGLES30ToStringCmd)
 	openglGLES30GlBeginQueryCmd.Flags().Int64("handle", 0, "handle (int64)")
 	openglGLES30GlBeginQueryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES30GlBeginQueryCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -34235,6 +34934,7 @@ func init() {
 	openglGLES30GlWaitSyncCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	openglGLES30Cmd.AddCommand(openglGLES30GlWaitSyncCmd)
 	openglCmd.AddCommand(openglGLES30Cmd)
+	openglGLES31ExtCmd.AddCommand(openglGLES31ExtToStringCmd)
 	openglGLES31ExtCmd.AddCommand(openglGLES31ExtGlBlendBarrierKHRCmd)
 	openglGLES31ExtGlBlendEquationSeparateiEXTCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	openglGLES31ExtGlBlendEquationSeparateiEXTCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -34474,10 +35174,13 @@ func init() {
 	openglGLES31ExtDebugProcKHROnMessageCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	openglGLES31ExtDebugProcKHROnMessageCmd.Flags().String("arg4", "", "arg4 (string)")
 	openglGLES31ExtDebugProcKHRCmd.AddCommand(openglGLES31ExtDebugProcKHROnMessageCmd)
+	openglGLES31ExtDebugProcKHRCmd.AddCommand(openglGLES31ExtDebugProcKHRToStringCmd)
 	openglCmd.AddCommand(openglGLES31ExtDebugProcKHRCmd)
 	openglEGLContextEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGLContextCmd.AddCommand(openglEGLContextEqualsCmd)
+	openglEGLContextCmd.AddCommand(openglEGLContextToStringCmd)
 	openglCmd.AddCommand(openglEGLContextCmd)
+	openglEGL15Cmd.AddCommand(openglEGL15ToStringCmd)
 	openglEGL15EglClientWaitSyncCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	openglEGL15EglClientWaitSyncCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	openglEGL15EglClientWaitSyncCmd.Flags().Int32("arg2", 0, "arg2 (int32)")

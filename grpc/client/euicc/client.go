@@ -57,6 +57,15 @@ func (c *DownloadableSubscriptionClient) WriteToParcel(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DownloadableSubscriptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ForActivationCode calls the ForActivationCode RPC.
 func (c *DownloadableSubscriptionClient) ForActivationCode(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.ForActivationCode(ctx, &pb.ForActivationCodeRequest{
@@ -111,6 +120,15 @@ func (c *DownloadableSubscriptionBuilderClient) SetEncodedActivationCode(ctx con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DownloadableSubscriptionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InfoClient wraps the gRPC InfoService client.
 type InfoClient struct {
 	svc pb.InfoServiceClient
@@ -153,6 +171,17 @@ func (c *InfoClient) WriteToParcel(ctx context.Context, handle int64, arg0 int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerClient wraps the gRPC ManagerService client.
@@ -282,4 +311,13 @@ func (c *ManagerClient) UpdateSubscriptionNickname(ctx context.Context, arg0 int
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

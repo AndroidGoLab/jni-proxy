@@ -20,6 +20,13 @@ message OnSchemaChangedRequest {
 message OnSchemaChangedResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewDocumentChangeInfoRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -89,12 +96,8 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
+message DocumentChangeInfoToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message NewSchemaChangeInfoRequest {
@@ -113,6 +116,10 @@ message GetChangedSchemaNamesRequest {
 
 message GetChangedSchemaNamesResponse {
   int64 result = 1;
+}
+
+message SchemaChangeInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message DescribeContentsRequest {
@@ -155,6 +162,7 @@ message BuildResponse {
 service CallbackService {
   rpc OnDocumentChanged (OnDocumentChangedRequest) returns (OnDocumentChangedResponse);
   rpc OnSchemaChanged (OnSchemaChangedRequest) returns (OnSchemaChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentChangeInfoService {
@@ -166,7 +174,7 @@ service DocumentChangeInfoService {
   rpc GetPackageName (GetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetSchemaName (GetSchemaNameRequest) returns (GetSchemaNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DocumentChangeInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SchemaChangeInfoService {
@@ -176,16 +184,18 @@ service SchemaChangeInfoService {
   rpc GetDatabaseName (GetDatabaseNameRequest) returns (GetDatabaseNameResponse);
   rpc GetPackageName (GetPackageNameRequest) returns (GetPackageNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SchemaChangeInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SpecService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetFilterSchemas (GetFilterSchemasRequest) returns (GetFilterSchemasResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpecBuilderService {
   rpc AddFilterSchemas (AddFilterSchemasRequest) returns (AddFilterSchemasResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

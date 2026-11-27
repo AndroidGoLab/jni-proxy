@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/http"
@@ -113,6 +112,56 @@ func (s *X509TrustManagerExtensionsServer) IsUserAddedCertificate(ctx context.Co
 	return &pb.IsUserAddedCertificateResponse{Result: result}, nil
 }
 
+func (s *X509TrustManagerExtensionsServer) ToString(ctx context.Context, req *pb.X509TrustManagerExtensionsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.X509TrustManagerExtensions{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ExceptionServer implements pb.ExceptionServiceServer.
+type ExceptionServer struct {
+	pb.UnimplementedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ExceptionServer) NewException(ctx context.Context, req *pb.NewExceptionRequest) (*pb.NewExceptionResponse, error) {
+	obj, err := jnipkg.NewException(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewExceptionResponse{Result: handle}, nil
+}
+
+func (s *ExceptionServer) ToString(ctx context.Context, req *pb.ExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Exception{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SslErrorServer implements pb.SslErrorServiceServer.
 type SslErrorServer struct {
 	pb.UnimplementedSslErrorServiceServer
@@ -214,12 +263,48 @@ func (s *SslErrorServer) HasError(ctx context.Context, req *pb.HasErrorRequest) 
 	return &pb.HasErrorResponse{Result: result}, nil
 }
 
-func (s *SslErrorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SslErrorServer) ToString(ctx context.Context, req *pb.SslErrorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SslError{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// InlineExecutionProhibitedExceptionServer implements pb.InlineExecutionProhibitedExceptionServiceServer.
+type InlineExecutionProhibitedExceptionServer struct {
+	pb.UnimplementedInlineExecutionProhibitedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InlineExecutionProhibitedExceptionServer) NewInlineExecutionProhibitedException(ctx context.Context, req *pb.NewInlineExecutionProhibitedExceptionRequest) (*pb.NewInlineExecutionProhibitedExceptionResponse, error) {
+	obj, err := jnipkg.NewInlineExecutionProhibitedException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInlineExecutionProhibitedExceptionResponse{Result: handle}, nil
+}
+
+func (s *InlineExecutionProhibitedExceptionServer) ToString(ctx context.Context, req *pb.InlineExecutionProhibitedExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InlineExecutionProhibitedException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.ToString()
 	if err != nil {
@@ -393,7 +478,7 @@ func (s *SslCertificateServer) GetX509Certificate(ctx context.Context, req *pb.G
 	return &pb.GetX509CertificateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SslCertificateServer) ToString(ctx context.Context, req *pb.SslCertificateToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

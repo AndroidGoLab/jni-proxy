@@ -204,6 +204,22 @@ var ondevicepersonalizationIsolatedServiceOnRequestCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationIsolatedServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIsolatedServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationTrainingExampleRecordCmd = &cobra.Command{
 	Use:   "training-example-record",
 	Short: "TrainingExampleRecordService operations",
@@ -279,6 +295,22 @@ var ondevicepersonalizationTrainingExampleRecordWriteToParcelCmd = &cobra.Comman
 	},
 }
 
+var ondevicepersonalizationTrainingExampleRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingExampleRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationTrainingExampleRecordBuilderCmd = &cobra.Command{
 	Use:   "training-example-record-builder",
 	Short: "TrainingExampleRecordBuilderService operations",
@@ -331,6 +363,22 @@ var ondevicepersonalizationTrainingExampleRecordBuilderSetTrainingExampleCmd = &
 			req.Arg0 = v
 		}
 		resp, err := client.SetTrainingExample(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationTrainingExampleRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingExampleRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -466,6 +514,25 @@ var ondevicepersonalizationAppInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationAppInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppInfoServiceClient(grpcConn)
+		req := &pb.AppInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationRenderingConfigCmd = &cobra.Command{
 	Use:   "rendering-config",
 	Short: "RenderingConfigService operations",
@@ -560,6 +627,22 @@ var ondevicepersonalizationRenderingConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationRenderingConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderingConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationRenderingConfigBuilderCmd = &cobra.Command{
 	Use:   "rendering-config-builder",
 	Short: "RenderingConfigBuilderService operations",
@@ -593,6 +676,22 @@ var ondevicepersonalizationRenderingConfigBuilderBuildCmd = &cobra.Command{
 		client := pb.NewRenderingConfigBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationRenderingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -656,6 +755,22 @@ var ondevicepersonalizationDownloadCompletedOutputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationDownloadCompletedOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadCompletedOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationDownloadCompletedOutputBuilderCmd = &cobra.Command{
 	Use:   "download-completed-output-builder",
 	Short: "DownloadCompletedOutputBuilderService operations",
@@ -689,6 +804,22 @@ var ondevicepersonalizationDownloadCompletedOutputBuilderBuildCmd = &cobra.Comma
 		client := pb.NewDownloadCompletedOutputBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationDownloadCompletedOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadCompletedOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -784,6 +915,22 @@ var ondevicepersonalizationRenderOutputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationRenderOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationRenderOutputBuilderCmd = &cobra.Command{
 	Use:   "render-output-builder",
 	Short: "RenderOutputBuilderService operations",
@@ -862,6 +1009,22 @@ var ondevicepersonalizationRenderOutputBuilderSetTemplateParamsCmd = &cobra.Comm
 	},
 }
 
+var ondevicepersonalizationRenderOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationTrainingExamplesOutputCmd = &cobra.Command{
 	Use:   "training-examples-output",
 	Short: "TrainingExamplesOutputService operations",
@@ -918,6 +1081,22 @@ var ondevicepersonalizationTrainingExamplesOutputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationTrainingExamplesOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingExamplesOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationTrainingExamplesOutputBuilderCmd = &cobra.Command{
 	Use:   "training-examples-output-builder",
 	Short: "TrainingExamplesOutputBuilderService operations",
@@ -951,6 +1130,22 @@ var ondevicepersonalizationTrainingExamplesOutputBuilderBuildCmd = &cobra.Comman
 		client := pb.NewTrainingExamplesOutputBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationTrainingExamplesOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingExamplesOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -994,6 +1189,25 @@ var ondevicepersonalizationIsolatedServiceExceptionGetErrorCodeCmd = &cobra.Comm
 			req.Handle = v
 		}
 		resp, err := client.GetErrorCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationIsolatedServiceExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIsolatedServiceExceptionServiceClient(grpcConn)
+		req := &pb.IsolatedServiceExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1129,6 +1343,25 @@ var ondevicepersonalizationRenderInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationRenderInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderInputServiceClient(grpcConn)
+		req := &pb.RenderInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationExecuteOutputCmd = &cobra.Command{
 	Use:   "execute-output",
 	Short: "ExecuteOutputService operations",
@@ -1242,6 +1475,22 @@ var ondevicepersonalizationExecuteOutputHashCodeCmd = &cobra.Command{
 		client := pb.NewExecuteOutputServiceClient(grpcConn)
 		req := &pb.ExecuteOutputHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationExecuteOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1365,6 +1614,22 @@ var ondevicepersonalizationExecuteOutputBuilderSetRequestLogRecordCmd = &cobra.C
 	},
 }
 
+var ondevicepersonalizationExecuteOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationWebTriggerOutputCmd = &cobra.Command{
 	Use:   "web-trigger-output",
 	Short: "WebTriggerOutputService operations",
@@ -1437,6 +1702,22 @@ var ondevicepersonalizationWebTriggerOutputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationWebTriggerOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationWebTriggerOutputBuilderCmd = &cobra.Command{
 	Use:   "web-trigger-output-builder",
 	Short: "WebTriggerOutputBuilderService operations",
@@ -1489,6 +1770,43 @@ var ondevicepersonalizationWebTriggerOutputBuilderSetRequestLogRecordCmd = &cobr
 			req.Arg0 = v
 		}
 		resp, err := client.SetRequestLogRecord(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationWebTriggerOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationModelManagerCmd = &cobra.Command{
+	Use:   "model-manager",
+	Short: "ModelManagerService operations",
+}
+
+var ondevicepersonalizationModelManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewModelManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1568,6 +1886,22 @@ var ondevicepersonalizationTrainingIntervalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationTrainingIntervalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingIntervalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationTrainingIntervalBuilderCmd = &cobra.Command{
 	Use:   "training-interval-builder",
 	Short: "TrainingIntervalBuilderService operations",
@@ -1620,6 +1954,22 @@ var ondevicepersonalizationTrainingIntervalBuilderSetSchedulingModeCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.SetSchedulingMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationTrainingIntervalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingIntervalBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1777,6 +2127,25 @@ var ondevicepersonalizationTrainingExamplesInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationTrainingExamplesInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrainingExamplesInputServiceClient(grpcConn)
+		req := &pb.TrainingExamplesInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationRequestLogRecordCmd = &cobra.Command{
 	Use:   "request-log-record",
 	Short: "RequestLogRecordService operations",
@@ -1887,6 +2256,22 @@ var ondevicepersonalizationRequestLogRecordWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationRequestLogRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestLogRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationRequestLogRecordBuilderCmd = &cobra.Command{
 	Use:   "request-log-record-builder",
 	Short: "RequestLogRecordBuilderService operations",
@@ -1927,6 +2312,43 @@ var ondevicepersonalizationRequestLogRecordBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationRequestLogRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestLogRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationSurfacePackageTokenCmd = &cobra.Command{
+	Use:   "surface-package-token",
+	Short: "SurfacePackageTokenService operations",
+}
+
+var ondevicepersonalizationSurfacePackageTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfacePackageTokenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationInferenceOutputCmd = &cobra.Command{
 	Use:   "inference-output",
 	Short: "InferenceOutputService operations",
@@ -1960,6 +2382,22 @@ var ondevicepersonalizationInferenceOutputHashCodeCmd = &cobra.Command{
 		client := pb.NewInferenceOutputServiceClient(grpcConn)
 		req := &pb.InferenceOutputHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationInferenceOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInferenceOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2010,6 +2448,43 @@ var ondevicepersonalizationInferenceOutputBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationInferenceOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInferenceOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationRequestTokenCmd = &cobra.Command{
+	Use:   "request-token",
+	Short: "RequestTokenService operations",
+}
+
+var ondevicepersonalizationRequestTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestTokenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationKeyValueStoreCmd = &cobra.Command{
 	Use:   "key-value-store",
 	Short: "KeyValueStoreService operations",
@@ -2050,6 +2525,43 @@ var ondevicepersonalizationKeyValueStoreKeySetCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationKeyValueStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyValueStoreServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationOnDevicePersonalizationManagerCmd = &cobra.Command{
+	Use:   "on-device-personalization-manager",
+	Short: "OnDevicePersonalizationManagerService operations",
+}
+
+var ondevicepersonalizationOnDevicePersonalizationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnDevicePersonalizationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultCmd = &cobra.Command{
 	Use:   "on-device-personalization-manager-execute-result",
 	Short: "OnDevicePersonalizationManagerExecuteResultService operations",
@@ -2080,6 +2592,22 @@ var ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultGetSurface
 		client := pb.NewOnDevicePersonalizationManagerExecuteResultServiceClient(grpcConn)
 		req := &pb.GetSurfacePackageTokenRequest{}
 		resp, err := client.GetSurfacePackageToken(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnDevicePersonalizationManagerExecuteResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2215,6 +2743,25 @@ var ondevicepersonalizationWebTriggerInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationWebTriggerInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerInputServiceClient(grpcConn)
+		req := &pb.WebTriggerInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationEventOutputCmd = &cobra.Command{
 	Use:   "event-output",
 	Short: "EventOutputService operations",
@@ -2271,6 +2818,22 @@ var ondevicepersonalizationEventOutputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationEventOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationEventOutputBuilderCmd = &cobra.Command{
 	Use:   "event-output-builder",
 	Short: "EventOutputBuilderService operations",
@@ -2304,6 +2867,22 @@ var ondevicepersonalizationEventOutputBuilderSetEventLogRecordCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.SetEventLogRecord(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationEventOutputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventOutputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2388,6 +2967,25 @@ var ondevicepersonalizationDownloadCompletedInputHashCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationDownloadCompletedInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadCompletedInputServiceClient(grpcConn)
+		req := &pb.DownloadCompletedInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2499,6 +3097,22 @@ var ondevicepersonalizationInferenceInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationInferenceInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInferenceInputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationInferenceInputBuilderCmd = &cobra.Command{
 	Use:   "inference-input-builder",
 	Short: "InferenceInputBuilderService operations",
@@ -2589,6 +3203,22 @@ var ondevicepersonalizationInferenceInputBuilderSetParamsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetParams(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationInferenceInputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInferenceInputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2709,6 +3339,22 @@ var ondevicepersonalizationInferenceInputParamsHashCodeCmd = &cobra.Command{
 		client := pb.NewInferenceInputParamsServiceClient(grpcConn)
 		req := &pb.InferenceInputParamsHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationInferenceInputParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInferenceInputParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2874,6 +3520,22 @@ var ondevicepersonalizationEventLogRecordWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationEventLogRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationEventLogRecordBuilderCmd = &cobra.Command{
 	Use:   "event-log-record-builder",
 	Short: "EventLogRecordBuilderService operations",
@@ -2971,6 +3633,22 @@ var ondevicepersonalizationEventLogRecordBuilderSetTypeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationEventLogRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationExecuteInputCmd = &cobra.Command{
 	Use:   "execute-input",
 	Short: "ExecuteInputService operations",
@@ -3036,6 +3714,25 @@ var ondevicepersonalizationExecuteInputGetAppParamsCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationExecuteInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteInputServiceClient(grpcConn)
+		req := &pb.ExecuteInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationOnDevicePersonalizationExceptionCmd = &cobra.Command{
 	Use:   "on-device-personalization-exception",
 	Short: "OnDevicePersonalizationExceptionService operations",
@@ -3050,6 +3747,43 @@ var ondevicepersonalizationOnDevicePersonalizationExceptionGetErrorCodeCmd = &co
 		client := pb.NewOnDevicePersonalizationExceptionServiceClient(grpcConn)
 		req := &pb.OnDevicePersonalizationExceptionGetErrorCodeRequest{}
 		resp, err := client.GetErrorCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationOnDevicePersonalizationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnDevicePersonalizationExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationIsolatedWorkerCmd = &cobra.Command{
+	Use:   "isolated-worker",
+	Short: "IsolatedWorkerService operations",
+}
+
+var ondevicepersonalizationIsolatedWorkerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIsolatedWorkerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3096,6 +3830,22 @@ var ondevicepersonalizationMutableKeyValueStoreRemoveCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Remove(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationMutableKeyValueStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableKeyValueStoreServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3159,6 +3909,22 @@ var ondevicepersonalizationFederatedComputeInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationFederatedComputeInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFederatedComputeInputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationFederatedComputeInputBuilderCmd = &cobra.Command{
 	Use:   "federated-compute-input-builder",
 	Short: "FederatedComputeInputBuilderService operations",
@@ -3192,6 +3958,22 @@ var ondevicepersonalizationFederatedComputeInputBuilderSetPopulationNameCmd = &c
 			req.Arg0 = v
 		}
 		resp, err := client.SetPopulationName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationFederatedComputeInputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFederatedComputeInputBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3251,6 +4033,22 @@ var ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithResponseCmd
 	},
 }
 
+var ondevicepersonalizationEventUrlProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventUrlProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationLogReaderCmd = &cobra.Command{
 	Use:   "log-reader",
 	Short: "LogReaderService operations",
@@ -3293,6 +4091,22 @@ var ondevicepersonalizationLogReaderGetRequestsCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.GetRequests(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationLogReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLogReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3388,6 +4202,22 @@ var ondevicepersonalizationExecuteInIsolatedServiceRequestHashCodeCmd = &cobra.C
 	},
 }
 
+var ondevicepersonalizationExecuteInIsolatedServiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteInIsolatedServiceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd = &cobra.Command{
 	Use:   "execute-in-isolated-service-request-builder",
 	Short: "ExecuteInIsolatedServiceRequestBuilderService operations",
@@ -3447,6 +4277,22 @@ var ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderSetOutputSpecCm
 	},
 }
 
+var ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteInIsolatedServiceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd = &cobra.Command{
 	Use:   "execute-in-isolated-service-request-output-spec",
 	Short: "ExecuteInIsolatedServiceRequestOutputSpecService operations",
@@ -3477,6 +4323,22 @@ var ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecGetOutputTyp
 		client := pb.NewExecuteInIsolatedServiceRequestOutputSpecServiceClient(grpcConn)
 		req := &pb.GetOutputTypeRequest{}
 		resp, err := client.GetOutputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteInIsolatedServiceRequestOutputSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3561,6 +4423,25 @@ var ondevicepersonalizationExecuteInIsolatedServiceResponseGetSurfacePackageToke
 			req.Handle = v
 		}
 		resp, err := client.GetSurfacePackageToken(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationExecuteInIsolatedServiceResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExecuteInIsolatedServiceResponseServiceClient(grpcConn)
+		req := &pb.ExecuteInIsolatedServiceResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3758,6 +4639,22 @@ var ondevicepersonalizationUserDataWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationUserDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationEventInputCmd = &cobra.Command{
 	Use:   "event-input",
 	Short: "EventInputService operations",
@@ -3864,6 +4761,25 @@ var ondevicepersonalizationEventInputHashCodeCmd = &cobra.Command{
 	},
 }
 
+var ondevicepersonalizationEventInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventInputServiceClient(grpcConn)
+		req := &pb.EventInputToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationFederatedComputeSchedulerCmd = &cobra.Command{
 	Use:   "federated-compute-scheduler",
 	Short: "FederatedComputeSchedulerService operations",
@@ -3910,6 +4826,22 @@ var ondevicepersonalizationFederatedComputeSchedulerScheduleCmd = &cobra.Command
 	},
 }
 
+var ondevicepersonalizationFederatedComputeSchedulerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFederatedComputeSchedulerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ondevicepersonalizationFederatedComputeSchedulerParamsCmd = &cobra.Command{
 	Use:   "federated-compute-scheduler-params",
 	Short: "FederatedComputeSchedulerParamsService operations",
@@ -3924,6 +4856,22 @@ var ondevicepersonalizationFederatedComputeSchedulerParamsGetTrainingIntervalCmd
 		client := pb.NewFederatedComputeSchedulerParamsServiceClient(grpcConn)
 		req := &pb.GetTrainingIntervalRequest{}
 		resp, err := client.GetTrainingInterval(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var ondevicepersonalizationFederatedComputeSchedulerParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFederatedComputeSchedulerParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3951,6 +4899,7 @@ func init() {
 	ondevicepersonalizationIsolatedServiceCmd.AddCommand(ondevicepersonalizationIsolatedServiceOnCreateCmd)
 	ondevicepersonalizationIsolatedServiceOnRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationIsolatedServiceCmd.AddCommand(ondevicepersonalizationIsolatedServiceOnRequestCmd)
+	ondevicepersonalizationIsolatedServiceCmd.AddCommand(ondevicepersonalizationIsolatedServiceToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationIsolatedServiceCmd)
 	ondevicepersonalizationTrainingExampleRecordCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordDescribeContentsCmd)
 	ondevicepersonalizationTrainingExampleRecordCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordGetResumptionTokenCmd)
@@ -3958,12 +4907,14 @@ func init() {
 	ondevicepersonalizationTrainingExampleRecordWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingExampleRecordWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationTrainingExampleRecordCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordWriteToParcelCmd)
+	ondevicepersonalizationTrainingExampleRecordCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordCmd)
 	ondevicepersonalizationTrainingExampleRecordBuilderCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordBuilderBuildCmd)
 	ondevicepersonalizationTrainingExampleRecordBuilderSetResumptionTokenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingExampleRecordBuilderCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordBuilderSetResumptionTokenCmd)
 	ondevicepersonalizationTrainingExampleRecordBuilderSetTrainingExampleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingExampleRecordBuilderCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordBuilderSetTrainingExampleCmd)
+	ondevicepersonalizationTrainingExampleRecordBuilderCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingExampleRecordBuilderCmd)
 	ondevicepersonalizationAppInfoNewAppInfoCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	ondevicepersonalizationAppInfoCmd.AddCommand(ondevicepersonalizationAppInfoNewAppInfoCmd)
@@ -3980,6 +4931,8 @@ func init() {
 	ondevicepersonalizationAppInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationAppInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationAppInfoCmd.AddCommand(ondevicepersonalizationAppInfoWriteToParcelCmd)
+	ondevicepersonalizationAppInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationAppInfoCmd.AddCommand(ondevicepersonalizationAppInfoToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationAppInfoCmd)
 	ondevicepersonalizationRenderingConfigCmd.AddCommand(ondevicepersonalizationRenderingConfigDescribeContentsCmd)
 	ondevicepersonalizationRenderingConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3989,19 +4942,23 @@ func init() {
 	ondevicepersonalizationRenderingConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationRenderingConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationRenderingConfigCmd.AddCommand(ondevicepersonalizationRenderingConfigWriteToParcelCmd)
+	ondevicepersonalizationRenderingConfigCmd.AddCommand(ondevicepersonalizationRenderingConfigToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRenderingConfigCmd)
 	ondevicepersonalizationRenderingConfigBuilderAddKeyCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationRenderingConfigBuilderCmd.AddCommand(ondevicepersonalizationRenderingConfigBuilderAddKeyCmd)
 	ondevicepersonalizationRenderingConfigBuilderCmd.AddCommand(ondevicepersonalizationRenderingConfigBuilderBuildCmd)
+	ondevicepersonalizationRenderingConfigBuilderCmd.AddCommand(ondevicepersonalizationRenderingConfigBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRenderingConfigBuilderCmd)
 	ondevicepersonalizationDownloadCompletedOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationDownloadCompletedOutputCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputEqualsCmd)
 	ondevicepersonalizationDownloadCompletedOutputCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputGetRetainedKeysCmd)
 	ondevicepersonalizationDownloadCompletedOutputCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputHashCodeCmd)
+	ondevicepersonalizationDownloadCompletedOutputCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputCmd)
 	ondevicepersonalizationDownloadCompletedOutputBuilderAddRetainedKeyCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationDownloadCompletedOutputBuilderCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputBuilderAddRetainedKeyCmd)
 	ondevicepersonalizationDownloadCompletedOutputBuilderCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputBuilderBuildCmd)
+	ondevicepersonalizationDownloadCompletedOutputBuilderCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationDownloadCompletedOutputBuilderCmd)
 	ondevicepersonalizationRenderOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationRenderOutputCmd.AddCommand(ondevicepersonalizationRenderOutputEqualsCmd)
@@ -4009,6 +4966,7 @@ func init() {
 	ondevicepersonalizationRenderOutputCmd.AddCommand(ondevicepersonalizationRenderOutputGetTemplateIdCmd)
 	ondevicepersonalizationRenderOutputCmd.AddCommand(ondevicepersonalizationRenderOutputGetTemplateParamsCmd)
 	ondevicepersonalizationRenderOutputCmd.AddCommand(ondevicepersonalizationRenderOutputHashCodeCmd)
+	ondevicepersonalizationRenderOutputCmd.AddCommand(ondevicepersonalizationRenderOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRenderOutputCmd)
 	ondevicepersonalizationRenderOutputBuilderCmd.AddCommand(ondevicepersonalizationRenderOutputBuilderBuildCmd)
 	ondevicepersonalizationRenderOutputBuilderSetContentCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -4017,20 +4975,25 @@ func init() {
 	ondevicepersonalizationRenderOutputBuilderCmd.AddCommand(ondevicepersonalizationRenderOutputBuilderSetTemplateIdCmd)
 	ondevicepersonalizationRenderOutputBuilderSetTemplateParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationRenderOutputBuilderCmd.AddCommand(ondevicepersonalizationRenderOutputBuilderSetTemplateParamsCmd)
+	ondevicepersonalizationRenderOutputBuilderCmd.AddCommand(ondevicepersonalizationRenderOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRenderOutputBuilderCmd)
 	ondevicepersonalizationTrainingExamplesOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingExamplesOutputCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputEqualsCmd)
 	ondevicepersonalizationTrainingExamplesOutputCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputGetTrainingExampleRecordsCmd)
 	ondevicepersonalizationTrainingExamplesOutputCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputHashCodeCmd)
+	ondevicepersonalizationTrainingExamplesOutputCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputCmd)
 	ondevicepersonalizationTrainingExamplesOutputBuilderAddTrainingExampleRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingExamplesOutputBuilderCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputBuilderAddTrainingExampleRecordCmd)
 	ondevicepersonalizationTrainingExamplesOutputBuilderCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputBuilderBuildCmd)
+	ondevicepersonalizationTrainingExamplesOutputBuilderCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingExamplesOutputBuilderCmd)
 	ondevicepersonalizationIsolatedServiceExceptionNewIsolatedServiceExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationIsolatedServiceExceptionCmd.AddCommand(ondevicepersonalizationIsolatedServiceExceptionNewIsolatedServiceExceptionCmd)
 	ondevicepersonalizationIsolatedServiceExceptionGetErrorCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationIsolatedServiceExceptionCmd.AddCommand(ondevicepersonalizationIsolatedServiceExceptionGetErrorCodeCmd)
+	ondevicepersonalizationIsolatedServiceExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationIsolatedServiceExceptionCmd.AddCommand(ondevicepersonalizationIsolatedServiceExceptionToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationIsolatedServiceExceptionCmd)
 	ondevicepersonalizationRenderInputNewRenderInputCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationRenderInputNewRenderInputCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4047,6 +5010,8 @@ func init() {
 	ondevicepersonalizationRenderInputCmd.AddCommand(ondevicepersonalizationRenderInputGetWidthCmd)
 	ondevicepersonalizationRenderInputHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationRenderInputCmd.AddCommand(ondevicepersonalizationRenderInputHashCodeCmd)
+	ondevicepersonalizationRenderInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationRenderInputCmd.AddCommand(ondevicepersonalizationRenderInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRenderInputCmd)
 	ondevicepersonalizationExecuteOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteOutputCmd.AddCommand(ondevicepersonalizationExecuteOutputEqualsCmd)
@@ -4056,6 +5021,7 @@ func init() {
 	ondevicepersonalizationExecuteOutputCmd.AddCommand(ondevicepersonalizationExecuteOutputGetRenderingConfigCmd)
 	ondevicepersonalizationExecuteOutputCmd.AddCommand(ondevicepersonalizationExecuteOutputGetRequestLogRecordCmd)
 	ondevicepersonalizationExecuteOutputCmd.AddCommand(ondevicepersonalizationExecuteOutputHashCodeCmd)
+	ondevicepersonalizationExecuteOutputCmd.AddCommand(ondevicepersonalizationExecuteOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteOutputCmd)
 	ondevicepersonalizationExecuteOutputBuilderAddEventLogRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteOutputBuilderCmd.AddCommand(ondevicepersonalizationExecuteOutputBuilderAddEventLogRecordCmd)
@@ -4068,30 +5034,37 @@ func init() {
 	ondevicepersonalizationExecuteOutputBuilderCmd.AddCommand(ondevicepersonalizationExecuteOutputBuilderSetRenderingConfigCmd)
 	ondevicepersonalizationExecuteOutputBuilderSetRequestLogRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteOutputBuilderCmd.AddCommand(ondevicepersonalizationExecuteOutputBuilderSetRequestLogRecordCmd)
+	ondevicepersonalizationExecuteOutputBuilderCmd.AddCommand(ondevicepersonalizationExecuteOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteOutputBuilderCmd)
 	ondevicepersonalizationWebTriggerOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationWebTriggerOutputCmd.AddCommand(ondevicepersonalizationWebTriggerOutputEqualsCmd)
 	ondevicepersonalizationWebTriggerOutputCmd.AddCommand(ondevicepersonalizationWebTriggerOutputGetEventLogRecordsCmd)
 	ondevicepersonalizationWebTriggerOutputCmd.AddCommand(ondevicepersonalizationWebTriggerOutputGetRequestLogRecordCmd)
 	ondevicepersonalizationWebTriggerOutputCmd.AddCommand(ondevicepersonalizationWebTriggerOutputHashCodeCmd)
+	ondevicepersonalizationWebTriggerOutputCmd.AddCommand(ondevicepersonalizationWebTriggerOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationWebTriggerOutputCmd)
 	ondevicepersonalizationWebTriggerOutputBuilderAddEventLogRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationWebTriggerOutputBuilderCmd.AddCommand(ondevicepersonalizationWebTriggerOutputBuilderAddEventLogRecordCmd)
 	ondevicepersonalizationWebTriggerOutputBuilderCmd.AddCommand(ondevicepersonalizationWebTriggerOutputBuilderBuildCmd)
 	ondevicepersonalizationWebTriggerOutputBuilderSetRequestLogRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationWebTriggerOutputBuilderCmd.AddCommand(ondevicepersonalizationWebTriggerOutputBuilderSetRequestLogRecordCmd)
+	ondevicepersonalizationWebTriggerOutputBuilderCmd.AddCommand(ondevicepersonalizationWebTriggerOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationWebTriggerOutputBuilderCmd)
+	ondevicepersonalizationModelManagerCmd.AddCommand(ondevicepersonalizationModelManagerToStringCmd)
+	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationModelManagerCmd)
 	ondevicepersonalizationTrainingIntervalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingIntervalCmd.AddCommand(ondevicepersonalizationTrainingIntervalEqualsCmd)
 	ondevicepersonalizationTrainingIntervalCmd.AddCommand(ondevicepersonalizationTrainingIntervalGetMinimumIntervalCmd)
 	ondevicepersonalizationTrainingIntervalCmd.AddCommand(ondevicepersonalizationTrainingIntervalGetSchedulingModeCmd)
 	ondevicepersonalizationTrainingIntervalCmd.AddCommand(ondevicepersonalizationTrainingIntervalHashCodeCmd)
+	ondevicepersonalizationTrainingIntervalCmd.AddCommand(ondevicepersonalizationTrainingIntervalToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingIntervalCmd)
 	ondevicepersonalizationTrainingIntervalBuilderCmd.AddCommand(ondevicepersonalizationTrainingIntervalBuilderBuildCmd)
 	ondevicepersonalizationTrainingIntervalBuilderSetMinimumIntervalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationTrainingIntervalBuilderCmd.AddCommand(ondevicepersonalizationTrainingIntervalBuilderSetMinimumIntervalCmd)
 	ondevicepersonalizationTrainingIntervalBuilderSetSchedulingModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationTrainingIntervalBuilderCmd.AddCommand(ondevicepersonalizationTrainingIntervalBuilderSetSchedulingModeCmd)
+	ondevicepersonalizationTrainingIntervalBuilderCmd.AddCommand(ondevicepersonalizationTrainingIntervalBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingIntervalBuilderCmd)
 	ondevicepersonalizationTrainingExamplesInputNewTrainingExamplesInputCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationTrainingExamplesInputNewTrainingExamplesInputCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -4111,6 +5084,8 @@ func init() {
 	ondevicepersonalizationTrainingExamplesInputCmd.AddCommand(ondevicepersonalizationTrainingExamplesInputGetTaskNameCmd)
 	ondevicepersonalizationTrainingExamplesInputHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationTrainingExamplesInputCmd.AddCommand(ondevicepersonalizationTrainingExamplesInputHashCodeCmd)
+	ondevicepersonalizationTrainingExamplesInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationTrainingExamplesInputCmd.AddCommand(ondevicepersonalizationTrainingExamplesInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationTrainingExamplesInputCmd)
 	ondevicepersonalizationRequestLogRecordCmd.AddCommand(ondevicepersonalizationRequestLogRecordDescribeContentsCmd)
 	ondevicepersonalizationRequestLogRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4121,26 +5096,38 @@ func init() {
 	ondevicepersonalizationRequestLogRecordWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationRequestLogRecordWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationRequestLogRecordCmd.AddCommand(ondevicepersonalizationRequestLogRecordWriteToParcelCmd)
+	ondevicepersonalizationRequestLogRecordCmd.AddCommand(ondevicepersonalizationRequestLogRecordToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRequestLogRecordCmd)
 	ondevicepersonalizationRequestLogRecordBuilderAddRowCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationRequestLogRecordBuilderCmd.AddCommand(ondevicepersonalizationRequestLogRecordBuilderAddRowCmd)
 	ondevicepersonalizationRequestLogRecordBuilderCmd.AddCommand(ondevicepersonalizationRequestLogRecordBuilderBuildCmd)
+	ondevicepersonalizationRequestLogRecordBuilderCmd.AddCommand(ondevicepersonalizationRequestLogRecordBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRequestLogRecordBuilderCmd)
+	ondevicepersonalizationSurfacePackageTokenCmd.AddCommand(ondevicepersonalizationSurfacePackageTokenToStringCmd)
+	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationSurfacePackageTokenCmd)
 	ondevicepersonalizationInferenceOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationInferenceOutputCmd.AddCommand(ondevicepersonalizationInferenceOutputEqualsCmd)
 	ondevicepersonalizationInferenceOutputCmd.AddCommand(ondevicepersonalizationInferenceOutputHashCodeCmd)
+	ondevicepersonalizationInferenceOutputCmd.AddCommand(ondevicepersonalizationInferenceOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationInferenceOutputCmd)
 	ondevicepersonalizationInferenceOutputBuilderAddDataOutputCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationInferenceOutputBuilderAddDataOutputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ondevicepersonalizationInferenceOutputBuilderCmd.AddCommand(ondevicepersonalizationInferenceOutputBuilderAddDataOutputCmd)
 	ondevicepersonalizationInferenceOutputBuilderCmd.AddCommand(ondevicepersonalizationInferenceOutputBuilderBuildCmd)
+	ondevicepersonalizationInferenceOutputBuilderCmd.AddCommand(ondevicepersonalizationInferenceOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationInferenceOutputBuilderCmd)
+	ondevicepersonalizationRequestTokenCmd.AddCommand(ondevicepersonalizationRequestTokenToStringCmd)
+	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationRequestTokenCmd)
 	ondevicepersonalizationKeyValueStoreGetCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationKeyValueStoreCmd.AddCommand(ondevicepersonalizationKeyValueStoreGetCmd)
 	ondevicepersonalizationKeyValueStoreCmd.AddCommand(ondevicepersonalizationKeyValueStoreKeySetCmd)
+	ondevicepersonalizationKeyValueStoreCmd.AddCommand(ondevicepersonalizationKeyValueStoreToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationKeyValueStoreCmd)
+	ondevicepersonalizationOnDevicePersonalizationManagerCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerToStringCmd)
+	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerCmd)
 	ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultGetOutputDataCmd)
 	ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultGetSurfacePackageTokenCmd)
+	ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationManagerExecuteResultCmd)
 	ondevicepersonalizationWebTriggerInputNewWebTriggerInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationWebTriggerInputNewWebTriggerInputCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -4157,15 +5144,19 @@ func init() {
 	ondevicepersonalizationWebTriggerInputCmd.AddCommand(ondevicepersonalizationWebTriggerInputGetDestinationUrlCmd)
 	ondevicepersonalizationWebTriggerInputHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationWebTriggerInputCmd.AddCommand(ondevicepersonalizationWebTriggerInputHashCodeCmd)
+	ondevicepersonalizationWebTriggerInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationWebTriggerInputCmd.AddCommand(ondevicepersonalizationWebTriggerInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationWebTriggerInputCmd)
 	ondevicepersonalizationEventOutputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationEventOutputCmd.AddCommand(ondevicepersonalizationEventOutputEqualsCmd)
 	ondevicepersonalizationEventOutputCmd.AddCommand(ondevicepersonalizationEventOutputGetEventLogRecordCmd)
 	ondevicepersonalizationEventOutputCmd.AddCommand(ondevicepersonalizationEventOutputHashCodeCmd)
+	ondevicepersonalizationEventOutputCmd.AddCommand(ondevicepersonalizationEventOutputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventOutputCmd)
 	ondevicepersonalizationEventOutputBuilderCmd.AddCommand(ondevicepersonalizationEventOutputBuilderBuildCmd)
 	ondevicepersonalizationEventOutputBuilderSetEventLogRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationEventOutputBuilderCmd.AddCommand(ondevicepersonalizationEventOutputBuilderSetEventLogRecordCmd)
+	ondevicepersonalizationEventOutputBuilderCmd.AddCommand(ondevicepersonalizationEventOutputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventOutputBuilderCmd)
 	ondevicepersonalizationDownloadCompletedInputNewDownloadCompletedInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationDownloadCompletedInputCmd.AddCommand(ondevicepersonalizationDownloadCompletedInputNewDownloadCompletedInputCmd)
@@ -4176,6 +5167,8 @@ func init() {
 	ondevicepersonalizationDownloadCompletedInputCmd.AddCommand(ondevicepersonalizationDownloadCompletedInputGetDownloadedContentsCmd)
 	ondevicepersonalizationDownloadCompletedInputHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationDownloadCompletedInputCmd.AddCommand(ondevicepersonalizationDownloadCompletedInputHashCodeCmd)
+	ondevicepersonalizationDownloadCompletedInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationDownloadCompletedInputCmd.AddCommand(ondevicepersonalizationDownloadCompletedInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationDownloadCompletedInputCmd)
 	ondevicepersonalizationInferenceInputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationInferenceInputCmd.AddCommand(ondevicepersonalizationInferenceInputEqualsCmd)
@@ -4184,6 +5177,7 @@ func init() {
 	ondevicepersonalizationInferenceInputCmd.AddCommand(ondevicepersonalizationInferenceInputGetInputDataCmd)
 	ondevicepersonalizationInferenceInputCmd.AddCommand(ondevicepersonalizationInferenceInputGetParamsCmd)
 	ondevicepersonalizationInferenceInputCmd.AddCommand(ondevicepersonalizationInferenceInputHashCodeCmd)
+	ondevicepersonalizationInferenceInputCmd.AddCommand(ondevicepersonalizationInferenceInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationInferenceInputCmd)
 	ondevicepersonalizationInferenceInputBuilderCmd.AddCommand(ondevicepersonalizationInferenceInputBuilderBuildCmd)
 	ondevicepersonalizationInferenceInputBuilderSetBatchSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4194,6 +5188,7 @@ func init() {
 	ondevicepersonalizationInferenceInputBuilderCmd.AddCommand(ondevicepersonalizationInferenceInputBuilderSetInputDataCmd)
 	ondevicepersonalizationInferenceInputBuilderSetParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationInferenceInputBuilderCmd.AddCommand(ondevicepersonalizationInferenceInputBuilderSetParamsCmd)
+	ondevicepersonalizationInferenceInputBuilderCmd.AddCommand(ondevicepersonalizationInferenceInputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationInferenceInputBuilderCmd)
 	ondevicepersonalizationInferenceInputParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationInferenceInputParamsCmd.AddCommand(ondevicepersonalizationInferenceInputParamsEqualsCmd)
@@ -4203,6 +5198,7 @@ func init() {
 	ondevicepersonalizationInferenceInputParamsCmd.AddCommand(ondevicepersonalizationInferenceInputParamsGetModelTypeCmd)
 	ondevicepersonalizationInferenceInputParamsCmd.AddCommand(ondevicepersonalizationInferenceInputParamsGetRecommendedNumThreadsCmd)
 	ondevicepersonalizationInferenceInputParamsCmd.AddCommand(ondevicepersonalizationInferenceInputParamsHashCodeCmd)
+	ondevicepersonalizationInferenceInputParamsCmd.AddCommand(ondevicepersonalizationInferenceInputParamsToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationInferenceInputParamsCmd)
 	ondevicepersonalizationEventLogRecordCmd.AddCommand(ondevicepersonalizationEventLogRecordDescribeContentsCmd)
 	ondevicepersonalizationEventLogRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4216,6 +5212,7 @@ func init() {
 	ondevicepersonalizationEventLogRecordWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationEventLogRecordWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationEventLogRecordCmd.AddCommand(ondevicepersonalizationEventLogRecordWriteToParcelCmd)
+	ondevicepersonalizationEventLogRecordCmd.AddCommand(ondevicepersonalizationEventLogRecordToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventLogRecordCmd)
 	ondevicepersonalizationEventLogRecordBuilderCmd.AddCommand(ondevicepersonalizationEventLogRecordBuilderBuildCmd)
 	ondevicepersonalizationEventLogRecordBuilderSetDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4226,6 +5223,7 @@ func init() {
 	ondevicepersonalizationEventLogRecordBuilderCmd.AddCommand(ondevicepersonalizationEventLogRecordBuilderSetRowIndexCmd)
 	ondevicepersonalizationEventLogRecordBuilderSetTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationEventLogRecordBuilderCmd.AddCommand(ondevicepersonalizationEventLogRecordBuilderSetTypeCmd)
+	ondevicepersonalizationEventLogRecordBuilderCmd.AddCommand(ondevicepersonalizationEventLogRecordBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventLogRecordBuilderCmd)
 	ondevicepersonalizationExecuteInputNewExecuteInputCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationExecuteInputNewExecuteInputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4234,23 +5232,31 @@ func init() {
 	ondevicepersonalizationExecuteInputCmd.AddCommand(ondevicepersonalizationExecuteInputGetAppPackageNameCmd)
 	ondevicepersonalizationExecuteInputGetAppParamsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationExecuteInputCmd.AddCommand(ondevicepersonalizationExecuteInputGetAppParamsCmd)
+	ondevicepersonalizationExecuteInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationExecuteInputCmd.AddCommand(ondevicepersonalizationExecuteInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteInputCmd)
 	ondevicepersonalizationOnDevicePersonalizationExceptionCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationExceptionGetErrorCodeCmd)
+	ondevicepersonalizationOnDevicePersonalizationExceptionCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationExceptionToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationOnDevicePersonalizationExceptionCmd)
+	ondevicepersonalizationIsolatedWorkerCmd.AddCommand(ondevicepersonalizationIsolatedWorkerToStringCmd)
+	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationIsolatedWorkerCmd)
 	ondevicepersonalizationMutableKeyValueStorePutCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationMutableKeyValueStorePutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ondevicepersonalizationMutableKeyValueStoreCmd.AddCommand(ondevicepersonalizationMutableKeyValueStorePutCmd)
 	ondevicepersonalizationMutableKeyValueStoreRemoveCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationMutableKeyValueStoreCmd.AddCommand(ondevicepersonalizationMutableKeyValueStoreRemoveCmd)
+	ondevicepersonalizationMutableKeyValueStoreCmd.AddCommand(ondevicepersonalizationMutableKeyValueStoreToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationMutableKeyValueStoreCmd)
 	ondevicepersonalizationFederatedComputeInputEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationFederatedComputeInputCmd.AddCommand(ondevicepersonalizationFederatedComputeInputEqualsCmd)
 	ondevicepersonalizationFederatedComputeInputCmd.AddCommand(ondevicepersonalizationFederatedComputeInputGetPopulationNameCmd)
 	ondevicepersonalizationFederatedComputeInputCmd.AddCommand(ondevicepersonalizationFederatedComputeInputHashCodeCmd)
+	ondevicepersonalizationFederatedComputeInputCmd.AddCommand(ondevicepersonalizationFederatedComputeInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationFederatedComputeInputCmd)
 	ondevicepersonalizationFederatedComputeInputBuilderCmd.AddCommand(ondevicepersonalizationFederatedComputeInputBuilderBuildCmd)
 	ondevicepersonalizationFederatedComputeInputBuilderSetPopulationNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	ondevicepersonalizationFederatedComputeInputBuilderCmd.AddCommand(ondevicepersonalizationFederatedComputeInputBuilderSetPopulationNameCmd)
+	ondevicepersonalizationFederatedComputeInputBuilderCmd.AddCommand(ondevicepersonalizationFederatedComputeInputBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationFederatedComputeInputBuilderCmd)
 	ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithRedirectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithRedirectCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4259,6 +5265,7 @@ func init() {
 	ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithResponseCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithResponseCmd.Flags().String("arg2", "", "arg2 (string)")
 	ondevicepersonalizationEventUrlProviderCmd.AddCommand(ondevicepersonalizationEventUrlProviderCreateEventTrackingUrlWithResponseCmd)
+	ondevicepersonalizationEventUrlProviderCmd.AddCommand(ondevicepersonalizationEventUrlProviderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventUrlProviderCmd)
 	ondevicepersonalizationLogReaderGetJoinedEventsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationLogReaderGetJoinedEventsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4266,6 +5273,7 @@ func init() {
 	ondevicepersonalizationLogReaderGetRequestsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationLogReaderGetRequestsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ondevicepersonalizationLogReaderCmd.AddCommand(ondevicepersonalizationLogReaderGetRequestsCmd)
+	ondevicepersonalizationLogReaderCmd.AddCommand(ondevicepersonalizationLogReaderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationLogReaderCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteInIsolatedServiceRequestCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestEqualsCmd)
@@ -4273,15 +5281,18 @@ func init() {
 	ondevicepersonalizationExecuteInIsolatedServiceRequestCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestGetOutputSpecCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestGetServiceCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestHashCodeCmd)
+	ondevicepersonalizationExecuteInIsolatedServiceRequestCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderBuildCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderSetAppParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderSetAppParamsCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderSetOutputSpecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderSetOutputSpecCmd)
+	ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestBuilderCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecGetMaxIntValueCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecGetOutputTypeCmd)
+	ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecToStringCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecBuildBestValueSpecCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecBuildBestValueSpecCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceRequestOutputSpecCmd)
@@ -4292,6 +5303,8 @@ func init() {
 	ondevicepersonalizationExecuteInIsolatedServiceResponseCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceResponseGetBestValueCmd)
 	ondevicepersonalizationExecuteInIsolatedServiceResponseGetSurfacePackageTokenCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationExecuteInIsolatedServiceResponseCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceResponseGetSurfacePackageTokenCmd)
+	ondevicepersonalizationExecuteInIsolatedServiceResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationExecuteInIsolatedServiceResponseCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceResponseToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationExecuteInIsolatedServiceResponseCmd)
 	ondevicepersonalizationUserDataCmd.AddCommand(ondevicepersonalizationUserDataDescribeContentsCmd)
 	ondevicepersonalizationUserDataEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4307,6 +5320,7 @@ func init() {
 	ondevicepersonalizationUserDataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationUserDataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	ondevicepersonalizationUserDataCmd.AddCommand(ondevicepersonalizationUserDataWriteToParcelCmd)
+	ondevicepersonalizationUserDataCmd.AddCommand(ondevicepersonalizationUserDataToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationUserDataCmd)
 	ondevicepersonalizationEventInputNewEventInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationEventInputNewEventInputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4320,14 +5334,18 @@ func init() {
 	ondevicepersonalizationEventInputCmd.AddCommand(ondevicepersonalizationEventInputGetRequestLogRecordCmd)
 	ondevicepersonalizationEventInputHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ondevicepersonalizationEventInputCmd.AddCommand(ondevicepersonalizationEventInputHashCodeCmd)
+	ondevicepersonalizationEventInputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ondevicepersonalizationEventInputCmd.AddCommand(ondevicepersonalizationEventInputToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationEventInputCmd)
 	ondevicepersonalizationFederatedComputeSchedulerCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationFederatedComputeSchedulerCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerCancelCmd)
 	ondevicepersonalizationFederatedComputeSchedulerScheduleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ondevicepersonalizationFederatedComputeSchedulerScheduleCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	ondevicepersonalizationFederatedComputeSchedulerCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerScheduleCmd)
+	ondevicepersonalizationFederatedComputeSchedulerCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerCmd)
 	ondevicepersonalizationFederatedComputeSchedulerParamsCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerParamsGetTrainingIntervalCmd)
+	ondevicepersonalizationFederatedComputeSchedulerParamsCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerParamsToStringCmd)
 	ondevicepersonalizationCmd.AddCommand(ondevicepersonalizationFederatedComputeSchedulerParamsCmd)
 	rootCmd.AddCommand(ondevicepersonalizationCmd)
 }

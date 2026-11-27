@@ -238,6 +238,22 @@ var blobStoreManagerReleaseLeaseCmd = &cobra.Command{
 	},
 }
 
+var blobStoreManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var blobStoreManagerSessionCmd = &cobra.Command{
 	Use:   "store-manager-session",
 	Short: "StoreManagerSessionService operations",
@@ -430,6 +446,22 @@ var blobStoreManagerSessionOpenWriteCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OpenWrite(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var blobStoreManagerSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreManagerSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -650,6 +682,7 @@ func init() {
 	blobStoreManagerCmd.AddCommand(blobStoreManagerOpenSessionCmd)
 	blobStoreManagerReleaseLeaseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	blobStoreManagerCmd.AddCommand(blobStoreManagerReleaseLeaseCmd)
+	blobStoreManagerCmd.AddCommand(blobStoreManagerToStringCmd)
 	blobCmd.AddCommand(blobStoreManagerCmd)
 	blobStoreManagerSessionCmd.AddCommand(blobStoreManagerSessionAbandonCmd)
 	blobStoreManagerSessionAllowPackageAccessCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -668,6 +701,7 @@ func init() {
 	blobStoreManagerSessionOpenWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	blobStoreManagerSessionOpenWriteCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	blobStoreManagerSessionCmd.AddCommand(blobStoreManagerSessionOpenWriteCmd)
+	blobStoreManagerSessionCmd.AddCommand(blobStoreManagerSessionToStringCmd)
 	blobCmd.AddCommand(blobStoreManagerSessionCmd)
 	blobHandleCmd.AddCommand(blobHandleDescribeContentsCmd)
 	blobHandleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

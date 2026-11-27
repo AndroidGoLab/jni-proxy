@@ -35,6 +35,14 @@ message OnKeyDownResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetInstanceRequest {
   int64 handle = 1;
   bool arg0 = 2;
@@ -205,6 +213,9 @@ message OnFocusChangedRequest {
 message OnFocusChangedResponse {
 }
 
+message ReplacementTransformationMethodToStringRequest {
+}
+
 message BackspaceRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -240,6 +251,12 @@ message BaseKeyListenerOnKeyOtherRequest {
   int64 arg2 = 3;
 }
 
+message BaseKeyListenerToStringRequest {
+}
+
+message TransformationMethodToStringRequest {
+}
+
 message ClearMetaKeyState3_1Request {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -270,6 +287,9 @@ message MetaKeyKeyListenerOnKeyUpRequest {
   int64 arg1 = 2;
   int32 arg2 = 3;
   int64 arg3 = 4;
+}
+
+message MetaKeyKeyListenerToStringRequest {
 }
 
 message AdjustMetaAfterKeypress1Request {
@@ -530,6 +550,9 @@ message NumberKeyListenerOnKeyDownRequest {
   int64 arg3 = 4;
 }
 
+message NumberKeyListenerToStringRequest {
+}
+
 message MovementMethodCanSelectArbitrarilyRequest {
 }
 
@@ -582,6 +605,9 @@ message MovementMethodOnTrackballEventRequest {
   int64 arg2 = 3;
 }
 
+message MovementMethodToStringRequest {
+}
+
 message ClearMetaKeyStateRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -612,6 +638,9 @@ message KeyListenerOnKeyUpRequest {
   int64 arg1 = 2;
   int32 arg2 = 3;
   int64 arg3 = 4;
+}
+
+message KeyListenerToStringRequest {
 }
 
 message NewCharacterPickerDialogRequest {
@@ -725,6 +754,9 @@ message ShouldCapResponse {
   bool result = 1;
 }
 
+message TextKeyListenerCapitalizeToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -765,6 +797,9 @@ message NewMultiTapKeyListenerRequest {
 
 message NewMultiTapKeyListenerResponse {
   int64 result = 1;
+}
+
+message TouchToStringRequest {
 }
 
 message GetInitialScrollXRequest {
@@ -879,6 +914,7 @@ service QwertyKeyListenerService {
   rpc NewQwertyKeyListener (NewQwertyKeyListenerRequest) returns (NewQwertyKeyListenerResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
   rpc OnKeyDown (OnKeyDownRequest) returns (OnKeyDownResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
   rpc GetInstanceForFullKeyboard (GetInstanceForFullKeyboardRequest) returns (GetInstanceForFullKeyboardResponse);
   rpc MarkAsReplaced (MarkAsReplacedRequest) returns (MarkAsReplacedResponse);
@@ -897,16 +933,19 @@ service BaseMovementMethodService {
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc OnTrackballEvent (OnTrackballEventRequest) returns (OnTrackballEventResponse);
   rpc PreviousParagraph (PreviousParagraphRequest) returns (PreviousParagraphResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SingleLineTransformationMethodService {
   rpc NewSingleLineTransformationMethod (NewSingleLineTransformationMethodRequest) returns (NewSingleLineTransformationMethodResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (SingleLineTransformationMethodGetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service ReplacementTransformationMethodService {
   rpc GetTransformation (GetTransformationRequest) returns (GetTransformationResponse);
   rpc OnFocusChanged (OnFocusChangedRequest) returns (OnFocusChangedResponse);
+  rpc ToString (ReplacementTransformationMethodToStringRequest) returns (ToStringResponse);
 }
 
 service BaseKeyListenerService {
@@ -914,11 +953,13 @@ service BaseKeyListenerService {
   rpc ForwardDelete (ForwardDeleteRequest) returns (ForwardDeleteResponse);
   rpc OnKeyDown (BaseKeyListenerOnKeyDownRequest) returns (OnKeyDownResponse);
   rpc OnKeyOther (BaseKeyListenerOnKeyOtherRequest) returns (OnKeyOtherResponse);
+  rpc ToString (BaseKeyListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TransformationMethodService {
   rpc GetTransformation (GetTransformationRequest) returns (GetTransformationResponse);
   rpc OnFocusChanged (OnFocusChangedRequest) returns (OnFocusChangedResponse);
+  rpc ToString (TransformationMethodToStringRequest) returns (ToStringResponse);
 }
 
 service MetaKeyKeyListenerService {
@@ -926,6 +967,7 @@ service MetaKeyKeyListenerService {
   rpc ClearMetaKeyState2_2 (ClearMetaKeyState2_2Request) returns (ClearMetaKeyState2_2Response);
   rpc OnKeyDown (MetaKeyKeyListenerOnKeyDownRequest) returns (OnKeyDownResponse);
   rpc OnKeyUp (MetaKeyKeyListenerOnKeyUpRequest) returns (OnKeyUpResponse);
+  rpc ToString (MetaKeyKeyListenerToStringRequest) returns (ToStringResponse);
   rpc AdjustMetaAfterKeypress1 (AdjustMetaAfterKeypress1Request) returns (AdjustMetaAfterKeypress1Response);
   rpc AdjustMetaAfterKeypress1_1 (AdjustMetaAfterKeypress1_1Request) returns (AdjustMetaAfterKeypress1_1Response);
   rpc ClearMetaKeyState2 (ClearMetaKeyState2Request) returns (ClearMetaKeyState2Response);
@@ -950,6 +992,7 @@ service PasswordTransformationMethodService {
   rpc GetTransformation (PasswordTransformationMethodGetTransformationRequest) returns (GetTransformationResponse);
   rpc OnFocusChanged (PasswordTransformationMethodOnFocusChangedRequest) returns (OnFocusChangedResponse);
   rpc OnTextChanged (OnTextChangedRequest) returns (OnTextChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (PasswordTransformationMethodGetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -961,12 +1004,14 @@ service ArrowKeyMovementMethodService {
   rpc OnTakeFocus (OnTakeFocusRequest) returns (OnTakeFocusResponse);
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc PreviousParagraph (PreviousParagraphRequest) returns (PreviousParagraphResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (ArrowKeyMovementMethodGetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service DateTimeKeyListenerService {
   rpc NewDateTimeKeyListener (NewDateTimeKeyListenerRequest) returns (NewDateTimeKeyListenerResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance1_1 (GetInstance1_1Request) returns (GetInstance1_1Response);
 }
@@ -975,12 +1020,14 @@ service ScrollingMovementMethodService {
   rpc NewScrollingMovementMethod (NewScrollingMovementMethodRequest) returns (NewScrollingMovementMethodResponse);
   rpc OnTakeFocus (OnTakeFocusRequest) returns (OnTakeFocusResponse);
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (ScrollingMovementMethodGetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service TimeKeyListenerService {
   rpc NewTimeKeyListener (NewTimeKeyListenerRequest) returns (NewTimeKeyListenerResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance1_1 (GetInstance1_1Request) returns (GetInstance1_1Response);
 }
@@ -988,6 +1035,7 @@ service TimeKeyListenerService {
 service NumberKeyListenerService {
   rpc Filter (FilterRequest) returns (FilterResponse);
   rpc OnKeyDown (NumberKeyListenerOnKeyDownRequest) returns (OnKeyDownResponse);
+  rpc ToString (NumberKeyListenerToStringRequest) returns (ToStringResponse);
 }
 
 service MovementMethodService {
@@ -1000,6 +1048,7 @@ service MovementMethodService {
   rpc OnTakeFocus (MovementMethodOnTakeFocusRequest) returns (OnTakeFocusResponse);
   rpc OnTouchEvent (MovementMethodOnTouchEventRequest) returns (OnTouchEventResponse);
   rpc OnTrackballEvent (MovementMethodOnTrackballEventRequest) returns (OnTrackballEventResponse);
+  rpc ToString (MovementMethodToStringRequest) returns (ToStringResponse);
 }
 
 service KeyListenerService {
@@ -1008,12 +1057,14 @@ service KeyListenerService {
   rpc OnKeyDown (KeyListenerOnKeyDownRequest) returns (OnKeyDownResponse);
   rpc OnKeyOther (KeyListenerOnKeyOtherRequest) returns (OnKeyOtherResponse);
   rpc OnKeyUp (KeyListenerOnKeyUpRequest) returns (OnKeyUpResponse);
+  rpc ToString (KeyListenerToStringRequest) returns (ToStringResponse);
 }
 
 service CharacterPickerDialogService {
   rpc NewCharacterPickerDialog (NewCharacterPickerDialogRequest) returns (NewCharacterPickerDialogResponse);
   rpc OnClick (OnClickRequest) returns (OnClickResponse);
   rpc OnItemClick (OnItemClickRequest) returns (OnItemClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextKeyListenerService {
@@ -1026,6 +1077,7 @@ service TextKeyListenerService {
   rpc OnSpanChanged (OnSpanChangedRequest) returns (OnSpanChangedResponse);
   rpc OnSpanRemoved (OnSpanRemovedRequest) returns (OnSpanRemovedResponse);
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Clear (ClearRequest) returns (ClearResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance2_1 (GetInstance2_1Request) returns (GetInstance2_1Response);
@@ -1033,6 +1085,7 @@ service TextKeyListenerService {
 }
 
 service TextKeyListenerCapitalizeService {
+  rpc ToString (TextKeyListenerCapitalizeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -1040,6 +1093,7 @@ service TextKeyListenerCapitalizeService {
 service DateKeyListenerService {
   rpc NewDateKeyListener (NewDateKeyListenerRequest) returns (NewDateKeyListenerResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance1_1 (GetInstance1_1Request) returns (GetInstance1_1Response);
 }
@@ -1047,6 +1101,7 @@ service DateKeyListenerService {
 service DialerKeyListenerService {
   rpc NewDialerKeyListener (NewDialerKeyListenerRequest) returns (NewDialerKeyListenerResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (DialerKeyListenerGetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -1057,10 +1112,12 @@ service MultiTapKeyListenerService {
   rpc OnSpanAdded (OnSpanAddedRequest) returns (OnSpanAddedResponse);
   rpc OnSpanChanged (OnSpanChangedRequest) returns (OnSpanChangedResponse);
   rpc OnSpanRemoved (OnSpanRemovedRequest) returns (OnSpanRemovedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service TouchService {
+  rpc ToString (TouchToStringRequest) returns (ToStringResponse);
   rpc GetInitialScrollX (GetInitialScrollXRequest) returns (GetInitialScrollXResponse);
   rpc GetInitialScrollY (GetInitialScrollYRequest) returns (GetInitialScrollYResponse);
   rpc OnTouchEvent (TouchOnTouchEventRequest) returns (OnTouchEventResponse);
@@ -1071,6 +1128,7 @@ service DigitsKeyListenerService {
   rpc NewDigitsKeyListener (NewDigitsKeyListenerRequest) returns (NewDigitsKeyListenerResponse);
   rpc Filter (DigitsKeyListenerFilterRequest) returns (FilterResponse);
   rpc GetInputType (GetInputTypeRequest) returns (GetInputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance2_1 (DigitsKeyListenerGetInstance2_1Request) returns (GetInstance2_1Response);
   rpc GetInstance1_2 (GetInstance1_2Request) returns (GetInstance1_2Response);
@@ -1084,10 +1142,12 @@ service LinkMovementMethodService {
   rpc Initialize (InitializeRequest) returns (InitializeResponse);
   rpc OnTakeFocus (OnTakeFocusRequest) returns (OnTakeFocusResponse);
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (LinkMovementMethodGetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service HideReturnsTransformationMethodService {
   rpc NewHideReturnsTransformationMethod (NewHideReturnsTransformationMethodRequest) returns (NewHideReturnsTransformationMethodResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (HideReturnsTransformationMethodGetInstanceRequest) returns (GetInstanceResponse);
 }

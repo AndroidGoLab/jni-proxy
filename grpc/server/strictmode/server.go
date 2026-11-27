@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/strictmode"
@@ -16,6 +15,42 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// IncorrectContextUseViolationServer implements pb.IncorrectContextUseViolationServiceServer.
+type IncorrectContextUseViolationServer struct {
+	pb.UnimplementedIncorrectContextUseViolationServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *IncorrectContextUseViolationServer) NewIncorrectContextUseViolation(ctx context.Context, req *pb.NewIncorrectContextUseViolationRequest) (*pb.NewIncorrectContextUseViolationResponse, error) {
+	obj, err := jnipkg.NewIncorrectContextUseViolation(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewIncorrectContextUseViolationResponse{Result: handle}, nil
+}
+
+func (s *IncorrectContextUseViolationServer) ToString(ctx context.Context, req *pb.IncorrectContextUseViolationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IncorrectContextUseViolation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // UnsafeIntentLaunchViolationServer implements pb.UnsafeIntentLaunchViolationServiceServer.
 type UnsafeIntentLaunchViolationServer struct {
@@ -60,4 +95,18 @@ func (s *UnsafeIntentLaunchViolationServer) GetIntent(ctx context.Context, req *
 		}
 	}
 	return &pb.GetIntentResponse{Result: handle}, nil
+}
+
+func (s *UnsafeIntentLaunchViolationServer) ToString(ctx context.Context, req *pb.UnsafeIntentLaunchViolationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UnsafeIntentLaunchViolation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

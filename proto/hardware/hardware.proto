@@ -13,6 +13,13 @@ message OnFlushCompletedRequest {
 message OnFlushCompletedResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewDisplayLutsRequest {
 }
 
@@ -37,12 +44,8 @@ message Set2_1Request {
 message Set2_1Response {
 }
 
-message ToStringRequest {
+message DisplayLutsToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message GetBufferRequest {
@@ -64,9 +67,6 @@ message GetSamplingKeyRequest {
 
 message GetSamplingKeyResponse {
   int32 result = 1;
-}
-
-message DisplayLutsEntryToStringRequest {
 }
 
 message OnAccuracyChangedRequest {
@@ -217,6 +217,10 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message SyncFenceToStringRequest {
+  int64 handle = 1;
+}
+
 message NewGeomagneticFieldRequest {
   float arg0 = 1;
   float arg1 = 2;
@@ -282,6 +286,10 @@ message GetZRequest {
 
 message GetZResponse {
   float result = 1;
+}
+
+message GeomagneticFieldToStringRequest {
+  int64 handle = 1;
 }
 
 message CancelTriggerSensorRequest {
@@ -700,9 +708,6 @@ message IsWakeUpSensorRequest {
 
 message IsWakeUpSensorResponse {
   bool result = 1;
-}
-
-message SensorToStringRequest {
 }
 
 message OverlayPropertiesDescribeContentsRequest {
@@ -1786,20 +1791,21 @@ message GetSizeResponse {
 
 service SensorEventListener2Service {
   rpc OnFlushCompleted (OnFlushCompletedRequest) returns (OnFlushCompletedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayLutsService {
   rpc NewDisplayLuts (NewDisplayLutsRequest) returns (NewDisplayLutsResponse);
   rpc Set1 (Set1Request) returns (Set1Response);
   rpc Set2_1 (Set2_1Request) returns (Set2_1Response);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DisplayLutsToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayLutsEntryService {
   rpc GetBuffer (GetBufferRequest) returns (GetBufferResponse);
   rpc GetDimension (GetDimensionRequest) returns (GetDimensionResponse);
   rpc GetSamplingKey (GetSamplingKeyRequest) returns (GetSamplingKeyResponse);
-  rpc ToString (DisplayLutsEntryToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorEventCallbackService {
@@ -1807,9 +1813,11 @@ service SensorEventCallbackService {
   rpc OnFlushCompleted (OnFlushCompletedRequest) returns (OnFlushCompletedResponse);
   rpc OnSensorAdditionalInfo (OnSensorAdditionalInfoRequest) returns (OnSensorAdditionalInfoResponse);
   rpc OnSensorChanged (OnSensorChangedRequest) returns (OnSensorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataSpaceService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetRange (GetRangeRequest) returns (GetRangeResponse);
   rpc GetStandard (GetStandardRequest) returns (GetStandardResponse);
   rpc GetTransfer (GetTransferRequest) returns (GetTransferResponse);
@@ -1819,16 +1827,27 @@ service DataSpaceService {
 service SensorEventListenerService {
   rpc OnAccuracyChanged (OnAccuracyChangedRequest) returns (OnAccuracyChangedResponse);
   rpc OnSensorChanged (OnSensorChangedRequest) returns (OnSensorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorPrivacyManagerService {
   rpc SupportsSensorToggle1 (SupportsSensorToggle1Request) returns (SupportsSensorToggle1Response);
   rpc SupportsSensorToggle2_1 (SupportsSensorToggle2_1Request) returns (SupportsSensorToggle2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SensorPrivacyManagerSensorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TriggerEventService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorListenerService {
   rpc OnAccuracyChanged (SensorListenerOnAccuracyChangedRequest) returns (OnAccuracyChangedResponse);
   rpc OnSensorChanged (SensorListenerOnSensorChangedRequest) returns (OnSensorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncFenceService {
@@ -1840,6 +1859,7 @@ service SyncFenceService {
   rpc GetSignalTime (GetSignalTimeRequest) returns (GetSignalTimeResponse);
   rpc IsValid (IsValidRequest) returns (IsValidResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SyncFenceToStringRequest) returns (ToStringResponse);
 }
 
 service GeomagneticFieldService {
@@ -1851,6 +1871,7 @@ service GeomagneticFieldService {
   rpc GetX (GetXRequest) returns (GetXResponse);
   rpc GetY (GetYRequest) returns (GetYResponse);
   rpc GetZ (GetZRequest) returns (GetZResponse);
+  rpc ToString (GeomagneticFieldToStringRequest) returns (ToStringResponse);
 }
 
 service SensorManagerService {
@@ -1875,6 +1896,7 @@ service SensorManagerService {
   rpc UnregisterListener2_1 (UnregisterListener2_1Request) returns (UnregisterListener2_1Response);
   rpc UnregisterListener1_2 (UnregisterListener1_2Request) returns (UnregisterListener1_2Response);
   rpc UnregisterListener2_3 (UnregisterListener2_3Request) returns (UnregisterListener2_3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetAltitude (GetAltitudeRequest) returns (GetAltitudeResponse);
   rpc GetAngleChange (GetAngleChangeRequest) returns (GetAngleChangeResponse);
   rpc GetInclination (SensorManagerGetInclinationRequest) returns (GetInclinationResponse);
@@ -1888,16 +1910,23 @@ service SensorManagerService {
 service SensorManagerDynamicSensorCallbackService {
   rpc OnDynamicSensorConnected (OnDynamicSensorConnectedRequest) returns (OnDynamicSensorConnectedResponse);
   rpc OnDynamicSensorDisconnected (OnDynamicSensorDisconnectedRequest) returns (OnDynamicSensorDisconnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SensorEventService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BatteryStateService {
   rpc GetCapacity (GetCapacityRequest) returns (GetCapacityResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
   rpc IsPresent (IsPresentRequest) returns (IsPresentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TriggerEventListenerService {
   rpc OnTrigger (OnTriggerRequest) returns (OnTriggerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorService {
@@ -1920,7 +1949,11 @@ service SensorService {
   rpc IsDirectChannelTypeSupported (IsDirectChannelTypeSupportedRequest) returns (IsDirectChannelTypeSupportedResponse);
   rpc IsDynamicSensor (IsDynamicSensorRequest) returns (IsDynamicSensorResponse);
   rpc IsWakeUpSensor (IsWakeUpSensorRequest) returns (IsWakeUpSensorResponse);
-  rpc ToString (SensorToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SensorAdditionalInfoService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayPropertiesService {
@@ -1929,12 +1962,14 @@ service OverlayPropertiesService {
   rpc IsCombinationSupported (IsCombinationSupportedRequest) returns (IsCombinationSupportedResponse);
   rpc IsMixedColorSpacesSupported (IsMixedColorSpacesSupportedRequest) returns (IsMixedColorSpacesSupportedResponse);
   rpc WriteToParcel (OverlayPropertiesWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SensorDirectChannelService {
   rpc Close (SensorDirectChannelCloseRequest) returns (CloseResponse);
   rpc Configure (ConfigureRequest) returns (ConfigureResponse);
   rpc IsOpen (IsOpenRequest) returns (IsOpenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BufferService {
@@ -1948,6 +1983,7 @@ service BufferService {
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc IsClosed (IsClosedRequest) returns (IsClosedResponse);
   rpc WriteToParcel (BufferWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc IsSupported (IsSupportedRequest) returns (IsSupportedResponse);
 }
@@ -1981,6 +2017,7 @@ service CameraService {
   rpc TakePicture3 (TakePicture3Request) returns (TakePicture3Response);
   rpc TakePicture4_1 (TakePicture4_1Request) returns (TakePicture4_1Response);
   rpc Unlock (UnlockRequest) returns (UnlockResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetCameraInfo (GetCameraInfoRequest) returns (GetCameraInfoResponse);
   rpc GetNumberOfCameras (GetNumberOfCamerasRequest) returns (GetNumberOfCamerasResponse);
   rpc Open0 (Open0Request) returns (Open0Response);
@@ -1989,26 +2026,40 @@ service CameraService {
 
 service CameraAreaService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraAutoFocusCallbackService {
   rpc OnAutoFocus (OnAutoFocusRequest) returns (OnAutoFocusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraAutoFocusMoveCallbackService {
   rpc OnAutoFocusMoving (OnAutoFocusMovingRequest) returns (OnAutoFocusMovingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CameraCameraInfoService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraErrorCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CameraFaceService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraFaceDetectionListenerService {
   rpc OnFaceDetection (OnFaceDetectionRequest) returns (OnFaceDetectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraOnZoomChangeListenerService {
   rpc OnZoomChange (OnZoomChangeRequest) returns (OnZoomChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraParametersService {
@@ -2102,27 +2153,33 @@ service CameraParametersService {
   rpc SetWhiteBalance (SetWhiteBalanceRequest) returns (SetWhiteBalanceResponse);
   rpc SetZoom (SetZoomRequest) returns (SetZoomResponse);
   rpc Unflatten (UnflattenRequest) returns (UnflattenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraPictureCallbackService {
   rpc OnPictureTaken (OnPictureTakenRequest) returns (OnPictureTakenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraPreviewCallbackService {
   rpc OnPreviewFrame (OnPreviewFrameRequest) returns (OnPreviewFrameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraShutterCallbackService {
   rpc OnShutter (OnShutterRequest) returns (OnShutterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraSizeService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LutPropertiesService {
   rpc GetDimension (GetDimensionRequest) returns (GetDimensionResponse);
   rpc GetSamplingKeys (GetSamplingKeysRequest) returns (GetSamplingKeysResponse);
   rpc GetSize (GetSizeRequest) returns (GetSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -112,6 +112,25 @@ var osConditionVariableOpenCmd = &cobra.Command{
 	},
 }
 
+var osConditionVariableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConditionVariableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osVibratorManagerCmd = &cobra.Command{
 	Use:   "vibrator-manager",
 	Short: "VibratorManagerService operations",
@@ -225,6 +244,22 @@ var osVibratorManagerVibrate2_1Cmd = &cobra.Command{
 	},
 }
 
+var osVibratorManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibratorManagerServiceClient(grpcConn)
+		req := &pb.VibratorManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osMessageQueueCmd = &cobra.Command{
 	Use:   "message-queue",
 	Short: "MessageQueueService operations",
@@ -290,6 +325,22 @@ var osMessageQueueRemoveOnFileDescriptorEventListenerCmd = &cobra.Command{
 	},
 }
 
+var osMessageQueueToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageQueueServiceClient(grpcConn)
+		req := &pb.MessageQueueToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osMessageQueueIdleHandlerCmd = &cobra.Command{
 	Use:   "message-queue-idle-handler",
 	Short: "MessageQueueIdleHandlerService operations",
@@ -304,6 +355,22 @@ var osMessageQueueIdleHandlerQueueIdleCmd = &cobra.Command{
 		client := pb.NewMessageQueueIdleHandlerServiceClient(grpcConn)
 		req := &pb.QueueIdleRequest{}
 		resp, err := client.QueueIdle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osMessageQueueIdleHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageQueueIdleHandlerServiceClient(grpcConn)
+		req := &pb.MessageQueueIdleHandlerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -338,6 +405,22 @@ var osMessageQueueOnFileDescriptorEventListenerOnFileDescriptorEventsCmd = &cobr
 	},
 }
 
+var osMessageQueueOnFileDescriptorEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageQueueOnFileDescriptorEventListenerServiceClient(grpcConn)
+		req := &pb.MessageQueueOnFileDescriptorEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osVibrationEffectCmd = &cobra.Command{
 	Use:   "vibration-effect",
 	Short: "VibrationEffectService operations",
@@ -352,6 +435,22 @@ var osVibrationEffectDescribeContentsCmd = &cobra.Command{
 		client := pb.NewVibrationEffectServiceClient(grpcConn)
 		req := &pb.DescribeContentsRequest{}
 		resp, err := client.DescribeContents(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osVibrationEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibrationEffectServiceClient(grpcConn)
+		req := &pb.VibrationEffectToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -569,6 +668,22 @@ var osVibrationEffectBasicEnvelopeBuilderSetInitialSharpnessCmd = &cobra.Command
 	},
 }
 
+var osVibrationEffectBasicEnvelopeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibrationEffectBasicEnvelopeBuilderServiceClient(grpcConn)
+		req := &pb.VibrationEffectBasicEnvelopeBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osVibrationEffectCompositionCmd = &cobra.Command{
 	Use:   "vibration-effect-composition",
 	Short: "VibrationEffectCompositionService operations",
@@ -684,6 +799,22 @@ var osVibrationEffectCompositionComposeCmd = &cobra.Command{
 	},
 }
 
+var osVibrationEffectCompositionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibrationEffectCompositionServiceClient(grpcConn)
+		req := &pb.VibrationEffectCompositionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osVibrationEffectWaveformEnvelopeBuilderCmd = &cobra.Command{
 	Use:   "vibration-effect-waveform-envelope-builder",
 	Short: "VibrationEffectWaveformEnvelopeBuilderService operations",
@@ -742,6 +873,22 @@ var osVibrationEffectWaveformEnvelopeBuilderSetInitialFrequencyHzCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.SetInitialFrequencyHz(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osVibrationEffectWaveformEnvelopeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibrationEffectWaveformEnvelopeBuilderServiceClient(grpcConn)
+		req := &pb.VibrationEffectWaveformEnvelopeBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -921,6 +1068,25 @@ var osPersistableBundleWriteToStreamCmd = &cobra.Command{
 	},
 }
 
+var osPersistableBundleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersistableBundleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osPersistableBundleReadFromStreamCmd = &cobra.Command{
 	Use:   "read-from-stream",
 	Short: "ReadFromStream RPC",
@@ -946,6 +1112,22 @@ var osPersistableBundleReadFromStreamCmd = &cobra.Command{
 var osRecoverySystemCmd = &cobra.Command{
 	Use:   "recovery-system",
 	Short: "RecoverySystemService operations",
+}
+
+var osRecoverySystemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecoverySystemServiceClient(grpcConn)
+		req := &pb.RecoverySystemToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var osRecoverySystemInstallPackageCmd = &cobra.Command{
@@ -1057,6 +1239,62 @@ var osRecoverySystemProgressListenerOnProgressCmd = &cobra.Command{
 	},
 }
 
+var osRecoverySystemProgressListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecoverySystemProgressListenerServiceClient(grpcConn)
+		req := &pb.RecoverySystemProgressListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDeadSystemExceptionCmd = &cobra.Command{
+	Use:   "dead-system-exception",
+	Short: "DeadSystemExceptionService operations",
+}
+
+var osDeadSystemExceptionNewDeadSystemExceptionCmd = &cobra.Command{
+	Use:   "new-dead-system-exception",
+	Short: "NewDeadSystemException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeadSystemExceptionServiceClient(grpcConn)
+		req := &pb.NewDeadSystemExceptionRequest{}
+		resp, err := client.NewDeadSystemException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDeadSystemExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeadSystemExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osPerformanceHintManagerCmd = &cobra.Command{
 	Use:   "performance-hint-manager",
 	Short: "PerformanceHintManagerService operations",
@@ -1093,6 +1331,22 @@ var osPerformanceHintManagerGetPreferredUpdateRateNanosCmd = &cobra.Command{
 		client := pb.NewPerformanceHintManagerServiceClient(grpcConn)
 		req := &pb.GetPreferredUpdateRateNanosRequest{}
 		resp, err := client.GetPreferredUpdateRateNanos(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osPerformanceHintManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPerformanceHintManagerServiceClient(grpcConn)
+		req := &pb.PerformanceHintManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1216,9 +1470,41 @@ var osPerformanceHintManagerSessionUpdateTargetWorkDurationCmd = &cobra.Command{
 	},
 }
 
+var osPerformanceHintManagerSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPerformanceHintManagerSessionServiceClient(grpcConn)
+		req := &pb.PerformanceHintManagerSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osSystemClockCmd = &cobra.Command{
 	Use:   "system-clock",
 	Short: "SystemClockService operations",
+}
+
+var osSystemClockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemClockServiceClient(grpcConn)
+		req := &pb.SystemClockToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var osSystemClockCurrentGnssTimeClockCmd = &cobra.Command{
@@ -1845,6 +2131,22 @@ var osPowerMonitorWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osPowerMonitorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPowerMonitorServiceClient(grpcConn)
+		req := &pb.PowerMonitorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osProxyFileDescriptorCallbackCmd = &cobra.Command{
 	Use:   "proxy-file-descriptor-callback",
 	Short: "ProxyFileDescriptorCallbackService operations",
@@ -1941,6 +2243,22 @@ var osProxyFileDescriptorCallbackOnWriteCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnWrite(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osProxyFileDescriptorCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProxyFileDescriptorCallbackServiceClient(grpcConn)
+		req := &pb.ProxyFileDescriptorCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2067,6 +2385,25 @@ var osHandlerThreadRunCmd = &cobra.Command{
 	},
 }
 
+var osHandlerThreadToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHandlerThreadServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osCpuUsageInfoCmd = &cobra.Command{
 	Use:   "cpu-usage-info",
 	Short: "CpuUsageInfoService operations",
@@ -2142,6 +2479,22 @@ var osCpuUsageInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osCpuUsageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCpuUsageInfoServiceClient(grpcConn)
+		req := &pb.CpuUsageInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osFileObserverCmd = &cobra.Command{
 	Use:   "file-observer",
 	Short: "FileObserverService operations",
@@ -2194,6 +2547,22 @@ var osFileObserverStopWatchingCmd = &cobra.Command{
 		client := pb.NewFileObserverServiceClient(grpcConn)
 		req := &pb.StopWatchingRequest{}
 		resp, err := client.StopWatching(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osFileObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileObserverServiceClient(grpcConn)
+		req := &pb.FileObserverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2333,6 +2702,22 @@ var osTestLooperManagerReleaseCmd = &cobra.Command{
 		client := pb.NewTestLooperManagerServiceClient(grpcConn)
 		req := &pb.ReleaseRequest{}
 		resp, err := client.Release(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osTestLooperManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTestLooperManagerServiceClient(grpcConn)
+		req := &pb.TestLooperManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2582,6 +2967,22 @@ var osVibrationAttributesBuilderSetUsageCmd = &cobra.Command{
 	},
 }
 
+var osVibrationAttributesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibrationAttributesBuilderServiceClient(grpcConn)
+		req := &pb.VibrationAttributesBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osIBinderCmd = &cobra.Command{
 	Use:   "i-binder",
 	Short: "IBinderService operations",
@@ -2770,6 +3171,22 @@ var osIBinderUnlinkToDeathCmd = &cobra.Command{
 	},
 }
 
+var osIBinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIBinderServiceClient(grpcConn)
+		req := &pb.IBinderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osIBinderGetSuggestedMaxIpcSizeBytesCmd = &cobra.Command{
 	Use:   "get-suggested-max-ipc-size-bytes",
 	Short: "GetSuggestedMaxIpcSizeBytes RPC",
@@ -2807,6 +3224,22 @@ var osIBinderDeathRecipientBinderDiedCmd = &cobra.Command{
 	},
 }
 
+var osIBinderDeathRecipientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIBinderDeathRecipientServiceClient(grpcConn)
+		req := &pb.IBinderDeathRecipientToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osIBinderFrozenStateChangeCallbackCmd = &cobra.Command{
 	Use:   "i-binder-frozen-state-change-callback",
 	Short: "IBinderFrozenStateChangeCallbackService operations",
@@ -2827,6 +3260,22 @@ var osIBinderFrozenStateChangeCallbackOnFrozenStateChangedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnFrozenStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osIBinderFrozenStateChangeCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIBinderFrozenStateChangeCallbackServiceClient(grpcConn)
+		req := &pb.IBinderFrozenStateChangeCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2978,6 +3427,22 @@ var osTokenWatcherReleasedCmd = &cobra.Command{
 		client := pb.NewTokenWatcherServiceClient(grpcConn)
 		req := &pb.ReleasedRequest{}
 		resp, err := client.Released(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osTokenWatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTokenWatcherServiceClient(grpcConn)
+		req := &pb.TokenWatcherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3501,6 +3966,22 @@ var osUserManagerSetUserRestrictions2_1Cmd = &cobra.Command{
 	},
 }
 
+var osUserManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserManagerServiceClient(grpcConn)
+		req := &pb.UserManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osUserManagerCreateUserCreationIntentCmd = &cobra.Command{
 	Use:   "create-user-creation-intent",
 	Short: "CreateUserCreationIntent RPC",
@@ -3575,6 +4056,62 @@ var osUserManagerUserOperationExceptionGetUserOperationResultCmd = &cobra.Comman
 		client := pb.NewUserManagerUserOperationExceptionServiceClient(grpcConn)
 		req := &pb.GetUserOperationResultRequest{}
 		resp, err := client.GetUserOperationResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osUserManagerUserOperationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserManagerUserOperationExceptionServiceClient(grpcConn)
+		req := &pb.UserManagerUserOperationExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDeadObjectExceptionCmd = &cobra.Command{
+	Use:   "dead-object-exception",
+	Short: "DeadObjectExceptionService operations",
+}
+
+var osDeadObjectExceptionNewDeadObjectExceptionCmd = &cobra.Command{
+	Use:   "new-dead-object-exception",
+	Short: "NewDeadObjectException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeadObjectExceptionServiceClient(grpcConn)
+		req := &pb.NewDeadObjectExceptionRequest{}
+		resp, err := client.NewDeadObjectException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDeadObjectExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeadObjectExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3668,6 +4205,46 @@ var osResultReceiverWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osResultReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResultReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osOutcomeReceiverCmd = &cobra.Command{
+	Use:   "outcome-receiver",
+	Short: "OutcomeReceiverService operations",
+}
+
+var osOutcomeReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutcomeReceiverServiceClient(grpcConn)
+		req := &pb.OutcomeReceiverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3862,9 +4439,41 @@ var osCountDownTimerOnTickCmd = &cobra.Command{
 	},
 }
 
+var osCountDownTimerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCountDownTimerServiceClient(grpcConn)
+		req := &pb.CountDownTimerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osDebugCmd = &cobra.Command{
 	Use:   "debug",
 	Short: "DebugService operations",
+}
+
+var osDebugToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugServiceClient(grpcConn)
+		req := &pb.DebugToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var osDebugAttachJvmtiAgentCmd = &cobra.Command{
@@ -5090,6 +5699,22 @@ var osDebugInstructionCountResetAndStartCmd = &cobra.Command{
 	},
 }
 
+var osDebugInstructionCountToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugInstructionCountServiceClient(grpcConn)
+		req := &pb.DebugInstructionCountToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osDebugMemoryInfoCmd = &cobra.Command{
 	Use:   "debug-memory-info",
 	Short: "DebugMemoryInfoService operations",
@@ -5267,6 +5892,22 @@ var osDebugMemoryInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osDebugMemoryInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugMemoryInfoServiceClient(grpcConn)
+		req := &pb.DebugMemoryInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osSharedMemoryCmd = &cobra.Command{
 	Use:   "shared-memory",
 	Short: "SharedMemoryService operations",
@@ -5418,6 +6059,22 @@ var osSharedMemoryWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osSharedMemoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedMemoryServiceClient(grpcConn)
+		req := &pb.SharedMemoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osSharedMemoryCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -5473,6 +6130,22 @@ var osCombinedVibrationDescribeContentsCmd = &cobra.Command{
 		client := pb.NewCombinedVibrationServiceClient(grpcConn)
 		req := &pb.DescribeContentsRequest{}
 		resp, err := client.DescribeContents(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osCombinedVibrationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCombinedVibrationServiceClient(grpcConn)
+		req := &pb.CombinedVibrationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5551,6 +6224,62 @@ var osCombinedVibrationParallelCombinationCombineCmd = &cobra.Command{
 		client := pb.NewCombinedVibrationParallelCombinationServiceClient(grpcConn)
 		req := &pb.CombineRequest{}
 		resp, err := client.Combine(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osCombinedVibrationParallelCombinationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCombinedVibrationParallelCombinationServiceClient(grpcConn)
+		req := &pb.CombinedVibrationParallelCombinationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osNetworkOnMainThreadExceptionCmd = &cobra.Command{
+	Use:   "network-on-main-thread-exception",
+	Short: "NetworkOnMainThreadExceptionService operations",
+}
+
+var osNetworkOnMainThreadExceptionNewNetworkOnMainThreadExceptionCmd = &cobra.Command{
+	Use:   "new-network-on-main-thread-exception",
+	Short: "NewNetworkOnMainThreadException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkOnMainThreadExceptionServiceClient(grpcConn)
+		req := &pb.NewNetworkOnMainThreadExceptionRequest{}
+		resp, err := client.NewNetworkOnMainThreadException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osNetworkOnMainThreadExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkOnMainThreadExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5833,6 +6562,64 @@ var osParcelableWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osParcelableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelableServiceClient(grpcConn)
+		req := &pb.ParcelableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osParcelableClassLoaderCreatorCmd = &cobra.Command{
+	Use:   "parcelable-class-loader-creator",
+	Short: "ParcelableClassLoaderCreatorService operations",
+}
+
+var osParcelableClassLoaderCreatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelableClassLoaderCreatorServiceClient(grpcConn)
+		req := &pb.ParcelableClassLoaderCreatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osParcelableCreatorCmd = &cobra.Command{
+	Use:   "parcelable-creator",
+	Short: "ParcelableCreatorService operations",
+}
+
+var osParcelableCreatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelableCreatorServiceClient(grpcConn)
+		req := &pb.ParcelableCreatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osSecurityStateManagerCmd = &cobra.Command{
 	Use:   "security-state-manager",
 	Short: "SecurityStateManagerService operations",
@@ -5847,6 +6634,108 @@ var osSecurityStateManagerGetGlobalSecurityStateCmd = &cobra.Command{
 		client := pb.NewSecurityStateManagerServiceClient(grpcConn)
 		req := &pb.GetGlobalSecurityStateRequest{}
 		resp, err := client.GetGlobalSecurityState(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osSecurityStateManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecurityStateManagerServiceClient(grpcConn)
+		req := &pb.SecurityStateManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osFileUriExposedExceptionCmd = &cobra.Command{
+	Use:   "file-uri-exposed-exception",
+	Short: "FileUriExposedExceptionService operations",
+}
+
+var osFileUriExposedExceptionNewFileUriExposedExceptionCmd = &cobra.Command{
+	Use:   "new-file-uri-exposed-exception",
+	Short: "NewFileUriExposedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileUriExposedExceptionServiceClient(grpcConn)
+		req := &pb.NewFileUriExposedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewFileUriExposedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osFileUriExposedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileUriExposedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osBadParcelableExceptionCmd = &cobra.Command{
+	Use:   "bad-parcelable-exception",
+	Short: "BadParcelableExceptionService operations",
+}
+
+var osBadParcelableExceptionNewBadParcelableExceptionCmd = &cobra.Command{
+	Use:   "new-bad-parcelable-exception",
+	Short: "NewBadParcelableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBadParcelableExceptionServiceClient(grpcConn)
+		req := &pb.NewBadParcelableExceptionRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewBadParcelableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osBadParcelableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBadParcelableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6139,6 +7028,65 @@ var osWorkDurationSetWorkPeriodStartTimestampNanosCmd = &cobra.Command{
 	},
 }
 
+var osWorkDurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkDurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osParcelFormatExceptionCmd = &cobra.Command{
+	Use:   "parcel-format-exception",
+	Short: "ParcelFormatExceptionService operations",
+}
+
+var osParcelFormatExceptionNewParcelFormatExceptionCmd = &cobra.Command{
+	Use:   "new-parcel-format-exception",
+	Short: "NewParcelFormatException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFormatExceptionServiceClient(grpcConn)
+		req := &pb.NewParcelFormatExceptionRequest{}
+		resp, err := client.NewParcelFormatException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osParcelFormatExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFormatExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osProfilingManagerCmd = &cobra.Command{
 	Use:   "profiling-manager",
 	Short: "ProfilingManagerService operations",
@@ -6172,6 +7120,62 @@ var osProfilingManagerRemoveProfilingTriggersByTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.RemoveProfilingTriggersByType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osProfilingManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfilingManagerServiceClient(grpcConn)
+		req := &pb.ProfilingManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osOperationCanceledExceptionCmd = &cobra.Command{
+	Use:   "operation-canceled-exception",
+	Short: "OperationCanceledExceptionService operations",
+}
+
+var osOperationCanceledExceptionNewOperationCanceledExceptionCmd = &cobra.Command{
+	Use:   "new-operation-canceled-exception",
+	Short: "NewOperationCanceledException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOperationCanceledExceptionServiceClient(grpcConn)
+		req := &pb.NewOperationCanceledExceptionRequest{}
+		resp, err := client.NewOperationCanceledException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osOperationCanceledExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOperationCanceledExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6290,6 +7294,22 @@ var osDropBoxManagerIsTagEnabledCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsTagEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDropBoxManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDropBoxManagerServiceClient(grpcConn)
+		req := &pb.DropBoxManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6432,6 +7452,22 @@ var osDropBoxManagerEntryWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osDropBoxManagerEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDropBoxManagerEntryServiceClient(grpcConn)
+		req := &pb.DropBoxManagerEntryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6667,9 +7703,41 @@ var osHardwarePropertiesManagerGetFanSpeedsCmd = &cobra.Command{
 	},
 }
 
+var osHardwarePropertiesManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHardwarePropertiesManagerServiceClient(grpcConn)
+		req := &pb.HardwarePropertiesManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osTraceCmd = &cobra.Command{
 	Use:   "trace",
 	Short: "TraceService operations",
+}
+
+var osTraceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTraceServiceClient(grpcConn)
+		req := &pb.TraceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var osTraceBeginAsyncSectionCmd = &cobra.Command{
@@ -8638,6 +9706,22 @@ var osParcelWriteValueCmd = &cobra.Command{
 	},
 }
 
+var osParcelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelServiceClient(grpcConn)
+		req := &pb.ParcelToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osParcelObtain0Cmd = &cobra.Command{
 	Use:   "obtain0",
 	Short: "Obtain0 RPC",
@@ -8928,6 +10012,65 @@ var osStatFsRestatCmd = &cobra.Command{
 	},
 }
 
+var osStatFsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatFsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osTransactionTooLargeExceptionCmd = &cobra.Command{
+	Use:   "transaction-too-large-exception",
+	Short: "TransactionTooLargeExceptionService operations",
+}
+
+var osTransactionTooLargeExceptionNewTransactionTooLargeExceptionCmd = &cobra.Command{
+	Use:   "new-transaction-too-large-exception",
+	Short: "NewTransactionTooLargeException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransactionTooLargeExceptionServiceClient(grpcConn)
+		req := &pb.NewTransactionTooLargeExceptionRequest{}
+		resp, err := client.NewTransactionTooLargeException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osTransactionTooLargeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransactionTooLargeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osBugreportManagerCmd = &cobra.Command{
 	Use:   "bugreport-manager",
 	Short: "BugreportManagerService operations",
@@ -8967,6 +10110,22 @@ var osBugreportManagerStartConnectivityBugreportCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.StartConnectivityBugreport(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osBugreportManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBugreportManagerServiceClient(grpcConn)
+		req := &pb.BugreportManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9042,6 +10201,22 @@ var osBugreportManagerBugreportCallbackOnProgressCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnProgress(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osBugreportManagerBugreportCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBugreportManagerBugreportCallbackServiceClient(grpcConn)
+		req := &pb.BugreportManagerBugreportCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9192,6 +10367,25 @@ var osMessengerWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osMessengerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessengerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9444,6 +10638,22 @@ var osCpuHeadroomParamsBuilderSetTidsCmd = &cobra.Command{
 	},
 }
 
+var osCpuHeadroomParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCpuHeadroomParamsBuilderServiceClient(grpcConn)
+		req := &pb.CpuHeadroomParamsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osRemoteCallbackListCmd = &cobra.Command{
 	Use:   "remote-callback-list",
 	Short: "RemoteCallbackListService operations",
@@ -9642,6 +10852,25 @@ var osRemoteCallbackListKillCmd = &cobra.Command{
 	},
 }
 
+var osRemoteCallbackListToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteCallbackListServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osRemoteCallbackListBuilderCmd = &cobra.Command{
 	Use:   "remote-callback-list-builder",
 	Short: "RemoteCallbackListBuilderService operations",
@@ -9694,6 +10923,22 @@ var osRemoteCallbackListBuilderSetMaxQueueSizeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetMaxQueueSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osRemoteCallbackListBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteCallbackListBuilderServiceClient(grpcConn)
+		req := &pb.RemoteCallbackListBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9848,6 +11093,22 @@ var osGpuHeadroomParamsBuilderSetCalculationWindowMillisCmd = &cobra.Command{
 	},
 }
 
+var osGpuHeadroomParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGpuHeadroomParamsBuilderServiceClient(grpcConn)
+		req := &pb.GpuHeadroomParamsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osProcessCmd = &cobra.Command{
 	Use:   "process",
 	Short: "ProcessService operations",
@@ -9862,6 +11123,25 @@ var osProcessNewProcessCmd = &cobra.Command{
 		client := pb.NewProcessServiceClient(grpcConn)
 		req := &pb.NewProcessRequest{}
 		resp, err := client.NewProcess(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osProcessToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProcessServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10608,6 +11888,25 @@ var osMemoryFileWriteBytesCmd = &cobra.Command{
 	},
 }
 
+var osMemoryFileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMemoryFileServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osLooperCmd = &cobra.Command{
 	Use:   "looper",
 	Short: "LooperService operations",
@@ -11102,6 +12401,25 @@ var osBinderUnlinkToDeathCmd = &cobra.Command{
 	},
 }
 
+var osBinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBinderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osBinderClearCallingIdentityCmd = &cobra.Command{
 	Use:   "clear-calling-identity",
 	Short: "ClearCallingIdentity RPC",
@@ -11360,6 +12678,62 @@ var osIInterfaceAsBinderCmd = &cobra.Command{
 	},
 }
 
+var osIInterfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIInterfaceServiceClient(grpcConn)
+		req := &pb.IInterfaceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osLimitExceededExceptionCmd = &cobra.Command{
+	Use:   "limit-exceeded-exception",
+	Short: "LimitExceededExceptionService operations",
+}
+
+var osLimitExceededExceptionNewLimitExceededExceptionCmd = &cobra.Command{
+	Use:   "new-limit-exceeded-exception",
+	Short: "NewLimitExceededException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLimitExceededExceptionServiceClient(grpcConn)
+		req := &pb.NewLimitExceededExceptionRequest{}
+		resp, err := client.NewLimitExceededException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osLimitExceededExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLimitExceededExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osUserHandleCmd = &cobra.Command{
 	Use:   "user-handle",
 	Short: "UserHandleService operations",
@@ -11562,6 +12936,22 @@ var osStrictModeCmd = &cobra.Command{
 	Short: "StrictModeService operations",
 }
 
+var osStrictModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrictModeServiceClient(grpcConn)
+		req := &pb.StrictModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osStrictModeAllowThreadDiskReadsCmd = &cobra.Command{
 	Use:   "allow-thread-disk-reads",
 	Short: "AllowThreadDiskReads RPC",
@@ -11723,6 +13113,22 @@ var osStrictModeOnThreadViolationListenerOnThreadViolationCmd = &cobra.Command{
 	},
 }
 
+var osStrictModeOnThreadViolationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrictModeOnThreadViolationListenerServiceClient(grpcConn)
+		req := &pb.StrictModeOnThreadViolationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osStrictModeOnVmViolationListenerCmd = &cobra.Command{
 	Use:   "strict-mode-on-vm-violation-listener",
 	Short: "StrictModeOnVmViolationListenerService operations",
@@ -11740,6 +13146,22 @@ var osStrictModeOnVmViolationListenerOnVmViolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnVmViolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osStrictModeOnVmViolationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrictModeOnVmViolationListenerServiceClient(grpcConn)
+		req := &pb.StrictModeOnVmViolationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11947,6 +13369,22 @@ var osProfilingResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var osProfilingResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfilingResultServiceClient(grpcConn)
+		req := &pb.ProfilingResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osRemoteExceptionCmd = &cobra.Command{
 	Use:   "remote-exception",
 	Short: "RemoteExceptionService operations",
@@ -11999,6 +13437,25 @@ var osRemoteExceptionRethrowFromSystemServerCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.RethrowFromSystemServer(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osRemoteExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12671,6 +14128,22 @@ var osBaseBundleSizeCmd = &cobra.Command{
 	},
 }
 
+var osBaseBundleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseBundleServiceClient(grpcConn)
+		req := &pb.BaseBundleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osAsyncTaskCmd = &cobra.Command{
 	Use:   "async-task",
 	Short: "AsyncTaskService operations",
@@ -12765,6 +14238,22 @@ var osAsyncTaskIsCancelledCmd = &cobra.Command{
 	},
 }
 
+var osAsyncTaskToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncTaskServiceClient(grpcConn)
+		req := &pb.AsyncTaskToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osAsyncTaskExecuteCmd = &cobra.Command{
 	Use:   "execute",
 	Short: "Execute RPC",
@@ -12787,6 +14276,22 @@ var osAsyncTaskExecuteCmd = &cobra.Command{
 var osAsyncTaskStatusCmd = &cobra.Command{
 	Use:   "async-task-status",
 	Short: "AsyncTaskStatusService operations",
+}
+
+var osAsyncTaskStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncTaskStatusServiceClient(grpcConn)
+		req := &pb.AsyncTaskStatusToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var osAsyncTaskStatusValuesCmd = &cobra.Command{
@@ -12861,6 +14366,22 @@ var osProfilingTriggerGetTriggerTypeCmd = &cobra.Command{
 	},
 }
 
+var osProfilingTriggerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfilingTriggerServiceClient(grpcConn)
+		req := &pb.ProfilingTriggerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osProfilingTriggerBuilderCmd = &cobra.Command{
 	Use:   "profiling-trigger-builder",
 	Short: "ProfilingTriggerBuilderService operations",
@@ -12894,6 +14415,22 @@ var osProfilingTriggerBuilderSetRateLimitingPeriodHoursCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRateLimitingPeriodHours(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var osProfilingTriggerBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfilingTriggerBuilderServiceClient(grpcConn)
+		req := &pb.ProfilingTriggerBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13723,6 +15260,22 @@ var osHandlerCallbackHandleMessageCmd = &cobra.Command{
 	},
 }
 
+var osHandlerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHandlerCallbackServiceClient(grpcConn)
+		req := &pb.HandlerCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osMessageCmd = &cobra.Command{
 	Use:   "message",
 	Short: "MessageService operations",
@@ -14071,6 +15624,22 @@ var osFileUtilsCmd = &cobra.Command{
 	Short: "FileUtilsService operations",
 }
 
+var osFileUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileUtilsServiceClient(grpcConn)
+		req := &pb.FileUtilsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var osFileUtilsCloseQuietly1Cmd = &cobra.Command{
 	Use:   "close-quietly1",
 	Short: "CloseQuietly1 RPC",
@@ -14239,6 +15808,22 @@ var osFileUtilsProgressListenerOnProgressCmd = &cobra.Command{
 	},
 }
 
+var osFileUtilsProgressListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileUtilsProgressListenerServiceClient(grpcConn)
+		req := &pb.FileUtilsProgressListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	osConditionVariableCmd.AddCommand(osConditionVariableNewConditionVariableCmd)
 	osConditionVariableBlock0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14250,6 +15835,8 @@ func init() {
 	osConditionVariableCmd.AddCommand(osConditionVariableCloseCmd)
 	osConditionVariableOpenCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osConditionVariableCmd.AddCommand(osConditionVariableOpenCmd)
+	osConditionVariableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osConditionVariableCmd.AddCommand(osConditionVariableToStringCmd)
 	osCmd.AddCommand(osConditionVariableCmd)
 	osVibratorManagerCmd.AddCommand(osVibratorManagerCancelCmd)
 	osVibratorManagerCmd.AddCommand(osVibratorManagerGetDefaultVibratorCmd)
@@ -14261,6 +15848,7 @@ func init() {
 	osVibratorManagerVibrate2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osVibratorManagerVibrate2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osVibratorManagerCmd.AddCommand(osVibratorManagerVibrate2_1Cmd)
+	osVibratorManagerCmd.AddCommand(osVibratorManagerToStringCmd)
 	osCmd.AddCommand(osVibratorManagerCmd)
 	osMessageQueueAddOnFileDescriptorEventListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessageQueueAddOnFileDescriptorEventListenerCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -14269,14 +15857,18 @@ func init() {
 	osMessageQueueCmd.AddCommand(osMessageQueueIsIdleCmd)
 	osMessageQueueRemoveOnFileDescriptorEventListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessageQueueCmd.AddCommand(osMessageQueueRemoveOnFileDescriptorEventListenerCmd)
+	osMessageQueueCmd.AddCommand(osMessageQueueToStringCmd)
 	osCmd.AddCommand(osMessageQueueCmd)
 	osMessageQueueIdleHandlerCmd.AddCommand(osMessageQueueIdleHandlerQueueIdleCmd)
+	osMessageQueueIdleHandlerCmd.AddCommand(osMessageQueueIdleHandlerToStringCmd)
 	osCmd.AddCommand(osMessageQueueIdleHandlerCmd)
 	osMessageQueueOnFileDescriptorEventListenerOnFileDescriptorEventsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessageQueueOnFileDescriptorEventListenerOnFileDescriptorEventsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osMessageQueueOnFileDescriptorEventListenerCmd.AddCommand(osMessageQueueOnFileDescriptorEventListenerOnFileDescriptorEventsCmd)
+	osMessageQueueOnFileDescriptorEventListenerCmd.AddCommand(osMessageQueueOnFileDescriptorEventListenerToStringCmd)
 	osCmd.AddCommand(osMessageQueueOnFileDescriptorEventListenerCmd)
 	osVibrationEffectCmd.AddCommand(osVibrationEffectDescribeContentsCmd)
+	osVibrationEffectCmd.AddCommand(osVibrationEffectToStringCmd)
 	osVibrationEffectCreateOneShotCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osVibrationEffectCreateOneShotCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osVibrationEffectCmd.AddCommand(osVibrationEffectCreateOneShotCmd)
@@ -14303,6 +15895,7 @@ func init() {
 	osVibrationEffectBasicEnvelopeBuilderCmd.AddCommand(osVibrationEffectBasicEnvelopeBuilderBuildCmd)
 	osVibrationEffectBasicEnvelopeBuilderSetInitialSharpnessCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	osVibrationEffectBasicEnvelopeBuilderCmd.AddCommand(osVibrationEffectBasicEnvelopeBuilderSetInitialSharpnessCmd)
+	osVibrationEffectBasicEnvelopeBuilderCmd.AddCommand(osVibrationEffectBasicEnvelopeBuilderToStringCmd)
 	osCmd.AddCommand(osVibrationEffectBasicEnvelopeBuilderCmd)
 	osVibrationEffectCompositionAddPrimitive1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osVibrationEffectCompositionCmd.AddCommand(osVibrationEffectCompositionAddPrimitive1Cmd)
@@ -14319,6 +15912,7 @@ func init() {
 	osVibrationEffectCompositionAddPrimitive4_3Cmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	osVibrationEffectCompositionCmd.AddCommand(osVibrationEffectCompositionAddPrimitive4_3Cmd)
 	osVibrationEffectCompositionCmd.AddCommand(osVibrationEffectCompositionComposeCmd)
+	osVibrationEffectCompositionCmd.AddCommand(osVibrationEffectCompositionToStringCmd)
 	osCmd.AddCommand(osVibrationEffectCompositionCmd)
 	osVibrationEffectWaveformEnvelopeBuilderAddControlPointCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	osVibrationEffectWaveformEnvelopeBuilderAddControlPointCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -14327,6 +15921,7 @@ func init() {
 	osVibrationEffectWaveformEnvelopeBuilderCmd.AddCommand(osVibrationEffectWaveformEnvelopeBuilderBuildCmd)
 	osVibrationEffectWaveformEnvelopeBuilderSetInitialFrequencyHzCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	osVibrationEffectWaveformEnvelopeBuilderCmd.AddCommand(osVibrationEffectWaveformEnvelopeBuilderSetInitialFrequencyHzCmd)
+	osVibrationEffectWaveformEnvelopeBuilderCmd.AddCommand(osVibrationEffectWaveformEnvelopeBuilderToStringCmd)
 	osCmd.AddCommand(osVibrationEffectWaveformEnvelopeBuilderCmd)
 	osPersistableBundleCmd.AddCommand(osPersistableBundleNewPersistableBundleCmd)
 	osPersistableBundleCloneCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14349,10 +15944,13 @@ func init() {
 	osPersistableBundleWriteToStreamCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osPersistableBundleWriteToStreamCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPersistableBundleCmd.AddCommand(osPersistableBundleWriteToStreamCmd)
+	osPersistableBundleToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osPersistableBundleCmd.AddCommand(osPersistableBundleToStringCmd)
 	osPersistableBundleReadFromStreamCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osPersistableBundleReadFromStreamCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPersistableBundleCmd.AddCommand(osPersistableBundleReadFromStreamCmd)
 	osCmd.AddCommand(osPersistableBundleCmd)
+	osRecoverySystemCmd.AddCommand(osRecoverySystemToStringCmd)
 	osRecoverySystemInstallPackageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osRecoverySystemInstallPackageCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osRecoverySystemCmd.AddCommand(osRecoverySystemInstallPackageCmd)
@@ -14367,11 +15965,17 @@ func init() {
 	osCmd.AddCommand(osRecoverySystemCmd)
 	osRecoverySystemProgressListenerOnProgressCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osRecoverySystemProgressListenerCmd.AddCommand(osRecoverySystemProgressListenerOnProgressCmd)
+	osRecoverySystemProgressListenerCmd.AddCommand(osRecoverySystemProgressListenerToStringCmd)
 	osCmd.AddCommand(osRecoverySystemProgressListenerCmd)
+	osDeadSystemExceptionCmd.AddCommand(osDeadSystemExceptionNewDeadSystemExceptionCmd)
+	osDeadSystemExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osDeadSystemExceptionCmd.AddCommand(osDeadSystemExceptionToStringCmd)
+	osCmd.AddCommand(osDeadSystemExceptionCmd)
 	osPerformanceHintManagerCreateHintSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPerformanceHintManagerCreateHintSessionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osPerformanceHintManagerCmd.AddCommand(osPerformanceHintManagerCreateHintSessionCmd)
 	osPerformanceHintManagerCmd.AddCommand(osPerformanceHintManagerGetPreferredUpdateRateNanosCmd)
+	osPerformanceHintManagerCmd.AddCommand(osPerformanceHintManagerToStringCmd)
 	osCmd.AddCommand(osPerformanceHintManagerCmd)
 	osPerformanceHintManagerSessionCmd.AddCommand(osPerformanceHintManagerSessionCloseCmd)
 	osPerformanceHintManagerSessionReportActualWorkDuration1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14384,7 +15988,9 @@ func init() {
 	osPerformanceHintManagerSessionCmd.AddCommand(osPerformanceHintManagerSessionSetThreadsCmd)
 	osPerformanceHintManagerSessionUpdateTargetWorkDurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPerformanceHintManagerSessionCmd.AddCommand(osPerformanceHintManagerSessionUpdateTargetWorkDurationCmd)
+	osPerformanceHintManagerSessionCmd.AddCommand(osPerformanceHintManagerSessionToStringCmd)
 	osCmd.AddCommand(osPerformanceHintManagerSessionCmd)
+	osSystemClockCmd.AddCommand(osSystemClockToStringCmd)
 	osSystemClockCmd.AddCommand(osSystemClockCurrentGnssTimeClockCmd)
 	osSystemClockCmd.AddCommand(osSystemClockCurrentNetworkTimeClockCmd)
 	osSystemClockCmd.AddCommand(osSystemClockCurrentThreadTimeMillisCmd)
@@ -14453,6 +16059,7 @@ func init() {
 	osPowerMonitorWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPowerMonitorWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osPowerMonitorCmd.AddCommand(osPowerMonitorWriteToParcelCmd)
+	osPowerMonitorCmd.AddCommand(osPowerMonitorToStringCmd)
 	osCmd.AddCommand(osPowerMonitorCmd)
 	osProxyFileDescriptorCallbackCmd.AddCommand(osProxyFileDescriptorCallbackOnFsyncCmd)
 	osProxyFileDescriptorCallbackCmd.AddCommand(osProxyFileDescriptorCallbackOnGetSizeCmd)
@@ -14465,6 +16072,7 @@ func init() {
 	osProxyFileDescriptorCallbackOnWriteCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osProxyFileDescriptorCallbackOnWriteCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	osProxyFileDescriptorCallbackCmd.AddCommand(osProxyFileDescriptorCallbackOnWriteCmd)
+	osProxyFileDescriptorCallbackCmd.AddCommand(osProxyFileDescriptorCallbackToStringCmd)
 	osCmd.AddCommand(osProxyFileDescriptorCallbackCmd)
 	osHandlerThreadNewHandlerThreadCmd.Flags().String("arg0", "", "arg0 (string)")
 	osHandlerThreadCmd.AddCommand(osHandlerThreadNewHandlerThreadCmd)
@@ -14478,6 +16086,8 @@ func init() {
 	osHandlerThreadCmd.AddCommand(osHandlerThreadQuitSafelyCmd)
 	osHandlerThreadRunCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osHandlerThreadCmd.AddCommand(osHandlerThreadRunCmd)
+	osHandlerThreadToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osHandlerThreadCmd.AddCommand(osHandlerThreadToStringCmd)
 	osCmd.AddCommand(osHandlerThreadCmd)
 	osCpuUsageInfoCmd.AddCommand(osCpuUsageInfoDescribeContentsCmd)
 	osCpuUsageInfoCmd.AddCommand(osCpuUsageInfoGetActiveCmd)
@@ -14485,12 +16095,14 @@ func init() {
 	osCpuUsageInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osCpuUsageInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osCpuUsageInfoCmd.AddCommand(osCpuUsageInfoWriteToParcelCmd)
+	osCpuUsageInfoCmd.AddCommand(osCpuUsageInfoToStringCmd)
 	osCmd.AddCommand(osCpuUsageInfoCmd)
 	osFileObserverOnEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osFileObserverOnEventCmd.Flags().String("arg1", "", "arg1 (string)")
 	osFileObserverCmd.AddCommand(osFileObserverOnEventCmd)
 	osFileObserverCmd.AddCommand(osFileObserverStartWatchingCmd)
 	osFileObserverCmd.AddCommand(osFileObserverStopWatchingCmd)
+	osFileObserverCmd.AddCommand(osFileObserverToStringCmd)
 	osCmd.AddCommand(osFileObserverCmd)
 	osTestLooperManagerExecuteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osTestLooperManagerCmd.AddCommand(osTestLooperManagerExecuteCmd)
@@ -14502,6 +16114,7 @@ func init() {
 	osTestLooperManagerRecycleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osTestLooperManagerCmd.AddCommand(osTestLooperManagerRecycleCmd)
 	osTestLooperManagerCmd.AddCommand(osTestLooperManagerReleaseCmd)
+	osTestLooperManagerCmd.AddCommand(osTestLooperManagerToStringCmd)
 	osCmd.AddCommand(osTestLooperManagerCmd)
 	osVibrationAttributesCmd.AddCommand(osVibrationAttributesDescribeContentsCmd)
 	osVibrationAttributesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14525,6 +16138,7 @@ func init() {
 	osVibrationAttributesBuilderCmd.AddCommand(osVibrationAttributesBuilderSetFlagsCmd)
 	osVibrationAttributesBuilderSetUsageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osVibrationAttributesBuilderCmd.AddCommand(osVibrationAttributesBuilderSetUsageCmd)
+	osVibrationAttributesBuilderCmd.AddCommand(osVibrationAttributesBuilderToStringCmd)
 	osCmd.AddCommand(osVibrationAttributesBuilderCmd)
 	osIBinderDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osIBinderDumpCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -14548,13 +16162,16 @@ func init() {
 	osIBinderUnlinkToDeathCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osIBinderUnlinkToDeathCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osIBinderCmd.AddCommand(osIBinderUnlinkToDeathCmd)
+	osIBinderCmd.AddCommand(osIBinderToStringCmd)
 	osIBinderCmd.AddCommand(osIBinderGetSuggestedMaxIpcSizeBytesCmd)
 	osCmd.AddCommand(osIBinderCmd)
 	osIBinderDeathRecipientCmd.AddCommand(osIBinderDeathRecipientBinderDiedCmd)
+	osIBinderDeathRecipientCmd.AddCommand(osIBinderDeathRecipientToStringCmd)
 	osCmd.AddCommand(osIBinderDeathRecipientCmd)
 	osIBinderFrozenStateChangeCallbackOnFrozenStateChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osIBinderFrozenStateChangeCallbackOnFrozenStateChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osIBinderFrozenStateChangeCallbackCmd.AddCommand(osIBinderFrozenStateChangeCallbackOnFrozenStateChangedCmd)
+	osIBinderFrozenStateChangeCallbackCmd.AddCommand(osIBinderFrozenStateChangeCallbackToStringCmd)
 	osCmd.AddCommand(osIBinderFrozenStateChangeCallbackCmd)
 	osTokenWatcherAcquireCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osTokenWatcherAcquireCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -14570,6 +16187,7 @@ func init() {
 	osTokenWatcherReleaseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osTokenWatcherCmd.AddCommand(osTokenWatcherReleaseCmd)
 	osTokenWatcherCmd.AddCommand(osTokenWatcherReleasedCmd)
+	osTokenWatcherCmd.AddCommand(osTokenWatcherToStringCmd)
 	osCmd.AddCommand(osTokenWatcherCmd)
 	osUserManagerGetApplicationRestrictionsCmd.Flags().String("arg0", "", "arg0 (string)")
 	osUserManagerCmd.AddCommand(osUserManagerGetApplicationRestrictionsCmd)
@@ -14620,6 +16238,7 @@ func init() {
 	osUserManagerSetUserRestrictions2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osUserManagerSetUserRestrictions2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osUserManagerCmd.AddCommand(osUserManagerSetUserRestrictions2_1Cmd)
+	osUserManagerCmd.AddCommand(osUserManagerToStringCmd)
 	osUserManagerCreateUserCreationIntentCmd.Flags().String("arg0", "", "arg0 (string)")
 	osUserManagerCreateUserCreationIntentCmd.Flags().String("arg1", "", "arg1 (string)")
 	osUserManagerCreateUserCreationIntentCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -14629,7 +16248,12 @@ func init() {
 	osUserManagerCmd.AddCommand(osUserManagerSupportsMultipleUsersCmd)
 	osCmd.AddCommand(osUserManagerCmd)
 	osUserManagerUserOperationExceptionCmd.AddCommand(osUserManagerUserOperationExceptionGetUserOperationResultCmd)
+	osUserManagerUserOperationExceptionCmd.AddCommand(osUserManagerUserOperationExceptionToStringCmd)
 	osCmd.AddCommand(osUserManagerUserOperationExceptionCmd)
+	osDeadObjectExceptionCmd.AddCommand(osDeadObjectExceptionNewDeadObjectExceptionCmd)
+	osDeadObjectExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osDeadObjectExceptionCmd.AddCommand(osDeadObjectExceptionToStringCmd)
+	osCmd.AddCommand(osDeadObjectExceptionCmd)
 	osResultReceiverNewResultReceiverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osResultReceiverCmd.AddCommand(osResultReceiverNewResultReceiverCmd)
 	osResultReceiverDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14642,7 +16266,11 @@ func init() {
 	osResultReceiverWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osResultReceiverWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osResultReceiverCmd.AddCommand(osResultReceiverWriteToParcelCmd)
+	osResultReceiverToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osResultReceiverCmd.AddCommand(osResultReceiverToStringCmd)
 	osCmd.AddCommand(osResultReceiverCmd)
+	osOutcomeReceiverCmd.AddCommand(osOutcomeReceiverToStringCmd)
+	osCmd.AddCommand(osOutcomeReceiverCmd)
 	osPatternMatcherNewPatternMatcherCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPatternMatcherCmd.AddCommand(osPatternMatcherNewPatternMatcherCmd)
 	osPatternMatcherDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14664,7 +16292,9 @@ func init() {
 	osCountDownTimerCmd.AddCommand(osCountDownTimerOnFinishCmd)
 	osCountDownTimerOnTickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osCountDownTimerCmd.AddCommand(osCountDownTimerOnTickCmd)
+	osCountDownTimerCmd.AddCommand(osCountDownTimerToStringCmd)
 	osCmd.AddCommand(osCountDownTimerCmd)
+	osDebugCmd.AddCommand(osDebugToStringCmd)
 	osDebugAttachJvmtiAgentCmd.Flags().String("arg0", "", "arg0 (string)")
 	osDebugAttachJvmtiAgentCmd.Flags().String("arg1", "", "arg1 (string)")
 	osDebugAttachJvmtiAgentCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -14760,6 +16390,7 @@ func init() {
 	osDebugInstructionCountCmd.AddCommand(osDebugInstructionCountGlobalMethodInvocationsCmd)
 	osDebugInstructionCountCmd.AddCommand(osDebugInstructionCountGlobalTotalCmd)
 	osDebugInstructionCountCmd.AddCommand(osDebugInstructionCountResetAndStartCmd)
+	osDebugInstructionCountCmd.AddCommand(osDebugInstructionCountToStringCmd)
 	osCmd.AddCommand(osDebugInstructionCountCmd)
 	osDebugMemoryInfoCmd.AddCommand(osDebugMemoryInfoDescribeContentsCmd)
 	osDebugMemoryInfoGetMemoryStatCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -14775,6 +16406,7 @@ func init() {
 	osDebugMemoryInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osDebugMemoryInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osDebugMemoryInfoCmd.AddCommand(osDebugMemoryInfoWriteToParcelCmd)
+	osDebugMemoryInfoCmd.AddCommand(osDebugMemoryInfoToStringCmd)
 	osCmd.AddCommand(osDebugMemoryInfoCmd)
 	osSharedMemoryCmd.AddCommand(osSharedMemoryCloseCmd)
 	osSharedMemoryCmd.AddCommand(osSharedMemoryDescribeContentsCmd)
@@ -14790,6 +16422,7 @@ func init() {
 	osSharedMemoryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osSharedMemoryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osSharedMemoryCmd.AddCommand(osSharedMemoryWriteToParcelCmd)
+	osSharedMemoryCmd.AddCommand(osSharedMemoryToStringCmd)
 	osSharedMemoryCreateCmd.Flags().String("arg0", "", "arg0 (string)")
 	osSharedMemoryCreateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osSharedMemoryCmd.AddCommand(osSharedMemoryCreateCmd)
@@ -14797,6 +16430,7 @@ func init() {
 	osSharedMemoryCmd.AddCommand(osSharedMemoryFromFileDescriptorCmd)
 	osCmd.AddCommand(osSharedMemoryCmd)
 	osCombinedVibrationCmd.AddCommand(osCombinedVibrationDescribeContentsCmd)
+	osCombinedVibrationCmd.AddCommand(osCombinedVibrationToStringCmd)
 	osCombinedVibrationCreateParallelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osCombinedVibrationCmd.AddCommand(osCombinedVibrationCreateParallelCmd)
 	osCombinedVibrationCmd.AddCommand(osCombinedVibrationStartParallelCmd)
@@ -14805,7 +16439,12 @@ func init() {
 	osCombinedVibrationParallelCombinationAddVibratorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osCombinedVibrationParallelCombinationCmd.AddCommand(osCombinedVibrationParallelCombinationAddVibratorCmd)
 	osCombinedVibrationParallelCombinationCmd.AddCommand(osCombinedVibrationParallelCombinationCombineCmd)
+	osCombinedVibrationParallelCombinationCmd.AddCommand(osCombinedVibrationParallelCombinationToStringCmd)
 	osCmd.AddCommand(osCombinedVibrationParallelCombinationCmd)
+	osNetworkOnMainThreadExceptionCmd.AddCommand(osNetworkOnMainThreadExceptionNewNetworkOnMainThreadExceptionCmd)
+	osNetworkOnMainThreadExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osNetworkOnMainThreadExceptionCmd.AddCommand(osNetworkOnMainThreadExceptionToStringCmd)
+	osCmd.AddCommand(osNetworkOnMainThreadExceptionCmd)
 	osWorkSourceCmd.AddCommand(osWorkSourceNewWorkSourceCmd)
 	osWorkSourceAddCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osWorkSourceAddCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14839,9 +16478,25 @@ func init() {
 	osParcelableWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osParcelableWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osParcelableCmd.AddCommand(osParcelableWriteToParcelCmd)
+	osParcelableCmd.AddCommand(osParcelableToStringCmd)
 	osCmd.AddCommand(osParcelableCmd)
+	osParcelableClassLoaderCreatorCmd.AddCommand(osParcelableClassLoaderCreatorToStringCmd)
+	osCmd.AddCommand(osParcelableClassLoaderCreatorCmd)
+	osParcelableCreatorCmd.AddCommand(osParcelableCreatorToStringCmd)
+	osCmd.AddCommand(osParcelableCreatorCmd)
 	osSecurityStateManagerCmd.AddCommand(osSecurityStateManagerGetGlobalSecurityStateCmd)
+	osSecurityStateManagerCmd.AddCommand(osSecurityStateManagerToStringCmd)
 	osCmd.AddCommand(osSecurityStateManagerCmd)
+	osFileUriExposedExceptionNewFileUriExposedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	osFileUriExposedExceptionCmd.AddCommand(osFileUriExposedExceptionNewFileUriExposedExceptionCmd)
+	osFileUriExposedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osFileUriExposedExceptionCmd.AddCommand(osFileUriExposedExceptionToStringCmd)
+	osCmd.AddCommand(osFileUriExposedExceptionCmd)
+	osBadParcelableExceptionNewBadParcelableExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	osBadParcelableExceptionCmd.AddCommand(osBadParcelableExceptionNewBadParcelableExceptionCmd)
+	osBadParcelableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osBadParcelableExceptionCmd.AddCommand(osBadParcelableExceptionToStringCmd)
+	osCmd.AddCommand(osBadParcelableExceptionCmd)
 	osPowerMonitorReadingsGetConsumedEnergyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osPowerMonitorReadingsCmd.AddCommand(osPowerMonitorReadingsGetConsumedEnergyCmd)
 	osPowerMonitorReadingsGetTimestampMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14874,11 +16529,22 @@ func init() {
 	osWorkDurationSetWorkPeriodStartTimestampNanosCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osWorkDurationSetWorkPeriodStartTimestampNanosCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osWorkDurationCmd.AddCommand(osWorkDurationSetWorkPeriodStartTimestampNanosCmd)
+	osWorkDurationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osWorkDurationCmd.AddCommand(osWorkDurationToStringCmd)
 	osCmd.AddCommand(osWorkDurationCmd)
+	osParcelFormatExceptionCmd.AddCommand(osParcelFormatExceptionNewParcelFormatExceptionCmd)
+	osParcelFormatExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osParcelFormatExceptionCmd.AddCommand(osParcelFormatExceptionToStringCmd)
+	osCmd.AddCommand(osParcelFormatExceptionCmd)
 	osProfilingManagerCmd.AddCommand(osProfilingManagerClearProfilingTriggersCmd)
 	osProfilingManagerRemoveProfilingTriggersByTypeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osProfilingManagerCmd.AddCommand(osProfilingManagerRemoveProfilingTriggersByTypeCmd)
+	osProfilingManagerCmd.AddCommand(osProfilingManagerToStringCmd)
 	osCmd.AddCommand(osProfilingManagerCmd)
+	osOperationCanceledExceptionCmd.AddCommand(osOperationCanceledExceptionNewOperationCanceledExceptionCmd)
+	osOperationCanceledExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osOperationCanceledExceptionCmd.AddCommand(osOperationCanceledExceptionToStringCmd)
+	osCmd.AddCommand(osOperationCanceledExceptionCmd)
 	osDropBoxManagerAddDataCmd.Flags().String("arg0", "", "arg0 (string)")
 	osDropBoxManagerAddDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osDropBoxManagerAddDataCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -14895,6 +16561,7 @@ func init() {
 	osDropBoxManagerCmd.AddCommand(osDropBoxManagerGetNextEntryCmd)
 	osDropBoxManagerIsTagEnabledCmd.Flags().String("arg0", "", "arg0 (string)")
 	osDropBoxManagerCmd.AddCommand(osDropBoxManagerIsTagEnabledCmd)
+	osDropBoxManagerCmd.AddCommand(osDropBoxManagerToStringCmd)
 	osCmd.AddCommand(osDropBoxManagerCmd)
 	osDropBoxManagerEntryCmd.AddCommand(osDropBoxManagerEntryCloseCmd)
 	osDropBoxManagerEntryCmd.AddCommand(osDropBoxManagerEntryDescribeContentsCmd)
@@ -14907,6 +16574,7 @@ func init() {
 	osDropBoxManagerEntryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osDropBoxManagerEntryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osDropBoxManagerEntryCmd.AddCommand(osDropBoxManagerEntryWriteToParcelCmd)
+	osDropBoxManagerEntryCmd.AddCommand(osDropBoxManagerEntryToStringCmd)
 	osCmd.AddCommand(osDropBoxManagerEntryCmd)
 	osParcelUuidNewParcelUuidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osParcelUuidCmd.AddCommand(osParcelUuidNewParcelUuidCmd)
@@ -14934,7 +16602,9 @@ func init() {
 	osHardwarePropertiesManagerGetDeviceTemperaturesCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osHardwarePropertiesManagerCmd.AddCommand(osHardwarePropertiesManagerGetDeviceTemperaturesCmd)
 	osHardwarePropertiesManagerCmd.AddCommand(osHardwarePropertiesManagerGetFanSpeedsCmd)
+	osHardwarePropertiesManagerCmd.AddCommand(osHardwarePropertiesManagerToStringCmd)
 	osCmd.AddCommand(osHardwarePropertiesManagerCmd)
+	osTraceCmd.AddCommand(osTraceToStringCmd)
 	osTraceBeginAsyncSectionCmd.Flags().String("arg0", "", "arg0 (string)")
 	osTraceBeginAsyncSectionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osTraceCmd.AddCommand(osTraceBeginAsyncSectionCmd)
@@ -15126,6 +16796,7 @@ func init() {
 	osParcelCmd.AddCommand(osParcelWriteStrongInterfaceCmd)
 	osParcelWriteValueCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osParcelCmd.AddCommand(osParcelWriteValueCmd)
+	osParcelCmd.AddCommand(osParcelToStringCmd)
 	osParcelCmd.AddCommand(osParcelObtain0Cmd)
 	osParcelObtain1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osParcelCmd.AddCommand(osParcelObtain1_1Cmd)
@@ -15157,12 +16828,19 @@ func init() {
 	osStatFsRestatCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osStatFsRestatCmd.Flags().String("arg0", "", "arg0 (string)")
 	osStatFsCmd.AddCommand(osStatFsRestatCmd)
+	osStatFsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osStatFsCmd.AddCommand(osStatFsToStringCmd)
 	osCmd.AddCommand(osStatFsCmd)
+	osTransactionTooLargeExceptionCmd.AddCommand(osTransactionTooLargeExceptionNewTransactionTooLargeExceptionCmd)
+	osTransactionTooLargeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osTransactionTooLargeExceptionCmd.AddCommand(osTransactionTooLargeExceptionToStringCmd)
+	osCmd.AddCommand(osTransactionTooLargeExceptionCmd)
 	osBugreportManagerCmd.AddCommand(osBugreportManagerCancelBugreportCmd)
 	osBugreportManagerStartConnectivityBugreportCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osBugreportManagerStartConnectivityBugreportCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osBugreportManagerStartConnectivityBugreportCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	osBugreportManagerCmd.AddCommand(osBugreportManagerStartConnectivityBugreportCmd)
+	osBugreportManagerCmd.AddCommand(osBugreportManagerToStringCmd)
 	osCmd.AddCommand(osBugreportManagerCmd)
 	osBugreportManagerBugreportCallbackCmd.AddCommand(osBugreportManagerBugreportCallbackOnEarlyReportFinishedCmd)
 	osBugreportManagerBugreportCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -15170,6 +16848,7 @@ func init() {
 	osBugreportManagerBugreportCallbackCmd.AddCommand(osBugreportManagerBugreportCallbackOnFinishedCmd)
 	osBugreportManagerBugreportCallbackOnProgressCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	osBugreportManagerBugreportCallbackCmd.AddCommand(osBugreportManagerBugreportCallbackOnProgressCmd)
+	osBugreportManagerBugreportCallbackCmd.AddCommand(osBugreportManagerBugreportCallbackToStringCmd)
 	osCmd.AddCommand(osBugreportManagerBugreportCallbackCmd)
 	osMessengerNewMessengerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessengerCmd.AddCommand(osMessengerNewMessengerCmd)
@@ -15189,6 +16868,8 @@ func init() {
 	osMessengerWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessengerWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osMessengerCmd.AddCommand(osMessengerWriteToParcelCmd)
+	osMessengerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osMessengerCmd.AddCommand(osMessengerToStringCmd)
 	osMessengerReadMessengerOrNullFromParcelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osMessengerReadMessengerOrNullFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessengerCmd.AddCommand(osMessengerReadMessengerOrNullFromParcelCmd)
@@ -15213,6 +16894,7 @@ func init() {
 	osCpuHeadroomParamsBuilderCmd.AddCommand(osCpuHeadroomParamsBuilderSetCalculationWindowMillisCmd)
 	osCpuHeadroomParamsBuilderSetTidsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osCpuHeadroomParamsBuilderCmd.AddCommand(osCpuHeadroomParamsBuilderSetTidsCmd)
+	osCpuHeadroomParamsBuilderCmd.AddCommand(osCpuHeadroomParamsBuilderToStringCmd)
 	osCmd.AddCommand(osCpuHeadroomParamsBuilderCmd)
 	osRemoteCallbackListCmd.AddCommand(osRemoteCallbackListNewRemoteCallbackListCmd)
 	osRemoteCallbackListBeginBroadcastCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15235,12 +16917,15 @@ func init() {
 	osRemoteCallbackListCmd.AddCommand(osRemoteCallbackListGetRegisteredCallbackCountCmd)
 	osRemoteCallbackListKillCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osRemoteCallbackListCmd.AddCommand(osRemoteCallbackListKillCmd)
+	osRemoteCallbackListToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osRemoteCallbackListCmd.AddCommand(osRemoteCallbackListToStringCmd)
 	osCmd.AddCommand(osRemoteCallbackListCmd)
 	osRemoteCallbackListBuilderCmd.AddCommand(osRemoteCallbackListBuilderBuildCmd)
 	osRemoteCallbackListBuilderSetExecutorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osRemoteCallbackListBuilderCmd.AddCommand(osRemoteCallbackListBuilderSetExecutorCmd)
 	osRemoteCallbackListBuilderSetMaxQueueSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osRemoteCallbackListBuilderCmd.AddCommand(osRemoteCallbackListBuilderSetMaxQueueSizeCmd)
+	osRemoteCallbackListBuilderCmd.AddCommand(osRemoteCallbackListBuilderToStringCmd)
 	osCmd.AddCommand(osRemoteCallbackListBuilderCmd)
 	osGpuHeadroomParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osGpuHeadroomParamsCmd.AddCommand(osGpuHeadroomParamsEqualsCmd)
@@ -15254,8 +16939,11 @@ func init() {
 	osGpuHeadroomParamsBuilderCmd.AddCommand(osGpuHeadroomParamsBuilderSetCalculationTypeCmd)
 	osGpuHeadroomParamsBuilderSetCalculationWindowMillisCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osGpuHeadroomParamsBuilderCmd.AddCommand(osGpuHeadroomParamsBuilderSetCalculationWindowMillisCmd)
+	osGpuHeadroomParamsBuilderCmd.AddCommand(osGpuHeadroomParamsBuilderToStringCmd)
 	osCmd.AddCommand(osGpuHeadroomParamsBuilderCmd)
 	osProcessCmd.AddCommand(osProcessNewProcessCmd)
+	osProcessToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osProcessCmd.AddCommand(osProcessToStringCmd)
 	osProcessGetAppUidForSdkSandboxUidCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osProcessGetAppUidForSdkSandboxUidCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osProcessCmd.AddCommand(osProcessGetAppUidForSdkSandboxUidCmd)
@@ -15350,6 +17038,8 @@ func init() {
 	osMemoryFileWriteBytesCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	osMemoryFileWriteBytesCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	osMemoryFileCmd.AddCommand(osMemoryFileWriteBytesCmd)
+	osMemoryFileToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osMemoryFileCmd.AddCommand(osMemoryFileToStringCmd)
 	osCmd.AddCommand(osMemoryFileCmd)
 	osLooperDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osLooperDumpCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -15405,6 +17095,8 @@ func init() {
 	osBinderUnlinkToDeathCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osBinderUnlinkToDeathCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osBinderCmd.AddCommand(osBinderUnlinkToDeathCmd)
+	osBinderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osBinderCmd.AddCommand(osBinderToStringCmd)
 	osBinderClearCallingIdentityCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osBinderCmd.AddCommand(osBinderClearCallingIdentityCmd)
 	osBinderClearCallingWorkSourceCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15434,7 +17126,12 @@ func init() {
 	osBinderCmd.AddCommand(osBinderSetCallingWorkSourceUidCmd)
 	osCmd.AddCommand(osBinderCmd)
 	osIInterfaceCmd.AddCommand(osIInterfaceAsBinderCmd)
+	osIInterfaceCmd.AddCommand(osIInterfaceToStringCmd)
 	osCmd.AddCommand(osIInterfaceCmd)
+	osLimitExceededExceptionCmd.AddCommand(osLimitExceededExceptionNewLimitExceededExceptionCmd)
+	osLimitExceededExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osLimitExceededExceptionCmd.AddCommand(osLimitExceededExceptionToStringCmd)
+	osCmd.AddCommand(osLimitExceededExceptionCmd)
 	osUserHandleNewUserHandleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osUserHandleCmd.AddCommand(osUserHandleNewUserHandleCmd)
 	osUserHandleDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15461,6 +17158,7 @@ func init() {
 	osUserHandleWriteToParcel2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	osUserHandleCmd.AddCommand(osUserHandleWriteToParcel2_1Cmd)
 	osCmd.AddCommand(osUserHandleCmd)
+	osStrictModeCmd.AddCommand(osStrictModeToStringCmd)
 	osStrictModeCmd.AddCommand(osStrictModeAllowThreadDiskReadsCmd)
 	osStrictModeCmd.AddCommand(osStrictModeAllowThreadDiskWritesCmd)
 	osStrictModeCmd.AddCommand(osStrictModeEnableDefaultsCmd)
@@ -15475,9 +17173,11 @@ func init() {
 	osCmd.AddCommand(osStrictModeCmd)
 	osStrictModeOnThreadViolationListenerOnThreadViolationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osStrictModeOnThreadViolationListenerCmd.AddCommand(osStrictModeOnThreadViolationListenerOnThreadViolationCmd)
+	osStrictModeOnThreadViolationListenerCmd.AddCommand(osStrictModeOnThreadViolationListenerToStringCmd)
 	osCmd.AddCommand(osStrictModeOnThreadViolationListenerCmd)
 	osStrictModeOnVmViolationListenerOnVmViolationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osStrictModeOnVmViolationListenerCmd.AddCommand(osStrictModeOnVmViolationListenerOnVmViolationCmd)
+	osStrictModeOnVmViolationListenerCmd.AddCommand(osStrictModeOnVmViolationListenerToStringCmd)
 	osCmd.AddCommand(osStrictModeOnVmViolationListenerCmd)
 	osStrictModeThreadPolicyCmd.AddCommand(osStrictModeThreadPolicyToStringCmd)
 	osCmd.AddCommand(osStrictModeThreadPolicyCmd)
@@ -15495,12 +17195,15 @@ func init() {
 	osProfilingResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osProfilingResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	osProfilingResultCmd.AddCommand(osProfilingResultWriteToParcelCmd)
+	osProfilingResultCmd.AddCommand(osProfilingResultToStringCmd)
 	osCmd.AddCommand(osProfilingResultCmd)
 	osRemoteExceptionCmd.AddCommand(osRemoteExceptionNewRemoteExceptionCmd)
 	osRemoteExceptionRethrowAsRuntimeExceptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osRemoteExceptionCmd.AddCommand(osRemoteExceptionRethrowAsRuntimeExceptionCmd)
 	osRemoteExceptionRethrowFromSystemServerCmd.Flags().Int64("handle", 0, "handle (int64)")
 	osRemoteExceptionCmd.AddCommand(osRemoteExceptionRethrowFromSystemServerCmd)
+	osRemoteExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	osRemoteExceptionCmd.AddCommand(osRemoteExceptionToStringCmd)
 	osCmd.AddCommand(osRemoteExceptionCmd)
 	osBaseBundleCmd.AddCommand(osBaseBundleClearCmd)
 	osBaseBundleContainsKeyCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -15579,6 +17282,7 @@ func init() {
 	osBaseBundleRemoveCmd.Flags().String("arg0", "", "arg0 (string)")
 	osBaseBundleCmd.AddCommand(osBaseBundleRemoveCmd)
 	osBaseBundleCmd.AddCommand(osBaseBundleSizeCmd)
+	osBaseBundleCmd.AddCommand(osBaseBundleToStringCmd)
 	osCmd.AddCommand(osBaseBundleCmd)
 	osAsyncTaskCancelCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	osAsyncTaskCmd.AddCommand(osAsyncTaskCancelCmd)
@@ -15588,19 +17292,23 @@ func init() {
 	osAsyncTaskCmd.AddCommand(osAsyncTaskGet2_1Cmd)
 	osAsyncTaskCmd.AddCommand(osAsyncTaskGetStatusCmd)
 	osAsyncTaskCmd.AddCommand(osAsyncTaskIsCancelledCmd)
+	osAsyncTaskCmd.AddCommand(osAsyncTaskToStringCmd)
 	osAsyncTaskExecuteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osAsyncTaskCmd.AddCommand(osAsyncTaskExecuteCmd)
 	osCmd.AddCommand(osAsyncTaskCmd)
+	osAsyncTaskStatusCmd.AddCommand(osAsyncTaskStatusToStringCmd)
 	osAsyncTaskStatusCmd.AddCommand(osAsyncTaskStatusValuesCmd)
 	osAsyncTaskStatusValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	osAsyncTaskStatusCmd.AddCommand(osAsyncTaskStatusValueOfCmd)
 	osCmd.AddCommand(osAsyncTaskStatusCmd)
 	osProfilingTriggerCmd.AddCommand(osProfilingTriggerGetRateLimitingPeriodHoursCmd)
 	osProfilingTriggerCmd.AddCommand(osProfilingTriggerGetTriggerTypeCmd)
+	osProfilingTriggerCmd.AddCommand(osProfilingTriggerToStringCmd)
 	osCmd.AddCommand(osProfilingTriggerCmd)
 	osProfilingTriggerBuilderCmd.AddCommand(osProfilingTriggerBuilderBuildCmd)
 	osProfilingTriggerBuilderSetRateLimitingPeriodHoursCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	osProfilingTriggerBuilderCmd.AddCommand(osProfilingTriggerBuilderSetRateLimitingPeriodHoursCmd)
+	osProfilingTriggerBuilderCmd.AddCommand(osProfilingTriggerBuilderToStringCmd)
 	osCmd.AddCommand(osProfilingTriggerBuilderCmd)
 	osHandlerCmd.AddCommand(osHandlerNewHandlerCmd)
 	osHandlerDispatchMessageCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15722,6 +17430,7 @@ func init() {
 	osCmd.AddCommand(osHandlerCmd)
 	osHandlerCallbackHandleMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osHandlerCallbackCmd.AddCommand(osHandlerCallbackHandleMessageCmd)
+	osHandlerCallbackCmd.AddCommand(osHandlerCallbackToStringCmd)
 	osCmd.AddCommand(osHandlerCallbackCmd)
 	osMessageCmd.AddCommand(osMessageNewMessageCmd)
 	osMessageCopyFromCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15763,6 +17472,7 @@ func init() {
 	osMessageObtain1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osMessageCmd.AddCommand(osMessageObtain1_1Cmd)
 	osCmd.AddCommand(osMessageCmd)
+	osFileUtilsCmd.AddCommand(osFileUtilsToStringCmd)
 	osFileUtilsCloseQuietly1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osFileUtilsCmd.AddCommand(osFileUtilsCloseQuietly1Cmd)
 	osFileUtilsCloseQuietly1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15788,6 +17498,7 @@ func init() {
 	osCmd.AddCommand(osFileUtilsCmd)
 	osFileUtilsProgressListenerOnProgressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	osFileUtilsProgressListenerCmd.AddCommand(osFileUtilsProgressListenerOnProgressCmd)
+	osFileUtilsProgressListenerCmd.AddCommand(osFileUtilsProgressListenerToStringCmd)
 	osCmd.AddCommand(osFileUtilsProgressListenerCmd)
 	rootCmd.AddCommand(osCmd)
 }

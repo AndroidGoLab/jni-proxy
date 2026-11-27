@@ -6,6 +6,22 @@ package database;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/database";
 
+message NewCharArrayBufferRequest {
+  int64 arg0 = 1;
+}
+
+message NewCharArrayBufferResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewMatrixCursorRequest {
   int64 arg0 = 1;
 }
@@ -144,6 +160,16 @@ message Add2_1Response {
   int64 result = 1;
 }
 
+message MatrixCursorRowBuilderToStringRequest {
+}
+
+message NewSQLExceptionRequest {
+}
+
+message NewSQLExceptionResponse {
+  int64 result = 1;
+}
+
 message CopyStringToBufferRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -241,6 +267,9 @@ message SetWindowRequest {
 message SetWindowResponse {
 }
 
+message AbstractWindowedCursorToStringRequest {
+}
+
 message FillWindowRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -258,6 +287,9 @@ message OnMoveResponse {
   bool result = 1;
 }
 
+message CrossProcessCursorToStringRequest {
+}
+
 message OnChangedRequest {
 }
 
@@ -268,6 +300,16 @@ message OnInvalidatedRequest {
 }
 
 message OnInvalidatedResponse {
+}
+
+message DataSetObserverToStringRequest {
+}
+
+message NewStaleDataExceptionRequest {
+}
+
+message NewStaleDataExceptionResponse {
+  int64 result = 1;
 }
 
 message NewUtilsRequest {
@@ -847,6 +889,9 @@ message ReplaceResponse {
   int64 result = 1;
 }
 
+message UtilsInsertHelperToStringRequest {
+}
+
 message NewCrossProcessCursorWrapperRequest {
   int64 arg0 = 1;
 }
@@ -924,6 +969,9 @@ message OnChange3_2Request {
 }
 
 message OnChange3_2Response {
+}
+
+message ContentObserverToStringRequest {
 }
 
 message NewDefaultDatabaseErrorHandlerRequest {
@@ -1193,14 +1241,6 @@ message SetStartPositionRequest {
 message SetStartPositionResponse {
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -1223,10 +1263,16 @@ message ErrorHandlerOnCorruptionRequest {
   int64 arg0 = 1;
 }
 
+message ErrorHandlerToStringRequest {
+}
+
 message UnregisterAllRequest {
 }
 
 message UnregisterAllResponse {
+}
+
+message ObservableToStringRequest {
 }
 
 message NewMergeCursorRequest {
@@ -1518,11 +1564,17 @@ message AbstractCursorUnregisterDataSetObserverRequest {
   int64 arg0 = 1;
 }
 
+message AbstractCursorToStringRequest {
+}
+
 message OnChangeRequest {
   bool arg0 = 1;
 }
 
 message OnChangeResponse {
+}
+
+message AbstractCursorSelfContentObserverToStringRequest {
 }
 
 message NewCursorJoinerRequest {
@@ -1575,6 +1627,9 @@ message Next0_1Response {
   int64 result = 1;
 }
 
+message CursorJoinerResultToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -1587,6 +1642,14 @@ message ValueOfRequest {
 }
 
 message ValueOfResponse {
+  int64 result = 1;
+}
+
+message NewCursorWindowAllocationExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewCursorWindowAllocationExceptionResponse {
   int64 result = 1;
 }
 
@@ -1738,6 +1801,20 @@ message NotifyInvalidatedRequest {
 message NotifyInvalidatedResponse {
 }
 
+message NewCursorIndexOutOfBoundsExceptionRequest {
+  int32 arg0 = 1;
+  int32 arg1 = 2;
+}
+
+message NewCursorIndexOutOfBoundsExceptionResponse {
+  int64 result = 1;
+}
+
+service CharArrayBufferService {
+  rpc NewCharArrayBuffer (NewCharArrayBufferRequest) returns (NewCharArrayBufferResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service MatrixCursorService {
   rpc NewMatrixCursor (NewMatrixCursorRequest) returns (NewMatrixCursorResponse);
   rpc AddRow (AddRowRequest) returns (AddRowResponse);
@@ -1753,11 +1830,18 @@ service MatrixCursorService {
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc IsNull (IsNullRequest) returns (IsNullResponse);
   rpc NewRow (NewRowRequest) returns (NewRowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MatrixCursorRowBuilderService {
   rpc Add1 (Add1Request) returns (Add1Response);
   rpc Add2_1 (Add2_1Request) returns (Add2_1Response);
+  rpc ToString (MatrixCursorRowBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service SQLExceptionService {
+  rpc NewSQLException (NewSQLExceptionRequest) returns (NewSQLExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractWindowedCursorService {
@@ -1778,21 +1862,30 @@ service AbstractWindowedCursorService {
   rpc IsNull (AbstractWindowedCursorIsNullRequest) returns (IsNullResponse);
   rpc IsString (IsStringRequest) returns (IsStringResponse);
   rpc SetWindow (SetWindowRequest) returns (SetWindowResponse);
+  rpc ToString (AbstractWindowedCursorToStringRequest) returns (ToStringResponse);
 }
 
 service CrossProcessCursorService {
   rpc FillWindow (FillWindowRequest) returns (FillWindowResponse);
   rpc GetWindow (GetWindowRequest) returns (GetWindowResponse);
   rpc OnMove (OnMoveRequest) returns (OnMoveResponse);
+  rpc ToString (CrossProcessCursorToStringRequest) returns (ToStringResponse);
 }
 
 service DataSetObserverService {
   rpc OnChanged (OnChangedRequest) returns (OnChangedResponse);
   rpc OnInvalidated (OnInvalidatedRequest) returns (OnInvalidatedResponse);
+  rpc ToString (DataSetObserverToStringRequest) returns (ToStringResponse);
+}
+
+service StaleDataExceptionService {
+  rpc NewStaleDataException (NewStaleDataExceptionRequest) returns (NewStaleDataExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UtilsService {
   rpc NewUtils (NewUtilsRequest) returns (NewUtilsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AppendEscapedSQLString (AppendEscapedSQLStringRequest) returns (AppendEscapedSQLStringResponse);
   rpc AppendSelectionArgs (AppendSelectionArgsRequest) returns (AppendSelectionArgsResponse);
   rpc AppendValueToSql (AppendValueToSqlRequest) returns (AppendValueToSqlResponse);
@@ -1858,6 +1951,7 @@ service UtilsInsertHelperService {
   rpc PrepareForInsert (PrepareForInsertRequest) returns (PrepareForInsertResponse);
   rpc PrepareForReplace (PrepareForReplaceRequest) returns (PrepareForReplaceResponse);
   rpc Replace (ReplaceRequest) returns (ReplaceResponse);
+  rpc ToString (UtilsInsertHelperToStringRequest) returns (ToStringResponse);
 }
 
 service CrossProcessCursorWrapperService {
@@ -1865,6 +1959,7 @@ service CrossProcessCursorWrapperService {
   rpc FillWindow (CrossProcessCursorWrapperFillWindowRequest) returns (FillWindowResponse);
   rpc GetWindow (CrossProcessCursorWrapperGetWindowRequest) returns (GetWindowResponse);
   rpc OnMove (CrossProcessCursorWrapperOnMoveRequest) returns (OnMoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentObserverService {
@@ -1875,11 +1970,13 @@ service ContentObserverService {
   rpc OnChange1 (OnChange1Request) returns (OnChange1Response);
   rpc OnChange2_1 (OnChange2_1Request) returns (OnChange2_1Response);
   rpc OnChange3_2 (OnChange3_2Request) returns (OnChange3_2Response);
+  rpc ToString (ContentObserverToStringRequest) returns (ToStringResponse);
 }
 
 service DefaultDatabaseErrorHandlerService {
   rpc NewDefaultDatabaseErrorHandler (NewDefaultDatabaseErrorHandlerRequest) returns (NewDefaultDatabaseErrorHandlerResponse);
   rpc OnCorruption (OnCorruptionRequest) returns (OnCorruptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentObservableService {
@@ -1889,6 +1986,7 @@ service ContentObservableService {
   rpc NotifyChange (NotifyChangeRequest) returns (NotifyChangeResponse);
   rpc RegisterObserver1 (RegisterObserver1Request) returns (RegisterObserver1Response);
   rpc RegisterObserver1_1 (RegisterObserver1_1Request) returns (RegisterObserver1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CursorWindowService {
@@ -1927,10 +2025,12 @@ service CursorWindowService {
 
 service ErrorHandlerService {
   rpc OnCorruption (ErrorHandlerOnCorruptionRequest) returns (OnCorruptionResponse);
+  rpc ToString (ErrorHandlerToStringRequest) returns (ToStringResponse);
 }
 
 service ObservableService {
   rpc UnregisterAll (UnregisterAllRequest) returns (UnregisterAllResponse);
+  rpc ToString (ObservableToStringRequest) returns (ToStringResponse);
 }
 
 service MergeCursorService {
@@ -1954,6 +2054,7 @@ service MergeCursorService {
   rpc Requery (RequeryRequest) returns (RequeryResponse);
   rpc UnregisterContentObserver (UnregisterContentObserverRequest) returns (UnregisterContentObserverResponse);
   rpc UnregisterDataSetObserver (UnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractCursorService {
@@ -2002,11 +2103,13 @@ service AbstractCursorService {
   rpc SetNotificationUri (SetNotificationUriRequest) returns (SetNotificationUriResponse);
   rpc UnregisterContentObserver (AbstractCursorUnregisterContentObserverRequest) returns (UnregisterContentObserverResponse);
   rpc UnregisterDataSetObserver (AbstractCursorUnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (AbstractCursorToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractCursorSelfContentObserverService {
   rpc DeliverSelfNotifications (DeliverSelfNotificationsRequest) returns (DeliverSelfNotificationsResponse);
   rpc OnChange (OnChangeRequest) returns (OnChangeResponse);
+  rpc ToString (AbstractCursorSelfContentObserverToStringRequest) returns (ToStringResponse);
 }
 
 service CursorJoinerService {
@@ -2016,11 +2119,18 @@ service CursorJoinerService {
   rpc Next0 (Next0Request) returns (Next0Response);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
   rpc Next0_1 (Next0_1Request) returns (Next0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CursorJoinerResultService {
+  rpc ToString (CursorJoinerResultToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service CursorWindowAllocationExceptionService {
+  rpc NewCursorWindowAllocationException (NewCursorWindowAllocationExceptionRequest) returns (NewCursorWindowAllocationExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CursorWrapperService {
@@ -2068,10 +2178,17 @@ service CursorWrapperService {
   rpc SetNotificationUri (CursorWrapperSetNotificationUriRequest) returns (SetNotificationUriResponse);
   rpc UnregisterContentObserver (UnregisterContentObserverRequest) returns (UnregisterContentObserverResponse);
   rpc UnregisterDataSetObserver (UnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataSetObservableService {
   rpc NewDataSetObservable (NewDataSetObservableRequest) returns (NewDataSetObservableResponse);
   rpc NotifyChanged (NotifyChangedRequest) returns (NotifyChangedResponse);
   rpc NotifyInvalidated (NotifyInvalidatedRequest) returns (NotifyInvalidatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CursorIndexOutOfBoundsExceptionService {
+  rpc NewCursorIndexOutOfBoundsException (NewCursorIndexOutOfBoundsExceptionRequest) returns (NewCursorIndexOutOfBoundsExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -28,6 +28,13 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BuildRequest {
 }
 
@@ -446,6 +453,7 @@ service WifiUnderlyingNetworkTemplateService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetSsids (GetSsidsRequest) returns (GetSsidsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiUnderlyingNetworkTemplateBuilderService {
@@ -453,6 +461,7 @@ service WifiUnderlyingNetworkTemplateBuilderService {
   rpc SetMetered (SetMeteredRequest) returns (SetMeteredResponse);
   rpc SetMinDownstreamBandwidthKbps (SetMinDownstreamBandwidthKbpsRequest) returns (SetMinDownstreamBandwidthKbpsResponse);
   rpc SetMinUpstreamBandwidthKbps (SetMinUpstreamBandwidthKbpsRequest) returns (SetMinUpstreamBandwidthKbpsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CellUnderlyingNetworkTemplateService {
@@ -468,6 +477,7 @@ service CellUnderlyingNetworkTemplateService {
   rpc GetRoaming (GetRoamingRequest) returns (GetRoamingResponse);
   rpc GetSimSpecificCarrierIds (GetSimSpecificCarrierIdsRequest) returns (GetSimSpecificCarrierIdsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CellUnderlyingNetworkTemplateBuilderService {
@@ -483,6 +493,7 @@ service CellUnderlyingNetworkTemplateBuilderService {
   rpc SetOpportunistic (SetOpportunisticRequest) returns (SetOpportunisticResponse);
   rpc SetRcs (SetRcsRequest) returns (SetRcsResponse);
   rpc SetRoaming (SetRoamingRequest) returns (SetRoamingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigService {
@@ -492,11 +503,13 @@ service ConfigService {
   rpc GetRestrictedUnderlyingNetworkTransports (GetRestrictedUnderlyingNetworkTransportsRequest) returns (GetRestrictedUnderlyingNetworkTransportsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigBuilderService {
   rpc AddGatewayConnectionConfig (AddGatewayConnectionConfigRequest) returns (AddGatewayConnectionConfigResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -505,11 +518,13 @@ service ManagerService {
   rpc RegisterVcnStatusCallback (RegisterVcnStatusCallbackRequest) returns (RegisterVcnStatusCallbackResponse);
   rpc SetVcnConfig (SetVcnConfigRequest) returns (SetVcnConfigResponse);
   rpc UnregisterVcnStatusCallback (UnregisterVcnStatusCallbackRequest) returns (UnregisterVcnStatusCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerVcnStatusCallbackService {
   rpc OnGatewayConnectionError (OnGatewayConnectionErrorRequest) returns (OnGatewayConnectionErrorResponse);
   rpc OnStatusChanged (OnStatusChangedRequest) returns (OnStatusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GatewayConnectionConfigService {
@@ -523,6 +538,7 @@ service GatewayConnectionConfigService {
   rpc HasGatewayOption (HasGatewayOptionRequest) returns (HasGatewayOptionResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsSafeModeEnabled (IsSafeModeEnabledRequest) returns (IsSafeModeEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GatewayConnectionConfigBuilderService {
@@ -535,6 +551,7 @@ service GatewayConnectionConfigBuilderService {
   rpc SetMinUdpPort4500NatTimeoutSeconds (SetMinUdpPort4500NatTimeoutSecondsRequest) returns (SetMinUdpPort4500NatTimeoutSecondsResponse);
   rpc SetRetryIntervalsMillis (SetRetryIntervalsMillisRequest) returns (SetRetryIntervalsMillisResponse);
   rpc SetSafeModeEnabled (SetSafeModeEnabledRequest) returns (SetSafeModeEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UnderlyingNetworkTemplateService {
@@ -545,4 +562,5 @@ service UnderlyingNetworkTemplateService {
   rpc GetMinExitDownstreamBandwidthKbps (GetMinExitDownstreamBandwidthKbpsRequest) returns (GetMinExitDownstreamBandwidthKbpsResponse);
   rpc GetMinExitUpstreamBandwidthKbps (GetMinExitUpstreamBandwidthKbpsRequest) returns (GetMinExitUpstreamBandwidthKbpsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -387,12 +387,34 @@ message SetSettingRequest {
 message SetSettingResponse {
 }
 
+message NewCallLogRequest {
+}
+
+message NewCallLogResponse {
+  int64 result = 1;
+}
+
+message CallLogToStringRequest {
+  int64 handle = 1;
+}
+
 message GetLastOutgoingCallRequest {
   int64 arg0 = 1;
 }
 
 message GetLastOutgoingCallResponse {
   string result = 1;
+}
+
+message NewSyncStateContractRequest {
+}
+
+message NewSyncStateContractResponse {
+  int64 result = 1;
+}
+
+message SyncStateContractToStringRequest {
+  int64 handle = 1;
 }
 
 message GetRequest {
@@ -844,6 +866,17 @@ message GetOrCreateThreadIdResponse {
   int64 result = 1;
 }
 
+message NewUserDictionaryRequest {
+}
+
+message NewUserDictionaryResponse {
+  int64 result = 1;
+}
+
+message UserDictionaryToStringRequest {
+  int64 handle = 1;
+}
+
 message AddWord4Request {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -922,6 +955,10 @@ message SaveRecentQueryRequest {
 }
 
 message SaveRecentQueryResponse {
+}
+
+message SearchRecentSuggestionsToStringRequest {
+  int64 handle = 1;
 }
 
 message CopyDocumentRequest {
@@ -1203,11 +1240,26 @@ message DocumentsProviderUpdateResponse {
   int32 result = 1;
 }
 
+message NewAlarmClockRequest {
+}
+
+message NewAlarmClockResponse {
+  int64 result = 1;
+}
+
+message AlarmClockToStringRequest {
+  int64 handle = 1;
+}
+
 message NewBrowserRequest {
 }
 
 message NewBrowserResponse {
   int64 result = 1;
+}
+
+message BrowserToStringRequest {
+  int64 handle = 1;
 }
 
 message SendStringRequest {
@@ -1602,27 +1654,72 @@ service PropertiesBuilderService {
   rpc SetHasSatelliteRequirement (SetHasSatelliteRequirementRequest) returns (SetHasSatelliteRequirementResponse);
   rpc SetHasSpeedSupport (SetHasSpeedSupportRequest) returns (SetHasSpeedSupportResponse);
   rpc SetPowerUsage (SetPowerUsageRequest) returns (SetPowerUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BlockedNumberContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CanCurrentUserBlockNumbers (CanCurrentUserBlockNumbersRequest) returns (CanCurrentUserBlockNumbersResponse);
   rpc IsBlocked (IsBlockedRequest) returns (IsBlockedResponse);
   rpc Unblock (UnblockRequest) returns (UnblockResponse);
 }
 
+service BlockedNumberContractBlockedNumbersService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContactsContactMethodsService {
   rpc AddPostalLocation (AddPostalLocationRequest) returns (AddPostalLocationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc DecodeImProtocol (DecodeImProtocolRequest) returns (DecodeImProtocolResponse);
   rpc EncodeCustomImProtocol (EncodeCustomImProtocolRequest) returns (EncodeCustomImProtocolResponse);
   rpc EncodePredefinedImProtocol (EncodePredefinedImProtocolRequest) returns (EncodePredefinedImProtocolResponse);
   rpc GetDisplayLabel (GetDisplayLabelRequest) returns (GetDisplayLabelResponse);
 }
 
+service ContactsContactMethodsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsExtensionsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsExtensionsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsGroupMembershipService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsGroupsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsGroupsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsIntentsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsOrganizationColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContactsOrganizationsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDisplayLabel (ContactsOrganizationsGetDisplayLabelRequest) returns (GetDisplayLabelResponse);
 }
 
 service ContactsPeopleService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AddToGroup3 (AddToGroup3Request) returns (AddToGroup3Response);
   rpc AddToGroup3_1 (AddToGroup3_1Request) returns (AddToGroup3_1Response);
   rpc AddToMyContactsGroup (AddToMyContactsGroupRequest) returns (AddToMyContactsGroupResponse);
@@ -1634,21 +1731,71 @@ service ContactsPeopleService {
   rpc SetPhotoData (SetPhotoDataRequest) returns (SetPhotoDataResponse);
 }
 
+service ContactsPeopleColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContactsPhonesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDisplayLabel3 (GetDisplayLabel3Request) returns (GetDisplayLabel3Response);
   rpc GetDisplayLabel4_1 (GetDisplayLabel4_1Request) returns (GetDisplayLabel4_1Response);
 }
 
+service ContactsPhonesColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsPhotosService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsPhotosColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContactsPresenceColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContactsSettingsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetSetting (GetSettingRequest) returns (GetSettingResponse);
   rpc SetSetting (SetSettingRequest) returns (SetSettingResponse);
 }
 
+service ContactsSettingsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallLogService {
+  rpc NewCallLog (NewCallLogRequest) returns (NewCallLogResponse);
+  rpc ToString (CallLogToStringRequest) returns (ToStringResponse);
+}
+
 service CallLogCallsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetLastOutgoingCall (GetLastOutgoingCallRequest) returns (GetLastOutgoingCallResponse);
 }
 
+service CallLogLocationsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SyncStateContractService {
+  rpc NewSyncStateContract (NewSyncStateContractRequest) returns (NewSyncStateContractResponse);
+  rpc ToString (SyncStateContractToStringRequest) returns (ToStringResponse);
+}
+
+service SyncStateContractColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SyncStateContractConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SyncStateContractHelpersService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
   rpc Insert (InsertRequest) returns (InsertResponse);
   rpc NewSetOperation (NewSetOperationRequest) returns (NewSetOperationResponse);
@@ -1686,6 +1833,7 @@ service CloudMediaProviderService {
   rpc Query5_1 (Query5_1Request) returns (Query5_1Response);
   rpc Query6_2 (Query6_2Request) returns (Query6_2Response);
   rpc Update (CloudMediaProviderUpdateRequest) returns (CloudMediaProviderUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CloudMediaProviderCloudMediaSurfaceControllerService {
@@ -1699,49 +1847,108 @@ service CloudMediaProviderCloudMediaSurfaceControllerService {
   rpc OnSurfaceChanged (OnSurfaceChangedRequest) returns (OnSurfaceChangedResponse);
   rpc OnSurfaceCreated (OnSurfaceCreatedRequest) returns (OnSurfaceCreatedResponse);
   rpc OnSurfaceDestroyed (OnSurfaceDestroyedRequest) returns (OnSurfaceDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CloudMediaProviderCloudMediaSurfaceStateChangedCallbackService {
   rpc SetPlaybackState (SetPlaybackStateRequest) returns (SetPlaybackStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TelephonyService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TelephonyBaseMmsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TelephonyCanonicalAddressesColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TelephonyCarrierIdService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetSpecificCarrierIdUriForSubscriptionId (GetSpecificCarrierIdUriForSubscriptionIdRequest) returns (GetSpecificCarrierIdUriForSubscriptionIdResponse);
   rpc GetUriForSubscriptionId (GetUriForSubscriptionIdRequest) returns (GetUriForSubscriptionIdResponse);
 }
 
+service TelephonyCarriersService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TelephonyMmsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TelephonyMmsSmsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TelephonyServiceStateTableService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetUriForSubscriptionId (GetUriForSubscriptionIdRequest) returns (GetUriForSubscriptionIdResponse);
   rpc GetUriForSubscriptionIdAndField (GetUriForSubscriptionIdAndFieldRequest) returns (GetUriForSubscriptionIdAndFieldResponse);
 }
 
 service TelephonySmsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultSmsPackage (GetDefaultSmsPackageRequest) returns (GetDefaultSmsPackageResponse);
 }
 
+service TelephonyTextBasedSmsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TelephonyThreadsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetOrCreateThreadId (GetOrCreateThreadIdRequest) returns (GetOrCreateThreadIdResponse);
 }
 
+service TelephonyThreadsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UserDictionaryService {
+  rpc NewUserDictionary (NewUserDictionaryRequest) returns (NewUserDictionaryResponse);
+  rpc ToString (UserDictionaryToStringRequest) returns (ToStringResponse);
+}
+
 service UserDictionaryWordsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AddWord4 (AddWord4Request) returns (AddWord4Response);
   rpc AddWord5_1 (AddWord5_1Request) returns (AddWord5_1Response);
 }
 
+service SimPhonebookContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SimPhonebookContractElementaryFilesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetItemUri (GetItemUriRequest) returns (GetItemUriResponse);
 }
 
 service SimPhonebookContractSimRecordsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetContentUri (GetContentUriRequest) returns (GetContentUriResponse);
   rpc GetEncodedNameLength (GetEncodedNameLengthRequest) returns (GetEncodedNameLengthResponse);
   rpc GetItemUri (SimPhonebookContractSimRecordsGetItemUriRequest) returns (GetItemUriResponse);
+}
+
+service OpenableColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchRecentSuggestionsService {
   rpc NewSearchRecentSuggestions (NewSearchRecentSuggestionsRequest) returns (NewSearchRecentSuggestionsResponse);
   rpc ClearHistory (ClearHistoryRequest) returns (ClearHistoryResponse);
   rpc SaveRecentQuery (SaveRecentQueryRequest) returns (SaveRecentQueryResponse);
+  rpc ToString (SearchRecentSuggestionsToStringRequest) returns (ToStringResponse);
+}
+
+service LiveFoldersService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentsProviderService {
@@ -1788,11 +1995,26 @@ service DocumentsProviderService {
   rpc RenameDocument (RenameDocumentRequest) returns (RenameDocumentResponse);
   rpc RevokeDocumentPermission (RevokeDocumentPermissionRequest) returns (RevokeDocumentPermissionResponse);
   rpc Update (DocumentsProviderUpdateRequest) returns (DocumentsProviderUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AlarmClockService {
+  rpc NewAlarmClock (NewAlarmClockRequest) returns (NewAlarmClockResponse);
+  rpc ToString (AlarmClockToStringRequest) returns (ToStringResponse);
 }
 
 service BrowserService {
   rpc NewBrowser (NewBrowserRequest) returns (NewBrowserResponse);
+  rpc ToString (BrowserToStringRequest) returns (ToStringResponse);
   rpc SendString (SendStringRequest) returns (SendStringResponse);
+}
+
+service CloudMediaProviderContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CloudMediaProviderContractAlbumColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CloudMediaProviderContractCapabilitiesService {
@@ -1801,6 +2023,26 @@ service CloudMediaProviderContractCapabilitiesService {
   rpc IsSearchEnabled (IsSearchEnabledRequest) returns (IsSearchEnabledResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service CloudMediaProviderContractMediaCategoryColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CloudMediaProviderContractMediaCollectionInfoService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CloudMediaProviderContractMediaColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CloudMediaProviderContractMediaSetColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CloudMediaProviderContractSearchSuggestionColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service E2eeContactKeysManagerService {
@@ -1817,6 +2059,7 @@ service E2eeContactKeysManagerService {
   rpc UpdateE2eeSelfKeyRemoteVerificationState (UpdateE2eeSelfKeyRemoteVerificationStateRequest) returns (UpdateE2eeSelfKeyRemoteVerificationStateResponse);
   rpc UpdateOrInsertE2eeContactKey (UpdateOrInsertE2eeContactKeyRequest) returns (UpdateOrInsertE2eeContactKeyResponse);
   rpc UpdateOrInsertE2eeSelfKey (UpdateOrInsertE2eeSelfKeyRequest) returns (UpdateOrInsertE2eeSelfKeyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaxKeySizeBytes (GetMaxKeySizeBytesRequest) returns (GetMaxKeySizeBytesResponse);
 }
 
@@ -1835,6 +2078,7 @@ service E2eeContactKeysManagerE2eeContactKeyService {
   rpc GetTimeUpdated (GetTimeUpdatedRequest) returns (GetTimeUpdatedResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service E2eeContactKeysManagerE2eeSelfKeyService {
@@ -1848,14 +2092,29 @@ service E2eeContactKeysManagerE2eeSelfKeyService {
   rpc GetTimeUpdated (GetTimeUpdatedRequest) returns (GetTimeUpdatedResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service VoicemailContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VoicemailContractStatusService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BuildSourceUri (BuildSourceUriRequest) returns (BuildSourceUriResponse);
 }
 
 service VoicemailContractVoicemailsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BuildSourceUri (BuildSourceUriRequest) returns (BuildSourceUriResponse);
+}
+
+service BaseColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SettingsSlicesContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FontRequestService {
@@ -1868,13 +2127,19 @@ service FontRequestService {
 }
 
 service FontsContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BuildTypeface (BuildTypefaceRequest) returns (BuildTypefaceResponse);
   rpc FetchFonts (FetchFontsRequest) returns (FetchFontsResponse);
+}
+
+service FontsContractColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FontsContractFontFamilyResultService {
   rpc GetFonts (GetFontsRequest) returns (GetFontsResponse);
   rpc GetStatusCode (GetStatusCodeRequest) returns (GetStatusCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FontsContractFontInfoService {
@@ -1884,9 +2149,11 @@ service FontsContractFontInfoService {
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc GetWeight (GetWeightRequest) returns (GetWeightResponse);
   rpc IsItalic (IsItalicRequest) returns (IsItalicResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FontsContractFontRequestCallbackService {
   rpc OnTypefaceRequestFailed (OnTypefaceRequestFailedRequest) returns (OnTypefaceRequestFailedResponse);
   rpc OnTypefaceRetrieved (OnTypefaceRetrievedRequest) returns (OnTypefaceRetrievedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

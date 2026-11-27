@@ -42,6 +42,14 @@ message MutateResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewLayerDrawableRequest {
   int64 arg0 = 1;
 }
@@ -878,6 +886,9 @@ message SetVariablePaddingRequest {
 message SetVariablePaddingResponse {
 }
 
+message ContainerDrawableContainerStateToStringRequest {
+}
+
 message NewStateListDrawableRequest {
 }
 
@@ -1012,11 +1023,7 @@ message SetTintModeResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
+message IconToStringRequest {
 }
 
 message WriteToParcelRequest {
@@ -1118,6 +1125,9 @@ message OnDrawableLoadedRequest {
 message OnDrawableLoadedResponse {
 }
 
+message IconOnDrawableLoadedListenerToStringRequest {
+}
+
 message NewShapeDrawableRequest {
 }
 
@@ -1207,6 +1217,9 @@ message ResizeRequest {
 
 message ResizeResponse {
   int64 result = 1;
+}
+
+message ShapeDrawableShaderFactoryToStringRequest {
 }
 
 message NewColorStateListDrawableRequest {
@@ -1584,6 +1597,9 @@ message UnscheduleSelfRequest {
 message UnscheduleSelfResponse {
 }
 
+message DrawableToStringRequest {
+}
+
 message CreateFromPathRequest {
   string arg0 = 1;
 }
@@ -1688,6 +1704,9 @@ message CallbackUnscheduleDrawableRequest {
   int64 arg1 = 2;
 }
 
+message CallbackToStringRequest {
+}
+
 message ConstantStateCanApplyThemeRequest {
 }
 
@@ -1716,6 +1735,9 @@ message NewDrawable2_2Request {
 
 message NewDrawable2_2Response {
   int64 result = 1;
+}
+
+message ConstantStateToStringRequest {
 }
 
 message NewAdaptiveIconDrawableRequest {
@@ -2170,6 +2192,9 @@ message SetUseLevelRequest {
 message SetUseLevelResponse {
 }
 
+message GradientDrawableOrientationToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -2196,6 +2221,9 @@ message Animatable2UnregisterAnimationCallbackRequest {
   int64 arg0 = 1;
 }
 
+message Animatable2ToStringRequest {
+}
+
 message OnAnimationEndRequest {
   int64 arg0 = 1;
 }
@@ -2208,6 +2236,9 @@ message OnAnimationStartRequest {
 }
 
 message OnAnimationStartResponse {
+}
+
+message Animatable2AnimationCallbackToStringRequest {
 }
 
 message NewBitmapDrawableRequest {
@@ -2525,6 +2556,9 @@ message WrapperSetVisibleRequest {
 message WrapperUnscheduleDrawableRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
+}
+
+message WrapperToStringRequest {
 }
 
 message NewRippleDrawableRequest {
@@ -2855,11 +2889,15 @@ message AnimatableStartRequest {
 message AnimatableStopRequest {
 }
 
+message AnimatableToStringRequest {
+}
+
 service LevelListDrawableService {
   rpc NewLevelListDrawable (NewLevelListDrawableRequest) returns (NewLevelListDrawableResponse);
   rpc AddLevel (AddLevelRequest) returns (AddLevelResponse);
   rpc Inflate (InflateRequest) returns (InflateResponse);
   rpc Mutate (MutateRequest) returns (MutateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LayerDrawableService {
@@ -2937,6 +2975,7 @@ service LayerDrawableService {
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
   rpc UnscheduleDrawable (UnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VectorDrawableService {
@@ -2962,6 +3001,7 @@ service VectorDrawableService {
   rpc SetColorFilter (SetColorFilterRequest) returns (SetColorFilterResponse);
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContainerService {
@@ -3003,6 +3043,7 @@ service ContainerService {
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
   rpc UnscheduleDrawable (UnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContainerDrawableContainerStateService {
@@ -3027,6 +3068,7 @@ service ContainerDrawableContainerStateService {
   rpc SetEnterFadeDuration (ContainerDrawableContainerStateSetEnterFadeDurationRequest) returns (SetEnterFadeDurationResponse);
   rpc SetExitFadeDuration (ContainerDrawableContainerStateSetExitFadeDurationRequest) returns (SetExitFadeDurationResponse);
   rpc SetVariablePadding (SetVariablePaddingRequest) returns (SetVariablePaddingResponse);
+  rpc ToString (ContainerDrawableContainerStateToStringRequest) returns (ToStringResponse);
 }
 
 service StateListDrawableService {
@@ -3041,6 +3083,7 @@ service StateListDrawableService {
   rpc Inflate (InflateRequest) returns (InflateResponse);
   rpc IsStateful (IsStatefulRequest) returns (IsStatefulResponse);
   rpc Mutate (MutateRequest) returns (MutateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IconService {
@@ -3055,7 +3098,7 @@ service IconService {
   rpc SetTintBlendMode (IconSetTintBlendModeRequest) returns (IconSetTintBlendModeResponse);
   rpc SetTintList (IconSetTintListRequest) returns (IconSetTintListResponse);
   rpc SetTintMode (SetTintModeRequest) returns (SetTintModeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (IconToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc CreateWithAdaptiveBitmap (CreateWithAdaptiveBitmapRequest) returns (CreateWithAdaptiveBitmapResponse);
   rpc CreateWithAdaptiveBitmapContentUri1 (CreateWithAdaptiveBitmapContentUri1Request) returns (CreateWithAdaptiveBitmapContentUri1Response);
@@ -3071,6 +3114,7 @@ service IconService {
 
 service IconOnDrawableLoadedListenerService {
   rpc OnDrawableLoaded (OnDrawableLoadedRequest) returns (OnDrawableLoadedResponse);
+  rpc ToString (IconOnDrawableLoadedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ShapeDrawableService {
@@ -3103,10 +3147,12 @@ service ShapeDrawableService {
   rpc SetShape (SetShapeRequest) returns (SetShapeResponse);
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ShapeDrawableShaderFactoryService {
   rpc Resize (ResizeRequest) returns (ResizeResponse);
+  rpc ToString (ShapeDrawableShaderFactoryToStringRequest) returns (ToStringResponse);
 }
 
 service ColorStateListDrawableService {
@@ -3133,6 +3179,7 @@ service ColorStateListDrawableService {
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
   rpc UnscheduleDrawable (UnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PictureDrawableService {
@@ -3145,6 +3192,7 @@ service PictureDrawableService {
   rpc SetAlpha (SetAlphaRequest) returns (SetAlphaResponse);
   rpc SetColorFilter (SetColorFilterRequest) returns (SetColorFilterResponse);
   rpc SetPicture (SetPictureRequest) returns (SetPictureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrawableService {
@@ -3209,6 +3257,7 @@ service DrawableService {
   rpc SetTintMode (SetTintModeRequest) returns (DrawableSetTintModeResponse);
   rpc SetVisible (DrawableSetVisibleRequest) returns (SetVisibleResponse);
   rpc UnscheduleSelf (UnscheduleSelfRequest) returns (UnscheduleSelfResponse);
+  rpc ToString (DrawableToStringRequest) returns (ToStringResponse);
   rpc CreateFromPath (CreateFromPathRequest) returns (CreateFromPathResponse);
   rpc CreateFromResourceStream4 (CreateFromResourceStream4Request) returns (CreateFromResourceStream4Response);
   rpc CreateFromResourceStream5_1 (CreateFromResourceStream5_1Request) returns (CreateFromResourceStream5_1Response);
@@ -3224,6 +3273,7 @@ service CallbackService {
   rpc InvalidateDrawable (CallbackInvalidateDrawableRequest) returns (InvalidateDrawableResponse);
   rpc ScheduleDrawable (CallbackScheduleDrawableRequest) returns (ScheduleDrawableResponse);
   rpc UnscheduleDrawable (CallbackUnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (CallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ConstantStateService {
@@ -3232,6 +3282,7 @@ service ConstantStateService {
   rpc NewDrawable0 (NewDrawable0Request) returns (NewDrawable0Response);
   rpc NewDrawable1_1 (NewDrawable1_1Request) returns (NewDrawable1_1Response);
   rpc NewDrawable2_2 (NewDrawable2_2Request) returns (NewDrawable2_2Response);
+  rpc ToString (ConstantStateToStringRequest) returns (ToStringResponse);
 }
 
 service AdaptiveIconDrawableService {
@@ -3273,6 +3324,7 @@ service AdaptiveIconDrawableService {
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
   rpc UnscheduleDrawable (UnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetExtraInsetFraction (GetExtraInsetFractionRequest) returns (GetExtraInsetFractionResponse);
 }
 
@@ -3297,6 +3349,7 @@ service ColorDrawableService {
   rpc SetColorFilter (SetColorFilterRequest) returns (SetColorFilterResponse);
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatedVectorDrawableService {
@@ -3331,6 +3384,7 @@ service AnimatedVectorDrawableService {
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
   rpc UnregisterAnimationCallback (UnregisterAnimationCallbackRequest) returns (UnregisterAnimationCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ClipDrawableService {
@@ -3339,12 +3393,14 @@ service ClipDrawableService {
   rpc Draw (DrawRequest) returns (DrawResponse);
   rpc GetOpacity (GetOpacityRequest) returns (GetOpacityResponse);
   rpc Inflate (InflateRequest) returns (InflateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PaintDrawableService {
   rpc NewPaintDrawable (NewPaintDrawableRequest) returns (NewPaintDrawableResponse);
   rpc SetCornerRadii (SetCornerRadiiRequest) returns (SetCornerRadiiResponse);
   rpc SetCornerRadius (SetCornerRadiusRequest) returns (SetCornerRadiusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GradientDrawableService {
@@ -3408,9 +3464,11 @@ service GradientDrawableService {
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
   rpc SetUseLevel (SetUseLevelRequest) returns (SetUseLevelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GradientDrawableOrientationService {
+  rpc ToString (GradientDrawableOrientationToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -3419,11 +3477,13 @@ service Animatable2Service {
   rpc ClearAnimationCallbacks (Animatable2ClearAnimationCallbacksRequest) returns (ClearAnimationCallbacksResponse);
   rpc RegisterAnimationCallback (Animatable2RegisterAnimationCallbackRequest) returns (RegisterAnimationCallbackResponse);
   rpc UnregisterAnimationCallback (Animatable2UnregisterAnimationCallbackRequest) returns (UnregisterAnimationCallbackResponse);
+  rpc ToString (Animatable2ToStringRequest) returns (ToStringResponse);
 }
 
 service Animatable2AnimationCallbackService {
   rpc OnAnimationEnd (OnAnimationEndRequest) returns (OnAnimationEndResponse);
   rpc OnAnimationStart (OnAnimationStartRequest) returns (OnAnimationStartResponse);
+  rpc ToString (Animatable2AnimationCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service BitmapDrawableService {
@@ -3470,6 +3530,7 @@ service BitmapDrawableService {
   rpc SetTileModeY (SetTileModeYRequest) returns (SetTileModeYResponse);
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransitionDrawableService {
@@ -3480,6 +3541,7 @@ service TransitionDrawableService {
   rpc ReverseTransition (ReverseTransitionRequest) returns (ReverseTransitionResponse);
   rpc SetCrossFadeEnabled (SetCrossFadeEnabledRequest) returns (SetCrossFadeEnabledResponse);
   rpc StartTransition (StartTransitionRequest) returns (StartTransitionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WrapperService {
@@ -3515,6 +3577,7 @@ service WrapperService {
   rpc SetTintList (WrapperSetTintListRequest) returns (SetTintListResponse);
   rpc SetVisible (WrapperSetVisibleRequest) returns (SetVisibleResponse);
   rpc UnscheduleDrawable (WrapperUnscheduleDrawableRequest) returns (UnscheduleDrawableResponse);
+  rpc ToString (WrapperToStringRequest) returns (ToStringResponse);
 }
 
 service RippleDrawableService {
@@ -3544,6 +3607,7 @@ service RippleDrawableService {
   rpc SetPaddingMode (SetPaddingModeRequest) returns (SetPaddingModeResponse);
   rpc SetRadius (SetRadiusRequest) returns (SetRadiusResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScaleDrawableService {
@@ -3552,6 +3616,7 @@ service ScaleDrawableService {
   rpc Draw (DrawRequest) returns (DrawResponse);
   rpc GetOpacity (GetOpacityRequest) returns (GetOpacityResponse);
   rpc Inflate (InflateRequest) returns (InflateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RotateDrawableService {
@@ -3571,6 +3636,7 @@ service RotateDrawableService {
   rpc SetPivotY (SetPivotYRequest) returns (SetPivotYResponse);
   rpc SetPivotYRelative (SetPivotYRelativeRequest) returns (SetPivotYRelativeResponse);
   rpc SetToDegrees (SetToDegreesRequest) returns (SetToDegreesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InsetDrawableService {
@@ -3583,6 +3649,7 @@ service InsetDrawableService {
   rpc GetOutline (GetOutlineRequest) returns (GetOutlineResponse);
   rpc GetPadding (GetPaddingRequest) returns (GetPaddingResponse);
   rpc Inflate (InflateRequest) returns (InflateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NinePatchDrawableService {
@@ -3617,6 +3684,7 @@ service NinePatchDrawableService {
   rpc SetTargetDensity1_2 (SetTargetDensity1_2Request) returns (SetTargetDensity1_2Response);
   rpc SetTintBlendMode (SetTintBlendModeRequest) returns (SetTintBlendModeResponse);
   rpc SetTintList (SetTintListRequest) returns (SetTintListResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimationDrawableService {
@@ -3635,6 +3703,7 @@ service AnimationDrawableService {
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
   rpc UnscheduleSelf (AnimationDrawableUnscheduleSelfRequest) returns (UnscheduleSelfResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatedStateListDrawableService {
@@ -3646,6 +3715,7 @@ service AnimatedStateListDrawableService {
   rpc JumpToCurrentState (JumpToCurrentStateRequest) returns (JumpToCurrentStateResponse);
   rpc Mutate (MutateRequest) returns (MutateResponse);
   rpc SetVisible (SetVisibleRequest) returns (SetVisibleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatedImageDrawableService {
@@ -3672,10 +3742,12 @@ service AnimatedImageDrawableService {
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
   rpc UnregisterAnimationCallback (UnregisterAnimationCallbackRequest) returns (UnregisterAnimationCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AnimatableService {
   rpc IsRunning (AnimatableIsRunningRequest) returns (IsRunningResponse);
   rpc Start (AnimatableStartRequest) returns (StartResponse);
   rpc Stop (AnimatableStopRequest) returns (StopResponse);
+  rpc ToString (AnimatableToStringRequest) returns (ToStringResponse);
 }

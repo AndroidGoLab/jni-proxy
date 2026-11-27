@@ -65,6 +65,17 @@ func (c *ThumbnailTemplateClient) IsActive(ctx context.Context, handle int64) (b
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ThumbnailTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ControlTemplateClient wraps the gRPC ControlTemplateService client.
 type ControlTemplateClient struct {
 	svc pb.ControlTemplateServiceClient
@@ -91,6 +102,15 @@ func (c *ControlTemplateClient) GetTemplateType(ctx context.Context) (int32, err
 	resp, err := c.svc.GetTemplateType(ctx, &pb.ControlTemplateGetTemplateTypeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ControlTemplateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ControlTemplateToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -132,6 +152,17 @@ func (c *StatelessTemplateClient) GetTemplateType(ctx context.Context, handle in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StatelessTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -188,6 +219,17 @@ func (c *ToggleRangeTemplateClient) IsChecked(ctx context.Context, handle int64)
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ToggleRangeTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -270,6 +312,17 @@ func (c *RangeTemplateClient) GetTemplateType(ctx context.Context, handle int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RangeTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TemperatureControlTemplateClient wraps the gRPC TemperatureControlTemplateService client.
 type TemperatureControlTemplateClient struct {
 	svc pb.TemperatureControlTemplateServiceClient
@@ -337,6 +390,17 @@ func (c *TemperatureControlTemplateClient) GetTemplateType(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TemperatureControlTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ToggleTemplateClient wraps the gRPC ToggleTemplateService client.
 type ToggleTemplateClient struct {
 	svc pb.ToggleTemplateServiceClient
@@ -378,6 +442,17 @@ func (c *ToggleTemplateClient) IsChecked(ctx context.Context, handle int64) (boo
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ToggleTemplateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -435,4 +510,15 @@ func (c *ControlButtonClient) WriteToParcel(ctx context.Context, handle int64, a
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ControlButtonClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

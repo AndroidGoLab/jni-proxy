@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ad"
@@ -124,6 +123,20 @@ func (s *TvAdServiceInfoServer) WriteToParcel(ctx context.Context, req *pb.Write
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *TvAdServiceInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TvAdServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TvAdViewServer implements pb.TvAdViewServiceServer.
@@ -513,6 +526,20 @@ func (s *TvAdViewServer) StopAdService(ctx context.Context, req *pb.StopAdServic
 	return &pb.StopAdServiceResponse{}, nil
 }
 
+func (s *TvAdViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TvAdView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TvAdManagerServer implements pb.TvAdManagerServiceServer.
 type TvAdManagerServer struct {
 	pb.UnimplementedTvAdManagerServiceServer
@@ -580,4 +607,18 @@ func (s *TvAdManagerServer) UnregisterCallback(ctx context.Context, req *pb.Unre
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCallbackResponse{}, nil
+}
+
+func (s *TvAdManagerServer) ToString(ctx context.Context, req *pb.TvAdManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewTvAdManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

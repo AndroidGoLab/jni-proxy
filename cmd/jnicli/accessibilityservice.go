@@ -603,6 +603,22 @@ var accessibilityserviceAccessibilityButtonControllerUnregisterAccessibilityButt
 	},
 }
 
+var accessibilityserviceAccessibilityButtonControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityButtonControllerServiceClient(grpcConn)
+		req := &pb.AccessibilityButtonControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackCmd = &cobra.Command{
 	Use:   "accessibility-button-controller-accessibility-button-callback",
 	Short: "AccessibilityButtonControllerAccessibilityButtonCallbackService operations",
@@ -642,6 +658,22 @@ var accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallback
 			req.Arg0 = v
 		}
 		resp, err := client.OnClicked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityButtonControllerAccessibilityButtonCallbackServiceClient(grpcConn)
+		req := &pb.AccessibilityButtonControllerAccessibilityButtonCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -804,6 +836,25 @@ var accessibilityserviceInputMethodOnUpdateSelectionCmd = &cobra.Command{
 			req.Arg5 = v
 		}
 		resp, err := client.OnUpdateSelection(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceInputMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -998,6 +1049,22 @@ var accessibilityserviceInputMethodAccessibilityInputConnectionSetSelectionCmd =
 			req.Arg1 = v
 		}
 		resp, err := client.SetSelection(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceInputMethodAccessibilityInputConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodAccessibilityInputConnectionServiceClient(grpcConn)
+		req := &pb.InputMethodAccessibilityInputConnectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1793,6 +1860,22 @@ var accessibilityserviceAccessibilityServiceTakeScreenshotOfWindowCmd = &cobra.C
 	},
 }
 
+var accessibilityserviceAccessibilityServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceAccessibilityServiceGestureResultCallbackCmd = &cobra.Command{
 	Use:   "accessibility-service-gesture-result-callback",
 	Short: "AccessibilityServiceGestureResultCallbackService operations",
@@ -1829,6 +1912,22 @@ var accessibilityserviceAccessibilityServiceGestureResultCallbackOnCompletedCmd 
 			req.Arg0 = v
 		}
 		resp, err := client.OnCompleted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceAccessibilityServiceGestureResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceGestureResultCallbackServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceGestureResultCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2082,6 +2181,22 @@ var accessibilityserviceAccessibilityServiceMagnificationControllerSetScaleCmd =
 	},
 }
 
+var accessibilityserviceAccessibilityServiceMagnificationControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceMagnificationControllerServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceMagnificationControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceAccessibilityServiceScreenshotResultCmd = &cobra.Command{
 	Use:   "accessibility-service-screenshot-result",
 	Short: "AccessibilityServiceScreenshotResultService operations",
@@ -2128,6 +2243,22 @@ var accessibilityserviceAccessibilityServiceScreenshotResultGetTimestampCmd = &c
 		client := pb.NewAccessibilityServiceScreenshotResultServiceClient(grpcConn)
 		req := &pb.GetTimestampRequest{}
 		resp, err := client.GetTimestamp(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceAccessibilityServiceScreenshotResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceScreenshotResultServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceScreenshotResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2254,6 +2385,22 @@ var accessibilityserviceAccessibilityServiceSoftKeyboardControllerSwitchToInputM
 	},
 }
 
+var accessibilityserviceAccessibilityServiceSoftKeyboardControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceSoftKeyboardControllerServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceSoftKeyboardControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceAccessibilityServiceTakeScreenshotCallbackCmd = &cobra.Command{
 	Use:   "accessibility-service-take-screenshot-callback",
 	Short: "AccessibilityServiceTakeScreenshotCallbackService operations",
@@ -2290,6 +2437,22 @@ var accessibilityserviceAccessibilityServiceTakeScreenshotCallbackOnSuccessCmd =
 			req.Arg0 = v
 		}
 		resp, err := client.OnSuccess(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceAccessibilityServiceTakeScreenshotCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessibilityServiceTakeScreenshotCallbackServiceClient(grpcConn)
+		req := &pb.AccessibilityServiceTakeScreenshotCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2337,6 +2500,22 @@ var accessibilityserviceFingerprintGestureControllerUnregisterFingerprintGesture
 	},
 }
 
+var accessibilityserviceFingerprintGestureControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFingerprintGestureControllerServiceClient(grpcConn)
+		req := &pb.FingerprintGestureControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackCmd = &cobra.Command{
 	Use:   "fingerprint-gesture-controller-fingerprint-gesture-callback",
 	Short: "FingerprintGestureControllerFingerprintGestureCallbackService operations",
@@ -2373,6 +2552,22 @@ var accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackOn
 			req.Arg0 = v
 		}
 		resp, err := client.OnGestureDetectionAvailabilityChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFingerprintGestureControllerFingerprintGestureCallbackServiceClient(grpcConn)
+		req := &pb.FingerprintGestureControllerFingerprintGestureCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2635,6 +2830,22 @@ var accessibilityserviceMagnificationConfigBuilderSetScaleCmd = &cobra.Command{
 	},
 }
 
+var accessibilityserviceMagnificationConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMagnificationConfigBuilderServiceClient(grpcConn)
+		req := &pb.MagnificationConfigBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceGestureDescriptionCmd = &cobra.Command{
 	Use:   "gesture-description",
 	Short: "GestureDescriptionService operations",
@@ -2684,6 +2895,22 @@ var accessibilityserviceGestureDescriptionGetStrokeCountCmd = &cobra.Command{
 		client := pb.NewGestureDescriptionServiceClient(grpcConn)
 		req := &pb.GetStrokeCountRequest{}
 		resp, err := client.GetStrokeCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceGestureDescriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDescriptionServiceClient(grpcConn)
+		req := &pb.GestureDescriptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2782,6 +3009,22 @@ var accessibilityserviceGestureDescriptionBuilderSetDisplayIdCmd = &cobra.Comman
 	},
 }
 
+var accessibilityserviceGestureDescriptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDescriptionBuilderServiceClient(grpcConn)
+		req := &pb.GestureDescriptionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceGestureDescriptionStrokeDescriptionCmd = &cobra.Command{
 	Use:   "gesture-description-stroke-description",
 	Short: "GestureDescriptionStrokeDescriptionService operations",
@@ -2872,6 +3115,22 @@ var accessibilityserviceGestureDescriptionStrokeDescriptionWillContinueCmd = &co
 		client := pb.NewGestureDescriptionStrokeDescriptionServiceClient(grpcConn)
 		req := &pb.WillContinueRequest{}
 		resp, err := client.WillContinue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceGestureDescriptionStrokeDescriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDescriptionStrokeDescriptionServiceClient(grpcConn)
+		req := &pb.GestureDescriptionStrokeDescriptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3201,6 +3460,22 @@ var accessibilityserviceBrailleDisplayControllerWriteCmd = &cobra.Command{
 	},
 }
 
+var accessibilityserviceBrailleDisplayControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrailleDisplayControllerServiceClient(grpcConn)
+		req := &pb.BrailleDisplayControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd = &cobra.Command{
 	Use:   "braille-display-controller-braille-display-callback",
 	Short: "BrailleDisplayControllerBrailleDisplayCallbackService operations",
@@ -3272,6 +3547,22 @@ var accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnInputCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnInput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrailleDisplayControllerBrailleDisplayCallbackServiceClient(grpcConn)
+		req := &pb.BrailleDisplayControllerBrailleDisplayCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3472,6 +3763,22 @@ var accessibilityserviceTouchInteractionControllerUnregisterCallbackCmd = &cobra
 	},
 }
 
+var accessibilityserviceTouchInteractionControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTouchInteractionControllerServiceClient(grpcConn)
+		req := &pb.TouchInteractionControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityserviceTouchInteractionControllerStateToStringCmd = &cobra.Command{
 	Use:   "state-to-string",
 	Short: "StateToString RPC",
@@ -3527,6 +3834,22 @@ var accessibilityserviceTouchInteractionControllerCallbackOnStateChangedCmd = &c
 			req.Arg0 = v
 		}
 		resp, err := client.OnStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityserviceTouchInteractionControllerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTouchInteractionControllerCallbackServiceClient(grpcConn)
+		req := &pb.TouchInteractionControllerCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3604,12 +3927,14 @@ func init() {
 	accessibilityserviceAccessibilityButtonControllerCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerRegisterAccessibilityButtonCallbackCmd)
 	accessibilityserviceAccessibilityButtonControllerUnregisterAccessibilityButtonCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityButtonControllerCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerUnregisterAccessibilityButtonCallbackCmd)
+	accessibilityserviceAccessibilityButtonControllerCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerCmd)
 	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackOnAvailabilityChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackOnAvailabilityChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackOnAvailabilityChangedCmd)
 	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackOnClickedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackOnClickedCmd)
+	accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityButtonControllerAccessibilityButtonCallbackCmd)
 	accessibilityserviceInputMethodNewInputMethodCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceInputMethodCmd.AddCommand(accessibilityserviceInputMethodNewInputMethodCmd)
@@ -3633,6 +3958,8 @@ func init() {
 	accessibilityserviceInputMethodOnUpdateSelectionCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	accessibilityserviceInputMethodOnUpdateSelectionCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	accessibilityserviceInputMethodCmd.AddCommand(accessibilityserviceInputMethodOnUpdateSelectionCmd)
+	accessibilityserviceInputMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accessibilityserviceInputMethodCmd.AddCommand(accessibilityserviceInputMethodToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceInputMethodCmd)
 	accessibilityserviceInputMethodAccessibilityInputConnectionClearMetaKeyStatesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceInputMethodAccessibilityInputConnectionCmd.AddCommand(accessibilityserviceInputMethodAccessibilityInputConnectionClearMetaKeyStatesCmd)
@@ -3658,6 +3985,7 @@ func init() {
 	accessibilityserviceInputMethodAccessibilityInputConnectionSetSelectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceInputMethodAccessibilityInputConnectionSetSelectionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accessibilityserviceInputMethodAccessibilityInputConnectionCmd.AddCommand(accessibilityserviceInputMethodAccessibilityInputConnectionSetSelectionCmd)
+	accessibilityserviceInputMethodAccessibilityInputConnectionCmd.AddCommand(accessibilityserviceInputMethodAccessibilityInputConnectionToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceInputMethodAccessibilityInputConnectionCmd)
 	accessibilityserviceAccessibilityServiceAttachAccessibilityOverlayToDisplayCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceAccessibilityServiceAttachAccessibilityOverlayToDisplayCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3738,11 +4066,13 @@ func init() {
 	accessibilityserviceAccessibilityServiceTakeScreenshotOfWindowCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	accessibilityserviceAccessibilityServiceTakeScreenshotOfWindowCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	accessibilityserviceAccessibilityServiceCmd.AddCommand(accessibilityserviceAccessibilityServiceTakeScreenshotOfWindowCmd)
+	accessibilityserviceAccessibilityServiceCmd.AddCommand(accessibilityserviceAccessibilityServiceToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceCmd)
 	accessibilityserviceAccessibilityServiceGestureResultCallbackOnCancelledCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityServiceGestureResultCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceGestureResultCallbackOnCancelledCmd)
 	accessibilityserviceAccessibilityServiceGestureResultCallbackOnCompletedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityServiceGestureResultCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceGestureResultCallbackOnCompletedCmd)
+	accessibilityserviceAccessibilityServiceGestureResultCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceGestureResultCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceGestureResultCallbackCmd)
 	accessibilityserviceAccessibilityServiceMagnificationControllerAddListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityServiceMagnificationControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceMagnificationControllerAddListenerCmd)
@@ -3768,10 +4098,12 @@ func init() {
 	accessibilityserviceAccessibilityServiceMagnificationControllerSetScaleCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	accessibilityserviceAccessibilityServiceMagnificationControllerSetScaleCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	accessibilityserviceAccessibilityServiceMagnificationControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceMagnificationControllerSetScaleCmd)
+	accessibilityserviceAccessibilityServiceMagnificationControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceMagnificationControllerToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceMagnificationControllerCmd)
 	accessibilityserviceAccessibilityServiceScreenshotResultCmd.AddCommand(accessibilityserviceAccessibilityServiceScreenshotResultGetColorSpaceCmd)
 	accessibilityserviceAccessibilityServiceScreenshotResultCmd.AddCommand(accessibilityserviceAccessibilityServiceScreenshotResultGetHardwareBufferCmd)
 	accessibilityserviceAccessibilityServiceScreenshotResultCmd.AddCommand(accessibilityserviceAccessibilityServiceScreenshotResultGetTimestampCmd)
+	accessibilityserviceAccessibilityServiceScreenshotResultCmd.AddCommand(accessibilityserviceAccessibilityServiceScreenshotResultToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceScreenshotResultCmd)
 	accessibilityserviceAccessibilityServiceSoftKeyboardControllerAddOnShowModeChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityServiceSoftKeyboardControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceSoftKeyboardControllerAddOnShowModeChangedListenerCmd)
@@ -3785,20 +4117,24 @@ func init() {
 	accessibilityserviceAccessibilityServiceSoftKeyboardControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceSoftKeyboardControllerSetShowModeCmd)
 	accessibilityserviceAccessibilityServiceSoftKeyboardControllerSwitchToInputMethodCmd.Flags().String("arg0", "", "arg0 (string)")
 	accessibilityserviceAccessibilityServiceSoftKeyboardControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceSoftKeyboardControllerSwitchToInputMethodCmd)
+	accessibilityserviceAccessibilityServiceSoftKeyboardControllerCmd.AddCommand(accessibilityserviceAccessibilityServiceSoftKeyboardControllerToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceSoftKeyboardControllerCmd)
 	accessibilityserviceAccessibilityServiceTakeScreenshotCallbackOnFailureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceAccessibilityServiceTakeScreenshotCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceTakeScreenshotCallbackOnFailureCmd)
 	accessibilityserviceAccessibilityServiceTakeScreenshotCallbackOnSuccessCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceAccessibilityServiceTakeScreenshotCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceTakeScreenshotCallbackOnSuccessCmd)
+	accessibilityserviceAccessibilityServiceTakeScreenshotCallbackCmd.AddCommand(accessibilityserviceAccessibilityServiceTakeScreenshotCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceAccessibilityServiceTakeScreenshotCallbackCmd)
 	accessibilityserviceFingerprintGestureControllerCmd.AddCommand(accessibilityserviceFingerprintGestureControllerIsGestureDetectionAvailableCmd)
 	accessibilityserviceFingerprintGestureControllerUnregisterFingerprintGestureCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceFingerprintGestureControllerCmd.AddCommand(accessibilityserviceFingerprintGestureControllerUnregisterFingerprintGestureCallbackCmd)
+	accessibilityserviceFingerprintGestureControllerCmd.AddCommand(accessibilityserviceFingerprintGestureControllerToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceFingerprintGestureControllerCmd)
 	accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackOnGestureDetectedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackCmd.AddCommand(accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackOnGestureDetectedCmd)
 	accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackOnGestureDetectionAvailabilityChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackCmd.AddCommand(accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackOnGestureDetectionAvailabilityChangedCmd)
+	accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackCmd.AddCommand(accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceFingerprintGestureControllerFingerprintGestureCallbackCmd)
 	accessibilityserviceMagnificationConfigCmd.AddCommand(accessibilityserviceMagnificationConfigDescribeContentsCmd)
 	accessibilityserviceMagnificationConfigCmd.AddCommand(accessibilityserviceMagnificationConfigGetCenterXCmd)
@@ -3822,11 +4158,13 @@ func init() {
 	accessibilityserviceMagnificationConfigBuilderCmd.AddCommand(accessibilityserviceMagnificationConfigBuilderSetModeCmd)
 	accessibilityserviceMagnificationConfigBuilderSetScaleCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	accessibilityserviceMagnificationConfigBuilderCmd.AddCommand(accessibilityserviceMagnificationConfigBuilderSetScaleCmd)
+	accessibilityserviceMagnificationConfigBuilderCmd.AddCommand(accessibilityserviceMagnificationConfigBuilderToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceMagnificationConfigBuilderCmd)
 	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionGetDisplayIdCmd)
 	accessibilityserviceGestureDescriptionGetStrokeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionGetStrokeCmd)
 	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionGetStrokeCountCmd)
+	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionToStringCmd)
 	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionGetMaxGestureDurationCmd)
 	accessibilityserviceGestureDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionGetMaxStrokeCountCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceGestureDescriptionCmd)
@@ -3835,6 +4173,7 @@ func init() {
 	accessibilityserviceGestureDescriptionBuilderCmd.AddCommand(accessibilityserviceGestureDescriptionBuilderBuildCmd)
 	accessibilityserviceGestureDescriptionBuilderSetDisplayIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceGestureDescriptionBuilderCmd.AddCommand(accessibilityserviceGestureDescriptionBuilderSetDisplayIdCmd)
+	accessibilityserviceGestureDescriptionBuilderCmd.AddCommand(accessibilityserviceGestureDescriptionBuilderToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceGestureDescriptionBuilderCmd)
 	accessibilityserviceGestureDescriptionStrokeDescriptionContinueStrokeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceGestureDescriptionStrokeDescriptionContinueStrokeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3845,6 +4184,7 @@ func init() {
 	accessibilityserviceGestureDescriptionStrokeDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionStrokeDescriptionGetPathCmd)
 	accessibilityserviceGestureDescriptionStrokeDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionStrokeDescriptionGetStartTimeCmd)
 	accessibilityserviceGestureDescriptionStrokeDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionStrokeDescriptionWillContinueCmd)
+	accessibilityserviceGestureDescriptionStrokeDescriptionCmd.AddCommand(accessibilityserviceGestureDescriptionStrokeDescriptionToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceGestureDescriptionStrokeDescriptionCmd)
 	accessibilityserviceAccessibilityGestureEventNewAccessibilityGestureEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceAccessibilityGestureEventNewAccessibilityGestureEventCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -3886,6 +4226,7 @@ func init() {
 	accessibilityserviceBrailleDisplayControllerCmd.AddCommand(accessibilityserviceBrailleDisplayControllerIsConnectedCmd)
 	accessibilityserviceBrailleDisplayControllerWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceBrailleDisplayControllerCmd.AddCommand(accessibilityserviceBrailleDisplayControllerWriteCmd)
+	accessibilityserviceBrailleDisplayControllerCmd.AddCommand(accessibilityserviceBrailleDisplayControllerToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceBrailleDisplayControllerCmd)
 	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnConnectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd.AddCommand(accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnConnectedCmd)
@@ -3894,6 +4235,7 @@ func init() {
 	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd.AddCommand(accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnDisconnectedCmd)
 	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd.AddCommand(accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackOnInputCmd)
+	accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd.AddCommand(accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceBrailleDisplayControllerBrailleDisplayCallbackCmd)
 	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerGetDisplayIdCmd)
 	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerGetMaxPointerCountCmd)
@@ -3910,6 +4252,7 @@ func init() {
 	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerUnregisterAllCallbacksCmd)
 	accessibilityserviceTouchInteractionControllerUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerUnregisterCallbackCmd)
+	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerToStringCmd)
 	accessibilityserviceTouchInteractionControllerStateToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceTouchInteractionControllerCmd.AddCommand(accessibilityserviceTouchInteractionControllerStateToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceTouchInteractionControllerCmd)
@@ -3917,6 +4260,7 @@ func init() {
 	accessibilityserviceTouchInteractionControllerCallbackCmd.AddCommand(accessibilityserviceTouchInteractionControllerCallbackOnMotionEventCmd)
 	accessibilityserviceTouchInteractionControllerCallbackOnStateChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityserviceTouchInteractionControllerCallbackCmd.AddCommand(accessibilityserviceTouchInteractionControllerCallbackOnStateChangedCmd)
+	accessibilityserviceTouchInteractionControllerCallbackCmd.AddCommand(accessibilityserviceTouchInteractionControllerCallbackToStringCmd)
 	accessibilityserviceCmd.AddCommand(accessibilityserviceTouchInteractionControllerCallbackCmd)
 	rootCmd.AddCommand(accessibilityserviceCmd)
 }

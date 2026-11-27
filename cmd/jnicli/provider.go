@@ -442,9 +442,41 @@ var providerPropertiesBuilderSetPowerUsageCmd = &cobra.Command{
 	},
 }
 
+var providerPropertiesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertiesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerBlockedNumberContractCmd = &cobra.Command{
 	Use:   "blocked-number-contract",
 	Short: "BlockedNumberContractService operations",
+}
+
+var providerBlockedNumberContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlockedNumberContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerBlockedNumberContractCanCurrentUserBlockNumbersCmd = &cobra.Command{
@@ -510,6 +542,48 @@ var providerBlockedNumberContractUnblockCmd = &cobra.Command{
 	},
 }
 
+var providerBlockedNumberContractBlockedNumbersCmd = &cobra.Command{
+	Use:   "blocked-number-contract-blocked-numbers",
+	Short: "BlockedNumberContractBlockedNumbersService operations",
+}
+
+var providerBlockedNumberContractBlockedNumbersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlockedNumberContractBlockedNumbersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsCmd = &cobra.Command{
+	Use:   "contacts",
+	Short: "ContactsService operations",
+}
+
+var providerContactsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerContactsContactMethodsCmd = &cobra.Command{
 	Use:   "contacts-contact-methods",
 	Short: "ContactsContactMethodsService operations",
@@ -536,6 +610,22 @@ var providerContactsContactMethodsAddPostalLocationCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.AddPostalLocation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsContactMethodsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsContactMethodsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -628,9 +718,193 @@ var providerContactsContactMethodsGetDisplayLabelCmd = &cobra.Command{
 	},
 }
 
+var providerContactsContactMethodsColumnsCmd = &cobra.Command{
+	Use:   "contacts-contact-methods-columns",
+	Short: "ContactsContactMethodsColumnsService operations",
+}
+
+var providerContactsContactMethodsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsContactMethodsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsExtensionsCmd = &cobra.Command{
+	Use:   "contacts-extensions",
+	Short: "ContactsExtensionsService operations",
+}
+
+var providerContactsExtensionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsExtensionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsExtensionsColumnsCmd = &cobra.Command{
+	Use:   "contacts-extensions-columns",
+	Short: "ContactsExtensionsColumnsService operations",
+}
+
+var providerContactsExtensionsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsExtensionsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsGroupMembershipCmd = &cobra.Command{
+	Use:   "contacts-group-membership",
+	Short: "ContactsGroupMembershipService operations",
+}
+
+var providerContactsGroupMembershipToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsGroupMembershipServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsGroupsCmd = &cobra.Command{
+	Use:   "contacts-groups",
+	Short: "ContactsGroupsService operations",
+}
+
+var providerContactsGroupsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsGroupsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsGroupsColumnsCmd = &cobra.Command{
+	Use:   "contacts-groups-columns",
+	Short: "ContactsGroupsColumnsService operations",
+}
+
+var providerContactsGroupsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsGroupsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsIntentsCmd = &cobra.Command{
+	Use:   "contacts-intents",
+	Short: "ContactsIntentsService operations",
+}
+
+var providerContactsIntentsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsIntentsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsOrganizationColumnsCmd = &cobra.Command{
+	Use:   "contacts-organization-columns",
+	Short: "ContactsOrganizationColumnsService operations",
+}
+
+var providerContactsOrganizationColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsOrganizationColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerContactsOrganizationsCmd = &cobra.Command{
 	Use:   "contacts-organizations",
 	Short: "ContactsOrganizationsService operations",
+}
+
+var providerContactsOrganizationsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsOrganizationsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerContactsOrganizationsGetDisplayLabelCmd = &cobra.Command{
@@ -661,6 +935,22 @@ var providerContactsOrganizationsGetDisplayLabelCmd = &cobra.Command{
 var providerContactsPeopleCmd = &cobra.Command{
 	Use:   "contacts-people",
 	Short: "ContactsPeopleService operations",
+}
+
+var providerContactsPeopleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPeopleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerContactsPeopleAddToGroup3Cmd = &cobra.Command{
@@ -876,9 +1166,46 @@ var providerContactsPeopleSetPhotoDataCmd = &cobra.Command{
 	},
 }
 
+var providerContactsPeopleColumnsCmd = &cobra.Command{
+	Use:   "contacts-people-columns",
+	Short: "ContactsPeopleColumnsService operations",
+}
+
+var providerContactsPeopleColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPeopleColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerContactsPhonesCmd = &cobra.Command{
 	Use:   "contacts-phones",
 	Short: "ContactsPhonesService operations",
+}
+
+var providerContactsPhonesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPhonesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerContactsPhonesGetDisplayLabel3Cmd = &cobra.Command{
@@ -934,9 +1261,109 @@ var providerContactsPhonesGetDisplayLabel4_1Cmd = &cobra.Command{
 	},
 }
 
+var providerContactsPhonesColumnsCmd = &cobra.Command{
+	Use:   "contacts-phones-columns",
+	Short: "ContactsPhonesColumnsService operations",
+}
+
+var providerContactsPhonesColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPhonesColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsPhotosCmd = &cobra.Command{
+	Use:   "contacts-photos",
+	Short: "ContactsPhotosService operations",
+}
+
+var providerContactsPhotosToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPhotosServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsPhotosColumnsCmd = &cobra.Command{
+	Use:   "contacts-photos-columns",
+	Short: "ContactsPhotosColumnsService operations",
+}
+
+var providerContactsPhotosColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPhotosColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerContactsPresenceColumnsCmd = &cobra.Command{
+	Use:   "contacts-presence-columns",
+	Short: "ContactsPresenceColumnsService operations",
+}
+
+var providerContactsPresenceColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsPresenceColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerContactsSettingsCmd = &cobra.Command{
 	Use:   "contacts-settings",
 	Short: "ContactsSettingsService operations",
+}
+
+var providerContactsSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerContactsSettingsGetSettingCmd = &cobra.Command{
@@ -992,9 +1419,86 @@ var providerContactsSettingsSetSettingCmd = &cobra.Command{
 	},
 }
 
+var providerContactsSettingsColumnsCmd = &cobra.Command{
+	Use:   "contacts-settings-columns",
+	Short: "ContactsSettingsColumnsService operations",
+}
+
+var providerContactsSettingsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContactsSettingsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCallLogCmd = &cobra.Command{
+	Use:   "call-log",
+	Short: "CallLogService operations",
+}
+
+var providerCallLogNewCallLogCmd = &cobra.Command{
+	Use:   "new-call-log",
+	Short: "NewCallLog RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallLogServiceClient(grpcConn)
+		req := &pb.NewCallLogRequest{}
+		resp, err := client.NewCallLog(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCallLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallLogServiceClient(grpcConn)
+		req := &pb.CallLogToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerCallLogCallsCmd = &cobra.Command{
 	Use:   "call-log-calls",
 	Short: "CallLogCallsService operations",
+}
+
+var providerCallLogCallsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallLogCallsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerCallLogCallsGetLastOutgoingCallCmd = &cobra.Command{
@@ -1016,9 +1520,128 @@ var providerCallLogCallsGetLastOutgoingCallCmd = &cobra.Command{
 	},
 }
 
+var providerCallLogLocationsCmd = &cobra.Command{
+	Use:   "call-log-locations",
+	Short: "CallLogLocationsService operations",
+}
+
+var providerCallLogLocationsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallLogLocationsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSyncStateContractCmd = &cobra.Command{
+	Use:   "sync-state-contract",
+	Short: "SyncStateContractService operations",
+}
+
+var providerSyncStateContractNewSyncStateContractCmd = &cobra.Command{
+	Use:   "new-sync-state-contract",
+	Short: "NewSyncStateContract RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStateContractServiceClient(grpcConn)
+		req := &pb.NewSyncStateContractRequest{}
+		resp, err := client.NewSyncStateContract(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSyncStateContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStateContractServiceClient(grpcConn)
+		req := &pb.SyncStateContractToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSyncStateContractColumnsCmd = &cobra.Command{
+	Use:   "sync-state-contract-columns",
+	Short: "SyncStateContractColumnsService operations",
+}
+
+var providerSyncStateContractColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStateContractColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSyncStateContractConstantsCmd = &cobra.Command{
+	Use:   "sync-state-contract-constants",
+	Short: "SyncStateContractConstantsService operations",
+}
+
+var providerSyncStateContractConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStateContractConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerSyncStateContractHelpersCmd = &cobra.Command{
 	Use:   "sync-state-contract-helpers",
 	Short: "SyncStateContractHelpersService operations",
+}
+
+var providerSyncStateContractHelpersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStateContractHelpersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerSyncStateContractHelpersGetCmd = &cobra.Command{
@@ -1852,6 +2475,22 @@ var providerCloudMediaProviderUpdateCmd = &cobra.Command{
 	},
 }
 
+var providerCloudMediaProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerCloudMediaProviderCloudMediaSurfaceControllerCmd = &cobra.Command{
 	Use:   "cloud-media-provider-cloud-media-surface-controller",
 	Short: "CloudMediaProviderCloudMediaSurfaceControllerService operations",
@@ -2056,6 +2695,22 @@ var providerCloudMediaProviderCloudMediaSurfaceControllerOnSurfaceDestroyedCmd =
 	},
 }
 
+var providerCloudMediaProviderCloudMediaSurfaceControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderCloudMediaSurfaceControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackCmd = &cobra.Command{
 	Use:   "cloud-media-provider-cloud-media-surface-state-changed-callback",
 	Short: "CloudMediaProviderCloudMediaSurfaceStateChangedCallbackService operations",
@@ -2086,9 +2741,104 @@ var providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackSetPlaybackSt
 	},
 }
 
+var providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderCloudMediaSurfaceStateChangedCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerTelephonyCmd = &cobra.Command{
+	Use:   "telephony",
+	Short: "TelephonyService operations",
+}
+
+var providerTelephonyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerTelephonyBaseMmsColumnsCmd = &cobra.Command{
+	Use:   "telephony-base-mms-columns",
+	Short: "TelephonyBaseMmsColumnsService operations",
+}
+
+var providerTelephonyBaseMmsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyBaseMmsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerTelephonyCanonicalAddressesColumnsCmd = &cobra.Command{
+	Use:   "telephony-canonical-addresses-columns",
+	Short: "TelephonyCanonicalAddressesColumnsService operations",
+}
+
+var providerTelephonyCanonicalAddressesColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyCanonicalAddressesColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerTelephonyCarrierIdCmd = &cobra.Command{
 	Use:   "telephony-carrier-id",
 	Short: "TelephonyCarrierIdService operations",
+}
+
+var providerTelephonyCarrierIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyCarrierIdServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerTelephonyCarrierIdGetSpecificCarrierIdUriForSubscriptionIdCmd = &cobra.Command{
@@ -2129,9 +2879,88 @@ var providerTelephonyCarrierIdGetUriForSubscriptionIdCmd = &cobra.Command{
 	},
 }
 
+var providerTelephonyCarriersCmd = &cobra.Command{
+	Use:   "telephony-carriers",
+	Short: "TelephonyCarriersService operations",
+}
+
+var providerTelephonyCarriersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyCarriersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerTelephonyMmsCmd = &cobra.Command{
+	Use:   "telephony-mms",
+	Short: "TelephonyMmsService operations",
+}
+
+var providerTelephonyMmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyMmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerTelephonyMmsSmsCmd = &cobra.Command{
+	Use:   "telephony-mms-sms",
+	Short: "TelephonyMmsSmsService operations",
+}
+
+var providerTelephonyMmsSmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyMmsSmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerTelephonyServiceStateTableCmd = &cobra.Command{
 	Use:   "telephony-service-state-table",
 	Short: "TelephonyServiceStateTableService operations",
+}
+
+var providerTelephonyServiceStateTableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyServiceStateTableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerTelephonyServiceStateTableGetUriForSubscriptionIdCmd = &cobra.Command{
@@ -2180,6 +3009,22 @@ var providerTelephonySmsCmd = &cobra.Command{
 	Short: "TelephonySmsService operations",
 }
 
+var providerTelephonySmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonySmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerTelephonySmsGetDefaultSmsPackageCmd = &cobra.Command{
 	Use:   "get-default-sms-package",
 	Short: "GetDefaultSmsPackage RPC",
@@ -2199,9 +3044,46 @@ var providerTelephonySmsGetDefaultSmsPackageCmd = &cobra.Command{
 	},
 }
 
+var providerTelephonyTextBasedSmsColumnsCmd = &cobra.Command{
+	Use:   "telephony-text-based-sms-columns",
+	Short: "TelephonyTextBasedSmsColumnsService operations",
+}
+
+var providerTelephonyTextBasedSmsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyTextBasedSmsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerTelephonyThreadsCmd = &cobra.Command{
 	Use:   "telephony-threads",
 	Short: "TelephonyThreadsService operations",
+}
+
+var providerTelephonyThreadsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyThreadsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerTelephonyThreadsGetOrCreateThreadIdCmd = &cobra.Command{
@@ -2226,9 +3108,86 @@ var providerTelephonyThreadsGetOrCreateThreadIdCmd = &cobra.Command{
 	},
 }
 
+var providerTelephonyThreadsColumnsCmd = &cobra.Command{
+	Use:   "telephony-threads-columns",
+	Short: "TelephonyThreadsColumnsService operations",
+}
+
+var providerTelephonyThreadsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyThreadsColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerUserDictionaryCmd = &cobra.Command{
+	Use:   "user-dictionary",
+	Short: "UserDictionaryService operations",
+}
+
+var providerUserDictionaryNewUserDictionaryCmd = &cobra.Command{
+	Use:   "new-user-dictionary",
+	Short: "NewUserDictionary RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserDictionaryServiceClient(grpcConn)
+		req := &pb.NewUserDictionaryRequest{}
+		resp, err := client.NewUserDictionary(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerUserDictionaryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserDictionaryServiceClient(grpcConn)
+		req := &pb.UserDictionaryToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerUserDictionaryWordsCmd = &cobra.Command{
 	Use:   "user-dictionary-words",
 	Short: "UserDictionaryWordsService operations",
+}
+
+var providerUserDictionaryWordsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserDictionaryWordsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerUserDictionaryWordsAddWord4Cmd = &cobra.Command{
@@ -2290,9 +3249,46 @@ var providerUserDictionaryWordsAddWord5_1Cmd = &cobra.Command{
 	},
 }
 
+var providerSimPhonebookContractCmd = &cobra.Command{
+	Use:   "sim-phonebook-contract",
+	Short: "SimPhonebookContractService operations",
+}
+
+var providerSimPhonebookContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSimPhonebookContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerSimPhonebookContractElementaryFilesCmd = &cobra.Command{
 	Use:   "sim-phonebook-contract-elementary-files",
 	Short: "SimPhonebookContractElementaryFilesService operations",
+}
+
+var providerSimPhonebookContractElementaryFilesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSimPhonebookContractElementaryFilesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerSimPhonebookContractElementaryFilesGetItemUriCmd = &cobra.Command{
@@ -2320,6 +3316,22 @@ var providerSimPhonebookContractElementaryFilesGetItemUriCmd = &cobra.Command{
 var providerSimPhonebookContractSimRecordsCmd = &cobra.Command{
 	Use:   "sim-phonebook-contract-sim-records",
 	Short: "SimPhonebookContractSimRecordsService operations",
+}
+
+var providerSimPhonebookContractSimRecordsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSimPhonebookContractSimRecordsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerSimPhonebookContractSimRecordsGetContentUriCmd = &cobra.Command{
@@ -2384,6 +3396,27 @@ var providerSimPhonebookContractSimRecordsGetItemUriCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.GetItemUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerOpenableColumnsCmd = &cobra.Command{
+	Use:   "openable-columns",
+	Short: "OpenableColumnsService operations",
+}
+
+var providerOpenableColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpenableColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2458,6 +3491,46 @@ var providerSearchRecentSuggestionsSaveRecentQueryCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SaveRecentQuery(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSearchRecentSuggestionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchRecentSuggestionsServiceClient(grpcConn)
+		req := &pb.SearchRecentSuggestionsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerLiveFoldersCmd = &cobra.Command{
+	Use:   "live-folders",
+	Short: "LiveFoldersService operations",
+}
+
+var providerLiveFoldersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLiveFoldersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3479,6 +4552,62 @@ var providerDocumentsProviderUpdateCmd = &cobra.Command{
 	},
 }
 
+var providerDocumentsProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentsProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerAlarmClockCmd = &cobra.Command{
+	Use:   "alarm-clock",
+	Short: "AlarmClockService operations",
+}
+
+var providerAlarmClockNewAlarmClockCmd = &cobra.Command{
+	Use:   "new-alarm-clock",
+	Short: "NewAlarmClock RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlarmClockServiceClient(grpcConn)
+		req := &pb.NewAlarmClockRequest{}
+		resp, err := client.NewAlarmClock(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerAlarmClockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlarmClockServiceClient(grpcConn)
+		req := &pb.AlarmClockToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerBrowserCmd = &cobra.Command{
 	Use:   "browser",
 	Short: "BrowserService operations",
@@ -3493,6 +4622,25 @@ var providerBrowserNewBrowserCmd = &cobra.Command{
 		client := pb.NewBrowserServiceClient(grpcConn)
 		req := &pb.NewBrowserRequest{}
 		resp, err := client.NewBrowser(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerBrowserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrowserServiceClient(grpcConn)
+		req := &pb.BrowserToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3518,6 +4666,48 @@ var providerBrowserSendStringCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SendString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract",
+	Short: "CloudMediaProviderContractService operations",
+}
+
+var providerCloudMediaProviderContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractAlbumColumnsCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-album-columns",
+	Short: "CloudMediaProviderContractAlbumColumnsService operations",
+}
+
+var providerCloudMediaProviderContractAlbumColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractAlbumColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3609,6 +4799,111 @@ var providerCloudMediaProviderContractCapabilitiesWriteToParcelCmd = &cobra.Comm
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractMediaCategoryColumnsCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-media-category-columns",
+	Short: "CloudMediaProviderContractMediaCategoryColumnsService operations",
+}
+
+var providerCloudMediaProviderContractMediaCategoryColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractMediaCategoryColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractMediaCollectionInfoCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-media-collection-info",
+	Short: "CloudMediaProviderContractMediaCollectionInfoService operations",
+}
+
+var providerCloudMediaProviderContractMediaCollectionInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractMediaCollectionInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractMediaColumnsCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-media-columns",
+	Short: "CloudMediaProviderContractMediaColumnsService operations",
+}
+
+var providerCloudMediaProviderContractMediaColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractMediaColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractMediaSetColumnsCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-media-set-columns",
+	Short: "CloudMediaProviderContractMediaSetColumnsService operations",
+}
+
+var providerCloudMediaProviderContractMediaSetColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractMediaSetColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerCloudMediaProviderContractSearchSuggestionColumnsCmd = &cobra.Command{
+	Use:   "cloud-media-provider-contract-search-suggestion-columns",
+	Short: "CloudMediaProviderContractSearchSuggestionColumnsService operations",
+}
+
+var providerCloudMediaProviderContractSearchSuggestionColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloudMediaProviderContractSearchSuggestionColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3919,6 +5214,22 @@ var providerE2eeContactKeysManagerUpdateOrInsertE2eeSelfKeyCmd = &cobra.Command{
 	},
 }
 
+var providerE2eeContactKeysManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewE2EeContactKeysManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerE2eeContactKeysManagerGetMaxKeySizeBytesCmd = &cobra.Command{
 	Use:   "get-max-key-size-bytes",
 	Short: "GetMaxKeySizeBytes RPC",
@@ -4173,6 +5484,22 @@ var providerE2eeContactKeysManagerE2eeContactKeyWriteToParcelCmd = &cobra.Comman
 	},
 }
 
+var providerE2eeContactKeysManagerE2eeContactKeyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewE2EeContactKeysManagerE2EeContactKeyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerE2eeContactKeysManagerE2eeSelfKeyCmd = &cobra.Command{
 	Use:   "e2ee-contact-keys-manager-e2ee-self-key",
 	Short: "E2eeContactKeysManagerE2eeSelfKeyService operations",
@@ -4347,9 +5674,62 @@ var providerE2eeContactKeysManagerE2eeSelfKeyWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var providerE2eeContactKeysManagerE2eeSelfKeyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewE2EeContactKeysManagerE2EeSelfKeyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerVoicemailContractCmd = &cobra.Command{
+	Use:   "voicemail-contract",
+	Short: "VoicemailContractService operations",
+}
+
+var providerVoicemailContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoicemailContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerVoicemailContractStatusCmd = &cobra.Command{
 	Use:   "voicemail-contract-status",
 	Short: "VoicemailContractStatusService operations",
+}
+
+var providerVoicemailContractStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoicemailContractStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var providerVoicemailContractStatusBuildSourceUriCmd = &cobra.Command{
@@ -4376,6 +5756,22 @@ var providerVoicemailContractVoicemailsCmd = &cobra.Command{
 	Short: "VoicemailContractVoicemailsService operations",
 }
 
+var providerVoicemailContractVoicemailsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoicemailContractVoicemailsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerVoicemailContractVoicemailsBuildSourceUriCmd = &cobra.Command{
 	Use:   "build-source-uri",
 	Short: "BuildSourceUri RPC",
@@ -4388,6 +5784,48 @@ var providerVoicemailContractVoicemailsBuildSourceUriCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.BuildSourceUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerBaseColumnsCmd = &cobra.Command{
+	Use:   "base-columns",
+	Short: "BaseColumnsService operations",
+}
+
+var providerBaseColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerSettingsSlicesContractCmd = &cobra.Command{
+	Use:   "settings-slices-contract",
+	Short: "SettingsSlicesContractService operations",
+}
+
+var providerSettingsSlicesContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsSlicesContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4525,6 +5963,22 @@ var providerFontsContractCmd = &cobra.Command{
 	Short: "FontsContractService operations",
 }
 
+var providerFontsContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontsContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerFontsContractBuildTypefaceCmd = &cobra.Command{
 	Use:   "build-typeface",
 	Short: "BuildTypeface RPC",
@@ -4575,6 +6029,27 @@ var providerFontsContractFetchFontsCmd = &cobra.Command{
 	},
 }
 
+var providerFontsContractColumnsCmd = &cobra.Command{
+	Use:   "fonts-contract-columns",
+	Short: "FontsContractColumnsService operations",
+}
+
+var providerFontsContractColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontsContractColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerFontsContractFontFamilyResultCmd = &cobra.Command{
 	Use:   "fonts-contract-font-family-result",
 	Short: "FontsContractFontFamilyResultService operations",
@@ -4605,6 +6080,22 @@ var providerFontsContractFontFamilyResultGetStatusCodeCmd = &cobra.Command{
 		client := pb.NewFontsContractFontFamilyResultServiceClient(grpcConn)
 		req := &pb.GetStatusCodeRequest{}
 		resp, err := client.GetStatusCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerFontsContractFontFamilyResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontsContractFontFamilyResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4713,6 +6204,22 @@ var providerFontsContractFontInfoIsItalicCmd = &cobra.Command{
 	},
 }
 
+var providerFontsContractFontInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontsContractFontInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var providerFontsContractFontRequestCallbackCmd = &cobra.Command{
 	Use:   "fonts-contract-font-request-callback",
 	Short: "FontsContractFontRequestCallbackService operations",
@@ -4749,6 +6256,22 @@ var providerFontsContractFontRequestCallbackOnTypefaceRetrievedCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.OnTypefaceRetrieved(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var providerFontsContractFontRequestCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontsContractFontRequestCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4794,7 +6317,9 @@ func init() {
 	providerPropertiesBuilderCmd.AddCommand(providerPropertiesBuilderSetHasSpeedSupportCmd)
 	providerPropertiesBuilderSetPowerUsageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerPropertiesBuilderCmd.AddCommand(providerPropertiesBuilderSetPowerUsageCmd)
+	providerPropertiesBuilderCmd.AddCommand(providerPropertiesBuilderToStringCmd)
 	providerCmd.AddCommand(providerPropertiesBuilderCmd)
+	providerBlockedNumberContractCmd.AddCommand(providerBlockedNumberContractToStringCmd)
 	providerBlockedNumberContractCanCurrentUserBlockNumbersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerBlockedNumberContractCmd.AddCommand(providerBlockedNumberContractCanCurrentUserBlockNumbersCmd)
 	providerBlockedNumberContractIsBlockedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4804,11 +6329,16 @@ func init() {
 	providerBlockedNumberContractUnblockCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerBlockedNumberContractCmd.AddCommand(providerBlockedNumberContractUnblockCmd)
 	providerCmd.AddCommand(providerBlockedNumberContractCmd)
+	providerBlockedNumberContractBlockedNumbersCmd.AddCommand(providerBlockedNumberContractBlockedNumbersToStringCmd)
+	providerCmd.AddCommand(providerBlockedNumberContractBlockedNumbersCmd)
+	providerContactsCmd.AddCommand(providerContactsToStringCmd)
+	providerCmd.AddCommand(providerContactsCmd)
 	providerContactsContactMethodsAddPostalLocationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerContactsContactMethodsAddPostalLocationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	providerContactsContactMethodsAddPostalLocationCmd.Flags().Float64("arg2", 0, "arg2 (float64)")
 	providerContactsContactMethodsAddPostalLocationCmd.Flags().Float64("arg3", 0, "arg3 (float64)")
 	providerContactsContactMethodsCmd.AddCommand(providerContactsContactMethodsAddPostalLocationCmd)
+	providerContactsContactMethodsCmd.AddCommand(providerContactsContactMethodsToStringCmd)
 	providerContactsContactMethodsDecodeImProtocolCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerContactsContactMethodsCmd.AddCommand(providerContactsContactMethodsDecodeImProtocolCmd)
 	providerContactsContactMethodsEncodeCustomImProtocolCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -4821,11 +6351,29 @@ func init() {
 	providerContactsContactMethodsGetDisplayLabelCmd.Flags().String("arg3", "", "arg3 (string)")
 	providerContactsContactMethodsCmd.AddCommand(providerContactsContactMethodsGetDisplayLabelCmd)
 	providerCmd.AddCommand(providerContactsContactMethodsCmd)
+	providerContactsContactMethodsColumnsCmd.AddCommand(providerContactsContactMethodsColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsContactMethodsColumnsCmd)
+	providerContactsExtensionsCmd.AddCommand(providerContactsExtensionsToStringCmd)
+	providerCmd.AddCommand(providerContactsExtensionsCmd)
+	providerContactsExtensionsColumnsCmd.AddCommand(providerContactsExtensionsColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsExtensionsColumnsCmd)
+	providerContactsGroupMembershipCmd.AddCommand(providerContactsGroupMembershipToStringCmd)
+	providerCmd.AddCommand(providerContactsGroupMembershipCmd)
+	providerContactsGroupsCmd.AddCommand(providerContactsGroupsToStringCmd)
+	providerCmd.AddCommand(providerContactsGroupsCmd)
+	providerContactsGroupsColumnsCmd.AddCommand(providerContactsGroupsColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsGroupsColumnsCmd)
+	providerContactsIntentsCmd.AddCommand(providerContactsIntentsToStringCmd)
+	providerCmd.AddCommand(providerContactsIntentsCmd)
+	providerContactsOrganizationColumnsCmd.AddCommand(providerContactsOrganizationColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsOrganizationColumnsCmd)
+	providerContactsOrganizationsCmd.AddCommand(providerContactsOrganizationsToStringCmd)
 	providerContactsOrganizationsGetDisplayLabelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerContactsOrganizationsGetDisplayLabelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerContactsOrganizationsGetDisplayLabelCmd.Flags().String("arg2", "", "arg2 (string)")
 	providerContactsOrganizationsCmd.AddCommand(providerContactsOrganizationsGetDisplayLabelCmd)
 	providerCmd.AddCommand(providerContactsOrganizationsCmd)
+	providerContactsPeopleCmd.AddCommand(providerContactsPeopleToStringCmd)
 	providerContactsPeopleAddToGroup3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerContactsPeopleAddToGroup3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	providerContactsPeopleAddToGroup3Cmd.Flags().String("arg2", "", "arg2 (string)")
@@ -4859,6 +6407,9 @@ func init() {
 	providerContactsPeopleSetPhotoDataCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	providerContactsPeopleCmd.AddCommand(providerContactsPeopleSetPhotoDataCmd)
 	providerCmd.AddCommand(providerContactsPeopleCmd)
+	providerContactsPeopleColumnsCmd.AddCommand(providerContactsPeopleColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsPeopleColumnsCmd)
+	providerContactsPhonesCmd.AddCommand(providerContactsPhonesToStringCmd)
 	providerContactsPhonesGetDisplayLabel3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerContactsPhonesGetDisplayLabel3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerContactsPhonesGetDisplayLabel3Cmd.Flags().String("arg2", "", "arg2 (string)")
@@ -4869,6 +6420,15 @@ func init() {
 	providerContactsPhonesGetDisplayLabel4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	providerContactsPhonesCmd.AddCommand(providerContactsPhonesGetDisplayLabel4_1Cmd)
 	providerCmd.AddCommand(providerContactsPhonesCmd)
+	providerContactsPhonesColumnsCmd.AddCommand(providerContactsPhonesColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsPhonesColumnsCmd)
+	providerContactsPhotosCmd.AddCommand(providerContactsPhotosToStringCmd)
+	providerCmd.AddCommand(providerContactsPhotosCmd)
+	providerContactsPhotosColumnsCmd.AddCommand(providerContactsPhotosColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsPhotosColumnsCmd)
+	providerContactsPresenceColumnsCmd.AddCommand(providerContactsPresenceColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsPresenceColumnsCmd)
+	providerContactsSettingsCmd.AddCommand(providerContactsSettingsToStringCmd)
 	providerContactsSettingsGetSettingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerContactsSettingsGetSettingCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerContactsSettingsGetSettingCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -4879,9 +6439,27 @@ func init() {
 	providerContactsSettingsSetSettingCmd.Flags().String("arg3", "", "arg3 (string)")
 	providerContactsSettingsCmd.AddCommand(providerContactsSettingsSetSettingCmd)
 	providerCmd.AddCommand(providerContactsSettingsCmd)
+	providerContactsSettingsColumnsCmd.AddCommand(providerContactsSettingsColumnsToStringCmd)
+	providerCmd.AddCommand(providerContactsSettingsColumnsCmd)
+	providerCallLogCmd.AddCommand(providerCallLogNewCallLogCmd)
+	providerCallLogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerCallLogCmd.AddCommand(providerCallLogToStringCmd)
+	providerCmd.AddCommand(providerCallLogCmd)
+	providerCallLogCallsCmd.AddCommand(providerCallLogCallsToStringCmd)
 	providerCallLogCallsGetLastOutgoingCallCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerCallLogCallsCmd.AddCommand(providerCallLogCallsGetLastOutgoingCallCmd)
 	providerCmd.AddCommand(providerCallLogCallsCmd)
+	providerCallLogLocationsCmd.AddCommand(providerCallLogLocationsToStringCmd)
+	providerCmd.AddCommand(providerCallLogLocationsCmd)
+	providerSyncStateContractCmd.AddCommand(providerSyncStateContractNewSyncStateContractCmd)
+	providerSyncStateContractToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerSyncStateContractCmd.AddCommand(providerSyncStateContractToStringCmd)
+	providerCmd.AddCommand(providerSyncStateContractCmd)
+	providerSyncStateContractColumnsCmd.AddCommand(providerSyncStateContractColumnsToStringCmd)
+	providerCmd.AddCommand(providerSyncStateContractColumnsCmd)
+	providerSyncStateContractConstantsCmd.AddCommand(providerSyncStateContractConstantsToStringCmd)
+	providerCmd.AddCommand(providerSyncStateContractConstantsCmd)
+	providerSyncStateContractHelpersCmd.AddCommand(providerSyncStateContractHelpersToStringCmd)
 	providerSyncStateContractHelpersGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerSyncStateContractHelpersGetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	providerSyncStateContractHelpersGetCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -5011,6 +6589,7 @@ func init() {
 	providerCloudMediaProviderUpdateCmd.Flags().String("arg2", "", "arg2 (string)")
 	providerCloudMediaProviderUpdateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	providerCloudMediaProviderCmd.AddCommand(providerCloudMediaProviderUpdateCmd)
+	providerCloudMediaProviderCmd.AddCommand(providerCloudMediaProviderToStringCmd)
 	providerCmd.AddCommand(providerCloudMediaProviderCmd)
 	providerCloudMediaProviderCloudMediaSurfaceControllerOnConfigChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerCloudMediaProviderCloudMediaSurfaceControllerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceControllerOnConfigChangeCmd)
@@ -5035,30 +6614,57 @@ func init() {
 	providerCloudMediaProviderCloudMediaSurfaceControllerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceControllerOnSurfaceCreatedCmd)
 	providerCloudMediaProviderCloudMediaSurfaceControllerOnSurfaceDestroyedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerCloudMediaProviderCloudMediaSurfaceControllerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceControllerOnSurfaceDestroyedCmd)
+	providerCloudMediaProviderCloudMediaSurfaceControllerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceControllerToStringCmd)
 	providerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceControllerCmd)
 	providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackSetPlaybackStateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackSetPlaybackStateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackSetPlaybackStateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackSetPlaybackStateCmd)
+	providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackToStringCmd)
 	providerCmd.AddCommand(providerCloudMediaProviderCloudMediaSurfaceStateChangedCallbackCmd)
+	providerTelephonyCmd.AddCommand(providerTelephonyToStringCmd)
+	providerCmd.AddCommand(providerTelephonyCmd)
+	providerTelephonyBaseMmsColumnsCmd.AddCommand(providerTelephonyBaseMmsColumnsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyBaseMmsColumnsCmd)
+	providerTelephonyCanonicalAddressesColumnsCmd.AddCommand(providerTelephonyCanonicalAddressesColumnsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyCanonicalAddressesColumnsCmd)
+	providerTelephonyCarrierIdCmd.AddCommand(providerTelephonyCarrierIdToStringCmd)
 	providerTelephonyCarrierIdGetSpecificCarrierIdUriForSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerTelephonyCarrierIdCmd.AddCommand(providerTelephonyCarrierIdGetSpecificCarrierIdUriForSubscriptionIdCmd)
 	providerTelephonyCarrierIdGetUriForSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerTelephonyCarrierIdCmd.AddCommand(providerTelephonyCarrierIdGetUriForSubscriptionIdCmd)
 	providerCmd.AddCommand(providerTelephonyCarrierIdCmd)
+	providerTelephonyCarriersCmd.AddCommand(providerTelephonyCarriersToStringCmd)
+	providerCmd.AddCommand(providerTelephonyCarriersCmd)
+	providerTelephonyMmsCmd.AddCommand(providerTelephonyMmsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyMmsCmd)
+	providerTelephonyMmsSmsCmd.AddCommand(providerTelephonyMmsSmsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyMmsSmsCmd)
+	providerTelephonyServiceStateTableCmd.AddCommand(providerTelephonyServiceStateTableToStringCmd)
 	providerTelephonyServiceStateTableGetUriForSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerTelephonyServiceStateTableCmd.AddCommand(providerTelephonyServiceStateTableGetUriForSubscriptionIdCmd)
 	providerTelephonyServiceStateTableGetUriForSubscriptionIdAndFieldCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerTelephonyServiceStateTableGetUriForSubscriptionIdAndFieldCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerTelephonyServiceStateTableCmd.AddCommand(providerTelephonyServiceStateTableGetUriForSubscriptionIdAndFieldCmd)
 	providerCmd.AddCommand(providerTelephonyServiceStateTableCmd)
+	providerTelephonySmsCmd.AddCommand(providerTelephonySmsToStringCmd)
 	providerTelephonySmsGetDefaultSmsPackageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerTelephonySmsCmd.AddCommand(providerTelephonySmsGetDefaultSmsPackageCmd)
 	providerCmd.AddCommand(providerTelephonySmsCmd)
+	providerTelephonyTextBasedSmsColumnsCmd.AddCommand(providerTelephonyTextBasedSmsColumnsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyTextBasedSmsColumnsCmd)
+	providerTelephonyThreadsCmd.AddCommand(providerTelephonyThreadsToStringCmd)
 	providerTelephonyThreadsGetOrCreateThreadIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerTelephonyThreadsGetOrCreateThreadIdCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerTelephonyThreadsCmd.AddCommand(providerTelephonyThreadsGetOrCreateThreadIdCmd)
 	providerCmd.AddCommand(providerTelephonyThreadsCmd)
+	providerTelephonyThreadsColumnsCmd.AddCommand(providerTelephonyThreadsColumnsToStringCmd)
+	providerCmd.AddCommand(providerTelephonyThreadsColumnsCmd)
+	providerUserDictionaryCmd.AddCommand(providerUserDictionaryNewUserDictionaryCmd)
+	providerUserDictionaryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerUserDictionaryCmd.AddCommand(providerUserDictionaryToStringCmd)
+	providerCmd.AddCommand(providerUserDictionaryCmd)
+	providerUserDictionaryWordsCmd.AddCommand(providerUserDictionaryWordsToStringCmd)
 	providerUserDictionaryWordsAddWord4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerUserDictionaryWordsAddWord4Cmd.Flags().String("arg1", "", "arg1 (string)")
 	providerUserDictionaryWordsAddWord4Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -5071,10 +6677,14 @@ func init() {
 	providerUserDictionaryWordsAddWord5_1Cmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	providerUserDictionaryWordsCmd.AddCommand(providerUserDictionaryWordsAddWord5_1Cmd)
 	providerCmd.AddCommand(providerUserDictionaryWordsCmd)
+	providerSimPhonebookContractCmd.AddCommand(providerSimPhonebookContractToStringCmd)
+	providerCmd.AddCommand(providerSimPhonebookContractCmd)
+	providerSimPhonebookContractElementaryFilesCmd.AddCommand(providerSimPhonebookContractElementaryFilesToStringCmd)
 	providerSimPhonebookContractElementaryFilesGetItemUriCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerSimPhonebookContractElementaryFilesGetItemUriCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerSimPhonebookContractElementaryFilesCmd.AddCommand(providerSimPhonebookContractElementaryFilesGetItemUriCmd)
 	providerCmd.AddCommand(providerSimPhonebookContractElementaryFilesCmd)
+	providerSimPhonebookContractSimRecordsCmd.AddCommand(providerSimPhonebookContractSimRecordsToStringCmd)
 	providerSimPhonebookContractSimRecordsGetContentUriCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerSimPhonebookContractSimRecordsGetContentUriCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerSimPhonebookContractSimRecordsCmd.AddCommand(providerSimPhonebookContractSimRecordsGetContentUriCmd)
@@ -5086,6 +6696,8 @@ func init() {
 	providerSimPhonebookContractSimRecordsGetItemUriCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	providerSimPhonebookContractSimRecordsCmd.AddCommand(providerSimPhonebookContractSimRecordsGetItemUriCmd)
 	providerCmd.AddCommand(providerSimPhonebookContractSimRecordsCmd)
+	providerOpenableColumnsCmd.AddCommand(providerOpenableColumnsToStringCmd)
+	providerCmd.AddCommand(providerOpenableColumnsCmd)
 	providerSearchRecentSuggestionsNewSearchRecentSuggestionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerSearchRecentSuggestionsNewSearchRecentSuggestionsCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerSearchRecentSuggestionsNewSearchRecentSuggestionsCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -5096,7 +6708,11 @@ func init() {
 	providerSearchRecentSuggestionsSaveRecentQueryCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerSearchRecentSuggestionsSaveRecentQueryCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerSearchRecentSuggestionsCmd.AddCommand(providerSearchRecentSuggestionsSaveRecentQueryCmd)
+	providerSearchRecentSuggestionsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerSearchRecentSuggestionsCmd.AddCommand(providerSearchRecentSuggestionsToStringCmd)
 	providerCmd.AddCommand(providerSearchRecentSuggestionsCmd)
+	providerLiveFoldersCmd.AddCommand(providerLiveFoldersToStringCmd)
+	providerCmd.AddCommand(providerLiveFoldersCmd)
 	providerDocumentsProviderAttachInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerDocumentsProviderAttachInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	providerDocumentsProviderCmd.AddCommand(providerDocumentsProviderAttachInfoCmd)
@@ -5247,13 +6863,24 @@ func init() {
 	providerDocumentsProviderUpdateCmd.Flags().String("arg2", "", "arg2 (string)")
 	providerDocumentsProviderUpdateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	providerDocumentsProviderCmd.AddCommand(providerDocumentsProviderUpdateCmd)
+	providerDocumentsProviderCmd.AddCommand(providerDocumentsProviderToStringCmd)
 	providerCmd.AddCommand(providerDocumentsProviderCmd)
+	providerAlarmClockCmd.AddCommand(providerAlarmClockNewAlarmClockCmd)
+	providerAlarmClockToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerAlarmClockCmd.AddCommand(providerAlarmClockToStringCmd)
+	providerCmd.AddCommand(providerAlarmClockCmd)
 	providerBrowserCmd.AddCommand(providerBrowserNewBrowserCmd)
+	providerBrowserToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	providerBrowserCmd.AddCommand(providerBrowserToStringCmd)
 	providerBrowserSendStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	providerBrowserSendStringCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerBrowserSendStringCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerBrowserCmd.AddCommand(providerBrowserSendStringCmd)
 	providerCmd.AddCommand(providerBrowserCmd)
+	providerCloudMediaProviderContractCmd.AddCommand(providerCloudMediaProviderContractToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractCmd)
+	providerCloudMediaProviderContractAlbumColumnsCmd.AddCommand(providerCloudMediaProviderContractAlbumColumnsToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractAlbumColumnsCmd)
 	providerCloudMediaProviderContractCapabilitiesCmd.AddCommand(providerCloudMediaProviderContractCapabilitiesDescribeContentsCmd)
 	providerCloudMediaProviderContractCapabilitiesCmd.AddCommand(providerCloudMediaProviderContractCapabilitiesIsMediaCategoriesEnabledCmd)
 	providerCloudMediaProviderContractCapabilitiesCmd.AddCommand(providerCloudMediaProviderContractCapabilitiesIsSearchEnabledCmd)
@@ -5262,6 +6889,16 @@ func init() {
 	providerCloudMediaProviderContractCapabilitiesWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerCloudMediaProviderContractCapabilitiesCmd.AddCommand(providerCloudMediaProviderContractCapabilitiesWriteToParcelCmd)
 	providerCmd.AddCommand(providerCloudMediaProviderContractCapabilitiesCmd)
+	providerCloudMediaProviderContractMediaCategoryColumnsCmd.AddCommand(providerCloudMediaProviderContractMediaCategoryColumnsToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractMediaCategoryColumnsCmd)
+	providerCloudMediaProviderContractMediaCollectionInfoCmd.AddCommand(providerCloudMediaProviderContractMediaCollectionInfoToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractMediaCollectionInfoCmd)
+	providerCloudMediaProviderContractMediaColumnsCmd.AddCommand(providerCloudMediaProviderContractMediaColumnsToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractMediaColumnsCmd)
+	providerCloudMediaProviderContractMediaSetColumnsCmd.AddCommand(providerCloudMediaProviderContractMediaSetColumnsToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractMediaSetColumnsCmd)
+	providerCloudMediaProviderContractSearchSuggestionColumnsCmd.AddCommand(providerCloudMediaProviderContractSearchSuggestionColumnsToStringCmd)
+	providerCmd.AddCommand(providerCloudMediaProviderContractSearchSuggestionColumnsCmd)
 	providerE2eeContactKeysManagerGetAllE2eeContactKeysCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerE2eeContactKeysManagerCmd.AddCommand(providerE2eeContactKeysManagerGetAllE2eeContactKeysCmd)
 	providerE2eeContactKeysManagerCmd.AddCommand(providerE2eeContactKeysManagerGetAllE2eeSelfKeysCmd)
@@ -5305,6 +6942,7 @@ func init() {
 	providerE2eeContactKeysManagerUpdateOrInsertE2eeSelfKeyCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerE2eeContactKeysManagerUpdateOrInsertE2eeSelfKeyCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	providerE2eeContactKeysManagerCmd.AddCommand(providerE2eeContactKeysManagerUpdateOrInsertE2eeSelfKeyCmd)
+	providerE2eeContactKeysManagerCmd.AddCommand(providerE2eeContactKeysManagerToStringCmd)
 	providerE2eeContactKeysManagerCmd.AddCommand(providerE2eeContactKeysManagerGetMaxKeySizeBytesCmd)
 	providerCmd.AddCommand(providerE2eeContactKeysManagerCmd)
 	providerE2eeContactKeysManagerE2eeContactKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeContactKeyDescribeContentsCmd)
@@ -5324,6 +6962,7 @@ func init() {
 	providerE2eeContactKeysManagerE2eeContactKeyWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerE2eeContactKeysManagerE2eeContactKeyWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerE2eeContactKeysManagerE2eeContactKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeContactKeyWriteToParcelCmd)
+	providerE2eeContactKeysManagerE2eeContactKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeContactKeyToStringCmd)
 	providerCmd.AddCommand(providerE2eeContactKeysManagerE2eeContactKeyCmd)
 	providerE2eeContactKeysManagerE2eeSelfKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeSelfKeyDescribeContentsCmd)
 	providerE2eeContactKeysManagerE2eeSelfKeyEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5338,13 +6977,22 @@ func init() {
 	providerE2eeContactKeysManagerE2eeSelfKeyWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerE2eeContactKeysManagerE2eeSelfKeyWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	providerE2eeContactKeysManagerE2eeSelfKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeSelfKeyWriteToParcelCmd)
+	providerE2eeContactKeysManagerE2eeSelfKeyCmd.AddCommand(providerE2eeContactKeysManagerE2eeSelfKeyToStringCmd)
 	providerCmd.AddCommand(providerE2eeContactKeysManagerE2eeSelfKeyCmd)
+	providerVoicemailContractCmd.AddCommand(providerVoicemailContractToStringCmd)
+	providerCmd.AddCommand(providerVoicemailContractCmd)
+	providerVoicemailContractStatusCmd.AddCommand(providerVoicemailContractStatusToStringCmd)
 	providerVoicemailContractStatusBuildSourceUriCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerVoicemailContractStatusCmd.AddCommand(providerVoicemailContractStatusBuildSourceUriCmd)
 	providerCmd.AddCommand(providerVoicemailContractStatusCmd)
+	providerVoicemailContractVoicemailsCmd.AddCommand(providerVoicemailContractVoicemailsToStringCmd)
 	providerVoicemailContractVoicemailsBuildSourceUriCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerVoicemailContractVoicemailsCmd.AddCommand(providerVoicemailContractVoicemailsBuildSourceUriCmd)
 	providerCmd.AddCommand(providerVoicemailContractVoicemailsCmd)
+	providerBaseColumnsCmd.AddCommand(providerBaseColumnsToStringCmd)
+	providerCmd.AddCommand(providerBaseColumnsCmd)
+	providerSettingsSlicesContractCmd.AddCommand(providerSettingsSlicesContractToStringCmd)
+	providerCmd.AddCommand(providerSettingsSlicesContractCmd)
 	providerFontRequestNewFontRequestCmd.Flags().String("arg0", "", "arg0 (string)")
 	providerFontRequestNewFontRequestCmd.Flags().String("arg1", "", "arg1 (string)")
 	providerFontRequestNewFontRequestCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -5360,6 +7008,7 @@ func init() {
 	providerFontRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	providerFontRequestCmd.AddCommand(providerFontRequestToStringCmd)
 	providerCmd.AddCommand(providerFontRequestCmd)
+	providerFontsContractCmd.AddCommand(providerFontsContractToStringCmd)
 	providerFontsContractBuildTypefaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerFontsContractBuildTypefaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	providerFontsContractBuildTypefaceCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -5369,8 +7018,11 @@ func init() {
 	providerFontsContractFetchFontsCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	providerFontsContractCmd.AddCommand(providerFontsContractFetchFontsCmd)
 	providerCmd.AddCommand(providerFontsContractCmd)
+	providerFontsContractColumnsCmd.AddCommand(providerFontsContractColumnsToStringCmd)
+	providerCmd.AddCommand(providerFontsContractColumnsCmd)
 	providerFontsContractFontFamilyResultCmd.AddCommand(providerFontsContractFontFamilyResultGetFontsCmd)
 	providerFontsContractFontFamilyResultCmd.AddCommand(providerFontsContractFontFamilyResultGetStatusCodeCmd)
+	providerFontsContractFontFamilyResultCmd.AddCommand(providerFontsContractFontFamilyResultToStringCmd)
 	providerCmd.AddCommand(providerFontsContractFontFamilyResultCmd)
 	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoGetAxesCmd)
 	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoGetResultCodeCmd)
@@ -5378,11 +7030,13 @@ func init() {
 	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoGetUriCmd)
 	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoGetWeightCmd)
 	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoIsItalicCmd)
+	providerFontsContractFontInfoCmd.AddCommand(providerFontsContractFontInfoToStringCmd)
 	providerCmd.AddCommand(providerFontsContractFontInfoCmd)
 	providerFontsContractFontRequestCallbackOnTypefaceRequestFailedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	providerFontsContractFontRequestCallbackCmd.AddCommand(providerFontsContractFontRequestCallbackOnTypefaceRequestFailedCmd)
 	providerFontsContractFontRequestCallbackOnTypefaceRetrievedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	providerFontsContractFontRequestCallbackCmd.AddCommand(providerFontsContractFontRequestCallbackOnTypefaceRetrievedCmd)
+	providerFontsContractFontRequestCallbackCmd.AddCommand(providerFontsContractFontRequestCallbackToStringCmd)
 	providerCmd.AddCommand(providerFontsContractFontRequestCallbackCmd)
 	rootCmd.AddCommand(providerCmd)
 }

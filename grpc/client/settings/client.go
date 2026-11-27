@@ -21,6 +21,17 @@ func NewSettingsClient(cc grpc.ClientConnInterface) *SettingsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *SettingsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CanDrawOverlays calls the CanDrawOverlays RPC.
 func (c *SettingsClient) CanDrawOverlays(ctx context.Context, handle int64, arg0 int64) (bool, error) {
 	resp, err := c.svc.CanDrawOverlays(ctx, &pb.CanDrawOverlaysRequest{
@@ -43,6 +54,15 @@ func NewGlobalClient(cc grpc.ClientConnInterface) *GlobalClient {
 	return &GlobalClient{
 		svc: pb.NewGlobalServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GlobalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GlobalToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetFloat2 calls the GetFloat2 RPC.
@@ -207,6 +227,15 @@ func NewNameValueTableClient(cc grpc.ClientConnInterface) *NameValueTableClient 
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *NameValueTableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.NameValueTableToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetUriFor calls the GetUriFor RPC.
 func (c *NameValueTableClient) GetUriFor(ctx context.Context, arg0 int64, arg1 string) (int64, error) {
 	resp, err := c.svc.GetUriFor(ctx, &pb.NameValueTableGetUriForRequest{
@@ -215,6 +244,27 @@ func (c *NameValueTableClient) GetUriFor(ctx context.Context, arg0 int64, arg1 s
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// PanelClient wraps the gRPC PanelService client.
+type PanelClient struct {
+	svc pb.PanelServiceClient
+}
+
+// NewPanelClient creates a new Panel client.
+func NewPanelClient(cc grpc.ClientConnInterface) *PanelClient {
+	return &PanelClient{
+		svc: pb.NewPanelServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PanelClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PanelToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -229,6 +279,15 @@ func NewSecureClient(cc grpc.ClientConnInterface) *SecureClient {
 	return &SecureClient{
 		svc: pb.NewSecureServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SecureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SecureToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetFloat2 calls the GetFloat2 RPC.
@@ -403,6 +462,27 @@ func (c *SecureClient) SetLocationProviderEnabled(ctx context.Context, arg0 int6
 	return err
 }
 
+// SettingNotFoundExceptionClient wraps the gRPC SettingNotFoundExceptionService client.
+type SettingNotFoundExceptionClient struct {
+	svc pb.SettingNotFoundExceptionServiceClient
+}
+
+// NewSettingNotFoundExceptionClient creates a new SettingNotFoundException client.
+func NewSettingNotFoundExceptionClient(cc grpc.ClientConnInterface) *SettingNotFoundExceptionClient {
+	return &SettingNotFoundExceptionClient{
+		svc: pb.NewSettingNotFoundExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SettingNotFoundExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SettingNotFoundExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SystemClient wraps the gRPC SystemService client.
 type SystemClient struct {
 	svc pb.SystemServiceClient
@@ -413,6 +493,15 @@ func NewSystemClient(cc grpc.ClientConnInterface) *SystemClient {
 	return &SystemClient{
 		svc: pb.NewSystemServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SystemClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SystemToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CanWrite calls the CanWrite RPC.

@@ -536,6 +536,25 @@ var inputmethodserviceKeyboardViewSetVerticalCorrectionCmd = &cobra.Command{
 	},
 }
 
+var inputmethodserviceKeyboardViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd = &cobra.Command{
 	Use:   "keyboard-view-on-keyboard-action-listener",
 	Short: "KeyboardViewOnKeyboardActionListenerService operations",
@@ -677,6 +696,22 @@ var inputmethodserviceKeyboardViewOnKeyboardActionListenerSwipeUpCmd = &cobra.Co
 		client := pb.NewKeyboardViewOnKeyboardActionListenerServiceClient(grpcConn)
 		req := &pb.SwipeUpRequest{}
 		resp, err := client.SwipeUp(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceKeyboardViewOnKeyboardActionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardViewOnKeyboardActionListenerServiceClient(grpcConn)
+		req := &pb.KeyboardViewOnKeyboardActionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -872,6 +907,25 @@ var inputmethodserviceKeyboardSetShiftedCmd = &cobra.Command{
 	},
 }
 
+var inputmethodserviceKeyboardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodserviceKeyboardKeyCmd = &cobra.Command{
 	Use:   "keyboard-key",
 	Short: "KeyboardKeyService operations",
@@ -965,6 +1019,43 @@ var inputmethodserviceKeyboardKeySquaredDistanceFromCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SquaredDistanceFrom(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceKeyboardKeyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardKeyServiceClient(grpcConn)
+		req := &pb.KeyboardKeyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceKeyboardRowCmd = &cobra.Command{
+	Use:   "keyboard-row",
+	Short: "KeyboardRowService operations",
+}
+
+var inputmethodserviceKeyboardRowToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardRowServiceClient(grpcConn)
+		req := &pb.KeyboardRowToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1185,6 +1276,25 @@ var inputmethodserviceExtractEditTextStartInternalChangesCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.StartInternalChanges(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceExtractEditTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractEditTextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1448,6 +1558,22 @@ var inputmethodserviceAbstractInputMethodServiceUnregisterComponentCallbacksCmd 
 	},
 }
 
+var inputmethodserviceAbstractInputMethodServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractInputMethodServiceServiceClient(grpcConn)
+		req := &pb.AbstractInputMethodServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCmd = &cobra.Command{
 	Use:   "abstract-input-method-service-abstract-input-method-impl",
 	Short: "AbstractInputMethodServiceAbstractInputMethodImplService operations",
@@ -1506,6 +1632,22 @@ var inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplSetSessio
 			req.Arg1 = v
 		}
 		resp, err := client.SetSessionEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractInputMethodServiceAbstractInputMethodImplServiceClient(grpcConn)
+		req := &pb.AbstractInputMethodServiceAbstractInputMethodImplToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1672,6 +1814,22 @@ var inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplSe
 			req.Arg0 = v
 		}
 		resp, err := client.SetEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractInputMethodServiceAbstractInputMethodSessionImplServiceClient(grpcConn)
+		req := &pb.AbstractInputMethodServiceAbstractInputMethodSessionImplToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3837,6 +3995,25 @@ var inputmethodserviceInputMethodServiceUpdateInputViewShownCmd = &cobra.Command
 	},
 }
 
+var inputmethodserviceInputMethodServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodserviceInputMethodServiceGetStylusHandwritingIdleTimeoutMaxCmd = &cobra.Command{
 	Use:   "get-stylus-handwriting-idle-timeout-max",
 	Short: "GetStylusHandwritingIdleTimeoutMax RPC",
@@ -4015,6 +4192,22 @@ var inputmethodserviceInputMethodServiceInputMethodImplUnbindInputCmd = &cobra.C
 		client := pb.NewInputMethodServiceInputMethodImplServiceClient(grpcConn)
 		req := &pb.UnbindInputRequest{}
 		resp, err := client.UnbindInput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceInputMethodServiceInputMethodImplToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceInputMethodImplServiceClient(grpcConn)
+		req := &pb.InputMethodServiceInputMethodImplToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4219,6 +4412,43 @@ var inputmethodserviceInputMethodServiceInputMethodSessionImplViewClickedCmd = &
 	},
 }
 
+var inputmethodserviceInputMethodServiceInputMethodSessionImplToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceInputMethodSessionImplServiceClient(grpcConn)
+		req := &pb.InputMethodServiceInputMethodSessionImplToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodserviceInputMethodServiceInsetsCmd = &cobra.Command{
+	Use:   "input-method-service-insets",
+	Short: "InputMethodServiceInsetsService operations",
+}
+
+var inputmethodserviceInputMethodServiceInsetsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceInsetsServiceClient(grpcConn)
+		req := &pb.InputMethodServiceInsetsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	inputmethodserviceKeyboardViewNewKeyboardViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceKeyboardViewNewKeyboardViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4289,6 +4519,8 @@ func init() {
 	inputmethodserviceKeyboardViewSetVerticalCorrectionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodserviceKeyboardViewSetVerticalCorrectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodserviceKeyboardViewCmd.AddCommand(inputmethodserviceKeyboardViewSetVerticalCorrectionCmd)
+	inputmethodserviceKeyboardViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodserviceKeyboardViewCmd.AddCommand(inputmethodserviceKeyboardViewToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceKeyboardViewCmd)
 	inputmethodserviceKeyboardViewOnKeyboardActionListenerOnKeyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodserviceKeyboardViewOnKeyboardActionListenerOnKeyCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4303,6 +4535,7 @@ func init() {
 	inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd.AddCommand(inputmethodserviceKeyboardViewOnKeyboardActionListenerSwipeLeftCmd)
 	inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd.AddCommand(inputmethodserviceKeyboardViewOnKeyboardActionListenerSwipeRightCmd)
 	inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd.AddCommand(inputmethodserviceKeyboardViewOnKeyboardActionListenerSwipeUpCmd)
+	inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd.AddCommand(inputmethodserviceKeyboardViewOnKeyboardActionListenerToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceKeyboardViewOnKeyboardActionListenerCmd)
 	inputmethodserviceKeyboardNewKeyboardCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceKeyboardNewKeyboardCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4326,6 +4559,8 @@ func init() {
 	inputmethodserviceKeyboardSetShiftedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodserviceKeyboardSetShiftedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	inputmethodserviceKeyboardCmd.AddCommand(inputmethodserviceKeyboardSetShiftedCmd)
+	inputmethodserviceKeyboardToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodserviceKeyboardCmd.AddCommand(inputmethodserviceKeyboardToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceKeyboardCmd)
 	inputmethodserviceKeyboardKeyCmd.AddCommand(inputmethodserviceKeyboardKeyGetCurrentDrawableStateCmd)
 	inputmethodserviceKeyboardKeyIsInsideCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4337,7 +4572,10 @@ func init() {
 	inputmethodserviceKeyboardKeySquaredDistanceFromCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodserviceKeyboardKeySquaredDistanceFromCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodserviceKeyboardKeyCmd.AddCommand(inputmethodserviceKeyboardKeySquaredDistanceFromCmd)
+	inputmethodserviceKeyboardKeyCmd.AddCommand(inputmethodserviceKeyboardKeyToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceKeyboardKeyCmd)
+	inputmethodserviceKeyboardRowCmd.AddCommand(inputmethodserviceKeyboardRowToStringCmd)
+	inputmethodserviceCmd.AddCommand(inputmethodserviceKeyboardRowCmd)
 	inputmethodserviceExtractEditTextNewExtractEditTextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceExtractEditTextCmd.AddCommand(inputmethodserviceExtractEditTextNewExtractEditTextCmd)
 	inputmethodserviceExtractEditTextFinishInternalChangesCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4362,6 +4600,8 @@ func init() {
 	inputmethodserviceExtractEditTextCmd.AddCommand(inputmethodserviceExtractEditTextSetExtractedTextCmd)
 	inputmethodserviceExtractEditTextStartInternalChangesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodserviceExtractEditTextCmd.AddCommand(inputmethodserviceExtractEditTextStartInternalChangesCmd)
+	inputmethodserviceExtractEditTextToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodserviceExtractEditTextCmd.AddCommand(inputmethodserviceExtractEditTextToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceExtractEditTextCmd)
 	inputmethodserviceAbstractInputMethodServiceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceGetKeyDispatcherStateCmd)
 	inputmethodserviceAbstractInputMethodServiceGetSystemServiceCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -4386,6 +4626,7 @@ func init() {
 	inputmethodserviceAbstractInputMethodServiceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceRegisterComponentCallbacksCmd)
 	inputmethodserviceAbstractInputMethodServiceUnregisterComponentCallbacksCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceAbstractInputMethodServiceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceUnregisterComponentCallbacksCmd)
+	inputmethodserviceAbstractInputMethodServiceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceCmd)
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCreateSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCreateSessionCmd)
@@ -4394,6 +4635,7 @@ func init() {
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplSetSessionEnabledCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplSetSessionEnabledCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplSetSessionEnabledCmd)
+	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodImplCmd)
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplDispatchGenericMotionEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplDispatchGenericMotionEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4414,6 +4656,7 @@ func init() {
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplRevokeSelfCmd)
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplSetEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplSetEnabledCmd)
+	inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceAbstractInputMethodServiceAbstractInputMethodSessionImplCmd)
 	inputmethodserviceInputMethodServiceCmd.AddCommand(inputmethodserviceInputMethodServiceNewInputMethodServiceCmd)
 	inputmethodserviceInputMethodServiceEnableHardwareAccelerationCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4695,6 +4938,8 @@ func init() {
 	inputmethodserviceInputMethodServiceCmd.AddCommand(inputmethodserviceInputMethodServiceUpdateFullscreenModeCmd)
 	inputmethodserviceInputMethodServiceUpdateInputViewShownCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodserviceInputMethodServiceCmd.AddCommand(inputmethodserviceInputMethodServiceUpdateInputViewShownCmd)
+	inputmethodserviceInputMethodServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodserviceInputMethodServiceCmd.AddCommand(inputmethodserviceInputMethodServiceToStringCmd)
 	inputmethodserviceInputMethodServiceGetStylusHandwritingIdleTimeoutMaxCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodserviceInputMethodServiceCmd.AddCommand(inputmethodserviceInputMethodServiceGetStylusHandwritingIdleTimeoutMaxCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceInputMethodServiceCmd)
@@ -4717,6 +4962,7 @@ func init() {
 	inputmethodserviceInputMethodServiceInputMethodImplStartInputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	inputmethodserviceInputMethodServiceInputMethodImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodImplStartInputCmd)
 	inputmethodserviceInputMethodServiceInputMethodImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodImplUnbindInputCmd)
+	inputmethodserviceInputMethodServiceInputMethodImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodImplToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodImplCmd)
 	inputmethodserviceInputMethodServiceInputMethodSessionImplAppPrivateCommandCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodserviceInputMethodServiceInputMethodSessionImplAppPrivateCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4743,6 +4989,9 @@ func init() {
 	inputmethodserviceInputMethodServiceInputMethodSessionImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodSessionImplUpdateSelectionCmd)
 	inputmethodserviceInputMethodServiceInputMethodSessionImplViewClickedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	inputmethodserviceInputMethodServiceInputMethodSessionImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodSessionImplViewClickedCmd)
+	inputmethodserviceInputMethodServiceInputMethodSessionImplCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodSessionImplToStringCmd)
 	inputmethodserviceCmd.AddCommand(inputmethodserviceInputMethodServiceInputMethodSessionImplCmd)
+	inputmethodserviceInputMethodServiceInsetsCmd.AddCommand(inputmethodserviceInputMethodServiceInsetsToStringCmd)
+	inputmethodserviceCmd.AddCommand(inputmethodserviceInputMethodServiceInsetsCmd)
 	rootCmd.AddCommand(inputmethodserviceCmd)
 }

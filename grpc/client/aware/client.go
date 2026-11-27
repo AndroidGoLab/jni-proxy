@@ -216,6 +216,15 @@ func (c *SubscribeConfigBuilderClient) SetTtlSec(ctx context.Context, arg0 int32
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SubscribeConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiAwareManagerClient wraps the gRPC WifiAwareManagerService client.
 type WifiAwareManagerClient struct {
 	svc pb.WifiAwareManagerServiceClient
@@ -302,6 +311,15 @@ func (c *WifiAwareManagerClient) SetOpportunisticModeEnabled(ctx context.Context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiAwareManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DiscoverySessionClient wraps the gRPC DiscoverySessionService client.
@@ -394,6 +412,15 @@ func (c *DiscoverySessionClient) SendMessage(ctx context.Context, arg0 int64, ar
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DiscoverySessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiAwareNetworkSpecifierClient wraps the gRPC WifiAwareNetworkSpecifierService client.
@@ -577,6 +604,15 @@ func (c *WifiAwareNetworkSpecifierBuilderClient) SetTransportProtocol(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiAwareNetworkSpecifierBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -797,6 +833,15 @@ func (c *PublishConfigBuilderClient) SetTtlSec(ctx context.Context, arg0 int32) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PublishConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IdentityChangedListenerClient wraps the gRPC IdentityChangedListenerService client.
 type IdentityChangedListenerClient struct {
 	svc pb.IdentityChangedListenerServiceClient
@@ -826,6 +871,17 @@ func (c *IdentityChangedListenerClient) OnIdentityChanged(ctx context.Context, h
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *IdentityChangedListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IdentityChangedListenerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PeerHandleClient wraps the gRPC PeerHandleService client.
@@ -860,6 +916,15 @@ func (c *PeerHandleClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PeerHandleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SubscribeDiscoverySessionClient wraps the gRPC SubscribeDiscoverySessionService client.
 type SubscribeDiscoverySessionClient struct {
 	svc pb.SubscribeDiscoverySessionServiceClient
@@ -878,6 +943,15 @@ func (c *SubscribeDiscoverySessionClient) UpdateSubscribe(ctx context.Context, a
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SubscribeDiscoverySessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiAwareDataPathSecurityConfigClient wraps the gRPC WifiAwareDataPathSecurityConfigService client.
@@ -1029,6 +1103,15 @@ func (c *WifiAwareDataPathSecurityConfigBuilderClient) SetPskPassphrase(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiAwareDataPathSecurityConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParcelablePeerHandleClient wraps the gRPC ParcelablePeerHandleService client.
 type ParcelablePeerHandleClient struct {
 	svc pb.ParcelablePeerHandleServiceClient
@@ -1060,6 +1143,17 @@ func (c *ParcelablePeerHandleClient) WriteToParcel(ctx context.Context, handle i
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ParcelablePeerHandleClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ParcelablePeerHandleToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiAwareSessionClient wraps the gRPC WifiAwareSessionService client.
@@ -1105,6 +1199,15 @@ func (c *WifiAwareSessionClient) CreateNetworkSpecifierPassphrase(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiAwareSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PublishDiscoverySessionClient wraps the gRPC PublishDiscoverySessionService client.
 type PublishDiscoverySessionClient struct {
 	svc pb.PublishDiscoverySessionServiceClient
@@ -1123,6 +1226,15 @@ func (c *PublishDiscoverySessionClient) UpdatePublish(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PublishDiscoverySessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceDiscoveryInfoClient wraps the gRPC ServiceDiscoveryInfoService client.
@@ -1196,6 +1308,15 @@ func (c *ServiceDiscoveryInfoClient) GetServiceSpecificInfo(ctx context.Context)
 	resp, err := c.svc.GetServiceSpecificInfo(ctx, &pb.GetServiceSpecificInfoRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceDiscoveryInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1359,6 +1480,17 @@ func (c *ResourcesClient) WriteToParcel(ctx context.Context, handle int64, arg0 
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ResourcesClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ResourcesToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DiscoverySessionCallbackClient wraps the gRPC DiscoverySessionCallbackService client.
@@ -1539,6 +1671,17 @@ func (c *DiscoverySessionCallbackClient) OnSubscribeStarted(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DiscoverySessionCallbackClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DiscoverySessionCallbackToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttachCallbackClient wraps the gRPC AttachCallbackService client.
 type AttachCallbackClient struct {
 	svc pb.AttachCallbackServiceClient
@@ -1574,6 +1717,17 @@ func (c *AttachCallbackClient) OnAwareSessionTerminated(ctx context.Context, han
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AttachCallbackClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AttachCallbackToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiAwareChannelInfoClient wraps the gRPC WifiAwareChannelInfoService client.
@@ -1800,6 +1954,15 @@ func (c *CharacteristicsClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CharacteristicsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PairingConfigClient wraps the gRPC PairingConfigService client.
 type PairingConfigClient struct {
 	svc pb.PairingConfigServiceClient
@@ -1895,6 +2058,15 @@ func (c *PairingConfigClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PairingConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PairingConfigBuilderClient wraps the gRPC PairingConfigBuilderService client.
 type PairingConfigBuilderClient struct {
 	svc pb.PairingConfigBuilderServiceClient
@@ -1967,6 +2139,15 @@ func (c *PairingConfigBuilderClient) SetSupportedCipherSuites(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PairingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -481,6 +481,43 @@ var powerManagerRemoveThermalStatusListenerCmd = &cobra.Command{
 	},
 }
 
+var powerManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var powerManagerOnThermalHeadroomChangedListenerCmd = &cobra.Command{
+	Use:   "manager-on-thermal-headroom-changed-listener",
+	Short: "ManagerOnThermalHeadroomChangedListenerService operations",
+}
+
+var powerManagerOnThermalHeadroomChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnThermalHeadroomChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var powerManagerOnThermalStatusChangedListenerCmd = &cobra.Command{
 	Use:   "manager-on-thermal-status-changed-listener",
 	Short: "ManagerOnThermalStatusChangedListenerService operations",
@@ -498,6 +535,22 @@ var powerManagerOnThermalStatusChangedListenerOnThermalStatusChangedCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.OnThermalStatusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var powerManagerOnThermalStatusChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnThermalStatusChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -696,6 +749,22 @@ var powerManagerWakeLockStateListenerOnStateChangedCmd = &cobra.Command{
 	},
 }
 
+var powerManagerWakeLockStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerWakeLockStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	powerManagerAddThermalHeadroomListener1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	powerManagerCmd.AddCommand(powerManagerAddThermalHeadroomListener1Cmd)
@@ -739,9 +808,13 @@ func init() {
 	powerManagerCmd.AddCommand(powerManagerRemoveThermalHeadroomListenerCmd)
 	powerManagerRemoveThermalStatusListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	powerManagerCmd.AddCommand(powerManagerRemoveThermalStatusListenerCmd)
+	powerManagerCmd.AddCommand(powerManagerToStringCmd)
 	powerCmd.AddCommand(powerManagerCmd)
+	powerManagerOnThermalHeadroomChangedListenerCmd.AddCommand(powerManagerOnThermalHeadroomChangedListenerToStringCmd)
+	powerCmd.AddCommand(powerManagerOnThermalHeadroomChangedListenerCmd)
 	powerManagerOnThermalStatusChangedListenerOnThermalStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	powerManagerOnThermalStatusChangedListenerCmd.AddCommand(powerManagerOnThermalStatusChangedListenerOnThermalStatusChangedCmd)
+	powerManagerOnThermalStatusChangedListenerCmd.AddCommand(powerManagerOnThermalStatusChangedListenerToStringCmd)
 	powerCmd.AddCommand(powerManagerOnThermalStatusChangedListenerCmd)
 	powerManagerWakeLockCmd.AddCommand(powerManagerWakeLockAcquire0Cmd)
 	powerManagerWakeLockAcquire1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -761,6 +834,7 @@ func init() {
 	powerCmd.AddCommand(powerManagerWakeLockCmd)
 	powerManagerWakeLockStateListenerOnStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	powerManagerWakeLockStateListenerCmd.AddCommand(powerManagerWakeLockStateListenerOnStateChangedCmd)
+	powerManagerWakeLockStateListenerCmd.AddCommand(powerManagerWakeLockStateListenerToStringCmd)
 	powerCmd.AddCommand(powerManagerWakeLockStateListenerCmd)
 	rootCmd.AddCommand(powerCmd)
 }

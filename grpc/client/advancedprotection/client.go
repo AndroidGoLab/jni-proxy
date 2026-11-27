@@ -47,6 +47,15 @@ func (c *AdvancedProtectionManagerClient) UnregisterAdvancedProtectionCallback(c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdvancedProtectionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdvancedProtectionManagerCallbackClient wraps the gRPC AdvancedProtectionManagerCallbackService client.
 type AdvancedProtectionManagerCallbackClient struct {
 	svc pb.AdvancedProtectionManagerCallbackServiceClient
@@ -65,4 +74,13 @@ func (c *AdvancedProtectionManagerCallbackClient) OnAdvancedProtectionChanged(ct
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdvancedProtectionManagerCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

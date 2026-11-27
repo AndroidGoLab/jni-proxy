@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appwidget"
@@ -128,6 +127,20 @@ func (s *AppWidgetProviderServer) OnUpdate(ctx context.Context, req *pb.OnUpdate
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateResponse{}, nil
+}
+
+func (s *AppWidgetProviderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AppWidgetHostViewServer implements pb.AppWidgetHostViewServiceServer.
@@ -352,6 +365,20 @@ func (s *AppWidgetHostViewServer) GenerateLayoutParams1_1(ctx context.Context, r
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
 }
 
+func (s *AppWidgetHostViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *AppWidgetHostViewServer) GetDefaultPaddingForWidget(ctx context.Context, req *pb.GetDefaultPaddingForWidgetRequest) (*pb.GetDefaultPaddingForWidgetResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -533,6 +560,20 @@ func (s *AppWidgetHostServer) StopListening(ctx context.Context, req *pb.StopLis
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopListeningResponse{}, nil
+}
+
+func (s *AppWidgetHostServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *AppWidgetHostServer) DeleteAllHosts(ctx context.Context, req *pb.DeleteAllHostsRequest) (*pb.DeleteAllHostsResponse, error) {
@@ -928,6 +969,20 @@ func (s *AppWidgetManagerServer) UpdateAppWidgetProviderInfo(ctx context.Context
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetProviderInfoResponse{}, nil
+}
+
+func (s *AppWidgetManagerServer) ToString(ctx context.Context, req *pb.AppWidgetManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *AppWidgetManagerServer) GetInstance(ctx context.Context, req *pb.GetInstanceRequest) (*pb.GetInstanceResponse, error) {

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ike"
@@ -108,6 +107,20 @@ func (s *SessionConnectionInfoServer) GetRemoteAddress(ctx context.Context, req 
 	return &pb.GetRemoteAddressResponse{Result: handle}, nil
 }
 
+func (s *SessionConnectionInfoServer) ToString(ctx context.Context, req *pb.SessionConnectionInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SessionConnectionInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DerAsn1DnIdentificationServer implements pb.DerAsn1DnIdentificationServiceServer.
 type DerAsn1DnIdentificationServer struct {
 	pb.UnimplementedDerAsn1DnIdentificationServiceServer
@@ -156,6 +169,20 @@ func (s *DerAsn1DnIdentificationServer) HashCode(ctx context.Context, req *pb.De
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *DerAsn1DnIdentificationServer) ToString(ctx context.Context, req *pb.DerAsn1DnIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DerAsn1DnIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // Rfc822AddrIdentificationServer implements pb.Rfc822AddrIdentificationServiceServer.
@@ -208,6 +235,20 @@ func (s *Rfc822AddrIdentificationServer) HashCode(ctx context.Context, req *pb.R
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *Rfc822AddrIdentificationServer) ToString(ctx context.Context, req *pb.Rfc822AddrIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Rfc822AddrIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TrafficSelectorServer implements pb.TrafficSelectorServiceServer.
 type TrafficSelectorServer struct {
 	pb.UnimplementedTrafficSelectorServiceServer
@@ -256,6 +297,20 @@ func (s *TrafficSelectorServer) HashCode(ctx context.Context, req *pb.TrafficSel
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *TrafficSelectorServer) ToString(ctx context.Context, req *pb.TrafficSelectorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TrafficSelector{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SessionServer implements pb.SessionServiceServer.
@@ -358,6 +413,20 @@ func (s *SessionServer) OpenChildSession(ctx context.Context, req *pb.OpenChildS
 	return &pb.OpenChildSessionResponse{}, nil
 }
 
+func (s *SessionServer) ToString(ctx context.Context, req *pb.SessionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // Ipv4AddrIdentificationServer implements pb.Ipv4AddrIdentificationServiceServer.
 type Ipv4AddrIdentificationServer struct {
 	pb.UnimplementedIpv4AddrIdentificationServiceServer
@@ -408,6 +477,20 @@ func (s *Ipv4AddrIdentificationServer) HashCode(ctx context.Context, req *pb.Ipv
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *Ipv4AddrIdentificationServer) ToString(ctx context.Context, req *pb.Ipv4AddrIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Ipv4AddrIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // Ipv6AddrIdentificationServer implements pb.Ipv6AddrIdentificationServiceServer.
 type Ipv6AddrIdentificationServer struct {
 	pb.UnimplementedIpv6AddrIdentificationServiceServer
@@ -456,6 +539,20 @@ func (s *Ipv6AddrIdentificationServer) HashCode(ctx context.Context, req *pb.Ipv
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *Ipv6AddrIdentificationServer) ToString(ctx context.Context, req *pb.Ipv6AddrIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Ipv6AddrIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TunnelConnectionParamsServer implements pb.TunnelConnectionParamsServiceServer.
@@ -554,6 +651,20 @@ func (s *TunnelConnectionParamsServer) HashCode(ctx context.Context, req *pb.Tun
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *TunnelConnectionParamsServer) ToString(ctx context.Context, req *pb.TunnelConnectionParamsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TunnelConnectionParams{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // KeyIdIdentificationServer implements pb.KeyIdIdentificationServiceServer.
 type KeyIdIdentificationServer struct {
 	pb.UnimplementedKeyIdIdentificationServiceServer
@@ -604,6 +715,20 @@ func (s *KeyIdIdentificationServer) HashCode(ctx context.Context, req *pb.KeyIdI
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *KeyIdIdentificationServer) ToString(ctx context.Context, req *pb.KeyIdIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyIdIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FqdnIdentificationServer implements pb.FqdnIdentificationServiceServer.
 type FqdnIdentificationServer struct {
 	pb.UnimplementedFqdnIdentificationServiceServer
@@ -652,4 +777,18 @@ func (s *FqdnIdentificationServer) HashCode(ctx context.Context, req *pb.FqdnIde
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *FqdnIdentificationServer) ToString(ctx context.Context, req *pb.FqdnIdentificationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FqdnIdentification{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

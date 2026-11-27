@@ -57,6 +57,13 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewStatsRequest {
   int64 arg0 = 1;
 }
@@ -153,6 +160,10 @@ message StatsWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message StatsToStringRequest {
+  int64 handle = 1;
 }
 
 message QueryDetailsRequest {
@@ -418,6 +429,10 @@ message EventStatsWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message EventStatsToStringRequest {
+  int64 handle = 1;
+}
+
 message GetFreeBytesRequest {
   int64 arg0 = 1;
 }
@@ -580,6 +595,10 @@ message ConfigurationStatsWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message ConfigurationStatsToStringRequest {
+  int64 handle = 1;
+}
+
 message IsAppInactiveRequest {
   string arg0 = 1;
 }
@@ -727,6 +746,7 @@ service StorageStatsService {
   rpc GetDataBytes (GetDataBytesRequest) returns (GetDataBytesResponse);
   rpc GetExternalCacheBytes (GetExternalCacheBytesRequest) returns (GetExternalCacheBytesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StatsService {
@@ -743,6 +763,7 @@ service StatsService {
   rpc GetTotalTimeInForeground (GetTotalTimeInForegroundRequest) returns (GetTotalTimeInForegroundResponse);
   rpc GetTotalTimeVisible (GetTotalTimeVisibleRequest) returns (GetTotalTimeVisibleResponse);
   rpc WriteToParcel (StatsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (StatsToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkStatsManagerService {
@@ -755,16 +776,19 @@ service NetworkStatsManagerService {
   rpc QuerySummaryForUser (QuerySummaryForUserRequest) returns (QuerySummaryForUserResponse);
   rpc RegisterUsageCallback (RegisterUsageCallbackRequest) returns (RegisterUsageCallbackResponse);
   rpc UnregisterUsageCallback (UnregisterUsageCallbackRequest) returns (UnregisterUsageCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkStatsManagerUsageCallbackService {
   rpc OnThresholdReached (OnThresholdReachedRequest) returns (OnThresholdReachedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkStatsService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetNextBucket (GetNextBucketRequest) returns (GetNextBucketResponse);
   rpc HasNextBucket (HasNextBucketRequest) returns (HasNextBucketResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkStatsBucketService {
@@ -780,6 +804,7 @@ service NetworkStatsBucketService {
   rpc GetTxBytes (GetTxBytesRequest) returns (GetTxBytesResponse);
   rpc GetTxPackets (GetTxPacketsRequest) returns (GetTxPacketsResponse);
   rpc GetUid (GetUidRequest) returns (GetUidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventStatsService {
@@ -793,6 +818,7 @@ service EventStatsService {
   rpc GetLastTimeStamp (GetLastTimeStampRequest) returns (GetLastTimeStampResponse);
   rpc GetTotalTime (GetTotalTimeRequest) returns (GetTotalTimeResponse);
   rpc WriteToParcel (EventStatsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (EventStatsToStringRequest) returns (ToStringResponse);
 }
 
 service StorageStatsManagerService {
@@ -802,6 +828,7 @@ service StorageStatsManagerService {
   rpc QueryStatsForPackage (QueryStatsForPackageRequest) returns (QueryStatsForPackageResponse);
   rpc QueryStatsForUid (QueryStatsForUidRequest) returns (QueryStatsForUidResponse);
   rpc QueryStatsForUser (QueryStatsForUserRequest) returns (QueryStatsForUserResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventsService {
@@ -809,6 +836,7 @@ service EventsService {
   rpc GetNextEvent (GetNextEventRequest) returns (GetNextEventResponse);
   rpc HasNextEvent (HasNextEventRequest) returns (HasNextEventResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventsEventService {
@@ -820,6 +848,7 @@ service EventsEventService {
   rpc GetPackageName (EventsEventGetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetShortcutId (GetShortcutIdRequest) returns (GetShortcutIdResponse);
   rpc GetTimeStamp (GetTimeStampRequest) returns (GetTimeStampResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigurationStatsService {
@@ -832,6 +861,7 @@ service ConfigurationStatsService {
   rpc GetLastTimeStamp (GetLastTimeStampRequest) returns (GetLastTimeStampResponse);
   rpc GetTotalTimeActive (GetTotalTimeActiveRequest) returns (GetTotalTimeActiveResponse);
   rpc WriteToParcel (ConfigurationStatsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ConfigurationStatsToStringRequest) returns (ToStringResponse);
 }
 
 service StatsManagerService {
@@ -843,6 +873,7 @@ service StatsManagerService {
   rpc QueryEvents2_1 (QueryEvents2_1Request) returns (QueryEvents2_1Response);
   rpc QueryEventsForSelf (QueryEventsForSelfRequest) returns (QueryEventsForSelfResponse);
   rpc QueryUsageStats (QueryUsageStatsRequest) returns (QueryUsageStatsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExternalStorageStatsService {
@@ -853,6 +884,7 @@ service ExternalStorageStatsService {
   rpc GetTotalBytes (ExternalStorageStatsGetTotalBytesRequest) returns (GetTotalBytesResponse);
   rpc GetVideoBytes (GetVideoBytesRequest) returns (GetVideoBytesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventsQueryService {
@@ -862,10 +894,12 @@ service EventsQueryService {
   rpc GetEventTypes (GetEventTypesRequest) returns (GetEventTypesResponse);
   rpc GetPackageNames (GetPackageNamesRequest) returns (GetPackageNamesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventsQueryBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetEventTypes (SetEventTypesRequest) returns (SetEventTypesResponse);
   rpc SetPackageNames (SetPackageNamesRequest) returns (SetPackageNamesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

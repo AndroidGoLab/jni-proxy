@@ -12,6 +12,156 @@ var identityCmd = &cobra.Command{
 	Short: "identity service operations",
 }
 
+var identityEphemeralPublicKeyNotFoundExceptionCmd = &cobra.Command{
+	Use:   "ephemeral-public-key-not-found-exception",
+	Short: "EphemeralPublicKeyNotFoundExceptionService operations",
+}
+
+var identityEphemeralPublicKeyNotFoundExceptionNewEphemeralPublicKeyNotFoundExceptionCmd = &cobra.Command{
+	Use:   "new-ephemeral-public-key-not-found-exception",
+	Short: "NewEphemeralPublicKeyNotFoundException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEphemeralPublicKeyNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.NewEphemeralPublicKeyNotFoundExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewEphemeralPublicKeyNotFoundException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityEphemeralPublicKeyNotFoundExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEphemeralPublicKeyNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityNoAuthenticationKeyAvailableExceptionCmd = &cobra.Command{
+	Use:   "no-authentication-key-available-exception",
+	Short: "NoAuthenticationKeyAvailableExceptionService operations",
+}
+
+var identityNoAuthenticationKeyAvailableExceptionNewNoAuthenticationKeyAvailableExceptionCmd = &cobra.Command{
+	Use:   "new-no-authentication-key-available-exception",
+	Short: "NewNoAuthenticationKeyAvailableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoAuthenticationKeyAvailableExceptionServiceClient(grpcConn)
+		req := &pb.NewNoAuthenticationKeyAvailableExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewNoAuthenticationKeyAvailableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityNoAuthenticationKeyAvailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoAuthenticationKeyAvailableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAlreadyPersonalizedExceptionCmd = &cobra.Command{
+	Use:   "already-personalized-exception",
+	Short: "AlreadyPersonalizedExceptionService operations",
+}
+
+var identityAlreadyPersonalizedExceptionNewAlreadyPersonalizedExceptionCmd = &cobra.Command{
+	Use:   "new-already-personalized-exception",
+	Short: "NewAlreadyPersonalizedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlreadyPersonalizedExceptionServiceClient(grpcConn)
+		req := &pb.NewAlreadyPersonalizedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewAlreadyPersonalizedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAlreadyPersonalizedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlreadyPersonalizedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityPersonalizationDataCmd = &cobra.Command{
+	Use:   "personalization-data",
+	Short: "PersonalizationDataService operations",
+}
+
+var identityPersonalizationDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersonalizationDataServiceClient(grpcConn)
+		req := &pb.PersonalizationDataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var identityPersonalizationDataBuilderCmd = &cobra.Command{
 	Use:   "personalization-data-builder",
 	Short: "PersonalizationDataBuilderService operations",
@@ -45,6 +195,108 @@ var identityPersonalizationDataBuilderBuildCmd = &cobra.Command{
 		client := pb.NewPersonalizationDataBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityPersonalizationDataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersonalizationDataBuilderServiceClient(grpcConn)
+		req := &pb.PersonalizationDataBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identitySessionTranscriptMismatchExceptionCmd = &cobra.Command{
+	Use:   "session-transcript-mismatch-exception",
+	Short: "SessionTranscriptMismatchExceptionService operations",
+}
+
+var identitySessionTranscriptMismatchExceptionNewSessionTranscriptMismatchExceptionCmd = &cobra.Command{
+	Use:   "new-session-transcript-mismatch-exception",
+	Short: "NewSessionTranscriptMismatchException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionTranscriptMismatchExceptionServiceClient(grpcConn)
+		req := &pb.NewSessionTranscriptMismatchExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewSessionTranscriptMismatchException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identitySessionTranscriptMismatchExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionTranscriptMismatchExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCipherSuiteNotSupportedExceptionCmd = &cobra.Command{
+	Use:   "cipher-suite-not-supported-exception",
+	Short: "CipherSuiteNotSupportedExceptionService operations",
+}
+
+var identityCipherSuiteNotSupportedExceptionNewCipherSuiteNotSupportedExceptionCmd = &cobra.Command{
+	Use:   "new-cipher-suite-not-supported-exception",
+	Short: "NewCipherSuiteNotSupportedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCipherSuiteNotSupportedExceptionServiceClient(grpcConn)
+		req := &pb.NewCipherSuiteNotSupportedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCipherSuiteNotSupportedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCipherSuiteNotSupportedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCipherSuiteNotSupportedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -88,6 +340,25 @@ var identityAccessControlProfileIdGetIdCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAccessControlProfileIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessControlProfileIdServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -189,6 +460,22 @@ var identityCredentialDataResultGetStaticAuthenticationDataCmd = &cobra.Command{
 		client := pb.NewCredentialDataResultServiceClient(grpcConn)
 		req := &pb.GetStaticAuthenticationDataRequest{}
 		resp, err := client.GetStaticAuthenticationData(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCredentialDataResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialDataResultServiceClient(grpcConn)
+		req := &pb.CredentialDataResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -299,6 +586,22 @@ var identityCredentialDataResultEntriesGetStatusCmd = &cobra.Command{
 	},
 }
 
+var identityCredentialDataResultEntriesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialDataResultEntriesServiceClient(grpcConn)
+		req := &pb.CredentialDataResultEntriesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var identityAuthenticationKeyMetadataCmd = &cobra.Command{
 	Use:   "authentication-key-metadata",
 	Short: "AuthenticationKeyMetadataService operations",
@@ -329,6 +632,22 @@ var identityAuthenticationKeyMetadataGetUsageCountCmd = &cobra.Command{
 		client := pb.NewAuthenticationKeyMetadataServiceClient(grpcConn)
 		req := &pb.GetUsageCountRequest{}
 		resp, err := client.GetUsageCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAuthenticationKeyMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAuthenticationKeyMetadataServiceClient(grpcConn)
+		req := &pb.AuthenticationKeyMetadataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -410,6 +729,194 @@ var identityPresentationSessionSetSessionTranscriptCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSessionTranscript(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityPresentationSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresentationSessionServiceClient(grpcConn)
+		req := &pb.PresentationSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityMessageDecryptionExceptionCmd = &cobra.Command{
+	Use:   "message-decryption-exception",
+	Short: "MessageDecryptionExceptionService operations",
+}
+
+var identityMessageDecryptionExceptionNewMessageDecryptionExceptionCmd = &cobra.Command{
+	Use:   "new-message-decryption-exception",
+	Short: "NewMessageDecryptionException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageDecryptionExceptionServiceClient(grpcConn)
+		req := &pb.NewMessageDecryptionExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMessageDecryptionException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityMessageDecryptionExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageDecryptionExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityInvalidReaderSignatureExceptionCmd = &cobra.Command{
+	Use:   "invalid-reader-signature-exception",
+	Short: "InvalidReaderSignatureExceptionService operations",
+}
+
+var identityInvalidReaderSignatureExceptionNewInvalidReaderSignatureExceptionCmd = &cobra.Command{
+	Use:   "new-invalid-reader-signature-exception",
+	Short: "NewInvalidReaderSignatureException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidReaderSignatureExceptionServiceClient(grpcConn)
+		req := &pb.NewInvalidReaderSignatureExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewInvalidReaderSignatureException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityInvalidReaderSignatureExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidReaderSignatureExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCredentialExceptionCmd = &cobra.Command{
+	Use:   "credential-exception",
+	Short: "CredentialExceptionService operations",
+}
+
+var identityCredentialExceptionNewCredentialExceptionCmd = &cobra.Command{
+	Use:   "new-credential-exception",
+	Short: "NewCredentialException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialExceptionServiceClient(grpcConn)
+		req := &pb.NewCredentialExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCredentialException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCredentialExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityInvalidRequestMessageExceptionCmd = &cobra.Command{
+	Use:   "invalid-request-message-exception",
+	Short: "InvalidRequestMessageExceptionService operations",
+}
+
+var identityInvalidRequestMessageExceptionNewInvalidRequestMessageExceptionCmd = &cobra.Command{
+	Use:   "new-invalid-request-message-exception",
+	Short: "NewInvalidRequestMessageException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidRequestMessageExceptionServiceClient(grpcConn)
+		req := &pb.NewInvalidRequestMessageExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewInvalidRequestMessageException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityInvalidRequestMessageExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidRequestMessageExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -748,6 +1255,22 @@ var identityCredentialUpdateCmd = &cobra.Command{
 	},
 }
 
+var identityCredentialToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialServiceClient(grpcConn)
+		req := &pb.CredentialToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var identityCredentialStoreCmd = &cobra.Command{
 	Use:   "credential-store",
 	Short: "CredentialStoreService operations",
@@ -851,6 +1374,22 @@ var identityCredentialStoreGetSupportedDocTypesCmd = &cobra.Command{
 	},
 }
 
+var identityCredentialStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialStoreServiceClient(grpcConn)
+		req := &pb.CredentialStoreToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var identityCredentialStoreGetDirectAccessInstanceCmd = &cobra.Command{
 	Use:   "get-direct-access-instance",
 	Short: "GetDirectAccessInstance RPC",
@@ -882,6 +1421,27 @@ var identityCredentialStoreGetInstanceCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInstance(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAccessControlProfileCmd = &cobra.Command{
+	Use:   "access-control-profile",
+	Short: "AccessControlProfileService operations",
+}
+
+var identityAccessControlProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessControlProfileServiceClient(grpcConn)
+		req := &pb.AccessControlProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -960,6 +1520,22 @@ var identityAccessControlProfileBuilderSetUserAuthenticationTimeoutCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.SetUserAuthenticationTimeout(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityAccessControlProfileBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessControlProfileBuilderServiceClient(grpcConn)
+		req := &pb.AccessControlProfileBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1118,6 +1694,22 @@ var identityResultDataGetStatusCmd = &cobra.Command{
 	},
 }
 
+var identityResultDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResultDataServiceClient(grpcConn)
+		req := &pb.ResultDataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var identityWritableIdentityCredentialCmd = &cobra.Command{
 	Use:   "writable-identity-credential",
 	Short: "WritableIdentityCredentialService operations",
@@ -1154,6 +1746,65 @@ var identityWritableIdentityCredentialPersonalizeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Personalize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityWritableIdentityCredentialToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWritableIdentityCredentialServiceClient(grpcConn)
+		req := &pb.WritableIdentityCredentialToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityUnknownAuthenticationKeyExceptionCmd = &cobra.Command{
+	Use:   "unknown-authentication-key-exception",
+	Short: "UnknownAuthenticationKeyExceptionService operations",
+}
+
+var identityUnknownAuthenticationKeyExceptionNewUnknownAuthenticationKeyExceptionCmd = &cobra.Command{
+	Use:   "new-unknown-authentication-key-exception",
+	Short: "NewUnknownAuthenticationKeyException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnknownAuthenticationKeyExceptionServiceClient(grpcConn)
+		req := &pb.NewUnknownAuthenticationKeyExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewUnknownAuthenticationKeyException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityUnknownAuthenticationKeyExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnknownAuthenticationKeyExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1239,6 +1890,22 @@ var identityCredentialDataRequestIsIncrementUseCountCmd = &cobra.Command{
 		client := pb.NewCredentialDataRequestServiceClient(grpcConn)
 		req := &pb.IsIncrementUseCountRequest{}
 		resp, err := client.IsIncrementUseCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityCredentialDataRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialDataRequestServiceClient(grpcConn)
+		req := &pb.CredentialDataRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1362,15 +2029,104 @@ var identityCredentialDataRequestBuilderSetRequestMessageCmd = &cobra.Command{
 	},
 }
 
+var identityCredentialDataRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialDataRequestBuilderServiceClient(grpcConn)
+		req := &pb.CredentialDataRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityDocTypeNotSupportedExceptionCmd = &cobra.Command{
+	Use:   "doc-type-not-supported-exception",
+	Short: "DocTypeNotSupportedExceptionService operations",
+}
+
+var identityDocTypeNotSupportedExceptionNewDocTypeNotSupportedExceptionCmd = &cobra.Command{
+	Use:   "new-doc-type-not-supported-exception",
+	Short: "NewDocTypeNotSupportedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocTypeNotSupportedExceptionServiceClient(grpcConn)
+		req := &pb.NewDocTypeNotSupportedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewDocTypeNotSupportedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var identityDocTypeNotSupportedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocTypeNotSupportedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	identityEphemeralPublicKeyNotFoundExceptionNewEphemeralPublicKeyNotFoundExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityEphemeralPublicKeyNotFoundExceptionCmd.AddCommand(identityEphemeralPublicKeyNotFoundExceptionNewEphemeralPublicKeyNotFoundExceptionCmd)
+	identityEphemeralPublicKeyNotFoundExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityEphemeralPublicKeyNotFoundExceptionCmd.AddCommand(identityEphemeralPublicKeyNotFoundExceptionToStringCmd)
+	identityCmd.AddCommand(identityEphemeralPublicKeyNotFoundExceptionCmd)
+	identityNoAuthenticationKeyAvailableExceptionNewNoAuthenticationKeyAvailableExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityNoAuthenticationKeyAvailableExceptionCmd.AddCommand(identityNoAuthenticationKeyAvailableExceptionNewNoAuthenticationKeyAvailableExceptionCmd)
+	identityNoAuthenticationKeyAvailableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityNoAuthenticationKeyAvailableExceptionCmd.AddCommand(identityNoAuthenticationKeyAvailableExceptionToStringCmd)
+	identityCmd.AddCommand(identityNoAuthenticationKeyAvailableExceptionCmd)
+	identityAlreadyPersonalizedExceptionNewAlreadyPersonalizedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityAlreadyPersonalizedExceptionCmd.AddCommand(identityAlreadyPersonalizedExceptionNewAlreadyPersonalizedExceptionCmd)
+	identityAlreadyPersonalizedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityAlreadyPersonalizedExceptionCmd.AddCommand(identityAlreadyPersonalizedExceptionToStringCmd)
+	identityCmd.AddCommand(identityAlreadyPersonalizedExceptionCmd)
+	identityPersonalizationDataCmd.AddCommand(identityPersonalizationDataToStringCmd)
+	identityCmd.AddCommand(identityPersonalizationDataCmd)
 	identityPersonalizationDataBuilderAddAccessControlProfileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityPersonalizationDataBuilderCmd.AddCommand(identityPersonalizationDataBuilderAddAccessControlProfileCmd)
 	identityPersonalizationDataBuilderCmd.AddCommand(identityPersonalizationDataBuilderBuildCmd)
+	identityPersonalizationDataBuilderCmd.AddCommand(identityPersonalizationDataBuilderToStringCmd)
 	identityCmd.AddCommand(identityPersonalizationDataBuilderCmd)
+	identitySessionTranscriptMismatchExceptionNewSessionTranscriptMismatchExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identitySessionTranscriptMismatchExceptionCmd.AddCommand(identitySessionTranscriptMismatchExceptionNewSessionTranscriptMismatchExceptionCmd)
+	identitySessionTranscriptMismatchExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identitySessionTranscriptMismatchExceptionCmd.AddCommand(identitySessionTranscriptMismatchExceptionToStringCmd)
+	identityCmd.AddCommand(identitySessionTranscriptMismatchExceptionCmd)
+	identityCipherSuiteNotSupportedExceptionNewCipherSuiteNotSupportedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityCipherSuiteNotSupportedExceptionCmd.AddCommand(identityCipherSuiteNotSupportedExceptionNewCipherSuiteNotSupportedExceptionCmd)
+	identityCipherSuiteNotSupportedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityCipherSuiteNotSupportedExceptionCmd.AddCommand(identityCipherSuiteNotSupportedExceptionToStringCmd)
+	identityCmd.AddCommand(identityCipherSuiteNotSupportedExceptionCmd)
 	identityAccessControlProfileIdNewAccessControlProfileIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	identityAccessControlProfileIdCmd.AddCommand(identityAccessControlProfileIdNewAccessControlProfileIdCmd)
 	identityAccessControlProfileIdGetIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	identityAccessControlProfileIdCmd.AddCommand(identityAccessControlProfileIdGetIdCmd)
+	identityAccessControlProfileIdToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityAccessControlProfileIdCmd.AddCommand(identityAccessControlProfileIdToStringCmd)
 	identityCmd.AddCommand(identityAccessControlProfileIdCmd)
 	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultGetDeviceMacCmd)
 	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultGetDeviceNameSpacesCmd)
@@ -1378,6 +2134,7 @@ func init() {
 	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultGetDeviceSignedEntriesCmd)
 	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultGetIssuerSignedEntriesCmd)
 	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultGetStaticAuthenticationDataCmd)
+	identityCredentialDataResultCmd.AddCommand(identityCredentialDataResultToStringCmd)
 	identityCmd.AddCommand(identityCredentialDataResultCmd)
 	identityCredentialDataResultEntriesGetEntryCmd.Flags().String("arg0", "", "arg0 (string)")
 	identityCredentialDataResultEntriesGetEntryCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1390,9 +2147,11 @@ func init() {
 	identityCredentialDataResultEntriesGetStatusCmd.Flags().String("arg0", "", "arg0 (string)")
 	identityCredentialDataResultEntriesGetStatusCmd.Flags().String("arg1", "", "arg1 (string)")
 	identityCredentialDataResultEntriesCmd.AddCommand(identityCredentialDataResultEntriesGetStatusCmd)
+	identityCredentialDataResultEntriesCmd.AddCommand(identityCredentialDataResultEntriesToStringCmd)
 	identityCmd.AddCommand(identityCredentialDataResultEntriesCmd)
 	identityAuthenticationKeyMetadataCmd.AddCommand(identityAuthenticationKeyMetadataGetExpirationDateCmd)
 	identityAuthenticationKeyMetadataCmd.AddCommand(identityAuthenticationKeyMetadataGetUsageCountCmd)
+	identityAuthenticationKeyMetadataCmd.AddCommand(identityAuthenticationKeyMetadataToStringCmd)
 	identityCmd.AddCommand(identityAuthenticationKeyMetadataCmd)
 	identityPresentationSessionGetCredentialDataCmd.Flags().String("arg0", "", "arg0 (string)")
 	identityPresentationSessionGetCredentialDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1402,7 +2161,28 @@ func init() {
 	identityPresentationSessionCmd.AddCommand(identityPresentationSessionSetReaderEphemeralPublicKeyCmd)
 	identityPresentationSessionSetSessionTranscriptCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityPresentationSessionCmd.AddCommand(identityPresentationSessionSetSessionTranscriptCmd)
+	identityPresentationSessionCmd.AddCommand(identityPresentationSessionToStringCmd)
 	identityCmd.AddCommand(identityPresentationSessionCmd)
+	identityMessageDecryptionExceptionNewMessageDecryptionExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityMessageDecryptionExceptionCmd.AddCommand(identityMessageDecryptionExceptionNewMessageDecryptionExceptionCmd)
+	identityMessageDecryptionExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityMessageDecryptionExceptionCmd.AddCommand(identityMessageDecryptionExceptionToStringCmd)
+	identityCmd.AddCommand(identityMessageDecryptionExceptionCmd)
+	identityInvalidReaderSignatureExceptionNewInvalidReaderSignatureExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityInvalidReaderSignatureExceptionCmd.AddCommand(identityInvalidReaderSignatureExceptionNewInvalidReaderSignatureExceptionCmd)
+	identityInvalidReaderSignatureExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityInvalidReaderSignatureExceptionCmd.AddCommand(identityInvalidReaderSignatureExceptionToStringCmd)
+	identityCmd.AddCommand(identityInvalidReaderSignatureExceptionCmd)
+	identityCredentialExceptionNewCredentialExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityCredentialExceptionCmd.AddCommand(identityCredentialExceptionNewCredentialExceptionCmd)
+	identityCredentialExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityCredentialExceptionCmd.AddCommand(identityCredentialExceptionToStringCmd)
+	identityCmd.AddCommand(identityCredentialExceptionCmd)
+	identityInvalidRequestMessageExceptionNewInvalidRequestMessageExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityInvalidRequestMessageExceptionCmd.AddCommand(identityInvalidRequestMessageExceptionNewInvalidRequestMessageExceptionCmd)
+	identityInvalidRequestMessageExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityInvalidRequestMessageExceptionCmd.AddCommand(identityInvalidRequestMessageExceptionToStringCmd)
+	identityCmd.AddCommand(identityInvalidRequestMessageExceptionCmd)
 	identityCredentialCmd.AddCommand(identityCredentialCreateEphemeralKeyPairCmd)
 	identityCredentialDecryptMessageFromReaderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityCredentialCmd.AddCommand(identityCredentialDecryptMessageFromReaderCmd)
@@ -1438,6 +2218,7 @@ func init() {
 	identityCredentialCmd.AddCommand(identityCredentialStoreStaticAuthenticationData3_1Cmd)
 	identityCredentialUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityCredentialCmd.AddCommand(identityCredentialUpdateCmd)
+	identityCredentialCmd.AddCommand(identityCredentialToStringCmd)
 	identityCmd.AddCommand(identityCredentialCmd)
 	identityCredentialStoreCreateCredentialCmd.Flags().String("arg0", "", "arg0 (string)")
 	identityCredentialStoreCreateCredentialCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1450,11 +2231,14 @@ func init() {
 	identityCredentialStoreGetCredentialByNameCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	identityCredentialStoreCmd.AddCommand(identityCredentialStoreGetCredentialByNameCmd)
 	identityCredentialStoreCmd.AddCommand(identityCredentialStoreGetSupportedDocTypesCmd)
+	identityCredentialStoreCmd.AddCommand(identityCredentialStoreToStringCmd)
 	identityCredentialStoreGetDirectAccessInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityCredentialStoreCmd.AddCommand(identityCredentialStoreGetDirectAccessInstanceCmd)
 	identityCredentialStoreGetInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityCredentialStoreCmd.AddCommand(identityCredentialStoreGetInstanceCmd)
 	identityCmd.AddCommand(identityCredentialStoreCmd)
+	identityAccessControlProfileCmd.AddCommand(identityAccessControlProfileToStringCmd)
+	identityCmd.AddCommand(identityAccessControlProfileCmd)
 	identityAccessControlProfileBuilderCmd.AddCommand(identityAccessControlProfileBuilderBuildCmd)
 	identityAccessControlProfileBuilderSetReaderCertificateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityAccessControlProfileBuilderCmd.AddCommand(identityAccessControlProfileBuilderSetReaderCertificateCmd)
@@ -1462,6 +2246,7 @@ func init() {
 	identityAccessControlProfileBuilderCmd.AddCommand(identityAccessControlProfileBuilderSetUserAuthenticationRequiredCmd)
 	identityAccessControlProfileBuilderSetUserAuthenticationTimeoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityAccessControlProfileBuilderCmd.AddCommand(identityAccessControlProfileBuilderSetUserAuthenticationTimeoutCmd)
+	identityAccessControlProfileBuilderCmd.AddCommand(identityAccessControlProfileBuilderToStringCmd)
 	identityCmd.AddCommand(identityAccessControlProfileBuilderCmd)
 	identityResultDataCmd.AddCommand(identityResultDataGetAuthenticatedDataCmd)
 	identityResultDataGetEntryCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -1477,17 +2262,25 @@ func init() {
 	identityResultDataGetStatusCmd.Flags().String("arg0", "", "arg0 (string)")
 	identityResultDataGetStatusCmd.Flags().String("arg1", "", "arg1 (string)")
 	identityResultDataCmd.AddCommand(identityResultDataGetStatusCmd)
+	identityResultDataCmd.AddCommand(identityResultDataToStringCmd)
 	identityCmd.AddCommand(identityResultDataCmd)
 	identityWritableIdentityCredentialGetCredentialKeyCertificateChainCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityWritableIdentityCredentialCmd.AddCommand(identityWritableIdentityCredentialGetCredentialKeyCertificateChainCmd)
 	identityWritableIdentityCredentialPersonalizeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityWritableIdentityCredentialCmd.AddCommand(identityWritableIdentityCredentialPersonalizeCmd)
+	identityWritableIdentityCredentialCmd.AddCommand(identityWritableIdentityCredentialToStringCmd)
 	identityCmd.AddCommand(identityWritableIdentityCredentialCmd)
+	identityUnknownAuthenticationKeyExceptionNewUnknownAuthenticationKeyExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityUnknownAuthenticationKeyExceptionCmd.AddCommand(identityUnknownAuthenticationKeyExceptionNewUnknownAuthenticationKeyExceptionCmd)
+	identityUnknownAuthenticationKeyExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityUnknownAuthenticationKeyExceptionCmd.AddCommand(identityUnknownAuthenticationKeyExceptionToStringCmd)
+	identityCmd.AddCommand(identityUnknownAuthenticationKeyExceptionCmd)
 	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestGetReaderSignatureCmd)
 	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestGetRequestMessageCmd)
 	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestIsAllowUsingExhaustedKeysCmd)
 	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestIsAllowUsingExpiredKeysCmd)
 	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestIsIncrementUseCountCmd)
+	identityCredentialDataRequestCmd.AddCommand(identityCredentialDataRequestToStringCmd)
 	identityCmd.AddCommand(identityCredentialDataRequestCmd)
 	identityCredentialDataRequestBuilderCmd.AddCommand(identityCredentialDataRequestBuilderBuildCmd)
 	identityCredentialDataRequestBuilderSetAllowUsingExhaustedKeysCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -1500,6 +2293,12 @@ func init() {
 	identityCredentialDataRequestBuilderCmd.AddCommand(identityCredentialDataRequestBuilderSetReaderSignatureCmd)
 	identityCredentialDataRequestBuilderSetRequestMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	identityCredentialDataRequestBuilderCmd.AddCommand(identityCredentialDataRequestBuilderSetRequestMessageCmd)
+	identityCredentialDataRequestBuilderCmd.AddCommand(identityCredentialDataRequestBuilderToStringCmd)
 	identityCmd.AddCommand(identityCredentialDataRequestBuilderCmd)
+	identityDocTypeNotSupportedExceptionNewDocTypeNotSupportedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	identityDocTypeNotSupportedExceptionCmd.AddCommand(identityDocTypeNotSupportedExceptionNewDocTypeNotSupportedExceptionCmd)
+	identityDocTypeNotSupportedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	identityDocTypeNotSupportedExceptionCmd.AddCommand(identityDocTypeNotSupportedExceptionToStringCmd)
+	identityCmd.AddCommand(identityDocTypeNotSupportedExceptionCmd)
 	rootCmd.AddCommand(identityCmd)
 }

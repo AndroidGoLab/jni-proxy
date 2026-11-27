@@ -318,6 +318,7 @@ service ComplexChannelBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetChannel (SetChannelRequest) returns (SetChannelResponse);
   rpc SetPreambleIndex (SetPreambleIndexRequest) returns (SetPreambleIndexResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AddressService {
@@ -357,6 +358,7 @@ service RangingParamsBuilderService {
   rpc SetSlotDuration (SetSlotDurationRequest) returns (SetSlotDurationResponse);
   rpc SetSubSessionId (SetSubSessionIdRequest) returns (SetSubSessionIdResponse);
   rpc SetSubSessionKeyInfo (SetSubSessionKeyInfoRequest) returns (SetSubSessionKeyInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RangingCapabilitiesService {

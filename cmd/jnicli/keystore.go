@@ -12,6 +12,86 @@ var keystoreCmd = &cobra.Command{
 	Short: "keystore service operations",
 }
 
+var keystoreUserPresenceUnavailableExceptionCmd = &cobra.Command{
+	Use:   "user-presence-unavailable-exception",
+	Short: "UserPresenceUnavailableExceptionService operations",
+}
+
+var keystoreUserPresenceUnavailableExceptionNewUserPresenceUnavailableExceptionCmd = &cobra.Command{
+	Use:   "new-user-presence-unavailable-exception",
+	Short: "NewUserPresenceUnavailableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserPresenceUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.NewUserPresenceUnavailableExceptionRequest{}
+		resp, err := client.NewUserPresenceUnavailableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreUserPresenceUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserPresenceUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreUserNotAuthenticatedExceptionCmd = &cobra.Command{
+	Use:   "user-not-authenticated-exception",
+	Short: "UserNotAuthenticatedExceptionService operations",
+}
+
+var keystoreUserNotAuthenticatedExceptionNewUserNotAuthenticatedExceptionCmd = &cobra.Command{
+	Use:   "new-user-not-authenticated-exception",
+	Short: "NewUserNotAuthenticatedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserNotAuthenticatedExceptionServiceClient(grpcConn)
+		req := &pb.NewUserNotAuthenticatedExceptionRequest{}
+		resp, err := client.NewUserNotAuthenticatedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreUserNotAuthenticatedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserNotAuthenticatedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keystoreKeyStoreManagerCmd = &cobra.Command{
 	Use:   "key-store-manager",
 	Short: "KeyStoreManagerService operations",
@@ -137,6 +217,22 @@ var keystoreKeyStoreManagerRevokeKeyAccessCmd = &cobra.Command{
 	},
 }
 
+var keystoreKeyStoreManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyStoreManagerServiceClient(grpcConn)
+		req := &pb.KeyStoreManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keystoreWrappedKeyEntryCmd = &cobra.Command{
 	Use:   "wrapped-key-entry",
 	Short: "WrappedKeyEntryService operations",
@@ -246,6 +342,105 @@ var keystoreWrappedKeyEntryGetWrappingKeyAliasCmd = &cobra.Command{
 	},
 }
 
+var keystoreWrappedKeyEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWrappedKeyEntryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyNotYetValidExceptionCmd = &cobra.Command{
+	Use:   "key-not-yet-valid-exception",
+	Short: "KeyNotYetValidExceptionService operations",
+}
+
+var keystoreKeyNotYetValidExceptionNewKeyNotYetValidExceptionCmd = &cobra.Command{
+	Use:   "new-key-not-yet-valid-exception",
+	Short: "NewKeyNotYetValidException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyNotYetValidExceptionServiceClient(grpcConn)
+		req := &pb.NewKeyNotYetValidExceptionRequest{}
+		resp, err := client.NewKeyNotYetValidException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyNotYetValidExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyNotYetValidExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyPermanentlyInvalidatedExceptionCmd = &cobra.Command{
+	Use:   "key-permanently-invalidated-exception",
+	Short: "KeyPermanentlyInvalidatedExceptionService operations",
+}
+
+var keystoreKeyPermanentlyInvalidatedExceptionNewKeyPermanentlyInvalidatedExceptionCmd = &cobra.Command{
+	Use:   "new-key-permanently-invalidated-exception",
+	Short: "NewKeyPermanentlyInvalidatedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyPermanentlyInvalidatedExceptionServiceClient(grpcConn)
+		req := &pb.NewKeyPermanentlyInvalidatedExceptionRequest{}
+		resp, err := client.NewKeyPermanentlyInvalidatedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyPermanentlyInvalidatedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyPermanentlyInvalidatedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keystoreBackendBusyExceptionCmd = &cobra.Command{
 	Use:   "backend-busy-exception",
 	Short: "BackendBusyExceptionService operations",
@@ -282,6 +477,86 @@ var keystoreBackendBusyExceptionGetBackOffHintMillisCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetBackOffHintMillis(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreBackendBusyExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBackendBusyExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreSecureKeyImportUnavailableExceptionCmd = &cobra.Command{
+	Use:   "secure-key-import-unavailable-exception",
+	Short: "SecureKeyImportUnavailableExceptionService operations",
+}
+
+var keystoreSecureKeyImportUnavailableExceptionNewSecureKeyImportUnavailableExceptionCmd = &cobra.Command{
+	Use:   "new-secure-key-import-unavailable-exception",
+	Short: "NewSecureKeyImportUnavailableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecureKeyImportUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.NewSecureKeyImportUnavailableExceptionRequest{}
+		resp, err := client.NewSecureKeyImportUnavailableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreSecureKeyImportUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecureKeyImportUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyPropertiesCmd = &cobra.Command{
+	Use:   "key-properties",
+	Short: "KeyPropertiesService operations",
+}
+
+var keystoreKeyPropertiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyPropertiesServiceClient(grpcConn)
+		req := &pb.KeyPropertiesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -639,6 +914,102 @@ var keystoreKeyInfoIsUserConfirmationRequiredCmd = &cobra.Command{
 		client := pb.NewKeyInfoServiceClient(grpcConn)
 		req := &pb.IsUserConfirmationRequiredRequest{}
 		resp, err := client.IsUserConfirmationRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyInfoServiceClient(grpcConn)
+		req := &pb.KeyInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreStrongBoxUnavailableExceptionCmd = &cobra.Command{
+	Use:   "strong-box-unavailable-exception",
+	Short: "StrongBoxUnavailableExceptionService operations",
+}
+
+var keystoreStrongBoxUnavailableExceptionNewStrongBoxUnavailableExceptionCmd = &cobra.Command{
+	Use:   "new-strong-box-unavailable-exception",
+	Short: "NewStrongBoxUnavailableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrongBoxUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.NewStrongBoxUnavailableExceptionRequest{}
+		resp, err := client.NewStrongBoxUnavailableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreStrongBoxUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrongBoxUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyExpiredExceptionCmd = &cobra.Command{
+	Use:   "key-expired-exception",
+	Short: "KeyExpiredExceptionService operations",
+}
+
+var keystoreKeyExpiredExceptionNewKeyExpiredExceptionCmd = &cobra.Command{
+	Use:   "new-key-expired-exception",
+	Short: "NewKeyExpiredException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyExpiredExceptionServiceClient(grpcConn)
+		req := &pb.NewKeyExpiredExceptionRequest{}
+		resp, err := client.NewKeyExpiredException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyExpiredExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyExpiredExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1156,6 +1527,22 @@ var keystoreKeyGenParameterSpecIsUserPresenceRequiredCmd = &cobra.Command{
 		client := pb.NewKeyGenParameterSpecServiceClient(grpcConn)
 		req := &pb.IsUserPresenceRequiredRequest{}
 		resp, err := client.IsUserPresenceRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyGenParameterSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyGenParameterSpecServiceClient(grpcConn)
+		req := &pb.KeyGenParameterSpecToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1738,6 +2125,22 @@ var keystoreKeyGenParameterSpecBuilderSetUserPresenceRequiredCmd = &cobra.Comman
 	},
 }
 
+var keystoreKeyGenParameterSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyGenParameterSpecBuilderServiceClient(grpcConn)
+		req := &pb.KeyGenParameterSpecBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var keystoreKeyProtectionCmd = &cobra.Command{
 	Use:   "key-protection",
 	Short: "KeyProtectionService operations",
@@ -2072,6 +2475,22 @@ var keystoreKeyProtectionIsUserPresenceRequiredCmd = &cobra.Command{
 		client := pb.NewKeyProtectionServiceClient(grpcConn)
 		req := &pb.IsUserPresenceRequiredRequest{}
 		resp, err := client.IsUserPresenceRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var keystoreKeyProtectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyProtectionServiceClient(grpcConn)
+		req := &pb.KeyProtectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2483,7 +2902,31 @@ var keystoreKeyProtectionBuilderSetUserPresenceRequiredCmd = &cobra.Command{
 	},
 }
 
+var keystoreKeyProtectionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyProtectionBuilderServiceClient(grpcConn)
+		req := &pb.KeyProtectionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	keystoreUserPresenceUnavailableExceptionCmd.AddCommand(keystoreUserPresenceUnavailableExceptionNewUserPresenceUnavailableExceptionCmd)
+	keystoreUserPresenceUnavailableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreUserPresenceUnavailableExceptionCmd.AddCommand(keystoreUserPresenceUnavailableExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreUserPresenceUnavailableExceptionCmd)
+	keystoreUserNotAuthenticatedExceptionCmd.AddCommand(keystoreUserNotAuthenticatedExceptionNewUserNotAuthenticatedExceptionCmd)
+	keystoreUserNotAuthenticatedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreUserNotAuthenticatedExceptionCmd.AddCommand(keystoreUserNotAuthenticatedExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreUserNotAuthenticatedExceptionCmd)
 	keystoreKeyStoreManagerGetGrantedCertificateChainFromIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	keystoreKeyStoreManagerCmd.AddCommand(keystoreKeyStoreManagerGetGrantedCertificateChainFromIdCmd)
 	keystoreKeyStoreManagerGetGrantedKeyFromIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2498,6 +2941,7 @@ func init() {
 	keystoreKeyStoreManagerRevokeKeyAccessCmd.Flags().String("arg0", "", "arg0 (string)")
 	keystoreKeyStoreManagerRevokeKeyAccessCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	keystoreKeyStoreManagerCmd.AddCommand(keystoreKeyStoreManagerRevokeKeyAccessCmd)
+	keystoreKeyStoreManagerCmd.AddCommand(keystoreKeyStoreManagerToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyStoreManagerCmd)
 	keystoreWrappedKeyEntryNewWrappedKeyEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	keystoreWrappedKeyEntryNewWrappedKeyEntryCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2512,12 +2956,30 @@ func init() {
 	keystoreWrappedKeyEntryCmd.AddCommand(keystoreWrappedKeyEntryGetWrappedKeyBytesCmd)
 	keystoreWrappedKeyEntryGetWrappingKeyAliasCmd.Flags().Int64("handle", 0, "handle (int64)")
 	keystoreWrappedKeyEntryCmd.AddCommand(keystoreWrappedKeyEntryGetWrappingKeyAliasCmd)
+	keystoreWrappedKeyEntryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreWrappedKeyEntryCmd.AddCommand(keystoreWrappedKeyEntryToStringCmd)
 	keystoreCmd.AddCommand(keystoreWrappedKeyEntryCmd)
+	keystoreKeyNotYetValidExceptionCmd.AddCommand(keystoreKeyNotYetValidExceptionNewKeyNotYetValidExceptionCmd)
+	keystoreKeyNotYetValidExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreKeyNotYetValidExceptionCmd.AddCommand(keystoreKeyNotYetValidExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreKeyNotYetValidExceptionCmd)
+	keystoreKeyPermanentlyInvalidatedExceptionCmd.AddCommand(keystoreKeyPermanentlyInvalidatedExceptionNewKeyPermanentlyInvalidatedExceptionCmd)
+	keystoreKeyPermanentlyInvalidatedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreKeyPermanentlyInvalidatedExceptionCmd.AddCommand(keystoreKeyPermanentlyInvalidatedExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreKeyPermanentlyInvalidatedExceptionCmd)
 	keystoreBackendBusyExceptionNewBackendBusyExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	keystoreBackendBusyExceptionCmd.AddCommand(keystoreBackendBusyExceptionNewBackendBusyExceptionCmd)
 	keystoreBackendBusyExceptionGetBackOffHintMillisCmd.Flags().Int64("handle", 0, "handle (int64)")
 	keystoreBackendBusyExceptionCmd.AddCommand(keystoreBackendBusyExceptionGetBackOffHintMillisCmd)
+	keystoreBackendBusyExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreBackendBusyExceptionCmd.AddCommand(keystoreBackendBusyExceptionToStringCmd)
 	keystoreCmd.AddCommand(keystoreBackendBusyExceptionCmd)
+	keystoreSecureKeyImportUnavailableExceptionCmd.AddCommand(keystoreSecureKeyImportUnavailableExceptionNewSecureKeyImportUnavailableExceptionCmd)
+	keystoreSecureKeyImportUnavailableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreSecureKeyImportUnavailableExceptionCmd.AddCommand(keystoreSecureKeyImportUnavailableExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreSecureKeyImportUnavailableExceptionCmd)
+	keystoreKeyPropertiesCmd.AddCommand(keystoreKeyPropertiesToStringCmd)
+	keystoreCmd.AddCommand(keystoreKeyPropertiesCmd)
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoGetBlockModesCmd)
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoGetDigestsCmd)
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoGetEncryptionPaddingsCmd)
@@ -2540,7 +3002,16 @@ func init() {
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoIsUserAuthenticationRequirementEnforcedBySecureHardwareCmd)
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoIsUserAuthenticationValidWhileOnBodyCmd)
 	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoIsUserConfirmationRequiredCmd)
+	keystoreKeyInfoCmd.AddCommand(keystoreKeyInfoToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyInfoCmd)
+	keystoreStrongBoxUnavailableExceptionCmd.AddCommand(keystoreStrongBoxUnavailableExceptionNewStrongBoxUnavailableExceptionCmd)
+	keystoreStrongBoxUnavailableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreStrongBoxUnavailableExceptionCmd.AddCommand(keystoreStrongBoxUnavailableExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreStrongBoxUnavailableExceptionCmd)
+	keystoreKeyExpiredExceptionCmd.AddCommand(keystoreKeyExpiredExceptionNewKeyExpiredExceptionCmd)
+	keystoreKeyExpiredExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	keystoreKeyExpiredExceptionCmd.AddCommand(keystoreKeyExpiredExceptionToStringCmd)
+	keystoreCmd.AddCommand(keystoreKeyExpiredExceptionCmd)
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecGetAlgorithmParameterSpecCmd)
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecGetAttestKeyAliasCmd)
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecGetAttestationChallengeCmd)
@@ -2573,6 +3044,7 @@ func init() {
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecIsUserAuthenticationValidWhileOnBodyCmd)
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecIsUserConfirmationRequiredCmd)
 	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecIsUserPresenceRequiredCmd)
+	keystoreKeyGenParameterSpecCmd.AddCommand(keystoreKeyGenParameterSpecToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyGenParameterSpecCmd)
 	keystoreKeyGenParameterSpecBuilderCmd.AddCommand(keystoreKeyGenParameterSpecBuilderBuildCmd)
 	keystoreKeyGenParameterSpecBuilderSetAlgorithmParameterSpecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2634,6 +3106,7 @@ func init() {
 	keystoreKeyGenParameterSpecBuilderCmd.AddCommand(keystoreKeyGenParameterSpecBuilderSetUserConfirmationRequiredCmd)
 	keystoreKeyGenParameterSpecBuilderSetUserPresenceRequiredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	keystoreKeyGenParameterSpecBuilderCmd.AddCommand(keystoreKeyGenParameterSpecBuilderSetUserPresenceRequiredCmd)
+	keystoreKeyGenParameterSpecBuilderCmd.AddCommand(keystoreKeyGenParameterSpecBuilderToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyGenParameterSpecBuilderCmd)
 	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionGetBlockModesCmd)
 	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionGetDigestsCmd)
@@ -2656,6 +3129,7 @@ func init() {
 	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionIsUserAuthenticationValidWhileOnBodyCmd)
 	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionIsUserConfirmationRequiredCmd)
 	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionIsUserPresenceRequiredCmd)
+	keystoreKeyProtectionCmd.AddCommand(keystoreKeyProtectionToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyProtectionCmd)
 	keystoreKeyProtectionBuilderCmd.AddCommand(keystoreKeyProtectionBuilderBuildCmd)
 	keystoreKeyProtectionBuilderSetBlockModesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2699,6 +3173,7 @@ func init() {
 	keystoreKeyProtectionBuilderCmd.AddCommand(keystoreKeyProtectionBuilderSetUserConfirmationRequiredCmd)
 	keystoreKeyProtectionBuilderSetUserPresenceRequiredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	keystoreKeyProtectionBuilderCmd.AddCommand(keystoreKeyProtectionBuilderSetUserPresenceRequiredCmd)
+	keystoreKeyProtectionBuilderCmd.AddCommand(keystoreKeyProtectionBuilderToStringCmd)
 	keystoreCmd.AddCommand(keystoreKeyProtectionBuilderCmd)
 	rootCmd.AddCommand(keystoreCmd)
 }

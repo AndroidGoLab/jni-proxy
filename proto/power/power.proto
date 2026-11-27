@@ -197,6 +197,13 @@ message RemoveThermalStatusListenerRequest {
 message RemoveThermalStatusListenerResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnThermalStatusChangedRequest {
   int32 arg0 = 1;
 }
@@ -259,13 +266,6 @@ message SetWorkSourceRequest {
 message SetWorkSourceResponse {
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message OnStateChangedRequest {
   bool arg0 = 1;
 }
@@ -300,10 +300,16 @@ service ManagerService {
   rpc Reboot (RebootRequest) returns (RebootResponse);
   rpc RemoveThermalHeadroomListener (RemoveThermalHeadroomListenerRequest) returns (RemoveThermalHeadroomListenerResponse);
   rpc RemoveThermalStatusListener (RemoveThermalStatusListenerRequest) returns (RemoveThermalStatusListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ManagerOnThermalHeadroomChangedListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnThermalStatusChangedListenerService {
   rpc OnThermalStatusChanged (OnThermalStatusChangedRequest) returns (OnThermalStatusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerWakeLockService {
@@ -320,4 +326,5 @@ service ManagerWakeLockService {
 
 service ManagerWakeLockStateListenerService {
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

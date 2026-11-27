@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/audiofx"
@@ -113,6 +112,20 @@ func (s *PresetReverbServer) SetProperties(ctx context.Context, req *pb.SetPrope
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
+}
+
+func (s *PresetReverbServer) ToString(ctx context.Context, req *pb.PresetReverbToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PresetReverb{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // EnvironmentalReverbServer implements pb.EnvironmentalReverbServiceServer.
@@ -454,6 +467,20 @@ func (s *EnvironmentalReverbServer) SetRoomLevel(ctx context.Context, req *pb.Se
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRoomLevelResponse{}, nil
+}
+
+func (s *EnvironmentalReverbServer) ToString(ctx context.Context, req *pb.EnvironmentalReverbToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EnvironmentalReverb{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DynamicsProcessingServer implements pb.DynamicsProcessingServiceServer.
@@ -947,6 +974,20 @@ func (s *DynamicsProcessingServer) SetPreEqByChannelIndex(ctx context.Context, r
 	return &pb.SetPreEqByChannelIndexResponse{}, nil
 }
 
+func (s *DynamicsProcessingServer) ToString(ctx context.Context, req *pb.DynamicsProcessingToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BassBoostServer implements pb.BassBoostServiceServer.
 type BassBoostServer struct {
 	pb.UnimplementedBassBoostServiceServer
@@ -1059,6 +1100,20 @@ func (s *BassBoostServer) SetStrength(ctx context.Context, req *pb.SetStrengthRe
 	return &pb.SetStrengthResponse{}, nil
 }
 
+func (s *BassBoostServer) ToString(ctx context.Context, req *pb.BassBoostToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BassBoost{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // LoudnessEnhancerServer implements pb.LoudnessEnhancerServiceServer.
 type LoudnessEnhancerServer struct {
 	pb.UnimplementedLoudnessEnhancerServiceServer
@@ -1106,6 +1161,20 @@ func (s *LoudnessEnhancerServer) SetTargetGain(ctx context.Context, req *pb.SetT
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTargetGainResponse{}, nil
+}
+
+func (s *LoudnessEnhancerServer) ToString(ctx context.Context, req *pb.LoudnessEnhancerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LoudnessEnhancer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // EqualizerServer implements pb.EqualizerServiceServer.
@@ -1349,6 +1418,20 @@ func (s *EqualizerServer) UsePreset(ctx context.Context, req *pb.UsePresetReques
 	return &pb.UsePresetResponse{}, nil
 }
 
+func (s *EqualizerServer) ToString(ctx context.Context, req *pb.EqualizerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Equalizer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // VisualizerServer implements pb.VisualizerServiceServer.
 type VisualizerServer struct {
 	pb.UnimplementedVisualizerServiceServer
@@ -1566,6 +1649,20 @@ func (s *VisualizerServer) SetScalingMode(ctx context.Context, req *pb.SetScalin
 	return &pb.SetScalingModeResponse{Result: result}, nil
 }
 
+func (s *VisualizerServer) ToString(ctx context.Context, req *pb.VisualizerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Visualizer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *VisualizerServer) GetCaptureSizeRange(ctx context.Context, req *pb.GetCaptureSizeRangeRequest) (*pb.GetCaptureSizeRangeResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1769,4 +1866,18 @@ func (s *VirtualizerServer) SetStrength(ctx context.Context, req *pb.SetStrength
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStrengthResponse{}, nil
+}
+
+func (s *VirtualizerServer) ToString(ctx context.Context, req *pb.VirtualizerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Virtualizer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

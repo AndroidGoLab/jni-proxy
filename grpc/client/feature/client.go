@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// MmTelFeatureClient wraps the gRPC MmTelFeatureService client.
+type MmTelFeatureClient struct {
+	svc pb.MmTelFeatureServiceClient
+}
+
+// NewMmTelFeatureClient creates a new MmTelFeature client.
+func NewMmTelFeatureClient(cc grpc.ClientConnInterface) *MmTelFeatureClient {
+	return &MmTelFeatureClient{
+		svc: pb.NewMmTelFeatureServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MmTelFeatureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MmTelFeatureMmTelCapabilitiesClient wraps the gRPC MmTelFeatureMmTelCapabilitiesService client.
 type MmTelFeatureMmTelCapabilitiesClient struct {
 	svc pb.MmTelFeatureMmTelCapabilitiesServiceClient

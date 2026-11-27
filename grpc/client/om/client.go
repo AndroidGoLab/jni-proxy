@@ -162,6 +162,17 @@ func (c *FabricatedOverlayClient) SetTargetOverlayable(ctx context.Context, hand
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FabricatedOverlayClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FabricatedOverlayToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OverlayIdentifierClient wraps the gRPC OverlayIdentifierService client.
 type OverlayIdentifierClient struct {
 	svc pb.OverlayIdentifierServiceClient
@@ -248,6 +259,15 @@ func (c *OverlayManagerClient) GetOverlayInfosForTarget(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OverlayManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

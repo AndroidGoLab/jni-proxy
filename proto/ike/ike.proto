@@ -42,6 +42,13 @@ message IsIkeExtensionEnabledResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AddIkeExtensionRequest {
   int32 arg0 = 1;
 }
@@ -136,6 +143,10 @@ message GetRemoteAddressResponse {
   int64 result = 1;
 }
 
+message SessionConnectionInfoToStringRequest {
+  int64 handle = 1;
+}
+
 message EqualsRequest {
   int64 arg0 = 1;
 }
@@ -207,6 +218,10 @@ message DerAsn1DnIdentificationHashCodeRequest {
   int64 handle = 1;
 }
 
+message DerAsn1DnIdentificationToStringRequest {
+  int64 handle = 1;
+}
+
 message GetDhGroupsRequest {
 }
 
@@ -219,13 +234,6 @@ message GetIntegrityAlgorithmsRequest {
 
 message GetIntegrityAlgorithmsResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message GetSupportedDhGroupsRequest {
@@ -505,6 +513,10 @@ message Rfc822AddrIdentificationHashCodeRequest {
   int64 handle = 1;
 }
 
+message Rfc822AddrIdentificationToStringRequest {
+  int64 handle = 1;
+}
+
 message NewTrafficSelectorRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -522,6 +534,10 @@ message TrafficSelectorEqualsRequest {
 }
 
 message TrafficSelectorHashCodeRequest {
+  int64 handle = 1;
+}
+
+message TrafficSelectorToStringRequest {
   int64 handle = 1;
 }
 
@@ -620,6 +636,10 @@ message OpenChildSessionRequest {
 message OpenChildSessionResponse {
 }
 
+message SessionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewIpv4AddrIdentificationRequest {
   int64 arg0 = 1;
 }
@@ -637,6 +657,10 @@ message Ipv4AddrIdentificationHashCodeRequest {
   int64 handle = 1;
 }
 
+message Ipv4AddrIdentificationToStringRequest {
+  int64 handle = 1;
+}
+
 message NewIpv6AddrIdentificationRequest {
   int64 arg0 = 1;
 }
@@ -651,6 +675,10 @@ message Ipv6AddrIdentificationEqualsRequest {
 }
 
 message Ipv6AddrIdentificationHashCodeRequest {
+  int64 handle = 1;
+}
+
+message Ipv6AddrIdentificationToStringRequest {
   int64 handle = 1;
 }
 
@@ -685,6 +713,10 @@ message GetTunnelModeChildSessionParamsResponse {
 }
 
 message TunnelConnectionParamsHashCodeRequest {
+  int64 handle = 1;
+}
+
+message TunnelConnectionParamsToStringRequest {
   int64 handle = 1;
 }
 
@@ -734,6 +766,10 @@ message KeyIdIdentificationHashCodeRequest {
   int64 handle = 1;
 }
 
+message KeyIdIdentificationToStringRequest {
+  int64 handle = 1;
+}
+
 message NewFqdnIdentificationRequest {
   string arg0 = 1;
 }
@@ -748,6 +784,10 @@ message FqdnIdentificationEqualsRequest {
 }
 
 message FqdnIdentificationHashCodeRequest {
+  int64 handle = 1;
+}
+
+message FqdnIdentificationToStringRequest {
   int64 handle = 1;
 }
 
@@ -850,6 +890,7 @@ service SessionConfigurationService {
   rpc GetRemoteApplicationVersion (GetRemoteApplicationVersionRequest) returns (GetRemoteApplicationVersionResponse);
   rpc GetRemoteVendorIds (GetRemoteVendorIdsRequest) returns (GetRemoteVendorIdsResponse);
   rpc IsIkeExtensionEnabled (IsIkeExtensionEnabledRequest) returns (IsIkeExtensionEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigurationBuilderService {
@@ -861,6 +902,7 @@ service SessionConfigurationBuilderService {
   rpc ClearRemoteVendorIds (ClearRemoteVendorIdsRequest) returns (ClearRemoteVendorIdsResponse);
   rpc SetEapInfo (SetEapInfoRequest) returns (SetEapInfoResponse);
   rpc SetRemoteApplicationVersion (SetRemoteApplicationVersionRequest) returns (SetRemoteApplicationVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConnectionInfoService {
@@ -868,11 +910,13 @@ service SessionConnectionInfoService {
   rpc GetLocalAddress (GetLocalAddressRequest) returns (GetLocalAddressResponse);
   rpc GetNetwork (GetNetworkRequest) returns (GetNetworkResponse);
   rpc GetRemoteAddress (GetRemoteAddressRequest) returns (GetRemoteAddressResponse);
+  rpc ToString (SessionConnectionInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ChildSaProposalService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetSupportedEncryptionAlgorithms (GetSupportedEncryptionAlgorithmsRequest) returns (GetSupportedEncryptionAlgorithmsResponse);
   rpc GetSupportedIntegrityAlgorithms (GetSupportedIntegrityAlgorithmsRequest) returns (GetSupportedIntegrityAlgorithmsResponse);
 }
@@ -882,12 +926,14 @@ service ChildSaProposalBuilderService {
   rpc AddEncryptionAlgorithm (AddEncryptionAlgorithmRequest) returns (AddEncryptionAlgorithmResponse);
   rpc AddIntegrityAlgorithm (AddIntegrityAlgorithmRequest) returns (AddIntegrityAlgorithmResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DerAsn1DnIdentificationService {
   rpc NewDerAsn1DnIdentification (NewDerAsn1DnIdentificationRequest) returns (NewDerAsn1DnIdentificationResponse);
   rpc Equals (DerAsn1DnIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (DerAsn1DnIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (DerAsn1DnIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service SaProposalService {
@@ -916,6 +962,7 @@ service SessionParamsService {
   rpc GetSoftLifetimeSeconds (GetSoftLifetimeSecondsRequest) returns (GetSoftLifetimeSecondsResponse);
   rpc HasIkeOption (HasIkeOptionRequest) returns (HasIkeOptionResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsBuilderService {
@@ -934,11 +981,13 @@ service SessionParamsBuilderService {
   rpc SetRemoteIdentification (SetRemoteIdentificationRequest) returns (SetRemoteIdentificationResponse);
   rpc SetRetransmissionTimeoutsMillis (SetRetransmissionTimeoutsMillisRequest) returns (SetRetransmissionTimeoutsMillisResponse);
   rpc SetServerHostname (SetServerHostnameRequest) returns (SetServerHostnameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsIkeAuthConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsIkeAuthDigitalSignLocalConfigService {
@@ -947,51 +996,60 @@ service SessionParamsIkeAuthDigitalSignLocalConfigService {
   rpc GetIntermediateCertificates (GetIntermediateCertificatesRequest) returns (GetIntermediateCertificatesResponse);
   rpc GetPrivateKey (GetPrivateKeyRequest) returns (GetPrivateKeyResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsIkeAuthDigitalSignRemoteConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetRemoteCaCert (GetRemoteCaCertRequest) returns (GetRemoteCaCertResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsIkeAuthEapConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetEapConfig (GetEapConfigRequest) returns (GetEapConfigResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionParamsIkeAuthPskConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetPsk (GetPskRequest) returns (GetPskResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Rfc822AddrIdentificationService {
   rpc NewRfc822AddrIdentification (NewRfc822AddrIdentificationRequest) returns (NewRfc822AddrIdentificationResponse);
   rpc Equals (Rfc822AddrIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (Rfc822AddrIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (Rfc822AddrIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service TrafficSelectorService {
   rpc NewTrafficSelector (NewTrafficSelectorRequest) returns (NewTrafficSelectorResponse);
   rpc Equals (TrafficSelectorEqualsRequest) returns (EqualsResponse);
   rpc HashCode (TrafficSelectorHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (TrafficSelectorToStringRequest) returns (ToStringResponse);
 }
 
 service ChildSessionConfigurationService {
   rpc GetInboundTrafficSelectors (GetInboundTrafficSelectorsRequest) returns (GetInboundTrafficSelectorsResponse);
   rpc GetOutboundTrafficSelectors (GetOutboundTrafficSelectorsRequest) returns (GetOutboundTrafficSelectorsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChildSessionConfigurationBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IkeSaProposalService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetPseudorandomFunctions (GetPseudorandomFunctionsRequest) returns (GetPseudorandomFunctionsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetSupportedEncryptionAlgorithms (GetSupportedEncryptionAlgorithmsRequest) returns (GetSupportedEncryptionAlgorithmsResponse);
   rpc GetSupportedIntegrityAlgorithms (GetSupportedIntegrityAlgorithmsRequest) returns (GetSupportedIntegrityAlgorithmsResponse);
   rpc GetSupportedPseudorandomFunctions (GetSupportedPseudorandomFunctionsRequest) returns (GetSupportedPseudorandomFunctionsResponse);
@@ -1003,6 +1061,7 @@ service SaProposalBuilderService {
   rpc AddIntegrityAlgorithm (AddIntegrityAlgorithmRequest) returns (AddIntegrityAlgorithmResponse);
   rpc AddPseudorandomFunction (AddPseudorandomFunctionRequest) returns (AddPseudorandomFunctionResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionService {
@@ -1013,18 +1072,21 @@ service SessionService {
   rpc Finalize (FinalizeRequest) returns (FinalizeResponse);
   rpc Kill (KillRequest) returns (KillResponse);
   rpc OpenChildSession (OpenChildSessionRequest) returns (OpenChildSessionResponse);
+  rpc ToString (SessionToStringRequest) returns (ToStringResponse);
 }
 
 service Ipv4AddrIdentificationService {
   rpc NewIpv4AddrIdentification (NewIpv4AddrIdentificationRequest) returns (NewIpv4AddrIdentificationResponse);
   rpc Equals (Ipv4AddrIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (Ipv4AddrIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (Ipv4AddrIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service Ipv6AddrIdentificationService {
   rpc NewIpv6AddrIdentification (NewIpv6AddrIdentificationRequest) returns (NewIpv6AddrIdentificationResponse);
   rpc Equals (Ipv6AddrIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (Ipv6AddrIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (Ipv6AddrIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service TunnelConnectionParamsService {
@@ -1033,11 +1095,17 @@ service TunnelConnectionParamsService {
   rpc GetIkeSessionParams (GetIkeSessionParamsRequest) returns (GetIkeSessionParamsResponse);
   rpc GetTunnelModeChildSessionParams (GetTunnelModeChildSessionParamsRequest) returns (GetTunnelModeChildSessionParamsResponse);
   rpc HashCode (TunnelConnectionParamsHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (TunnelConnectionParamsToStringRequest) returns (ToStringResponse);
+}
+
+service IdentificationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionCallbackService {
   rpc OnClosed (OnClosedRequest) returns (OnClosedResponse);
   rpc OnOpened (OnOpenedRequest) returns (OnOpenedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChildSessionCallbackService {
@@ -1045,18 +1113,21 @@ service ChildSessionCallbackService {
   rpc OnIpSecTransformCreated (OnIpSecTransformCreatedRequest) returns (OnIpSecTransformCreatedResponse);
   rpc OnIpSecTransformDeleted (OnIpSecTransformDeletedRequest) returns (OnIpSecTransformDeletedResponse);
   rpc OnOpened (OnOpenedRequest) returns (OnOpenedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyIdIdentificationService {
   rpc NewKeyIdIdentification (NewKeyIdIdentificationRequest) returns (NewKeyIdIdentificationResponse);
   rpc Equals (KeyIdIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (KeyIdIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (KeyIdIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service FqdnIdentificationService {
   rpc NewFqdnIdentification (NewFqdnIdentificationRequest) returns (NewFqdnIdentificationResponse);
   rpc Equals (FqdnIdentificationEqualsRequest) returns (EqualsResponse);
   rpc HashCode (FqdnIdentificationHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (FqdnIdentificationToStringRequest) returns (ToStringResponse);
 }
 
 service ChildSessionParamsService {
@@ -1067,12 +1138,14 @@ service ChildSessionParamsService {
   rpc GetOutboundTrafficSelectors (GetOutboundTrafficSelectorsRequest) returns (GetOutboundTrafficSelectorsResponse);
   rpc GetSoftLifetimeSeconds (GetSoftLifetimeSecondsRequest) returns (GetSoftLifetimeSecondsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TunnelModeChildSessionParamsService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetConfigurationRequests (GetConfigurationRequestsRequest) returns (GetConfigurationRequestsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TunnelModeChildSessionParamsBuilderService {
@@ -1086,15 +1159,42 @@ service TunnelModeChildSessionParamsBuilderService {
   rpc AddOutboundTrafficSelectors (AddOutboundTrafficSelectorsRequest) returns (AddOutboundTrafficSelectorsResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetLifetimeSeconds (SetLifetimeSecondsRequest) returns (SetLifetimeSecondsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TunnelModeChildSessionParamsConfigRequestIpv4AddressService {
   rpc GetAddress (GetAddressRequest) returns (GetAddressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TunnelModeChildSessionParamsConfigRequestIpv4DnsServerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TunnelModeChildSessionParamsConfigRequestIpv4NetmaskService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TunnelModeChildSessionParamsConfigRequestIpv6AddressService {
   rpc GetAddress (GetAddressRequest) returns (GetAddressResponse);
   rpc GetPrefixLength (GetPrefixLengthRequest) returns (GetPrefixLengthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TunnelModeChildSessionParamsConfigRequestIpv6DnsServerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TunnelModeChildSessionParamsTunnelModeChildConfigRequestService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TransportModeChildSessionParamsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransportModeChildSessionParamsBuilderService {
@@ -1103,4 +1203,5 @@ service TransportModeChildSessionParamsBuilderService {
   rpc AddOutboundTrafficSelectors (AddOutboundTrafficSelectorsRequest) returns (AddOutboundTrafficSelectorsResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetLifetimeSeconds (SetLifetimeSecondsRequest) returns (SetLifetimeSecondsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

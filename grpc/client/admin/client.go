@@ -33,6 +33,17 @@ func (c *DeviceAdminServiceClient) OnBind(ctx context.Context, handle int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceAdminServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FreezePeriodClient wraps the gRPC FreezePeriodService client.
 type FreezePeriodClient struct {
 	svc pb.FreezePeriodServiceClient
@@ -117,6 +128,15 @@ func (c *DevicePolicyResourcesManagerClient) GetDrawableAsIcon4_1(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DevicePolicyResourcesManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyResourcesManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PackagePolicyClient wraps the gRPC PackagePolicyService client.
 type PackagePolicyClient struct {
 	svc pb.PackagePolicyServiceClient
@@ -193,6 +213,17 @@ func (c *PackagePolicyClient) WriteToParcel(ctx context.Context, handle int64, a
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PackagePolicyClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PreferentialNetworkServiceConfigClient wraps the gRPC PreferentialNetworkServiceConfigService client.
@@ -391,6 +422,15 @@ func (c *PreferentialNetworkServiceConfigBuilderClient) SetShouldBlockNonMatchin
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PreferentialNetworkServiceConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PreferentialNetworkServiceConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -623,6 +663,15 @@ func (c *FactoryResetProtectionPolicyBuilderClient) SetFactoryResetProtectionEna
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FactoryResetProtectionPolicyBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FactoryResetProtectionPolicyBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3493,6 +3542,15 @@ func (c *DevicePolicyManagerClient) WipeDevice(ctx context.Context, arg0 int32) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DevicePolicyManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsMtePolicyEnforced calls the IsMtePolicyEnforced RPC.
 func (c *DevicePolicyManagerClient) IsMtePolicyEnforced(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsMtePolicyEnforced(ctx, &pb.IsMtePolicyEnforcedRequest{})
@@ -3523,6 +3581,15 @@ func (c *DevicePolicyManagerInstallSystemUpdateCallbackClient) OnInstallUpdateEr
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DevicePolicyManagerInstallSystemUpdateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyManagerInstallSystemUpdateCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DevicePolicyManagerOnClearApplicationUserDataListenerClient wraps the gRPC DevicePolicyManagerOnClearApplicationUserDataListenerService client.
 type DevicePolicyManagerOnClearApplicationUserDataListenerClient struct {
 	svc pb.DevicePolicyManagerOnClearApplicationUserDataListenerServiceClient
@@ -3542,6 +3609,38 @@ func (c *DevicePolicyManagerOnClearApplicationUserDataListenerClient) OnApplicat
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DevicePolicyManagerOnClearApplicationUserDataListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyManagerOnClearApplicationUserDataListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SecurityLogClient wraps the gRPC SecurityLogService client.
+type SecurityLogClient struct {
+	svc pb.SecurityLogServiceClient
+}
+
+// NewSecurityLogClient creates a new SecurityLog client.
+func NewSecurityLogClient(cc grpc.ClientConnInterface) *SecurityLogClient {
+	return &SecurityLogClient{
+		svc: pb.NewSecurityLogServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SecurityLogClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SecurityLogSecurityEventClient wraps the gRPC SecurityLogSecurityEventService client.
@@ -3637,6 +3736,15 @@ func (c *SecurityLogSecurityEventClient) WriteToParcel(ctx context.Context, arg0
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SecurityLogSecurityEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SecurityLogSecurityEventToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagedSubscriptionsPolicyClient wraps the gRPC ManagedSubscriptionsPolicyService client.
@@ -3762,6 +3870,15 @@ func (c *PolicyUpdateReceiverClient) OnReceive(ctx context.Context, arg0 int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PolicyUpdateReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PolicyUpdateReceiverToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PolicyUpdateResultClient wraps the gRPC PolicyUpdateResultService client.
 type PolicyUpdateResultClient struct {
 	svc pb.PolicyUpdateResultServiceClient
@@ -3781,6 +3898,17 @@ func (c *PolicyUpdateResultClient) GetResultCode(ctx context.Context, handle int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PolicyUpdateResultClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4166,6 +4294,17 @@ func (c *DeviceAdminReceiverClient) OnUserSwitched(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceAdminReceiverClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UnsafeStateExceptionClient wraps the gRPC UnsafeStateExceptionService client.
 type UnsafeStateExceptionClient struct {
 	svc pb.UnsafeStateExceptionServiceClient
@@ -4212,6 +4351,15 @@ func (c *UnsafeStateExceptionClient) WriteToParcel(ctx context.Context, arg0 int
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *UnsafeStateExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UnsafeStateExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DelegatedAdminReceiverClient wraps the gRPC DelegatedAdminReceiverService client.
@@ -4274,6 +4422,17 @@ func (c *DelegatedAdminReceiverClient) OnSecurityLogsAvailable(ctx context.Conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DelegatedAdminReceiverClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TargetUserClient wraps the gRPC TargetUserService client.
 type TargetUserClient struct {
 	svc pb.TargetUserServiceClient
@@ -4302,6 +4461,15 @@ func (c *TargetUserClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.TargetUserHashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TargetUserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TargetUserToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4384,6 +4552,17 @@ func (c *WifiSsidPolicyClient) WriteToParcel(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiSsidPolicyClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DevicePolicyIdentifiersClient wraps the gRPC DevicePolicyIdentifiersService client.
 type DevicePolicyIdentifiersClient struct {
 	svc pb.DevicePolicyIdentifiersServiceClient
@@ -4396,11 +4575,41 @@ func NewDevicePolicyIdentifiersClient(cc grpc.ClientConnInterface) *DevicePolicy
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *DevicePolicyIdentifiersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyIdentifiersToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetIdentifierForUserRestriction calls the GetIdentifierForUserRestriction RPC.
 func (c *DevicePolicyIdentifiersClient) GetIdentifierForUserRestriction(ctx context.Context, arg0 string) (string, error) {
 	resp, err := c.svc.GetIdentifierForUserRestriction(ctx, &pb.GetIdentifierForUserRestrictionRequest{
 		Arg0: arg0,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DevicePolicyResourcesClient wraps the gRPC DevicePolicyResourcesService client.
+type DevicePolicyResourcesClient struct {
+	svc pb.DevicePolicyResourcesServiceClient
+}
+
+// NewDevicePolicyResourcesClient creates a new DevicePolicyResources client.
+func NewDevicePolicyResourcesClient(cc grpc.ClientConnInterface) *DevicePolicyResourcesClient {
+	return &DevicePolicyResourcesClient{
+		svc: pb.NewDevicePolicyResourcesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DevicePolicyResourcesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DevicePolicyResourcesToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -4712,6 +4921,15 @@ func (c *NetworkEventClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *NetworkEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.NetworkEventToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SystemUpdatePolicyClient wraps the gRPC SystemUpdatePolicyService client.
 type SystemUpdatePolicyClient struct {
 	svc pb.SystemUpdatePolicyServiceClient
@@ -4854,4 +5072,13 @@ func (c *SystemUpdatePolicyValidationFailedExceptionClient) WriteToParcel(ctx co
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SystemUpdatePolicyValidationFailedExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SystemUpdatePolicyValidationFailedExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

@@ -385,6 +385,22 @@ var wallpaperDescriptionBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var wallpaperDescriptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDescriptionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wallpaperInstanceCmd = &cobra.Command{
 	Use:   "instance",
 	Short: "InstanceService operations",
@@ -554,6 +570,25 @@ var wallpaperInstanceWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var wallpaperInstanceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstanceServiceClient(grpcConn)
+		req := &pb.InstanceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wallpaperServiceCmd = &cobra.Command{
 	Use:   "service",
 	Short: "ServiceService operations",
@@ -638,6 +673,22 @@ var wallpaperServiceOnDestroyCmd = &cobra.Command{
 		client := pb.NewServiceServiceClient(grpcConn)
 		req := &pb.OnDestroyRequest{}
 		resp, err := client.OnDestroy(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wallpaperServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1156,6 +1207,22 @@ var wallpaperServiceEngineSetTouchEventsEnabledCmd = &cobra.Command{
 	},
 }
 
+var wallpaperServiceEngineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceEngineServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	wallpaperDescriptionCmd.AddCommand(wallpaperDescriptionDescribeContentsCmd)
 	wallpaperDescriptionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1188,6 +1255,7 @@ func init() {
 	wallpaperDescriptionBuilderCmd.AddCommand(wallpaperDescriptionBuilderSetThumbnailCmd)
 	wallpaperDescriptionBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	wallpaperDescriptionBuilderCmd.AddCommand(wallpaperDescriptionBuilderSetTitleCmd)
+	wallpaperDescriptionBuilderCmd.AddCommand(wallpaperDescriptionBuilderToStringCmd)
 	wallpaperCmd.AddCommand(wallpaperDescriptionBuilderCmd)
 	wallpaperInstanceNewInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wallpaperInstanceNewInstanceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1209,6 +1277,8 @@ func init() {
 	wallpaperInstanceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wallpaperInstanceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wallpaperInstanceCmd.AddCommand(wallpaperInstanceWriteToParcelCmd)
+	wallpaperInstanceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	wallpaperInstanceCmd.AddCommand(wallpaperInstanceToStringCmd)
 	wallpaperCmd.AddCommand(wallpaperInstanceCmd)
 	wallpaperServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wallpaperServiceCmd.AddCommand(wallpaperServiceOnBindCmd)
@@ -1217,6 +1287,7 @@ func init() {
 	wallpaperServiceOnCreateEngine1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wallpaperServiceCmd.AddCommand(wallpaperServiceOnCreateEngine1_1Cmd)
 	wallpaperServiceCmd.AddCommand(wallpaperServiceOnDestroyCmd)
+	wallpaperServiceCmd.AddCommand(wallpaperServiceToStringCmd)
 	wallpaperCmd.AddCommand(wallpaperServiceCmd)
 	wallpaperServiceEngineCmd.AddCommand(wallpaperServiceEngineGetDesiredMinimumHeightCmd)
 	wallpaperServiceEngineCmd.AddCommand(wallpaperServiceEngineGetDesiredMinimumWidthCmd)
@@ -1274,6 +1345,7 @@ func init() {
 	wallpaperServiceEngineCmd.AddCommand(wallpaperServiceEngineSetOffsetNotificationsEnabledCmd)
 	wallpaperServiceEngineSetTouchEventsEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	wallpaperServiceEngineCmd.AddCommand(wallpaperServiceEngineSetTouchEventsEnabledCmd)
+	wallpaperServiceEngineCmd.AddCommand(wallpaperServiceEngineToStringCmd)
 	wallpaperCmd.AddCommand(wallpaperServiceEngineCmd)
 	rootCmd.AddCommand(wallpaperCmd)
 }

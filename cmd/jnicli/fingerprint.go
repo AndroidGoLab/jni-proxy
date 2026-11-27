@@ -49,6 +49,22 @@ var fingerprintManagerIsHardwareDetectedCmd = &cobra.Command{
 	},
 }
 
+var fingerprintManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var fingerprintManagerAuthenticationCallbackCmd = &cobra.Command{
 	Use:   "manager-authentication-callback",
 	Short: "ManagerAuthenticationCallbackService operations",
@@ -133,6 +149,22 @@ var fingerprintManagerAuthenticationCallbackOnAuthenticationSucceededCmd = &cobr
 	},
 }
 
+var fingerprintManagerAuthenticationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAuthenticationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var fingerprintManagerAuthenticationResultCmd = &cobra.Command{
 	Use:   "manager-authentication-result",
 	Short: "ManagerAuthenticationResultService operations",
@@ -147,6 +179,22 @@ var fingerprintManagerAuthenticationResultGetCryptoObjectCmd = &cobra.Command{
 		client := pb.NewManagerAuthenticationResultServiceClient(grpcConn)
 		req := &pb.GetCryptoObjectRequest{}
 		resp, err := client.GetCryptoObject(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var fingerprintManagerAuthenticationResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAuthenticationResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -207,9 +255,26 @@ var fingerprintManagerCryptoObjectGetSignatureCmd = &cobra.Command{
 	},
 }
 
+var fingerprintManagerCryptoObjectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerCryptoObjectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	fingerprintManagerCmd.AddCommand(fingerprintManagerHasEnrolledFingerprintsCmd)
 	fingerprintManagerCmd.AddCommand(fingerprintManagerIsHardwareDetectedCmd)
+	fingerprintManagerCmd.AddCommand(fingerprintManagerToStringCmd)
 	fingerprintCmd.AddCommand(fingerprintManagerCmd)
 	fingerprintManagerAuthenticationCallbackOnAuthenticationErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	fingerprintManagerAuthenticationCallbackOnAuthenticationErrorCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -220,12 +285,15 @@ func init() {
 	fingerprintManagerAuthenticationCallbackCmd.AddCommand(fingerprintManagerAuthenticationCallbackOnAuthenticationHelpCmd)
 	fingerprintManagerAuthenticationCallbackOnAuthenticationSucceededCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	fingerprintManagerAuthenticationCallbackCmd.AddCommand(fingerprintManagerAuthenticationCallbackOnAuthenticationSucceededCmd)
+	fingerprintManagerAuthenticationCallbackCmd.AddCommand(fingerprintManagerAuthenticationCallbackToStringCmd)
 	fingerprintCmd.AddCommand(fingerprintManagerAuthenticationCallbackCmd)
 	fingerprintManagerAuthenticationResultCmd.AddCommand(fingerprintManagerAuthenticationResultGetCryptoObjectCmd)
+	fingerprintManagerAuthenticationResultCmd.AddCommand(fingerprintManagerAuthenticationResultToStringCmd)
 	fingerprintCmd.AddCommand(fingerprintManagerAuthenticationResultCmd)
 	fingerprintManagerCryptoObjectCmd.AddCommand(fingerprintManagerCryptoObjectGetCipherCmd)
 	fingerprintManagerCryptoObjectCmd.AddCommand(fingerprintManagerCryptoObjectGetMacCmd)
 	fingerprintManagerCryptoObjectCmd.AddCommand(fingerprintManagerCryptoObjectGetSignatureCmd)
+	fingerprintManagerCryptoObjectCmd.AddCommand(fingerprintManagerCryptoObjectToStringCmd)
 	fingerprintCmd.AddCommand(fingerprintManagerCryptoObjectCmd)
 	rootCmd.AddCommand(fingerprintCmd)
 }

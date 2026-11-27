@@ -58,6 +58,15 @@ func (c *ManagerClient) GetStatuses(ctx context.Context, arg0 string) (int64, er
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConversationStatusClient wraps the gRPC ConversationStatusService client.
 type ConversationStatusClient struct {
 	svc pb.ConversationStatusServiceClient
@@ -252,6 +261,15 @@ func (c *ConversationStatusBuilderClient) SetStartTimeMillis(ctx context.Context
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConversationStatusBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -475,3 +475,14 @@ func (c *DreamServiceClient) WakeUp(ctx context.Context, handle int64) error {
 	})
 	return err
 }
+
+// ToString calls the ToString RPC.
+func (c *DreamServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

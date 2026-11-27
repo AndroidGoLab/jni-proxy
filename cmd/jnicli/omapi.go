@@ -132,6 +132,22 @@ var omapiChannelTransmitCmd = &cobra.Command{
 	},
 }
 
+var omapiChannelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChannelServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var omapiSessionCmd = &cobra.Command{
 	Use:   "session",
 	Short: "SessionService operations",
@@ -299,6 +315,22 @@ var omapiSessionOpenLogicalChannel2_1Cmd = &cobra.Command{
 	},
 }
 
+var omapiSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var omapiSEServiceCmd = &cobra.Command{
 	Use:   "se-service",
 	Short: "SEServiceService operations",
@@ -427,6 +459,25 @@ var omapiSEServiceShutdownCmd = &cobra.Command{
 	},
 }
 
+var omapiSEServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSEServiceServiceClient(grpcConn)
+		req := &pb.SEServiceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var omapiSEServiceOnConnectedListenerCmd = &cobra.Command{
 	Use:   "se-service-on-connected-listener",
 	Short: "SEServiceOnConnectedListenerService operations",
@@ -441,6 +492,22 @@ var omapiSEServiceOnConnectedListenerOnConnectedCmd = &cobra.Command{
 		client := pb.NewSEServiceOnConnectedListenerServiceClient(grpcConn)
 		req := &pb.OnConnectedRequest{}
 		resp, err := client.OnConnected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var omapiSEServiceOnConnectedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSEServiceOnConnectedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -533,6 +600,22 @@ var omapiReaderOpenSessionCmd = &cobra.Command{
 	},
 }
 
+var omapiReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	omapiChannelCmd.AddCommand(omapiChannelCloseCmd)
 	omapiChannelCmd.AddCommand(omapiChannelGetSelectResponseCmd)
@@ -542,6 +625,7 @@ func init() {
 	omapiChannelCmd.AddCommand(omapiChannelSelectNextCmd)
 	omapiChannelTransmitCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	omapiChannelCmd.AddCommand(omapiChannelTransmitCmd)
+	omapiChannelCmd.AddCommand(omapiChannelToStringCmd)
 	omapiCmd.AddCommand(omapiChannelCmd)
 	omapiSessionCmd.AddCommand(omapiSessionCloseCmd)
 	omapiSessionCmd.AddCommand(omapiSessionCloseChannelsCmd)
@@ -558,6 +642,7 @@ func init() {
 	omapiSessionOpenLogicalChannel2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	omapiSessionOpenLogicalChannel2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	omapiSessionCmd.AddCommand(omapiSessionOpenLogicalChannel2_1Cmd)
+	omapiSessionCmd.AddCommand(omapiSessionToStringCmd)
 	omapiCmd.AddCommand(omapiSessionCmd)
 	omapiSEServiceNewSEServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	omapiSEServiceNewSEServiceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -574,14 +659,18 @@ func init() {
 	omapiSEServiceCmd.AddCommand(omapiSEServiceIsConnectedCmd)
 	omapiSEServiceShutdownCmd.Flags().Int64("handle", 0, "handle (int64)")
 	omapiSEServiceCmd.AddCommand(omapiSEServiceShutdownCmd)
+	omapiSEServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	omapiSEServiceCmd.AddCommand(omapiSEServiceToStringCmd)
 	omapiCmd.AddCommand(omapiSEServiceCmd)
 	omapiSEServiceOnConnectedListenerCmd.AddCommand(omapiSEServiceOnConnectedListenerOnConnectedCmd)
+	omapiSEServiceOnConnectedListenerCmd.AddCommand(omapiSEServiceOnConnectedListenerToStringCmd)
 	omapiCmd.AddCommand(omapiSEServiceOnConnectedListenerCmd)
 	omapiReaderCmd.AddCommand(omapiReaderCloseSessionsCmd)
 	omapiReaderCmd.AddCommand(omapiReaderGetNameCmd)
 	omapiReaderCmd.AddCommand(omapiReaderGetSEServiceCmd)
 	omapiReaderCmd.AddCommand(omapiReaderIsSecureElementPresentCmd)
 	omapiReaderCmd.AddCommand(omapiReaderOpenSessionCmd)
+	omapiReaderCmd.AddCommand(omapiReaderToStringCmd)
 	omapiCmd.AddCommand(omapiReaderCmd)
 	rootCmd.AddCommand(omapiCmd)
 }

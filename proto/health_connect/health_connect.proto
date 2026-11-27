@@ -142,6 +142,13 @@ message UpsertMedicalResourcesRequest {
 message UpsertMedicalResourcesResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 service HealthConnectManagerService {
   rpc CreateMedicalDataSource (CreateMedicalDataSourceRequest) returns (CreateMedicalDataSourceResponse);
   rpc DeleteMedicalDataSourceWithData (DeleteMedicalDataSourceWithDataRequest) returns (DeleteMedicalDataSourceWithDataResponse);
@@ -158,4 +165,5 @@ service HealthConnectManagerService {
   rpc ReadMedicalResources3_1 (ReadMedicalResources3_1Request) returns (ReadMedicalResources3_1Response);
   rpc UpdateRecords (UpdateRecordsRequest) returns (UpdateRecordsResponse);
   rpc UpsertMedicalResources (UpsertMedicalResourcesRequest) returns (UpsertMedicalResourcesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

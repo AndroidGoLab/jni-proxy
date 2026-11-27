@@ -185,6 +185,9 @@ message SoundProfileWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SoundProfileToStringRequest {
+}
+
 message BuildRequest {
 }
 
@@ -198,6 +201,9 @@ message SetParametersRequest {
 
 message SetParametersResponse {
   int64 result = 1;
+}
+
+message SoundProfileBuilderToStringRequest {
 }
 
 message NewAmbientBacklightEventRequest {
@@ -278,6 +284,18 @@ message ParameterCapabilityWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ParameterCapabilityToStringRequest {
+}
+
+message MediaQualityContractToStringRequest {
+}
+
+message MediaQualityContractPictureQualityToStringRequest {
+}
+
+message MediaQualityContractSoundQualityToStringRequest {
+}
+
 message NewActiveProcessingPictureRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -308,6 +326,12 @@ message PictureProfileGetPackageNameRequest {
 message PictureProfileWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message PictureProfileToStringRequest {
+}
+
+message PictureProfileBuilderToStringRequest {
 }
 
 message CreatePictureProfileRequest {
@@ -477,11 +501,17 @@ message UpdateSoundProfileRequest {
 message UpdateSoundProfileResponse {
 }
 
+message MediaQualityManagerToStringRequest {
+}
+
 message OnAmbientBacklightEventRequest {
   int64 arg0 = 1;
 }
 
 message OnAmbientBacklightEventResponse {
+}
+
+message MediaQualityManagerAmbientBacklightCallbackToStringRequest {
 }
 
 message OnErrorRequest {
@@ -516,6 +546,9 @@ message OnPictureProfileUpdatedRequest {
 message OnPictureProfileUpdatedResponse {
 }
 
+message MediaQualityManagerPictureProfileCallbackToStringRequest {
+}
+
 message AreParametersIncludedRequest {
 }
 
@@ -529,6 +562,9 @@ message MediaQualityManagerProfileQueryParamsDescribeContentsRequest {
 message MediaQualityManagerProfileQueryParamsWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message MediaQualityManagerProfileQueryParamsToStringRequest {
 }
 
 message OnSoundProfileAddedRequest {
@@ -553,6 +589,9 @@ message OnSoundProfileUpdatedRequest {
 }
 
 message OnSoundProfileUpdatedResponse {
+}
+
+message MediaQualityManagerSoundProfileCallbackToStringRequest {
 }
 
 service AmbientBacklightSettingsService {
@@ -592,11 +631,13 @@ service SoundProfileService {
   rpc GetProfileId (GetProfileIdRequest) returns (GetProfileIdResponse);
   rpc GetProfileType (GetProfileTypeRequest) returns (GetProfileTypeResponse);
   rpc WriteToParcel (SoundProfileWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SoundProfileToStringRequest) returns (ToStringResponse);
 }
 
 service SoundProfileBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetParameters (SetParametersRequest) returns (SetParametersResponse);
+  rpc ToString (SoundProfileBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service AmbientBacklightEventService {
@@ -617,6 +658,19 @@ service ParameterCapabilityService {
   rpc GetParameterType (GetParameterTypeRequest) returns (GetParameterTypeResponse);
   rpc IsSupported (IsSupportedRequest) returns (IsSupportedResponse);
   rpc WriteToParcel (ParameterCapabilityWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ParameterCapabilityToStringRequest) returns (ToStringResponse);
+}
+
+service MediaQualityContractService {
+  rpc ToString (MediaQualityContractToStringRequest) returns (ToStringResponse);
+}
+
+service MediaQualityContractPictureQualityService {
+  rpc ToString (MediaQualityContractPictureQualityToStringRequest) returns (ToStringResponse);
+}
+
+service MediaQualityContractSoundQualityService {
+  rpc ToString (MediaQualityContractSoundQualityToStringRequest) returns (ToStringResponse);
 }
 
 service ActiveProcessingPictureService {
@@ -625,6 +679,7 @@ service ActiveProcessingPictureService {
   rpc GetId (GetIdRequest) returns (GetIdResponse);
   rpc GetProfileId (ActiveProcessingPictureGetProfileIdRequest) returns (GetProfileIdResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PictureProfileService {
@@ -636,11 +691,13 @@ service PictureProfileService {
   rpc GetProfileId (GetProfileIdRequest) returns (GetProfileIdResponse);
   rpc GetProfileType (GetProfileTypeRequest) returns (GetProfileTypeResponse);
   rpc WriteToParcel (PictureProfileWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PictureProfileToStringRequest) returns (ToStringResponse);
 }
 
 service PictureProfileBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetParameters (SetParametersRequest) returns (SetParametersResponse);
+  rpc ToString (PictureProfileBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service MediaQualityManagerService {
@@ -666,10 +723,12 @@ service MediaQualityManagerService {
   rpc UnregisterSoundProfileCallback (UnregisterSoundProfileCallbackRequest) returns (UnregisterSoundProfileCallbackResponse);
   rpc UpdatePictureProfile (UpdatePictureProfileRequest) returns (UpdatePictureProfileResponse);
   rpc UpdateSoundProfile (UpdateSoundProfileRequest) returns (UpdateSoundProfileResponse);
+  rpc ToString (MediaQualityManagerToStringRequest) returns (ToStringResponse);
 }
 
 service MediaQualityManagerAmbientBacklightCallbackService {
   rpc OnAmbientBacklightEvent (OnAmbientBacklightEventRequest) returns (OnAmbientBacklightEventResponse);
+  rpc ToString (MediaQualityManagerAmbientBacklightCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service MediaQualityManagerPictureProfileCallbackService {
@@ -677,12 +736,14 @@ service MediaQualityManagerPictureProfileCallbackService {
   rpc OnPictureProfileAdded (OnPictureProfileAddedRequest) returns (OnPictureProfileAddedResponse);
   rpc OnPictureProfileRemoved (OnPictureProfileRemovedRequest) returns (OnPictureProfileRemovedResponse);
   rpc OnPictureProfileUpdated (OnPictureProfileUpdatedRequest) returns (OnPictureProfileUpdatedResponse);
+  rpc ToString (MediaQualityManagerPictureProfileCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service MediaQualityManagerProfileQueryParamsService {
   rpc AreParametersIncluded (AreParametersIncludedRequest) returns (AreParametersIncludedResponse);
   rpc DescribeContents (MediaQualityManagerProfileQueryParamsDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (MediaQualityManagerProfileQueryParamsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (MediaQualityManagerProfileQueryParamsToStringRequest) returns (ToStringResponse);
 }
 
 service MediaQualityManagerSoundProfileCallbackService {
@@ -690,4 +751,5 @@ service MediaQualityManagerSoundProfileCallbackService {
   rpc OnSoundProfileAdded (OnSoundProfileAddedRequest) returns (OnSoundProfileAddedResponse);
   rpc OnSoundProfileRemoved (OnSoundProfileRemovedRequest) returns (OnSoundProfileRemovedResponse);
   rpc OnSoundProfileUpdated (OnSoundProfileUpdatedRequest) returns (OnSoundProfileUpdatedResponse);
+  rpc ToString (MediaQualityManagerSoundProfileCallbackToStringRequest) returns (ToStringResponse);
 }

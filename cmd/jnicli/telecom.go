@@ -320,6 +320,22 @@ var telecomRemoteConferenceUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var telecomRemoteConferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteConferenceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomRemoteConferenceCallbackCmd = &cobra.Command{
 	Use:   "remote-conference-callback",
 	Short: "RemoteConferenceCallbackService operations",
@@ -494,6 +510,22 @@ var telecomRemoteConferenceCallbackOnStateChangedCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomRemoteConferenceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteConferenceCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -743,6 +775,22 @@ var telecomCallAttributesBuilderSetCallTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetCallType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallAttributesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallAttributesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1317,6 +1365,22 @@ var telecomPhoneAccountBuilderSvcSetSubscriptionAddressCmd = &cobra.Command{
 	},
 }
 
+var telecomPhoneAccountBuilderSvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPhoneAccountBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomQueryLocationExceptionCmd = &cobra.Command{
 	Use:   "query-location-exception",
 	Short: "QueryLocationExceptionService operations",
@@ -1404,6 +1468,25 @@ var telecomQueryLocationExceptionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telecomQueryLocationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQueryLocationExceptionServiceClient(grpcConn)
+		req := &pb.QueryLocationExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomCallScreeningServiceCmd = &cobra.Command{
 	Use:   "call-screening-service",
 	Short: "CallScreeningServiceService operations",
@@ -1481,6 +1564,22 @@ var telecomCallScreeningServiceRespondToCallCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.RespondToCall(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallScreeningServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallScreeningServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1617,6 +1716,22 @@ var telecomCallScreeningServiceCallResponseHashCodeCmd = &cobra.Command{
 		client := pb.NewCallScreeningServiceCallResponseServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallScreeningServiceCallResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallScreeningServiceCallResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2010,6 +2125,22 @@ var telecomVideoProfileCameraCapabilitiesWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telecomVideoProfileCameraCapabilitiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVideoProfileCameraCapabilitiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomPhoneAccountHandleCmd = &cobra.Command{
 	Use:   "phone-account-handle",
 	Short: "PhoneAccountHandleService operations",
@@ -2363,6 +2494,25 @@ var telecomStatusHintsWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomStatusHintsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatusHintsServiceClient(grpcConn)
+		req := &pb.StatusHintsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3321,6 +3471,22 @@ var telecomCallCallbackOnVideoCallChangedCmd = &cobra.Command{
 	},
 }
 
+var telecomCallCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomCallDetailsCmd = &cobra.Command{
 	Use:   "call-details",
 	Short: "CallDetailsService operations",
@@ -3924,6 +4090,43 @@ var telecomCallRttCallWriteCmd = &cobra.Command{
 	},
 }
 
+var telecomCallRttCallToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallRttCallServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallControlCallbackCmd = &cobra.Command{
+	Use:   "call-control-callback",
+	Short: "CallControlCallbackService operations",
+}
+
+var telecomCallControlCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallControlCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomPhoneAccountSuggestionCmd = &cobra.Command{
 	Use:   "phone-account-suggestion",
 	Short: "PhoneAccountSuggestionService operations",
@@ -4096,6 +4299,25 @@ var telecomPhoneAccountSuggestionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telecomPhoneAccountSuggestionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPhoneAccountSuggestionServiceClient(grpcConn)
+		req := &pb.PhoneAccountSuggestionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomCallEndpointExceptionCmd = &cobra.Command{
 	Use:   "call-endpoint-exception",
 	Short: "CallEndpointExceptionService operations",
@@ -4179,6 +4401,25 @@ var telecomCallEndpointExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallEndpointExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallEndpointExceptionServiceClient(grpcConn)
+		req := &pb.CallEndpointExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4424,6 +4665,27 @@ var telecomConnectionRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomConferenceableCmd = &cobra.Command{
+	Use:   "conferenceable",
+	Short: "ConferenceableService operations",
+}
+
+var telecomConferenceableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConferenceableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4697,6 +4959,22 @@ var telecomCallControlSendEventCmd = &cobra.Command{
 	},
 }
 
+var telecomCallControlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallControlServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomCallExceptionCmd = &cobra.Command{
 	Use:   "call-exception",
 	Short: "CallExceptionService operations",
@@ -4780,6 +5058,25 @@ var telecomCallExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallExceptionServiceClient(grpcConn)
+		req := &pb.CallExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5112,6 +5409,22 @@ var telecomCallRedirectionServiceRedirectCallCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.RedirectCall(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomCallRedirectionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallRedirectionServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6178,6 +6491,22 @@ var telecomCallEventCallbackOnMuteStateChangedCmd = &cobra.Command{
 	},
 }
 
+var telecomCallEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomInCallServiceCmd = &cobra.Command{
 	Use:   "in-call-service",
 	Short: "InCallServiceService operations",
@@ -6516,6 +6845,22 @@ var telecomInCallServiceSetMutedCmd = &cobra.Command{
 	},
 }
 
+var telecomInCallServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInCallServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomInCallServiceVideoCallCmd = &cobra.Command{
 	Use:   "in-call-service-video-call",
 	Short: "InCallServiceVideoCallService operations",
@@ -6736,6 +7081,22 @@ var telecomInCallServiceVideoCallUnregisterCallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomInCallServiceVideoCallToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInCallServiceVideoCallServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7227,6 +7588,22 @@ var telecomRemoteConnectionUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var telecomRemoteConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomRemoteConnectionCallbackCmd = &cobra.Command{
 	Use:   "remote-connection-callback",
 	Short: "RemoteConnectionCallbackService operations",
@@ -7612,6 +7989,22 @@ var telecomRemoteConnectionCallbackOnVoipAudioChangedCmd = &cobra.Command{
 	},
 }
 
+var telecomRemoteConnectionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteConnectionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomRemoteConnectionVideoProviderCmd = &cobra.Command{
 	Use:   "remote-connection-video-provider",
 	Short: "RemoteConnectionVideoProviderService operations",
@@ -7835,6 +8228,22 @@ var telecomRemoteConnectionVideoProviderUnregisterCallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomRemoteConnectionVideoProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteConnectionVideoProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9247,6 +9656,22 @@ var telecomConnectionSetVideoStateCmd = &cobra.Command{
 	},
 }
 
+var telecomConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomConnectionCapabilitiesToStringCmd = &cobra.Command{
 	Use:   "capabilities-to-string",
 	Short: "CapabilitiesToString RPC",
@@ -9339,6 +9764,27 @@ var telecomConnectionStateToStringCmd = &cobra.Command{
 	},
 }
 
+var telecomConnectionRttModifyStatusCmd = &cobra.Command{
+	Use:   "connection-rtt-modify-status",
+	Short: "ConnectionRttModifyStatusService operations",
+}
+
+var telecomConnectionRttModifyStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionRttModifyStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomConnectionRttTextStreamCmd = &cobra.Command{
 	Use:   "connection-rtt-text-stream",
 	Short: "ConnectionRttTextStreamService operations",
@@ -9388,6 +9834,22 @@ var telecomConnectionRttTextStreamWriteCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Write(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomConnectionRttTextStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionRttTextStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9722,6 +10184,22 @@ var telecomConnectionVideoProviderSetCallDataUsageCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetCallDataUsage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomConnectionVideoProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionVideoProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10388,6 +10866,22 @@ var telecomManagerUnregisterPhoneAccountCmd = &cobra.Command{
 	},
 }
 
+var telecomManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomConnectionServiceCmd = &cobra.Command{
 	Use:   "connection-service",
 	Short: "ConnectionServiceService operations",
@@ -10964,6 +11458,22 @@ var telecomConnectionServiceOnUnbindCmd = &cobra.Command{
 	},
 }
 
+var telecomConnectionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telecomGatewayInfoCmd = &cobra.Command{
 	Use:   "gateway-info",
 	Short: "GatewayInfoService operations",
@@ -11107,6 +11617,25 @@ var telecomGatewayInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telecomGatewayInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGatewayInfoServiceClient(grpcConn)
+		req := &pb.GatewayInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11370,6 +11899,7 @@ func init() {
 	telecomRemoteConferenceCmd.AddCommand(telecomRemoteConferenceUnholdCmd)
 	telecomRemoteConferenceUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConferenceCmd.AddCommand(telecomRemoteConferenceUnregisterCallbackCmd)
+	telecomRemoteConferenceCmd.AddCommand(telecomRemoteConferenceToStringCmd)
 	telecomCmd.AddCommand(telecomRemoteConferenceCmd)
 	telecomRemoteConferenceCallbackOnConnectionAddedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConferenceCallbackOnConnectionAddedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -11395,6 +11925,7 @@ func init() {
 	telecomRemoteConferenceCallbackOnStateChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomRemoteConferenceCallbackOnStateChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	telecomRemoteConferenceCallbackCmd.AddCommand(telecomRemoteConferenceCallbackOnStateChangedCmd)
+	telecomRemoteConferenceCallbackCmd.AddCommand(telecomRemoteConferenceCallbackToStringCmd)
 	telecomCmd.AddCommand(telecomRemoteConferenceCallbackCmd)
 	telecomCallAttributesCmd.AddCommand(telecomCallAttributesDescribeContentsCmd)
 	telecomCallAttributesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11416,6 +11947,7 @@ func init() {
 	telecomCallAttributesBuilderCmd.AddCommand(telecomCallAttributesBuilderSetCallCapabilitiesCmd)
 	telecomCallAttributesBuilderSetCallTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomCallAttributesBuilderCmd.AddCommand(telecomCallAttributesBuilderSetCallTypeCmd)
+	telecomCallAttributesBuilderCmd.AddCommand(telecomCallAttributesBuilderToStringCmd)
 	telecomCmd.AddCommand(telecomCallAttributesBuilderCmd)
 	telecomPhoneAccountCmd.AddCommand(telecomPhoneAccountDescribeContentsCmd)
 	telecomPhoneAccountEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11465,6 +11997,7 @@ func init() {
 	telecomPhoneAccountBuilderSvcCmd.AddCommand(telecomPhoneAccountBuilderSvcSetShortDescriptionCmd)
 	telecomPhoneAccountBuilderSvcSetSubscriptionAddressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomPhoneAccountBuilderSvcCmd.AddCommand(telecomPhoneAccountBuilderSvcSetSubscriptionAddressCmd)
+	telecomPhoneAccountBuilderSvcCmd.AddCommand(telecomPhoneAccountBuilderSvcToStringCmd)
 	telecomCmd.AddCommand(telecomPhoneAccountBuilderSvcCmd)
 	telecomQueryLocationExceptionNewQueryLocationExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomQueryLocationExceptionCmd.AddCommand(telecomQueryLocationExceptionNewQueryLocationExceptionCmd)
@@ -11476,6 +12009,8 @@ func init() {
 	telecomQueryLocationExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomQueryLocationExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomQueryLocationExceptionCmd.AddCommand(telecomQueryLocationExceptionWriteToParcelCmd)
+	telecomQueryLocationExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomQueryLocationExceptionCmd.AddCommand(telecomQueryLocationExceptionToStringCmd)
 	telecomCmd.AddCommand(telecomQueryLocationExceptionCmd)
 	telecomCallScreeningServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallScreeningServiceCmd.AddCommand(telecomCallScreeningServiceOnBindCmd)
@@ -11486,6 +12021,7 @@ func init() {
 	telecomCallScreeningServiceRespondToCallCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallScreeningServiceRespondToCallCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telecomCallScreeningServiceCmd.AddCommand(telecomCallScreeningServiceRespondToCallCmd)
+	telecomCallScreeningServiceCmd.AddCommand(telecomCallScreeningServiceToStringCmd)
 	telecomCmd.AddCommand(telecomCallScreeningServiceCmd)
 	telecomCallScreeningServiceCallResponseEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallScreeningServiceCallResponseCmd.AddCommand(telecomCallScreeningServiceCallResponseEqualsCmd)
@@ -11496,6 +12032,7 @@ func init() {
 	telecomCallScreeningServiceCallResponseCmd.AddCommand(telecomCallScreeningServiceCallResponseGetSkipCallLogCmd)
 	telecomCallScreeningServiceCallResponseCmd.AddCommand(telecomCallScreeningServiceCallResponseGetSkipNotificationCmd)
 	telecomCallScreeningServiceCallResponseCmd.AddCommand(telecomCallScreeningServiceCallResponseHashCodeCmd)
+	telecomCallScreeningServiceCallResponseCmd.AddCommand(telecomCallScreeningServiceCallResponseToStringCmd)
 	telecomCmd.AddCommand(telecomCallScreeningServiceCallResponseCmd)
 	telecomVideoProfileNewVideoProfileCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomVideoProfileCmd.AddCommand(telecomVideoProfileNewVideoProfileCmd)
@@ -11541,6 +12078,7 @@ func init() {
 	telecomVideoProfileCameraCapabilitiesWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomVideoProfileCameraCapabilitiesWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomVideoProfileCameraCapabilitiesCmd.AddCommand(telecomVideoProfileCameraCapabilitiesWriteToParcelCmd)
+	telecomVideoProfileCameraCapabilitiesCmd.AddCommand(telecomVideoProfileCameraCapabilitiesToStringCmd)
 	telecomCmd.AddCommand(telecomVideoProfileCameraCapabilitiesCmd)
 	telecomPhoneAccountHandleNewPhoneAccountHandleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomPhoneAccountHandleNewPhoneAccountHandleCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -11586,6 +12124,8 @@ func init() {
 	telecomStatusHintsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomStatusHintsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomStatusHintsCmd.AddCommand(telecomStatusHintsWriteToParcelCmd)
+	telecomStatusHintsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomStatusHintsCmd.AddCommand(telecomStatusHintsToStringCmd)
 	telecomCmd.AddCommand(telecomStatusHintsCmd)
 	telecomCallAnswerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomCallCmd.AddCommand(telecomCallAnswerCmd)
@@ -11685,6 +12225,7 @@ func init() {
 	telecomCallCallbackOnVideoCallChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallCallbackOnVideoCallChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telecomCallCallbackCmd.AddCommand(telecomCallCallbackOnVideoCallChangedCmd)
+	telecomCallCallbackCmd.AddCommand(telecomCallCallbackToStringCmd)
 	telecomCmd.AddCommand(telecomCallCallbackCmd)
 	telecomCallDetailsCan1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomCallDetailsCmd.AddCommand(telecomCallDetailsCan1Cmd)
@@ -11733,7 +12274,10 @@ func init() {
 	telecomCallRttCallCmd.AddCommand(telecomCallRttCallSetRttModeCmd)
 	telecomCallRttCallWriteCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomCallRttCallCmd.AddCommand(telecomCallRttCallWriteCmd)
+	telecomCallRttCallCmd.AddCommand(telecomCallRttCallToStringCmd)
 	telecomCmd.AddCommand(telecomCallRttCallCmd)
+	telecomCallControlCallbackCmd.AddCommand(telecomCallControlCallbackToStringCmd)
+	telecomCmd.AddCommand(telecomCallControlCallbackCmd)
 	telecomPhoneAccountSuggestionNewPhoneAccountSuggestionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomPhoneAccountSuggestionNewPhoneAccountSuggestionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomPhoneAccountSuggestionNewPhoneAccountSuggestionCmd.Flags().Bool("arg2", false, "arg2 (bool)")
@@ -11755,6 +12299,8 @@ func init() {
 	telecomPhoneAccountSuggestionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomPhoneAccountSuggestionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomPhoneAccountSuggestionCmd.AddCommand(telecomPhoneAccountSuggestionWriteToParcelCmd)
+	telecomPhoneAccountSuggestionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomPhoneAccountSuggestionCmd.AddCommand(telecomPhoneAccountSuggestionToStringCmd)
 	telecomCmd.AddCommand(telecomPhoneAccountSuggestionCmd)
 	telecomCallEndpointExceptionNewCallEndpointExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomCallEndpointExceptionNewCallEndpointExceptionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -11767,6 +12313,8 @@ func init() {
 	telecomCallEndpointExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallEndpointExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomCallEndpointExceptionCmd.AddCommand(telecomCallEndpointExceptionWriteToParcelCmd)
+	telecomCallEndpointExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomCallEndpointExceptionCmd.AddCommand(telecomCallEndpointExceptionToStringCmd)
 	telecomCmd.AddCommand(telecomCallEndpointExceptionCmd)
 	telecomConnectionRequestNewConnectionRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConnectionRequestNewConnectionRequestCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -11797,6 +12345,8 @@ func init() {
 	telecomConnectionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomConnectionRequestCmd.AddCommand(telecomConnectionRequestWriteToParcelCmd)
 	telecomCmd.AddCommand(telecomConnectionRequestCmd)
+	telecomConferenceableCmd.AddCommand(telecomConferenceableToStringCmd)
+	telecomCmd.AddCommand(telecomConferenceableCmd)
 	telecomDisconnectCauseNewDisconnectCauseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomDisconnectCauseCmd.AddCommand(telecomDisconnectCauseNewDisconnectCauseCmd)
 	telecomDisconnectCauseDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11827,6 +12377,7 @@ func init() {
 	telecomCallControlSendEventCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomCallControlSendEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telecomCallControlCmd.AddCommand(telecomCallControlSendEventCmd)
+	telecomCallControlCmd.AddCommand(telecomCallControlToStringCmd)
 	telecomCmd.AddCommand(telecomCallControlCmd)
 	telecomCallExceptionNewCallExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomCallExceptionNewCallExceptionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -11839,6 +12390,8 @@ func init() {
 	telecomCallExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomCallExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomCallExceptionCmd.AddCommand(telecomCallExceptionWriteToParcelCmd)
+	telecomCallExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomCallExceptionCmd.AddCommand(telecomCallExceptionToStringCmd)
 	telecomCmd.AddCommand(telecomCallExceptionCmd)
 	telecomCallEndpointNewCallEndpointCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomCallEndpointNewCallEndpointCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -11879,6 +12432,7 @@ func init() {
 	telecomCallRedirectionServiceRedirectCallCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telecomCallRedirectionServiceRedirectCallCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	telecomCallRedirectionServiceCmd.AddCommand(telecomCallRedirectionServiceRedirectCallCmd)
+	telecomCallRedirectionServiceCmd.AddCommand(telecomCallRedirectionServiceToStringCmd)
 	telecomCmd.AddCommand(telecomCallRedirectionServiceCmd)
 	telecomConferenceAddConnectionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConferenceCmd.AddCommand(telecomConferenceAddConnectionCmd)
@@ -11975,6 +12529,7 @@ func init() {
 	telecomCallEventCallbackCmd.AddCommand(telecomCallEventCallbackOnEventCmd)
 	telecomCallEventCallbackOnMuteStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telecomCallEventCallbackCmd.AddCommand(telecomCallEventCallbackOnMuteStateChangedCmd)
+	telecomCallEventCallbackCmd.AddCommand(telecomCallEventCallbackToStringCmd)
 	telecomCmd.AddCommand(telecomCallEventCallbackCmd)
 	telecomInCallServiceCmd.AddCommand(telecomInCallServiceCanAddCallCmd)
 	telecomInCallServiceCmd.AddCommand(telecomInCallServiceGetCallAudioStateCmd)
@@ -12009,6 +12564,7 @@ func init() {
 	telecomInCallServiceCmd.AddCommand(telecomInCallServiceSetAudioRouteCmd)
 	telecomInCallServiceSetMutedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telecomInCallServiceCmd.AddCommand(telecomInCallServiceSetMutedCmd)
+	telecomInCallServiceCmd.AddCommand(telecomInCallServiceToStringCmd)
 	telecomCmd.AddCommand(telecomInCallServiceCmd)
 	telecomInCallServiceVideoCallRegisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomInCallServiceVideoCallCmd.AddCommand(telecomInCallServiceVideoCallRegisterCallbackCmd)
@@ -12032,6 +12588,7 @@ func init() {
 	telecomInCallServiceVideoCallCmd.AddCommand(telecomInCallServiceVideoCallSetZoomCmd)
 	telecomInCallServiceVideoCallUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomInCallServiceVideoCallCmd.AddCommand(telecomInCallServiceVideoCallUnregisterCallbackCmd)
+	telecomInCallServiceVideoCallCmd.AddCommand(telecomInCallServiceVideoCallToStringCmd)
 	telecomCmd.AddCommand(telecomInCallServiceVideoCallCmd)
 	telecomRemoteConnectionCmd.AddCommand(telecomRemoteConnectionAbortCmd)
 	telecomRemoteConnectionCmd.AddCommand(telecomRemoteConnectionAnswerCmd)
@@ -12067,6 +12624,7 @@ func init() {
 	telecomRemoteConnectionCmd.AddCommand(telecomRemoteConnectionUnholdCmd)
 	telecomRemoteConnectionUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConnectionCmd.AddCommand(telecomRemoteConnectionUnregisterCallbackCmd)
+	telecomRemoteConnectionCmd.AddCommand(telecomRemoteConnectionToStringCmd)
 	telecomCmd.AddCommand(telecomRemoteConnectionCmd)
 	telecomRemoteConnectionCallbackOnAddressChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConnectionCallbackOnAddressChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -12121,6 +12679,7 @@ func init() {
 	telecomRemoteConnectionCallbackOnVoipAudioChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConnectionCallbackOnVoipAudioChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	telecomRemoteConnectionCallbackCmd.AddCommand(telecomRemoteConnectionCallbackOnVoipAudioChangedCmd)
+	telecomRemoteConnectionCallbackCmd.AddCommand(telecomRemoteConnectionCallbackToStringCmd)
 	telecomCmd.AddCommand(telecomRemoteConnectionCallbackCmd)
 	telecomRemoteConnectionVideoProviderRegisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConnectionVideoProviderCmd.AddCommand(telecomRemoteConnectionVideoProviderRegisterCallbackCmd)
@@ -12145,6 +12704,7 @@ func init() {
 	telecomRemoteConnectionVideoProviderCmd.AddCommand(telecomRemoteConnectionVideoProviderSetZoomCmd)
 	telecomRemoteConnectionVideoProviderUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomRemoteConnectionVideoProviderCmd.AddCommand(telecomRemoteConnectionVideoProviderUnregisterCallbackCmd)
+	telecomRemoteConnectionVideoProviderCmd.AddCommand(telecomRemoteConnectionVideoProviderToStringCmd)
 	telecomCmd.AddCommand(telecomRemoteConnectionVideoProviderCmd)
 	telecomConnectionCmd.AddCommand(telecomConnectionDestroyCmd)
 	telecomConnectionCmd.AddCommand(telecomConnectionGetAddressCmd)
@@ -12266,6 +12826,7 @@ func init() {
 	telecomConnectionCmd.AddCommand(telecomConnectionSetVideoProviderCmd)
 	telecomConnectionSetVideoStateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomConnectionCmd.AddCommand(telecomConnectionSetVideoStateCmd)
+	telecomConnectionCmd.AddCommand(telecomConnectionToStringCmd)
 	telecomConnectionCapabilitiesToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomConnectionCmd.AddCommand(telecomConnectionCapabilitiesToStringCmd)
 	telecomConnectionCmd.AddCommand(telecomConnectionCreateCanceledConnectionCmd)
@@ -12276,10 +12837,13 @@ func init() {
 	telecomConnectionStateToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telecomConnectionCmd.AddCommand(telecomConnectionStateToStringCmd)
 	telecomCmd.AddCommand(telecomConnectionCmd)
+	telecomConnectionRttModifyStatusCmd.AddCommand(telecomConnectionRttModifyStatusToStringCmd)
+	telecomCmd.AddCommand(telecomConnectionRttModifyStatusCmd)
 	telecomConnectionRttTextStreamCmd.AddCommand(telecomConnectionRttTextStreamReadCmd)
 	telecomConnectionRttTextStreamCmd.AddCommand(telecomConnectionRttTextStreamReadImmediatelyCmd)
 	telecomConnectionRttTextStreamWriteCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomConnectionRttTextStreamCmd.AddCommand(telecomConnectionRttTextStreamWriteCmd)
+	telecomConnectionRttTextStreamCmd.AddCommand(telecomConnectionRttTextStreamToStringCmd)
 	telecomCmd.AddCommand(telecomConnectionRttTextStreamCmd)
 	telecomConnectionVideoProviderChangeCameraCapabilitiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConnectionVideoProviderCmd.AddCommand(telecomConnectionVideoProviderChangeCameraCapabilitiesCmd)
@@ -12317,6 +12881,7 @@ func init() {
 	telecomConnectionVideoProviderCmd.AddCommand(telecomConnectionVideoProviderReceiveSessionModifyResponseCmd)
 	telecomConnectionVideoProviderSetCallDataUsageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConnectionVideoProviderCmd.AddCommand(telecomConnectionVideoProviderSetCallDataUsageCmd)
+	telecomConnectionVideoProviderCmd.AddCommand(telecomConnectionVideoProviderToStringCmd)
 	telecomCmd.AddCommand(telecomConnectionVideoProviderCmd)
 	telecomManagerAcceptHandoverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomManagerAcceptHandoverCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -12380,6 +12945,7 @@ func init() {
 	telecomManagerCmd.AddCommand(telecomManagerSilenceRingerCmd)
 	telecomManagerUnregisterPhoneAccountCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomManagerCmd.AddCommand(telecomManagerUnregisterPhoneAccountCmd)
+	telecomManagerCmd.AddCommand(telecomManagerToStringCmd)
 	telecomCmd.AddCommand(telecomManagerCmd)
 	telecomConnectionServiceAddConferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConnectionServiceCmd.AddCommand(telecomConnectionServiceAddConferenceCmd)
@@ -12450,6 +13016,7 @@ func init() {
 	telecomConnectionServiceCmd.AddCommand(telecomConnectionServiceOnRemoteExistingConnectionAddedCmd)
 	telecomConnectionServiceOnUnbindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomConnectionServiceCmd.AddCommand(telecomConnectionServiceOnUnbindCmd)
+	telecomConnectionServiceCmd.AddCommand(telecomConnectionServiceToStringCmd)
 	telecomCmd.AddCommand(telecomConnectionServiceCmd)
 	telecomGatewayInfoNewGatewayInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	telecomGatewayInfoNewGatewayInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -12469,6 +13036,8 @@ func init() {
 	telecomGatewayInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telecomGatewayInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telecomGatewayInfoCmd.AddCommand(telecomGatewayInfoWriteToParcelCmd)
+	telecomGatewayInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telecomGatewayInfoCmd.AddCommand(telecomGatewayInfoToStringCmd)
 	telecomCmd.AddCommand(telecomGatewayInfoCmd)
 	telecomCallAudioStateNewCallAudioStateCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telecomCallAudioStateNewCallAudioStateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")

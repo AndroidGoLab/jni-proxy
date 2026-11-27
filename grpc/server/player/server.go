@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/player"
@@ -1171,6 +1170,20 @@ func (s *MediaPlayerServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopResponse{}, nil
+}
+
+func (s *MediaPlayerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MediaPlayer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *MediaPlayerServer) Create2(ctx context.Context, req *pb.Create2Request) (*pb.Create2Response, error) {

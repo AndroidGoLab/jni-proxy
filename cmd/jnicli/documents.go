@@ -17,6 +17,22 @@ var documentsContractCmd = &cobra.Command{
 	Short: "ContractService operations",
 }
 
+var documentsContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var documentsContractBuildChildDocumentsUriCmd = &cobra.Command{
 	Use:   "build-child-documents-uri",
 	Short: "BuildChildDocumentsUri RPC",
@@ -673,6 +689,27 @@ var documentsContractRenameDocumentCmd = &cobra.Command{
 	},
 }
 
+var documentsContractDocumentCmd = &cobra.Command{
+	Use:   "contract-document",
+	Short: "ContractDocumentService operations",
+}
+
+var documentsContractDocumentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDocumentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var documentsContractPathCmd = &cobra.Command{
 	Use:   "contract-path",
 	Short: "ContractPathService operations",
@@ -799,7 +836,29 @@ var documentsContractPathWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var documentsContractRootCmd = &cobra.Command{
+	Use:   "contract-root",
+	Short: "ContractRootService operations",
+}
+
+var documentsContractRootToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRootServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	documentsContractCmd.AddCommand(documentsContractToStringCmd)
 	documentsContractBuildChildDocumentsUriCmd.Flags().String("arg0", "", "arg0 (string)")
 	documentsContractBuildChildDocumentsUriCmd.Flags().String("arg1", "", "arg1 (string)")
 	documentsContractCmd.AddCommand(documentsContractBuildChildDocumentsUriCmd)
@@ -894,6 +953,8 @@ func init() {
 	documentsContractRenameDocumentCmd.Flags().String("arg2", "", "arg2 (string)")
 	documentsContractCmd.AddCommand(documentsContractRenameDocumentCmd)
 	documentsCmd.AddCommand(documentsContractCmd)
+	documentsContractDocumentCmd.AddCommand(documentsContractDocumentToStringCmd)
+	documentsCmd.AddCommand(documentsContractDocumentCmd)
 	documentsContractPathCmd.AddCommand(documentsContractPathDescribeContentsCmd)
 	documentsContractPathEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	documentsContractPathCmd.AddCommand(documentsContractPathEqualsCmd)
@@ -905,5 +966,7 @@ func init() {
 	documentsContractPathWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	documentsContractPathCmd.AddCommand(documentsContractPathWriteToParcelCmd)
 	documentsCmd.AddCommand(documentsContractPathCmd)
+	documentsContractRootCmd.AddCommand(documentsContractRootToStringCmd)
+	documentsCmd.AddCommand(documentsContractRootCmd)
 	rootCmd.AddCommand(documentsCmd)
 }

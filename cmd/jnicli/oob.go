@@ -58,6 +58,22 @@ var oobTransportHandleSendDataCmd = &cobra.Command{
 	},
 }
 
+var oobTransportHandleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportHandleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var oobTransportHandleReceiveCallbackCmd = &cobra.Command{
 	Use:   "transport-handle-receive-callback",
 	Short: "TransportHandleReceiveCallbackService operations",
@@ -139,6 +155,22 @@ var oobTransportHandleReceiveCallbackOnSendFailedCmd = &cobra.Command{
 		client := pb.NewTransportHandleReceiveCallbackServiceClient(grpcConn)
 		req := &pb.OnSendFailedRequest{}
 		resp, err := client.OnSendFailed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var oobTransportHandleReceiveCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportHandleReceiveCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -235,6 +267,22 @@ var oobResponderRangingConfigBuilderBuildCmd = &cobra.Command{
 		client := pb.NewResponderRangingConfigBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var oobResponderRangingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponderRangingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -513,6 +561,22 @@ var oobInitiatorRangingConfigBuilderSetSlowestRangingIntervalCmd = &cobra.Comman
 	},
 }
 
+var oobInitiatorRangingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInitiatorRangingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var oobDeviceHandleCmd = &cobra.Command{
 	Use:   "device-handle",
 	Short: "DeviceHandleService operations",
@@ -625,12 +689,29 @@ var oobDeviceHandleBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var oobDeviceHandleBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceHandleBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	oobTransportHandleRegisterReceiveCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	oobTransportHandleRegisterReceiveCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	oobTransportHandleCmd.AddCommand(oobTransportHandleRegisterReceiveCallbackCmd)
 	oobTransportHandleSendDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	oobTransportHandleCmd.AddCommand(oobTransportHandleSendDataCmd)
+	oobTransportHandleCmd.AddCommand(oobTransportHandleToStringCmd)
 	oobCmd.AddCommand(oobTransportHandleCmd)
 	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackOnCloseCmd)
 	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackOnDisconnectCmd)
@@ -638,6 +719,7 @@ func init() {
 	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackOnReceiveDataCmd)
 	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackOnReconnectCmd)
 	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackOnSendFailedCmd)
+	oobTransportHandleReceiveCallbackCmd.AddCommand(oobTransportHandleReceiveCallbackToStringCmd)
 	oobCmd.AddCommand(oobTransportHandleReceiveCallbackCmd)
 	oobResponderRangingConfigCmd.AddCommand(oobResponderRangingConfigDescribeContentsCmd)
 	oobResponderRangingConfigCmd.AddCommand(oobResponderRangingConfigGetDeviceHandleCmd)
@@ -647,6 +729,7 @@ func init() {
 	oobResponderRangingConfigCmd.AddCommand(oobResponderRangingConfigWriteToParcelCmd)
 	oobCmd.AddCommand(oobResponderRangingConfigCmd)
 	oobResponderRangingConfigBuilderCmd.AddCommand(oobResponderRangingConfigBuilderBuildCmd)
+	oobResponderRangingConfigBuilderCmd.AddCommand(oobResponderRangingConfigBuilderToStringCmd)
 	oobCmd.AddCommand(oobResponderRangingConfigBuilderCmd)
 	oobInitiatorRangingConfigCmd.AddCommand(oobInitiatorRangingConfigDescribeContentsCmd)
 	oobInitiatorRangingConfigCmd.AddCommand(oobInitiatorRangingConfigGetDeviceHandlesCmd)
@@ -671,6 +754,7 @@ func init() {
 	oobInitiatorRangingConfigBuilderCmd.AddCommand(oobInitiatorRangingConfigBuilderSetSecurityLevelCmd)
 	oobInitiatorRangingConfigBuilderSetSlowestRangingIntervalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	oobInitiatorRangingConfigBuilderCmd.AddCommand(oobInitiatorRangingConfigBuilderSetSlowestRangingIntervalCmd)
+	oobInitiatorRangingConfigBuilderCmd.AddCommand(oobInitiatorRangingConfigBuilderToStringCmd)
 	oobCmd.AddCommand(oobInitiatorRangingConfigBuilderCmd)
 	oobDeviceHandleCmd.AddCommand(oobDeviceHandleDescribeContentsCmd)
 	oobDeviceHandleCmd.AddCommand(oobDeviceHandleGetRangingDeviceCmd)
@@ -681,6 +765,7 @@ func init() {
 	oobDeviceHandleCmd.AddCommand(oobDeviceHandleWriteToParcelCmd)
 	oobCmd.AddCommand(oobDeviceHandleCmd)
 	oobDeviceHandleBuilderCmd.AddCommand(oobDeviceHandleBuilderBuildCmd)
+	oobDeviceHandleBuilderCmd.AddCommand(oobDeviceHandleBuilderToStringCmd)
 	oobCmd.AddCommand(oobDeviceHandleBuilderCmd)
 	rootCmd.AddCommand(oobCmd)
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/models"
@@ -103,6 +102,20 @@ func (s *PageMatchBoundsServer) WriteToParcel(ctx context.Context, req *pb.PageM
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *PageMatchBoundsServer) ToString(ctx context.Context, req *pb.PageMatchBoundsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PageMatchBounds{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ListItemServer implements pb.ListItemServiceServer.
 type ListItemServer struct {
 	pb.UnimplementedListItemServiceServer
@@ -195,7 +208,7 @@ func (s *ListItemServer) IsSelected(ctx context.Context, req *pb.IsSelectedReque
 	return &pb.IsSelectedResponse{Result: result}, nil
 }
 
-func (s *ListItemServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ListItemServer) ToString(ctx context.Context, req *pb.ListItemToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

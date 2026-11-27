@@ -240,6 +240,15 @@ func (c *BuilderClient) SetCallerNeeded(ctx context.Context, arg0 bool) (int64, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProviderClient wraps the gRPC ProviderService client.
 type ProviderClient struct {
 	svc pb.ProviderServiceClient
@@ -418,6 +427,15 @@ func (c *ProviderClient) Update(ctx context.Context, arg0 int64, arg1 int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ProviderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ItemClient wraps the gRPC ItemService client.
 type ItemClient struct {
 	svc pb.ItemServiceClient
@@ -558,6 +576,15 @@ func (c *ItemClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ItemClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ItemToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MetricsClient wraps the gRPC MetricsService client.
 type MetricsClient struct {
 	svc pb.MetricsServiceClient
@@ -594,6 +621,17 @@ func (c *MetricsClient) LogVisible(ctx context.Context, handle int64) error {
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MetricsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerClient wraps the gRPC ManagerService client.
@@ -687,4 +725,13 @@ func (c *ManagerClient) UnpinSlice(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

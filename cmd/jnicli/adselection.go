@@ -186,6 +186,22 @@ var adselectionAdSelectionConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionAdSelectionConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionAdSelectionConfigBuilderCmd = &cobra.Command{
 	Use:   "ad-selection-config-builder",
 	Short: "AdSelectionConfigBuilderService operations",
@@ -302,6 +318,22 @@ var adselectionAdSelectionConfigBuilderSetTrustedScoringSignalsUriCmd = &cobra.C
 	},
 }
 
+var adselectionAdSelectionConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionReportEventRequestCmd = &cobra.Command{
 	Use:   "report-event-request",
 	Short: "ReportEventRequestService operations",
@@ -380,6 +412,22 @@ var adselectionReportEventRequestGetReportingDestinationsCmd = &cobra.Command{
 		client := pb.NewReportEventRequestServiceClient(grpcConn)
 		req := &pb.GetReportingDestinationsRequest{}
 		resp, err := client.GetReportingDestinations(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionReportEventRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportEventRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -503,6 +551,22 @@ var adselectionReportEventRequestBuilderSetReportingDestinationsCmd = &cobra.Com
 	},
 }
 
+var adselectionReportEventRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportEventRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionAddAdSelectionOverrideRequestCmd = &cobra.Command{
 	Use:   "add-ad-selection-override-request",
 	Short: "AddAdSelectionOverrideRequestService operations",
@@ -609,6 +673,25 @@ var adselectionAddAdSelectionOverrideRequestGetTrustedScoringSignalsCmd = &cobra
 	},
 }
 
+var adselectionAddAdSelectionOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAddAdSelectionOverrideRequestServiceClient(grpcConn)
+		req := &pb.AddAdSelectionOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionAdSelectionManagerCmd = &cobra.Command{
 	Use:   "ad-selection-manager",
 	Short: "AdSelectionManagerService operations",
@@ -623,6 +706,22 @@ var adselectionAdSelectionManagerGetTestAdSelectionManagerCmd = &cobra.Command{
 		client := pb.NewAdSelectionManagerServiceClient(grpcConn)
 		req := &pb.GetTestAdSelectionManagerRequest{}
 		resp, err := client.GetTestAdSelectionManager(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionAdSelectionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -759,7 +858,7 @@ var adselectionDecisionLogicToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDecisionLogicServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DecisionLogicToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -817,6 +916,22 @@ var adselectionSetAppInstallAdvertisersRequestGetAdvertisersCmd = &cobra.Command
 	},
 }
 
+var adselectionSetAppInstallAdvertisersRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetAppInstallAdvertisersRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionSetAppInstallAdvertisersRequestBuilderCmd = &cobra.Command{
 	Use:   "set-app-install-advertisers-request-builder",
 	Short: "SetAppInstallAdvertisersRequestBuilderService operations",
@@ -831,6 +946,22 @@ var adselectionSetAppInstallAdvertisersRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewSetAppInstallAdvertisersRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionSetAppInstallAdvertisersRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetAppInstallAdvertisersRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -965,7 +1096,7 @@ var adselectionSignedContextualAdsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSignedContextualAdsServiceClient(grpcConn)
-		req := &pb.SignedContextualAdsToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1067,6 +1198,22 @@ var adselectionSignedContextualAdsBuilderSetSignatureCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSignature(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionSignedContextualAdsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignedContextualAdsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1184,6 +1331,22 @@ var adselectionSellerConfigurationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionSellerConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSellerConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionSellerConfigurationBuilderCmd = &cobra.Command{
 	Use:   "seller-configuration-builder",
 	Short: "SellerConfigurationBuilderService operations",
@@ -1217,6 +1380,22 @@ var adselectionSellerConfigurationBuilderSetMaximumPayloadSizeBytesCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.SetMaximumPayloadSizeBytes(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionSellerConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSellerConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1344,6 +1523,22 @@ var adselectionAdSelectionOutcomeHashCodeCmd = &cobra.Command{
 	},
 }
 
+var adselectionAdSelectionOutcomeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionOutcomeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionAdSelectionOutcomeBuilderCmd = &cobra.Command{
 	Use:   "ad-selection-outcome-builder",
 	Short: "AdSelectionOutcomeBuilderService operations",
@@ -1396,6 +1591,22 @@ var adselectionAdSelectionOutcomeBuilderSetRenderUriCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRenderUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionAdSelectionOutcomeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionOutcomeBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1513,6 +1724,22 @@ var adselectionPerBuyerConfigurationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionPerBuyerConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPerBuyerConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionPerBuyerConfigurationBuilderCmd = &cobra.Command{
 	Use:   "per-buyer-configuration-builder",
 	Short: "PerBuyerConfigurationBuilderService operations",
@@ -1565,6 +1792,22 @@ var adselectionPerBuyerConfigurationBuilderSetTargetInputSizeBytesCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.SetTargetInputSizeBytes(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionPerBuyerConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPerBuyerConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1681,6 +1924,25 @@ var adselectionPerBuyerDecisionLogicWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionPerBuyerDecisionLogicToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPerBuyerDecisionLogicServiceClient(grpcConn)
+		req := &pb.PerBuyerDecisionLogicToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionRemoveAdSelectionOverrideRequestCmd = &cobra.Command{
 	Use:   "remove-ad-selection-override-request",
 	Short: "RemoveAdSelectionOverrideRequestService operations",
@@ -1717,6 +1979,25 @@ var adselectionRemoveAdSelectionOverrideRequestGetAdSelectionConfigCmd = &cobra.
 			req.Handle = v
 		}
 		resp, err := client.GetAdSelectionConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionRemoveAdSelectionOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveAdSelectionOverrideRequestServiceClient(grpcConn)
+		req := &pb.RemoveAdSelectionOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1779,6 +2060,25 @@ var adselectionReportImpressionRequestGetAdSelectionIdCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetAdSelectionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionReportImpressionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReportImpressionRequestServiceClient(grpcConn)
+		req := &pb.ReportImpressionRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1873,6 +2173,25 @@ var adselectionAddAdSelectionFromOutcomesOverrideRequestGetOutcomeSelectionTrust
 	},
 }
 
+var adselectionAddAdSelectionFromOutcomesOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAddAdSelectionFromOutcomesOverrideRequestServiceClient(grpcConn)
+		req := &pb.AddAdSelectionFromOutcomesOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionGetAdSelectionDataOutcomeCmd = &cobra.Command{
 	Use:   "get-ad-selection-data-outcome",
 	Short: "GetAdSelectionDataOutcomeService operations",
@@ -1926,6 +2245,22 @@ var adselectionGetAdSelectionDataOutcomeGetAdSelectionIdCmd = &cobra.Command{
 	},
 }
 
+var adselectionGetAdSelectionDataOutcomeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetAdSelectionDataOutcomeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionRemoveAdSelectionFromOutcomesOverrideRequestCmd = &cobra.Command{
 	Use:   "remove-ad-selection-from-outcomes-override-request",
 	Short: "RemoveAdSelectionFromOutcomesOverrideRequestService operations",
@@ -1962,6 +2297,46 @@ var adselectionRemoveAdSelectionFromOutcomesOverrideRequestGetAdSelectionFromOut
 			req.Handle = v
 		}
 		resp, err := client.GetAdSelectionFromOutcomesConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionRemoveAdSelectionFromOutcomesOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveAdSelectionFromOutcomesOverrideRequestServiceClient(grpcConn)
+		req := &pb.RemoveAdSelectionFromOutcomesOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionTestAdSelectionManagerCmd = &cobra.Command{
+	Use:   "test-ad-selection-manager",
+	Short: "TestAdSelectionManagerService operations",
+}
+
+var adselectionTestAdSelectionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTestAdSelectionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2031,6 +2406,22 @@ var adselectionPersistAdSelectionResultRequestGetSellerCmd = &cobra.Command{
 		client := pb.NewPersistAdSelectionResultRequestServiceClient(grpcConn)
 		req := &pb.GetSellerRequest{}
 		resp, err := client.GetSeller(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionPersistAdSelectionResultRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersistAdSelectionResultRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2128,6 +2519,22 @@ var adselectionPersistAdSelectionResultRequestBuilderSetSellerCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.SetSeller(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionPersistAdSelectionResultRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersistAdSelectionResultRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2277,6 +2684,22 @@ var adselectionAdSelectionFromOutcomesConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionAdSelectionFromOutcomesConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionFromOutcomesConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionAdSelectionFromOutcomesConfigBuilderCmd = &cobra.Command{
 	Use:   "ad-selection-from-outcomes-config-builder",
 	Short: "AdSelectionFromOutcomesConfigBuilderService operations",
@@ -2355,6 +2778,22 @@ var adselectionAdSelectionFromOutcomesConfigBuilderSetSellerCmd = &cobra.Command
 	},
 }
 
+var adselectionAdSelectionFromOutcomesConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdSelectionFromOutcomesConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionGetAdSelectionDataRequestCmd = &cobra.Command{
 	Use:   "get-ad-selection-data-request",
 	Short: "GetAdSelectionDataRequestService operations",
@@ -2401,6 +2840,22 @@ var adselectionGetAdSelectionDataRequestGetSellerConfigurationCmd = &cobra.Comma
 		client := pb.NewGetAdSelectionDataRequestServiceClient(grpcConn)
 		req := &pb.GetSellerConfigurationRequest{}
 		resp, err := client.GetSellerConfiguration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionGetAdSelectionDataRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetAdSelectionDataRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2479,6 +2934,22 @@ var adselectionGetAdSelectionDataRequestBuilderSetSellerConfigurationCmd = &cobr
 			req.Arg0 = v
 		}
 		resp, err := client.SetSellerConfiguration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adselectionGetAdSelectionDataRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetAdSelectionDataRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2636,6 +3107,25 @@ var adselectionAdWithBidWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adselectionAdWithBidToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdWithBidServiceClient(grpcConn)
+		req := &pb.AdWithBidToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adselectionUpdateAdCounterHistogramRequestCmd = &cobra.Command{
 	Use:   "update-ad-counter-histogram-request",
 	Short: "UpdateAdCounterHistogramRequestService operations",
@@ -2731,7 +3221,7 @@ var adselectionUpdateAdCounterHistogramRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUpdateAdCounterHistogramRequestServiceClient(grpcConn)
-		req := &pb.UpdateAdCounterHistogramRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2818,6 +3308,22 @@ var adselectionUpdateAdCounterHistogramRequestBuilderSetCallerAdTechCmd = &cobra
 	},
 }
 
+var adselectionUpdateAdCounterHistogramRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpdateAdCounterHistogramRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	adselectionAdSelectionConfigCmd.AddCommand(adselectionAdSelectionConfigDescribeContentsCmd)
 	adselectionAdSelectionConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2832,6 +3338,7 @@ func init() {
 	adselectionAdSelectionConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionAdSelectionConfigCmd.AddCommand(adselectionAdSelectionConfigWriteToParcelCmd)
+	adselectionAdSelectionConfigCmd.AddCommand(adselectionAdSelectionConfigToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionConfigCmd)
 	adselectionAdSelectionConfigBuilderCmd.AddCommand(adselectionAdSelectionConfigBuilderBuildCmd)
 	adselectionAdSelectionConfigBuilderSetAdSelectionSignalsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2844,12 +3351,14 @@ func init() {
 	adselectionAdSelectionConfigBuilderCmd.AddCommand(adselectionAdSelectionConfigBuilderSetSellerSignalsCmd)
 	adselectionAdSelectionConfigBuilderSetTrustedScoringSignalsUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionConfigBuilderCmd.AddCommand(adselectionAdSelectionConfigBuilderSetTrustedScoringSignalsUriCmd)
+	adselectionAdSelectionConfigBuilderCmd.AddCommand(adselectionAdSelectionConfigBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionConfigBuilderCmd)
 	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestGetAdSelectionIdCmd)
 	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestGetDataCmd)
 	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestGetInputEventCmd)
 	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestGetKeyCmd)
 	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestGetReportingDestinationsCmd)
+	adselectionReportEventRequestCmd.AddCommand(adselectionReportEventRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionReportEventRequestCmd)
 	adselectionReportEventRequestBuilderCmd.AddCommand(adselectionReportEventRequestBuilderBuildCmd)
 	adselectionReportEventRequestBuilderSetAdSelectionIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2862,6 +3371,7 @@ func init() {
 	adselectionReportEventRequestBuilderCmd.AddCommand(adselectionReportEventRequestBuilderSetKeyCmd)
 	adselectionReportEventRequestBuilderSetReportingDestinationsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adselectionReportEventRequestBuilderCmd.AddCommand(adselectionReportEventRequestBuilderSetReportingDestinationsCmd)
+	adselectionReportEventRequestBuilderCmd.AddCommand(adselectionReportEventRequestBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionReportEventRequestBuilderCmd)
 	adselectionAddAdSelectionOverrideRequestNewAddAdSelectionOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAddAdSelectionOverrideRequestNewAddAdSelectionOverrideRequestCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2875,8 +3385,11 @@ func init() {
 	adselectionAddAdSelectionOverrideRequestCmd.AddCommand(adselectionAddAdSelectionOverrideRequestGetPerBuyerDecisionLogicCmd)
 	adselectionAddAdSelectionOverrideRequestGetTrustedScoringSignalsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adselectionAddAdSelectionOverrideRequestCmd.AddCommand(adselectionAddAdSelectionOverrideRequestGetTrustedScoringSignalsCmd)
+	adselectionAddAdSelectionOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionAddAdSelectionOverrideRequestCmd.AddCommand(adselectionAddAdSelectionOverrideRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionAddAdSelectionOverrideRequestCmd)
 	adselectionAdSelectionManagerCmd.AddCommand(adselectionAdSelectionManagerGetTestAdSelectionManagerCmd)
+	adselectionAdSelectionManagerCmd.AddCommand(adselectionAdSelectionManagerToStringCmd)
 	adselectionAdSelectionManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionManagerCmd.AddCommand(adselectionAdSelectionManagerGetCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionManagerCmd)
@@ -2899,8 +3412,10 @@ func init() {
 	adselectionDecisionLogicCmd.AddCommand(adselectionDecisionLogicWriteToParcelCmd)
 	adselectionCmd.AddCommand(adselectionDecisionLogicCmd)
 	adselectionSetAppInstallAdvertisersRequestCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestGetAdvertisersCmd)
+	adselectionSetAppInstallAdvertisersRequestCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestCmd)
 	adselectionSetAppInstallAdvertisersRequestBuilderCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestBuilderBuildCmd)
+	adselectionSetAppInstallAdvertisersRequestBuilderCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionSetAppInstallAdvertisersRequestBuilderCmd)
 	adselectionSignedContextualAdsCmd.AddCommand(adselectionSignedContextualAdsDescribeContentsCmd)
 	adselectionSignedContextualAdsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2922,6 +3437,7 @@ func init() {
 	adselectionSignedContextualAdsBuilderCmd.AddCommand(adselectionSignedContextualAdsBuilderSetDecisionLogicUriCmd)
 	adselectionSignedContextualAdsBuilderSetSignatureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionSignedContextualAdsBuilderCmd.AddCommand(adselectionSignedContextualAdsBuilderSetSignatureCmd)
+	adselectionSignedContextualAdsBuilderCmd.AddCommand(adselectionSignedContextualAdsBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionSignedContextualAdsBuilderCmd)
 	adselectionSellerConfigurationCmd.AddCommand(adselectionSellerConfigurationDescribeContentsCmd)
 	adselectionSellerConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2932,10 +3448,12 @@ func init() {
 	adselectionSellerConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionSellerConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionSellerConfigurationCmd.AddCommand(adselectionSellerConfigurationWriteToParcelCmd)
+	adselectionSellerConfigurationCmd.AddCommand(adselectionSellerConfigurationToStringCmd)
 	adselectionCmd.AddCommand(adselectionSellerConfigurationCmd)
 	adselectionSellerConfigurationBuilderCmd.AddCommand(adselectionSellerConfigurationBuilderBuildCmd)
 	adselectionSellerConfigurationBuilderSetMaximumPayloadSizeBytesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adselectionSellerConfigurationBuilderCmd.AddCommand(adselectionSellerConfigurationBuilderSetMaximumPayloadSizeBytesCmd)
+	adselectionSellerConfigurationBuilderCmd.AddCommand(adselectionSellerConfigurationBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionSellerConfigurationBuilderCmd)
 	adselectionAdSelectionOutcomeEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionOutcomeCmd.AddCommand(adselectionAdSelectionOutcomeEqualsCmd)
@@ -2945,12 +3463,14 @@ func init() {
 	adselectionAdSelectionOutcomeCmd.AddCommand(adselectionAdSelectionOutcomeGetWinningSellerCmd)
 	adselectionAdSelectionOutcomeCmd.AddCommand(adselectionAdSelectionOutcomeHasOutcomeCmd)
 	adselectionAdSelectionOutcomeCmd.AddCommand(adselectionAdSelectionOutcomeHashCodeCmd)
+	adselectionAdSelectionOutcomeCmd.AddCommand(adselectionAdSelectionOutcomeToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionOutcomeCmd)
 	adselectionAdSelectionOutcomeBuilderCmd.AddCommand(adselectionAdSelectionOutcomeBuilderBuildCmd)
 	adselectionAdSelectionOutcomeBuilderSetAdSelectionIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionOutcomeBuilderCmd.AddCommand(adselectionAdSelectionOutcomeBuilderSetAdSelectionIdCmd)
 	adselectionAdSelectionOutcomeBuilderSetRenderUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionOutcomeBuilderCmd.AddCommand(adselectionAdSelectionOutcomeBuilderSetRenderUriCmd)
+	adselectionAdSelectionOutcomeBuilderCmd.AddCommand(adselectionAdSelectionOutcomeBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionOutcomeBuilderCmd)
 	adselectionPerBuyerConfigurationCmd.AddCommand(adselectionPerBuyerConfigurationDescribeContentsCmd)
 	adselectionPerBuyerConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2961,12 +3481,14 @@ func init() {
 	adselectionPerBuyerConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionPerBuyerConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionPerBuyerConfigurationCmd.AddCommand(adselectionPerBuyerConfigurationWriteToParcelCmd)
+	adselectionPerBuyerConfigurationCmd.AddCommand(adselectionPerBuyerConfigurationToStringCmd)
 	adselectionCmd.AddCommand(adselectionPerBuyerConfigurationCmd)
 	adselectionPerBuyerConfigurationBuilderCmd.AddCommand(adselectionPerBuyerConfigurationBuilderBuildCmd)
 	adselectionPerBuyerConfigurationBuilderSetBuyerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionPerBuyerConfigurationBuilderCmd.AddCommand(adselectionPerBuyerConfigurationBuilderSetBuyerCmd)
 	adselectionPerBuyerConfigurationBuilderSetTargetInputSizeBytesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adselectionPerBuyerConfigurationBuilderCmd.AddCommand(adselectionPerBuyerConfigurationBuilderSetTargetInputSizeBytesCmd)
+	adselectionPerBuyerConfigurationBuilderCmd.AddCommand(adselectionPerBuyerConfigurationBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionPerBuyerConfigurationBuilderCmd)
 	adselectionPerBuyerDecisionLogicNewPerBuyerDecisionLogicCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionPerBuyerDecisionLogicCmd.AddCommand(adselectionPerBuyerDecisionLogicNewPerBuyerDecisionLogicCmd)
@@ -2981,11 +3503,15 @@ func init() {
 	adselectionPerBuyerDecisionLogicWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionPerBuyerDecisionLogicWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionPerBuyerDecisionLogicCmd.AddCommand(adselectionPerBuyerDecisionLogicWriteToParcelCmd)
+	adselectionPerBuyerDecisionLogicToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionPerBuyerDecisionLogicCmd.AddCommand(adselectionPerBuyerDecisionLogicToStringCmd)
 	adselectionCmd.AddCommand(adselectionPerBuyerDecisionLogicCmd)
 	adselectionRemoveAdSelectionOverrideRequestNewRemoveAdSelectionOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionRemoveAdSelectionOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionOverrideRequestNewRemoveAdSelectionOverrideRequestCmd)
 	adselectionRemoveAdSelectionOverrideRequestGetAdSelectionConfigCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adselectionRemoveAdSelectionOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionOverrideRequestGetAdSelectionConfigCmd)
+	adselectionRemoveAdSelectionOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionRemoveAdSelectionOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionOverrideRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionRemoveAdSelectionOverrideRequestCmd)
 	adselectionReportImpressionRequestNewReportImpressionRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionReportImpressionRequestCmd.AddCommand(adselectionReportImpressionRequestNewReportImpressionRequestCmd)
@@ -2993,6 +3519,8 @@ func init() {
 	adselectionReportImpressionRequestCmd.AddCommand(adselectionReportImpressionRequestGetAdSelectionConfigCmd)
 	adselectionReportImpressionRequestGetAdSelectionIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adselectionReportImpressionRequestCmd.AddCommand(adselectionReportImpressionRequestGetAdSelectionIdCmd)
+	adselectionReportImpressionRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionReportImpressionRequestCmd.AddCommand(adselectionReportImpressionRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionReportImpressionRequestCmd)
 	adselectionAddAdSelectionFromOutcomesOverrideRequestNewAddAdSelectionFromOutcomesOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAddAdSelectionFromOutcomesOverrideRequestNewAddAdSelectionFromOutcomesOverrideRequestCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -3004,20 +3532,28 @@ func init() {
 	adselectionAddAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionAddAdSelectionFromOutcomesOverrideRequestGetOutcomeSelectionLogicJsCmd)
 	adselectionAddAdSelectionFromOutcomesOverrideRequestGetOutcomeSelectionTrustedSignalsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adselectionAddAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionAddAdSelectionFromOutcomesOverrideRequestGetOutcomeSelectionTrustedSignalsCmd)
+	adselectionAddAdSelectionFromOutcomesOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionAddAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionAddAdSelectionFromOutcomesOverrideRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionAddAdSelectionFromOutcomesOverrideRequestCmd)
 	adselectionGetAdSelectionDataOutcomeCmd.AddCommand(adselectionGetAdSelectionDataOutcomeGetAdSelectionDataCmd)
 	adselectionGetAdSelectionDataOutcomeCmd.AddCommand(adselectionGetAdSelectionDataOutcomeGetAdSelectionDataIdCmd)
 	adselectionGetAdSelectionDataOutcomeCmd.AddCommand(adselectionGetAdSelectionDataOutcomeGetAdSelectionIdCmd)
+	adselectionGetAdSelectionDataOutcomeCmd.AddCommand(adselectionGetAdSelectionDataOutcomeToStringCmd)
 	adselectionCmd.AddCommand(adselectionGetAdSelectionDataOutcomeCmd)
 	adselectionRemoveAdSelectionFromOutcomesOverrideRequestNewRemoveAdSelectionFromOutcomesOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionRemoveAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionFromOutcomesOverrideRequestNewRemoveAdSelectionFromOutcomesOverrideRequestCmd)
 	adselectionRemoveAdSelectionFromOutcomesOverrideRequestGetAdSelectionFromOutcomesConfigCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adselectionRemoveAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionFromOutcomesOverrideRequestGetAdSelectionFromOutcomesConfigCmd)
+	adselectionRemoveAdSelectionFromOutcomesOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionRemoveAdSelectionFromOutcomesOverrideRequestCmd.AddCommand(adselectionRemoveAdSelectionFromOutcomesOverrideRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionRemoveAdSelectionFromOutcomesOverrideRequestCmd)
+	adselectionTestAdSelectionManagerCmd.AddCommand(adselectionTestAdSelectionManagerToStringCmd)
+	adselectionCmd.AddCommand(adselectionTestAdSelectionManagerCmd)
 	adselectionPersistAdSelectionResultRequestCmd.AddCommand(adselectionPersistAdSelectionResultRequestGetAdSelectionDataIdCmd)
 	adselectionPersistAdSelectionResultRequestCmd.AddCommand(adselectionPersistAdSelectionResultRequestGetAdSelectionIdCmd)
 	adselectionPersistAdSelectionResultRequestCmd.AddCommand(adselectionPersistAdSelectionResultRequestGetAdSelectionResultCmd)
 	adselectionPersistAdSelectionResultRequestCmd.AddCommand(adselectionPersistAdSelectionResultRequestGetSellerCmd)
+	adselectionPersistAdSelectionResultRequestCmd.AddCommand(adselectionPersistAdSelectionResultRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionPersistAdSelectionResultRequestCmd)
 	adselectionPersistAdSelectionResultRequestBuilderCmd.AddCommand(adselectionPersistAdSelectionResultRequestBuilderBuildCmd)
 	adselectionPersistAdSelectionResultRequestBuilderSetAdSelectionDataIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3028,6 +3564,7 @@ func init() {
 	adselectionPersistAdSelectionResultRequestBuilderCmd.AddCommand(adselectionPersistAdSelectionResultRequestBuilderSetAdSelectionResultCmd)
 	adselectionPersistAdSelectionResultRequestBuilderSetSellerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionPersistAdSelectionResultRequestBuilderCmd.AddCommand(adselectionPersistAdSelectionResultRequestBuilderSetSellerCmd)
+	adselectionPersistAdSelectionResultRequestBuilderCmd.AddCommand(adselectionPersistAdSelectionResultRequestBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionPersistAdSelectionResultRequestBuilderCmd)
 	adselectionAdSelectionFromOutcomesConfigCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigDescribeContentsCmd)
 	adselectionAdSelectionFromOutcomesConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3040,6 +3577,7 @@ func init() {
 	adselectionAdSelectionFromOutcomesConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionFromOutcomesConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionAdSelectionFromOutcomesConfigCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigWriteToParcelCmd)
+	adselectionAdSelectionFromOutcomesConfigCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigCmd)
 	adselectionAdSelectionFromOutcomesConfigBuilderCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigBuilderBuildCmd)
 	adselectionAdSelectionFromOutcomesConfigBuilderSetSelectionLogicUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3048,10 +3586,12 @@ func init() {
 	adselectionAdSelectionFromOutcomesConfigBuilderCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigBuilderSetSelectionSignalsCmd)
 	adselectionAdSelectionFromOutcomesConfigBuilderSetSellerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdSelectionFromOutcomesConfigBuilderCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigBuilderSetSellerCmd)
+	adselectionAdSelectionFromOutcomesConfigBuilderCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdSelectionFromOutcomesConfigBuilderCmd)
 	adselectionGetAdSelectionDataRequestCmd.AddCommand(adselectionGetAdSelectionDataRequestGetCoordinatorOriginUriCmd)
 	adselectionGetAdSelectionDataRequestCmd.AddCommand(adselectionGetAdSelectionDataRequestGetSellerCmd)
 	adselectionGetAdSelectionDataRequestCmd.AddCommand(adselectionGetAdSelectionDataRequestGetSellerConfigurationCmd)
+	adselectionGetAdSelectionDataRequestCmd.AddCommand(adselectionGetAdSelectionDataRequestToStringCmd)
 	adselectionCmd.AddCommand(adselectionGetAdSelectionDataRequestCmd)
 	adselectionGetAdSelectionDataRequestBuilderCmd.AddCommand(adselectionGetAdSelectionDataRequestBuilderBuildCmd)
 	adselectionGetAdSelectionDataRequestBuilderSetCoordinatorOriginUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3060,6 +3600,7 @@ func init() {
 	adselectionGetAdSelectionDataRequestBuilderCmd.AddCommand(adselectionGetAdSelectionDataRequestBuilderSetSellerCmd)
 	adselectionGetAdSelectionDataRequestBuilderSetSellerConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionGetAdSelectionDataRequestBuilderCmd.AddCommand(adselectionGetAdSelectionDataRequestBuilderSetSellerConfigurationCmd)
+	adselectionGetAdSelectionDataRequestBuilderCmd.AddCommand(adselectionGetAdSelectionDataRequestBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionGetAdSelectionDataRequestBuilderCmd)
 	adselectionAdWithBidNewAdWithBidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdWithBidNewAdWithBidCmd.Flags().Float64("arg1", 0, "arg1 (float64)")
@@ -3079,6 +3620,8 @@ func init() {
 	adselectionAdWithBidWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionAdWithBidWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adselectionAdWithBidCmd.AddCommand(adselectionAdWithBidWriteToParcelCmd)
+	adselectionAdWithBidToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adselectionAdWithBidCmd.AddCommand(adselectionAdWithBidToStringCmd)
 	adselectionCmd.AddCommand(adselectionAdWithBidCmd)
 	adselectionUpdateAdCounterHistogramRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionUpdateAdCounterHistogramRequestCmd.AddCommand(adselectionUpdateAdCounterHistogramRequestEqualsCmd)
@@ -3095,6 +3638,7 @@ func init() {
 	adselectionUpdateAdCounterHistogramRequestBuilderCmd.AddCommand(adselectionUpdateAdCounterHistogramRequestBuilderSetAdSelectionIdCmd)
 	adselectionUpdateAdCounterHistogramRequestBuilderSetCallerAdTechCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adselectionUpdateAdCounterHistogramRequestBuilderCmd.AddCommand(adselectionUpdateAdCounterHistogramRequestBuilderSetCallerAdTechCmd)
+	adselectionUpdateAdCounterHistogramRequestBuilderCmd.AddCommand(adselectionUpdateAdCounterHistogramRequestBuilderToStringCmd)
 	adselectionCmd.AddCommand(adselectionUpdateAdCounterHistogramRequestBuilderCmd)
 	rootCmd.AddCommand(adselectionCmd)
 }

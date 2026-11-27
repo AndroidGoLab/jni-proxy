@@ -36,6 +36,22 @@ var effectFactoryCreateEffectCmd = &cobra.Command{
 	},
 }
 
+var effectFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var effectFactoryIsEffectSupportedCmd = &cobra.Command{
 	Use:   "is-effect-supported",
 	Short: "IsEffectSupported RPC",
@@ -85,6 +101,22 @@ var effectContextReleaseCmd = &cobra.Command{
 		client := pb.NewContextServiceClient(grpcConn)
 		req := &pb.ReleaseRequest{}
 		resp, err := client.Release(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var effectContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -214,6 +246,22 @@ var effectEffectSetUpdateListenerCmd = &cobra.Command{
 	},
 }
 
+var effectEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var effectUpdateListenerCmd = &cobra.Command{
 	Use:   "update-listener",
 	Short: "UpdateListenerService operations",
@@ -241,14 +289,32 @@ var effectUpdateListenerOnEffectUpdatedCmd = &cobra.Command{
 	},
 }
 
+var effectUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	effectFactoryCreateEffectCmd.Flags().String("arg0", "", "arg0 (string)")
 	effectFactoryCmd.AddCommand(effectFactoryCreateEffectCmd)
+	effectFactoryCmd.AddCommand(effectFactoryToStringCmd)
 	effectFactoryIsEffectSupportedCmd.Flags().String("arg0", "", "arg0 (string)")
 	effectFactoryCmd.AddCommand(effectFactoryIsEffectSupportedCmd)
 	effectCmd.AddCommand(effectFactoryCmd)
 	effectContextCmd.AddCommand(effectContextGetFactoryCmd)
 	effectContextCmd.AddCommand(effectContextReleaseCmd)
+	effectContextCmd.AddCommand(effectContextToStringCmd)
 	effectContextCmd.AddCommand(effectContextCreateWithCurrentGlContextCmd)
 	effectCmd.AddCommand(effectContextCmd)
 	effectEffectApplyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -263,10 +329,12 @@ func init() {
 	effectEffectCmd.AddCommand(effectEffectSetParameterCmd)
 	effectEffectSetUpdateListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	effectEffectCmd.AddCommand(effectEffectSetUpdateListenerCmd)
+	effectEffectCmd.AddCommand(effectEffectToStringCmd)
 	effectCmd.AddCommand(effectEffectCmd)
 	effectUpdateListenerOnEffectUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	effectUpdateListenerOnEffectUpdatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	effectUpdateListenerCmd.AddCommand(effectUpdateListenerOnEffectUpdatedCmd)
+	effectUpdateListenerCmd.AddCommand(effectUpdateListenerToStringCmd)
 	effectCmd.AddCommand(effectUpdateListenerCmd)
 	rootCmd.AddCommand(effectCmd)
 }

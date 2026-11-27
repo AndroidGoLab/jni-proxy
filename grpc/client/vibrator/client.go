@@ -174,6 +174,15 @@ func (c *FrequencyProfileClient) GetOutputAccelerationGs(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FrequencyProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VibratorClient wraps the gRPC VibratorService client.
 type VibratorClient struct {
 	svc pb.VibratorServiceClient
@@ -379,4 +388,13 @@ func (c *VibratorClient) Vibrate3_6(ctx context.Context, arg0 int64, arg1 int32,
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VibratorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

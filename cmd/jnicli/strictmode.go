@@ -12,6 +12,153 @@ var strictmodeCmd = &cobra.Command{
 	Short: "strictmode service operations",
 }
 
+var strictmodeSqliteObjectLeakedViolationCmd = &cobra.Command{
+	Use:   "sqlite-object-leaked-violation",
+	Short: "SqliteObjectLeakedViolationService operations",
+}
+
+var strictmodeSqliteObjectLeakedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSqliteObjectLeakedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeDiskWriteViolationCmd = &cobra.Command{
+	Use:   "disk-write-violation",
+	Short: "DiskWriteViolationService operations",
+}
+
+var strictmodeDiskWriteViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiskWriteViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeNonSdkApiUsedViolationCmd = &cobra.Command{
+	Use:   "non-sdk-api-used-violation",
+	Short: "NonSdkApiUsedViolationService operations",
+}
+
+var strictmodeNonSdkApiUsedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNonSdkApiUsedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeLeakedClosableViolationCmd = &cobra.Command{
+	Use:   "leaked-closable-violation",
+	Short: "LeakedClosableViolationService operations",
+}
+
+var strictmodeLeakedClosableViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeakedClosableViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeNetworkViolationCmd = &cobra.Command{
+	Use:   "network-violation",
+	Short: "NetworkViolationService operations",
+}
+
+var strictmodeNetworkViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeExplicitGcViolationCmd = &cobra.Command{
+	Use:   "explicit-gc-violation",
+	Short: "ExplicitGcViolationService operations",
+}
+
+var strictmodeExplicitGcViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExplicitGcViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeServiceConnectionLeakedViolationCmd = &cobra.Command{
+	Use:   "service-connection-leaked-violation",
+	Short: "ServiceConnectionLeakedViolationService operations",
+}
+
+var strictmodeServiceConnectionLeakedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceConnectionLeakedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var strictmodeInstanceCountViolationCmd = &cobra.Command{
 	Use:   "instance-count-violation",
 	Short: "InstanceCountViolationService operations",
@@ -26,6 +173,89 @@ var strictmodeInstanceCountViolationGetNumberOfInstancesCmd = &cobra.Command{
 		client := pb.NewInstanceCountViolationServiceClient(grpcConn)
 		req := &pb.GetNumberOfInstancesRequest{}
 		resp, err := client.GetNumberOfInstances(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeInstanceCountViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstanceCountViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeIncorrectContextUseViolationCmd = &cobra.Command{
+	Use:   "incorrect-context-use-violation",
+	Short: "IncorrectContextUseViolationService operations",
+}
+
+var strictmodeIncorrectContextUseViolationNewIncorrectContextUseViolationCmd = &cobra.Command{
+	Use:   "new-incorrect-context-use-violation",
+	Short: "NewIncorrectContextUseViolation RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIncorrectContextUseViolationServiceClient(grpcConn)
+		req := &pb.NewIncorrectContextUseViolationRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewIncorrectContextUseViolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeIncorrectContextUseViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIncorrectContextUseViolationServiceClient(grpcConn)
+		req := &pb.IncorrectContextUseViolationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeWebViewMethodCalledOnWrongThreadViolationCmd = &cobra.Command{
+	Use:   "web-view-method-called-on-wrong-thread-violation",
+	Short: "WebViewMethodCalledOnWrongThreadViolationService operations",
+}
+
+var strictmodeWebViewMethodCalledOnWrongThreadViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewMethodCalledOnWrongThreadViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -66,6 +296,22 @@ var strictmodeViolationSetStackTraceCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStackTrace(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -116,17 +362,315 @@ var strictmodeUnsafeIntentLaunchViolationGetIntentCmd = &cobra.Command{
 	},
 }
 
+var strictmodeUnsafeIntentLaunchViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnsafeIntentLaunchViolationServiceClient(grpcConn)
+		req := &pb.UnsafeIntentLaunchViolationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeContentUriWithoutPermissionViolationCmd = &cobra.Command{
+	Use:   "content-uri-without-permission-violation",
+	Short: "ContentUriWithoutPermissionViolationService operations",
+}
+
+var strictmodeContentUriWithoutPermissionViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentUriWithoutPermissionViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeUnbufferedIoViolationCmd = &cobra.Command{
+	Use:   "unbuffered-io-violation",
+	Short: "UnbufferedIoViolationService operations",
+}
+
+var strictmodeUnbufferedIoViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnbufferedIoViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeCleartextNetworkViolationCmd = &cobra.Command{
+	Use:   "cleartext-network-violation",
+	Short: "CleartextNetworkViolationService operations",
+}
+
+var strictmodeCleartextNetworkViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCleartextNetworkViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeImplicitDirectBootViolationCmd = &cobra.Command{
+	Use:   "implicit-direct-boot-violation",
+	Short: "ImplicitDirectBootViolationService operations",
+}
+
+var strictmodeImplicitDirectBootViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImplicitDirectBootViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeUntaggedSocketViolationCmd = &cobra.Command{
+	Use:   "untagged-socket-violation",
+	Short: "UntaggedSocketViolationService operations",
+}
+
+var strictmodeUntaggedSocketViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUntaggedSocketViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeResourceMismatchViolationCmd = &cobra.Command{
+	Use:   "resource-mismatch-violation",
+	Short: "ResourceMismatchViolationService operations",
+}
+
+var strictmodeResourceMismatchViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourceMismatchViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeFileUriExposedViolationCmd = &cobra.Command{
+	Use:   "file-uri-exposed-violation",
+	Short: "FileUriExposedViolationService operations",
+}
+
+var strictmodeFileUriExposedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileUriExposedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeCredentialProtectedWhileLockedViolationCmd = &cobra.Command{
+	Use:   "credential-protected-while-locked-violation",
+	Short: "CredentialProtectedWhileLockedViolationService operations",
+}
+
+var strictmodeCredentialProtectedWhileLockedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialProtectedWhileLockedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeIntentReceiverLeakedViolationCmd = &cobra.Command{
+	Use:   "intent-receiver-leaked-violation",
+	Short: "IntentReceiverLeakedViolationService operations",
+}
+
+var strictmodeIntentReceiverLeakedViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentReceiverLeakedViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeCustomViolationCmd = &cobra.Command{
+	Use:   "custom-violation",
+	Short: "CustomViolationService operations",
+}
+
+var strictmodeCustomViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCustomViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var strictmodeDiskReadViolationCmd = &cobra.Command{
+	Use:   "disk-read-violation",
+	Short: "DiskReadViolationService operations",
+}
+
+var strictmodeDiskReadViolationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiskReadViolationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	strictmodeSqliteObjectLeakedViolationCmd.AddCommand(strictmodeSqliteObjectLeakedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeSqliteObjectLeakedViolationCmd)
+	strictmodeDiskWriteViolationCmd.AddCommand(strictmodeDiskWriteViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeDiskWriteViolationCmd)
+	strictmodeNonSdkApiUsedViolationCmd.AddCommand(strictmodeNonSdkApiUsedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeNonSdkApiUsedViolationCmd)
+	strictmodeLeakedClosableViolationCmd.AddCommand(strictmodeLeakedClosableViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeLeakedClosableViolationCmd)
+	strictmodeNetworkViolationCmd.AddCommand(strictmodeNetworkViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeNetworkViolationCmd)
+	strictmodeExplicitGcViolationCmd.AddCommand(strictmodeExplicitGcViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeExplicitGcViolationCmd)
+	strictmodeServiceConnectionLeakedViolationCmd.AddCommand(strictmodeServiceConnectionLeakedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeServiceConnectionLeakedViolationCmd)
 	strictmodeInstanceCountViolationCmd.AddCommand(strictmodeInstanceCountViolationGetNumberOfInstancesCmd)
+	strictmodeInstanceCountViolationCmd.AddCommand(strictmodeInstanceCountViolationToStringCmd)
 	strictmodeCmd.AddCommand(strictmodeInstanceCountViolationCmd)
+	strictmodeIncorrectContextUseViolationNewIncorrectContextUseViolationCmd.Flags().String("arg0", "", "arg0 (string)")
+	strictmodeIncorrectContextUseViolationNewIncorrectContextUseViolationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	strictmodeIncorrectContextUseViolationCmd.AddCommand(strictmodeIncorrectContextUseViolationNewIncorrectContextUseViolationCmd)
+	strictmodeIncorrectContextUseViolationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	strictmodeIncorrectContextUseViolationCmd.AddCommand(strictmodeIncorrectContextUseViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeIncorrectContextUseViolationCmd)
+	strictmodeWebViewMethodCalledOnWrongThreadViolationCmd.AddCommand(strictmodeWebViewMethodCalledOnWrongThreadViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeWebViewMethodCalledOnWrongThreadViolationCmd)
 	strictmodeViolationCmd.AddCommand(strictmodeViolationHashCodeCmd)
 	strictmodeViolationSetStackTraceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	strictmodeViolationCmd.AddCommand(strictmodeViolationSetStackTraceCmd)
+	strictmodeViolationCmd.AddCommand(strictmodeViolationToStringCmd)
 	strictmodeCmd.AddCommand(strictmodeViolationCmd)
 	strictmodeUnsafeIntentLaunchViolationNewUnsafeIntentLaunchViolationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	strictmodeUnsafeIntentLaunchViolationCmd.AddCommand(strictmodeUnsafeIntentLaunchViolationNewUnsafeIntentLaunchViolationCmd)
 	strictmodeUnsafeIntentLaunchViolationGetIntentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	strictmodeUnsafeIntentLaunchViolationCmd.AddCommand(strictmodeUnsafeIntentLaunchViolationGetIntentCmd)
+	strictmodeUnsafeIntentLaunchViolationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	strictmodeUnsafeIntentLaunchViolationCmd.AddCommand(strictmodeUnsafeIntentLaunchViolationToStringCmd)
 	strictmodeCmd.AddCommand(strictmodeUnsafeIntentLaunchViolationCmd)
+	strictmodeContentUriWithoutPermissionViolationCmd.AddCommand(strictmodeContentUriWithoutPermissionViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeContentUriWithoutPermissionViolationCmd)
+	strictmodeUnbufferedIoViolationCmd.AddCommand(strictmodeUnbufferedIoViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeUnbufferedIoViolationCmd)
+	strictmodeCleartextNetworkViolationCmd.AddCommand(strictmodeCleartextNetworkViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeCleartextNetworkViolationCmd)
+	strictmodeImplicitDirectBootViolationCmd.AddCommand(strictmodeImplicitDirectBootViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeImplicitDirectBootViolationCmd)
+	strictmodeUntaggedSocketViolationCmd.AddCommand(strictmodeUntaggedSocketViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeUntaggedSocketViolationCmd)
+	strictmodeResourceMismatchViolationCmd.AddCommand(strictmodeResourceMismatchViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeResourceMismatchViolationCmd)
+	strictmodeFileUriExposedViolationCmd.AddCommand(strictmodeFileUriExposedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeFileUriExposedViolationCmd)
+	strictmodeCredentialProtectedWhileLockedViolationCmd.AddCommand(strictmodeCredentialProtectedWhileLockedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeCredentialProtectedWhileLockedViolationCmd)
+	strictmodeIntentReceiverLeakedViolationCmd.AddCommand(strictmodeIntentReceiverLeakedViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeIntentReceiverLeakedViolationCmd)
+	strictmodeCustomViolationCmd.AddCommand(strictmodeCustomViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeCustomViolationCmd)
+	strictmodeDiskReadViolationCmd.AddCommand(strictmodeDiskReadViolationToStringCmd)
+	strictmodeCmd.AddCommand(strictmodeDiskReadViolationCmd)
 	rootCmd.AddCommand(strictmodeCmd)
 }

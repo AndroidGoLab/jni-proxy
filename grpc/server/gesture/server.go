@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/gesture"
@@ -60,6 +59,20 @@ func (s *PointServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.Clon
 		}
 	}
 	return &pb.CloneResponse{Result: handle}, nil
+}
+
+func (s *PointServer) ToString(ctx context.Context, req *pb.PointToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Point{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StrokeServer implements pb.StrokeServiceServer.
@@ -187,6 +200,20 @@ func (s *StrokeServer) ToPath(ctx context.Context, req *pb.ToPathRequest) (*pb.T
 		}
 	}
 	return &pb.ToPathResponse{Result: handle}, nil
+}
+
+func (s *StrokeServer) ToString(ctx context.Context, req *pb.StrokeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Stroke{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // OverlayViewServer implements pb.OverlayViewServiceServer.
@@ -837,6 +864,20 @@ func (s *OverlayViewServer) SetUncertainGestureColor(ctx context.Context, req *p
 	return &pb.SetUncertainGestureColorResponse{}, nil
 }
 
+func (s *OverlayViewServer) ToString(ctx context.Context, req *pb.OverlayViewToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StoreServer implements pb.StoreServiceServer.
 type StoreServer struct {
 	pb.UnimplementedStoreServiceServer
@@ -1085,6 +1126,20 @@ func (s *StoreServer) SetSequenceType(ctx context.Context, req *pb.StoreSetSeque
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSequenceTypeResponse{}, nil
+}
+
+func (s *StoreServer) ToString(ctx context.Context, req *pb.StoreToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // GestureServer implements pb.GestureServiceServer.
@@ -1396,4 +1451,18 @@ func (s *GestureServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcel
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *GestureServer) ToString(ctx context.Context, req *pb.GestureToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Gesture{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

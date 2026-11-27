@@ -39,6 +39,15 @@ func (c *ManagerClient) IsHardwareDetected(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAuthenticationCallbackClient wraps the gRPC ManagerAuthenticationCallbackService client.
 type ManagerAuthenticationCallbackClient struct {
 	svc pb.ManagerAuthenticationCallbackServiceClient
@@ -83,6 +92,15 @@ func (c *ManagerAuthenticationCallbackClient) OnAuthenticationSucceeded(ctx cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAuthenticationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAuthenticationResultClient wraps the gRPC ManagerAuthenticationResultService client.
 type ManagerAuthenticationResultClient struct {
 	svc pb.ManagerAuthenticationResultServiceClient
@@ -100,6 +118,15 @@ func (c *ManagerAuthenticationResultClient) GetCryptoObject(ctx context.Context)
 	resp, err := c.svc.GetCryptoObject(ctx, &pb.GetCryptoObjectRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerAuthenticationResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -139,6 +166,15 @@ func (c *ManagerCryptoObjectClient) GetSignature(ctx context.Context) (int64, er
 	resp, err := c.svc.GetSignature(ctx, &pb.GetSignatureRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerCryptoObjectClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

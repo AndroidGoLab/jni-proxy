@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/accessibility"
@@ -421,7 +420,7 @@ func (s *WindowInfoServer) Recycle(ctx context.Context, req *pb.RecycleRequest) 
 	return &pb.RecycleResponse{}, nil
 }
 
-func (s *WindowInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WindowInfoServer) ToString(ctx context.Context, req *pb.WindowInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3107,7 +3106,7 @@ func (s *NodeInfoServer) SetVisibleToUser(ctx context.Context, req *pb.SetVisibl
 	return &pb.SetVisibleToUserResponse{}, nil
 }
 
-func (s *NodeInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *NodeInfoServer) ToString(ctx context.Context, req *pb.NodeInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3373,6 +3372,20 @@ func (s *CaptioningManagerServer) RemoveCaptioningChangeListener(ctx context.Con
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveCaptioningChangeListenerResponse{}, nil
+}
+
+func (s *CaptioningManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewCaptioningManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -3764,6 +3777,20 @@ func (s *ManagerServer) SendAccessibilityEvent(ctx context.Context, req *pb.Mana
 	return &pb.SendAccessibilityEventResponse{}, nil
 }
 
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ManagerServer) IsAccessibilityButtonSupported(ctx context.Context, req *pb.IsAccessibilityButtonSupportedRequest) (*pb.IsAccessibilityButtonSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
@@ -4129,7 +4156,7 @@ func (s *EventServer) SetSpeechStateChangeTypes(ctx context.Context, req *pb.Set
 	return &pb.SetSpeechStateChangeTypesResponse{}, nil
 }
 
-func (s *EventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *EventServer) ToString(ctx context.Context, req *pb.EventToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5000,7 +5027,7 @@ func (s *RecordServer) SetToIndex(ctx context.Context, req *pb.SetToIndexRequest
 	return &pb.SetToIndexResponse{}, nil
 }
 
-func (s *RecordServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RecordServer) ToString(ctx context.Context, req *pb.RecordToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/toast"
@@ -274,6 +273,20 @@ func (s *ToastServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.ShowRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowResponse{}, nil
+}
+
+func (s *ToastServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ToastServer) MakeText3(ctx context.Context, req *pb.MakeText3Request) (*pb.MakeText3Response, error) {

@@ -100,6 +100,15 @@ func (c *ManagerClient) VerifyInputEvent(ctx context.Context, arg0 int64) (int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerInputDeviceListenerClient wraps the gRPC ManagerInputDeviceListenerService client.
 type ManagerInputDeviceListenerClient struct {
 	svc pb.ManagerInputDeviceListenerServiceClient
@@ -134,6 +143,15 @@ func (c *ManagerInputDeviceListenerClient) OnInputDeviceRemoved(ctx context.Cont
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerInputDeviceListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // HostUsiVersionClient wraps the gRPC HostUsiVersionService client.

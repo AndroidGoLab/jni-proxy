@@ -113,6 +113,14 @@ message StopPreviousRingtoneRequest {
 message StopPreviousRingtoneResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetActualDefaultRingtoneUriRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -306,6 +314,9 @@ message StopRequest {
 message StopResponse {
 }
 
+message RingtoneToStringRequest {
+}
+
 service ManagerService {
   rpc NewManager (NewManagerRequest) returns (NewManagerResponse);
   rpc GetCursor (GetCursorRequest) returns (GetCursorResponse);
@@ -320,6 +331,7 @@ service ManagerService {
   rpc SetStopPreviousRingtone (SetStopPreviousRingtoneRequest) returns (SetStopPreviousRingtoneResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
   rpc StopPreviousRingtone (StopPreviousRingtoneRequest) returns (StopPreviousRingtoneResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetActualDefaultRingtoneUri (GetActualDefaultRingtoneUriRequest) returns (GetActualDefaultRingtoneUriResponse);
   rpc GetDefaultType (GetDefaultTypeRequest) returns (GetDefaultTypeResponse);
   rpc GetDefaultUri (GetDefaultUriRequest) returns (GetDefaultUriResponse);
@@ -347,4 +359,5 @@ service RingtoneService {
   rpc SetStreamType (SetStreamTypeRequest) returns (SetStreamTypeResponse);
   rpc SetVolume (SetVolumeRequest) returns (SetVolumeResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (RingtoneToStringRequest) returns (ToStringResponse);
 }

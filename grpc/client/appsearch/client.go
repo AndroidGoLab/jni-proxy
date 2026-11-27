@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// AppSearchManagerClient wraps the gRPC AppSearchManagerService client.
+type AppSearchManagerClient struct {
+	svc pb.AppSearchManagerServiceClient
+}
+
+// NewAppSearchManagerClient creates a new AppSearchManager client.
+func NewAppSearchManagerClient(cc grpc.ClientConnInterface) *AppSearchManagerClient {
+	return &AppSearchManagerClient{
+		svc: pb.NewAppSearchManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchManagerSearchContextClient wraps the gRPC AppSearchManagerSearchContextService client.
 type AppSearchManagerSearchContextClient struct {
 	svc pb.AppSearchManagerSearchContextServiceClient
@@ -24,6 +45,15 @@ func NewAppSearchManagerSearchContextClient(cc grpc.ClientConnInterface) *AppSea
 // GetDatabaseName calls the GetDatabaseName RPC.
 func (c *AppSearchManagerSearchContextClient) GetDatabaseName(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetDatabaseName(ctx, &pb.GetDatabaseNameRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchManagerSearchContextClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -63,6 +93,17 @@ func (c *CommitBlobResponseClient) WriteToParcel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CommitBlobResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CommitBlobResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveBlobResponseClient wraps the gRPC RemoveBlobResponseService client.
 type RemoveBlobResponseClient struct {
 	svc pb.RemoveBlobResponseServiceClient
@@ -94,6 +135,17 @@ func (c *RemoveBlobResponseClient) WriteToParcel(ctx context.Context, handle int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveBlobResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RemoveBlobResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SearchSuggestionResultClient wraps the gRPC SearchSuggestionResultService client.
@@ -155,6 +207,15 @@ func (c *SearchSuggestionResultClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchSuggestionResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchSuggestionResultBuilderClient wraps the gRPC SearchSuggestionResultBuilderService client.
 type SearchSuggestionResultBuilderClient struct {
 	svc pb.SearchSuggestionResultBuilderServiceClient
@@ -183,6 +244,15 @@ func (c *SearchSuggestionResultBuilderClient) SetSuggestedResult(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchSuggestionResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -280,6 +350,15 @@ func (c *SearchResultClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchResultBuilderClient wraps the gRPC SearchResultBuilderService client.
 type SearchResultBuilderClient struct {
 	svc pb.SearchResultBuilderServiceClient
@@ -352,6 +431,15 @@ func (c *SearchResultBuilderClient) SetRankingSignal(ctx context.Context, arg0 f
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -467,6 +555,15 @@ func (c *SearchResultMatchInfoClient) WriteToParcel(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchResultMatchInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchResultMatchRangeClient wraps the gRPC SearchResultMatchRangeService client.
 type SearchResultMatchRangeClient struct {
 	svc pb.SearchResultMatchRangeServiceClient
@@ -556,6 +653,27 @@ func (c *AppSearchBatchResultClient) ToString(ctx context.Context) (string, erro
 	return resp.GetResult(), nil
 }
 
+// AppSearchBatchResultBuilderClient wraps the gRPC AppSearchBatchResultBuilderService client.
+type AppSearchBatchResultBuilderClient struct {
+	svc pb.AppSearchBatchResultBuilderServiceClient
+}
+
+// NewAppSearchBatchResultBuilderClient creates a new AppSearchBatchResultBuilder client.
+func NewAppSearchBatchResultBuilderClient(cc grpc.ClientConnInterface) *AppSearchBatchResultBuilderClient {
+	return &AppSearchBatchResultBuilderClient{
+		svc: pb.NewAppSearchBatchResultBuilderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchBatchResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveByDocumentIdRequestClient wraps the gRPC RemoveByDocumentIdRequestService client.
 type RemoveByDocumentIdRequestClient struct {
 	svc pb.RemoveByDocumentIdRequestServiceClient
@@ -604,6 +722,15 @@ func (c *RemoveByDocumentIdRequestClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RemoveByDocumentIdRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveByDocumentIdRequestBuilderClient wraps the gRPC RemoveByDocumentIdRequestBuilderService client.
 type RemoveByDocumentIdRequestBuilderClient struct {
 	svc pb.RemoveByDocumentIdRequestBuilderServiceClient
@@ -632,6 +759,15 @@ func (c *RemoveByDocumentIdRequestBuilderClient) Build(ctx context.Context) (int
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveByDocumentIdRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -713,6 +849,15 @@ func (c *SchemaVisibilityConfigClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SchemaVisibilityConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SchemaVisibilityConfigBuilderClient wraps the gRPC SchemaVisibilityConfigBuilderService client.
 type SchemaVisibilityConfigBuilderClient struct {
 	svc pb.SchemaVisibilityConfigBuilderServiceClient
@@ -774,6 +919,15 @@ func (c *SchemaVisibilityConfigBuilderClient) SetPubliclyVisibleTargetPackage(ct
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SchemaVisibilityConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetByDocumentIdRequestClient wraps the gRPC GetByDocumentIdRequestService client.
 type GetByDocumentIdRequestClient struct {
 	svc pb.GetByDocumentIdRequestServiceClient
@@ -822,6 +976,15 @@ func (c *GetByDocumentIdRequestClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GetByDocumentIdRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetByDocumentIdRequestBuilderClient wraps the gRPC GetByDocumentIdRequestBuilderService client.
 type GetByDocumentIdRequestBuilderClient struct {
 	svc pb.GetByDocumentIdRequestBuilderServiceClient
@@ -850,6 +1013,15 @@ func (c *GetByDocumentIdRequestBuilderClient) Build(ctx context.Context) (int64,
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetByDocumentIdRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -988,6 +1160,15 @@ func (c *ReportSystemUsageRequestClient) GetUsageTimestampMillis(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReportSystemUsageRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReportSystemUsageRequestBuilderClient wraps the gRPC ReportSystemUsageRequestBuilderService client.
 type ReportSystemUsageRequestBuilderClient struct {
 	svc pb.ReportSystemUsageRequestBuilderServiceClient
@@ -1020,6 +1201,15 @@ func (c *ReportSystemUsageRequestBuilderClient) SetUsageTimestampMillis(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReportSystemUsageRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchResultsClient wraps the gRPC SearchResultsService client.
 type SearchResultsClient struct {
 	svc pb.SearchResultsServiceClient
@@ -1036,6 +1226,15 @@ func NewSearchResultsClient(cc grpc.ClientConnInterface) *SearchResultsClient {
 func (c *SearchResultsClient) Close(ctx context.Context) error {
 	_, err := c.svc.Close(ctx, &pb.CloseRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchResultsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MigratorClient wraps the gRPC MigratorService client.
@@ -1084,6 +1283,15 @@ func (c *MigratorClient) ShouldMigrate(ctx context.Context, arg0 int32, arg1 int
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MigratorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1145,6 +1353,17 @@ func (c *PackageIdentifierClient) HashCode(ctx context.Context, handle int64) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PackageIdentifierClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PackageIdentifierToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReportUsageRequestClient wraps the gRPC ReportUsageRequestService client.
 type ReportUsageRequestClient struct {
 	svc pb.ReportUsageRequestServiceClient
@@ -1202,6 +1421,15 @@ func (c *ReportUsageRequestClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ReportUsageRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReportUsageRequestBuilderClient wraps the gRPC ReportUsageRequestBuilderService client.
 type ReportUsageRequestBuilderClient struct {
 	svc pb.ReportUsageRequestBuilderServiceClient
@@ -1234,6 +1462,15 @@ func (c *ReportUsageRequestBuilderClient) SetUsageTimestampMillis(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReportUsageRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PutDocumentsRequestClient wraps the gRPC PutDocumentsRequestService client.
 type PutDocumentsRequestClient struct {
 	svc pb.PutDocumentsRequestServiceClient
@@ -1260,6 +1497,15 @@ func (c *PutDocumentsRequestClient) GetTakenActionGenericDocuments(ctx context.C
 	resp, err := c.svc.GetTakenActionGenericDocuments(ctx, &pb.GetTakenActionGenericDocumentsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PutDocumentsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1303,6 +1549,15 @@ func (c *PutDocumentsRequestBuilderClient) Build(ctx context.Context) (int64, er
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PutDocumentsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1371,6 +1626,15 @@ func (c *SetSchemaRequestClient) IsForceOverride(ctx context.Context) (bool, err
 	resp, err := c.svc.IsForceOverride(ctx, &pb.IsForceOverrideRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SetSchemaRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1530,6 +1794,36 @@ func (c *SetSchemaRequestBuilderClient) SetVersion(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetSchemaRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BatchResultCallbackClient wraps the gRPC BatchResultCallbackService client.
+type BatchResultCallbackClient struct {
+	svc pb.BatchResultCallbackServiceClient
+}
+
+// NewBatchResultCallbackClient creates a new BatchResultCallback client.
+func NewBatchResultCallbackClient(cc grpc.ClientConnInterface) *BatchResultCallbackClient {
+	return &BatchResultCallbackClient{
+		svc: pb.NewBatchResultCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BatchResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetSchemaResponseClient wraps the gRPC SetSchemaResponseService client.
 type SetSchemaResponseClient struct {
 	svc pb.SetSchemaResponseServiceClient
@@ -1596,6 +1890,15 @@ func (c *SetSchemaResponseClient) WriteToParcel(ctx context.Context, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SetSchemaResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetSchemaResponseBuilderClient wraps the gRPC SetSchemaResponseBuilderService client.
 type SetSchemaResponseBuilderClient struct {
 	svc pb.SetSchemaResponseBuilderServiceClient
@@ -1657,6 +1960,15 @@ func (c *SetSchemaResponseBuilderClient) Build(ctx context.Context) (int64, erro
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SetSchemaResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1757,6 +2069,15 @@ func (c *SetBlobVisibilityRequestClient) GetNamespacesNotDisplayedBySystem(ctx c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetBlobVisibilityRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetBlobVisibilityRequestBuilderClient wraps the gRPC SetBlobVisibilityRequestBuilderService client.
 type SetBlobVisibilityRequestBuilderClient struct {
 	svc pb.SetBlobVisibilityRequestBuilderServiceClient
@@ -1813,6 +2134,15 @@ func (c *SetBlobVisibilityRequestBuilderClient) SetNamespaceDisplayedBySystem(ct
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetBlobVisibilityRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GlobalSearchSessionClient wraps the gRPC GlobalSearchSessionService client.
 type GlobalSearchSessionClient struct {
 	svc pb.GlobalSearchSessionServiceClient
@@ -1861,6 +2191,15 @@ func (c *GlobalSearchSessionClient) UnregisterObserverCallback(ctx context.Conte
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GlobalSearchSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StorageInfoClient wraps the gRPC StorageInfoService client.
@@ -1938,6 +2277,15 @@ func (c *StorageInfoClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StorageInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StorageInfoBuilderClient wraps the gRPC StorageInfoBuilderService client.
 type StorageInfoBuilderClient struct {
 	svc pb.StorageInfoBuilderServiceClient
@@ -2010,6 +2358,15 @@ func (c *StorageInfoBuilderClient) SetSizeBytes(ctx context.Context, arg0 int64)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StorageInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2508,6 +2865,15 @@ func (c *GenericDocumentBuilderClient) SetTtlMillis(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GenericDocumentBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSchemaClient wraps the gRPC AppSearchSchemaService client.
 type AppSearchSchemaClient struct {
 	svc pb.AppSearchSchemaServiceClient
@@ -2594,6 +2960,27 @@ func (c *AppSearchSchemaClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// AppSearchSchemaBlobHandlePropertyConfigClient wraps the gRPC AppSearchSchemaBlobHandlePropertyConfigService client.
+type AppSearchSchemaBlobHandlePropertyConfigClient struct {
+	svc pb.AppSearchSchemaBlobHandlePropertyConfigServiceClient
+}
+
+// NewAppSearchSchemaBlobHandlePropertyConfigClient creates a new AppSearchSchemaBlobHandlePropertyConfig client.
+func NewAppSearchSchemaBlobHandlePropertyConfigClient(cc grpc.ClientConnInterface) *AppSearchSchemaBlobHandlePropertyConfigClient {
+	return &AppSearchSchemaBlobHandlePropertyConfigClient{
+		svc: pb.NewAppSearchSchemaBlobHandlePropertyConfigServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaBlobHandlePropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSchemaBooleanPropertyConfigClient wraps the gRPC AppSearchSchemaBooleanPropertyConfigService client.
 type AppSearchSchemaBooleanPropertyConfigClient struct {
 	svc pb.AppSearchSchemaBooleanPropertyConfigServiceClient
@@ -2611,6 +2998,15 @@ func (c *AppSearchSchemaBooleanPropertyConfigClient) IsScoringEnabled(ctx contex
 	resp, err := c.svc.IsScoringEnabled(ctx, &pb.IsScoringEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaBooleanPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2687,6 +3083,36 @@ func (c *AppSearchSchemaBuilderClient) SetSchemaType(ctx context.Context, arg0 s
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AppSearchSchemaBytesPropertyConfigClient wraps the gRPC AppSearchSchemaBytesPropertyConfigService client.
+type AppSearchSchemaBytesPropertyConfigClient struct {
+	svc pb.AppSearchSchemaBytesPropertyConfigServiceClient
+}
+
+// NewAppSearchSchemaBytesPropertyConfigClient creates a new AppSearchSchemaBytesPropertyConfig client.
+func NewAppSearchSchemaBytesPropertyConfigClient(cc grpc.ClientConnInterface) *AppSearchSchemaBytesPropertyConfigClient {
+	return &AppSearchSchemaBytesPropertyConfigClient{
+		svc: pb.NewAppSearchSchemaBytesPropertyConfigServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaBytesPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSchemaDocumentPropertyConfigClient wraps the gRPC AppSearchSchemaDocumentPropertyConfigService client.
 type AppSearchSchemaDocumentPropertyConfigClient struct {
 	svc pb.AppSearchSchemaDocumentPropertyConfigServiceClient
@@ -2726,6 +3152,15 @@ func (c *AppSearchSchemaDocumentPropertyConfigClient) ShouldIndexNestedPropertie
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaDocumentPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSchemaDoublePropertyConfigClient wraps the gRPC AppSearchSchemaDoublePropertyConfigService client.
 type AppSearchSchemaDoublePropertyConfigClient struct {
 	svc pb.AppSearchSchemaDoublePropertyConfigServiceClient
@@ -2743,6 +3178,15 @@ func (c *AppSearchSchemaDoublePropertyConfigClient) IsScoringEnabled(ctx context
 	resp, err := c.svc.IsScoringEnabled(ctx, &pb.IsScoringEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaDoublePropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2777,6 +3221,15 @@ func (c *AppSearchSchemaEmbeddingPropertyConfigClient) GetQuantizationType(ctx c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaEmbeddingPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSchemaLongPropertyConfigClient wraps the gRPC AppSearchSchemaLongPropertyConfigService client.
 type AppSearchSchemaLongPropertyConfigClient struct {
 	svc pb.AppSearchSchemaLongPropertyConfigServiceClient
@@ -2803,6 +3256,15 @@ func (c *AppSearchSchemaLongPropertyConfigClient) IsScoringEnabled(ctx context.C
 	resp, err := c.svc.IsScoringEnabled(ctx, &pb.IsScoringEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaLongPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2905,6 +3367,15 @@ func (c *AppSearchSchemaStringPropertyConfigClient) GetTokenizerType(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSearchSchemaStringPropertyConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JoinSpecClient wraps the gRPC JoinSpecService client.
 type JoinSpecClient struct {
 	svc pb.JoinSpecServiceClient
@@ -2980,6 +3451,15 @@ func (c *JoinSpecClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *JoinSpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JoinSpecBuilderClient wraps the gRPC JoinSpecBuilderService client.
 type JoinSpecBuilderClient struct {
 	svc pb.JoinSpecBuilderServiceClient
@@ -3042,6 +3522,15 @@ func (c *JoinSpecBuilderClient) SetNestedSearch(ctx context.Context, arg0 string
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *JoinSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3124,6 +3613,17 @@ func (c *EmbeddingVectorClient) WriteToParcel(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EmbeddingVectorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EmbeddingVectorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetSchemaResponseClient wraps the gRPC GetSchemaResponseService client.
 type GetSchemaResponseClient struct {
 	svc pb.GetSchemaResponseServiceClient
@@ -3179,6 +3679,15 @@ func (c *GetSchemaResponseClient) WriteToParcel(ctx context.Context, arg0 int64,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GetSchemaResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetSchemaResponseBuilderClient wraps the gRPC GetSchemaResponseBuilderService client.
@@ -3311,6 +3820,15 @@ func (c *GetSchemaResponseBuilderClient) SetVersion(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GetSchemaResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OpenBlobForWriteResponseClient wraps the gRPC OpenBlobForWriteResponseService client.
 type OpenBlobForWriteResponseClient struct {
 	svc pb.OpenBlobForWriteResponseServiceClient
@@ -3352,6 +3870,17 @@ func (c *OpenBlobForWriteResponseClient) WriteToParcel(ctx context.Context, hand
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OpenBlobForWriteResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.OpenBlobForWriteResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EnterpriseGlobalSearchSessionClient wraps the gRPC EnterpriseGlobalSearchSessionService client.
 type EnterpriseGlobalSearchSessionClient struct {
 	svc pb.EnterpriseGlobalSearchSessionServiceClient
@@ -3372,6 +3901,15 @@ func (c *EnterpriseGlobalSearchSessionClient) Search(ctx context.Context, arg0 s
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EnterpriseGlobalSearchSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3415,6 +3953,17 @@ func (c *OpenBlobForReadResponseClient) WriteToParcel(ctx context.Context, handl
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OpenBlobForReadResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.OpenBlobForReadResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SearchSpecClient wraps the gRPC SearchSpecService client.
@@ -3679,6 +4228,15 @@ func (c *SearchSpecClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 i
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchSpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SearchSpecBuilderClient wraps the gRPC SearchSpecBuilderService client.
@@ -4095,6 +4653,15 @@ func (c *SearchSpecBuilderClient) SetVerbatimSearchEnabled(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchSessionClient wraps the gRPC AppSearchSessionService client.
 type AppSearchSessionClient struct {
 	svc pb.AppSearchSessionServiceClient
@@ -4121,6 +4688,15 @@ func (c *AppSearchSessionClient) Search(ctx context.Context, arg0 string, arg1 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSearchSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4362,6 +4938,15 @@ func (c *SearchSuggestionSpecClient) WriteToParcel(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchSuggestionSpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchSuggestionSpecBuilderClient wraps the gRPC SearchSuggestionSpecBuilderService client.
 type SearchSuggestionSpecBuilderClient struct {
 	svc pb.SearchSuggestionSpecBuilderServiceClient
@@ -4435,6 +5020,15 @@ func (c *SearchSuggestionSpecBuilderClient) SetRankingStrategy(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchSuggestionSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

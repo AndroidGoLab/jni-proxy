@@ -63,6 +63,36 @@ func (c *ManagerClient) GetStrings(ctx context.Context, arg0 int32) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ManagerAuthenticatorsClient wraps the gRPC ManagerAuthenticatorsService client.
+type ManagerAuthenticatorsClient struct {
+	svc pb.ManagerAuthenticatorsServiceClient
+}
+
+// NewManagerAuthenticatorsClient creates a new ManagerAuthenticators client.
+func NewManagerAuthenticatorsClient(cc grpc.ClientConnInterface) *ManagerAuthenticatorsClient {
+	return &ManagerAuthenticatorsClient{
+		svc: pb.NewManagerAuthenticatorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerAuthenticatorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerStringsClient wraps the gRPC ManagerStringsService client.
 type ManagerStringsClient struct {
 	svc pb.ManagerStringsServiceClient
@@ -98,6 +128,15 @@ func (c *ManagerStringsClient) GetSettingName(ctx context.Context) (int64, error
 	resp, err := c.svc.GetSettingName(ctx, &pb.GetSettingNameRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerStringsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -225,6 +264,15 @@ func (c *PromptClient) IsConfirmationRequired(ctx context.Context) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptAuthenticationCallbackClient wraps the gRPC PromptAuthenticationCallbackService client.
 type PromptAuthenticationCallbackClient struct {
 	svc pb.PromptAuthenticationCallbackServiceClient
@@ -269,6 +317,15 @@ func (c *PromptAuthenticationCallbackClient) OnAuthenticationSucceeded(ctx conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptAuthenticationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptAuthenticationResultClient wraps the gRPC PromptAuthenticationResultService client.
 type PromptAuthenticationResultClient struct {
 	svc pb.PromptAuthenticationResultServiceClient
@@ -295,6 +352,15 @@ func (c *PromptAuthenticationResultClient) GetCryptoObject(ctx context.Context) 
 	resp, err := c.svc.GetCryptoObject(ctx, &pb.GetCryptoObjectRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptAuthenticationResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -443,6 +509,15 @@ func (c *PromptBuilderClient) SetTitle(ctx context.Context, arg0 string) (int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptCryptoObjectClient wraps the gRPC PromptCryptoObjectService client.
 type PromptCryptoObjectClient struct {
 	svc pb.PromptCryptoObjectServiceClient
@@ -505,6 +580,15 @@ func (c *PromptCryptoObjectClient) GetSignature(ctx context.Context) (int64, err
 	resp, err := c.svc.GetSignature(ctx, &pb.GetSignatureRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptCryptoObjectClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

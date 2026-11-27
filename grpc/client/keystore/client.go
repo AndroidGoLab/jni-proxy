@@ -9,6 +9,52 @@ import (
 	"google.golang.org/grpc"
 )
 
+// UserPresenceUnavailableExceptionClient wraps the gRPC UserPresenceUnavailableExceptionService client.
+type UserPresenceUnavailableExceptionClient struct {
+	svc pb.UserPresenceUnavailableExceptionServiceClient
+}
+
+// NewUserPresenceUnavailableExceptionClient creates a new UserPresenceUnavailableException client.
+func NewUserPresenceUnavailableExceptionClient(cc grpc.ClientConnInterface) *UserPresenceUnavailableExceptionClient {
+	return &UserPresenceUnavailableExceptionClient{
+		svc: pb.NewUserPresenceUnavailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UserPresenceUnavailableExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UserNotAuthenticatedExceptionClient wraps the gRPC UserNotAuthenticatedExceptionService client.
+type UserNotAuthenticatedExceptionClient struct {
+	svc pb.UserNotAuthenticatedExceptionServiceClient
+}
+
+// NewUserNotAuthenticatedExceptionClient creates a new UserNotAuthenticatedException client.
+func NewUserNotAuthenticatedExceptionClient(cc grpc.ClientConnInterface) *UserNotAuthenticatedExceptionClient {
+	return &UserNotAuthenticatedExceptionClient{
+		svc: pb.NewUserNotAuthenticatedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UserNotAuthenticatedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyStoreManagerClient wraps the gRPC KeyStoreManagerService client.
 type KeyStoreManagerClient struct {
 	svc pb.KeyStoreManagerServiceClient
@@ -86,6 +132,15 @@ func (c *KeyStoreManagerClient) RevokeKeyAccess(ctx context.Context, arg0 string
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyStoreManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyStoreManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WrappedKeyEntryClient wraps the gRPC WrappedKeyEntryService client.
 type WrappedKeyEntryClient struct {
 	svc pb.WrappedKeyEntryServiceClient
@@ -142,6 +197,63 @@ func (c *WrappedKeyEntryClient) GetWrappingKeyAlias(ctx context.Context, handle 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WrappedKeyEntryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyNotYetValidExceptionClient wraps the gRPC KeyNotYetValidExceptionService client.
+type KeyNotYetValidExceptionClient struct {
+	svc pb.KeyNotYetValidExceptionServiceClient
+}
+
+// NewKeyNotYetValidExceptionClient creates a new KeyNotYetValidException client.
+func NewKeyNotYetValidExceptionClient(cc grpc.ClientConnInterface) *KeyNotYetValidExceptionClient {
+	return &KeyNotYetValidExceptionClient{
+		svc: pb.NewKeyNotYetValidExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyNotYetValidExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyPermanentlyInvalidatedExceptionClient wraps the gRPC KeyPermanentlyInvalidatedExceptionService client.
+type KeyPermanentlyInvalidatedExceptionClient struct {
+	svc pb.KeyPermanentlyInvalidatedExceptionServiceClient
+}
+
+// NewKeyPermanentlyInvalidatedExceptionClient creates a new KeyPermanentlyInvalidatedException client.
+func NewKeyPermanentlyInvalidatedExceptionClient(cc grpc.ClientConnInterface) *KeyPermanentlyInvalidatedExceptionClient {
+	return &KeyPermanentlyInvalidatedExceptionClient{
+		svc: pb.NewKeyPermanentlyInvalidatedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyPermanentlyInvalidatedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BackendBusyExceptionClient wraps the gRPC BackendBusyExceptionService client.
 type BackendBusyExceptionClient struct {
 	svc pb.BackendBusyExceptionServiceClient
@@ -161,6 +273,61 @@ func (c *BackendBusyExceptionClient) GetBackOffHintMillis(ctx context.Context, h
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BackendBusyExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SecureKeyImportUnavailableExceptionClient wraps the gRPC SecureKeyImportUnavailableExceptionService client.
+type SecureKeyImportUnavailableExceptionClient struct {
+	svc pb.SecureKeyImportUnavailableExceptionServiceClient
+}
+
+// NewSecureKeyImportUnavailableExceptionClient creates a new SecureKeyImportUnavailableException client.
+func NewSecureKeyImportUnavailableExceptionClient(cc grpc.ClientConnInterface) *SecureKeyImportUnavailableExceptionClient {
+	return &SecureKeyImportUnavailableExceptionClient{
+		svc: pb.NewSecureKeyImportUnavailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SecureKeyImportUnavailableExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyPropertiesClient wraps the gRPC KeyPropertiesService client.
+type KeyPropertiesClient struct {
+	svc pb.KeyPropertiesServiceClient
+}
+
+// NewKeyPropertiesClient creates a new KeyProperties client.
+func NewKeyPropertiesClient(cc grpc.ClientConnInterface) *KeyPropertiesClient {
+	return &KeyPropertiesClient{
+		svc: pb.NewKeyPropertiesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyPropertiesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyPropertiesToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -371,6 +538,61 @@ func (c *KeyInfoClient) IsUserConfirmationRequired(ctx context.Context) (bool, e
 	resp, err := c.svc.IsUserConfirmationRequired(ctx, &pb.IsUserConfirmationRequiredRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyInfoToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// StrongBoxUnavailableExceptionClient wraps the gRPC StrongBoxUnavailableExceptionService client.
+type StrongBoxUnavailableExceptionClient struct {
+	svc pb.StrongBoxUnavailableExceptionServiceClient
+}
+
+// NewStrongBoxUnavailableExceptionClient creates a new StrongBoxUnavailableException client.
+func NewStrongBoxUnavailableExceptionClient(cc grpc.ClientConnInterface) *StrongBoxUnavailableExceptionClient {
+	return &StrongBoxUnavailableExceptionClient{
+		svc: pb.NewStrongBoxUnavailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StrongBoxUnavailableExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyExpiredExceptionClient wraps the gRPC KeyExpiredExceptionService client.
+type KeyExpiredExceptionClient struct {
+	svc pb.KeyExpiredExceptionServiceClient
+}
+
+// NewKeyExpiredExceptionClient creates a new KeyExpiredException client.
+func NewKeyExpiredExceptionClient(cc grpc.ClientConnInterface) *KeyExpiredExceptionClient {
+	return &KeyExpiredExceptionClient{
+		svc: pb.NewKeyExpiredExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyExpiredExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -671,6 +893,15 @@ func (c *KeyGenParameterSpecClient) IsUserPresenceRequired(ctx context.Context) 
 	resp, err := c.svc.IsUserPresenceRequired(ctx, &pb.IsUserPresenceRequiredRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyGenParameterSpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyGenParameterSpecToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1016,6 +1247,15 @@ func (c *KeyGenParameterSpecBuilderClient) SetUserPresenceRequired(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyGenParameterSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyGenParameterSpecBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyProtectionClient wraps the gRPC KeyProtectionService client.
 type KeyProtectionClient struct {
 	svc pb.KeyProtectionServiceClient
@@ -1213,6 +1453,15 @@ func (c *KeyProtectionClient) IsUserPresenceRequired(ctx context.Context) (bool,
 	resp, err := c.svc.IsUserPresenceRequired(ctx, &pb.IsUserPresenceRequiredRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyProtectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyProtectionToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1455,6 +1704,15 @@ func (c *KeyProtectionBuilderClient) SetUserPresenceRequired(ctx context.Context
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyProtectionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyProtectionBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

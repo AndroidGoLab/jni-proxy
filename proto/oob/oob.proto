@@ -21,6 +21,13 @@ message SendDataRequest {
 message SendDataResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnCloseRequest {
 }
 
@@ -64,13 +71,6 @@ message GetDeviceHandleRequest {
 
 message GetDeviceHandleResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -187,6 +187,7 @@ message GetTransportHandleResponse {
 service TransportHandleService {
   rpc RegisterReceiveCallback (RegisterReceiveCallbackRequest) returns (RegisterReceiveCallbackResponse);
   rpc SendData (SendDataRequest) returns (SendDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransportHandleReceiveCallbackService {
@@ -195,6 +196,7 @@ service TransportHandleReceiveCallbackService {
   rpc OnReceiveData (OnReceiveDataRequest) returns (OnReceiveDataResponse);
   rpc OnReconnect (OnReconnectRequest) returns (OnReconnectResponse);
   rpc OnSendFailed (OnSendFailedRequest) returns (OnSendFailedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResponderRangingConfigService {
@@ -206,6 +208,7 @@ service ResponderRangingConfigService {
 
 service ResponderRangingConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InitiatorRangingConfigService {
@@ -227,6 +230,7 @@ service InitiatorRangingConfigBuilderService {
   rpc SetRangingMode (SetRangingModeRequest) returns (SetRangingModeResponse);
   rpc SetSecurityLevel (SetSecurityLevelRequest) returns (SetSecurityLevelResponse);
   rpc SetSlowestRangingInterval (SetSlowestRangingIntervalRequest) returns (SetSlowestRangingIntervalResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceHandleService {
@@ -239,4 +243,5 @@ service DeviceHandleService {
 
 service DeviceHandleBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

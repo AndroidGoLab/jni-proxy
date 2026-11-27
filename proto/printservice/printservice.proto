@@ -14,6 +14,13 @@ message OnCustomPrinterIconLoadedResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetDataRequest {
 }
 
@@ -284,17 +291,20 @@ message OnStopPrinterStateTrackingResponse {
 
 service CustomPrinterIconCallbackService {
   rpc OnCustomPrinterIconLoaded (OnCustomPrinterIconLoadedRequest) returns (OnCustomPrinterIconLoadedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PrintDocumentService {
   rpc GetData (GetDataRequest) returns (GetDataResponse);
   rpc GetInfo (GetInfoRequest) returns (GetInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PrintServiceService {
   rpc GeneratePrinterId (GeneratePrinterIdRequest) returns (GeneratePrinterIdResponse);
   rpc GetActivePrintJobs (GetActivePrintJobsRequest) returns (GetActivePrintJobsResponse);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PrintJobService {
@@ -322,6 +332,7 @@ service PrintJobService {
   rpc SetStatus1_1 (SetStatus1_1Request) returns (SetStatus1_1Response);
   rpc SetTag (SetTagRequest) returns (SetTagResponse);
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PrinterDiscoverySessionService {
@@ -334,4 +345,5 @@ service PrinterDiscoverySessionService {
   rpc OnStartPrinterStateTracking (OnStartPrinterStateTrackingRequest) returns (OnStartPrinterStateTrackingResponse);
   rpc OnStopPrinterDiscovery (OnStopPrinterDiscoveryRequest) returns (OnStopPrinterDiscoveryResponse);
   rpc OnStopPrinterStateTracking (OnStopPrinterStateTrackingRequest) returns (OnStopPrinterStateTrackingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

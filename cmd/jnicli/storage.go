@@ -39,6 +39,22 @@ var storageOnObbStateChangeListenerOnObbStateChangeCmd = &cobra.Command{
 	},
 }
 
+var storageOnObbStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnObbStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var storageVolumeCmd = &cobra.Command{
 	Use:   "volume",
 	Short: "VolumeService operations",
@@ -845,6 +861,22 @@ var storageManagerUnregisterStorageVolumeCallbackCmd = &cobra.Command{
 	},
 }
 
+var storageManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var storageManagerStorageVolumeCallbackCmd = &cobra.Command{
 	Use:   "manager-storage-volume-callback",
 	Short: "ManagerStorageVolumeCallbackService operations",
@@ -869,10 +901,27 @@ var storageManagerStorageVolumeCallbackOnStateChangedCmd = &cobra.Command{
 	},
 }
 
+var storageManagerStorageVolumeCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerStorageVolumeCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	storageOnObbStateChangeListenerOnObbStateChangeCmd.Flags().String("arg0", "", "arg0 (string)")
 	storageOnObbStateChangeListenerOnObbStateChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	storageOnObbStateChangeListenerCmd.AddCommand(storageOnObbStateChangeListenerOnObbStateChangeCmd)
+	storageOnObbStateChangeListenerCmd.AddCommand(storageOnObbStateChangeListenerToStringCmd)
 	storageCmd.AddCommand(storageOnObbStateChangeListenerCmd)
 	storageVolumeCreateAccessIntentCmd.Flags().String("arg0", "", "arg0 (string)")
 	storageVolumeCmd.AddCommand(storageVolumeCreateAccessIntentCmd)
@@ -954,9 +1003,11 @@ func init() {
 	storageManagerCmd.AddCommand(storageManagerUnmountObbCmd)
 	storageManagerUnregisterStorageVolumeCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	storageManagerCmd.AddCommand(storageManagerUnregisterStorageVolumeCallbackCmd)
+	storageManagerCmd.AddCommand(storageManagerToStringCmd)
 	storageCmd.AddCommand(storageManagerCmd)
 	storageManagerStorageVolumeCallbackOnStateChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	storageManagerStorageVolumeCallbackCmd.AddCommand(storageManagerStorageVolumeCallbackOnStateChangedCmd)
+	storageManagerStorageVolumeCallbackCmd.AddCommand(storageManagerStorageVolumeCallbackToStringCmd)
 	storageCmd.AddCommand(storageManagerStorageVolumeCallbackCmd)
 	rootCmd.AddCommand(storageCmd)
 }

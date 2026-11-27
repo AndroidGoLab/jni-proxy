@@ -380,6 +380,14 @@ message WakeUpRequest {
 message WakeUpResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 service DreamServiceService {
   rpc NewDreamService (NewDreamServiceRequest) returns (NewDreamServiceResponse);
   rpc AddContentView (AddContentViewRequest) returns (AddContentViewResponse);
@@ -426,4 +434,5 @@ service DreamServiceService {
   rpc SetInteractive (SetInteractiveRequest) returns (SetInteractiveResponse);
   rpc SetScreenBright (SetScreenBrightRequest) returns (SetScreenBrightResponse);
   rpc WakeUp (WakeUpRequest) returns (WakeUpResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -68,6 +68,22 @@ var imsStateCallbackOnUnavailableCmd = &cobra.Command{
 	},
 }
 
+var imsStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -130,6 +146,22 @@ var imsManagerGetProvisioningManagerCmd = &cobra.Command{
 	},
 }
 
+var imsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsRegistrationManagerCmd = &cobra.Command{
 	Use:   "registration-manager",
 	Short: "RegistrationManagerService operations",
@@ -169,6 +201,22 @@ var imsRegistrationManagerUnregisterImsRegistrationCallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterImsRegistrationCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var imsRegistrationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegistrationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -298,6 +346,22 @@ var imsRegistrationManagerRegistrationCallbackOnUnregisteredCmd = &cobra.Command
 	},
 }
 
+var imsRegistrationManagerRegistrationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegistrationManagerRegistrationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsRcsUceAdapterCmd = &cobra.Command{
 	Use:   "rcs-uce-adapter",
 	Short: "RcsUceAdapterService operations",
@@ -312,6 +376,22 @@ var imsRcsUceAdapterIsUceSettingEnabledCmd = &cobra.Command{
 		client := pb.NewRcsUceAdapterServiceClient(grpcConn)
 		req := &pb.IsUceSettingEnabledRequest{}
 		resp, err := client.IsUceSettingEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var imsRcsUceAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRcsUceAdapterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -628,6 +708,22 @@ var imsRcsManagerUnregisterImsStateCallbackCmd = &cobra.Command{
 	},
 }
 
+var imsRcsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRcsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsMmTelManagerCmd = &cobra.Command{
 	Use:   "mm-tel-manager",
 	Short: "MmTelManagerService operations",
@@ -868,6 +964,22 @@ var imsMmTelManagerUnregisterMmTelCapabilityCallbackCmd = &cobra.Command{
 	},
 }
 
+var imsMmTelManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMmTelManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsMmTelManagerCapabilityCallbackCmd = &cobra.Command{
 	Use:   "mm-tel-manager-capability-callback",
 	Short: "MmTelManagerCapabilityCallbackService operations",
@@ -892,6 +1004,22 @@ var imsMmTelManagerCapabilityCallbackOnCapabilitiesStatusChangedCmd = &cobra.Com
 	},
 }
 
+var imsMmTelManagerCapabilityCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMmTelManagerCapabilityCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsExceptionCmd = &cobra.Command{
 	Use:   "exception",
 	Short: "ExceptionService operations",
@@ -906,6 +1034,22 @@ var imsExceptionGetCodeCmd = &cobra.Command{
 		client := pb.NewExceptionServiceClient(grpcConn)
 		req := &pb.GetCodeRequest{}
 		resp, err := client.GetCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var imsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1097,6 +1241,22 @@ var imsProvisioningManagerUnregisterFeatureProvisioningChangedCallbackCmd = &cob
 	},
 }
 
+var imsProvisioningManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProvisioningManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var imsProvisioningManagerFeatureProvisioningCallbackCmd = &cobra.Command{
 	Use:   "provisioning-manager-feature-provisioning-callback",
 	Short: "ProvisioningManagerFeatureProvisioningCallbackService operations",
@@ -1145,6 +1305,22 @@ var imsProvisioningManagerFeatureProvisioningCallbackOnRcsFeatureProvisioningCha
 			req.Arg2 = v
 		}
 		resp, err := client.OnRcsFeatureProvisioningChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var imsProvisioningManagerFeatureProvisioningCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProvisioningManagerFeatureProvisioningCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1465,6 +1641,7 @@ func init() {
 	imsStateCallbackCmd.AddCommand(imsStateCallbackOnErrorCmd)
 	imsStateCallbackOnUnavailableCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsStateCallbackCmd.AddCommand(imsStateCallbackOnUnavailableCmd)
+	imsStateCallbackCmd.AddCommand(imsStateCallbackToStringCmd)
 	imsCmd.AddCommand(imsStateCallbackCmd)
 	imsManagerGetImsMmTelManagerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsManagerCmd.AddCommand(imsManagerGetImsMmTelManagerCmd)
@@ -1472,12 +1649,14 @@ func init() {
 	imsManagerCmd.AddCommand(imsManagerGetImsRcsManagerCmd)
 	imsManagerGetProvisioningManagerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsManagerCmd.AddCommand(imsManagerGetProvisioningManagerCmd)
+	imsManagerCmd.AddCommand(imsManagerToStringCmd)
 	imsCmd.AddCommand(imsManagerCmd)
 	imsRegistrationManagerRegisterImsRegistrationCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsRegistrationManagerRegisterImsRegistrationCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	imsRegistrationManagerCmd.AddCommand(imsRegistrationManagerRegisterImsRegistrationCallbackCmd)
 	imsRegistrationManagerUnregisterImsRegistrationCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsRegistrationManagerCmd.AddCommand(imsRegistrationManagerUnregisterImsRegistrationCallbackCmd)
+	imsRegistrationManagerCmd.AddCommand(imsRegistrationManagerToStringCmd)
 	imsCmd.AddCommand(imsRegistrationManagerCmd)
 	imsRegistrationManagerRegistrationCallbackOnRegistered1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsRegistrationManagerRegistrationCallbackCmd.AddCommand(imsRegistrationManagerRegistrationCallbackOnRegistered1Cmd)
@@ -1492,8 +1671,10 @@ func init() {
 	imsRegistrationManagerRegistrationCallbackCmd.AddCommand(imsRegistrationManagerRegistrationCallbackOnTechnologyChangeFailedCmd)
 	imsRegistrationManagerRegistrationCallbackOnUnregisteredCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsRegistrationManagerRegistrationCallbackCmd.AddCommand(imsRegistrationManagerRegistrationCallbackOnUnregisteredCmd)
+	imsRegistrationManagerRegistrationCallbackCmd.AddCommand(imsRegistrationManagerRegistrationCallbackToStringCmd)
 	imsCmd.AddCommand(imsRegistrationManagerRegistrationCallbackCmd)
 	imsRcsUceAdapterCmd.AddCommand(imsRcsUceAdapterIsUceSettingEnabledCmd)
+	imsRcsUceAdapterCmd.AddCommand(imsRcsUceAdapterToStringCmd)
 	imsCmd.AddCommand(imsRcsUceAdapterCmd)
 	imsSipDetailsCmd.AddCommand(imsSipDetailsDescribeContentsCmd)
 	imsSipDetailsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1522,6 +1703,7 @@ func init() {
 	imsRcsManagerCmd.AddCommand(imsRcsManagerUnregisterImsRegistrationCallbackCmd)
 	imsRcsManagerUnregisterImsStateCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsRcsManagerCmd.AddCommand(imsRcsManagerUnregisterImsStateCallbackCmd)
+	imsRcsManagerCmd.AddCommand(imsRcsManagerToStringCmd)
 	imsCmd.AddCommand(imsRcsManagerCmd)
 	imsMmTelManagerCmd.AddCommand(imsMmTelManagerGetVoWiFiModeSettingCmd)
 	imsMmTelManagerCmd.AddCommand(imsMmTelManagerIsAdvancedCallingSettingEnabledCmd)
@@ -1545,11 +1727,14 @@ func init() {
 	imsMmTelManagerCmd.AddCommand(imsMmTelManagerUnregisterImsStateCallbackCmd)
 	imsMmTelManagerUnregisterMmTelCapabilityCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsMmTelManagerCmd.AddCommand(imsMmTelManagerUnregisterMmTelCapabilityCallbackCmd)
+	imsMmTelManagerCmd.AddCommand(imsMmTelManagerToStringCmd)
 	imsCmd.AddCommand(imsMmTelManagerCmd)
 	imsMmTelManagerCapabilityCallbackOnCapabilitiesStatusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsMmTelManagerCapabilityCallbackCmd.AddCommand(imsMmTelManagerCapabilityCallbackOnCapabilitiesStatusChangedCmd)
+	imsMmTelManagerCapabilityCallbackCmd.AddCommand(imsMmTelManagerCapabilityCallbackToStringCmd)
 	imsCmd.AddCommand(imsMmTelManagerCapabilityCallbackCmd)
 	imsExceptionCmd.AddCommand(imsExceptionGetCodeCmd)
+	imsExceptionCmd.AddCommand(imsExceptionToStringCmd)
 	imsCmd.AddCommand(imsExceptionCmd)
 	imsProvisioningManagerGetProvisioningStatusForCapabilityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsProvisioningManagerGetProvisioningStatusForCapabilityCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1576,6 +1761,7 @@ func init() {
 	imsProvisioningManagerCmd.AddCommand(imsProvisioningManagerSetRcsProvisioningStatusForCapabilityCmd)
 	imsProvisioningManagerUnregisterFeatureProvisioningChangedCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	imsProvisioningManagerCmd.AddCommand(imsProvisioningManagerUnregisterFeatureProvisioningChangedCallbackCmd)
+	imsProvisioningManagerCmd.AddCommand(imsProvisioningManagerToStringCmd)
 	imsCmd.AddCommand(imsProvisioningManagerCmd)
 	imsProvisioningManagerFeatureProvisioningCallbackOnFeatureProvisioningChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsProvisioningManagerFeatureProvisioningCallbackOnFeatureProvisioningChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1585,6 +1771,7 @@ func init() {
 	imsProvisioningManagerFeatureProvisioningCallbackOnRcsFeatureProvisioningChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	imsProvisioningManagerFeatureProvisioningCallbackOnRcsFeatureProvisioningChangedCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	imsProvisioningManagerFeatureProvisioningCallbackCmd.AddCommand(imsProvisioningManagerFeatureProvisioningCallbackOnRcsFeatureProvisioningChangedCmd)
+	imsProvisioningManagerFeatureProvisioningCallbackCmd.AddCommand(imsProvisioningManagerFeatureProvisioningCallbackToStringCmd)
 	imsCmd.AddCommand(imsProvisioningManagerFeatureProvisioningCallbackCmd)
 	imsReasonInfoNewReasonInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	imsReasonInfoNewReasonInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")

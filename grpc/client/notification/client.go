@@ -434,6 +434,15 @@ func (c *ManagerClient) UpdateAutomaticZenRule(ctx context.Context, arg0 string,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerPolicyClient wraps the gRPC ManagerPolicyService client.
 type ManagerPolicyClient struct {
 	svc pb.ManagerPolicyServiceClient
@@ -1627,6 +1636,15 @@ func (c *ActionClient) Clone0_1(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ActionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BigPictureStyleClient wraps the gRPC BigPictureStyleService client.
 type BigPictureStyleClient struct {
 	svc pb.BigPictureStyleServiceClient
@@ -1727,6 +1745,15 @@ func (c *BigPictureStyleClient) ShowBigPictureWhenCollapsed(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BigPictureStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BigTextStyleClient wraps the gRPC BigTextStyleService client.
 type BigTextStyleClient struct {
 	svc pb.BigTextStyleServiceClient
@@ -1768,6 +1795,15 @@ func (c *BigTextStyleClient) SetSummaryText(ctx context.Context, arg0 string) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BigTextStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1890,6 +1926,15 @@ func (c *BubbleMetadataClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BubbleMetadataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BuilderClient wraps the gRPC BuilderService client.
@@ -2694,6 +2739,15 @@ func (c *BuilderClient) SetWhen(ctx context.Context, arg0 int64) (int64, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecoverBuilder calls the RecoverBuilder RPC.
 func (c *BuilderClient) RecoverBuilder(ctx context.Context, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.RecoverBuilder(ctx, &pb.RecoverBuilderRequest{
@@ -2769,6 +2823,15 @@ func (c *CallStyleClient) SetVerificationText(ctx context.Context, arg0 string) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CallStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2894,6 +2957,57 @@ func (c *CarExtenderClient) SetUnreadConversation(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CarExtenderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DecoratedCustomViewStyleClient wraps the gRPC DecoratedCustomViewStyleService client.
+type DecoratedCustomViewStyleClient struct {
+	svc pb.DecoratedCustomViewStyleServiceClient
+}
+
+// NewDecoratedCustomViewStyleClient creates a new DecoratedCustomViewStyle client.
+func NewDecoratedCustomViewStyleClient(cc grpc.ClientConnInterface) *DecoratedCustomViewStyleClient {
+	return &DecoratedCustomViewStyleClient{
+		svc: pb.NewDecoratedCustomViewStyleServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DecoratedCustomViewStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DecoratedMediaCustomViewStyleClient wraps the gRPC DecoratedMediaCustomViewStyleService client.
+type DecoratedMediaCustomViewStyleClient struct {
+	svc pb.DecoratedMediaCustomViewStyleServiceClient
+}
+
+// NewDecoratedMediaCustomViewStyleClient creates a new DecoratedMediaCustomViewStyle client.
+func NewDecoratedMediaCustomViewStyleClient(cc grpc.ClientConnInterface) *DecoratedMediaCustomViewStyleClient {
+	return &DecoratedMediaCustomViewStyleClient{
+		svc: pb.NewDecoratedMediaCustomViewStyleServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DecoratedMediaCustomViewStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExtenderClient wraps the gRPC ExtenderService client.
 type ExtenderClient struct {
 	svc pb.ExtenderServiceClient
@@ -2913,6 +3027,15 @@ func (c *ExtenderClient) Extend(ctx context.Context, arg0 int64) (int64, error) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExtenderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2962,6 +3085,15 @@ func (c *InboxStyleClient) SetSummaryText(ctx context.Context, arg0 string) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InboxStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaStyleClient wraps the gRPC MediaStyleService client.
 type MediaStyleClient struct {
 	svc pb.MediaStyleServiceClient
@@ -3005,6 +3137,15 @@ func (c *MediaStyleClient) SetShowActionsInCompactView(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3141,6 +3282,15 @@ func (c *MessagingStyleClient) SetGroupConversation(ctx context.Context, arg0 bo
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagingStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3326,6 +3476,15 @@ func (c *ProgressStyleClient) SetStyledByProgress(ctx context.Context, arg0 bool
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProgressStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StyleClient wraps the gRPC StyleService client.
 type StyleClient struct {
 	svc pb.StyleServiceClient
@@ -3353,6 +3512,15 @@ func (c *StyleClient) SetBuilder(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TvExtenderClient wraps the gRPC TvExtenderService client.
@@ -3463,6 +3631,15 @@ func (c *TvExtenderClient) SetSuppressShowOverApps(ctx context.Context, arg0 boo
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TvExtenderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3906,6 +4083,15 @@ func (c *WearableExtenderClient) Clone0_1(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WearableExtenderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ZenDeviceEffectsClient wraps the gRPC ZenDeviceEffectsService client.
 type ZenDeviceEffectsClient struct {
 	svc pb.ZenDeviceEffectsServiceClient
@@ -4062,6 +4248,15 @@ func (c *ZenDeviceEffectsBuilderClient) SetShouldUseNightMode(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ZenDeviceEffectsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4386,6 +4581,15 @@ func (c *ListenerServiceClient) UpdateNotificationChannel(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ListenerServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RequestRebind calls the RequestRebind RPC.
 func (c *ListenerServiceClient) RequestRebind(ctx context.Context, arg0 int64) error {
 	_, err := c.svc.RequestRebind(ctx, &pb.RequestRebindRequest{
@@ -4596,6 +4800,15 @@ func (c *ListenerServiceRankingClient) MatchesInterruptionFilter(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ListenerServiceRankingClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ListenerServiceRankingMapClient wraps the gRPC ListenerServiceRankingMapService client.
 type ListenerServiceRankingMapClient struct {
 	svc pb.ListenerServiceRankingMapServiceClient
@@ -4656,6 +4869,15 @@ func (c *ListenerServiceRankingMapClient) WriteToParcel(ctx context.Context, arg
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ListenerServiceRankingMapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ConditionProviderServiceClient wraps the gRPC ConditionProviderServiceService client.
@@ -4731,6 +4953,15 @@ func (c *ConditionProviderServiceClient) OnUnsubscribe(ctx context.Context, arg0
 func (c *ConditionProviderServiceClient) RequestUnbind(ctx context.Context) error {
 	_, err := c.svc.RequestUnbind(ctx, &pb.RequestUnbindRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConditionProviderServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RequestRebind calls the RequestRebind RPC.
@@ -5347,6 +5578,15 @@ func (c *ZenPolicyBuilderClient) ShowStatusBarIcons(ctx context.Context, arg0 bo
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ZenPolicyBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

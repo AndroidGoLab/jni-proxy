@@ -231,6 +231,10 @@ message RemoveCustomAudienceOverrideRequestGetNameRequest {
   int64 handle = 1;
 }
 
+message RemoveCustomAudienceOverrideRequestToStringRequest {
+  int64 handle = 1;
+}
+
 message GetMinDelayRequest {
 }
 
@@ -341,6 +345,10 @@ message GetTrustedBiddingSignalsResponse {
   int64 result = 1;
 }
 
+message AddCustomAudienceOverrideRequestToStringRequest {
+  int64 handle = 1;
+}
+
 message SetBiddingLogicJsRequest {
   string arg0 = 1;
 }
@@ -449,18 +457,21 @@ service CustomAudienceBuilderService {
   rpc SetPriority (SetPriorityRequest) returns (SetPriorityResponse);
   rpc SetTrustedBiddingData (SetTrustedBiddingDataRequest) returns (SetTrustedBiddingDataResponse);
   rpc SetUserBiddingSignals (SetUserBiddingSignalsRequest) returns (SetUserBiddingSignalsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoveCustomAudienceOverrideRequestService {
   rpc NewRemoveCustomAudienceOverrideRequest (NewRemoveCustomAudienceOverrideRequestRequest) returns (NewRemoveCustomAudienceOverrideRequestResponse);
   rpc GetBuyer (RemoveCustomAudienceOverrideRequestGetBuyerRequest) returns (GetBuyerResponse);
   rpc GetName (RemoveCustomAudienceOverrideRequestGetNameRequest) returns (GetNameResponse);
+  rpc ToString (RemoveCustomAudienceOverrideRequestToStringRequest) returns (ToStringResponse);
 }
 
 service RemoveCustomAudienceOverrideRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetBuyer (SetBuyerRequest) returns (SetBuyerResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PartialCustomAudienceService {
@@ -480,6 +491,7 @@ service PartialCustomAudienceBuilderService {
   rpc SetActivationTime (SetActivationTimeRequest) returns (SetActivationTimeResponse);
   rpc SetExpirationTime (SetExpirationTimeRequest) returns (SetExpirationTimeResponse);
   rpc SetUserBiddingSignals (SetUserBiddingSignalsRequest) returns (SetUserBiddingSignalsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScheduleCustomAudienceUpdateRequestService {
@@ -497,6 +509,7 @@ service ScheduleCustomAudienceUpdateRequestBuilderService {
   rpc SetMinDelay (SetMinDelayRequest) returns (SetMinDelayResponse);
   rpc SetShouldReplacePendingUpdates (SetShouldReplacePendingUpdatesRequest) returns (SetShouldReplacePendingUpdatesResponse);
   rpc SetUpdateUri (SetUpdateUriRequest) returns (SetUpdateUriResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FetchAndJoinCustomAudienceRequestService {
@@ -517,6 +530,11 @@ service FetchAndJoinCustomAudienceRequestBuilderService {
   rpc SetFetchUri (SetFetchUriRequest) returns (SetFetchUriResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc SetUserBiddingSignals (SetUserBiddingSignalsRequest) returns (SetUserBiddingSignalsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TestCustomAudienceManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AddCustomAudienceOverrideRequestService {
@@ -526,6 +544,7 @@ service AddCustomAudienceOverrideRequestService {
   rpc GetBuyer (AddCustomAudienceOverrideRequestGetBuyerRequest) returns (GetBuyerResponse);
   rpc GetName (AddCustomAudienceOverrideRequestGetNameRequest) returns (GetNameResponse);
   rpc GetTrustedBiddingSignals (GetTrustedBiddingSignalsRequest) returns (GetTrustedBiddingSignalsResponse);
+  rpc ToString (AddCustomAudienceOverrideRequestToStringRequest) returns (ToStringResponse);
 }
 
 service AddCustomAudienceOverrideRequestBuilderService {
@@ -535,6 +554,7 @@ service AddCustomAudienceOverrideRequestBuilderService {
   rpc SetBuyer (SetBuyerRequest) returns (SetBuyerResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc SetTrustedBiddingSignals (SetTrustedBiddingSignalsRequest) returns (SetTrustedBiddingSignalsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LeaveCustomAudienceRequestService {
@@ -542,27 +562,32 @@ service LeaveCustomAudienceRequestService {
   rpc GetBuyer (GetBuyerRequest) returns (GetBuyerResponse);
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LeaveCustomAudienceRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetBuyer (SetBuyerRequest) returns (SetBuyerResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinCustomAudienceRequestService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetCustomAudience (GetCustomAudienceRequest) returns (GetCustomAudienceResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinCustomAudienceRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCustomAudience (SetCustomAudienceRequest) returns (SetCustomAudienceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CustomAudienceManagerService {
   rpc GetTestCustomAudienceManager (GetTestCustomAudienceManagerRequest) returns (GetTestCustomAudienceManagerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -573,9 +598,11 @@ service TrustedBiddingDataService {
   rpc GetTrustedBiddingUri (GetTrustedBiddingUriRequest) returns (GetTrustedBiddingUriResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrustedBiddingDataBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetTrustedBiddingUri (SetTrustedBiddingUriRequest) returns (SetTrustedBiddingUriResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

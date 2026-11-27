@@ -148,6 +148,17 @@ func (c *ManagerClient) StopPreviousRingtone(ctx context.Context, handle int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetActualDefaultRingtoneUri calls the GetActualDefaultRingtoneUri RPC.
 func (c *ManagerClient) GetActualDefaultRingtoneUri(ctx context.Context, handle int64, arg0 int64, arg1 int32) (int64, error) {
 	resp, err := c.svc.GetActualDefaultRingtoneUri(ctx, &pb.GetActualDefaultRingtoneUriRequest{
@@ -401,4 +412,13 @@ func (c *RingtoneClient) SetVolume(ctx context.Context, arg0 float32) error {
 func (c *RingtoneClient) Stop(ctx context.Context) error {
 	_, err := c.svc.Stop(ctx, &pb.StopRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RingtoneClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RingtoneToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

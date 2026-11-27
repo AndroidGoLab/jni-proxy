@@ -29,3 +29,12 @@ func (c *PersistentDataBlockManagerClient) IsFactoryResetProtectionActive(ctx co
 	}
 	return resp.GetResult(), nil
 }
+
+// ToString calls the ToString RPC.
+func (c *PersistentDataBlockManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

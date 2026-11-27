@@ -138,6 +138,22 @@ var usageStorageStatsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var usageStorageStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorageStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageStatsCmd = &cobra.Command{
 	Use:   "stats",
 	Short: "StatsService operations",
@@ -392,6 +408,25 @@ var usageStatsWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatsServiceClient(grpcConn)
+		req := &pb.StatsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -665,6 +700,22 @@ var usageNetworkStatsManagerUnregisterUsageCallbackCmd = &cobra.Command{
 	},
 }
 
+var usageNetworkStatsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkStatsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageNetworkStatsManagerUsageCallbackCmd = &cobra.Command{
 	Use:   "network-stats-manager-usage-callback",
 	Short: "NetworkStatsManagerUsageCallbackService operations",
@@ -685,6 +736,22 @@ var usageNetworkStatsManagerUsageCallbackOnThresholdReachedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnThresholdReached(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageNetworkStatsManagerUsageCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkStatsManagerUsageCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -741,6 +808,22 @@ var usageNetworkStatsHasNextBucketCmd = &cobra.Command{
 		client := pb.NewNetworkStatsServiceClient(grpcConn)
 		req := &pb.HasNextBucketRequest{}
 		resp, err := client.HasNextBucket(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageNetworkStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -938,6 +1021,22 @@ var usageNetworkStatsBucketGetUidCmd = &cobra.Command{
 		client := pb.NewNetworkStatsBucketServiceClient(grpcConn)
 		req := &pb.GetUidRequest{}
 		resp, err := client.GetUid(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageNetworkStatsBucketToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkStatsBucketServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1149,6 +1248,25 @@ var usageEventStatsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var usageEventStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventStatsServiceClient(grpcConn)
+		req := &pb.EventStatsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageStorageStatsManagerCmd = &cobra.Command{
 	Use:   "storage-stats-manager",
 	Short: "StorageStatsManagerService operations",
@@ -1283,6 +1401,22 @@ var usageStorageStatsManagerQueryStatsForUserCmd = &cobra.Command{
 	},
 }
 
+var usageStorageStatsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorageStatsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageEventsCmd = &cobra.Command{
 	Use:   "events",
 	Short: "EventsService operations",
@@ -1354,6 +1488,22 @@ var usageEventsWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageEventsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1487,6 +1637,22 @@ var usageEventsEventGetTimeStampCmd = &cobra.Command{
 		client := pb.NewEventsEventServiceClient(grpcConn)
 		req := &pb.GetTimeStampRequest{}
 		resp, err := client.GetTimeStamp(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var usageEventsEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventsEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1676,6 +1842,25 @@ var usageConfigurationStatsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var usageConfigurationStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationStatsServiceClient(grpcConn)
+		req := &pb.ConfigurationStatsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageStatsManagerCmd = &cobra.Command{
 	Use:   "stats-manager",
 	Short: "StatsManagerService operations",
@@ -1854,6 +2039,22 @@ var usageStatsManagerQueryUsageStatsCmd = &cobra.Command{
 	},
 }
 
+var usageStatsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageExternalStorageStatsCmd = &cobra.Command{
 	Use:   "external-storage-stats",
 	Short: "ExternalStorageStatsService operations",
@@ -1977,6 +2178,22 @@ var usageExternalStorageStatsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var usageExternalStorageStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExternalStorageStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageEventsQueryCmd = &cobra.Command{
 	Use:   "events-query",
 	Short: "EventsQueryService operations",
@@ -2084,6 +2301,22 @@ var usageEventsQueryWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var usageEventsQueryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventsQueryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var usageEventsQueryBuilderCmd = &cobra.Command{
 	Use:   "events-query-builder",
 	Short: "EventsQueryBuilderService operations",
@@ -2143,6 +2376,22 @@ var usageEventsQueryBuilderSetPackageNamesCmd = &cobra.Command{
 	},
 }
 
+var usageEventsQueryBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventsQueryBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	usageStorageStatsCmd.AddCommand(usageStorageStatsDescribeContentsCmd)
 	usageStorageStatsCmd.AddCommand(usageStorageStatsGetAppBytesCmd)
@@ -2154,6 +2403,7 @@ func init() {
 	usageStorageStatsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageStorageStatsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageStorageStatsCmd.AddCommand(usageStorageStatsWriteToParcelCmd)
+	usageStorageStatsCmd.AddCommand(usageStorageStatsToStringCmd)
 	usageCmd.AddCommand(usageStorageStatsCmd)
 	usageStatsNewStatsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageStatsCmd.AddCommand(usageStatsNewStatsCmd)
@@ -2184,6 +2434,8 @@ func init() {
 	usageStatsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageStatsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageStatsCmd.AddCommand(usageStatsWriteToParcelCmd)
+	usageStatsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	usageStatsCmd.AddCommand(usageStatsToStringCmd)
 	usageCmd.AddCommand(usageStatsCmd)
 	usageNetworkStatsManagerQueryDetailsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	usageNetworkStatsManagerQueryDetailsCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2233,15 +2485,18 @@ func init() {
 	usageNetworkStatsManagerCmd.AddCommand(usageNetworkStatsManagerRegisterUsageCallbackCmd)
 	usageNetworkStatsManagerUnregisterUsageCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageNetworkStatsManagerCmd.AddCommand(usageNetworkStatsManagerUnregisterUsageCallbackCmd)
+	usageNetworkStatsManagerCmd.AddCommand(usageNetworkStatsManagerToStringCmd)
 	usageCmd.AddCommand(usageNetworkStatsManagerCmd)
 	usageNetworkStatsManagerUsageCallbackOnThresholdReachedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	usageNetworkStatsManagerUsageCallbackOnThresholdReachedCmd.Flags().String("arg1", "", "arg1 (string)")
 	usageNetworkStatsManagerUsageCallbackCmd.AddCommand(usageNetworkStatsManagerUsageCallbackOnThresholdReachedCmd)
+	usageNetworkStatsManagerUsageCallbackCmd.AddCommand(usageNetworkStatsManagerUsageCallbackToStringCmd)
 	usageCmd.AddCommand(usageNetworkStatsManagerUsageCallbackCmd)
 	usageNetworkStatsCmd.AddCommand(usageNetworkStatsCloseCmd)
 	usageNetworkStatsGetNextBucketCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageNetworkStatsCmd.AddCommand(usageNetworkStatsGetNextBucketCmd)
 	usageNetworkStatsCmd.AddCommand(usageNetworkStatsHasNextBucketCmd)
+	usageNetworkStatsCmd.AddCommand(usageNetworkStatsToStringCmd)
 	usageCmd.AddCommand(usageNetworkStatsCmd)
 	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketGetDefaultNetworkStatusCmd)
 	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketGetEndTimeStampCmd)
@@ -2255,6 +2510,7 @@ func init() {
 	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketGetTxBytesCmd)
 	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketGetTxPacketsCmd)
 	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketGetUidCmd)
+	usageNetworkStatsBucketCmd.AddCommand(usageNetworkStatsBucketToStringCmd)
 	usageCmd.AddCommand(usageNetworkStatsBucketCmd)
 	usageEventStatsNewEventStatsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventStatsCmd.AddCommand(usageEventStatsNewEventStatsCmd)
@@ -2279,6 +2535,8 @@ func init() {
 	usageEventStatsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventStatsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageEventStatsCmd.AddCommand(usageEventStatsWriteToParcelCmd)
+	usageEventStatsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	usageEventStatsCmd.AddCommand(usageEventStatsToStringCmd)
 	usageCmd.AddCommand(usageEventStatsCmd)
 	usageStorageStatsManagerGetFreeBytesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageStorageStatsManagerCmd.AddCommand(usageStorageStatsManagerGetFreeBytesCmd)
@@ -2297,6 +2555,7 @@ func init() {
 	usageStorageStatsManagerQueryStatsForUserCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageStorageStatsManagerQueryStatsForUserCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	usageStorageStatsManagerCmd.AddCommand(usageStorageStatsManagerQueryStatsForUserCmd)
+	usageStorageStatsManagerCmd.AddCommand(usageStorageStatsManagerToStringCmd)
 	usageCmd.AddCommand(usageStorageStatsManagerCmd)
 	usageEventsCmd.AddCommand(usageEventsDescribeContentsCmd)
 	usageEventsGetNextEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2305,6 +2564,7 @@ func init() {
 	usageEventsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageEventsCmd.AddCommand(usageEventsWriteToParcelCmd)
+	usageEventsCmd.AddCommand(usageEventsToStringCmd)
 	usageCmd.AddCommand(usageEventsCmd)
 	usageEventsEventCmd.AddCommand(usageEventsEventGetAppStandbyBucketCmd)
 	usageEventsEventCmd.AddCommand(usageEventsEventGetClassNameCmd)
@@ -2314,6 +2574,7 @@ func init() {
 	usageEventsEventCmd.AddCommand(usageEventsEventGetPackageNameCmd)
 	usageEventsEventCmd.AddCommand(usageEventsEventGetShortcutIdCmd)
 	usageEventsEventCmd.AddCommand(usageEventsEventGetTimeStampCmd)
+	usageEventsEventCmd.AddCommand(usageEventsEventToStringCmd)
 	usageCmd.AddCommand(usageEventsEventCmd)
 	usageConfigurationStatsNewConfigurationStatsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageConfigurationStatsCmd.AddCommand(usageConfigurationStatsNewConfigurationStatsCmd)
@@ -2335,6 +2596,8 @@ func init() {
 	usageConfigurationStatsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageConfigurationStatsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageConfigurationStatsCmd.AddCommand(usageConfigurationStatsWriteToParcelCmd)
+	usageConfigurationStatsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	usageConfigurationStatsCmd.AddCommand(usageConfigurationStatsToStringCmd)
 	usageCmd.AddCommand(usageConfigurationStatsCmd)
 	usageStatsManagerCmd.AddCommand(usageStatsManagerGetAppStandbyBucketCmd)
 	usageStatsManagerIsAppInactiveCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -2359,6 +2622,7 @@ func init() {
 	usageStatsManagerQueryUsageStatsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	usageStatsManagerQueryUsageStatsCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	usageStatsManagerCmd.AddCommand(usageStatsManagerQueryUsageStatsCmd)
+	usageStatsManagerCmd.AddCommand(usageStatsManagerToStringCmd)
 	usageCmd.AddCommand(usageStatsManagerCmd)
 	usageExternalStorageStatsCmd.AddCommand(usageExternalStorageStatsDescribeContentsCmd)
 	usageExternalStorageStatsCmd.AddCommand(usageExternalStorageStatsGetAppBytesCmd)
@@ -2369,6 +2633,7 @@ func init() {
 	usageExternalStorageStatsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageExternalStorageStatsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageExternalStorageStatsCmd.AddCommand(usageExternalStorageStatsWriteToParcelCmd)
+	usageExternalStorageStatsCmd.AddCommand(usageExternalStorageStatsToStringCmd)
 	usageCmd.AddCommand(usageExternalStorageStatsCmd)
 	usageEventsQueryCmd.AddCommand(usageEventsQueryDescribeContentsCmd)
 	usageEventsQueryCmd.AddCommand(usageEventsQueryGetBeginTimeMillisCmd)
@@ -2378,12 +2643,14 @@ func init() {
 	usageEventsQueryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventsQueryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	usageEventsQueryCmd.AddCommand(usageEventsQueryWriteToParcelCmd)
+	usageEventsQueryCmd.AddCommand(usageEventsQueryToStringCmd)
 	usageCmd.AddCommand(usageEventsQueryCmd)
 	usageEventsQueryBuilderCmd.AddCommand(usageEventsQueryBuilderBuildCmd)
 	usageEventsQueryBuilderSetEventTypesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventsQueryBuilderCmd.AddCommand(usageEventsQueryBuilderSetEventTypesCmd)
 	usageEventsQueryBuilderSetPackageNamesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	usageEventsQueryBuilderCmd.AddCommand(usageEventsQueryBuilderSetPackageNamesCmd)
+	usageEventsQueryBuilderCmd.AddCommand(usageEventsQueryBuilderToStringCmd)
 	usageCmd.AddCommand(usageEventsQueryBuilderCmd)
 	rootCmd.AddCommand(usageCmd)
 }

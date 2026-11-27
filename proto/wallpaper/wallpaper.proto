@@ -205,6 +205,10 @@ message InstanceWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message InstanceToStringRequest {
+  int64 handle = 1;
+}
+
 message OnBindRequest {
   int64 arg0 = 1;
 }
@@ -452,6 +456,7 @@ service DescriptionBuilderService {
   rpc SetId (SetIdRequest) returns (SetIdResponse);
   rpc SetThumbnail (SetThumbnailRequest) returns (SetThumbnailResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InstanceService {
@@ -463,6 +468,7 @@ service InstanceService {
   rpc GetInfo (GetInfoRequest) returns (GetInfoResponse);
   rpc HashCode (InstanceHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (InstanceWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (InstanceToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceService {
@@ -471,6 +477,7 @@ service ServiceService {
   rpc OnCreateEngine0 (OnCreateEngine0Request) returns (OnCreateEngine0Response);
   rpc OnCreateEngine1_1 (OnCreateEngine1_1Request) returns (OnCreateEngine1_1Response);
   rpc OnDestroy (OnDestroyRequest) returns (OnDestroyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceEngineService {
@@ -500,4 +507,5 @@ service ServiceEngineService {
   rpc OnZoomChanged (OnZoomChangedRequest) returns (OnZoomChangedResponse);
   rpc SetOffsetNotificationsEnabled (SetOffsetNotificationsEnabledRequest) returns (SetOffsetNotificationsEnabledResponse);
   rpc SetTouchEventsEnabled (SetTouchEventsEnabledRequest) returns (SetTouchEventsEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

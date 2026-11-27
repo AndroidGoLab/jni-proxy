@@ -80,6 +80,25 @@ var altitudeConverterTryAddMslAltitudeToLocationCmd = &cobra.Command{
 	},
 }
 
+var altitudeConverterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConverterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	altitudeConverterCmd.AddCommand(altitudeConverterNewConverterCmd)
 	altitudeConverterAddMslAltitudeToLocationCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -89,6 +108,8 @@ func init() {
 	altitudeConverterTryAddMslAltitudeToLocationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	altitudeConverterTryAddMslAltitudeToLocationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	altitudeConverterCmd.AddCommand(altitudeConverterTryAddMslAltitudeToLocationCmd)
+	altitudeConverterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	altitudeConverterCmd.AddCommand(altitudeConverterToStringCmd)
 	altitudeCmd.AddCommand(altitudeConverterCmd)
 	rootCmd.AddCommand(altitudeCmd)
 }

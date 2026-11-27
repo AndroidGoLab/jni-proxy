@@ -210,6 +210,22 @@ var locationGnssNavigationMessageCallbackOnStatusChangedCmd = &cobra.Command{
 	},
 }
 
+var locationGnssNavigationMessageCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssNavigationMessageCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationAddressCmd = &cobra.Command{
 	Use:   "address",
 	Short: "AddressService operations",
@@ -1138,6 +1154,22 @@ var locationListenerOnLocationChangedCmd = &cobra.Command{
 	},
 }
 
+var locationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationProviderCmd = &cobra.Command{
 	Use:   "provider",
 	Short: "ProviderService operations",
@@ -1315,6 +1347,22 @@ var locationProviderSupportsSpeedCmd = &cobra.Command{
 		client := pb.NewProviderServiceClient(grpcConn)
 		req := &pb.SupportsSpeedRequest{}
 		resp, err := client.SupportsSpeed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2029,6 +2077,25 @@ var locationGeocoderGetFromLocationName7_3Cmd = &cobra.Command{
 	},
 }
 
+var locationGeocoderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGeocoderServiceClient(grpcConn)
+		req := &pb.GeocoderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGeocoderIsPresentCmd = &cobra.Command{
 	Use:   "is-present",
 	Short: "IsPresent RPC",
@@ -2041,6 +2108,27 @@ var locationGeocoderIsPresentCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.IsPresent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGeocoderGeocodeListenerCmd = &cobra.Command{
+	Use:   "geocoder-geocode-listener",
+	Short: "GeocoderGeocodeListenerService operations",
+}
+
+var locationGeocoderGeocodeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGeocoderGeocodeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2068,6 +2156,22 @@ var locationOnNmeaMessageListenerOnNmeaMessageCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnNmeaMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationOnNmeaMessageListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnNmeaMessageListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2253,6 +2357,22 @@ var locationGnssMeasurementRequestBuilderSetIntervalMillisCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetIntervalMillis(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGnssMeasurementRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssMeasurementRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3654,6 +3774,22 @@ var locationManagerUnregisterGnssStatusCallbackCmd = &cobra.Command{
 	},
 }
 
+var locationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGpsSatelliteCmd = &cobra.Command{
 	Use:   "gps-satellite",
 	Short: "GpsSatelliteService operations",
@@ -3764,6 +3900,22 @@ var locationGpsSatelliteUsedInFixCmd = &cobra.Command{
 		client := pb.NewGpsSatelliteServiceClient(grpcConn)
 		req := &pb.UsedInFixRequest{}
 		resp, err := client.UsedInFix(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGpsSatelliteToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGpsSatelliteServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5479,6 +5631,22 @@ var locationGnssMeasurementsEventBuilderSetIsFullTrackingCmd = &cobra.Command{
 	},
 }
 
+var locationGnssMeasurementsEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssMeasurementsEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGnssMeasurementsEventCallbackCmd = &cobra.Command{
 	Use:   "gnss-measurements-event-callback",
 	Short: "GnssMeasurementsEventCallbackService operations",
@@ -5515,6 +5683,22 @@ var locationGnssMeasurementsEventCallbackOnStatusChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnStatusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGnssMeasurementsEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssMeasurementsEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5575,6 +5759,22 @@ var locationGpsStatusGetTimeToFirstFixCmd = &cobra.Command{
 	},
 }
 
+var locationGpsStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGpsStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGpsStatusCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -5621,6 +5821,22 @@ var locationGpsStatusListenerOnGpsStatusChangedCmd = &cobra.Command{
 	},
 }
 
+var locationGpsStatusListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGpsStatusListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGpsStatusNmeaListenerCmd = &cobra.Command{
 	Use:   "gps-status-nmea-listener",
 	Short: "GpsStatusNmeaListenerService operations",
@@ -5641,6 +5857,22 @@ var locationGpsStatusNmeaListenerOnNmeaReceivedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnNmeaReceived(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGpsStatusNmeaListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGpsStatusNmeaListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5861,6 +6093,22 @@ var locationGnssAutomaticGainControlBuilderSetLevelDbCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetLevelDb(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGnssAutomaticGainControlBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssAutomaticGainControlBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6598,6 +6846,43 @@ var locationGnssAntennaInfoBuilderSetSignalGainCorrectionsCmd = &cobra.Command{
 	},
 }
 
+var locationGnssAntennaInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssAntennaInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationGnssAntennaInfoListenerCmd = &cobra.Command{
+	Use:   "gnss-antenna-info-listener",
+	Short: "GnssAntennaInfoListenerService operations",
+}
+
+var locationGnssAntennaInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssAntennaInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGnssAntennaInfoPhaseCenterOffsetCmd = &cobra.Command{
 	Use:   "gnss-antenna-info-phase-center-offset",
 	Short: "GnssAntennaInfoPhaseCenterOffsetService operations",
@@ -7268,6 +7553,22 @@ var locationGnssStatusWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var locationGnssStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGnssStatusBuilderCmd = &cobra.Command{
 	Use:   "gnss-status-builder",
 	Short: "GnssStatusBuilderService operations",
@@ -7357,6 +7658,22 @@ var locationGnssStatusBuilderClearSatellitesCmd = &cobra.Command{
 	},
 }
 
+var locationGnssStatusBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssStatusBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationGnssStatusCallbackCmd = &cobra.Command{
 	Use:   "gnss-status-callback",
 	Short: "GnssStatusCallbackService operations",
@@ -7432,6 +7749,22 @@ var locationGnssStatusCallbackOnStoppedCmd = &cobra.Command{
 	},
 }
 
+var locationGnssStatusCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssStatusCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationSettingInjectorServiceCmd = &cobra.Command{
 	Use:   "setting-injector-service",
 	Short: "SettingInjectorServiceService operations",
@@ -7496,6 +7829,22 @@ var locationSettingInjectorServiceOnStartCommandCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnStartCommand(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var locationSettingInjectorServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingInjectorServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9362,6 +9711,22 @@ var locationGnssCapabilitiesBuilderSetHasSingleShotFixCmd = &cobra.Command{
 	},
 }
 
+var locationGnssCapabilitiesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGnssCapabilitiesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var locationRequestCmd = &cobra.Command{
 	Use:   "request",
 	Short: "RequestService operations",
@@ -9738,6 +10103,22 @@ var locationRequestBuilderSetQualityCmd = &cobra.Command{
 	},
 }
 
+var locationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	locationGnssNavigationMessageCmd.AddCommand(locationGnssNavigationMessageDescribeContentsCmd)
 	locationGnssNavigationMessageCmd.AddCommand(locationGnssNavigationMessageGetDataCmd)
@@ -9755,6 +10136,7 @@ func init() {
 	locationGnssNavigationMessageCallbackCmd.AddCommand(locationGnssNavigationMessageCallbackOnGnssNavigationMessageReceivedCmd)
 	locationGnssNavigationMessageCallbackOnStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGnssNavigationMessageCallbackCmd.AddCommand(locationGnssNavigationMessageCallbackOnStatusChangedCmd)
+	locationGnssNavigationMessageCallbackCmd.AddCommand(locationGnssNavigationMessageCallbackToStringCmd)
 	locationCmd.AddCommand(locationGnssNavigationMessageCallbackCmd)
 	locationAddressNewAddressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationAddressCmd.AddCommand(locationAddressNewAddressCmd)
@@ -9868,6 +10250,7 @@ func init() {
 	locationCmd.AddCommand(locationAddressCmd)
 	locationListenerOnLocationChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationListenerCmd.AddCommand(locationListenerOnLocationChangedCmd)
+	locationListenerCmd.AddCommand(locationListenerToStringCmd)
 	locationCmd.AddCommand(locationListenerCmd)
 	locationProviderCmd.AddCommand(locationProviderGetAccuracyCmd)
 	locationProviderCmd.AddCommand(locationProviderGetNameCmd)
@@ -9881,6 +10264,7 @@ func init() {
 	locationProviderCmd.AddCommand(locationProviderSupportsAltitudeCmd)
 	locationProviderCmd.AddCommand(locationProviderSupportsBearingCmd)
 	locationProviderCmd.AddCommand(locationProviderSupportsSpeedCmd)
+	locationProviderCmd.AddCommand(locationProviderToStringCmd)
 	locationCmd.AddCommand(locationProviderCmd)
 	locationCriteriaCmd.AddCommand(locationCriteriaNewCriteriaCmd)
 	locationCriteriaDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -9981,12 +10365,17 @@ func init() {
 	locationGeocoderGetFromLocationName7_3Cmd.Flags().Float64("arg5", 0, "arg5 (float64)")
 	locationGeocoderGetFromLocationName7_3Cmd.Flags().Int64("arg6", 0, "arg6 (int64)")
 	locationGeocoderCmd.AddCommand(locationGeocoderGetFromLocationName7_3Cmd)
+	locationGeocoderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	locationGeocoderCmd.AddCommand(locationGeocoderToStringCmd)
 	locationGeocoderIsPresentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	locationGeocoderCmd.AddCommand(locationGeocoderIsPresentCmd)
 	locationCmd.AddCommand(locationGeocoderCmd)
+	locationGeocoderGeocodeListenerCmd.AddCommand(locationGeocoderGeocodeListenerToStringCmd)
+	locationCmd.AddCommand(locationGeocoderGeocodeListenerCmd)
 	locationOnNmeaMessageListenerOnNmeaMessageCmd.Flags().String("arg0", "", "arg0 (string)")
 	locationOnNmeaMessageListenerOnNmeaMessageCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	locationOnNmeaMessageListenerCmd.AddCommand(locationOnNmeaMessageListenerOnNmeaMessageCmd)
+	locationOnNmeaMessageListenerCmd.AddCommand(locationOnNmeaMessageListenerToStringCmd)
 	locationCmd.AddCommand(locationOnNmeaMessageListenerCmd)
 	locationGnssMeasurementRequestCmd.AddCommand(locationGnssMeasurementRequestDescribeContentsCmd)
 	locationGnssMeasurementRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10004,6 +10393,7 @@ func init() {
 	locationGnssMeasurementRequestBuilderCmd.AddCommand(locationGnssMeasurementRequestBuilderSetFullTrackingCmd)
 	locationGnssMeasurementRequestBuilderSetIntervalMillisCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGnssMeasurementRequestBuilderCmd.AddCommand(locationGnssMeasurementRequestBuilderSetIntervalMillisCmd)
+	locationGnssMeasurementRequestBuilderCmd.AddCommand(locationGnssMeasurementRequestBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssMeasurementRequestBuilderCmd)
 	locationManagerAddGpsStatusListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationManagerCmd.AddCommand(locationManagerAddGpsStatusListenerCmd)
@@ -10195,6 +10585,7 @@ func init() {
 	locationManagerCmd.AddCommand(locationManagerUnregisterGnssNavigationMessageCallbackCmd)
 	locationManagerUnregisterGnssStatusCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationManagerCmd.AddCommand(locationManagerUnregisterGnssStatusCallbackCmd)
+	locationManagerCmd.AddCommand(locationManagerToStringCmd)
 	locationCmd.AddCommand(locationManagerCmd)
 	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteGetAzimuthCmd)
 	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteGetElevationCmd)
@@ -10203,6 +10594,7 @@ func init() {
 	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteHasAlmanacCmd)
 	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteHasEphemerisCmd)
 	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteUsedInFixCmd)
+	locationGpsSatelliteCmd.AddCommand(locationGpsSatelliteToStringCmd)
 	locationCmd.AddCommand(locationGpsSatelliteCmd)
 	locationLocationNewLocationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationLocationCmd.AddCommand(locationLocationNewLocationCmd)
@@ -10402,25 +10794,30 @@ func init() {
 	locationGnssMeasurementsEventBuilderCmd.AddCommand(locationGnssMeasurementsEventBuilderSetClockCmd)
 	locationGnssMeasurementsEventBuilderSetIsFullTrackingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	locationGnssMeasurementsEventBuilderCmd.AddCommand(locationGnssMeasurementsEventBuilderSetIsFullTrackingCmd)
+	locationGnssMeasurementsEventBuilderCmd.AddCommand(locationGnssMeasurementsEventBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssMeasurementsEventBuilderCmd)
 	locationGnssMeasurementsEventCallbackOnGnssMeasurementsReceivedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGnssMeasurementsEventCallbackCmd.AddCommand(locationGnssMeasurementsEventCallbackOnGnssMeasurementsReceivedCmd)
 	locationGnssMeasurementsEventCallbackOnStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGnssMeasurementsEventCallbackCmd.AddCommand(locationGnssMeasurementsEventCallbackOnStatusChangedCmd)
+	locationGnssMeasurementsEventCallbackCmd.AddCommand(locationGnssMeasurementsEventCallbackToStringCmd)
 	locationCmd.AddCommand(locationGnssMeasurementsEventCallbackCmd)
 	locationGpsStatusCmd.AddCommand(locationGpsStatusGetMaxSatellitesCmd)
 	locationGpsStatusCmd.AddCommand(locationGpsStatusGetSatellitesCmd)
 	locationGpsStatusCmd.AddCommand(locationGpsStatusGetTimeToFirstFixCmd)
+	locationGpsStatusCmd.AddCommand(locationGpsStatusToStringCmd)
 	locationGpsStatusCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGpsStatusCreateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	locationGpsStatusCmd.AddCommand(locationGpsStatusCreateCmd)
 	locationCmd.AddCommand(locationGpsStatusCmd)
 	locationGpsStatusListenerOnGpsStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGpsStatusListenerCmd.AddCommand(locationGpsStatusListenerOnGpsStatusChangedCmd)
+	locationGpsStatusListenerCmd.AddCommand(locationGpsStatusListenerToStringCmd)
 	locationCmd.AddCommand(locationGpsStatusListenerCmd)
 	locationGpsStatusNmeaListenerOnNmeaReceivedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGpsStatusNmeaListenerOnNmeaReceivedCmd.Flags().String("arg1", "", "arg1 (string)")
 	locationGpsStatusNmeaListenerCmd.AddCommand(locationGpsStatusNmeaListenerOnNmeaReceivedCmd)
+	locationGpsStatusNmeaListenerCmd.AddCommand(locationGpsStatusNmeaListenerToStringCmd)
 	locationCmd.AddCommand(locationGpsStatusNmeaListenerCmd)
 	locationGnssAutomaticGainControlCmd.AddCommand(locationGnssAutomaticGainControlDescribeContentsCmd)
 	locationGnssAutomaticGainControlEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10441,6 +10838,7 @@ func init() {
 	locationGnssAutomaticGainControlBuilderCmd.AddCommand(locationGnssAutomaticGainControlBuilderSetConstellationTypeCmd)
 	locationGnssAutomaticGainControlBuilderSetLevelDbCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
 	locationGnssAutomaticGainControlBuilderCmd.AddCommand(locationGnssAutomaticGainControlBuilderSetLevelDbCmd)
+	locationGnssAutomaticGainControlBuilderCmd.AddCommand(locationGnssAutomaticGainControlBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssAutomaticGainControlBuilderCmd)
 	locationGnssClockCmd.AddCommand(locationGnssClockDescribeContentsCmd)
 	locationGnssClockCmd.AddCommand(locationGnssClockGetBiasNanosCmd)
@@ -10496,7 +10894,10 @@ func init() {
 	locationGnssAntennaInfoBuilderCmd.AddCommand(locationGnssAntennaInfoBuilderSetPhaseCenterVariationCorrectionsCmd)
 	locationGnssAntennaInfoBuilderSetSignalGainCorrectionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGnssAntennaInfoBuilderCmd.AddCommand(locationGnssAntennaInfoBuilderSetSignalGainCorrectionsCmd)
+	locationGnssAntennaInfoBuilderCmd.AddCommand(locationGnssAntennaInfoBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssAntennaInfoBuilderCmd)
+	locationGnssAntennaInfoListenerCmd.AddCommand(locationGnssAntennaInfoListenerToStringCmd)
+	locationCmd.AddCommand(locationGnssAntennaInfoListenerCmd)
 	locationGnssAntennaInfoPhaseCenterOffsetCmd.AddCommand(locationGnssAntennaInfoPhaseCenterOffsetDescribeContentsCmd)
 	locationGnssAntennaInfoPhaseCenterOffsetEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGnssAntennaInfoPhaseCenterOffsetCmd.AddCommand(locationGnssAntennaInfoPhaseCenterOffsetEqualsCmd)
@@ -10557,6 +10958,7 @@ func init() {
 	locationGnssStatusWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationGnssStatusWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	locationGnssStatusCmd.AddCommand(locationGnssStatusWriteToParcelCmd)
+	locationGnssStatusCmd.AddCommand(locationGnssStatusToStringCmd)
 	locationCmd.AddCommand(locationGnssStatusCmd)
 	locationGnssStatusBuilderAddSatelliteCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGnssStatusBuilderAddSatelliteCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10573,6 +10975,7 @@ func init() {
 	locationGnssStatusBuilderCmd.AddCommand(locationGnssStatusBuilderAddSatelliteCmd)
 	locationGnssStatusBuilderCmd.AddCommand(locationGnssStatusBuilderBuildCmd)
 	locationGnssStatusBuilderCmd.AddCommand(locationGnssStatusBuilderClearSatellitesCmd)
+	locationGnssStatusBuilderCmd.AddCommand(locationGnssStatusBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssStatusBuilderCmd)
 	locationGnssStatusCallbackOnFirstFixCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationGnssStatusCallbackCmd.AddCommand(locationGnssStatusCallbackOnFirstFixCmd)
@@ -10580,6 +10983,7 @@ func init() {
 	locationGnssStatusCallbackCmd.AddCommand(locationGnssStatusCallbackOnSatelliteStatusChangedCmd)
 	locationGnssStatusCallbackCmd.AddCommand(locationGnssStatusCallbackOnStartedCmd)
 	locationGnssStatusCallbackCmd.AddCommand(locationGnssStatusCallbackOnStoppedCmd)
+	locationGnssStatusCallbackCmd.AddCommand(locationGnssStatusCallbackToStringCmd)
 	locationCmd.AddCommand(locationGnssStatusCallbackCmd)
 	locationSettingInjectorServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationSettingInjectorServiceCmd.AddCommand(locationSettingInjectorServiceOnBindCmd)
@@ -10590,6 +10994,7 @@ func init() {
 	locationSettingInjectorServiceOnStartCommandCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	locationSettingInjectorServiceOnStartCommandCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	locationSettingInjectorServiceCmd.AddCommand(locationSettingInjectorServiceOnStartCommandCmd)
+	locationSettingInjectorServiceCmd.AddCommand(locationSettingInjectorServiceToStringCmd)
 	locationSettingInjectorServiceRefreshSettingsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	locationSettingInjectorServiceCmd.AddCommand(locationSettingInjectorServiceRefreshSettingsCmd)
 	locationCmd.AddCommand(locationSettingInjectorServiceCmd)
@@ -10739,6 +11144,7 @@ func init() {
 	locationGnssCapabilitiesBuilderCmd.AddCommand(locationGnssCapabilitiesBuilderSetHasSchedulingCmd)
 	locationGnssCapabilitiesBuilderSetHasSingleShotFixCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	locationGnssCapabilitiesBuilderCmd.AddCommand(locationGnssCapabilitiesBuilderSetHasSingleShotFixCmd)
+	locationGnssCapabilitiesBuilderCmd.AddCommand(locationGnssCapabilitiesBuilderToStringCmd)
 	locationCmd.AddCommand(locationGnssCapabilitiesBuilderCmd)
 	locationRequestCmd.AddCommand(locationRequestDescribeContentsCmd)
 	locationRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10772,6 +11178,7 @@ func init() {
 	locationRequestBuilderCmd.AddCommand(locationRequestBuilderSetMinUpdateIntervalMillisCmd)
 	locationRequestBuilderSetQualityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	locationRequestBuilderCmd.AddCommand(locationRequestBuilderSetQualityCmd)
+	locationRequestBuilderCmd.AddCommand(locationRequestBuilderToStringCmd)
 	locationCmd.AddCommand(locationRequestBuilderCmd)
 	rootCmd.AddCommand(locationCmd)
 }

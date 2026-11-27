@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/sdksandbox"
@@ -74,6 +73,20 @@ func (s *RequestSurfacePackageExceptionServer) GetRequestSurfacePackageErrorCode
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRequestSurfacePackageErrorCodeResponse{Result: result}, nil
+}
+
+func (s *RequestSurfacePackageExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RequestSurfacePackageException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SandboxedSdkServer implements pb.SandboxedSdkServiceServer.
@@ -169,6 +182,20 @@ func (s *SandboxedSdkServer) WriteToParcel(ctx context.Context, req *pb.WriteToP
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *SandboxedSdkServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SandboxedSdk{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AppOwnedSdkSandboxInterfaceServer implements pb.AppOwnedSdkSandboxInterfaceServiceServer.
@@ -271,6 +298,20 @@ func (s *AppOwnedSdkSandboxInterfaceServer) WriteToParcel(ctx context.Context, r
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *AppOwnedSdkSandboxInterfaceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppOwnedSdkSandboxInterface{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // LoadSdkExceptionServer implements pb.LoadSdkExceptionServiceServer.
 type LoadSdkExceptionServer struct {
 	pb.UnimplementedLoadSdkExceptionServiceServer
@@ -355,4 +396,18 @@ func (s *LoadSdkExceptionServer) WriteToParcel(ctx context.Context, req *pb.Writ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *LoadSdkExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LoadSdkException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -186,6 +186,22 @@ var modelsFormEditRecordWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var modelsFormEditRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormEditRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var modelsFormEditRecordBuilderCmd = &cobra.Command{
 	Use:   "form-edit-record-builder",
 	Short: "FormEditRecordBuilderService operations",
@@ -257,6 +273,22 @@ var modelsFormEditRecordBuilderSetTextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var modelsFormEditRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormEditRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -366,6 +398,25 @@ var modelsPageMatchBoundsWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var modelsPageMatchBoundsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPageMatchBoundsServiceClient(grpcConn)
+		req := &pb.PageMatchBoundsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -505,7 +556,7 @@ var modelsListItemToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewListItemServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ListItemToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -797,7 +848,7 @@ var modelsFormWidgetInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFormWidgetInfoServiceClient(grpcConn)
-		req := &pb.FormWidgetInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -963,6 +1014,22 @@ var modelsFormWidgetInfoBuilderSetReadOnlyCmd = &cobra.Command{
 	},
 }
 
+var modelsFormWidgetInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormWidgetInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	modelsFormEditRecordCmd.AddCommand(modelsFormEditRecordDescribeContentsCmd)
 	modelsFormEditRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -977,6 +1044,7 @@ func init() {
 	modelsFormEditRecordWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	modelsFormEditRecordWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	modelsFormEditRecordCmd.AddCommand(modelsFormEditRecordWriteToParcelCmd)
+	modelsFormEditRecordCmd.AddCommand(modelsFormEditRecordToStringCmd)
 	modelsCmd.AddCommand(modelsFormEditRecordCmd)
 	modelsFormEditRecordBuilderCmd.AddCommand(modelsFormEditRecordBuilderBuildCmd)
 	modelsFormEditRecordBuilderSetClickPointCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -985,6 +1053,7 @@ func init() {
 	modelsFormEditRecordBuilderCmd.AddCommand(modelsFormEditRecordBuilderSetSelectedIndicesCmd)
 	modelsFormEditRecordBuilderSetTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	modelsFormEditRecordBuilderCmd.AddCommand(modelsFormEditRecordBuilderSetTextCmd)
+	modelsFormEditRecordBuilderCmd.AddCommand(modelsFormEditRecordBuilderToStringCmd)
 	modelsCmd.AddCommand(modelsFormEditRecordBuilderCmd)
 	modelsPageMatchBoundsNewPageMatchBoundsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	modelsPageMatchBoundsNewPageMatchBoundsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -999,6 +1068,8 @@ func init() {
 	modelsPageMatchBoundsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	modelsPageMatchBoundsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	modelsPageMatchBoundsCmd.AddCommand(modelsPageMatchBoundsWriteToParcelCmd)
+	modelsPageMatchBoundsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	modelsPageMatchBoundsCmd.AddCommand(modelsPageMatchBoundsToStringCmd)
 	modelsCmd.AddCommand(modelsPageMatchBoundsCmd)
 	modelsListItemNewListItemCmd.Flags().String("arg0", "", "arg0 (string)")
 	modelsListItemNewListItemCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -1055,6 +1126,7 @@ func init() {
 	modelsFormWidgetInfoBuilderCmd.AddCommand(modelsFormWidgetInfoBuilderSetMultiSelectCmd)
 	modelsFormWidgetInfoBuilderSetReadOnlyCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	modelsFormWidgetInfoBuilderCmd.AddCommand(modelsFormWidgetInfoBuilderSetReadOnlyCmd)
+	modelsFormWidgetInfoBuilderCmd.AddCommand(modelsFormWidgetInfoBuilderToStringCmd)
 	modelsCmd.AddCommand(modelsFormWidgetInfoBuilderCmd)
 	rootCmd.AddCommand(modelsCmd)
 }

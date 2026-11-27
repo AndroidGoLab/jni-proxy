@@ -45,3 +45,17 @@ func (s *ManagerServer) IsHardwareDetected(ctx context.Context, req *pb.IsHardwa
 	}
 	return &pb.IsHardwareDetectedResponse{Result: result}, nil
 }
+
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}

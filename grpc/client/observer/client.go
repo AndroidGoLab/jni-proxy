@@ -37,6 +37,15 @@ func (c *CallbackClient) OnSchemaChanged(ctx context.Context, arg0 int64) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DocumentChangeInfoClient wraps the gRPC DocumentChangeInfoService client.
 type DocumentChangeInfoClient struct {
 	svc pb.DocumentChangeInfoServiceClient
@@ -129,7 +138,7 @@ func (c *DocumentChangeInfoClient) HashCode(ctx context.Context, handle int64) (
 
 // ToString calls the ToString RPC.
 func (c *DocumentChangeInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.DocumentChangeInfoToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -208,7 +217,7 @@ func (c *SchemaChangeInfoClient) HashCode(ctx context.Context, handle int64) (in
 
 // ToString calls the ToString RPC.
 func (c *SchemaChangeInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SchemaChangeInfoToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -256,6 +265,15 @@ func (c *SpecClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpecBuilderClient wraps the gRPC SpecBuilderService client.
 type SpecBuilderClient struct {
 	svc pb.SpecBuilderServiceClient
@@ -284,6 +302,15 @@ func (c *SpecBuilderClient) Build(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

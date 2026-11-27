@@ -120,6 +120,14 @@ message UnlockAndRunRequest {
 message UnlockAndRunResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message RequestListeningStateRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -248,6 +256,9 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message TileToStringRequest {
+}
+
 service TileServiceService {
   rpc NewTileService (NewTileServiceRequest) returns (NewTileServiceResponse);
   rpc GetQsTile (GetQsTileRequest) returns (GetQsTileResponse);
@@ -264,6 +275,7 @@ service TileServiceService {
   rpc StartActivityAndCollapse1 (StartActivityAndCollapse1Request) returns (StartActivityAndCollapse1Response);
   rpc StartActivityAndCollapse1_1 (StartActivityAndCollapse1_1Request) returns (StartActivityAndCollapse1_1Response);
   rpc UnlockAndRun (UnlockAndRunRequest) returns (UnlockAndRunResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc RequestListeningState (RequestListeningStateRequest) returns (RequestListeningStateResponse);
 }
 
@@ -285,4 +297,5 @@ service TileService {
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc UpdateTile (UpdateTileRequest) returns (UpdateTileResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TileToStringRequest) returns (ToStringResponse);
 }

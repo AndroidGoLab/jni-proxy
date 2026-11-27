@@ -53,6 +53,13 @@ message StopScan1_1Request {
 message StopScan1_1Response {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -159,13 +166,6 @@ message IsLegacyResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -240,6 +240,7 @@ service BluetoothLeScannerService {
   rpc StartScan3_2 (StartScan3_2Request) returns (StartScan3_2Response);
   rpc StopScan1 (StopScan1Request) returns (StopScan1Response);
   rpc StopScan1_1 (StopScan1_1Request) returns (StopScan1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScanResultService {
@@ -269,4 +270,5 @@ service BluetoothLeAdvertiserService {
   rpc StartAdvertisingSet8_1 (StartAdvertisingSet8_1Request) returns (StartAdvertisingSet8_1Response);
   rpc StopAdvertising (StopAdvertisingRequest) returns (StopAdvertisingResponse);
   rpc StopAdvertisingSet (StopAdvertisingSetRequest) returns (StopAdvertisingSetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

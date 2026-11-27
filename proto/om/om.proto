@@ -126,6 +126,10 @@ message SetTargetOverlayableRequest {
 message SetTargetOverlayableResponse {
 }
 
+message FabricatedOverlayToStringRequest {
+  int64 handle = 1;
+}
+
 message EqualsRequest {
   int64 arg0 = 1;
 }
@@ -202,6 +206,7 @@ service FabricatedOverlayService {
   rpc SetResourceValue4_2 (SetResourceValue4_2Request) returns (SetResourceValue4_2Response);
   rpc SetResourceValue4_3 (SetResourceValue4_3Request) returns (SetResourceValue4_3Response);
   rpc SetTargetOverlayable (SetTargetOverlayableRequest) returns (SetTargetOverlayableResponse);
+  rpc ToString (FabricatedOverlayToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayIdentifierService {
@@ -215,6 +220,7 @@ service OverlayIdentifierService {
 service OverlayManagerService {
   rpc Commit (CommitRequest) returns (CommitResponse);
   rpc GetOverlayInfosForTarget (GetOverlayInfosForTargetRequest) returns (GetOverlayInfosForTargetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayInfoService {

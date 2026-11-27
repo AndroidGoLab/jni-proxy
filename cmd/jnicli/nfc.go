@@ -12,6 +12,46 @@ var nfcCmd = &cobra.Command{
 	Short: "nfc service operations",
 }
 
+var nfcTagLostExceptionCmd = &cobra.Command{
+	Use:   "tag-lost-exception",
+	Short: "TagLostExceptionService operations",
+}
+
+var nfcTagLostExceptionNewTagLostExceptionCmd = &cobra.Command{
+	Use:   "new-tag-lost-exception",
+	Short: "NewTagLostException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTagLostExceptionServiceClient(grpcConn)
+		req := &pb.NewTagLostExceptionRequest{}
+		resp, err := client.NewTagLostException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcTagLostExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTagLostExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcNdefRecordCmd = &cobra.Command{
 	Use:   "ndef-record",
 	Short: "NdefRecordService operations",
@@ -865,6 +905,27 @@ var nfcNdefMessageWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var nfcEventCmd = &cobra.Command{
+	Use:   "event",
+	Short: "EventService operations",
+}
+
+var nfcEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventServiceClient(grpcConn)
+		req := &pb.EventToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -879,6 +940,22 @@ var nfcManagerGetDefaultAdapterCmd = &cobra.Command{
 		client := pb.NewManagerServiceClient(grpcConn)
 		req := &pb.GetDefaultAdapterRequest{}
 		resp, err := client.GetDefaultAdapter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1086,6 +1163,22 @@ var nfcNdefWriteNdefMessageCmd = &cobra.Command{
 	},
 }
 
+var nfcNdefToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNdefServiceClient(grpcConn)
+		req := &pb.NdefToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcNdefGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -1251,6 +1344,25 @@ var nfcAntennaInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcAntennaInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAntennaInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1438,6 +1550,22 @@ var nfcIsoDepTransceiveCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Transceive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcIsoDepToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIsoDepServiceClient(grpcConn)
+		req := &pb.IsoDepToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1818,6 +1946,22 @@ var nfcAdapterSetObserveModeEnabledCmd = &cobra.Command{
 	},
 }
 
+var nfcAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterServiceClient(grpcConn)
+		req := &pb.AdapterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcAdapterGetDefaultAdapterCmd = &cobra.Command{
 	Use:   "get-default-adapter",
 	Short: "GetDefaultAdapter RPC",
@@ -1861,6 +2005,22 @@ var nfcAdapterCreateBeamUrisCallbackCreateBeamUrisCmd = &cobra.Command{
 	},
 }
 
+var nfcAdapterCreateBeamUrisCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterCreateBeamUrisCallbackServiceClient(grpcConn)
+		req := &pb.AdapterCreateBeamUrisCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcAdapterCreateNdefMessageCallbackCmd = &cobra.Command{
 	Use:   "adapter-create-ndef-message-callback",
 	Short: "AdapterCreateNdefMessageCallbackService operations",
@@ -1878,6 +2038,22 @@ var nfcAdapterCreateNdefMessageCallbackCreateNdefMessageCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.CreateNdefMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcAdapterCreateNdefMessageCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterCreateNdefMessageCallbackServiceClient(grpcConn)
+		req := &pb.AdapterCreateNdefMessageCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1909,6 +2085,22 @@ var nfcAdapterOnNdefPushCompleteCallbackOnNdefPushCompleteCmd = &cobra.Command{
 	},
 }
 
+var nfcAdapterOnNdefPushCompleteCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterOnNdefPushCompleteCallbackServiceClient(grpcConn)
+		req := &pb.AdapterOnNdefPushCompleteCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nfcAdapterOnTagRemovedListenerCmd = &cobra.Command{
 	Use:   "adapter-on-tag-removed-listener",
 	Short: "AdapterOnTagRemovedListenerService operations",
@@ -1923,6 +2115,22 @@ var nfcAdapterOnTagRemovedListenerOnTagRemovedCmd = &cobra.Command{
 		client := pb.NewAdapterOnTagRemovedListenerServiceClient(grpcConn)
 		req := &pb.OnTagRemovedRequest{}
 		resp, err := client.OnTagRemoved(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcAdapterOnTagRemovedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterOnTagRemovedListenerServiceClient(grpcConn)
+		req := &pb.AdapterOnTagRemovedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1954,7 +2162,67 @@ var nfcAdapterReaderCallbackOnTagDiscoveredCmd = &cobra.Command{
 	},
 }
 
+var nfcAdapterReaderCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterReaderCallbackServiceClient(grpcConn)
+		req := &pb.AdapterReaderCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcFormatExceptionCmd = &cobra.Command{
+	Use:   "format-exception",
+	Short: "FormatExceptionService operations",
+}
+
+var nfcFormatExceptionNewFormatExceptionCmd = &cobra.Command{
+	Use:   "new-format-exception",
+	Short: "NewFormatException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatExceptionServiceClient(grpcConn)
+		req := &pb.NewFormatExceptionRequest{}
+		resp, err := client.NewFormatException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nfcFormatExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	nfcTagLostExceptionCmd.AddCommand(nfcTagLostExceptionNewTagLostExceptionCmd)
+	nfcTagLostExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	nfcTagLostExceptionCmd.AddCommand(nfcTagLostExceptionToStringCmd)
+	nfcCmd.AddCommand(nfcTagLostExceptionCmd)
 	nfcNdefRecordNewNdefRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcNdefRecordCmd.AddCommand(nfcNdefRecordNewNdefRecordCmd)
 	nfcNdefRecordDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -2059,7 +2327,10 @@ func init() {
 	nfcNdefMessageWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nfcNdefMessageCmd.AddCommand(nfcNdefMessageWriteToParcelCmd)
 	nfcCmd.AddCommand(nfcNdefMessageCmd)
+	nfcEventCmd.AddCommand(nfcEventToStringCmd)
+	nfcCmd.AddCommand(nfcEventCmd)
 	nfcManagerCmd.AddCommand(nfcManagerGetDefaultAdapterCmd)
+	nfcManagerCmd.AddCommand(nfcManagerToStringCmd)
 	nfcCmd.AddCommand(nfcManagerCmd)
 	nfcNdefCmd.AddCommand(nfcNdefCanMakeReadOnlyCmd)
 	nfcNdefCmd.AddCommand(nfcNdefCloseCmd)
@@ -2074,6 +2345,7 @@ func init() {
 	nfcNdefCmd.AddCommand(nfcNdefMakeReadOnlyCmd)
 	nfcNdefWriteNdefMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcNdefCmd.AddCommand(nfcNdefWriteNdefMessageCmd)
+	nfcNdefCmd.AddCommand(nfcNdefToStringCmd)
 	nfcNdefGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcNdefCmd.AddCommand(nfcNdefGetCmd)
 	nfcCmd.AddCommand(nfcNdefCmd)
@@ -2096,6 +2368,8 @@ func init() {
 	nfcAntennaInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAntennaInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nfcAntennaInfoCmd.AddCommand(nfcAntennaInfoWriteToParcelCmd)
+	nfcAntennaInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	nfcAntennaInfoCmd.AddCommand(nfcAntennaInfoToStringCmd)
 	nfcCmd.AddCommand(nfcAntennaInfoCmd)
 	nfcIsoDepCmd.AddCommand(nfcIsoDepCloseCmd)
 	nfcIsoDepCmd.AddCommand(nfcIsoDepConnectCmd)
@@ -2110,6 +2384,7 @@ func init() {
 	nfcIsoDepCmd.AddCommand(nfcIsoDepSetTimeoutCmd)
 	nfcIsoDepTransceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcIsoDepCmd.AddCommand(nfcIsoDepTransceiveCmd)
+	nfcIsoDepCmd.AddCommand(nfcIsoDepToStringCmd)
 	nfcIsoDepGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcIsoDepCmd.AddCommand(nfcIsoDepGetCmd)
 	nfcCmd.AddCommand(nfcIsoDepCmd)
@@ -2147,22 +2422,32 @@ func init() {
 	nfcAdapterCmd.AddCommand(nfcAdapterSetDiscoveryTechnologyCmd)
 	nfcAdapterSetObserveModeEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	nfcAdapterCmd.AddCommand(nfcAdapterSetObserveModeEnabledCmd)
+	nfcAdapterCmd.AddCommand(nfcAdapterToStringCmd)
 	nfcAdapterGetDefaultAdapterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAdapterCmd.AddCommand(nfcAdapterGetDefaultAdapterCmd)
 	nfcCmd.AddCommand(nfcAdapterCmd)
 	nfcAdapterCreateBeamUrisCallbackCreateBeamUrisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAdapterCreateBeamUrisCallbackCmd.AddCommand(nfcAdapterCreateBeamUrisCallbackCreateBeamUrisCmd)
+	nfcAdapterCreateBeamUrisCallbackCmd.AddCommand(nfcAdapterCreateBeamUrisCallbackToStringCmd)
 	nfcCmd.AddCommand(nfcAdapterCreateBeamUrisCallbackCmd)
 	nfcAdapterCreateNdefMessageCallbackCreateNdefMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAdapterCreateNdefMessageCallbackCmd.AddCommand(nfcAdapterCreateNdefMessageCallbackCreateNdefMessageCmd)
+	nfcAdapterCreateNdefMessageCallbackCmd.AddCommand(nfcAdapterCreateNdefMessageCallbackToStringCmd)
 	nfcCmd.AddCommand(nfcAdapterCreateNdefMessageCallbackCmd)
 	nfcAdapterOnNdefPushCompleteCallbackOnNdefPushCompleteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAdapterOnNdefPushCompleteCallbackCmd.AddCommand(nfcAdapterOnNdefPushCompleteCallbackOnNdefPushCompleteCmd)
+	nfcAdapterOnNdefPushCompleteCallbackCmd.AddCommand(nfcAdapterOnNdefPushCompleteCallbackToStringCmd)
 	nfcCmd.AddCommand(nfcAdapterOnNdefPushCompleteCallbackCmd)
 	nfcAdapterOnTagRemovedListenerCmd.AddCommand(nfcAdapterOnTagRemovedListenerOnTagRemovedCmd)
+	nfcAdapterOnTagRemovedListenerCmd.AddCommand(nfcAdapterOnTagRemovedListenerToStringCmd)
 	nfcCmd.AddCommand(nfcAdapterOnTagRemovedListenerCmd)
 	nfcAdapterReaderCallbackOnTagDiscoveredCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nfcAdapterReaderCallbackCmd.AddCommand(nfcAdapterReaderCallbackOnTagDiscoveredCmd)
+	nfcAdapterReaderCallbackCmd.AddCommand(nfcAdapterReaderCallbackToStringCmd)
 	nfcCmd.AddCommand(nfcAdapterReaderCallbackCmd)
+	nfcFormatExceptionCmd.AddCommand(nfcFormatExceptionNewFormatExceptionCmd)
+	nfcFormatExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	nfcFormatExceptionCmd.AddCommand(nfcFormatExceptionToStringCmd)
+	nfcCmd.AddCommand(nfcFormatExceptionCmd)
 	rootCmd.AddCommand(nfcCmd)
 }

@@ -489,6 +489,25 @@ var gsmSmsMessageIsStatusReportMessageCmd = &cobra.Command{
 	},
 }
 
+var gsmSmsMessageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsMessageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gsmSmsMessageCalculateLength2Cmd = &cobra.Command{
 	Use:   "calculate-length2",
 	Short: "CalculateLength2 RPC",
@@ -653,6 +672,22 @@ var gsmSmsMessageMessageClassCmd = &cobra.Command{
 	Short: "SmsMessageMessageClassService operations",
 }
 
+var gsmSmsMessageMessageClassToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsMessageMessageClassServiceClient(grpcConn)
+		req := &pb.SmsMessageMessageClassToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gsmSmsMessageMessageClassValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -700,7 +735,7 @@ var gsmSmsMessageSubmitPduToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSmsMessageSubmitPduServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SmsMessageSubmitPduToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -791,6 +826,22 @@ var gsmSmsManagerSendTextMessageCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.SendTextMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gsmSmsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsManagerServiceClient(grpcConn)
+		req := &pb.SmsManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1006,7 +1057,7 @@ var gsmCellLocationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCellLocationServiceClient(grpcConn)
-		req := &pb.CellLocationToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -1068,6 +1119,8 @@ func init() {
 	gsmSmsMessageCmd.AddCommand(gsmSmsMessageIsReplyPathPresentCmd)
 	gsmSmsMessageIsStatusReportMessageCmd.Flags().Int64("handle", 0, "handle (int64)")
 	gsmSmsMessageCmd.AddCommand(gsmSmsMessageIsStatusReportMessageCmd)
+	gsmSmsMessageToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gsmSmsMessageCmd.AddCommand(gsmSmsMessageToStringCmd)
 	gsmSmsMessageCalculateLength2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	gsmSmsMessageCalculateLength2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	gsmSmsMessageCalculateLength2Cmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -1096,6 +1149,7 @@ func init() {
 	gsmSmsMessageGetTPLayerLengthForPDUCmd.Flags().String("arg0", "", "arg0 (string)")
 	gsmSmsMessageCmd.AddCommand(gsmSmsMessageGetTPLayerLengthForPDUCmd)
 	gsmCmd.AddCommand(gsmSmsMessageCmd)
+	gsmSmsMessageMessageClassCmd.AddCommand(gsmSmsMessageMessageClassToStringCmd)
 	gsmSmsMessageMessageClassCmd.AddCommand(gsmSmsMessageMessageClassValuesCmd)
 	gsmSmsMessageMessageClassValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	gsmSmsMessageMessageClassCmd.AddCommand(gsmSmsMessageMessageClassValueOfCmd)
@@ -1117,6 +1171,7 @@ func init() {
 	gsmSmsManagerSendTextMessageCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	gsmSmsManagerSendTextMessageCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	gsmSmsManagerCmd.AddCommand(gsmSmsManagerSendTextMessageCmd)
+	gsmSmsManagerCmd.AddCommand(gsmSmsManagerToStringCmd)
 	gsmSmsManagerCmd.AddCommand(gsmSmsManagerGetDefaultCmd)
 	gsmCmd.AddCommand(gsmSmsManagerCmd)
 	gsmCellLocationCmd.AddCommand(gsmCellLocationNewCellLocationCmd)

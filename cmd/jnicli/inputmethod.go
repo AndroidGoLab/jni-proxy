@@ -642,6 +642,22 @@ var inputmethodInputConnectionSetSelectionCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodTextAttributeCmd = &cobra.Command{
 	Use:   "text-attribute",
 	Short: "TextAttributeService operations",
@@ -717,6 +733,22 @@ var inputmethodTextAttributeWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodTextAttributeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextAttributeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodTextAttributeBuilderCmd = &cobra.Command{
 	Use:   "text-attribute-builder",
 	Short: "TextAttributeBuilderService operations",
@@ -750,6 +782,22 @@ var inputmethodTextAttributeBuilderSetExtrasCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetExtras(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodTextAttributeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextAttributeBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -916,6 +964,25 @@ var inputmethodInputContentInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodInputContentInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputContentInfoServiceClient(grpcConn)
+		req := &pb.InputContentInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1108,6 +1175,22 @@ var inputmethodEditorBoundsInfoBuilderSetHandwritingBoundsCmd = &cobra.Command{
 	},
 }
 
+var inputmethodEditorBoundsInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditorBoundsInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInsertGestureCmd = &cobra.Command{
 	Use:   "insert-gesture",
 	Short: "InsertGestureService operations",
@@ -1218,6 +1301,22 @@ var inputmethodInsertGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInsertGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsertGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInsertGestureBuilderCmd = &cobra.Command{
 	Use:   "insert-gesture-builder",
 	Short: "InsertGestureBuilderService operations",
@@ -1296,6 +1395,22 @@ var inputmethodInsertGestureBuilderSetTextToInsertCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInsertGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsertGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodExtractedTextCmd = &cobra.Command{
 	Use:   "extracted-text",
 	Short: "ExtractedTextService operations",
@@ -1354,6 +1469,25 @@ var inputmethodExtractedTextWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodExtractedTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractedTextServiceClient(grpcConn)
+		req := &pb.ExtractedTextToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1573,6 +1707,25 @@ var inputmethodTextBoundsInfoResultGetTextBoundsInfoCmd = &cobra.Command{
 	},
 }
 
+var inputmethodTextBoundsInfoResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextBoundsInfoResultServiceClient(grpcConn)
+		req := &pb.TextBoundsInfoResultToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodDeleteGestureCmd = &cobra.Command{
 	Use:   "delete-gesture",
 	Short: "DeleteGestureService operations",
@@ -1683,6 +1836,22 @@ var inputmethodDeleteGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodDeleteGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeleteGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodDeleteGestureBuilderCmd = &cobra.Command{
 	Use:   "delete-gesture-builder",
 	Short: "DeleteGestureBuilderService operations",
@@ -1754,6 +1923,22 @@ var inputmethodDeleteGestureBuilderSetGranularityCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetGranularity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodDeleteGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeleteGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2646,6 +2831,22 @@ var inputmethodTextAppearanceInfoBuilderSetTextStyleCmd = &cobra.Command{
 	},
 }
 
+var inputmethodTextAppearanceInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextAppearanceInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInputMethodSessionCmd = &cobra.Command{
 	Use:   "input-method-session",
 	Short: "InputMethodSessionService operations",
@@ -2918,6 +3119,22 @@ var inputmethodInputMethodSessionViewClickedCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputMethodSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInputMethodSessionEventCallbackCmd = &cobra.Command{
 	Use:   "input-method-session-event-callback",
 	Short: "InputMethodSessionEventCallbackService operations",
@@ -2938,6 +3155,22 @@ var inputmethodInputMethodSessionEventCallbackFinishedEventCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.FinishedEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodInputMethodSessionEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodSessionEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3194,6 +3427,22 @@ var inputmethodTextBoundsInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodTextBoundsInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextBoundsInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodTextBoundsInfoBuilderCmd = &cobra.Command{
 	Use:   "text-bounds-info-builder",
 	Short: "TextBoundsInfoBuilderService operations",
@@ -3379,6 +3628,22 @@ var inputmethodTextBoundsInfoBuilderSetWordSegmentFinderCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetWordSegmentFinder(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodTextBoundsInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextBoundsInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3670,6 +3935,22 @@ var inputmethodSelectGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodSelectGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodSelectGestureBuilderCmd = &cobra.Command{
 	Use:   "select-gesture-builder",
 	Short: "SelectGestureBuilderService operations",
@@ -3741,6 +4022,22 @@ var inputmethodSelectGestureBuilderSetSelectionAreaCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSelectionArea(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodSelectGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3968,6 +4265,22 @@ var inputmethodRemoveSpaceGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodRemoveSpaceGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveSpaceGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodRemoveSpaceGestureBuilderCmd = &cobra.Command{
 	Use:   "remove-space-gesture-builder",
 	Short: "RemoveSpaceGestureBuilderService operations",
@@ -4030,6 +4343,22 @@ var inputmethodRemoveSpaceGestureBuilderSetPointsCmd = &cobra.Command{
 	},
 }
 
+var inputmethodRemoveSpaceGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveSpaceGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodConnectionlessHandwritingCallbackCmd = &cobra.Command{
 	Use:   "connectionless-handwriting-callback",
 	Short: "ConnectionlessHandwritingCallbackService operations",
@@ -4066,6 +4395,22 @@ var inputmethodConnectionlessHandwritingCallbackOnResultCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodConnectionlessHandwritingCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionlessHandwritingCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4131,6 +4476,25 @@ var inputmethodExtractedTextRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodExtractedTextRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractedTextRequestServiceClient(grpcConn)
+		req := &pb.ExtractedTextRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4723,6 +5087,25 @@ var inputmethodEditorInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodEditorInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditorInfoServiceClient(grpcConn)
+		req := &pb.EditorInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5828,6 +6211,43 @@ var inputmethodInputMethodManagerViewClickedCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputMethodManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodPreviewableHandwritingGestureCmd = &cobra.Command{
+	Use:   "previewable-handwriting-gesture",
+	Short: "PreviewableHandwritingGestureService operations",
+}
+
+var inputmethodPreviewableHandwritingGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPreviewableHandwritingGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodSelectRangeGestureCmd = &cobra.Command{
 	Use:   "select-range-gesture",
 	Short: "SelectRangeGestureService operations",
@@ -5954,6 +6374,22 @@ var inputmethodSelectRangeGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodSelectRangeGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectRangeGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodSelectRangeGestureBuilderCmd = &cobra.Command{
 	Use:   "select-range-gesture-builder",
 	Short: "SelectRangeGestureBuilderService operations",
@@ -6044,6 +6480,22 @@ var inputmethodSelectRangeGestureBuilderSetSelectionStartAreaCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.SetSelectionStartArea(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodSelectRangeGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectRangeGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6197,6 +6649,25 @@ var inputmethodSurroundingTextWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodSurroundingTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurroundingTextServiceClient(grpcConn)
+		req := &pb.SurroundingTextToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6866,6 +7337,25 @@ var inputmethodInputMethodSubtypeWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputMethodSubtypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodSubtypeServiceClient(grpcConn)
+		req := &pb.InputMethodSubtypeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd = &cobra.Command{
 	Use:   "input-method-subtype-input-method-subtype-builder",
 	Short: "InputMethodSubtypeInputMethodSubtypeBuilderService operations",
@@ -7149,6 +7639,22 @@ var inputmethodInputMethodSubtypeInputMethodSubtypeBuilderSetSubtypeNameResIdCmd
 			req.Arg0 = v
 		}
 		resp, err := client.SetSubtypeNameResId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodInputMethodSubtypeInputMethodSubtypeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodSubtypeInputMethodSubtypeBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8383,6 +8889,25 @@ var inputmethodBaseInputConnectionTakeSnapshotCmd = &cobra.Command{
 	},
 }
 
+var inputmethodBaseInputConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseInputConnectionServiceClient(grpcConn)
+		req := &pb.BaseInputConnectionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodBaseInputConnectionGetComposingSpanEndCmd = &cobra.Command{
 	Use:   "get-composing-span-end",
 	Short: "GetComposingSpanEnd RPC",
@@ -8777,6 +9302,22 @@ var inputmethodInlineSuggestionsRequestBuilderSetSupportedLocalesCmd = &cobra.Co
 	},
 }
 
+var inputmethodInlineSuggestionsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInlineSuggestionsRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodDeleteRangeGestureCmd = &cobra.Command{
 	Use:   "delete-range-gesture",
 	Short: "DeleteRangeGestureService operations",
@@ -8903,6 +9444,22 @@ var inputmethodDeleteRangeGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodDeleteRangeGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeleteRangeGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodDeleteRangeGestureBuilderCmd = &cobra.Command{
 	Use:   "delete-range-gesture-builder",
 	Short: "DeleteRangeGestureBuilderService operations",
@@ -8993,6 +9550,22 @@ var inputmethodDeleteRangeGestureBuilderSetGranularityCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetGranularity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodDeleteRangeGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeleteRangeGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9147,6 +9720,25 @@ var inputmethodTextSnapshotGetSurroundingTextCmd = &cobra.Command{
 	},
 }
 
+var inputmethodTextSnapshotToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextSnapshotServiceClient(grpcConn)
+		req := &pb.TextSnapshotToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInsertModeGestureCmd = &cobra.Command{
 	Use:   "insert-mode-gesture",
 	Short: "InsertModeGestureService operations",
@@ -9257,6 +9849,22 @@ var inputmethodInsertModeGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInsertModeGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsertModeGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInsertModeGestureBuilderCmd = &cobra.Command{
 	Use:   "insert-mode-gesture-builder",
 	Short: "InsertModeGestureBuilderService operations",
@@ -9335,6 +9943,22 @@ var inputmethodInsertModeGestureBuilderSetInsertionPointCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInsertModeGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsertModeGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodHandwritingGestureCmd = &cobra.Command{
 	Use:   "handwriting-gesture",
 	Short: "HandwritingGestureService operations",
@@ -9349,6 +9973,22 @@ var inputmethodHandwritingGestureGetFallbackTextCmd = &cobra.Command{
 		client := pb.NewHandwritingGestureServiceClient(grpcConn)
 		req := &pb.GetFallbackTextRequest{}
 		resp, err := client.GetFallbackText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodHandwritingGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHandwritingGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10282,6 +10922,25 @@ var inputmethodInputConnectionWrapperTakeSnapshotCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputConnectionWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputConnectionWrapperServiceClient(grpcConn)
+		req := &pb.InputConnectionWrapperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInputMethodCmd = &cobra.Command{
 	Use:   "input-method",
 	Short: "InputMethodService operations",
@@ -10508,6 +11167,22 @@ var inputmethodInputMethodUnbindInputCmd = &cobra.Command{
 	},
 }
 
+var inputmethodInputMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodInputMethodSessionCallbackCmd = &cobra.Command{
 	Use:   "input-method-session-callback",
 	Short: "InputMethodSessionCallbackService operations",
@@ -10525,6 +11200,22 @@ var inputmethodInputMethodSessionCallbackSessionCreatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SessionCreated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodInputMethodSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputMethodSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11198,6 +11889,22 @@ var inputmethodCursorAnchorInfoBuilderSetTextAppearanceInfoCmd = &cobra.Command{
 	},
 }
 
+var inputmethodCursorAnchorInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorAnchorInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodJoinOrSplitGestureCmd = &cobra.Command{
 	Use:   "join-or-split-gesture",
 	Short: "JoinOrSplitGestureService operations",
@@ -11292,6 +11999,22 @@ var inputmethodJoinOrSplitGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var inputmethodJoinOrSplitGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinOrSplitGestureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputmethodJoinOrSplitGestureBuilderCmd = &cobra.Command{
 	Use:   "join-or-split-gesture-builder",
 	Short: "JoinOrSplitGestureBuilderService operations",
@@ -11344,6 +12067,22 @@ var inputmethodJoinOrSplitGestureBuilderSetJoinOrSplitPointCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetJoinOrSplitPoint(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputmethodJoinOrSplitGestureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinOrSplitGestureBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11421,6 +12160,7 @@ func init() {
 	inputmethodInputConnectionSetSelectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodInputConnectionSetSelectionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodInputConnectionCmd.AddCommand(inputmethodInputConnectionSetSelectionCmd)
+	inputmethodInputConnectionCmd.AddCommand(inputmethodInputConnectionToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputConnectionCmd)
 	inputmethodTextAttributeCmd.AddCommand(inputmethodTextAttributeDescribeContentsCmd)
 	inputmethodTextAttributeCmd.AddCommand(inputmethodTextAttributeGetExtrasCmd)
@@ -11428,10 +12168,12 @@ func init() {
 	inputmethodTextAttributeWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodTextAttributeWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodTextAttributeCmd.AddCommand(inputmethodTextAttributeWriteToParcelCmd)
+	inputmethodTextAttributeCmd.AddCommand(inputmethodTextAttributeToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextAttributeCmd)
 	inputmethodTextAttributeBuilderCmd.AddCommand(inputmethodTextAttributeBuilderBuildCmd)
 	inputmethodTextAttributeBuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodTextAttributeBuilderCmd.AddCommand(inputmethodTextAttributeBuilderSetExtrasCmd)
+	inputmethodTextAttributeBuilderCmd.AddCommand(inputmethodTextAttributeBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextAttributeBuilderCmd)
 	inputmethodInputContentInfoNewInputContentInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputContentInfoNewInputContentInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -11452,6 +12194,8 @@ func init() {
 	inputmethodInputContentInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputContentInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodInputContentInfoCmd.AddCommand(inputmethodInputContentInfoWriteToParcelCmd)
+	inputmethodInputContentInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodInputContentInfoCmd.AddCommand(inputmethodInputContentInfoToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputContentInfoCmd)
 	inputmethodEditorBoundsInfoCmd.AddCommand(inputmethodEditorBoundsInfoDescribeContentsCmd)
 	inputmethodEditorBoundsInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11469,6 +12213,7 @@ func init() {
 	inputmethodEditorBoundsInfoBuilderCmd.AddCommand(inputmethodEditorBoundsInfoBuilderSetEditorBoundsCmd)
 	inputmethodEditorBoundsInfoBuilderSetHandwritingBoundsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodEditorBoundsInfoBuilderCmd.AddCommand(inputmethodEditorBoundsInfoBuilderSetHandwritingBoundsCmd)
+	inputmethodEditorBoundsInfoBuilderCmd.AddCommand(inputmethodEditorBoundsInfoBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodEditorBoundsInfoBuilderCmd)
 	inputmethodInsertGestureCmd.AddCommand(inputmethodInsertGestureDescribeContentsCmd)
 	inputmethodInsertGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11479,6 +12224,7 @@ func init() {
 	inputmethodInsertGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInsertGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodInsertGestureCmd.AddCommand(inputmethodInsertGestureWriteToParcelCmd)
+	inputmethodInsertGestureCmd.AddCommand(inputmethodInsertGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInsertGestureCmd)
 	inputmethodInsertGestureBuilderCmd.AddCommand(inputmethodInsertGestureBuilderBuildCmd)
 	inputmethodInsertGestureBuilderSetFallbackTextCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -11487,6 +12233,7 @@ func init() {
 	inputmethodInsertGestureBuilderCmd.AddCommand(inputmethodInsertGestureBuilderSetInsertionPointCmd)
 	inputmethodInsertGestureBuilderSetTextToInsertCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodInsertGestureBuilderCmd.AddCommand(inputmethodInsertGestureBuilderSetTextToInsertCmd)
+	inputmethodInsertGestureBuilderCmd.AddCommand(inputmethodInsertGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInsertGestureBuilderCmd)
 	inputmethodExtractedTextCmd.AddCommand(inputmethodExtractedTextNewExtractedTextCmd)
 	inputmethodExtractedTextDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11495,6 +12242,8 @@ func init() {
 	inputmethodExtractedTextWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodExtractedTextWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodExtractedTextCmd.AddCommand(inputmethodExtractedTextWriteToParcelCmd)
+	inputmethodExtractedTextToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodExtractedTextCmd.AddCommand(inputmethodExtractedTextToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodExtractedTextCmd)
 	inputmethodCorrectionInfoNewCorrectionInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodCorrectionInfoNewCorrectionInfoCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -11521,6 +12270,8 @@ func init() {
 	inputmethodTextBoundsInfoResultCmd.AddCommand(inputmethodTextBoundsInfoResultGetResultCodeCmd)
 	inputmethodTextBoundsInfoResultGetTextBoundsInfoCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodTextBoundsInfoResultCmd.AddCommand(inputmethodTextBoundsInfoResultGetTextBoundsInfoCmd)
+	inputmethodTextBoundsInfoResultToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodTextBoundsInfoResultCmd.AddCommand(inputmethodTextBoundsInfoResultToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextBoundsInfoResultCmd)
 	inputmethodDeleteGestureCmd.AddCommand(inputmethodDeleteGestureDescribeContentsCmd)
 	inputmethodDeleteGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11531,6 +12282,7 @@ func init() {
 	inputmethodDeleteGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodDeleteGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodDeleteGestureCmd.AddCommand(inputmethodDeleteGestureWriteToParcelCmd)
+	inputmethodDeleteGestureCmd.AddCommand(inputmethodDeleteGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodDeleteGestureCmd)
 	inputmethodDeleteGestureBuilderCmd.AddCommand(inputmethodDeleteGestureBuilderBuildCmd)
 	inputmethodDeleteGestureBuilderSetDeletionAreaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11539,6 +12291,7 @@ func init() {
 	inputmethodDeleteGestureBuilderCmd.AddCommand(inputmethodDeleteGestureBuilderSetFallbackTextCmd)
 	inputmethodDeleteGestureBuilderSetGranularityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodDeleteGestureBuilderCmd.AddCommand(inputmethodDeleteGestureBuilderSetGranularityCmd)
+	inputmethodDeleteGestureBuilderCmd.AddCommand(inputmethodDeleteGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodDeleteGestureBuilderCmd)
 	inputmethodTextAppearanceInfoCmd.AddCommand(inputmethodTextAppearanceInfoDescribeContentsCmd)
 	inputmethodTextAppearanceInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11616,6 +12369,7 @@ func init() {
 	inputmethodTextAppearanceInfoBuilderCmd.AddCommand(inputmethodTextAppearanceInfoBuilderSetTextSizeCmd)
 	inputmethodTextAppearanceInfoBuilderSetTextStyleCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodTextAppearanceInfoBuilderCmd.AddCommand(inputmethodTextAppearanceInfoBuilderSetTextStyleCmd)
+	inputmethodTextAppearanceInfoBuilderCmd.AddCommand(inputmethodTextAppearanceInfoBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextAppearanceInfoBuilderCmd)
 	inputmethodInputMethodSessionAppPrivateCommandCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodInputMethodSessionAppPrivateCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -11654,10 +12408,12 @@ func init() {
 	inputmethodInputMethodSessionCmd.AddCommand(inputmethodInputMethodSessionUpdateSelectionCmd)
 	inputmethodInputMethodSessionViewClickedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	inputmethodInputMethodSessionCmd.AddCommand(inputmethodInputMethodSessionViewClickedCmd)
+	inputmethodInputMethodSessionCmd.AddCommand(inputmethodInputMethodSessionToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodSessionCmd)
 	inputmethodInputMethodSessionEventCallbackFinishedEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodInputMethodSessionEventCallbackFinishedEventCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	inputmethodInputMethodSessionEventCallbackCmd.AddCommand(inputmethodInputMethodSessionEventCallbackFinishedEventCmd)
+	inputmethodInputMethodSessionEventCallbackCmd.AddCommand(inputmethodInputMethodSessionEventCallbackToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodSessionEventCallbackCmd)
 	inputmethodTextBoundsInfoCmd.AddCommand(inputmethodTextBoundsInfoDescribeContentsCmd)
 	inputmethodTextBoundsInfoGetCharacterBidiLevelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -11684,6 +12440,7 @@ func init() {
 	inputmethodTextBoundsInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodTextBoundsInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodTextBoundsInfoCmd.AddCommand(inputmethodTextBoundsInfoWriteToParcelCmd)
+	inputmethodTextBoundsInfoCmd.AddCommand(inputmethodTextBoundsInfoToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextBoundsInfoCmd)
 	inputmethodTextBoundsInfoBuilderCmd.AddCommand(inputmethodTextBoundsInfoBuilderBuildCmd)
 	inputmethodTextBoundsInfoBuilderCmd.AddCommand(inputmethodTextBoundsInfoBuilderClearCmd)
@@ -11704,6 +12461,7 @@ func init() {
 	inputmethodTextBoundsInfoBuilderCmd.AddCommand(inputmethodTextBoundsInfoBuilderSetStartAndEndCmd)
 	inputmethodTextBoundsInfoBuilderSetWordSegmentFinderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodTextBoundsInfoBuilderCmd.AddCommand(inputmethodTextBoundsInfoBuilderSetWordSegmentFinderCmd)
+	inputmethodTextBoundsInfoBuilderCmd.AddCommand(inputmethodTextBoundsInfoBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextBoundsInfoBuilderCmd)
 	inputmethodInlineSuggestionInfoCmd.AddCommand(inputmethodInlineSuggestionInfoDescribeContentsCmd)
 	inputmethodInlineSuggestionInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11728,6 +12486,7 @@ func init() {
 	inputmethodSelectGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSelectGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodSelectGestureCmd.AddCommand(inputmethodSelectGestureWriteToParcelCmd)
+	inputmethodSelectGestureCmd.AddCommand(inputmethodSelectGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodSelectGestureCmd)
 	inputmethodSelectGestureBuilderCmd.AddCommand(inputmethodSelectGestureBuilderBuildCmd)
 	inputmethodSelectGestureBuilderSetFallbackTextCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -11736,6 +12495,7 @@ func init() {
 	inputmethodSelectGestureBuilderCmd.AddCommand(inputmethodSelectGestureBuilderSetGranularityCmd)
 	inputmethodSelectGestureBuilderSetSelectionAreaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSelectGestureBuilderCmd.AddCommand(inputmethodSelectGestureBuilderSetSelectionAreaCmd)
+	inputmethodSelectGestureBuilderCmd.AddCommand(inputmethodSelectGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodSelectGestureBuilderCmd)
 	inputmethodInlineSuggestionsResponseCmd.AddCommand(inputmethodInlineSuggestionsResponseDescribeContentsCmd)
 	inputmethodInlineSuggestionsResponseEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11756,6 +12516,7 @@ func init() {
 	inputmethodRemoveSpaceGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodRemoveSpaceGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodRemoveSpaceGestureCmd.AddCommand(inputmethodRemoveSpaceGestureWriteToParcelCmd)
+	inputmethodRemoveSpaceGestureCmd.AddCommand(inputmethodRemoveSpaceGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodRemoveSpaceGestureCmd)
 	inputmethodRemoveSpaceGestureBuilderCmd.AddCommand(inputmethodRemoveSpaceGestureBuilderBuildCmd)
 	inputmethodRemoveSpaceGestureBuilderSetFallbackTextCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -11763,11 +12524,13 @@ func init() {
 	inputmethodRemoveSpaceGestureBuilderSetPointsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodRemoveSpaceGestureBuilderSetPointsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	inputmethodRemoveSpaceGestureBuilderCmd.AddCommand(inputmethodRemoveSpaceGestureBuilderSetPointsCmd)
+	inputmethodRemoveSpaceGestureBuilderCmd.AddCommand(inputmethodRemoveSpaceGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodRemoveSpaceGestureBuilderCmd)
 	inputmethodConnectionlessHandwritingCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodConnectionlessHandwritingCallbackCmd.AddCommand(inputmethodConnectionlessHandwritingCallbackOnErrorCmd)
 	inputmethodConnectionlessHandwritingCallbackOnResultCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodConnectionlessHandwritingCallbackCmd.AddCommand(inputmethodConnectionlessHandwritingCallbackOnResultCmd)
+	inputmethodConnectionlessHandwritingCallbackCmd.AddCommand(inputmethodConnectionlessHandwritingCallbackToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodConnectionlessHandwritingCallbackCmd)
 	inputmethodExtractedTextRequestCmd.AddCommand(inputmethodExtractedTextRequestNewExtractedTextRequestOpCmd)
 	inputmethodExtractedTextRequestDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11776,6 +12539,8 @@ func init() {
 	inputmethodExtractedTextRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodExtractedTextRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodExtractedTextRequestCmd.AddCommand(inputmethodExtractedTextRequestWriteToParcelCmd)
+	inputmethodExtractedTextRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodExtractedTextRequestCmd.AddCommand(inputmethodExtractedTextRequestToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodExtractedTextRequestCmd)
 	inputmethodCompletionInfoNewCompletionInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodCompletionInfoNewCompletionInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -11855,6 +12620,8 @@ func init() {
 	inputmethodEditorInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodEditorInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodEditorInfoCmd.AddCommand(inputmethodEditorInfoWriteToParcelCmd)
+	inputmethodEditorInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodEditorInfoCmd.AddCommand(inputmethodEditorInfoToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodEditorInfoCmd)
 	inputmethodInputMethodManagerAcceptStylusHandwritingDelegation1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodManagerCmd.AddCommand(inputmethodInputMethodManagerAcceptStylusHandwritingDelegation1Cmd)
@@ -11995,7 +12762,10 @@ func init() {
 	inputmethodInputMethodManagerCmd.AddCommand(inputmethodInputMethodManagerUpdateSelectionCmd)
 	inputmethodInputMethodManagerViewClickedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodManagerCmd.AddCommand(inputmethodInputMethodManagerViewClickedCmd)
+	inputmethodInputMethodManagerCmd.AddCommand(inputmethodInputMethodManagerToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodManagerCmd)
+	inputmethodPreviewableHandwritingGestureCmd.AddCommand(inputmethodPreviewableHandwritingGestureToStringCmd)
+	inputmethodCmd.AddCommand(inputmethodPreviewableHandwritingGestureCmd)
 	inputmethodSelectRangeGestureCmd.AddCommand(inputmethodSelectRangeGestureDescribeContentsCmd)
 	inputmethodSelectRangeGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSelectRangeGestureCmd.AddCommand(inputmethodSelectRangeGestureEqualsCmd)
@@ -12006,6 +12776,7 @@ func init() {
 	inputmethodSelectRangeGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSelectRangeGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodSelectRangeGestureCmd.AddCommand(inputmethodSelectRangeGestureWriteToParcelCmd)
+	inputmethodSelectRangeGestureCmd.AddCommand(inputmethodSelectRangeGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodSelectRangeGestureCmd)
 	inputmethodSelectRangeGestureBuilderCmd.AddCommand(inputmethodSelectRangeGestureBuilderBuildCmd)
 	inputmethodSelectRangeGestureBuilderSetFallbackTextCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -12016,6 +12787,7 @@ func init() {
 	inputmethodSelectRangeGestureBuilderCmd.AddCommand(inputmethodSelectRangeGestureBuilderSetSelectionEndAreaCmd)
 	inputmethodSelectRangeGestureBuilderSetSelectionStartAreaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSelectRangeGestureBuilderCmd.AddCommand(inputmethodSelectRangeGestureBuilderSetSelectionStartAreaCmd)
+	inputmethodSelectRangeGestureBuilderCmd.AddCommand(inputmethodSelectRangeGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodSelectRangeGestureBuilderCmd)
 	inputmethodSurroundingTextNewSurroundingTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodSurroundingTextNewSurroundingTextCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -12036,6 +12808,8 @@ func init() {
 	inputmethodSurroundingTextWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodSurroundingTextWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodSurroundingTextCmd.AddCommand(inputmethodSurroundingTextWriteToParcelCmd)
+	inputmethodSurroundingTextToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodSurroundingTextCmd.AddCommand(inputmethodSurroundingTextToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodSurroundingTextCmd)
 	inputmethodInputBindingNewInputBindingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputBindingNewInputBindingCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -12121,6 +12895,8 @@ func init() {
 	inputmethodInputMethodSubtypeWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodSubtypeWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodInputMethodSubtypeCmd.AddCommand(inputmethodInputMethodSubtypeWriteToParcelCmd)
+	inputmethodInputMethodSubtypeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodInputMethodSubtypeCmd.AddCommand(inputmethodInputMethodSubtypeToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodSubtypeCmd)
 	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd.AddCommand(inputmethodInputMethodSubtypeInputMethodSubtypeBuilderBuildCmd)
 	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderSetIsAsciiCapableCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -12152,6 +12928,7 @@ func init() {
 	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd.AddCommand(inputmethodInputMethodSubtypeInputMethodSubtypeBuilderSetSubtypeNameOverrideCmd)
 	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderSetSubtypeNameResIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd.AddCommand(inputmethodInputMethodSubtypeInputMethodSubtypeBuilderSetSubtypeNameResIdCmd)
+	inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd.AddCommand(inputmethodInputMethodSubtypeInputMethodSubtypeBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodSubtypeInputMethodSubtypeBuilderCmd)
 	inputmethodInputMethodInfoNewInputMethodInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodInfoNewInputMethodInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -12317,6 +13094,8 @@ func init() {
 	inputmethodBaseInputConnectionCmd.AddCommand(inputmethodBaseInputConnectionSetSelectionCmd)
 	inputmethodBaseInputConnectionTakeSnapshotCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodBaseInputConnectionCmd.AddCommand(inputmethodBaseInputConnectionTakeSnapshotCmd)
+	inputmethodBaseInputConnectionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodBaseInputConnectionCmd.AddCommand(inputmethodBaseInputConnectionToStringCmd)
 	inputmethodBaseInputConnectionGetComposingSpanEndCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodBaseInputConnectionGetComposingSpanEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodBaseInputConnectionCmd.AddCommand(inputmethodBaseInputConnectionGetComposingSpanEndCmd)
@@ -12356,6 +13135,7 @@ func init() {
 	inputmethodInlineSuggestionsRequestBuilderCmd.AddCommand(inputmethodInlineSuggestionsRequestBuilderSetMaxSuggestionCountCmd)
 	inputmethodInlineSuggestionsRequestBuilderSetSupportedLocalesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInlineSuggestionsRequestBuilderCmd.AddCommand(inputmethodInlineSuggestionsRequestBuilderSetSupportedLocalesCmd)
+	inputmethodInlineSuggestionsRequestBuilderCmd.AddCommand(inputmethodInlineSuggestionsRequestBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInlineSuggestionsRequestBuilderCmd)
 	inputmethodDeleteRangeGestureCmd.AddCommand(inputmethodDeleteRangeGestureDescribeContentsCmd)
 	inputmethodDeleteRangeGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12367,6 +13147,7 @@ func init() {
 	inputmethodDeleteRangeGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodDeleteRangeGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodDeleteRangeGestureCmd.AddCommand(inputmethodDeleteRangeGestureWriteToParcelCmd)
+	inputmethodDeleteRangeGestureCmd.AddCommand(inputmethodDeleteRangeGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodDeleteRangeGestureCmd)
 	inputmethodDeleteRangeGestureBuilderCmd.AddCommand(inputmethodDeleteRangeGestureBuilderBuildCmd)
 	inputmethodDeleteRangeGestureBuilderSetDeletionEndAreaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12377,6 +13158,7 @@ func init() {
 	inputmethodDeleteRangeGestureBuilderCmd.AddCommand(inputmethodDeleteRangeGestureBuilderSetFallbackTextCmd)
 	inputmethodDeleteRangeGestureBuilderSetGranularityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputmethodDeleteRangeGestureBuilderCmd.AddCommand(inputmethodDeleteRangeGestureBuilderSetGranularityCmd)
+	inputmethodDeleteRangeGestureBuilderCmd.AddCommand(inputmethodDeleteRangeGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodDeleteRangeGestureBuilderCmd)
 	inputmethodTextSnapshotNewTextSnapshotCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodTextSnapshotNewTextSnapshotCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -12395,6 +13177,8 @@ func init() {
 	inputmethodTextSnapshotCmd.AddCommand(inputmethodTextSnapshotGetSelectionStartCmd)
 	inputmethodTextSnapshotGetSurroundingTextCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodTextSnapshotCmd.AddCommand(inputmethodTextSnapshotGetSurroundingTextCmd)
+	inputmethodTextSnapshotToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodTextSnapshotCmd.AddCommand(inputmethodTextSnapshotToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodTextSnapshotCmd)
 	inputmethodInsertModeGestureCmd.AddCommand(inputmethodInsertModeGestureDescribeContentsCmd)
 	inputmethodInsertModeGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12405,6 +13189,7 @@ func init() {
 	inputmethodInsertModeGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInsertModeGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodInsertModeGestureCmd.AddCommand(inputmethodInsertModeGestureWriteToParcelCmd)
+	inputmethodInsertModeGestureCmd.AddCommand(inputmethodInsertModeGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInsertModeGestureCmd)
 	inputmethodInsertModeGestureBuilderCmd.AddCommand(inputmethodInsertModeGestureBuilderBuildCmd)
 	inputmethodInsertModeGestureBuilderSetCancellationSignalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12413,8 +13198,10 @@ func init() {
 	inputmethodInsertModeGestureBuilderCmd.AddCommand(inputmethodInsertModeGestureBuilderSetFallbackTextCmd)
 	inputmethodInsertModeGestureBuilderSetInsertionPointCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInsertModeGestureBuilderCmd.AddCommand(inputmethodInsertModeGestureBuilderSetInsertionPointCmd)
+	inputmethodInsertModeGestureBuilderCmd.AddCommand(inputmethodInsertModeGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInsertModeGestureBuilderCmd)
 	inputmethodHandwritingGestureCmd.AddCommand(inputmethodHandwritingGestureGetFallbackTextCmd)
+	inputmethodHandwritingGestureCmd.AddCommand(inputmethodHandwritingGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodHandwritingGestureCmd)
 	inputmethodInputConnectionWrapperNewInputConnectionWrapperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputConnectionWrapperNewInputConnectionWrapperCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -12554,6 +13341,8 @@ func init() {
 	inputmethodInputConnectionWrapperCmd.AddCommand(inputmethodInputConnectionWrapperSetTargetCmd)
 	inputmethodInputConnectionWrapperTakeSnapshotCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inputmethodInputConnectionWrapperCmd.AddCommand(inputmethodInputConnectionWrapperTakeSnapshotCmd)
+	inputmethodInputConnectionWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inputmethodInputConnectionWrapperCmd.AddCommand(inputmethodInputConnectionWrapperToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputConnectionWrapperCmd)
 	inputmethodInputMethodAttachTokenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodCmd.AddCommand(inputmethodInputMethodAttachTokenCmd)
@@ -12581,9 +13370,11 @@ func init() {
 	inputmethodInputMethodStartInputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	inputmethodInputMethodCmd.AddCommand(inputmethodInputMethodStartInputCmd)
 	inputmethodInputMethodCmd.AddCommand(inputmethodInputMethodUnbindInputCmd)
+	inputmethodInputMethodCmd.AddCommand(inputmethodInputMethodToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodCmd)
 	inputmethodInputMethodSessionCallbackSessionCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodInputMethodSessionCallbackCmd.AddCommand(inputmethodInputMethodSessionCallbackSessionCreatedCmd)
+	inputmethodInputMethodSessionCallbackCmd.AddCommand(inputmethodInputMethodSessionCallbackToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodInputMethodSessionCallbackCmd)
 	inputmethodCursorAnchorInfoNewCursorAnchorInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodCursorAnchorInfoCmd.AddCommand(inputmethodCursorAnchorInfoNewCursorAnchorInfoCmd)
@@ -12666,6 +13457,7 @@ func init() {
 	inputmethodCursorAnchorInfoBuilderCmd.AddCommand(inputmethodCursorAnchorInfoBuilderSetSelectionRangeCmd)
 	inputmethodCursorAnchorInfoBuilderSetTextAppearanceInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodCursorAnchorInfoBuilderCmd.AddCommand(inputmethodCursorAnchorInfoBuilderSetTextAppearanceInfoCmd)
+	inputmethodCursorAnchorInfoBuilderCmd.AddCommand(inputmethodCursorAnchorInfoBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodCursorAnchorInfoBuilderCmd)
 	inputmethodJoinOrSplitGestureCmd.AddCommand(inputmethodJoinOrSplitGestureDescribeContentsCmd)
 	inputmethodJoinOrSplitGestureEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12675,12 +13467,14 @@ func init() {
 	inputmethodJoinOrSplitGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodJoinOrSplitGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inputmethodJoinOrSplitGestureCmd.AddCommand(inputmethodJoinOrSplitGestureWriteToParcelCmd)
+	inputmethodJoinOrSplitGestureCmd.AddCommand(inputmethodJoinOrSplitGestureToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodJoinOrSplitGestureCmd)
 	inputmethodJoinOrSplitGestureBuilderCmd.AddCommand(inputmethodJoinOrSplitGestureBuilderBuildCmd)
 	inputmethodJoinOrSplitGestureBuilderSetFallbackTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	inputmethodJoinOrSplitGestureBuilderCmd.AddCommand(inputmethodJoinOrSplitGestureBuilderSetFallbackTextCmd)
 	inputmethodJoinOrSplitGestureBuilderSetJoinOrSplitPointCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputmethodJoinOrSplitGestureBuilderCmd.AddCommand(inputmethodJoinOrSplitGestureBuilderSetJoinOrSplitPointCmd)
+	inputmethodJoinOrSplitGestureBuilderCmd.AddCommand(inputmethodJoinOrSplitGestureBuilderToStringCmd)
 	inputmethodCmd.AddCommand(inputmethodJoinOrSplitGestureBuilderCmd)
 	rootCmd.AddCommand(inputmethodCmd)
 }

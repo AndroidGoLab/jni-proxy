@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// Float4Client wraps the gRPC Float4Service client.
+type Float4Client struct {
+	svc pb.Float4ServiceClient
+}
+
+// NewFloat4Client creates a new Float4 client.
+func NewFloat4Client(cc grpc.ClientConnInterface) *Float4Client {
+	return &Float4Client{
+		svc: pb.NewFloat4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Float4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptIntrinsic3DLUTClient wraps the gRPC ScriptIntrinsic3DLUTService client.
 type ScriptIntrinsic3DLUTClient struct {
 	svc pb.ScriptIntrinsic3DLUTServiceClient
@@ -57,6 +80,15 @@ func (c *ScriptIntrinsic3DLUTClient) SetLUT(ctx context.Context, arg0 int64) err
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsic3DLUTClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsic3DLUTToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *ScriptIntrinsic3DLUTClient) Create(ctx context.Context, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -65,6 +97,29 @@ func (c *ScriptIntrinsic3DLUTClient) Create(ctx context.Context, arg0 int64, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// Byte3Client wraps the gRPC Byte3Service client.
+type Byte3Client struct {
+	svc pb.Byte3ServiceClient
+}
+
+// NewByte3Client creates a new Byte3 client.
+func NewByte3Client(cc grpc.ClientConnInterface) *Byte3Client {
+	return &Byte3Client{
+		svc: pb.NewByte3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Byte3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -121,6 +176,15 @@ func (c *AllocationAdapterClient) SetZ(ctx context.Context, arg0 int32) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AllocationAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AllocationAdapterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create1D calls the Create1D RPC.
 func (c *AllocationAdapterClient) Create1D(ctx context.Context, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.Create1D(ctx, &pb.Create1DRequest{
@@ -154,6 +218,52 @@ func (c *AllocationAdapterClient) CreateTyped(ctx context.Context, arg0 int64, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// Double3Client wraps the gRPC Double3Service client.
+type Double3Client struct {
+	svc pb.Double3ServiceClient
+}
+
+// NewDouble3Client creates a new Double3 client.
+func NewDouble3Client(cc grpc.ClientConnInterface) *Double3Client {
+	return &Double3Client{
+		svc: pb.NewDouble3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Double3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Short2Client wraps the gRPC Short2Service client.
+type Short2Client struct {
+	svc pb.Short2ServiceClient
+}
+
+// NewShort2Client creates a new Short2 client.
+func NewShort2Client(cc grpc.ClientConnInterface) *Short2Client {
+	return &Short2Client{
+		svc: pb.NewShort2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Short2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -219,6 +329,15 @@ func (c *ScriptIntrinsicConvolve5x5Client) SetInput(ctx context.Context, arg0 in
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicConvolve5x5Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicConvolve5X5ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -326,6 +445,15 @@ func (c *ScriptIntrinsicColorMatrixClient) SetYUVtoRGB(ctx context.Context) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicColorMatrixClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicColorMatrixToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create1 calls the Create1 RPC.
 func (c *ScriptIntrinsicColorMatrixClient) Create1(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Create1(ctx, &pb.Create1Request{
@@ -402,6 +530,15 @@ func (c *SamplerClient) GetWrapT(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetWrapT(ctx, &pb.GetWrapTRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SamplerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SamplerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -566,6 +703,15 @@ func (c *SamplerBuilderClient) SetWrapT(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SamplerBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SamplerBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SamplerValueClient wraps the gRPC SamplerValueService client.
 type SamplerValueClient struct {
 	svc pb.SamplerValueServiceClient
@@ -576,6 +722,15 @@ func NewSamplerValueClient(cc grpc.ClientConnInterface) *SamplerValueClient {
 	return &SamplerValueClient{
 		svc: pb.NewSamplerValueServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SamplerValueClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SamplerValueToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -679,6 +834,15 @@ func (c *ScriptIntrinsicHistogramClient) SetOutput(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicHistogramClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicHistogramToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -888,6 +1052,109 @@ func (c *Matrix3fClient) Transpose(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *Matrix3fClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Float3Client wraps the gRPC Float3Service client.
+type Float3Client struct {
+	svc pb.Float3ServiceClient
+}
+
+// NewFloat3Client creates a new Float3 client.
+func NewFloat3Client(cc grpc.ClientConnInterface) *Float3Client {
+	return &Float3Client{
+		svc: pb.NewFloat3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Float3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Short4Client wraps the gRPC Short4Service client.
+type Short4Client struct {
+	svc pb.Short4ServiceClient
+}
+
+// NewShort4Client creates a new Short4 client.
+func NewShort4Client(cc grpc.ClientConnInterface) *Short4Client {
+	return &Short4Client{
+		svc: pb.NewShort4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Short4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Byte4Client wraps the gRPC Byte4Service client.
+type Byte4Client struct {
+	svc pb.Byte4ServiceClient
+}
+
+// NewByte4Client creates a new Byte4 client.
+func NewByte4Client(cc grpc.ClientConnInterface) *Byte4Client {
+	return &Byte4Client{
+		svc: pb.NewByte4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Byte4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// RSIllegalArgumentExceptionClient wraps the gRPC RSIllegalArgumentExceptionService client.
+type RSIllegalArgumentExceptionClient struct {
+	svc pb.RSIllegalArgumentExceptionServiceClient
+}
+
+// NewRSIllegalArgumentExceptionClient creates a new RSIllegalArgumentException client.
+func NewRSIllegalArgumentExceptionClient(cc grpc.ClientConnInterface) *RSIllegalArgumentExceptionClient {
+	return &RSIllegalArgumentExceptionClient{
+		svc: pb.NewRSIllegalArgumentExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RSIllegalArgumentExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptIntrinsicResizeClient wraps the gRPC ScriptIntrinsicResizeService client.
 type ScriptIntrinsicResizeClient struct {
 	svc pb.ScriptIntrinsicResizeServiceClient
@@ -943,6 +1210,15 @@ func (c *ScriptIntrinsicResizeClient) SetInput(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicResizeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicResizeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *ScriptIntrinsicResizeClient) Create(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.ScriptIntrinsicResizeCreateRequest{
@@ -950,6 +1226,29 @@ func (c *ScriptIntrinsicResizeClient) Create(ctx context.Context, arg0 int64) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// Long3Client wraps the gRPC Long3Service client.
+type Long3Client struct {
+	svc pb.Long3ServiceClient
+}
+
+// NewLong3Client creates a new Long3 client.
+func NewLong3Client(cc grpc.ClientConnInterface) *Long3Client {
+	return &Long3Client{
+		svc: pb.NewLong3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Long3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1034,6 +1333,15 @@ func (c *TypeClient) HasMipmaps(ctx context.Context) (bool, error) {
 	resp, err := c.svc.HasMipmaps(ctx, &pb.HasMipmapsRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TypeToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1167,6 +1475,15 @@ func (c *TypeBuilderClient) SetZ(ctx context.Context, arg0 int32) (int64, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TypeBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TypeBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TypeCubemapFaceClient wraps the gRPC TypeCubemapFaceService client.
 type TypeCubemapFaceClient struct {
 	svc pb.TypeCubemapFaceServiceClient
@@ -1177,6 +1494,15 @@ func NewTypeCubemapFaceClient(cc grpc.ClientConnInterface) *TypeCubemapFaceClien
 	return &TypeCubemapFaceClient{
 		svc: pb.NewTypeCubemapFaceServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TypeCubemapFaceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TypeCubemapFaceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1252,6 +1578,15 @@ func (c *BaseObjClient) SetName(ctx context.Context, arg0 string) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BaseObjClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BaseObjToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Matrix4fClient wraps the gRPC Matrix4FService client.
@@ -1493,6 +1828,17 @@ func (c *Matrix4fClient) Transpose(ctx context.Context, handle int64) error {
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *Matrix4fClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AllocationClient wraps the gRPC AllocationService client.
@@ -2218,6 +2564,15 @@ func (c *AllocationClient) SyncAll(ctx context.Context, arg0 int32) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AllocationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AllocationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateAllocations calls the CreateAllocations RPC.
 func (c *AllocationClient) CreateAllocations(ctx context.Context, arg0 int64, arg1 int64, arg2 int32, arg3 int32) (int64, error) {
 	resp, err := c.svc.CreateAllocations(ctx, &pb.CreateAllocationsRequest{
@@ -2439,6 +2794,15 @@ func NewAllocationMipmapControlClient(cc grpc.ClientConnInterface) *AllocationMi
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AllocationMipmapControlClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AllocationMipmapControlToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *AllocationMipmapControlClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -2477,6 +2841,130 @@ func (c *AllocationOnBufferAvailableListenerClient) OnBufferAvailable(ctx contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AllocationOnBufferAvailableListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AllocationOnBufferAvailableListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Int3Client wraps the gRPC Int3Service client.
+type Int3Client struct {
+	svc pb.Int3ServiceClient
+}
+
+// NewInt3Client creates a new Int3 client.
+func NewInt3Client(cc grpc.ClientConnInterface) *Int3Client {
+	return &Int3Client{
+		svc: pb.NewInt3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Int3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Double2Client wraps the gRPC Double2Service client.
+type Double2Client struct {
+	svc pb.Double2ServiceClient
+}
+
+// NewDouble2Client creates a new Double2 client.
+func NewDouble2Client(cc grpc.ClientConnInterface) *Double2Client {
+	return &Double2Client{
+		svc: pb.NewDouble2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Double2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Long4Client wraps the gRPC Long4Service client.
+type Long4Client struct {
+	svc pb.Long4ServiceClient
+}
+
+// NewLong4Client creates a new Long4 client.
+func NewLong4Client(cc grpc.ClientConnInterface) *Long4Client {
+	return &Long4Client{
+		svc: pb.NewLong4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Long4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Int4Client wraps the gRPC Int4Service client.
+type Int4Client struct {
+	svc pb.Int4ServiceClient
+}
+
+// NewInt4Client creates a new Int4 client.
+func NewInt4Client(cc grpc.ClientConnInterface) *Int4Client {
+	return &Int4Client{
+		svc: pb.NewInt4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Int4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Short3Client wraps the gRPC Short3Service client.
+type Short3Client struct {
+	svc pb.Short3ServiceClient
+}
+
+// NewShort3Client creates a new Short3 client.
+func NewShort3Client(cc grpc.ClientConnInterface) *Short3Client {
+	return &Short3Client{
+		svc: pb.NewShort3ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Short3Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScriptIntrinsicConvolve3x3Client wraps the gRPC ScriptIntrinsicConvolve3X3Service client.
@@ -2540,6 +3028,15 @@ func (c *ScriptIntrinsicConvolve3x3Client) SetInput(ctx context.Context, arg0 in
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicConvolve3x3Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicConvolve3X3ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -3334,6 +3831,63 @@ func (c *FieldPackerClient) Subalign(ctx context.Context, handle int64, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FieldPackerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Byte2Client wraps the gRPC Byte2Service client.
+type Byte2Client struct {
+	svc pb.Byte2ServiceClient
+}
+
+// NewByte2Client creates a new Byte2 client.
+func NewByte2Client(cc grpc.ClientConnInterface) *Byte2Client {
+	return &Byte2Client{
+		svc: pb.NewByte2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Byte2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// RSRuntimeExceptionClient wraps the gRPC RSRuntimeExceptionService client.
+type RSRuntimeExceptionClient struct {
+	svc pb.RSRuntimeExceptionServiceClient
+}
+
+// NewRSRuntimeExceptionClient creates a new RSRuntimeException client.
+func NewRSRuntimeExceptionClient(cc grpc.ClientConnInterface) *RSRuntimeExceptionClient {
+	return &RSRuntimeExceptionClient{
+		svc: pb.NewRSRuntimeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RSRuntimeExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RenderScriptClient wraps the gRPC RenderScriptService client.
 type RenderScriptClient struct {
 	svc pb.RenderScriptServiceClient
@@ -3406,6 +3960,15 @@ func (c *RenderScriptClient) SetPriority(ctx context.Context, arg0 int64) error 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderScriptClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderScriptToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create1 calls the Create1 RPC.
@@ -3485,6 +4048,15 @@ func NewRenderScriptContextTypeClient(cc grpc.ClientConnInterface) *RenderScript
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *RenderScriptContextTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderScriptContextTypeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *RenderScriptContextTypeClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -3515,6 +4087,15 @@ func NewRenderScriptPriorityClient(cc grpc.ClientConnInterface) *RenderScriptPri
 	return &RenderScriptPriorityClient{
 		svc: pb.NewRenderScriptPriorityServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderScriptPriorityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderScriptPriorityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -3555,6 +4136,15 @@ func (c *RenderScriptRSErrorHandlerClient) Run(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RenderScriptRSErrorHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderScriptRSErrorHandlerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RenderScriptRSMessageHandlerClient wraps the gRPC RenderScriptRSMessageHandlerService client.
 type RenderScriptRSMessageHandlerClient struct {
 	svc pb.RenderScriptRSMessageHandlerServiceClient
@@ -3571,6 +4161,105 @@ func NewRenderScriptRSMessageHandlerClient(cc grpc.ClientConnInterface) *RenderS
 func (c *RenderScriptRSMessageHandlerClient) Run(ctx context.Context) error {
 	_, err := c.svc.Run(ctx, &pb.RunRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderScriptRSMessageHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderScriptRSMessageHandlerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// RSDriverExceptionClient wraps the gRPC RSDriverExceptionService client.
+type RSDriverExceptionClient struct {
+	svc pb.RSDriverExceptionServiceClient
+}
+
+// NewRSDriverExceptionClient creates a new RSDriverException client.
+func NewRSDriverExceptionClient(cc grpc.ClientConnInterface) *RSDriverExceptionClient {
+	return &RSDriverExceptionClient{
+		svc: pb.NewRSDriverExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RSDriverExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// RSInvalidStateExceptionClient wraps the gRPC RSInvalidStateExceptionService client.
+type RSInvalidStateExceptionClient struct {
+	svc pb.RSInvalidStateExceptionServiceClient
+}
+
+// NewRSInvalidStateExceptionClient creates a new RSInvalidStateException client.
+func NewRSInvalidStateExceptionClient(cc grpc.ClientConnInterface) *RSInvalidStateExceptionClient {
+	return &RSInvalidStateExceptionClient{
+		svc: pb.NewRSInvalidStateExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RSInvalidStateExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Double4Client wraps the gRPC Double4Service client.
+type Double4Client struct {
+	svc pb.Double4ServiceClient
+}
+
+// NewDouble4Client creates a new Double4 client.
+func NewDouble4Client(cc grpc.ClientConnInterface) *Double4Client {
+	return &Double4Client{
+		svc: pb.NewDouble4ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Double4Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptCClient wraps the gRPC ScriptCService client.
+type ScriptCClient struct {
+	svc pb.ScriptCServiceClient
+}
+
+// NewScriptCClient creates a new ScriptC client.
+func NewScriptCClient(cc grpc.ClientConnInterface) *ScriptCClient {
+	return &ScriptCClient{
+		svc: pb.NewScriptCServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptCClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptCToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScriptIntrinsicBlurClient wraps the gRPC ScriptIntrinsicBlurService client.
@@ -3634,6 +4323,15 @@ func (c *ScriptIntrinsicBlurClient) SetRadius(ctx context.Context, arg0 float32)
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicBlurClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicBlurToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -3728,6 +4426,15 @@ func (c *ScriptIntrinsicLUTClient) SetRed(ctx context.Context, arg0 int32, arg1 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicLUTClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicLUTToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -3871,6 +4578,17 @@ func (c *Matrix2fClient) Transpose(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *Matrix2fClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptIntrinsicYuvToRGBClient wraps the gRPC ScriptIntrinsicYuvToRGBService client.
 type ScriptIntrinsicYuvToRGBClient struct {
 	svc pb.ScriptIntrinsicYuvToRGBServiceClient
@@ -3915,6 +4633,15 @@ func (c *ScriptIntrinsicYuvToRGBClient) SetInput(ctx context.Context, arg0 int64
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicYuvToRGBClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicYuvToRGBToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -4046,6 +4773,15 @@ func (c *ElementClient) IsComplex(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsComplex(ctx, &pb.IsComplexRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ElementClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ElementToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4859,6 +5595,15 @@ func (c *ElementBuilderClient) Create(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ElementBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ElementBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ElementDataKindClient wraps the gRPC ElementDataKindService client.
 type ElementDataKindClient struct {
 	svc pb.ElementDataKindServiceClient
@@ -4869,6 +5614,15 @@ func NewElementDataKindClient(cc grpc.ClientConnInterface) *ElementDataKindClien
 	return &ElementDataKindClient{
 		svc: pb.NewElementDataKindServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ElementDataKindClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ElementDataKindToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4903,6 +5657,15 @@ func NewElementDataTypeClient(cc grpc.ClientConnInterface) *ElementDataTypeClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ElementDataTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ElementDataTypeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *ElementDataTypeClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -4919,6 +5682,29 @@ func (c *ElementDataTypeClient) ValueOf(ctx context.Context, arg0 string) (int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// Long2Client wraps the gRPC Long2Service client.
+type Long2Client struct {
+	svc pb.Long2ServiceClient
+}
+
+// NewLong2Client creates a new Long2 client.
+func NewLong2Client(cc grpc.ClientConnInterface) *Long2Client {
+	return &Long2Client{
+		svc: pb.NewLong2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Long2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6281,6 +7067,15 @@ func (c *ScriptIntrinsicBLASClient) ZTRSV(ctx context.Context, arg0 int32, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicBLASClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicBLASToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *ScriptIntrinsicBLASClient) Create(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.ScriptIntrinsicBLASCreateRequest{
@@ -6459,6 +7254,36 @@ func (c *ScriptClient) SetVar2_7(ctx context.Context, arg0 int32, arg1 int64) er
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptBuilderClient wraps the gRPC ScriptBuilderService client.
+type ScriptBuilderClient struct {
+	svc pb.ScriptBuilderServiceClient
+}
+
+// NewScriptBuilderClient creates a new ScriptBuilder client.
+func NewScriptBuilderClient(cc grpc.ClientConnInterface) *ScriptBuilderClient {
+	return &ScriptBuilderClient{
+		svc: pb.NewScriptBuilderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptFieldBaseClient wraps the gRPC ScriptFieldBaseService client.
 type ScriptFieldBaseClient struct {
 	svc pb.ScriptFieldBaseServiceClient
@@ -6502,6 +7327,78 @@ func (c *ScriptFieldBaseClient) GetType(ctx context.Context) (int64, error) {
 func (c *ScriptFieldBaseClient) UpdateAllocation(ctx context.Context) error {
 	_, err := c.svc.UpdateAllocation(ctx, &pb.UpdateAllocationRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptFieldBaseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptFieldBaseToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptFieldIDClient wraps the gRPC ScriptFieldIDService client.
+type ScriptFieldIDClient struct {
+	svc pb.ScriptFieldIDServiceClient
+}
+
+// NewScriptFieldIDClient creates a new ScriptFieldID client.
+func NewScriptFieldIDClient(cc grpc.ClientConnInterface) *ScriptFieldIDClient {
+	return &ScriptFieldIDClient{
+		svc: pb.NewScriptFieldIDServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptFieldIDClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptFieldIDToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptInvokeIDClient wraps the gRPC ScriptInvokeIDService client.
+type ScriptInvokeIDClient struct {
+	svc pb.ScriptInvokeIDServiceClient
+}
+
+// NewScriptInvokeIDClient creates a new ScriptInvokeID client.
+func NewScriptInvokeIDClient(cc grpc.ClientConnInterface) *ScriptInvokeIDClient {
+	return &ScriptInvokeIDClient{
+		svc: pb.NewScriptInvokeIDServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptInvokeIDClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptInvokeIDToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptKernelIDClient wraps the gRPC ScriptKernelIDService client.
+type ScriptKernelIDClient struct {
+	svc pb.ScriptKernelIDServiceClient
+}
+
+// NewScriptKernelIDClient creates a new ScriptKernelID client.
+func NewScriptKernelIDClient(cc grpc.ClientConnInterface) *ScriptKernelIDClient {
+	return &ScriptKernelIDClient{
+		svc: pb.NewScriptKernelIDServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptKernelIDClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptKernelIDToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScriptLaunchOptionsClient wraps the gRPC ScriptLaunchOptionsService client.
@@ -6606,6 +7503,15 @@ func (c *ScriptLaunchOptionsClient) SetZ(ctx context.Context, arg0 int32, arg1 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptLaunchOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptLaunchOptionsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptGroupClient wraps the gRPC ScriptGroupService client.
 type ScriptGroupClient struct {
 	svc pb.ScriptGroupServiceClient
@@ -6657,6 +7563,36 @@ func (c *ScriptGroupClient) SetOutput(ctx context.Context, arg0 int64, arg1 int6
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptGroupBindingClient wraps the gRPC ScriptGroupBindingService client.
+type ScriptGroupBindingClient struct {
+	svc pb.ScriptGroupBindingServiceClient
+}
+
+// NewScriptGroupBindingClient creates a new ScriptGroupBinding client.
+func NewScriptGroupBindingClient(cc grpc.ClientConnInterface) *ScriptGroupBindingClient {
+	return &ScriptGroupBindingClient{
+		svc: pb.NewScriptGroupBindingServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupBindingClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupBindingToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScriptGroupBuilderClient wraps the gRPC ScriptGroupBuilderService client.
@@ -6713,6 +7649,15 @@ func (c *ScriptGroupBuilderClient) Create(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.ScriptGroupBuilderCreateRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6775,6 +7720,15 @@ func (c *ScriptGroupBuilder2Client) Create(ctx context.Context, arg0 string, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptGroupBuilder2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupBuilder2ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScriptGroupClosureClient wraps the gRPC ScriptGroupClosureService client.
 type ScriptGroupClosureClient struct {
 	svc pb.ScriptGroupClosureServiceClient
@@ -6809,6 +7763,80 @@ func (c *ScriptGroupClosureClient) GetReturn(ctx context.Context) (int64, error)
 	resp, err := c.svc.GetReturn(ctx, &pb.GetReturnRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupClosureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupClosureToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptGroupFutureClient wraps the gRPC ScriptGroupFutureService client.
+type ScriptGroupFutureClient struct {
+	svc pb.ScriptGroupFutureServiceClient
+}
+
+// NewScriptGroupFutureClient creates a new ScriptGroupFuture client.
+func NewScriptGroupFutureClient(cc grpc.ClientConnInterface) *ScriptGroupFutureClient {
+	return &ScriptGroupFutureClient{
+		svc: pb.NewScriptGroupFutureServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupFutureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupFutureToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptGroupInputClient wraps the gRPC ScriptGroupInputService client.
+type ScriptGroupInputClient struct {
+	svc pb.ScriptGroupInputServiceClient
+}
+
+// NewScriptGroupInputClient creates a new ScriptGroupInput client.
+func NewScriptGroupInputClient(cc grpc.ClientConnInterface) *ScriptGroupInputClient {
+	return &ScriptGroupInputClient{
+		svc: pb.NewScriptGroupInputServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptGroupInputClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptGroupInputToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Float2Client wraps the gRPC Float2Service client.
+type Float2Client struct {
+	svc pb.Float2ServiceClient
+}
+
+// NewFloat2Client creates a new Float2 client.
+func NewFloat2Client(cc grpc.ClientConnInterface) *Float2Client {
+	return &Float2Client{
+		svc: pb.NewFloat2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Float2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7245,6 +8273,15 @@ func (c *ScriptIntrinsicBlendClient) GetKernelIDXor(ctx context.Context) (int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicBlendClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicBlendToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *ScriptIntrinsicBlendClient) Create(ctx context.Context, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -7253,6 +8290,50 @@ func (c *ScriptIntrinsicBlendClient) Create(ctx context.Context, arg0 int64, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ScriptIntrinsicClient wraps the gRPC ScriptIntrinsicService client.
+type ScriptIntrinsicClient struct {
+	svc pb.ScriptIntrinsicServiceClient
+}
+
+// NewScriptIntrinsicClient creates a new ScriptIntrinsic client.
+func NewScriptIntrinsicClient(cc grpc.ClientConnInterface) *ScriptIntrinsicClient {
+	return &ScriptIntrinsicClient{
+		svc: pb.NewScriptIntrinsicServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScriptIntrinsicClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScriptIntrinsicToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Int2Client wraps the gRPC Int2Service client.
+type Int2Client struct {
+	svc pb.Int2ServiceClient
+}
+
+// NewInt2Client creates a new Int2 client.
+func NewInt2Client(cc grpc.ClientConnInterface) *Int2Client {
+	return &Int2Client{
+		svc: pb.NewInt2ServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Int2Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

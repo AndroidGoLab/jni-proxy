@@ -91,6 +91,15 @@ func (c *UpdateSignalsRequestBuilderClient) SetUpdateUri(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UpdateSignalsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProtectedSignalsManagerClient wraps the gRPC ProtectedSignalsManagerService client.
 type ProtectedSignalsManagerClient struct {
 	svc pb.ProtectedSignalsManagerServiceClient
@@ -101,6 +110,15 @@ func NewProtectedSignalsManagerClient(cc grpc.ClientConnInterface) *ProtectedSig
 	return &ProtectedSignalsManagerClient{
 		svc: pb.NewProtectedSignalsManagerServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ProtectedSignalsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Get calls the Get RPC.

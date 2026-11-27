@@ -23,6 +23,13 @@ message OnPrepareExtraDataRequest {
 message OnPrepareExtraDataResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message SendAccessibilityEventRequest {
   int32 arg0 = 1;
 }
@@ -230,12 +237,8 @@ message RecycleRequest {
 message RecycleResponse {
 }
 
-message ToStringRequest {
+message WindowInfoToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -1589,6 +1592,10 @@ message SetVisibleToUserRequest {
 message SetVisibleToUserResponse {
 }
 
+message NodeInfoToStringRequest {
+  int64 handle = 1;
+}
+
 message Obtain1_2Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -1626,9 +1633,6 @@ message GetLabelResponse {
 }
 
 message NodeInfoAccessibilityActionHashCodeRequest {
-}
-
-message NodeInfoAccessibilityActionToStringRequest {
 }
 
 message NodeInfoAccessibilityActionWriteToParcelRequest {
@@ -2374,6 +2378,10 @@ message SetSpeechStateChangeTypesRequest {
 message SetSpeechStateChangeTypesResponse {
 }
 
+message EventToStringRequest {
+  int64 handle = 1;
+}
+
 message EventTypeToStringRequest {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -2656,6 +2664,10 @@ message SetToIndexRequest {
 message SetToIndexResponse {
 }
 
+message RecordToStringRequest {
+  int64 handle = 1;
+}
+
 message AddExtraDataToAccessibilityNodeInfoRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -2696,11 +2708,13 @@ message PerformActionResponse {
 service RequestPreparerService {
   rpc GetView (GetViewRequest) returns (GetViewResponse);
   rpc OnPrepareExtraData (OnPrepareExtraDataRequest) returns (OnPrepareExtraDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventSourceService {
   rpc SendAccessibilityEvent (SendAccessibilityEventRequest) returns (SendAccessibilityEventResponse);
   rpc SendAccessibilityEventUnchecked (SendAccessibilityEventUncheckedRequest) returns (SendAccessibilityEventUncheckedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInfoService {
@@ -2728,7 +2742,7 @@ service WindowInfoService {
   rpc IsFocused (IsFocusedRequest) returns (IsFocusedResponse);
   rpc IsInPictureInPictureMode (IsInPictureInPictureModeRequest) returns (IsInPictureInPictureModeResponse);
   rpc Recycle (RecycleRequest) returns (RecycleResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (WindowInfoToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Obtain0 (Obtain0Request) returns (Obtain0Response);
   rpc Obtain1_1 (Obtain1_1Request) returns (Obtain1_1Response);
@@ -2905,7 +2919,7 @@ service NodeInfoService {
   rpc SetUniqueId (SetUniqueIdRequest) returns (SetUniqueIdResponse);
   rpc SetViewIdResourceName (SetViewIdResourceNameRequest) returns (SetViewIdResourceNameResponse);
   rpc SetVisibleToUser (SetVisibleToUserRequest) returns (SetVisibleToUserResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (NodeInfoToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Obtain0 (Obtain0Request) returns (Obtain0Response);
   rpc Obtain1_1 (Obtain1_1Request) returns (Obtain1_1Response);
@@ -2919,7 +2933,7 @@ service NodeInfoAccessibilityActionService {
   rpc GetId (NodeInfoAccessibilityActionGetIdRequest) returns (GetIdResponse);
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
   rpc HashCode (NodeInfoAccessibilityActionHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (NodeInfoAccessibilityActionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (NodeInfoAccessibilityActionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2930,6 +2944,7 @@ service NodeInfoCollectionInfoService {
   rpc GetRowCount (GetRowCountRequest) returns (GetRowCountResponse);
   rpc GetSelectionMode (GetSelectionModeRequest) returns (GetSelectionModeResponse);
   rpc IsHierarchical (IsHierarchicalRequest) returns (IsHierarchicalResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Obtain3 (Obtain3Request) returns (Obtain3Response);
   rpc Obtain4_1 (Obtain4_1Request) returns (Obtain4_1Response);
 }
@@ -2943,6 +2958,7 @@ service NodeInfoCollectionItemInfoService {
   rpc GetRowTitle (GetRowTitleRequest) returns (GetRowTitleResponse);
   rpc IsHeading (NodeInfoCollectionItemInfoIsHeadingRequest) returns (IsHeadingResponse);
   rpc IsSelected (NodeInfoCollectionItemInfoIsSelectedRequest) returns (IsSelectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Obtain5 (Obtain5Request) returns (Obtain5Response);
   rpc Obtain6_1 (Obtain6_1Request) returns (Obtain6_1Response);
 }
@@ -2951,6 +2967,7 @@ service NodeInfoExtraRenderingInfoService {
   rpc GetLayoutSize (GetLayoutSizeRequest) returns (GetLayoutSizeResponse);
   rpc GetTextSizeInPx (GetTextSizeInPxRequest) returns (GetTextSizeInPxResponse);
   rpc GetTextSizeUnit (GetTextSizeUnitRequest) returns (GetTextSizeUnitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NodeInfoRangeInfoService {
@@ -2958,6 +2975,7 @@ service NodeInfoRangeInfoService {
   rpc GetMax (GetMaxRequest) returns (GetMaxResponse);
   rpc GetMin (GetMinRequest) returns (GetMinResponse);
   rpc GetType (NodeInfoRangeInfoGetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Obtain (ObtainRequest) returns (ObtainResponse);
 }
 
@@ -2967,6 +2985,7 @@ service NodeInfoTouchDelegateInfoService {
   rpc GetRegionCount (GetRegionCountRequest) returns (GetRegionCountResponse);
   rpc GetTargetForRegion (GetTargetForRegionRequest) returns (GetTargetForRegionResponse);
   rpc WriteToParcel (NodeInfoTouchDelegateInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptioningManagerService {
@@ -2979,6 +2998,7 @@ service CaptioningManagerService {
   rpc IsSystemAudioCaptioningEnabled (IsSystemAudioCaptioningEnabledRequest) returns (IsSystemAudioCaptioningEnabledResponse);
   rpc IsSystemAudioCaptioningUiEnabled (IsSystemAudioCaptioningUiEnabledRequest) returns (IsSystemAudioCaptioningUiEnabledResponse);
   rpc RemoveCaptioningChangeListener (RemoveCaptioningChangeListenerRequest) returns (RemoveCaptioningChangeListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptioningManagerCaptionStyleService {
@@ -2988,6 +3008,7 @@ service CaptioningManagerCaptionStyleService {
   rpc HasEdgeType (HasEdgeTypeRequest) returns (HasEdgeTypeResponse);
   rpc HasForegroundColor (HasForegroundColorRequest) returns (HasForegroundColorResponse);
   rpc HasWindowColor (HasWindowColorRequest) returns (HasWindowColorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CaptioningManagerCaptioningChangeListenerService {
@@ -2997,6 +3018,7 @@ service CaptioningManagerCaptioningChangeListenerService {
   rpc OnSystemAudioCaptioningChanged (OnSystemAudioCaptioningChangedRequest) returns (OnSystemAudioCaptioningChangedResponse);
   rpc OnSystemAudioCaptioningUiChanged (OnSystemAudioCaptioningUiChangedRequest) returns (OnSystemAudioCaptioningUiChangedResponse);
   rpc OnUserStyleChanged (OnUserStyleChangedRequest) returns (OnUserStyleChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -3026,27 +3048,33 @@ service ManagerService {
   rpc RemoveHighContrastTextStateChangeListener (RemoveHighContrastTextStateChangeListenerRequest) returns (RemoveHighContrastTextStateChangeListenerResponse);
   rpc RemoveTouchExplorationStateChangeListener (RemoveTouchExplorationStateChangeListenerRequest) returns (RemoveTouchExplorationStateChangeListenerResponse);
   rpc SendAccessibilityEvent (ManagerSendAccessibilityEventRequest) returns (SendAccessibilityEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsAccessibilityButtonSupported (IsAccessibilityButtonSupportedRequest) returns (IsAccessibilityButtonSupportedResponse);
 }
 
 service ManagerAccessibilityServicesStateChangeListenerService {
   rpc OnAccessibilityServicesStateChanged (OnAccessibilityServicesStateChangedRequest) returns (OnAccessibilityServicesStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAccessibilityStateChangeListenerService {
   rpc OnAccessibilityStateChanged (OnAccessibilityStateChangedRequest) returns (OnAccessibilityStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAudioDescriptionRequestedChangeListenerService {
   rpc OnAudioDescriptionRequestedChanged (OnAudioDescriptionRequestedChangedRequest) returns (OnAudioDescriptionRequestedChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerHighContrastTextStateChangeListenerService {
   rpc OnHighContrastTextStateChanged (OnHighContrastTextStateChangedRequest) returns (OnHighContrastTextStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerTouchExplorationStateChangeListenerService {
   rpc OnTouchExplorationStateChanged (OnTouchExplorationStateChangedRequest) returns (OnTouchExplorationStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventService {
@@ -3074,7 +3102,7 @@ service EventService {
   rpc SetMovementGranularity (SetMovementGranularityRequest) returns (SetMovementGranularityResponse);
   rpc SetPackageName (SetPackageNameRequest) returns (SetPackageNameResponse);
   rpc SetSpeechStateChangeTypes (SetSpeechStateChangeTypesRequest) returns (SetSpeechStateChangeTypesResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (EventToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc EventTypeToString (EventTypeToStringRequest) returns (EventTypeToStringResponse);
   rpc Obtain0 (Obtain0Request) returns (Obtain0Response);
@@ -3134,7 +3162,7 @@ service RecordService {
   rpc SetSource1 (SetSource1Request) returns (SetSource1Response);
   rpc SetSource2_1 (SetSource2_1Request) returns (SetSource2_1Response);
   rpc SetToIndex (SetToIndexRequest) returns (SetToIndexResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (RecordToStringRequest) returns (ToStringResponse);
   rpc Obtain0 (Obtain0Request) returns (Obtain0Response);
   rpc Obtain1_1 (Obtain1_1Request) returns (Obtain1_1Response);
 }
@@ -3145,4 +3173,5 @@ service NodeProviderService {
   rpc FindAccessibilityNodeInfosByText (NodeProviderFindAccessibilityNodeInfosByTextRequest) returns (FindAccessibilityNodeInfosByTextResponse);
   rpc FindFocus (NodeProviderFindFocusRequest) returns (FindFocusResponse);
   rpc PerformAction (PerformActionRequest) returns (PerformActionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

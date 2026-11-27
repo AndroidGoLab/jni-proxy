@@ -2221,6 +2221,17 @@ message GetMaximumServiceAnnouncementSizeResponse {
   int32 result = 1;
 }
 
+message NewCallbackRequest {
+}
+
+message NewCallbackResponse {
+  int64 result = 1;
+}
+
+message CallbackToStringRequest {
+  int64 handle = 1;
+}
+
 message OnActiveDataSubscriptionIdChangedRequest {
   int32 arg0 = 1;
 }
@@ -2444,6 +2455,10 @@ message NewPhoneNumberUtilsRequest {
 
 message NewPhoneNumberUtilsResponse {
   int64 result = 1;
+}
+
+message PhoneNumberUtilsToStringRequest {
+  int64 handle = 1;
 }
 
 message AddTtsSpanRequest {
@@ -3605,6 +3620,10 @@ message PhoneStateListenerOnUserMobileDataStateChangedRequest {
   bool arg0 = 2;
 }
 
+message PhoneStateListenerToStringRequest {
+  int64 handle = 1;
+}
+
 message CycleIteratorRequest {
 }
 
@@ -3767,6 +3786,17 @@ message GetBsicResponse {
 message CellIdentityGsmGetPscRequest {
 }
 
+message NewScanManagerRequest {
+}
+
+message NewScanManagerResponse {
+  int64 result = 1;
+}
+
+message ScanManagerToStringRequest {
+  int64 handle = 1;
+}
+
 message OnCompleteRequest {
 }
 
@@ -3864,6 +3894,10 @@ message NetworkScanRequestWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message NetworkScanRequestToStringRequest {
+  int64 handle = 1;
 }
 
 message GetBandwidthRequest {
@@ -4433,6 +4467,10 @@ message OnTextChangedRequest {
 message OnTextChangedResponse {
 }
 
+message PhoneNumberFormattingTextWatcherToStringRequest {
+  int64 handle = 1;
+}
+
 message GetHysteresisDbRequest {
 }
 
@@ -4805,25 +4843,37 @@ service ManagerService {
   rpc SetVoicemailVibrationEnabled (SetVoicemailVibrationEnabledRequest) returns (SetVoicemailVibrationEnabledResponse);
   rpc SwitchMultiSimConfig (SwitchMultiSimConfigRequest) returns (SwitchMultiSimConfigResponse);
   rpc UnregisterTelephonyCallback (UnregisterTelephonyCallbackRequest) returns (UnregisterTelephonyCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaximumCallComposerPictureSize (GetMaximumCallComposerPictureSizeRequest) returns (GetMaximumCallComposerPictureSizeResponse);
 }
 
 service ManagerCallComposerExceptionService {
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
   rpc GetIOException (GetIOExceptionRequest) returns (GetIOExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerCellInfoCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ManagerModemErrorExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerNetworkSlicingExceptionService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service ManagerTimeoutExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ManagerUssdResponseCallbackService {
   rpc OnReceiveUssdResponse (OnReceiveUssdResponseRequest) returns (OnReceiveUssdResponseResponse);
   rpc OnReceiveUssdResponseFailed (OnReceiveUssdResponseFailedRequest) returns (OnReceiveUssdResponseFailedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UiccCardInfoService {
@@ -4872,6 +4922,7 @@ service CellInfoTdscdmaService {
 
 service MbmsGroupCallSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create4 (Create4Request) returns (Create4Response);
   rpc Create3_1 (Create3_1Request) returns (Create3_1Response);
 }
@@ -4889,6 +4940,7 @@ service ClosedSubscriberGroupInfoService {
 
 service NetworkScanService {
   rpc StopScan (StopScanRequest) returns (StopScanResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayInfoService {
@@ -4969,6 +5021,7 @@ service VisualVoicemailSmsService {
   rpc GetPhoneAccountHandle (GetPhoneAccountHandleRequest) returns (GetPhoneAccountHandleResponse);
   rpc GetPrefix (GetPrefixRequest) returns (GetPrefixResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SubscriptionInfoService {
@@ -5023,6 +5076,7 @@ service SmsManagerService {
   rpc SendTextMessage6_1 (SendTextMessage6_1Request) returns (SendTextMessage6_1Response);
   rpc SendTextMessageWithoutPersisting (SendTextMessageWithoutPersistingRequest) returns (SendTextMessageWithoutPersistingResponse);
   rpc SetSmscAddress (SetSmscAddressRequest) returns (SetSmscAddressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefault (GetDefaultRequest) returns (GetDefaultResponse);
   rpc GetDefaultSmsSubscriptionId (GetDefaultSmsSubscriptionIdRequest) returns (GetDefaultSmsSubscriptionIdResponse);
   rpc GetSmsManagerForSubscriptionId (GetSmsManagerForSubscriptionIdRequest) returns (GetSmsManagerForSubscriptionIdResponse);
@@ -5030,6 +5084,7 @@ service SmsManagerService {
 
 service SmsManagerFinancialSmsCallbackService {
   rpc OnFinancialSmsMessages (OnFinancialSmsMessagesRequest) returns (OnFinancialSmsMessagesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AvailableNetworkInfoService {
@@ -5049,6 +5104,11 @@ service AvailableNetworkInfoService {
 service AvailableNetworkInfoBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetPriority (SetPriorityRequest) returns (SetPriorityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DisconnectCauseService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CellInfoLteService {
@@ -5119,12 +5179,14 @@ service VisualVoicemailServiceService {
   rpc OnSimRemoved (OnSimRemovedRequest) returns (OnSimRemovedResponse);
   rpc OnSmsReceived (OnSmsReceivedRequest) returns (OnSmsReceivedResponse);
   rpc OnStopped (OnStoppedRequest) returns (OnStoppedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VisualVoicemailServiceVisualVoicemailTaskService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc Finish (FinishRequest) returns (FinishResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MbmsDownloadSessionService {
@@ -5141,6 +5203,7 @@ service MbmsDownloadSessionService {
   rpc RequestDownloadState (RequestDownloadStateRequest) returns (RequestDownloadStateResponse);
   rpc ResetDownloadKnowledge (ResetDownloadKnowledgeRequest) returns (ResetDownloadKnowledgeResponse);
   rpc SetTempFileRootDirectory (SetTempFileRootDirectoryRequest) returns (SetTempFileRootDirectoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create3 (Create3Request) returns (Create3Response);
   rpc Create4_1 (Create4_1Request) returns (Create4_1Response);
   rpc GetMaximumServiceAnnouncementSize (GetMaximumServiceAnnouncementSizeRequest) returns (GetMaximumServiceAnnouncementSizeResponse);
@@ -5152,78 +5215,114 @@ service CellSignalStrengthService {
   rpc GetDbm (GetDbmRequest) returns (GetDbmResponse);
   rpc GetLevel (GetLevelRequest) returns (GetLevelResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallbackService {
+  rpc NewCallback (NewCallbackRequest) returns (NewCallbackResponse);
+  rpc ToString (CallbackToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackActiveDataSubscriptionIdListenerService {
   rpc OnActiveDataSubscriptionIdChanged (OnActiveDataSubscriptionIdChangedRequest) returns (OnActiveDataSubscriptionIdChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackBarringInfoListenerService {
   rpc OnBarringInfoChanged (OnBarringInfoChangedRequest) returns (OnBarringInfoChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackCallDisconnectCauseListenerService {
   rpc OnCallDisconnectCauseChanged (OnCallDisconnectCauseChangedRequest) returns (OnCallDisconnectCauseChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackCallForwardingIndicatorListenerService {
   rpc OnCallForwardingIndicatorChanged (OnCallForwardingIndicatorChangedRequest) returns (OnCallForwardingIndicatorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackCallStateListenerService {
   rpc OnCallStateChanged (OnCallStateChangedRequest) returns (OnCallStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackCarrierNetworkListenerService {
   rpc OnCarrierNetworkChange (OnCarrierNetworkChangeRequest) returns (OnCarrierNetworkChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallbackCellInfoListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackCellLocationListenerService {
   rpc OnCellLocationChanged (OnCellLocationChangedRequest) returns (OnCellLocationChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackDataActivationStateListenerService {
   rpc OnDataActivationStateChanged (OnDataActivationStateChangedRequest) returns (OnDataActivationStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackDataActivityListenerService {
   rpc OnDataActivity (OnDataActivityRequest) returns (OnDataActivityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackDataConnectionStateListenerService {
   rpc OnDataConnectionStateChanged (OnDataConnectionStateChangedRequest) returns (OnDataConnectionStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackDisplayInfoListenerService {
   rpc OnDisplayInfoChanged (OnDisplayInfoChangedRequest) returns (OnDisplayInfoChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallbackEmergencyNumberListListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackImsCallDisconnectCauseListenerService {
   rpc OnImsCallDisconnectCauseChanged (OnImsCallDisconnectCauseChangedRequest) returns (OnImsCallDisconnectCauseChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackMessageWaitingIndicatorListenerService {
   rpc OnMessageWaitingIndicatorChanged (OnMessageWaitingIndicatorChangedRequest) returns (OnMessageWaitingIndicatorChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallbackPhysicalChannelConfigListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackPreciseDataConnectionStateListenerService {
   rpc OnPreciseDataConnectionStateChanged (OnPreciseDataConnectionStateChangedRequest) returns (OnPreciseDataConnectionStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackRegistrationFailedListenerService {
   rpc OnRegistrationFailed (OnRegistrationFailedRequest) returns (OnRegistrationFailedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackServiceStateListenerService {
   rpc OnServiceStateChanged (OnServiceStateChangedRequest) returns (OnServiceStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackSignalStrengthsListenerService {
   rpc OnSignalStrengthsChanged (OnSignalStrengthsChangedRequest) returns (OnSignalStrengthsChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CallbackUserMobileDataStateListenerService {
   rpc OnUserMobileDataStateChanged (OnUserMobileDataStateChangedRequest) returns (OnUserMobileDataStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IccOpenLogicalChannelResponseService {
@@ -5248,6 +5347,7 @@ service SignalStrengthUpdateRequestService {
 service SignalStrengthUpdateRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetReportingRequestedWhileIdle (SetReportingRequestedWhileIdleRequest) returns (SetReportingRequestedWhileIdleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BarringInfoService {
@@ -5274,6 +5374,7 @@ service BarringInfoBarringServiceInfoService {
 
 service PhoneNumberUtilsService {
   rpc NewPhoneNumberUtils (NewPhoneNumberUtilsRequest) returns (NewPhoneNumberUtilsResponse);
+  rpc ToString (PhoneNumberUtilsToStringRequest) returns (ToStringResponse);
   rpc AddTtsSpan (AddTtsSpanRequest) returns (AddTtsSpanResponse);
   rpc AreSamePhoneNumber (AreSamePhoneNumberRequest) returns (AreSamePhoneNumberResponse);
   rpc CalledPartyBCDFragmentToString3 (CalledPartyBCDFragmentToString3Request) returns (CalledPartyBCDFragmentToString3Response);
@@ -5332,6 +5433,7 @@ service VisualVoicemailSmsFilterSettingsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetClientPrefix (SetClientPrefixRequest) returns (SetClientPrefixResponse);
   rpc SetDestinationPort (SetDestinationPortRequest) returns (SetDestinationPortResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RadioAccessSpecifierService {
@@ -5416,6 +5518,10 @@ service NeighboringCellInfoService {
   rpc WriteToParcel (NeighboringCellInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service DataFailCauseService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SubscriptionManagerService {
   rpc AddOnOpportunisticSubscriptionsChangedListener (AddOnOpportunisticSubscriptionsChangedListenerRequest) returns (AddOnOpportunisticSubscriptionsChangedListenerResponse);
   rpc AddOnSubscriptionsChangedListener1 (AddOnSubscriptionsChangedListener1Request) returns (AddOnSubscriptionsChangedListener1Response);
@@ -5449,6 +5555,7 @@ service SubscriptionManagerService {
   rpc SetSubscriptionOverrideUnmetered4 (SetSubscriptionOverrideUnmetered4Request) returns (SetSubscriptionOverrideUnmetered4Response);
   rpc SetSubscriptionOverrideUnmetered3_1 (SetSubscriptionOverrideUnmetered3_1Request) returns (SetSubscriptionOverrideUnmetered3_1Response);
   rpc SwitchToSubscription (SwitchToSubscriptionRequest) returns (SwitchToSubscriptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc From (FromRequest) returns (FromResponse);
   rpc GetActiveDataSubscriptionId (GetActiveDataSubscriptionIdRequest) returns (GetActiveDataSubscriptionIdResponse);
   rpc GetDefaultDataSubscriptionId (GetDefaultDataSubscriptionIdRequest) returns (GetDefaultDataSubscriptionIdResponse);
@@ -5463,10 +5570,12 @@ service SubscriptionManagerService {
 
 service SubscriptionManagerOnOpportunisticSubscriptionsChangedListenerService {
   rpc OnOpportunisticSubscriptionsChanged (OnOpportunisticSubscriptionsChangedRequest) returns (OnOpportunisticSubscriptionsChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SubscriptionManagerOnSubscriptionsChangedListenerService {
   rpc OnSubscriptionsChanged (OnSubscriptionsChangedRequest) returns (OnSubscriptionsChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CellSignalStrengthNrService {
@@ -5521,6 +5630,7 @@ service PhoneStateListenerService {
   rpc OnSignalStrengthChanged (OnSignalStrengthChangedRequest) returns (OnSignalStrengthChangedResponse);
   rpc OnSignalStrengthsChanged (PhoneStateListenerOnSignalStrengthsChangedRequest) returns (OnSignalStrengthsChangedResponse);
   rpc OnUserMobileDataStateChanged (PhoneStateListenerOnUserMobileDataStateChangedRequest) returns (OnUserMobileDataStateChangedResponse);
+  rpc ToString (PhoneStateListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SubscriptionPlanService {
@@ -5550,6 +5660,7 @@ service SubscriptionPlanBuilderService {
   rpc SetSubscriptionStatus (SetSubscriptionStatusRequest) returns (SetSubscriptionStatusResponse);
   rpc SetSummary (SetSummaryRequest) returns (SetSummaryResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateNonrecurring (CreateNonrecurringRequest) returns (CreateNonrecurringResponse);
   rpc CreateRecurring (CreateRecurringRequest) returns (CreateRecurringResponse);
 }
@@ -5572,9 +5683,15 @@ service CellIdentityGsmService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service ScanManagerService {
+  rpc NewScanManager (NewScanManagerRequest) returns (NewScanManagerResponse);
+  rpc ToString (ScanManagerToStringRequest) returns (ToStringResponse);
+}
+
 service ScanManagerNetworkScanCallbackService {
   rpc OnComplete (OnCompleteRequest) returns (OnCompleteResponse);
   rpc OnError (ScanManagerNetworkScanCallbackOnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkScanRequestService {
@@ -5590,6 +5707,7 @@ service NetworkScanRequestService {
   rpc GetSpecifiers (GetSpecifiersRequest) returns (GetSpecifiersResponse);
   rpc HashCode (NetworkScanRequestHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (NetworkScanRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (NetworkScanRequestToStringRequest) returns (ToStringResponse);
 }
 
 service CellIdentityLteService {
@@ -5613,8 +5731,33 @@ service CellIdentityLteService {
 }
 
 service CellLocationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetEmpty (GetEmptyRequest) returns (GetEmptyResponse);
   rpc RequestLocationUpdate (RequestLocationUpdateRequest) returns (RequestLocationUpdateResponse);
+}
+
+service AccessNetworkConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AccessNetworkConstantsAccessNetworkTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AccessNetworkConstantsEutranBandService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AccessNetworkConstantsGeranBandService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AccessNetworkConstantsNgranBandsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AccessNetworkConstantsUtranBandService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PreciseDataConnectionStateService {
@@ -5661,6 +5804,7 @@ service SmsMessageService {
   rpc IsReplace (IsReplaceRequest) returns (IsReplaceResponse);
   rpc IsReplyPathPresent (IsReplyPathPresentRequest) returns (IsReplyPathPresentResponse);
   rpc IsStatusReportMessage (IsStatusReportMessageRequest) returns (IsStatusReportMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CalculateLength2 (CalculateLength2Request) returns (CalculateLength2Response);
   rpc CalculateLength2_1 (CalculateLength2_1Request) returns (CalculateLength2_1Response);
   rpc CreateFromPdu1 (CreateFromPdu1Request) returns (CreateFromPdu1Response);
@@ -5671,6 +5815,7 @@ service SmsMessageService {
 }
 
 service SmsMessageMessageClassService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5741,6 +5886,7 @@ service CellIdentityService {
   rpc GetOperatorAlphaShort (CellIdentityGetOperatorAlphaShortRequest) returns (CellIdentityGetOperatorAlphaShortResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CellIdentityWcdmaService {
@@ -5765,6 +5911,7 @@ service PhoneNumberFormattingTextWatcherService {
   rpc NewPhoneNumberFormattingTextWatcher (NewPhoneNumberFormattingTextWatcherRequest) returns (NewPhoneNumberFormattingTextWatcherResponse);
   rpc BeforeTextChanged (BeforeTextChangedRequest) returns (BeforeTextChangedResponse);
   rpc OnTextChanged (OnTextChangedRequest) returns (OnTextChangedResponse);
+  rpc ToString (PhoneNumberFormattingTextWatcherToStringRequest) returns (ToStringResponse);
 }
 
 service SignalThresholdInfoService {
@@ -5787,11 +5934,13 @@ service SignalThresholdInfoBuilderService {
   rpc SetRadioAccessNetworkType (SetRadioAccessNetworkTypeRequest) returns (SetRadioAccessNetworkTypeResponse);
   rpc SetSignalMeasurementType (SetSignalMeasurementTypeRequest) returns (SetSignalMeasurementTypeResponse);
   rpc SetThresholds (SetThresholdsRequest) returns (SetThresholdsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MbmsStreamingSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc StartStreaming (StartStreamingRequest) returns (StartStreamingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create3 (Create3Request) returns (Create3Response);
   rpc Create4_1 (Create4_1Request) returns (Create4_1Response);
 }
@@ -5823,9 +5972,63 @@ service CarrierConfigManagerService {
   rpc NotifyConfigChangedForSubId (NotifyConfigChangedForSubIdRequest) returns (NotifyConfigChangedForSubIdResponse);
   rpc RegisterCarrierConfigChangeListener (RegisterCarrierConfigChangeListenerRequest) returns (RegisterCarrierConfigChangeListenerResponse);
   rpc UnregisterCarrierConfigChangeListener (UnregisterCarrierConfigChangeListenerRequest) returns (UnregisterCarrierConfigChangeListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsConfigForIdentifiedCarrier (IsConfigForIdentifiedCarrierRequest) returns (IsConfigForIdentifiedCarrierResponse);
+}
+
+service CarrierConfigManagerApnService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerBsfService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CarrierConfigManagerCarrierConfigChangeListenerService {
   rpc OnCarrierConfigChanged (OnCarrierConfigChangedRequest) returns (OnCarrierConfigChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerGpsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsEmergencyService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsRttService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsServiceEntitlementService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsSmsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsSsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsVoiceService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsVtService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerImsWfcService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CarrierConfigManagerIwlanService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

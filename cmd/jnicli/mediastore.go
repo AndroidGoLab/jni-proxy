@@ -33,6 +33,25 @@ var mediastoreMediaStoreNewMediaStoreCmd = &cobra.Command{
 	},
 }
 
+var mediastoreMediaStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediastoreMediaStoreCanManageMediaCmd = &cobra.Command{
 	Use:   "can-manage-media",
 	Short: "CanManageMedia RPC",
@@ -604,6 +623,22 @@ var mediastoreMediaStoreAudioCmd = &cobra.Command{
 	Short: "MediaStoreAudioService operations",
 }
 
+var mediastoreMediaStoreAudioToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreAudioServiceClient(grpcConn)
+		req := &pb.MediaStoreAudioToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediastoreMediaStoreAudioKeyForCmd = &cobra.Command{
 	Use:   "key-for",
 	Short: "KeyFor RPC",
@@ -623,9 +658,46 @@ var mediastoreMediaStoreAudioKeyForCmd = &cobra.Command{
 	},
 }
 
+var mediastoreMediaStoreDownloadColumnsCmd = &cobra.Command{
+	Use:   "media-store-download-columns",
+	Short: "MediaStoreDownloadColumnsService operations",
+}
+
+var mediastoreMediaStoreDownloadColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreDownloadColumnsServiceClient(grpcConn)
+		req := &pb.MediaStoreDownloadColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediastoreMediaStoreDownloadsCmd = &cobra.Command{
 	Use:   "media-store-downloads",
 	Short: "MediaStoreDownloadsService operations",
+}
+
+var mediastoreMediaStoreDownloadsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreDownloadsServiceClient(grpcConn)
+		req := &pb.MediaStoreDownloadsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var mediastoreMediaStoreDownloadsGetContentUri1Cmd = &cobra.Command{
@@ -674,6 +746,22 @@ var mediastoreMediaStoreFilesCmd = &cobra.Command{
 	Short: "MediaStoreFilesService operations",
 }
 
+var mediastoreMediaStoreFilesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreFilesServiceClient(grpcConn)
+		req := &pb.MediaStoreFilesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediastoreMediaStoreFilesGetContentUri1Cmd = &cobra.Command{
 	Use:   "get-content-uri1",
 	Short: "GetContentUri1 RPC",
@@ -715,9 +803,88 @@ var mediastoreMediaStoreFilesGetContentUri2_1Cmd = &cobra.Command{
 	},
 }
 
+var mediastoreMediaStoreImagesCmd = &cobra.Command{
+	Use:   "media-store-images",
+	Short: "MediaStoreImagesService operations",
+}
+
+var mediastoreMediaStoreImagesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreImagesServiceClient(grpcConn)
+		req := &pb.MediaStoreImagesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediastoreMediaStoreMediaColumnsCmd = &cobra.Command{
+	Use:   "media-store-media-columns",
+	Short: "MediaStoreMediaColumnsService operations",
+}
+
+var mediastoreMediaStoreMediaColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreMediaColumnsServiceClient(grpcConn)
+		req := &pb.MediaStoreMediaColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediastoreMediaStorePickerMediaColumnsCmd = &cobra.Command{
+	Use:   "media-store-picker-media-columns",
+	Short: "MediaStorePickerMediaColumnsService operations",
+}
+
+var mediastoreMediaStorePickerMediaColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStorePickerMediaColumnsServiceClient(grpcConn)
+		req := &pb.MediaStorePickerMediaColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediastoreMediaStoreVideoCmd = &cobra.Command{
 	Use:   "media-store-video",
 	Short: "MediaStoreVideoService operations",
+}
+
+var mediastoreMediaStoreVideoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStoreVideoServiceClient(grpcConn)
+		req := &pb.MediaStoreVideoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var mediastoreMediaStoreVideoQueryCmd = &cobra.Command{
@@ -747,6 +914,8 @@ var mediastoreMediaStoreVideoQueryCmd = &cobra.Command{
 
 func init() {
 	mediastoreMediaStoreCmd.AddCommand(mediastoreMediaStoreNewMediaStoreCmd)
+	mediastoreMediaStoreToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediastoreMediaStoreCmd.AddCommand(mediastoreMediaStoreToStringCmd)
 	mediastoreMediaStoreCanManageMediaCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediastoreMediaStoreCanManageMediaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediastoreMediaStoreCmd.AddCommand(mediastoreMediaStoreCanManageMediaCmd)
@@ -837,21 +1006,33 @@ func init() {
 	mediastoreMediaStoreSetRequireOriginalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediastoreMediaStoreCmd.AddCommand(mediastoreMediaStoreSetRequireOriginalCmd)
 	mediastoreCmd.AddCommand(mediastoreMediaStoreCmd)
+	mediastoreMediaStoreAudioCmd.AddCommand(mediastoreMediaStoreAudioToStringCmd)
 	mediastoreMediaStoreAudioKeyForCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediastoreMediaStoreAudioCmd.AddCommand(mediastoreMediaStoreAudioKeyForCmd)
 	mediastoreCmd.AddCommand(mediastoreMediaStoreAudioCmd)
+	mediastoreMediaStoreDownloadColumnsCmd.AddCommand(mediastoreMediaStoreDownloadColumnsToStringCmd)
+	mediastoreCmd.AddCommand(mediastoreMediaStoreDownloadColumnsCmd)
+	mediastoreMediaStoreDownloadsCmd.AddCommand(mediastoreMediaStoreDownloadsToStringCmd)
 	mediastoreMediaStoreDownloadsGetContentUri1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediastoreMediaStoreDownloadsCmd.AddCommand(mediastoreMediaStoreDownloadsGetContentUri1Cmd)
 	mediastoreMediaStoreDownloadsGetContentUri2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediastoreMediaStoreDownloadsGetContentUri2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediastoreMediaStoreDownloadsCmd.AddCommand(mediastoreMediaStoreDownloadsGetContentUri2_1Cmd)
 	mediastoreCmd.AddCommand(mediastoreMediaStoreDownloadsCmd)
+	mediastoreMediaStoreFilesCmd.AddCommand(mediastoreMediaStoreFilesToStringCmd)
 	mediastoreMediaStoreFilesGetContentUri1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediastoreMediaStoreFilesCmd.AddCommand(mediastoreMediaStoreFilesGetContentUri1Cmd)
 	mediastoreMediaStoreFilesGetContentUri2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediastoreMediaStoreFilesGetContentUri2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediastoreMediaStoreFilesCmd.AddCommand(mediastoreMediaStoreFilesGetContentUri2_1Cmd)
 	mediastoreCmd.AddCommand(mediastoreMediaStoreFilesCmd)
+	mediastoreMediaStoreImagesCmd.AddCommand(mediastoreMediaStoreImagesToStringCmd)
+	mediastoreCmd.AddCommand(mediastoreMediaStoreImagesCmd)
+	mediastoreMediaStoreMediaColumnsCmd.AddCommand(mediastoreMediaStoreMediaColumnsToStringCmd)
+	mediastoreCmd.AddCommand(mediastoreMediaStoreMediaColumnsCmd)
+	mediastoreMediaStorePickerMediaColumnsCmd.AddCommand(mediastoreMediaStorePickerMediaColumnsToStringCmd)
+	mediastoreCmd.AddCommand(mediastoreMediaStorePickerMediaColumnsCmd)
+	mediastoreMediaStoreVideoCmd.AddCommand(mediastoreMediaStoreVideoToStringCmd)
 	mediastoreMediaStoreVideoQueryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediastoreMediaStoreVideoQueryCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediastoreMediaStoreVideoQueryCmd.Flags().Int64("arg2", 0, "arg2 (int64)")

@@ -111,6 +111,25 @@ var drawableLevelListDrawableMutateCmd = &cobra.Command{
 	},
 }
 
+var drawableLevelListDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLevelListDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableLayerDrawableCmd = &cobra.Command{
 	Use:   "layer-drawable",
 	Short: "LayerDrawableService operations",
@@ -1795,6 +1814,25 @@ var drawableLayerDrawableUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableLayerDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayerDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableVectorDrawableCmd = &cobra.Command{
 	Use:   "vector-drawable",
 	Short: "VectorDrawableService operations",
@@ -2241,6 +2279,25 @@ var drawableVectorDrawableSetTintListCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTintList(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableVectorDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVectorDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3059,6 +3116,25 @@ var drawableContainerUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableContainerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContainerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableContainerDrawableContainerStateCmd = &cobra.Command{
 	Use:   "container-drawable-container-state",
 	Short: "ContainerDrawableContainerStateService operations",
@@ -3424,6 +3500,22 @@ var drawableContainerDrawableContainerStateSetVariablePaddingCmd = &cobra.Comman
 	},
 }
 
+var drawableContainerDrawableContainerStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContainerDrawableContainerStateServiceClient(grpcConn)
+		req := &pb.ContainerDrawableContainerStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableStateListDrawableCmd = &cobra.Command{
 	Use:   "state-list-drawable",
 	Short: "StateListDrawableService operations",
@@ -3665,6 +3757,25 @@ var drawableStateListDrawableMutateCmd = &cobra.Command{
 	},
 }
 
+var drawableStateListDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStateListDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableIconCmd = &cobra.Command{
 	Use:   "icon",
 	Short: "IconService operations",
@@ -3874,7 +3985,7 @@ var drawableIconToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIconServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.IconToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -4124,6 +4235,22 @@ var drawableIconOnDrawableLoadedListenerOnDrawableLoadedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDrawableLoaded(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableIconOnDrawableLoadedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIconOnDrawableLoadedListenerServiceClient(grpcConn)
+		req := &pb.IconOnDrawableLoadedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4750,6 +4877,25 @@ var drawableShapeDrawableSetTintListCmd = &cobra.Command{
 	},
 }
 
+var drawableShapeDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShapeDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableShapeDrawableShaderFactoryCmd = &cobra.Command{
 	Use:   "shape-drawable-shader-factory",
 	Short: "ShapeDrawableShaderFactoryService operations",
@@ -4770,6 +4916,22 @@ var drawableShapeDrawableShaderFactoryResizeCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Resize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableShapeDrawableShaderFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShapeDrawableShaderFactoryServiceClient(grpcConn)
+		req := &pb.ShapeDrawableShaderFactoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5255,6 +5417,25 @@ var drawableColorStateListDrawableUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableColorStateListDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorStateListDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawablePictureDrawableCmd = &cobra.Command{
 	Use:   "picture-drawable",
 	Short: "PictureDrawableService operations",
@@ -5436,6 +5617,25 @@ var drawablePictureDrawableSetPictureCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPicture(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawablePictureDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6562,6 +6762,22 @@ var drawableDrawableUnscheduleSelfCmd = &cobra.Command{
 	},
 }
 
+var drawableDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrawableServiceClient(grpcConn)
+		req := &pb.DrawableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableDrawableCreateFromPathCmd = &cobra.Command{
 	Use:   "create-from-path",
 	Short: "CreateFromPath RPC",
@@ -6855,6 +7071,22 @@ var drawableCallbackUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceClient(grpcConn)
+		req := &pb.CallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableConstantStateCmd = &cobra.Command{
 	Use:   "constant-state",
 	Short: "ConstantStateService operations",
@@ -6942,6 +7174,22 @@ var drawableConstantStateNewDrawable2_2Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.NewDrawable2_2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableConstantStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConstantStateServiceClient(grpcConn)
+		req := &pb.ConstantStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7766,6 +8014,25 @@ var drawableAdaptiveIconDrawableUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableAdaptiveIconDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdaptiveIconDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableAdaptiveIconDrawableGetExtraInsetFractionCmd = &cobra.Command{
 	Use:   "get-extra-inset-fraction",
 	Short: "GetExtraInsetFraction RPC",
@@ -8196,6 +8463,25 @@ var drawableColorDrawableSetTintListCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTintList(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableColorDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8860,6 +9146,25 @@ var drawableAnimatedVectorDrawableUnregisterAnimationCallbackCmd = &cobra.Comman
 	},
 }
 
+var drawableAnimatedVectorDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatedVectorDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableClipDrawableCmd = &cobra.Command{
 	Use:   "clip-drawable",
 	Short: "ClipDrawableService operations",
@@ -8984,6 +9289,25 @@ var drawableClipDrawableInflateCmd = &cobra.Command{
 	},
 }
 
+var drawableClipDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClipDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawablePaintDrawableCmd = &cobra.Command{
 	Use:   "paint-drawable",
 	Short: "PaintDrawableService operations",
@@ -9042,6 +9366,25 @@ var drawablePaintDrawableSetCornerRadiusCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetCornerRadius(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawablePaintDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10338,9 +10681,44 @@ var drawableGradientDrawableSetUseLevelCmd = &cobra.Command{
 	},
 }
 
+var drawableGradientDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGradientDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableGradientDrawableOrientationCmd = &cobra.Command{
 	Use:   "gradient-drawable-orientation",
 	Short: "GradientDrawableOrientationService operations",
+}
+
+var drawableGradientDrawableOrientationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGradientDrawableOrientationServiceClient(grpcConn)
+		req := &pb.GradientDrawableOrientationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var drawableGradientDrawableOrientationValuesCmd = &cobra.Command{
@@ -10437,6 +10815,22 @@ var drawableAnimatable2UnregisterAnimationCallbackCmd = &cobra.Command{
 	},
 }
 
+var drawableAnimatable2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatable2ServiceClient(grpcConn)
+		req := &pb.Animatable2ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableAnimatable2AnimationCallbackCmd = &cobra.Command{
 	Use:   "animatable2animation-callback",
 	Short: "Animatable2AnimationCallbackService operations",
@@ -10473,6 +10867,22 @@ var drawableAnimatable2AnimationCallbackOnAnimationStartCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAnimationStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableAnimatable2AnimationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatable2AnimationCallbackServiceClient(grpcConn)
+		req := &pb.Animatable2AnimationCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11374,6 +11784,25 @@ var drawableBitmapDrawableSetTintListCmd = &cobra.Command{
 	},
 }
 
+var drawableBitmapDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableTransitionDrawableCmd = &cobra.Command{
 	Use:   "transition-drawable",
 	Short: "TransitionDrawableService operations",
@@ -11517,6 +11946,25 @@ var drawableTransitionDrawableStartTransitionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.StartTransition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableTransitionDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransitionDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12128,6 +12576,22 @@ var drawableWrapperUnscheduleDrawableCmd = &cobra.Command{
 	},
 }
 
+var drawableWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWrapperServiceClient(grpcConn)
+		req := &pb.WrapperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableRippleDrawableCmd = &cobra.Command{
 	Use:   "ripple-drawable",
 	Short: "RippleDrawableService operations",
@@ -12699,6 +13163,25 @@ var drawableRippleDrawableSetVisibleCmd = &cobra.Command{
 	},
 }
 
+var drawableRippleDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRippleDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableScaleDrawableCmd = &cobra.Command{
 	Use:   "scale-drawable",
 	Short: "ScaleDrawableService operations",
@@ -12819,6 +13302,25 @@ var drawableScaleDrawableInflateCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.Inflate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableScaleDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13168,6 +13670,25 @@ var drawableRotateDrawableSetToDegreesCmd = &cobra.Command{
 	},
 }
 
+var drawableRotateDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRotateDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableInsetDrawableCmd = &cobra.Command{
 	Use:   "inset-drawable",
 	Short: "InsetDrawableService operations",
@@ -13361,6 +13882,25 @@ var drawableInsetDrawableInflateCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.Inflate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableInsetDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInsetDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14028,6 +14568,25 @@ var drawableNinePatchDrawableSetTintListCmd = &cobra.Command{
 	},
 }
 
+var drawableNinePatchDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNinePatchDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableAnimationDrawableCmd = &cobra.Command{
 	Use:   "animation-drawable",
 	Short: "AnimationDrawableService operations",
@@ -14351,6 +14910,25 @@ var drawableAnimationDrawableUnscheduleSelfCmd = &cobra.Command{
 	},
 }
 
+var drawableAnimationDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimationDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableAnimatedStateListDrawableCmd = &cobra.Command{
 	Use:   "animated-state-list-drawable",
 	Short: "AnimatedStateListDrawableService operations",
@@ -14528,6 +15106,25 @@ var drawableAnimatedStateListDrawableSetVisibleCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetVisible(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drawableAnimatedStateListDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatedStateListDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15013,6 +15610,25 @@ var drawableAnimatedImageDrawableUnregisterAnimationCallbackCmd = &cobra.Command
 	},
 }
 
+var drawableAnimatedImageDrawableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatedImageDrawableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drawableAnimatableCmd = &cobra.Command{
 	Use:   "animatable",
 	Short: "AnimatableService operations",
@@ -15066,6 +15682,22 @@ var drawableAnimatableStopCmd = &cobra.Command{
 	},
 }
 
+var drawableAnimatableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatableServiceClient(grpcConn)
+		req := &pb.AnimatableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	drawableLevelListDrawableCmd.AddCommand(drawableLevelListDrawableNewLevelListDrawableCmd)
 	drawableLevelListDrawableAddLevelCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15081,6 +15713,8 @@ func init() {
 	drawableLevelListDrawableCmd.AddCommand(drawableLevelListDrawableInflateCmd)
 	drawableLevelListDrawableMutateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableLevelListDrawableCmd.AddCommand(drawableLevelListDrawableMutateCmd)
+	drawableLevelListDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableLevelListDrawableCmd.AddCommand(drawableLevelListDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableLevelListDrawableCmd)
 	drawableLayerDrawableNewLayerDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableLayerDrawableCmd.AddCommand(drawableLayerDrawableNewLayerDrawableCmd)
@@ -15321,6 +15955,8 @@ func init() {
 	drawableLayerDrawableUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableLayerDrawableUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableLayerDrawableCmd.AddCommand(drawableLayerDrawableUnscheduleDrawableCmd)
+	drawableLayerDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableLayerDrawableCmd.AddCommand(drawableLayerDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableLayerDrawableCmd)
 	drawableVectorDrawableCmd.AddCommand(drawableVectorDrawableNewVectorDrawableCmd)
 	drawableVectorDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15376,6 +16012,8 @@ func init() {
 	drawableVectorDrawableSetTintListCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableVectorDrawableSetTintListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableVectorDrawableCmd.AddCommand(drawableVectorDrawableSetTintListCmd)
+	drawableVectorDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableVectorDrawableCmd.AddCommand(drawableVectorDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableVectorDrawableCmd)
 	drawableContainerCmd.AddCommand(drawableContainerNewContainerCmd)
 	drawableContainerApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15481,6 +16119,8 @@ func init() {
 	drawableContainerUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableContainerUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableContainerCmd.AddCommand(drawableContainerUnscheduleDrawableCmd)
+	drawableContainerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableContainerCmd.AddCommand(drawableContainerToStringCmd)
 	drawableCmd.AddCommand(drawableContainerCmd)
 	drawableContainerDrawableContainerStateAddChildCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableContainerDrawableContainerStateCmd.AddCommand(drawableContainerDrawableContainerStateAddChildCmd)
@@ -15511,6 +16151,7 @@ func init() {
 	drawableContainerDrawableContainerStateCmd.AddCommand(drawableContainerDrawableContainerStateSetExitFadeDurationCmd)
 	drawableContainerDrawableContainerStateSetVariablePaddingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	drawableContainerDrawableContainerStateCmd.AddCommand(drawableContainerDrawableContainerStateSetVariablePaddingCmd)
+	drawableContainerDrawableContainerStateCmd.AddCommand(drawableContainerDrawableContainerStateToStringCmd)
 	drawableCmd.AddCommand(drawableContainerDrawableContainerStateCmd)
 	drawableStateListDrawableCmd.AddCommand(drawableStateListDrawableNewStateListDrawableCmd)
 	drawableStateListDrawableAddStateCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15543,6 +16184,8 @@ func init() {
 	drawableStateListDrawableCmd.AddCommand(drawableStateListDrawableIsStatefulCmd)
 	drawableStateListDrawableMutateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableStateListDrawableCmd.AddCommand(drawableStateListDrawableMutateCmd)
+	drawableStateListDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableStateListDrawableCmd.AddCommand(drawableStateListDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableStateListDrawableCmd)
 	drawableIconCmd.AddCommand(drawableIconDescribeContentsCmd)
 	drawableIconCmd.AddCommand(drawableIconGetResIdCmd)
@@ -15593,6 +16236,7 @@ func init() {
 	drawableCmd.AddCommand(drawableIconCmd)
 	drawableIconOnDrawableLoadedListenerOnDrawableLoadedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableIconOnDrawableLoadedListenerCmd.AddCommand(drawableIconOnDrawableLoadedListenerOnDrawableLoadedCmd)
+	drawableIconOnDrawableLoadedListenerCmd.AddCommand(drawableIconOnDrawableLoadedListenerToStringCmd)
 	drawableCmd.AddCommand(drawableIconOnDrawableLoadedListenerCmd)
 	drawableShapeDrawableCmd.AddCommand(drawableShapeDrawableNewShapeDrawableCmd)
 	drawableShapeDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15673,10 +16317,13 @@ func init() {
 	drawableShapeDrawableSetTintListCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableShapeDrawableSetTintListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableShapeDrawableCmd.AddCommand(drawableShapeDrawableSetTintListCmd)
+	drawableShapeDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableShapeDrawableCmd.AddCommand(drawableShapeDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableShapeDrawableCmd)
 	drawableShapeDrawableShaderFactoryResizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	drawableShapeDrawableShaderFactoryResizeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	drawableShapeDrawableShaderFactoryCmd.AddCommand(drawableShapeDrawableShaderFactoryResizeCmd)
+	drawableShapeDrawableShaderFactoryCmd.AddCommand(drawableShapeDrawableShaderFactoryToStringCmd)
 	drawableCmd.AddCommand(drawableShapeDrawableShaderFactoryCmd)
 	drawableColorStateListDrawableCmd.AddCommand(drawableColorStateListDrawableNewColorStateListDrawableCmd)
 	drawableColorStateListDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15736,6 +16383,8 @@ func init() {
 	drawableColorStateListDrawableUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableColorStateListDrawableUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableColorStateListDrawableCmd.AddCommand(drawableColorStateListDrawableUnscheduleDrawableCmd)
+	drawableColorStateListDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableColorStateListDrawableCmd.AddCommand(drawableColorStateListDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableColorStateListDrawableCmd)
 	drawablePictureDrawableNewPictureDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawablePictureDrawableCmd.AddCommand(drawablePictureDrawableNewPictureDrawableCmd)
@@ -15759,6 +16408,8 @@ func init() {
 	drawablePictureDrawableSetPictureCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawablePictureDrawableSetPictureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawablePictureDrawableCmd.AddCommand(drawablePictureDrawableSetPictureCmd)
+	drawablePictureDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawablePictureDrawableCmd.AddCommand(drawablePictureDrawableToStringCmd)
 	drawableCmd.AddCommand(drawablePictureDrawableCmd)
 	drawableDrawableApplyThemeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableDrawableCmd.AddCommand(drawableDrawableApplyThemeCmd)
@@ -15867,6 +16518,7 @@ func init() {
 	drawableDrawableCmd.AddCommand(drawableDrawableSetVisibleCmd)
 	drawableDrawableUnscheduleSelfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableDrawableCmd.AddCommand(drawableDrawableUnscheduleSelfCmd)
+	drawableDrawableCmd.AddCommand(drawableDrawableToStringCmd)
 	drawableDrawableCreateFromPathCmd.Flags().String("arg0", "", "arg0 (string)")
 	drawableDrawableCmd.AddCommand(drawableDrawableCreateFromPathCmd)
 	drawableDrawableCreateFromResourceStream4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15912,6 +16564,7 @@ func init() {
 	drawableCallbackUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableCallbackUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableCallbackCmd.AddCommand(drawableCallbackUnscheduleDrawableCmd)
+	drawableCallbackCmd.AddCommand(drawableCallbackToStringCmd)
 	drawableCmd.AddCommand(drawableCallbackCmd)
 	drawableConstantStateCmd.AddCommand(drawableConstantStateCanApplyThemeCmd)
 	drawableConstantStateCmd.AddCommand(drawableConstantStateGetChangingConfigurationsCmd)
@@ -15921,6 +16574,7 @@ func init() {
 	drawableConstantStateNewDrawable2_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableConstantStateNewDrawable2_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableConstantStateCmd.AddCommand(drawableConstantStateNewDrawable2_2Cmd)
+	drawableConstantStateCmd.AddCommand(drawableConstantStateToStringCmd)
 	drawableCmd.AddCommand(drawableConstantStateCmd)
 	drawableAdaptiveIconDrawableNewAdaptiveIconDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAdaptiveIconDrawableNewAdaptiveIconDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -16028,6 +16682,8 @@ func init() {
 	drawableAdaptiveIconDrawableUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAdaptiveIconDrawableUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableAdaptiveIconDrawableCmd.AddCommand(drawableAdaptiveIconDrawableUnscheduleDrawableCmd)
+	drawableAdaptiveIconDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableAdaptiveIconDrawableCmd.AddCommand(drawableAdaptiveIconDrawableToStringCmd)
 	drawableAdaptiveIconDrawableGetExtraInsetFractionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableAdaptiveIconDrawableCmd.AddCommand(drawableAdaptiveIconDrawableGetExtraInsetFractionCmd)
 	drawableCmd.AddCommand(drawableAdaptiveIconDrawableCmd)
@@ -16082,6 +16738,8 @@ func init() {
 	drawableColorDrawableSetTintListCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableColorDrawableSetTintListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableColorDrawableCmd.AddCommand(drawableColorDrawableSetTintListCmd)
+	drawableColorDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableColorDrawableCmd.AddCommand(drawableColorDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableColorDrawableCmd)
 	drawableAnimatedVectorDrawableCmd.AddCommand(drawableAnimatedVectorDrawableNewAnimatedVectorDrawableCmd)
 	drawableAnimatedVectorDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16166,6 +16824,8 @@ func init() {
 	drawableAnimatedVectorDrawableUnregisterAnimationCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableAnimatedVectorDrawableUnregisterAnimationCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimatedVectorDrawableCmd.AddCommand(drawableAnimatedVectorDrawableUnregisterAnimationCallbackCmd)
+	drawableAnimatedVectorDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableAnimatedVectorDrawableCmd.AddCommand(drawableAnimatedVectorDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatedVectorDrawableCmd)
 	drawableClipDrawableNewClipDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableClipDrawableNewClipDrawableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -16185,6 +16845,8 @@ func init() {
 	drawableClipDrawableInflateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	drawableClipDrawableInflateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	drawableClipDrawableCmd.AddCommand(drawableClipDrawableInflateCmd)
+	drawableClipDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableClipDrawableCmd.AddCommand(drawableClipDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableClipDrawableCmd)
 	drawablePaintDrawableCmd.AddCommand(drawablePaintDrawableNewPaintDrawableCmd)
 	drawablePaintDrawableSetCornerRadiiCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16193,6 +16855,8 @@ func init() {
 	drawablePaintDrawableSetCornerRadiusCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawablePaintDrawableSetCornerRadiusCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	drawablePaintDrawableCmd.AddCommand(drawablePaintDrawableSetCornerRadiusCmd)
+	drawablePaintDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawablePaintDrawableCmd.AddCommand(drawablePaintDrawableToStringCmd)
 	drawableCmd.AddCommand(drawablePaintDrawableCmd)
 	drawableGradientDrawableCmd.AddCommand(drawableGradientDrawableNewGradientDrawableCmd)
 	drawableGradientDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16362,7 +17026,10 @@ func init() {
 	drawableGradientDrawableSetUseLevelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableGradientDrawableSetUseLevelCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	drawableGradientDrawableCmd.AddCommand(drawableGradientDrawableSetUseLevelCmd)
+	drawableGradientDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableGradientDrawableCmd.AddCommand(drawableGradientDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableGradientDrawableCmd)
+	drawableGradientDrawableOrientationCmd.AddCommand(drawableGradientDrawableOrientationToStringCmd)
 	drawableGradientDrawableOrientationCmd.AddCommand(drawableGradientDrawableOrientationValuesCmd)
 	drawableGradientDrawableOrientationValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	drawableGradientDrawableOrientationCmd.AddCommand(drawableGradientDrawableOrientationValueOfCmd)
@@ -16372,11 +17039,13 @@ func init() {
 	drawableAnimatable2Cmd.AddCommand(drawableAnimatable2RegisterAnimationCallbackCmd)
 	drawableAnimatable2UnregisterAnimationCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimatable2Cmd.AddCommand(drawableAnimatable2UnregisterAnimationCallbackCmd)
+	drawableAnimatable2Cmd.AddCommand(drawableAnimatable2ToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatable2Cmd)
 	drawableAnimatable2AnimationCallbackOnAnimationEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimatable2AnimationCallbackCmd.AddCommand(drawableAnimatable2AnimationCallbackOnAnimationEndCmd)
 	drawableAnimatable2AnimationCallbackOnAnimationStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimatable2AnimationCallbackCmd.AddCommand(drawableAnimatable2AnimationCallbackOnAnimationStartCmd)
+	drawableAnimatable2AnimationCallbackCmd.AddCommand(drawableAnimatable2AnimationCallbackToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatable2AnimationCallbackCmd)
 	drawableBitmapDrawableCmd.AddCommand(drawableBitmapDrawableNewBitmapDrawableCmd)
 	drawableBitmapDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16488,6 +17157,8 @@ func init() {
 	drawableBitmapDrawableSetTintListCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableBitmapDrawableSetTintListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableBitmapDrawableCmd.AddCommand(drawableBitmapDrawableSetTintListCmd)
+	drawableBitmapDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableBitmapDrawableCmd.AddCommand(drawableBitmapDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableBitmapDrawableCmd)
 	drawableTransitionDrawableNewTransitionDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableTransitionDrawableCmd.AddCommand(drawableTransitionDrawableNewTransitionDrawableCmd)
@@ -16507,6 +17178,8 @@ func init() {
 	drawableTransitionDrawableStartTransitionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableTransitionDrawableStartTransitionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	drawableTransitionDrawableCmd.AddCommand(drawableTransitionDrawableStartTransitionCmd)
+	drawableTransitionDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableTransitionDrawableCmd.AddCommand(drawableTransitionDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableTransitionDrawableCmd)
 	drawableWrapperApplyThemeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableWrapperCmd.AddCommand(drawableWrapperApplyThemeCmd)
@@ -16569,6 +17242,7 @@ func init() {
 	drawableWrapperUnscheduleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableWrapperUnscheduleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drawableWrapperCmd.AddCommand(drawableWrapperUnscheduleDrawableCmd)
+	drawableWrapperCmd.AddCommand(drawableWrapperToStringCmd)
 	drawableCmd.AddCommand(drawableWrapperCmd)
 	drawableRippleDrawableNewRippleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableRippleDrawableNewRippleDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -16646,6 +17320,8 @@ func init() {
 	drawableRippleDrawableSetVisibleCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	drawableRippleDrawableSetVisibleCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	drawableRippleDrawableCmd.AddCommand(drawableRippleDrawableSetVisibleCmd)
+	drawableRippleDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableRippleDrawableCmd.AddCommand(drawableRippleDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableRippleDrawableCmd)
 	drawableScaleDrawableNewScaleDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableScaleDrawableNewScaleDrawableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -16666,6 +17342,8 @@ func init() {
 	drawableScaleDrawableInflateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	drawableScaleDrawableInflateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	drawableScaleDrawableCmd.AddCommand(drawableScaleDrawableInflateCmd)
+	drawableScaleDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableScaleDrawableCmd.AddCommand(drawableScaleDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableScaleDrawableCmd)
 	drawableRotateDrawableCmd.AddCommand(drawableRotateDrawableNewRotateDrawableCmd)
 	drawableRotateDrawableApplyThemeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16710,6 +17388,8 @@ func init() {
 	drawableRotateDrawableSetToDegreesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableRotateDrawableSetToDegreesCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	drawableRotateDrawableCmd.AddCommand(drawableRotateDrawableSetToDegreesCmd)
+	drawableRotateDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableRotateDrawableCmd.AddCommand(drawableRotateDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableRotateDrawableCmd)
 	drawableInsetDrawableNewInsetDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableInsetDrawableNewInsetDrawableCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -16737,6 +17417,8 @@ func init() {
 	drawableInsetDrawableInflateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	drawableInsetDrawableInflateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	drawableInsetDrawableCmd.AddCommand(drawableInsetDrawableInflateCmd)
+	drawableInsetDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableInsetDrawableCmd.AddCommand(drawableInsetDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableInsetDrawableCmd)
 	drawableNinePatchDrawableNewNinePatchDrawableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableNinePatchDrawableNewNinePatchDrawableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -16822,6 +17504,8 @@ func init() {
 	drawableNinePatchDrawableSetTintListCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableNinePatchDrawableSetTintListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableNinePatchDrawableCmd.AddCommand(drawableNinePatchDrawableSetTintListCmd)
+	drawableNinePatchDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableNinePatchDrawableCmd.AddCommand(drawableNinePatchDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableNinePatchDrawableCmd)
 	drawableAnimationDrawableCmd.AddCommand(drawableAnimationDrawableNewAnimationDrawableCmd)
 	drawableAnimationDrawableAddFrameCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16864,6 +17548,8 @@ func init() {
 	drawableAnimationDrawableUnscheduleSelfCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableAnimationDrawableUnscheduleSelfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimationDrawableCmd.AddCommand(drawableAnimationDrawableUnscheduleSelfCmd)
+	drawableAnimationDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableAnimationDrawableCmd.AddCommand(drawableAnimationDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableAnimationDrawableCmd)
 	drawableAnimatedStateListDrawableCmd.AddCommand(drawableAnimatedStateListDrawableNewAnimatedStateListDrawableCmd)
 	drawableAnimatedStateListDrawableAddStateCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16890,6 +17576,8 @@ func init() {
 	drawableAnimatedStateListDrawableSetVisibleCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	drawableAnimatedStateListDrawableSetVisibleCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	drawableAnimatedStateListDrawableCmd.AddCommand(drawableAnimatedStateListDrawableSetVisibleCmd)
+	drawableAnimatedStateListDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableAnimatedStateListDrawableCmd.AddCommand(drawableAnimatedStateListDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatedStateListDrawableCmd)
 	drawableAnimatedImageDrawableCmd.AddCommand(drawableAnimatedImageDrawableNewAnimatedImageDrawableCmd)
 	drawableAnimatedImageDrawableClearAnimationCallbacksCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16949,10 +17637,13 @@ func init() {
 	drawableAnimatedImageDrawableUnregisterAnimationCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drawableAnimatedImageDrawableUnregisterAnimationCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drawableAnimatedImageDrawableCmd.AddCommand(drawableAnimatedImageDrawableUnregisterAnimationCallbackCmd)
+	drawableAnimatedImageDrawableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drawableAnimatedImageDrawableCmd.AddCommand(drawableAnimatedImageDrawableToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatedImageDrawableCmd)
 	drawableAnimatableCmd.AddCommand(drawableAnimatableIsRunningCmd)
 	drawableAnimatableCmd.AddCommand(drawableAnimatableStartCmd)
 	drawableAnimatableCmd.AddCommand(drawableAnimatableStopCmd)
+	drawableAnimatableCmd.AddCommand(drawableAnimatableToStringCmd)
 	drawableCmd.AddCommand(drawableAnimatableCmd)
 	rootCmd.AddCommand(drawableCmd)
 }

@@ -111,6 +111,17 @@ func (c *ServiceClient) SetUnderlyingNetworks(ctx context.Context, handle int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Prepare calls the Prepare RPC.
 func (c *ServiceClient) Prepare(ctx context.Context, handle int64, arg0 int64) (int64, error) {
 	resp, err := c.svc.Prepare(ctx, &pb.PrepareRequest{
@@ -362,6 +373,15 @@ func (c *ServiceBuilderClient) SetUnderlyingNetworks(ctx context.Context, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ServiceBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -55,6 +55,22 @@ var mbmsStreamingServiceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mbmsStreamingServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamingServiceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsStreamingSessionCallbackCmd = &cobra.Command{
 	Use:   "streaming-session-callback",
 	Short: "StreamingSessionCallbackService operations",
@@ -120,6 +136,25 @@ var mbmsStreamingSessionCallbackOnMiddlewareReadyCmd = &cobra.Command{
 	},
 }
 
+var mbmsStreamingSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamingSessionCallbackServiceClient(grpcConn)
+		req := &pb.StreamingSessionCallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsDownloadProgressListenerCmd = &cobra.Command{
 	Use:   "download-progress-listener",
 	Short: "DownloadProgressListenerService operations",
@@ -171,6 +206,25 @@ var mbmsDownloadProgressListenerOnProgressUpdatedCmd = &cobra.Command{
 			req.Arg5 = v
 		}
 		resp, err := client.OnProgressUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsDownloadProgressListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadProgressListenerServiceClient(grpcConn)
+		req := &pb.DownloadProgressListenerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -333,6 +387,22 @@ var mbmsServiceInfoHashCodeCmd = &cobra.Command{
 	},
 }
 
+var mbmsServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsStreamingServiceCmd = &cobra.Command{
 	Use:   "streaming-service",
 	Short: "StreamingServiceService operations",
@@ -386,6 +456,148 @@ var mbmsStreamingServiceGetPlaybackUriCmd = &cobra.Command{
 	},
 }
 
+var mbmsStreamingServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamingServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsCmd = &cobra.Command{
+	Use:   "errors",
+	Short: "ErrorsService operations",
+}
+
+var mbmsErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsDownloadErrorsCmd = &cobra.Command{
+	Use:   "errors-download-errors",
+	Short: "ErrorsDownloadErrorsService operations",
+}
+
+var mbmsErrorsDownloadErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsDownloadErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsGeneralErrorsCmd = &cobra.Command{
+	Use:   "errors-general-errors",
+	Short: "ErrorsGeneralErrorsService operations",
+}
+
+var mbmsErrorsGeneralErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsGeneralErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsGroupCallErrorsCmd = &cobra.Command{
+	Use:   "errors-group-call-errors",
+	Short: "ErrorsGroupCallErrorsService operations",
+}
+
+var mbmsErrorsGroupCallErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsGroupCallErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsInitializationErrorsCmd = &cobra.Command{
+	Use:   "errors-initialization-errors",
+	Short: "ErrorsInitializationErrorsService operations",
+}
+
+var mbmsErrorsInitializationErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsInitializationErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsErrorsStreamingErrorsCmd = &cobra.Command{
+	Use:   "errors-streaming-errors",
+	Short: "ErrorsStreamingErrorsService operations",
+}
+
+var mbmsErrorsStreamingErrorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorsStreamingErrorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsDownloadReceiverCmd = &cobra.Command{
 	Use:   "download-receiver",
 	Short: "DownloadReceiverService operations",
@@ -425,6 +637,25 @@ var mbmsDownloadReceiverOnReceiveCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnReceive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsDownloadReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadReceiverServiceClient(grpcConn)
+		req := &pb.DownloadReceiverToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -497,6 +728,46 @@ var mbmsDownloadSessionCallbackOnMiddlewareReadyCmd = &cobra.Command{
 	},
 }
 
+var mbmsDownloadSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadSessionCallbackServiceClient(grpcConn)
+		req := &pb.DownloadSessionCallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsGroupCallSessionCallbackCmd = &cobra.Command{
+	Use:   "group-call-session-callback",
+	Short: "GroupCallSessionCallbackService operations",
+}
+
+var mbmsGroupCallSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGroupCallSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsDownloadStatusListenerCmd = &cobra.Command{
 	Use:   "download-status-listener",
 	Short: "DownloadStatusListenerService operations",
@@ -539,6 +810,25 @@ var mbmsDownloadStatusListenerOnStatusUpdatedCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnStatusUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsDownloadStatusListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadStatusListenerServiceClient(grpcConn)
+		req := &pb.DownloadStatusListenerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -680,6 +970,25 @@ var mbmsStreamingServiceCallbackOnStreamStateUpdatedCmd = &cobra.Command{
 	},
 }
 
+var mbmsStreamingServiceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamingServiceCallbackServiceClient(grpcConn)
+		req := &pb.StreamingServiceCallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsFileServiceInfoCmd = &cobra.Command{
 	Use:   "file-service-info",
 	Short: "FileServiceInfoService operations",
@@ -732,6 +1041,43 @@ var mbmsFileServiceInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsFileServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileServiceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsGroupCallCallbackCmd = &cobra.Command{
+	Use:   "group-call-callback",
+	Short: "GroupCallCallbackService operations",
+}
+
+var mbmsGroupCallCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGroupCallCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -842,6 +1188,22 @@ var mbmsFileInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mbmsFileInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1007,6 +1369,22 @@ var mbmsDownloadRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mbmsDownloadRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsDownloadRequestGetMaxAppIntentSizeCmd = &cobra.Command{
 	Use:   "get-max-app-intent-size",
 	Short: "GetMaxAppIntentSize RPC",
@@ -1117,6 +1495,22 @@ var mbmsDownloadRequestBuilderSetSubscriptionIdCmd = &cobra.Command{
 	},
 }
 
+var mbmsDownloadRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mbmsDownloadRequestBuilderFromDownloadRequestCmd = &cobra.Command{
 	Use:   "from-download-request",
 	Short: "FromDownloadRequest RPC",
@@ -1192,11 +1586,28 @@ var mbmsGroupCallGetTmgiCmd = &cobra.Command{
 	},
 }
 
+var mbmsGroupCallToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGroupCallServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	mbmsStreamingServiceInfoCmd.AddCommand(mbmsStreamingServiceInfoDescribeContentsCmd)
 	mbmsStreamingServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsStreamingServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mbmsStreamingServiceInfoCmd.AddCommand(mbmsStreamingServiceInfoWriteToParcelCmd)
+	mbmsStreamingServiceInfoCmd.AddCommand(mbmsStreamingServiceInfoToStringCmd)
 	mbmsCmd.AddCommand(mbmsStreamingServiceInfoCmd)
 	mbmsStreamingSessionCallbackCmd.AddCommand(mbmsStreamingSessionCallbackNewStreamingSessionCallbackCmd)
 	mbmsStreamingSessionCallbackOnErrorCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1205,6 +1616,8 @@ func init() {
 	mbmsStreamingSessionCallbackCmd.AddCommand(mbmsStreamingSessionCallbackOnErrorCmd)
 	mbmsStreamingSessionCallbackOnMiddlewareReadyCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mbmsStreamingSessionCallbackCmd.AddCommand(mbmsStreamingSessionCallbackOnMiddlewareReadyCmd)
+	mbmsStreamingSessionCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsStreamingSessionCallbackCmd.AddCommand(mbmsStreamingSessionCallbackToStringCmd)
 	mbmsCmd.AddCommand(mbmsStreamingSessionCallbackCmd)
 	mbmsDownloadProgressListenerCmd.AddCommand(mbmsDownloadProgressListenerNewDownloadProgressListenerCmd)
 	mbmsDownloadProgressListenerOnProgressUpdatedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1215,6 +1628,8 @@ func init() {
 	mbmsDownloadProgressListenerOnProgressUpdatedCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	mbmsDownloadProgressListenerOnProgressUpdatedCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	mbmsDownloadProgressListenerCmd.AddCommand(mbmsDownloadProgressListenerOnProgressUpdatedCmd)
+	mbmsDownloadProgressListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsDownloadProgressListenerCmd.AddCommand(mbmsDownloadProgressListenerToStringCmd)
 	mbmsCmd.AddCommand(mbmsDownloadProgressListenerCmd)
 	mbmsServiceInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsServiceInfoCmd.AddCommand(mbmsServiceInfoEqualsCmd)
@@ -1227,16 +1642,32 @@ func init() {
 	mbmsServiceInfoCmd.AddCommand(mbmsServiceInfoGetSessionEndTimeCmd)
 	mbmsServiceInfoCmd.AddCommand(mbmsServiceInfoGetSessionStartTimeCmd)
 	mbmsServiceInfoCmd.AddCommand(mbmsServiceInfoHashCodeCmd)
+	mbmsServiceInfoCmd.AddCommand(mbmsServiceInfoToStringCmd)
 	mbmsCmd.AddCommand(mbmsServiceInfoCmd)
 	mbmsStreamingServiceCmd.AddCommand(mbmsStreamingServiceCloseCmd)
 	mbmsStreamingServiceCmd.AddCommand(mbmsStreamingServiceGetInfoCmd)
 	mbmsStreamingServiceCmd.AddCommand(mbmsStreamingServiceGetPlaybackUriCmd)
+	mbmsStreamingServiceCmd.AddCommand(mbmsStreamingServiceToStringCmd)
 	mbmsCmd.AddCommand(mbmsStreamingServiceCmd)
+	mbmsErrorsCmd.AddCommand(mbmsErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsCmd)
+	mbmsErrorsDownloadErrorsCmd.AddCommand(mbmsErrorsDownloadErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsDownloadErrorsCmd)
+	mbmsErrorsGeneralErrorsCmd.AddCommand(mbmsErrorsGeneralErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsGeneralErrorsCmd)
+	mbmsErrorsGroupCallErrorsCmd.AddCommand(mbmsErrorsGroupCallErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsGroupCallErrorsCmd)
+	mbmsErrorsInitializationErrorsCmd.AddCommand(mbmsErrorsInitializationErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsInitializationErrorsCmd)
+	mbmsErrorsStreamingErrorsCmd.AddCommand(mbmsErrorsStreamingErrorsToStringCmd)
+	mbmsCmd.AddCommand(mbmsErrorsStreamingErrorsCmd)
 	mbmsDownloadReceiverCmd.AddCommand(mbmsDownloadReceiverNewDownloadReceiverCmd)
 	mbmsDownloadReceiverOnReceiveCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mbmsDownloadReceiverOnReceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsDownloadReceiverOnReceiveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mbmsDownloadReceiverCmd.AddCommand(mbmsDownloadReceiverOnReceiveCmd)
+	mbmsDownloadReceiverToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsDownloadReceiverCmd.AddCommand(mbmsDownloadReceiverToStringCmd)
 	mbmsCmd.AddCommand(mbmsDownloadReceiverCmd)
 	mbmsDownloadSessionCallbackCmd.AddCommand(mbmsDownloadSessionCallbackNewDownloadSessionCallbackCmd)
 	mbmsDownloadSessionCallbackOnErrorCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1245,13 +1676,19 @@ func init() {
 	mbmsDownloadSessionCallbackCmd.AddCommand(mbmsDownloadSessionCallbackOnErrorCmd)
 	mbmsDownloadSessionCallbackOnMiddlewareReadyCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mbmsDownloadSessionCallbackCmd.AddCommand(mbmsDownloadSessionCallbackOnMiddlewareReadyCmd)
+	mbmsDownloadSessionCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsDownloadSessionCallbackCmd.AddCommand(mbmsDownloadSessionCallbackToStringCmd)
 	mbmsCmd.AddCommand(mbmsDownloadSessionCallbackCmd)
+	mbmsGroupCallSessionCallbackCmd.AddCommand(mbmsGroupCallSessionCallbackToStringCmd)
+	mbmsCmd.AddCommand(mbmsGroupCallSessionCallbackCmd)
 	mbmsDownloadStatusListenerCmd.AddCommand(mbmsDownloadStatusListenerNewDownloadStatusListenerCmd)
 	mbmsDownloadStatusListenerOnStatusUpdatedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mbmsDownloadStatusListenerOnStatusUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsDownloadStatusListenerOnStatusUpdatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mbmsDownloadStatusListenerOnStatusUpdatedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mbmsDownloadStatusListenerCmd.AddCommand(mbmsDownloadStatusListenerOnStatusUpdatedCmd)
+	mbmsDownloadStatusListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsDownloadStatusListenerCmd.AddCommand(mbmsDownloadStatusListenerToStringCmd)
 	mbmsCmd.AddCommand(mbmsDownloadStatusListenerCmd)
 	mbmsStreamingServiceCallbackCmd.AddCommand(mbmsStreamingServiceCallbackNewStreamingServiceCallbackCmd)
 	mbmsStreamingServiceCallbackOnBroadcastSignalStrengthUpdatedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1270,13 +1707,18 @@ func init() {
 	mbmsStreamingServiceCallbackOnStreamStateUpdatedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mbmsStreamingServiceCallbackOnStreamStateUpdatedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mbmsStreamingServiceCallbackCmd.AddCommand(mbmsStreamingServiceCallbackOnStreamStateUpdatedCmd)
+	mbmsStreamingServiceCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mbmsStreamingServiceCallbackCmd.AddCommand(mbmsStreamingServiceCallbackToStringCmd)
 	mbmsCmd.AddCommand(mbmsStreamingServiceCallbackCmd)
 	mbmsFileServiceInfoCmd.AddCommand(mbmsFileServiceInfoDescribeContentsCmd)
 	mbmsFileServiceInfoCmd.AddCommand(mbmsFileServiceInfoGetFilesCmd)
 	mbmsFileServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsFileServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mbmsFileServiceInfoCmd.AddCommand(mbmsFileServiceInfoWriteToParcelCmd)
+	mbmsFileServiceInfoCmd.AddCommand(mbmsFileServiceInfoToStringCmd)
 	mbmsCmd.AddCommand(mbmsFileServiceInfoCmd)
+	mbmsGroupCallCallbackCmd.AddCommand(mbmsGroupCallCallbackToStringCmd)
+	mbmsCmd.AddCommand(mbmsGroupCallCallbackCmd)
 	mbmsFileInfoCmd.AddCommand(mbmsFileInfoDescribeContentsCmd)
 	mbmsFileInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsFileInfoCmd.AddCommand(mbmsFileInfoEqualsCmd)
@@ -1286,6 +1728,7 @@ func init() {
 	mbmsFileInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsFileInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mbmsFileInfoCmd.AddCommand(mbmsFileInfoWriteToParcelCmd)
+	mbmsFileInfoCmd.AddCommand(mbmsFileInfoToStringCmd)
 	mbmsCmd.AddCommand(mbmsFileInfoCmd)
 	mbmsDownloadRequestCmd.AddCommand(mbmsDownloadRequestDescribeContentsCmd)
 	mbmsDownloadRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1299,6 +1742,7 @@ func init() {
 	mbmsDownloadRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsDownloadRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mbmsDownloadRequestCmd.AddCommand(mbmsDownloadRequestWriteToParcelCmd)
+	mbmsDownloadRequestCmd.AddCommand(mbmsDownloadRequestToStringCmd)
 	mbmsDownloadRequestCmd.AddCommand(mbmsDownloadRequestGetMaxAppIntentSizeCmd)
 	mbmsDownloadRequestCmd.AddCommand(mbmsDownloadRequestGetMaxDestinationUriSizeCmd)
 	mbmsCmd.AddCommand(mbmsDownloadRequestCmd)
@@ -1309,6 +1753,7 @@ func init() {
 	mbmsDownloadRequestBuilderCmd.AddCommand(mbmsDownloadRequestBuilderSetServiceInfoCmd)
 	mbmsDownloadRequestBuilderSetSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mbmsDownloadRequestBuilderCmd.AddCommand(mbmsDownloadRequestBuilderSetSubscriptionIdCmd)
+	mbmsDownloadRequestBuilderCmd.AddCommand(mbmsDownloadRequestBuilderToStringCmd)
 	mbmsDownloadRequestBuilderFromDownloadRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mbmsDownloadRequestBuilderCmd.AddCommand(mbmsDownloadRequestBuilderFromDownloadRequestCmd)
 	mbmsDownloadRequestBuilderFromSerializedRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1316,6 +1761,7 @@ func init() {
 	mbmsCmd.AddCommand(mbmsDownloadRequestBuilderCmd)
 	mbmsGroupCallCmd.AddCommand(mbmsGroupCallCloseCmd)
 	mbmsGroupCallCmd.AddCommand(mbmsGroupCallGetTmgiCmd)
+	mbmsGroupCallCmd.AddCommand(mbmsGroupCallToStringCmd)
 	mbmsCmd.AddCommand(mbmsGroupCallCmd)
 	rootCmd.AddCommand(mbmsCmd)
 }

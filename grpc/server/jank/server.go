@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jank"
@@ -160,6 +159,20 @@ func (s *AppJankStatsServer) GetWidgetState(ctx context.Context, req *pb.GetWidg
 	return &pb.GetWidgetStateResponse{Result: result}, nil
 }
 
+func (s *AppJankStatsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppJankStats{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RelativeFrameTimeHistogramServer implements pb.RelativeFrameTimeHistogramServiceServer.
 type RelativeFrameTimeHistogramServer struct {
 	pb.UnimplementedRelativeFrameTimeHistogramServiceServer
@@ -239,4 +252,18 @@ func (s *RelativeFrameTimeHistogramServer) GetBucketEndpointsMillis(ctx context.
 		}
 	}
 	return &pb.GetBucketEndpointsMillisResponse{Result: handle}, nil
+}
+
+func (s *RelativeFrameTimeHistogramServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RelativeFrameTimeHistogram{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

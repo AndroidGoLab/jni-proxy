@@ -21,6 +21,15 @@ func NewPpsMoParserClient(cc grpc.ClientConnInterface) *PpsMoParserClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *PpsMoParserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParseMoText calls the ParseMoText RPC.
 func (c *PpsMoParserClient) ParseMoText(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.ParseMoText(ctx, &pb.ParseMoTextRequest{

@@ -1082,6 +1082,7 @@ service WifiP2pDiscoveryConfigService {
 service WifiP2pDiscoveryConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFrequencyMhz (SetFrequencyMhzRequest) returns (SetFrequencyMhzResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pUsdBasedLocalServiceAdvertisementConfigService {
@@ -1094,6 +1095,7 @@ service WifiP2pUsdBasedLocalServiceAdvertisementConfigService {
 service WifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFrequencyMhz (SetFrequencyMhzRequest) returns (SetFrequencyMhzResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pUsdBasedServiceDiscoveryConfigService {
@@ -1108,6 +1110,7 @@ service WifiP2pUsdBasedServiceDiscoveryConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetBand (SetBandRequest) returns (SetBandResponse);
   rpc SetFrequenciesMhz (SetFrequenciesMhzRequest) returns (SetFrequenciesMhzResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pConfigService {
@@ -1138,6 +1141,7 @@ service WifiP2pConfigBuilderService {
   rpc SetPairingBootstrappingConfig (SetPairingBootstrappingConfigRequest) returns (SetPairingBootstrappingConfigResponse);
   rpc SetPassphrase (SetPassphraseRequest) returns (SetPassphraseResponse);
   rpc SetPccModeConnectionType (SetPccModeConnectionTypeRequest) returns (SetPccModeConnectionTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pWfdInfoService {
@@ -1263,36 +1267,48 @@ service WifiP2pManagerService {
   rpc StopListening (StopListeningRequest) returns (StopListeningResponse);
   rpc StopPeerDiscovery (StopPeerDiscoveryRequest) returns (StopPeerDiscoveryResponse);
   rpc UnregisterWifiP2pListener (UnregisterWifiP2pListenerRequest) returns (UnregisterWifiP2pListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetP2pMaxAllowedVendorElementsLengthBytes (GetP2pMaxAllowedVendorElementsLengthBytesRequest) returns (GetP2pMaxAllowedVendorElementsLengthBytesResponse);
 }
 
 service WifiP2pManagerActionListenerService {
   rpc OnFailure (OnFailureRequest) returns (OnFailureResponse);
   rpc OnSuccess (OnSuccessRequest) returns (OnSuccessResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerChannelService {
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerChannelListenerService {
   rpc OnChannelDisconnected (OnChannelDisconnectedRequest) returns (OnChannelDisconnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerConnectionInfoListenerService {
   rpc OnConnectionInfoAvailable (OnConnectionInfoAvailableRequest) returns (OnConnectionInfoAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerDeviceInfoListenerService {
   rpc OnDeviceInfoAvailable (OnDeviceInfoAvailableRequest) returns (OnDeviceInfoAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerDiscoveryStateListenerService {
   rpc OnDiscoveryStateAvailable (OnDiscoveryStateAvailableRequest) returns (OnDiscoveryStateAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerDnsSdServiceResponseListenerService {
   rpc OnDnsSdServiceAvailable (OnDnsSdServiceAvailableRequest) returns (OnDnsSdServiceAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WifiP2pManagerDnsSdTxtRecordListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerExternalApproverRequestListenerService {
@@ -1300,26 +1316,40 @@ service WifiP2pManagerExternalApproverRequestListenerService {
   rpc OnConnectionRequested (OnConnectionRequestedRequest) returns (OnConnectionRequestedResponse);
   rpc OnDetached (OnDetachedRequest) returns (OnDetachedResponse);
   rpc OnPinGenerated (OnPinGeneratedRequest) returns (OnPinGeneratedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerGroupInfoListenerService {
   rpc OnGroupInfoAvailable (OnGroupInfoAvailableRequest) returns (OnGroupInfoAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerNetworkInfoListenerService {
   rpc OnNetworkInfoAvailable (OnNetworkInfoAvailableRequest) returns (OnNetworkInfoAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerP2pStateListenerService {
   rpc OnP2pStateAvailable (OnP2pStateAvailableRequest) returns (OnP2pStateAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerPeerListListenerService {
   rpc OnPeersAvailable (OnPeersAvailableRequest) returns (OnPeersAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pManagerServiceResponseListenerService {
   rpc OnServiceAvailable (OnServiceAvailableRequest) returns (OnServiceAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WifiP2pManagerUpnpServiceResponseListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WifiP2pManagerWifiP2pListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pDirInfoService {

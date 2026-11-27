@@ -205,3 +205,12 @@ func (c *RangingParamsBuilderClient) SetRangingUpdateRate(ctx context.Context, a
 	}
 	return resp.GetResult(), nil
 }
+
+// ToString calls the ToString RPC.
+func (c *RangingParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

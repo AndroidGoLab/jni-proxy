@@ -200,6 +200,22 @@ var preferencesSharedPreferencesUnregisterOnSharedPreferenceChangeListenerCmd = 
 	},
 }
 
+var preferencesSharedPreferencesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedPreferencesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSharedPreferencesGetStringSetCmd = &cobra.Command{
 	Use:   "get-string-set",
 	Short: "GetStringSet RPC",
@@ -404,6 +420,22 @@ var preferencesSharedPreferencesEditorRemoveCmd = &cobra.Command{
 	},
 }
 
+var preferencesSharedPreferencesEditorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedPreferencesEditorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSharedPreferencesEditorPutStringSetCmd = &cobra.Command{
 	Use:   "put-string-set",
 	Short: "PutStringSet RPC",
@@ -446,6 +478,22 @@ var preferencesSharedPreferencesOnSharedPreferenceChangeListenerOnSharedPreferen
 			req.Arg1 = v
 		}
 		resp, err := client.OnSharedPreferenceChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesSharedPreferencesOnSharedPreferenceChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedPreferencesOnSharedPreferenceChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -544,6 +592,22 @@ var preferencesSetValueRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesSetValueRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetValueRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSetValueRequestBuilderCmd = &cobra.Command{
 	Use:   "set-value-request-builder",
 	Short: "SetValueRequestBuilderService operations",
@@ -558,6 +622,22 @@ var preferencesSetValueRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewSetValueRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesSetValueRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetValueRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -640,6 +720,22 @@ var preferencesGetValueRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesGetValueRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetValueRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesGetValueRequestBuilderCmd = &cobra.Command{
 	Use:   "get-value-request-builder",
 	Short: "GetValueRequestBuilderService operations",
@@ -654,6 +750,22 @@ var preferencesGetValueRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewGetValueRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesGetValueRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetValueRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -800,6 +912,22 @@ var preferencesSettingsPreferenceValueWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesSettingsPreferenceValueToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceValueServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSettingsPreferenceValueBuilderCmd = &cobra.Command{
 	Use:   "settings-preference-value-builder",
 	Short: "SettingsPreferenceValueBuilderService operations",
@@ -909,6 +1037,22 @@ var preferencesSettingsPreferenceValueBuilderSetStringValueCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStringValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesSettingsPreferenceValueBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceValueBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1167,6 +1311,22 @@ var preferencesSettingsPreferenceMetadataWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesSettingsPreferenceMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSettingsPreferenceMetadataBuilderCmd = &cobra.Command{
 	Use:   "settings-preference-metadata-builder",
 	Short: "SettingsPreferenceMetadataBuilderService operations",
@@ -1359,6 +1519,22 @@ var preferencesSettingsPreferenceMetadataBuilderSetWriteSensitivityCmd = &cobra.
 	},
 }
 
+var preferencesSettingsPreferenceMetadataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceMetadataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesMetadataRequestCmd = &cobra.Command{
 	Use:   "metadata-request",
 	Short: "MetadataRequestService operations",
@@ -1402,6 +1578,22 @@ var preferencesMetadataRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesMetadataRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesMetadataRequestBuilderCmd = &cobra.Command{
 	Use:   "metadata-request-builder",
 	Short: "MetadataRequestBuilderService operations",
@@ -1416,6 +1608,22 @@ var preferencesMetadataRequestBuilderBuildCmd = &cobra.Command{
 		client := pb.NewMetadataRequestBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesMetadataRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1482,6 +1690,22 @@ var preferencesSetValueResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesSetValueResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetValueResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSetValueResultBuilderCmd = &cobra.Command{
 	Use:   "set-value-result-builder",
 	Short: "SetValueResultBuilderService operations",
@@ -1496,6 +1720,22 @@ var preferencesSetValueResultBuilderBuildCmd = &cobra.Command{
 		client := pb.NewSetValueResultBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesSetValueResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetValueResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1594,6 +1834,22 @@ var preferencesGetValueResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesGetValueResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetValueResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesGetValueResultBuilderCmd = &cobra.Command{
 	Use:   "get-value-result-builder",
 	Short: "GetValueResultBuilderService operations",
@@ -1646,6 +1902,22 @@ var preferencesGetValueResultBuilderSetValueCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesGetValueResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetValueResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1728,6 +2000,22 @@ var preferencesMetadataResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var preferencesMetadataResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesMetadataResultBuilderCmd = &cobra.Command{
 	Use:   "metadata-result-builder",
 	Short: "MetadataResultBuilderService operations",
@@ -1742,6 +2030,22 @@ var preferencesMetadataResultBuilderBuildCmd = &cobra.Command{
 		client := pb.NewMetadataResultBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesMetadataResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1801,6 +2105,25 @@ var preferencesSettingsPreferenceServiceClientCloseCmd = &cobra.Command{
 	},
 }
 
+var preferencesSettingsPreferenceServiceClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceServiceClientServiceClient(grpcConn)
+		req := &pb.SettingsPreferenceServiceClientToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferencesSettingsPreferenceServiceCmd = &cobra.Command{
 	Use:   "settings-preference-service",
 	Short: "SettingsPreferenceServiceService operations",
@@ -1818,6 +2141,22 @@ var preferencesSettingsPreferenceServiceOnBindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnBind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferencesSettingsPreferenceServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSettingsPreferenceServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1848,6 +2187,7 @@ func init() {
 	preferencesSharedPreferencesCmd.AddCommand(preferencesSharedPreferencesRegisterOnSharedPreferenceChangeListenerCmd)
 	preferencesSharedPreferencesUnregisterOnSharedPreferenceChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSharedPreferencesCmd.AddCommand(preferencesSharedPreferencesUnregisterOnSharedPreferenceChangeListenerCmd)
+	preferencesSharedPreferencesCmd.AddCommand(preferencesSharedPreferencesToStringCmd)
 	preferencesSharedPreferencesGetStringSetCmd.Flags().String("arg0", "", "arg0 (string)")
 	preferencesSharedPreferencesGetStringSetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	preferencesSharedPreferencesCmd.AddCommand(preferencesSharedPreferencesGetStringSetCmd)
@@ -1872,6 +2212,7 @@ func init() {
 	preferencesSharedPreferencesEditorCmd.AddCommand(preferencesSharedPreferencesEditorPutStringCmd)
 	preferencesSharedPreferencesEditorRemoveCmd.Flags().String("arg0", "", "arg0 (string)")
 	preferencesSharedPreferencesEditorCmd.AddCommand(preferencesSharedPreferencesEditorRemoveCmd)
+	preferencesSharedPreferencesEditorCmd.AddCommand(preferencesSharedPreferencesEditorToStringCmd)
 	preferencesSharedPreferencesEditorPutStringSetCmd.Flags().String("arg0", "", "arg0 (string)")
 	preferencesSharedPreferencesEditorPutStringSetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	preferencesSharedPreferencesEditorCmd.AddCommand(preferencesSharedPreferencesEditorPutStringSetCmd)
@@ -1879,6 +2220,7 @@ func init() {
 	preferencesSharedPreferencesOnSharedPreferenceChangeListenerOnSharedPreferenceChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSharedPreferencesOnSharedPreferenceChangeListenerOnSharedPreferenceChangedCmd.Flags().String("arg1", "", "arg1 (string)")
 	preferencesSharedPreferencesOnSharedPreferenceChangeListenerCmd.AddCommand(preferencesSharedPreferencesOnSharedPreferenceChangeListenerOnSharedPreferenceChangedCmd)
+	preferencesSharedPreferencesOnSharedPreferenceChangeListenerCmd.AddCommand(preferencesSharedPreferencesOnSharedPreferenceChangeListenerToStringCmd)
 	preferencesCmd.AddCommand(preferencesSharedPreferencesOnSharedPreferenceChangeListenerCmd)
 	preferencesSetValueRequestCmd.AddCommand(preferencesSetValueRequestDescribeContentsCmd)
 	preferencesSetValueRequestCmd.AddCommand(preferencesSetValueRequestGetPreferenceKeyCmd)
@@ -1887,8 +2229,10 @@ func init() {
 	preferencesSetValueRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSetValueRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesSetValueRequestCmd.AddCommand(preferencesSetValueRequestWriteToParcelCmd)
+	preferencesSetValueRequestCmd.AddCommand(preferencesSetValueRequestToStringCmd)
 	preferencesCmd.AddCommand(preferencesSetValueRequestCmd)
 	preferencesSetValueRequestBuilderCmd.AddCommand(preferencesSetValueRequestBuilderBuildCmd)
+	preferencesSetValueRequestBuilderCmd.AddCommand(preferencesSetValueRequestBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesSetValueRequestBuilderCmd)
 	preferencesGetValueRequestCmd.AddCommand(preferencesGetValueRequestDescribeContentsCmd)
 	preferencesGetValueRequestCmd.AddCommand(preferencesGetValueRequestGetPreferenceKeyCmd)
@@ -1896,8 +2240,10 @@ func init() {
 	preferencesGetValueRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesGetValueRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesGetValueRequestCmd.AddCommand(preferencesGetValueRequestWriteToParcelCmd)
+	preferencesGetValueRequestCmd.AddCommand(preferencesGetValueRequestToStringCmd)
 	preferencesCmd.AddCommand(preferencesGetValueRequestCmd)
 	preferencesGetValueRequestBuilderCmd.AddCommand(preferencesGetValueRequestBuilderBuildCmd)
+	preferencesGetValueRequestBuilderCmd.AddCommand(preferencesGetValueRequestBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesGetValueRequestBuilderCmd)
 	preferencesSettingsPreferenceValueCmd.AddCommand(preferencesSettingsPreferenceValueDescribeContentsCmd)
 	preferencesSettingsPreferenceValueCmd.AddCommand(preferencesSettingsPreferenceValueGetBooleanValueCmd)
@@ -1909,6 +2255,7 @@ func init() {
 	preferencesSettingsPreferenceValueWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSettingsPreferenceValueWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesSettingsPreferenceValueCmd.AddCommand(preferencesSettingsPreferenceValueWriteToParcelCmd)
+	preferencesSettingsPreferenceValueCmd.AddCommand(preferencesSettingsPreferenceValueToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceValueCmd)
 	preferencesSettingsPreferenceValueBuilderCmd.AddCommand(preferencesSettingsPreferenceValueBuilderBuildCmd)
 	preferencesSettingsPreferenceValueBuilderSetBooleanValueCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -1921,6 +2268,7 @@ func init() {
 	preferencesSettingsPreferenceValueBuilderCmd.AddCommand(preferencesSettingsPreferenceValueBuilderSetLongValueCmd)
 	preferencesSettingsPreferenceValueBuilderSetStringValueCmd.Flags().String("arg0", "", "arg0 (string)")
 	preferencesSettingsPreferenceValueBuilderCmd.AddCommand(preferencesSettingsPreferenceValueBuilderSetStringValueCmd)
+	preferencesSettingsPreferenceValueBuilderCmd.AddCommand(preferencesSettingsPreferenceValueBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceValueBuilderCmd)
 	preferencesSettingsPreferenceMetadataCmd.AddCommand(preferencesSettingsPreferenceMetadataDescribeContentsCmd)
 	preferencesSettingsPreferenceMetadataCmd.AddCommand(preferencesSettingsPreferenceMetadataGetExtrasCmd)
@@ -1939,6 +2287,7 @@ func init() {
 	preferencesSettingsPreferenceMetadataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSettingsPreferenceMetadataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesSettingsPreferenceMetadataCmd.AddCommand(preferencesSettingsPreferenceMetadataWriteToParcelCmd)
+	preferencesSettingsPreferenceMetadataCmd.AddCommand(preferencesSettingsPreferenceMetadataToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceMetadataCmd)
 	preferencesSettingsPreferenceMetadataBuilderCmd.AddCommand(preferencesSettingsPreferenceMetadataBuilderBuildCmd)
 	preferencesSettingsPreferenceMetadataBuilderSetAvailableCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -1959,21 +2308,26 @@ func init() {
 	preferencesSettingsPreferenceMetadataBuilderCmd.AddCommand(preferencesSettingsPreferenceMetadataBuilderSetWritableCmd)
 	preferencesSettingsPreferenceMetadataBuilderSetWriteSensitivityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	preferencesSettingsPreferenceMetadataBuilderCmd.AddCommand(preferencesSettingsPreferenceMetadataBuilderSetWriteSensitivityCmd)
+	preferencesSettingsPreferenceMetadataBuilderCmd.AddCommand(preferencesSettingsPreferenceMetadataBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceMetadataBuilderCmd)
 	preferencesMetadataRequestCmd.AddCommand(preferencesMetadataRequestDescribeContentsCmd)
 	preferencesMetadataRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesMetadataRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesMetadataRequestCmd.AddCommand(preferencesMetadataRequestWriteToParcelCmd)
+	preferencesMetadataRequestCmd.AddCommand(preferencesMetadataRequestToStringCmd)
 	preferencesCmd.AddCommand(preferencesMetadataRequestCmd)
 	preferencesMetadataRequestBuilderCmd.AddCommand(preferencesMetadataRequestBuilderBuildCmd)
+	preferencesMetadataRequestBuilderCmd.AddCommand(preferencesMetadataRequestBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesMetadataRequestBuilderCmd)
 	preferencesSetValueResultCmd.AddCommand(preferencesSetValueResultDescribeContentsCmd)
 	preferencesSetValueResultCmd.AddCommand(preferencesSetValueResultGetResultCodeCmd)
 	preferencesSetValueResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSetValueResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesSetValueResultCmd.AddCommand(preferencesSetValueResultWriteToParcelCmd)
+	preferencesSetValueResultCmd.AddCommand(preferencesSetValueResultToStringCmd)
 	preferencesCmd.AddCommand(preferencesSetValueResultCmd)
 	preferencesSetValueResultBuilderCmd.AddCommand(preferencesSetValueResultBuilderBuildCmd)
+	preferencesSetValueResultBuilderCmd.AddCommand(preferencesSetValueResultBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesSetValueResultBuilderCmd)
 	preferencesGetValueResultCmd.AddCommand(preferencesGetValueResultDescribeContentsCmd)
 	preferencesGetValueResultCmd.AddCommand(preferencesGetValueResultGetMetadataCmd)
@@ -1982,12 +2336,14 @@ func init() {
 	preferencesGetValueResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesGetValueResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesGetValueResultCmd.AddCommand(preferencesGetValueResultWriteToParcelCmd)
+	preferencesGetValueResultCmd.AddCommand(preferencesGetValueResultToStringCmd)
 	preferencesCmd.AddCommand(preferencesGetValueResultCmd)
 	preferencesGetValueResultBuilderCmd.AddCommand(preferencesGetValueResultBuilderBuildCmd)
 	preferencesGetValueResultBuilderSetMetadataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesGetValueResultBuilderCmd.AddCommand(preferencesGetValueResultBuilderSetMetadataCmd)
 	preferencesGetValueResultBuilderSetValueCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesGetValueResultBuilderCmd.AddCommand(preferencesGetValueResultBuilderSetValueCmd)
+	preferencesGetValueResultBuilderCmd.AddCommand(preferencesGetValueResultBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesGetValueResultBuilderCmd)
 	preferencesMetadataResultCmd.AddCommand(preferencesMetadataResultDescribeContentsCmd)
 	preferencesMetadataResultCmd.AddCommand(preferencesMetadataResultGetMetadataListCmd)
@@ -1995,8 +2351,10 @@ func init() {
 	preferencesMetadataResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesMetadataResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferencesMetadataResultCmd.AddCommand(preferencesMetadataResultWriteToParcelCmd)
+	preferencesMetadataResultCmd.AddCommand(preferencesMetadataResultToStringCmd)
 	preferencesCmd.AddCommand(preferencesMetadataResultCmd)
 	preferencesMetadataResultBuilderCmd.AddCommand(preferencesMetadataResultBuilderBuildCmd)
+	preferencesMetadataResultBuilderCmd.AddCommand(preferencesMetadataResultBuilderToStringCmd)
 	preferencesCmd.AddCommand(preferencesMetadataResultBuilderCmd)
 	preferencesSettingsPreferenceServiceClientNewSettingsPreferenceServiceClientCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSettingsPreferenceServiceClientNewSettingsPreferenceServiceClientCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2005,9 +2363,12 @@ func init() {
 	preferencesSettingsPreferenceServiceClientCmd.AddCommand(preferencesSettingsPreferenceServiceClientNewSettingsPreferenceServiceClientCmd)
 	preferencesSettingsPreferenceServiceClientCloseCmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferencesSettingsPreferenceServiceClientCmd.AddCommand(preferencesSettingsPreferenceServiceClientCloseCmd)
+	preferencesSettingsPreferenceServiceClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferencesSettingsPreferenceServiceClientCmd.AddCommand(preferencesSettingsPreferenceServiceClientToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceServiceClientCmd)
 	preferencesSettingsPreferenceServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencesSettingsPreferenceServiceCmd.AddCommand(preferencesSettingsPreferenceServiceOnBindCmd)
+	preferencesSettingsPreferenceServiceCmd.AddCommand(preferencesSettingsPreferenceServiceToStringCmd)
 	preferencesCmd.AddCommand(preferencesSettingsPreferenceServiceCmd)
 	rootCmd.AddCommand(preferencesCmd)
 }

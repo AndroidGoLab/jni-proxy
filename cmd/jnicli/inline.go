@@ -194,6 +194,22 @@ var inlinePresentationSpecBuilderSetStyleCmd = &cobra.Command{
 	},
 }
 
+var inlinePresentationSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresentationSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inlineContentViewCmd = &cobra.Command{
 	Use:   "content-view",
 	Short: "ContentViewService operations",
@@ -319,6 +335,22 @@ var inlineContentViewSetZOrderedOnTopCmd = &cobra.Command{
 	},
 }
 
+var inlineContentViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inlineContentViewSurfaceControlCallbackCmd = &cobra.Command{
 	Use:   "content-view-surface-control-callback",
 	Short: "ContentViewSurfaceControlCallbackService operations",
@@ -362,6 +394,22 @@ var inlineContentViewSurfaceControlCallbackOnDestroyedCmd = &cobra.Command{
 	},
 }
 
+var inlineContentViewSurfaceControlCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentViewSurfaceControlCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	inlinePresentationSpecCmd.AddCommand(inlinePresentationSpecDescribeContentsCmd)
 	inlinePresentationSpecEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -378,6 +426,7 @@ func init() {
 	inlinePresentationSpecBuilderCmd.AddCommand(inlinePresentationSpecBuilderBuildCmd)
 	inlinePresentationSpecBuilderSetStyleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inlinePresentationSpecBuilderCmd.AddCommand(inlinePresentationSpecBuilderSetStyleCmd)
+	inlinePresentationSpecBuilderCmd.AddCommand(inlinePresentationSpecBuilderToStringCmd)
 	inlineCmd.AddCommand(inlinePresentationSpecBuilderCmd)
 	inlineContentViewCmd.AddCommand(inlineContentViewGetSurfaceControlCmd)
 	inlineContentViewCmd.AddCommand(inlineContentViewIsZOrderedOnTopCmd)
@@ -393,11 +442,13 @@ func init() {
 	inlineContentViewCmd.AddCommand(inlineContentViewSetSurfaceControlCallbackCmd)
 	inlineContentViewSetZOrderedOnTopCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	inlineContentViewCmd.AddCommand(inlineContentViewSetZOrderedOnTopCmd)
+	inlineContentViewCmd.AddCommand(inlineContentViewToStringCmd)
 	inlineCmd.AddCommand(inlineContentViewCmd)
 	inlineContentViewSurfaceControlCallbackOnCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inlineContentViewSurfaceControlCallbackCmd.AddCommand(inlineContentViewSurfaceControlCallbackOnCreatedCmd)
 	inlineContentViewSurfaceControlCallbackOnDestroyedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inlineContentViewSurfaceControlCallbackCmd.AddCommand(inlineContentViewSurfaceControlCallbackOnDestroyedCmd)
+	inlineContentViewSurfaceControlCallbackCmd.AddCommand(inlineContentViewSurfaceControlCallbackToStringCmd)
 	inlineCmd.AddCommand(inlineContentViewSurfaceControlCallbackCmd)
 	rootCmd.AddCommand(inlineCmd)
 }

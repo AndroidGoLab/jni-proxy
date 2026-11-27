@@ -143,6 +143,22 @@ var p2pWifiP2pDiscoveryConfigBuilderSetFrequencyMhzCmd = &cobra.Command{
 	},
 }
 
+var p2pWifiP2pDiscoveryConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PDiscoveryConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigCmd = &cobra.Command{
 	Use:   "wifi-p2p-usd-based-local-service-advertisement-config",
 	Short: "WifiP2pUsdBasedLocalServiceAdvertisementConfigService operations",
@@ -251,6 +267,22 @@ var p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderSetFrequencyMhzCmd =
 			req.Arg0 = v
 		}
 		resp, err := client.SetFrequencyMhz(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PUsdBasedLocalServiceAdvertisementConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -401,6 +433,22 @@ var p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderSetFrequenciesMhzCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.SetFrequenciesMhz(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PUsdBasedServiceDiscoveryConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -834,6 +882,22 @@ var p2pWifiP2pConfigBuilderSetPccModeConnectionTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPccModeConnectionType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2952,6 +3016,22 @@ var p2pWifiP2pManagerUnregisterWifiP2pListenerCmd = &cobra.Command{
 	},
 }
 
+var p2pWifiP2pManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerGetP2pMaxAllowedVendorElementsLengthBytesCmd = &cobra.Command{
 	Use:   "get-p2p-max-allowed-vendor-elements-length-bytes",
 	Short: "GetP2pMaxAllowedVendorElementsLengthBytes RPC",
@@ -3008,6 +3088,22 @@ var p2pWifiP2pManagerActionListenerOnSuccessCmd = &cobra.Command{
 	},
 }
 
+var p2pWifiP2pManagerActionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerActionListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerChannelCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-channel",
 	Short: "WifiP2pManagerChannelService operations",
@@ -3029,6 +3125,22 @@ var p2pWifiP2pManagerChannelCloseCmd = &cobra.Command{
 	},
 }
 
+var p2pWifiP2pManagerChannelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerChannelServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerChannelListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-channel-listener",
 	Short: "WifiP2pManagerChannelListenerService operations",
@@ -3043,6 +3155,22 @@ var p2pWifiP2pManagerChannelListenerOnChannelDisconnectedCmd = &cobra.Command{
 		client := pb.NewWifiP2PManagerChannelListenerServiceClient(grpcConn)
 		req := &pb.OnChannelDisconnectedRequest{}
 		resp, err := client.OnChannelDisconnected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerChannelListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerChannelListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3074,6 +3202,22 @@ var p2pWifiP2pManagerConnectionInfoListenerOnConnectionInfoAvailableCmd = &cobra
 	},
 }
 
+var p2pWifiP2pManagerConnectionInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerConnectionInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerDeviceInfoListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-device-info-listener",
 	Short: "WifiP2pManagerDeviceInfoListenerService operations",
@@ -3091,6 +3235,22 @@ var p2pWifiP2pManagerDeviceInfoListenerOnDeviceInfoAvailableCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnDeviceInfoAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerDeviceInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerDeviceInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3122,6 +3282,22 @@ var p2pWifiP2pManagerDiscoveryStateListenerOnDiscoveryStateAvailableCmd = &cobra
 	},
 }
 
+var p2pWifiP2pManagerDiscoveryStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerDiscoveryStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerDnsSdServiceResponseListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-dns-sd-service-response-listener",
 	Short: "WifiP2pManagerDnsSdServiceResponseListenerService operations",
@@ -3145,6 +3321,43 @@ var p2pWifiP2pManagerDnsSdServiceResponseListenerOnDnsSdServiceAvailableCmd = &c
 			req.Arg2 = v
 		}
 		resp, err := client.OnDnsSdServiceAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerDnsSdServiceResponseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerDnsSdServiceResponseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerDnsSdTxtRecordListenerCmd = &cobra.Command{
+	Use:   "wifi-p2p-manager-dns-sd-txt-record-listener",
+	Short: "WifiP2pManagerDnsSdTxtRecordListenerService operations",
+}
+
+var p2pWifiP2pManagerDnsSdTxtRecordListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerDnsSdTxtRecordListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3245,6 +3458,22 @@ var p2pWifiP2pManagerExternalApproverRequestListenerOnPinGeneratedCmd = &cobra.C
 	},
 }
 
+var p2pWifiP2pManagerExternalApproverRequestListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerExternalApproverRequestListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerGroupInfoListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-group-info-listener",
 	Short: "WifiP2pManagerGroupInfoListenerService operations",
@@ -3262,6 +3491,22 @@ var p2pWifiP2pManagerGroupInfoListenerOnGroupInfoAvailableCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnGroupInfoAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerGroupInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerGroupInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3293,6 +3538,22 @@ var p2pWifiP2pManagerNetworkInfoListenerOnNetworkInfoAvailableCmd = &cobra.Comma
 	},
 }
 
+var p2pWifiP2pManagerNetworkInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerNetworkInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerP2pStateListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-p2p-state-listener",
 	Short: "WifiP2pManagerP2pStateListenerService operations",
@@ -3310,6 +3571,22 @@ var p2pWifiP2pManagerP2pStateListenerOnP2pStateAvailableCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnP2PStateAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerP2pStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerP2PStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3341,6 +3618,22 @@ var p2pWifiP2pManagerPeerListListenerOnPeersAvailableCmd = &cobra.Command{
 	},
 }
 
+var p2pWifiP2pManagerPeerListListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerPeerListListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var p2pWifiP2pManagerServiceResponseListenerCmd = &cobra.Command{
 	Use:   "wifi-p2p-manager-service-response-listener",
 	Short: "WifiP2pManagerServiceResponseListenerService operations",
@@ -3364,6 +3657,64 @@ var p2pWifiP2pManagerServiceResponseListenerOnServiceAvailableCmd = &cobra.Comma
 			req.Arg2 = v
 		}
 		resp, err := client.OnServiceAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerServiceResponseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerServiceResponseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerUpnpServiceResponseListenerCmd = &cobra.Command{
+	Use:   "wifi-p2p-manager-upnp-service-response-listener",
+	Short: "WifiP2pManagerUpnpServiceResponseListenerService operations",
+}
+
+var p2pWifiP2pManagerUpnpServiceResponseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerUpnpServiceResponseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var p2pWifiP2pManagerWifiP2pListenerCmd = &cobra.Command{
+	Use:   "wifi-p2p-manager-wifi-p2p-listener",
+	Short: "WifiP2pManagerWifiP2pListenerService operations",
+}
+
+var p2pWifiP2pManagerWifiP2pListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PManagerWifiP2PListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3549,6 +3900,7 @@ func init() {
 	p2pWifiP2pDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pDiscoveryConfigBuilderBuildCmd)
 	p2pWifiP2pDiscoveryConfigBuilderSetFrequencyMhzCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pDiscoveryConfigBuilderSetFrequencyMhzCmd)
+	p2pWifiP2pDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pDiscoveryConfigBuilderToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pDiscoveryConfigBuilderCmd)
 	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigDescribeContentsCmd)
 	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigGetFrequencyMhzCmd)
@@ -3560,6 +3912,7 @@ func init() {
 	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderBuildCmd)
 	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderSetFrequencyMhzCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderSetFrequencyMhzCmd)
+	p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pUsdBasedLocalServiceAdvertisementConfigBuilderCmd)
 	p2pWifiP2pUsdBasedServiceDiscoveryConfigCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigDescribeContentsCmd)
 	p2pWifiP2pUsdBasedServiceDiscoveryConfigCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigGetBandCmd)
@@ -3574,6 +3927,7 @@ func init() {
 	p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderSetBandCmd)
 	p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderSetFrequenciesMhzCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderSetFrequenciesMhzCmd)
+	p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pUsdBasedServiceDiscoveryConfigBuilderCmd)
 	p2pWifiP2pConfigCmd.AddCommand(p2pWifiP2pConfigDescribeContentsCmd)
 	p2pWifiP2pConfigCmd.AddCommand(p2pWifiP2pConfigGetGroupClientIpProvisioningModeCmd)
@@ -3613,6 +3967,7 @@ func init() {
 	p2pWifiP2pConfigBuilderCmd.AddCommand(p2pWifiP2pConfigBuilderSetPassphraseCmd)
 	p2pWifiP2pConfigBuilderSetPccModeConnectionTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pConfigBuilderCmd.AddCommand(p2pWifiP2pConfigBuilderSetPccModeConnectionTypeCmd)
+	p2pWifiP2pConfigBuilderCmd.AddCommand(p2pWifiP2pConfigBuilderToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pConfigBuilderCmd)
 	p2pWifiP2pWfdInfoCmd.AddCommand(p2pWifiP2pWfdInfoDescribeContentsCmd)
 	p2pWifiP2pWfdInfoCmd.AddCommand(p2pWifiP2pWfdInfoGetControlPortCmd)
@@ -3849,30 +4204,40 @@ func init() {
 	p2pWifiP2pManagerCmd.AddCommand(p2pWifiP2pManagerStopPeerDiscoveryCmd)
 	p2pWifiP2pManagerUnregisterWifiP2pListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerCmd.AddCommand(p2pWifiP2pManagerUnregisterWifiP2pListenerCmd)
+	p2pWifiP2pManagerCmd.AddCommand(p2pWifiP2pManagerToStringCmd)
 	p2pWifiP2pManagerCmd.AddCommand(p2pWifiP2pManagerGetP2pMaxAllowedVendorElementsLengthBytesCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerCmd)
 	p2pWifiP2pManagerActionListenerOnFailureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pManagerActionListenerCmd.AddCommand(p2pWifiP2pManagerActionListenerOnFailureCmd)
 	p2pWifiP2pManagerActionListenerCmd.AddCommand(p2pWifiP2pManagerActionListenerOnSuccessCmd)
+	p2pWifiP2pManagerActionListenerCmd.AddCommand(p2pWifiP2pManagerActionListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerActionListenerCmd)
 	p2pWifiP2pManagerChannelCmd.AddCommand(p2pWifiP2pManagerChannelCloseCmd)
+	p2pWifiP2pManagerChannelCmd.AddCommand(p2pWifiP2pManagerChannelToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerChannelCmd)
 	p2pWifiP2pManagerChannelListenerCmd.AddCommand(p2pWifiP2pManagerChannelListenerOnChannelDisconnectedCmd)
+	p2pWifiP2pManagerChannelListenerCmd.AddCommand(p2pWifiP2pManagerChannelListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerChannelListenerCmd)
 	p2pWifiP2pManagerConnectionInfoListenerOnConnectionInfoAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerConnectionInfoListenerCmd.AddCommand(p2pWifiP2pManagerConnectionInfoListenerOnConnectionInfoAvailableCmd)
+	p2pWifiP2pManagerConnectionInfoListenerCmd.AddCommand(p2pWifiP2pManagerConnectionInfoListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerConnectionInfoListenerCmd)
 	p2pWifiP2pManagerDeviceInfoListenerOnDeviceInfoAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerDeviceInfoListenerCmd.AddCommand(p2pWifiP2pManagerDeviceInfoListenerOnDeviceInfoAvailableCmd)
+	p2pWifiP2pManagerDeviceInfoListenerCmd.AddCommand(p2pWifiP2pManagerDeviceInfoListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerDeviceInfoListenerCmd)
 	p2pWifiP2pManagerDiscoveryStateListenerOnDiscoveryStateAvailableCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pManagerDiscoveryStateListenerCmd.AddCommand(p2pWifiP2pManagerDiscoveryStateListenerOnDiscoveryStateAvailableCmd)
+	p2pWifiP2pManagerDiscoveryStateListenerCmd.AddCommand(p2pWifiP2pManagerDiscoveryStateListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerDiscoveryStateListenerCmd)
 	p2pWifiP2pManagerDnsSdServiceResponseListenerOnDnsSdServiceAvailableCmd.Flags().String("arg0", "", "arg0 (string)")
 	p2pWifiP2pManagerDnsSdServiceResponseListenerOnDnsSdServiceAvailableCmd.Flags().String("arg1", "", "arg1 (string)")
 	p2pWifiP2pManagerDnsSdServiceResponseListenerOnDnsSdServiceAvailableCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	p2pWifiP2pManagerDnsSdServiceResponseListenerCmd.AddCommand(p2pWifiP2pManagerDnsSdServiceResponseListenerOnDnsSdServiceAvailableCmd)
+	p2pWifiP2pManagerDnsSdServiceResponseListenerCmd.AddCommand(p2pWifiP2pManagerDnsSdServiceResponseListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerDnsSdServiceResponseListenerCmd)
+	p2pWifiP2pManagerDnsSdTxtRecordListenerCmd.AddCommand(p2pWifiP2pManagerDnsSdTxtRecordListenerToStringCmd)
+	p2pCmd.AddCommand(p2pWifiP2pManagerDnsSdTxtRecordListenerCmd)
 	p2pWifiP2pManagerExternalApproverRequestListenerOnAttachedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerExternalApproverRequestListenerCmd.AddCommand(p2pWifiP2pManagerExternalApproverRequestListenerOnAttachedCmd)
 	p2pWifiP2pManagerExternalApproverRequestListenerOnConnectionRequestedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3885,24 +4250,34 @@ func init() {
 	p2pWifiP2pManagerExternalApproverRequestListenerOnPinGeneratedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerExternalApproverRequestListenerOnPinGeneratedCmd.Flags().String("arg1", "", "arg1 (string)")
 	p2pWifiP2pManagerExternalApproverRequestListenerCmd.AddCommand(p2pWifiP2pManagerExternalApproverRequestListenerOnPinGeneratedCmd)
+	p2pWifiP2pManagerExternalApproverRequestListenerCmd.AddCommand(p2pWifiP2pManagerExternalApproverRequestListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerExternalApproverRequestListenerCmd)
 	p2pWifiP2pManagerGroupInfoListenerOnGroupInfoAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerGroupInfoListenerCmd.AddCommand(p2pWifiP2pManagerGroupInfoListenerOnGroupInfoAvailableCmd)
+	p2pWifiP2pManagerGroupInfoListenerCmd.AddCommand(p2pWifiP2pManagerGroupInfoListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerGroupInfoListenerCmd)
 	p2pWifiP2pManagerNetworkInfoListenerOnNetworkInfoAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerNetworkInfoListenerCmd.AddCommand(p2pWifiP2pManagerNetworkInfoListenerOnNetworkInfoAvailableCmd)
+	p2pWifiP2pManagerNetworkInfoListenerCmd.AddCommand(p2pWifiP2pManagerNetworkInfoListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerNetworkInfoListenerCmd)
 	p2pWifiP2pManagerP2pStateListenerOnP2pStateAvailableCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pManagerP2pStateListenerCmd.AddCommand(p2pWifiP2pManagerP2pStateListenerOnP2pStateAvailableCmd)
+	p2pWifiP2pManagerP2pStateListenerCmd.AddCommand(p2pWifiP2pManagerP2pStateListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerP2pStateListenerCmd)
 	p2pWifiP2pManagerPeerListListenerOnPeersAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	p2pWifiP2pManagerPeerListListenerCmd.AddCommand(p2pWifiP2pManagerPeerListListenerOnPeersAvailableCmd)
+	p2pWifiP2pManagerPeerListListenerCmd.AddCommand(p2pWifiP2pManagerPeerListListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerPeerListListenerCmd)
 	p2pWifiP2pManagerServiceResponseListenerOnServiceAvailableCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	p2pWifiP2pManagerServiceResponseListenerOnServiceAvailableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	p2pWifiP2pManagerServiceResponseListenerOnServiceAvailableCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	p2pWifiP2pManagerServiceResponseListenerCmd.AddCommand(p2pWifiP2pManagerServiceResponseListenerOnServiceAvailableCmd)
+	p2pWifiP2pManagerServiceResponseListenerCmd.AddCommand(p2pWifiP2pManagerServiceResponseListenerToStringCmd)
 	p2pCmd.AddCommand(p2pWifiP2pManagerServiceResponseListenerCmd)
+	p2pWifiP2pManagerUpnpServiceResponseListenerCmd.AddCommand(p2pWifiP2pManagerUpnpServiceResponseListenerToStringCmd)
+	p2pCmd.AddCommand(p2pWifiP2pManagerUpnpServiceResponseListenerCmd)
+	p2pWifiP2pManagerWifiP2pListenerCmd.AddCommand(p2pWifiP2pManagerWifiP2pListenerToStringCmd)
+	p2pCmd.AddCommand(p2pWifiP2pManagerWifiP2pListenerCmd)
 	p2pWifiP2pDirInfoCmd.AddCommand(p2pWifiP2pDirInfoDescribeContentsCmd)
 	p2pWifiP2pDirInfoCmd.AddCommand(p2pWifiP2pDirInfoGetDirTagCmd)
 	p2pWifiP2pDirInfoCmd.AddCommand(p2pWifiP2pDirInfoGetMacAddressCmd)

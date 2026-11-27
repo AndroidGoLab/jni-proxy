@@ -285,6 +285,25 @@ var ringtoneManagerStopPreviousRingtoneCmd = &cobra.Command{
 	},
 }
 
+var ringtoneManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var ringtoneManagerGetActualDefaultRingtoneUriCmd = &cobra.Command{
 	Use:   "get-actual-default-ringtone-uri",
 	Short: "GetActualDefaultRingtoneUri RPC",
@@ -770,6 +789,22 @@ var ringtoneRingtoneStopCmd = &cobra.Command{
 	},
 }
 
+var ringtoneRingtoneToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRingtoneServiceClient(grpcConn)
+		req := &pb.RingtoneToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	ringtoneManagerNewManagerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ringtoneManagerCmd.AddCommand(ringtoneManagerNewManagerCmd)
@@ -804,6 +839,8 @@ func init() {
 	ringtoneManagerCmd.AddCommand(ringtoneManagerSetTypeCmd)
 	ringtoneManagerStopPreviousRingtoneCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ringtoneManagerCmd.AddCommand(ringtoneManagerStopPreviousRingtoneCmd)
+	ringtoneManagerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	ringtoneManagerCmd.AddCommand(ringtoneManagerToStringCmd)
 	ringtoneManagerGetActualDefaultRingtoneUriCmd.Flags().Int64("handle", 0, "handle (int64)")
 	ringtoneManagerGetActualDefaultRingtoneUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	ringtoneManagerGetActualDefaultRingtoneUriCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -861,6 +898,7 @@ func init() {
 	ringtoneRingtoneSetVolumeCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	ringtoneRingtoneCmd.AddCommand(ringtoneRingtoneSetVolumeCmd)
 	ringtoneRingtoneCmd.AddCommand(ringtoneRingtoneStopCmd)
+	ringtoneRingtoneCmd.AddCommand(ringtoneRingtoneToStringCmd)
 	ringtoneCmd.AddCommand(ringtoneRingtoneCmd)
 	rootCmd.AddCommand(ringtoneCmd)
 }

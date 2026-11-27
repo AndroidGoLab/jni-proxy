@@ -56,6 +56,15 @@ func (c *RecordingSessionClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RecordingSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EditingEndedEventClient wraps the gRPC EditingEndedEventService client.
 type EditingEndedEventClient struct {
 	svc pb.EditingEndedEventServiceClient
@@ -325,6 +334,15 @@ func (c *EditingEndedEventBuilderClient) SetTimeSinceCreatedMillis(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EditingEndedEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PlaybackStateEventClient wraps the gRPC PlaybackStateEventService client.
 type PlaybackStateEventClient struct {
 	svc pb.PlaybackStateEventServiceClient
@@ -402,6 +420,15 @@ func (c *PlaybackStateEventClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PlaybackStateEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PlaybackStateEventBuilderClient wraps the gRPC PlaybackStateEventBuilderService client.
 type PlaybackStateEventBuilderClient struct {
 	svc pb.PlaybackStateEventBuilderServiceClient
@@ -452,6 +479,15 @@ func (c *PlaybackStateEventBuilderClient) SetTimeSinceCreatedMillis(ctx context.
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PlaybackStateEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -519,6 +555,15 @@ func (c *MediaMetricsManagerClient) ReleaseSessionId(ctx context.Context, arg0 s
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaMetricsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TrackChangeEventClient wraps the gRPC TrackChangeEventService client.
@@ -906,6 +951,15 @@ func (c *TrackChangeEventBuilderClient) SetWidth(ctx context.Context, arg0 int32
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TrackChangeEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1330,6 +1384,15 @@ func (c *PlaybackMetricsBuilderClient) SetVideoFramesPlayed(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PlaybackMetricsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PlaybackErrorEventClient wraps the gRPC PlaybackErrorEventService client.
 type PlaybackErrorEventClient struct {
 	svc pb.PlaybackErrorEventServiceClient
@@ -1501,6 +1564,15 @@ func (c *PlaybackErrorEventBuilderClient) SetTimeSinceCreatedMillis(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PlaybackErrorEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NetworkEventClient wraps the gRPC NetworkEventService client.
 type NetworkEventClient struct {
 	svc pb.NetworkEventServiceClient
@@ -1641,6 +1713,15 @@ func (c *NetworkEventBuilderClient) SetTimeSinceCreatedMillis(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NetworkEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TranscodingSessionClient wraps the gRPC TranscodingSessionService client.
 type TranscodingSessionClient struct {
 	svc pb.TranscodingSessionServiceClient
@@ -1684,6 +1765,15 @@ func (c *TranscodingSessionClient) HashCode(ctx context.Context) (int32, error) 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TranscodingSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2098,6 +2188,15 @@ func (c *MediaItemInfoBuilderClient) SetVideoSize(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaItemInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BundleSessionClient wraps the gRPC BundleSessionService client.
 type BundleSessionClient struct {
 	svc pb.BundleSessionServiceClient
@@ -2151,6 +2250,15 @@ func (c *BundleSessionClient) ReportBundleMetrics(ctx context.Context, arg0 int6
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BundleSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PlaybackSessionClient wraps the gRPC PlaybackSessionService client.
@@ -2240,6 +2348,15 @@ func (c *PlaybackSessionClient) ReportTrackChangeEvent(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PlaybackSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EditingSessionClient wraps the gRPC EditingSessionService client.
 type EditingSessionClient struct {
 	svc pb.EditingSessionServiceClient
@@ -2295,6 +2412,15 @@ func (c *EditingSessionClient) ReportEditingEndedEvent(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EditingSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventClient wraps the gRPC EventService client.
 type EventClient struct {
 	svc pb.EventServiceClient
@@ -2321,6 +2447,15 @@ func (c *EventClient) GetTimeSinceCreatedMillis(ctx context.Context) (int64, err
 	resp, err := c.svc.GetTimeSinceCreatedMillis(ctx, &pb.GetTimeSinceCreatedMillisRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/inputmethod"
@@ -161,6 +160,20 @@ func (s *InputContentInfoServer) WriteToParcel(ctx context.Context, req *pb.Inpu
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *InputContentInfoServer) ToString(ctx context.Context, req *pb.InputContentInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InputContentInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExtractedTextServer implements pb.ExtractedTextServiceServer.
 type ExtractedTextServer struct {
 	pb.UnimplementedExtractedTextServiceServer
@@ -208,6 +221,20 @@ func (s *ExtractedTextServer) WriteToParcel(ctx context.Context, req *pb.Extract
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ExtractedTextServer) ToString(ctx context.Context, req *pb.ExtractedTextToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExtractedText{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CorrectionInfoServer implements pb.CorrectionInfoServiceServer.
@@ -392,6 +419,20 @@ func (s *TextBoundsInfoResultServer) GetTextBoundsInfo(ctx context.Context, req 
 	return &pb.GetTextBoundsInfoResponse{Result: handle}, nil
 }
 
+func (s *TextBoundsInfoResultServer) ToString(ctx context.Context, req *pb.TextBoundsInfoResultToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextBoundsInfoResult{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExtractedTextRequestServer implements pb.ExtractedTextRequestServiceServer.
 type ExtractedTextRequestServer struct {
 	pb.UnimplementedExtractedTextRequestServiceServer
@@ -439,6 +480,20 @@ func (s *ExtractedTextRequestServer) WriteToParcel(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ExtractedTextRequestServer) ToString(ctx context.Context, req *pb.ExtractedTextRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExtractedTextRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CompletionInfoServer implements pb.CompletionInfoServiceServer.
@@ -886,6 +941,20 @@ func (s *EditorInfoServer) WriteToParcel(ctx context.Context, req *pb.EditorInfo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *EditorInfoServer) ToString(ctx context.Context, req *pb.EditorInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EditorInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputMethodManagerServer implements pb.InputMethodManagerServiceServer.
@@ -1649,6 +1718,20 @@ func (s *InputMethodManagerServer) ViewClicked(ctx context.Context, req *pb.Inpu
 	return &pb.ViewClickedResponse{}, nil
 }
 
+func (s *InputMethodManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewInputMethodManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SurroundingTextServer implements pb.SurroundingTextServiceServer.
 type SurroundingTextServer struct {
 	pb.UnimplementedSurroundingTextServiceServer
@@ -1761,6 +1844,20 @@ func (s *SurroundingTextServer) WriteToParcel(ctx context.Context, req *pb.Surro
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *SurroundingTextServer) ToString(ctx context.Context, req *pb.SurroundingTextToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SurroundingText{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputBindingServer implements pb.InputBindingServiceServer.
@@ -2272,6 +2369,20 @@ func (s *InputMethodSubtypeServer) WriteToParcel(ctx context.Context, req *pb.In
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *InputMethodSubtypeServer) ToString(ctx context.Context, req *pb.InputMethodSubtypeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InputMethodSubtype{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputMethodInfoServer implements pb.InputMethodInfoServiceServer.
@@ -3206,6 +3317,20 @@ func (s *BaseInputConnectionServer) TakeSnapshot(ctx context.Context, req *pb.Ta
 	return &pb.TakeSnapshotResponse{Result: handle}, nil
 }
 
+func (s *BaseInputConnectionServer) ToString(ctx context.Context, req *pb.BaseInputConnectionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *BaseInputConnectionServer) GetComposingSpanEnd(ctx context.Context, req *pb.GetComposingSpanEndRequest) (*pb.GetComposingSpanEndResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -3373,6 +3498,20 @@ func (s *TextSnapshotServer) GetSurroundingText(ctx context.Context, req *pb.Tex
 		}
 	}
 	return &pb.GetSurroundingTextResponse{Result: handle}, nil
+}
+
+func (s *TextSnapshotServer) ToString(ctx context.Context, req *pb.TextSnapshotToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextSnapshot{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputConnectionWrapperServer implements pb.InputConnectionWrapperServiceServer.
@@ -3987,6 +4126,20 @@ func (s *InputConnectionWrapperServer) TakeSnapshot(ctx context.Context, req *pb
 		}
 	}
 	return &pb.TakeSnapshotResponse{Result: handle}, nil
+}
+
+func (s *InputConnectionWrapperServer) ToString(ctx context.Context, req *pb.InputConnectionWrapperToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CursorAnchorInfoServer implements pb.CursorAnchorInfoServiceServer.

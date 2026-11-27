@@ -336,6 +336,13 @@ message UpdateAutomaticZenRuleResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -356,13 +363,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -3711,6 +3711,7 @@ service ManagerService {
   rpc SetNotificationPolicy (SetNotificationPolicyRequest) returns (SetNotificationPolicyResponse);
   rpc ShouldHideSilentStatusBarIcons (ShouldHideSilentStatusBarIconsRequest) returns (ShouldHideSilentStatusBarIconsResponse);
   rpc UpdateAutomaticZenRule (UpdateAutomaticZenRuleRequest) returns (UpdateAutomaticZenRuleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateNotificationChannelGroups (CreateNotificationChannelGroupsRequest) returns (CreateNotificationChannelGroupsResponse);
   rpc CreateNotificationChannels (CreateNotificationChannelsRequest) returns (CreateNotificationChannelsResponse);
 }
@@ -3840,6 +3841,7 @@ service ActionService {
   rpc IsContextual (IsContextualRequest) returns (IsContextualResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Clone0_1 (ActionClone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BigPictureStyleService {
@@ -3851,12 +3853,14 @@ service BigPictureStyleService {
   rpc SetContentDescription (SetContentDescriptionRequest) returns (SetContentDescriptionResponse);
   rpc SetSummaryText (SetSummaryTextRequest) returns (SetSummaryTextResponse);
   rpc ShowBigPictureWhenCollapsed (ShowBigPictureWhenCollapsedRequest) returns (ShowBigPictureWhenCollapsedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BigTextStyleService {
   rpc BigText (BigTextRequest) returns (BigTextResponse);
   rpc SetBigContentTitle (SetBigContentTitleRequest) returns (SetBigContentTitleResponse);
   rpc SetSummaryText (SetSummaryTextRequest) returns (SetSummaryTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BubbleMetadataService {
@@ -3872,6 +3876,7 @@ service BubbleMetadataService {
   rpc IsBubbleSuppressed (IsBubbleSuppressedRequest) returns (IsBubbleSuppressedResponse);
   rpc IsNotificationSuppressed (IsNotificationSuppressedRequest) returns (IsNotificationSuppressedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BuilderService {
@@ -3947,6 +3952,7 @@ service BuilderService {
   rpc SetVibrate (SetVibrateRequest) returns (SetVibrateResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
   rpc SetWhen (SetWhenRequest) returns (SetWhenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc RecoverBuilder (RecoverBuilderRequest) returns (RecoverBuilderResponse);
 }
 
@@ -3956,6 +3962,7 @@ service CallStyleService {
   rpc SetIsVideo (SetIsVideoRequest) returns (SetIsVideoResponse);
   rpc SetVerificationIcon (SetVerificationIconRequest) returns (SetVerificationIconResponse);
   rpc SetVerificationText (SetVerificationTextRequest) returns (SetVerificationTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ForIncomingCall (ForIncomingCallRequest) returns (ForIncomingCallResponse);
   rpc ForOngoingCall (ForOngoingCallRequest) returns (ForOngoingCallResponse);
   rpc ForScreeningCall (ForScreeningCallRequest) returns (ForScreeningCallResponse);
@@ -3969,22 +3976,34 @@ service CarExtenderService {
   rpc SetColor (SetColorRequest) returns (SetColorResponse);
   rpc SetLargeIcon (SetLargeIconRequest) returns (SetLargeIconResponse);
   rpc SetUnreadConversation (SetUnreadConversationRequest) returns (SetUnreadConversationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DecoratedCustomViewStyleService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DecoratedMediaCustomViewStyleService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExtenderService {
   rpc Extend (ExtendRequest) returns (ExtendResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InboxStyleService {
   rpc AddLine (AddLineRequest) returns (AddLineResponse);
   rpc SetBigContentTitle (SetBigContentTitleRequest) returns (SetBigContentTitleResponse);
   rpc SetSummaryText (SetSummaryTextRequest) returns (SetSummaryTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaStyleService {
   rpc SetMediaSession (SetMediaSessionRequest) returns (SetMediaSessionResponse);
   rpc SetRemotePlaybackInfo (SetRemotePlaybackInfoRequest) returns (SetRemotePlaybackInfoResponse);
   rpc SetShowActionsInCompactView (SetShowActionsInCompactViewRequest) returns (SetShowActionsInCompactViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MessagingStyleService {
@@ -4000,6 +4019,7 @@ service MessagingStyleService {
   rpc IsGroupConversation (IsGroupConversationRequest) returns (IsGroupConversationResponse);
   rpc SetConversationTitle (SetConversationTitleRequest) returns (SetConversationTitleResponse);
   rpc SetGroupConversation (SetGroupConversationRequest) returns (SetGroupConversationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProgressStyleService {
@@ -4020,11 +4040,13 @@ service ProgressStyleService {
   rpc SetProgressStartIcon (SetProgressStartIconRequest) returns (SetProgressStartIconResponse);
   rpc SetProgressTrackerIcon (SetProgressTrackerIconRequest) returns (SetProgressTrackerIconResponse);
   rpc SetStyledByProgress (SetStyledByProgressRequest) returns (SetStyledByProgressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StyleService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetBuilder (SetBuilderRequest) returns (SetBuilderResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TvExtenderService {
@@ -4038,6 +4060,7 @@ service TvExtenderService {
   rpc SetContentIntent (SetContentIntentRequest) returns (SetContentIntentResponse);
   rpc SetDeleteIntent (SetDeleteIntentRequest) returns (SetDeleteIntentResponse);
   rpc SetSuppressShowOverApps (SetSuppressShowOverAppsRequest) returns (SetSuppressShowOverAppsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WearableExtenderService {
@@ -4084,6 +4107,7 @@ service WearableExtenderService {
   rpc SetHintShowBackgroundOnly (SetHintShowBackgroundOnlyRequest) returns (SetHintShowBackgroundOnlyResponse);
   rpc SetStartScrollBottom (SetStartScrollBottomRequest) returns (SetStartScrollBottomResponse);
   rpc Clone0_1 (WearableExtenderClone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ZenDeviceEffectsService {
@@ -4104,6 +4128,7 @@ service ZenDeviceEffectsBuilderService {
   rpc SetShouldDisplayGrayscale (SetShouldDisplayGrayscaleRequest) returns (SetShouldDisplayGrayscaleResponse);
   rpc SetShouldSuppressAmbientDisplay (SetShouldSuppressAmbientDisplayRequest) returns (SetShouldSuppressAmbientDisplayResponse);
   rpc SetShouldUseNightMode (SetShouldUseNightModeRequest) returns (SetShouldUseNightModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListenerServiceService {
@@ -4142,6 +4167,7 @@ service ListenerServiceService {
   rpc SetNotificationsShown (SetNotificationsShownRequest) returns (SetNotificationsShownResponse);
   rpc SnoozeNotification (SnoozeNotificationRequest) returns (SnoozeNotificationResponse);
   rpc UpdateNotificationChannel (UpdateNotificationChannelRequest) returns (UpdateNotificationChannelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc RequestRebind (RequestRebindRequest) returns (RequestRebindResponse);
   rpc RequestUnbind1_1 (RequestUnbind1_1Request) returns (RequestUnbind1_1Response);
 }
@@ -4167,6 +4193,7 @@ service ListenerServiceRankingService {
   rpc IsConversation (ListenerServiceRankingIsConversationRequest) returns (IsConversationResponse);
   rpc IsSuspended (IsSuspendedRequest) returns (IsSuspendedResponse);
   rpc MatchesInterruptionFilter (MatchesInterruptionFilterRequest) returns (MatchesInterruptionFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListenerServiceRankingMapService {
@@ -4175,6 +4202,7 @@ service ListenerServiceRankingMapService {
   rpc GetOrderedKeys (GetOrderedKeysRequest) returns (GetOrderedKeysResponse);
   rpc GetRanking (GetRankingRequest) returns (GetRankingResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConditionProviderServiceService {
@@ -4186,6 +4214,7 @@ service ConditionProviderServiceService {
   rpc OnSubscribe (OnSubscribeRequest) returns (OnSubscribeResponse);
   rpc OnUnsubscribe (OnUnsubscribeRequest) returns (OnUnsubscribeResponse);
   rpc RequestUnbind (RequestUnbindRequest) returns (RequestUnbindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc RequestRebind (RequestRebindRequest) returns (RequestRebindResponse);
 }
 
@@ -4254,4 +4283,5 @@ service ZenPolicyBuilderService {
   rpc ShowLights (ShowLightsRequest) returns (ShowLightsResponse);
   rpc ShowPeeking (ShowPeekingRequest) returns (ShowPeekingResponse);
   rpc ShowStatusBarIcons (ShowStatusBarIconsRequest) returns (ShowStatusBarIconsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

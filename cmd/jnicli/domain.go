@@ -178,6 +178,22 @@ var domainVerificationManagerGetDomainVerificationUserStateCmd = &cobra.Command{
 	},
 }
 
+var domainVerificationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVerificationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	domainVerificationUserStateCmd.AddCommand(domainVerificationUserStateDescribeContentsCmd)
 	domainVerificationUserStateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -193,6 +209,7 @@ func init() {
 	domainCmd.AddCommand(domainVerificationUserStateCmd)
 	domainVerificationManagerGetDomainVerificationUserStateCmd.Flags().String("arg0", "", "arg0 (string)")
 	domainVerificationManagerCmd.AddCommand(domainVerificationManagerGetDomainVerificationUserStateCmd)
+	domainVerificationManagerCmd.AddCommand(domainVerificationManagerToStringCmd)
 	domainCmd.AddCommand(domainVerificationManagerCmd)
 	rootCmd.AddCommand(domainCmd)
 }

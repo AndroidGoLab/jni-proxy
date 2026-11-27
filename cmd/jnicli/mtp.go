@@ -151,6 +151,22 @@ var mtpDeviceInfoIsOperationSupportedCmd = &cobra.Command{
 	},
 }
 
+var mtpDeviceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mtpEventCmd = &cobra.Command{
 	Use:   "event",
 	Short: "EventService operations",
@@ -309,6 +325,22 @@ var mtpEventGetTransactionIdCmd = &cobra.Command{
 		client := pb.NewEventServiceClient(grpcConn)
 		req := &pb.GetTransactionIdRequest{}
 		resp, err := client.GetTransactionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mtpEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -769,6 +801,22 @@ var mtpObjectInfoGetThumbPixWidthLongCmd = &cobra.Command{
 	},
 }
 
+var mtpObjectInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewObjectInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mtpObjectInfoBuilderCmd = &cobra.Command{
 	Use:   "object-info-builder",
 	Short: "ObjectInfoBuilderService operations",
@@ -1170,6 +1218,22 @@ var mtpObjectInfoBuilderSetThumbPixWidthCmd = &cobra.Command{
 	},
 }
 
+var mtpObjectInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewObjectInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mtpStorageInfoCmd = &cobra.Command{
 	Use:   "storage-info",
 	Short: "StorageInfoService operations",
@@ -1248,6 +1312,22 @@ var mtpStorageInfoGetVolumeIdentifierCmd = &cobra.Command{
 		client := pb.NewStorageInfoServiceClient(grpcConn)
 		req := &pb.GetVolumeIdentifierRequest{}
 		resp, err := client.GetVolumeIdentifier(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mtpStorageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorageInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1772,7 +1852,7 @@ var mtpDeviceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDeviceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DeviceToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -1798,6 +1878,25 @@ var mtpConstantsNewConstantsCmd = &cobra.Command{
 		client := pb.NewConstantsServiceClient(grpcConn)
 		req := &pb.NewConstantsRequest{}
 		resp, err := client.NewConstants(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mtpConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConstantsServiceClient(grpcConn)
+		req := &pb.ConstantsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1838,6 +1937,7 @@ func init() {
 	mtpDeviceInfoCmd.AddCommand(mtpDeviceInfoIsEventSupportedCmd)
 	mtpDeviceInfoIsOperationSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mtpDeviceInfoCmd.AddCommand(mtpDeviceInfoIsOperationSupportedCmd)
+	mtpDeviceInfoCmd.AddCommand(mtpDeviceInfoToStringCmd)
 	mtpCmd.AddCommand(mtpDeviceInfoCmd)
 	mtpEventCmd.AddCommand(mtpEventGetDevicePropCodeCmd)
 	mtpEventCmd.AddCommand(mtpEventGetEventCodeCmd)
@@ -1849,6 +1949,7 @@ func init() {
 	mtpEventCmd.AddCommand(mtpEventGetParameter3Cmd)
 	mtpEventCmd.AddCommand(mtpEventGetStorageIdCmd)
 	mtpEventCmd.AddCommand(mtpEventGetTransactionIdCmd)
+	mtpEventCmd.AddCommand(mtpEventToStringCmd)
 	mtpCmd.AddCommand(mtpEventCmd)
 	mtpObjectInfoCmd.AddCommand(mtpObjectInfoGetAssociationDescCmd)
 	mtpObjectInfoCmd.AddCommand(mtpObjectInfoGetAssociationTypeCmd)
@@ -1878,6 +1979,7 @@ func init() {
 	mtpObjectInfoCmd.AddCommand(mtpObjectInfoGetThumbPixHeightLongCmd)
 	mtpObjectInfoCmd.AddCommand(mtpObjectInfoGetThumbPixWidthCmd)
 	mtpObjectInfoCmd.AddCommand(mtpObjectInfoGetThumbPixWidthLongCmd)
+	mtpObjectInfoCmd.AddCommand(mtpObjectInfoToStringCmd)
 	mtpCmd.AddCommand(mtpObjectInfoCmd)
 	mtpObjectInfoBuilderCmd.AddCommand(mtpObjectInfoBuilderBuildCmd)
 	mtpObjectInfoBuilderSetAssociationDescCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1920,12 +2022,14 @@ func init() {
 	mtpObjectInfoBuilderCmd.AddCommand(mtpObjectInfoBuilderSetThumbPixHeightCmd)
 	mtpObjectInfoBuilderSetThumbPixWidthCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mtpObjectInfoBuilderCmd.AddCommand(mtpObjectInfoBuilderSetThumbPixWidthCmd)
+	mtpObjectInfoBuilderCmd.AddCommand(mtpObjectInfoBuilderToStringCmd)
 	mtpCmd.AddCommand(mtpObjectInfoBuilderCmd)
 	mtpStorageInfoCmd.AddCommand(mtpStorageInfoGetDescriptionCmd)
 	mtpStorageInfoCmd.AddCommand(mtpStorageInfoGetFreeSpaceCmd)
 	mtpStorageInfoCmd.AddCommand(mtpStorageInfoGetMaxCapacityCmd)
 	mtpStorageInfoCmd.AddCommand(mtpStorageInfoGetStorageIdCmd)
 	mtpStorageInfoCmd.AddCommand(mtpStorageInfoGetVolumeIdentifierCmd)
+	mtpStorageInfoCmd.AddCommand(mtpStorageInfoToStringCmd)
 	mtpCmd.AddCommand(mtpStorageInfoCmd)
 	mtpDeviceNewDeviceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mtpDeviceCmd.AddCommand(mtpDeviceNewDeviceCmd)
@@ -2004,6 +2108,8 @@ func init() {
 	mtpDeviceCmd.AddCommand(mtpDeviceToStringCmd)
 	mtpCmd.AddCommand(mtpDeviceCmd)
 	mtpConstantsCmd.AddCommand(mtpConstantsNewConstantsCmd)
+	mtpConstantsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mtpConstantsCmd.AddCommand(mtpConstantsToStringCmd)
 	mtpConstantsIsAbstractObjectCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mtpConstantsIsAbstractObjectCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mtpConstantsCmd.AddCommand(mtpConstantsIsAbstractObjectCmd)

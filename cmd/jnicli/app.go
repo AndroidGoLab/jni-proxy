@@ -134,6 +134,25 @@ var appTabActivitySetDefaultTab1_1Cmd = &cobra.Command{
 	},
 }
 
+var appTabActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTabActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appTaskInfoCmd = &cobra.Command{
 	Use:   "task-info",
 	Short: "TaskInfoService operations",
@@ -162,7 +181,28 @@ var appTaskInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTaskInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.TaskInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appForegroundServiceTypeExceptionCmd = &cobra.Command{
+	Use:   "foreground-service-type-exception",
+	Short: "ForegroundServiceTypeExceptionService operations",
+}
+
+var appForegroundServiceTypeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewForegroundServiceTypeExceptionServiceClient(grpcConn)
+		req := &pb.ForegroundServiceTypeExceptionToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -654,6 +694,22 @@ var appFragmentManagerUnregisterFragmentLifecycleCallbacksCmd = &cobra.Command{
 	},
 }
 
+var appFragmentManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentManagerServiceClient(grpcConn)
+		req := &pb.FragmentManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appFragmentManagerEnableDebugLoggingCmd = &cobra.Command{
 	Use:   "enable-debug-logging",
 	Short: "EnableDebugLogging RPC",
@@ -767,6 +823,22 @@ var appFragmentManagerBackStackEntryGetNameCmd = &cobra.Command{
 		client := pb.NewFragmentManagerBackStackEntryServiceClient(grpcConn)
 		req := &pb.GetNameRequest{}
 		resp, err := client.GetName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentManagerBackStackEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentManagerBackStackEntryServiceClient(grpcConn)
+		req := &pb.FragmentManagerBackStackEntryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1111,6 +1183,22 @@ var appFragmentManagerFragmentLifecycleCallbacksOnFragmentViewDestroyedCmd = &co
 	},
 }
 
+var appFragmentManagerFragmentLifecycleCallbacksToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentManagerFragmentLifecycleCallbacksServiceClient(grpcConn)
+		req := &pb.FragmentManagerFragmentLifecycleCallbacksToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appFragmentManagerOnBackStackChangedListenerCmd = &cobra.Command{
 	Use:   "fragment-manager-on-back-stack-changed-listener",
 	Short: "FragmentManagerOnBackStackChangedListenerService operations",
@@ -1125,6 +1213,22 @@ var appFragmentManagerOnBackStackChangedListenerOnBackStackChangedCmd = &cobra.C
 		client := pb.NewFragmentManagerOnBackStackChangedListenerServiceClient(grpcConn)
 		req := &pb.OnBackStackChangedRequest{}
 		resp, err := client.OnBackStackChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentManagerOnBackStackChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentManagerOnBackStackChangedListenerServiceClient(grpcConn)
+		req := &pb.FragmentManagerOnBackStackChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1515,6 +1619,25 @@ var appProgressDialogSetSecondaryProgressCmd = &cobra.Command{
 	},
 }
 
+var appProgressDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProgressDialogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appProgressDialogShow3Cmd = &cobra.Command{
 	Use:   "show3",
 	Short: "Show3 RPC",
@@ -1818,7 +1941,7 @@ var appWallpaperColorsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewWallpaperColorsServiceClient(grpcConn)
-		req := &pb.WallpaperColorsToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2024,6 +2147,25 @@ var appLocaleConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLocaleConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLocaleConfigFromContextIgnoringOverrideCmd = &cobra.Command{
 	Use:   "from-context-ignoring-override",
 	Short: "FromContextIgnoringOverride RPC",
@@ -2172,6 +2314,22 @@ var appDirectActionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appDirectActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDirectActionServiceClient(grpcConn)
+		req := &pb.DirectActionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appDirectActionBuilderCmd = &cobra.Command{
 	Use:   "direct-action-builder",
 	Short: "DirectActionBuilderService operations",
@@ -2224,6 +2382,22 @@ var appDirectActionBuilderSetLocusIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetLocusId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appDirectActionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDirectActionBuilderServiceClient(grpcConn)
+		req := &pb.DirectActionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3359,6 +3533,43 @@ var appActionBarShowCmd = &cobra.Command{
 	},
 }
 
+var appActionBarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarServiceClient(grpcConn)
+		req := &pb.ActionBarToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActionBarLayoutParamsCmd = &cobra.Command{
+	Use:   "action-bar-layout-params",
+	Short: "ActionBarLayoutParamsService operations",
+}
+
+var appActionBarLayoutParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarLayoutParamsServiceClient(grpcConn)
+		req := &pb.ActionBarLayoutParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActionBarOnMenuVisibilityListenerCmd = &cobra.Command{
 	Use:   "action-bar-on-menu-visibility-listener",
 	Short: "ActionBarOnMenuVisibilityListenerService operations",
@@ -3376,6 +3587,22 @@ var appActionBarOnMenuVisibilityListenerOnMenuVisibilityChangedCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.OnMenuVisibilityChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActionBarOnMenuVisibilityListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarOnMenuVisibilityListenerServiceClient(grpcConn)
+		req := &pb.ActionBarOnMenuVisibilityListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3403,6 +3630,22 @@ var appActionBarOnNavigationListenerOnNavigationItemSelectedCmd = &cobra.Command
 			req.Arg1 = v
 		}
 		resp, err := client.OnNavigationItemSelected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActionBarOnNavigationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarOnNavigationListenerServiceClient(grpcConn)
+		req := &pb.ActionBarOnNavigationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3717,6 +3960,22 @@ var appActionBarTabSetText1_1Cmd = &cobra.Command{
 	},
 }
 
+var appActionBarTabToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarTabServiceClient(grpcConn)
+		req := &pb.ActionBarTabToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActionBarTabListenerCmd = &cobra.Command{
 	Use:   "action-bar-tab-listener",
 	Short: "ActionBarTabListenerService operations",
@@ -3788,6 +4047,22 @@ var appActionBarTabListenerOnTabUnselectedCmd = &cobra.Command{
 	},
 }
 
+var appActionBarTabListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBarTabListenerServiceClient(grpcConn)
+		req := &pb.ActionBarTabListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appSharedElementCallbackCmd = &cobra.Command{
 	Use:   "shared-element-callback",
 	Short: "SharedElementCallbackService operations",
@@ -3840,6 +4115,22 @@ var appSharedElementCallbackOnCreateSnapshotViewCmd = &cobra.Command{
 	},
 }
 
+var appSharedElementCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedElementCallbackServiceClient(grpcConn)
+		req := &pb.SharedElementCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appSharedElementCallbackOnSharedElementsReadyListenerCmd = &cobra.Command{
 	Use:   "shared-element-callback-on-shared-elements-ready-listener",
 	Short: "SharedElementCallbackOnSharedElementsReadyListenerService operations",
@@ -3854,6 +4145,22 @@ var appSharedElementCallbackOnSharedElementsReadyListenerOnSharedElementsReadyCm
 		client := pb.NewSharedElementCallbackOnSharedElementsReadyListenerServiceClient(grpcConn)
 		req := &pb.OnSharedElementsReadyRequest{}
 		resp, err := client.OnSharedElementsReady(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appSharedElementCallbackOnSharedElementsReadyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedElementCallbackOnSharedElementsReadyListenerServiceClient(grpcConn)
+		req := &pb.SharedElementCallbackOnSharedElementsReadyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3976,6 +4283,22 @@ var appIntentServiceSetIntentRedeliveryCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetIntentRedelivery(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appIntentServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentServiceServiceClient(grpcConn)
+		req := &pb.IntentServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4286,7 +4609,7 @@ var appLicationExitInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLicationExitInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LicationExitInfoToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -4620,6 +4943,46 @@ var appListFragmentSetSelectionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSelection(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appListFragmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListFragmentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentManagerNonConfigCmd = &cobra.Command{
+	Use:   "fragment-manager-non-config",
+	Short: "FragmentManagerNonConfigService operations",
+}
+
+var appFragmentManagerNonConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentManagerNonConfigServiceClient(grpcConn)
+		req := &pb.FragmentManagerNonConfigToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5289,6 +5652,22 @@ var appFragmentControllerSaveAllStateCmd = &cobra.Command{
 	},
 }
 
+var appFragmentControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentControllerServiceClient(grpcConn)
+		req := &pb.FragmentControllerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appGrammaticalInflectionManagerCmd = &cobra.Command{
 	Use:   "grammatical-inflection-manager",
 	Short: "GrammaticalInflectionManagerService operations",
@@ -5338,6 +5717,22 @@ var appGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGenderCmd =
 			req.Arg0 = v
 		}
 		resp, err := client.SetRequestedApplicationGrammaticalGender(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appGrammaticalInflectionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGrammaticalInflectionManagerServiceClient(grpcConn)
+		req := &pb.GrammaticalInflectionManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5935,6 +6330,22 @@ var appFragmentTransactionShowCmd = &cobra.Command{
 	},
 }
 
+var appFragmentTransactionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentTransactionServiceClient(grpcConn)
+		req := &pb.FragmentTransactionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appMediaRouteActionProviderCmd = &cobra.Command{
 	Use:   "media-route-action-provider",
 	Short: "MediaRouteActionProviderService operations",
@@ -6094,6 +6505,25 @@ var appMediaRouteActionProviderSetRouteTypesCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRouteTypes(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appMediaRouteActionProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRouteActionProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6528,6 +6958,22 @@ var appSearchableInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appSearchableInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchableInfoServiceClient(grpcConn)
+		req := &pb.SearchableInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appNotificationChannelGroupCmd = &cobra.Command{
 	Use:   "notification-channel-group",
 	Short: "NotificationChannelGroupService operations",
@@ -6758,7 +7204,7 @@ var appNotificationChannelGroupToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewNotificationChannelGroupServiceClient(grpcConn)
-		req := &pb.NotificationChannelGroupToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -6946,7 +7392,7 @@ var appSyncNotedAppOpToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSyncNotedAppOpServiceClient(grpcConn)
-		req := &pb.SyncNotedAppOpToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7386,7 +7832,7 @@ var appWallpaperInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewWallpaperInfoServiceClient(grpcConn)
-		req := &pb.WallpaperInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7613,6 +8059,22 @@ var appPersonWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appPersonToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersonServiceClient(grpcConn)
+		req := &pb.PersonToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appPersonBuilderCmd = &cobra.Command{
 	Use:   "person-builder",
 	Short: "PersonBuilderService operations",
@@ -7741,6 +8203,22 @@ var appPersonBuilderSetUriCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appPersonBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPersonBuilderServiceClient(grpcConn)
+		req := &pb.PersonBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7952,6 +8430,22 @@ var appSearchManagerTriggerSearchCmd = &cobra.Command{
 	},
 }
 
+var appSearchManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchManagerServiceClient(grpcConn)
+		req := &pb.SearchManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appSearchManagerOnCancelListenerCmd = &cobra.Command{
 	Use:   "search-manager-on-cancel-listener",
 	Short: "SearchManagerOnCancelListenerService operations",
@@ -7973,6 +8467,22 @@ var appSearchManagerOnCancelListenerOnCancelCmd = &cobra.Command{
 	},
 }
 
+var appSearchManagerOnCancelListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchManagerOnCancelListenerServiceClient(grpcConn)
+		req := &pb.SearchManagerOnCancelListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appSearchManagerOnDismissListenerCmd = &cobra.Command{
 	Use:   "search-manager-on-dismiss-listener",
 	Short: "SearchManagerOnDismissListenerService operations",
@@ -7987,6 +8497,22 @@ var appSearchManagerOnDismissListenerOnDismissCmd = &cobra.Command{
 		client := pb.NewSearchManagerOnDismissListenerServiceClient(grpcConn)
 		req := &pb.SearchManagerOnDismissListenerOnDismissRequest{}
 		resp, err := client.OnDismiss(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appSearchManagerOnDismissListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchManagerOnDismissListenerServiceClient(grpcConn)
+		req := &pb.SearchManagerOnDismissListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8097,6 +8623,22 @@ var appPictureInPictureUiStateWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appPictureInPictureUiStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureInPictureUiStateServiceClient(grpcConn)
+		req := &pb.PictureInPictureUiStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8264,6 +8806,25 @@ var appListActivitySetSelectionCmd = &cobra.Command{
 	},
 }
 
+var appListActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appStartForegroundCalledOnStoppedServiceExceptionCmd = &cobra.Command{
 	Use:   "start-foreground-called-on-stopped-service-exception",
 	Short: "StartForegroundCalledOnStoppedServiceExceptionService operations",
@@ -8325,6 +8886,25 @@ var appStartForegroundCalledOnStoppedServiceExceptionWriteToParcelCmd = &cobra.C
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appStartForegroundCalledOnStoppedServiceExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStartForegroundCalledOnStoppedServiceExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8521,6 +9101,22 @@ var appVoiceInteractorUnregisterOnDestroyedCallbackCmd = &cobra.Command{
 	},
 }
 
+var appVoiceInteractorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorServiceClient(grpcConn)
+		req := &pb.VoiceInteractorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appVoiceInteractorAbortVoiceRequestCmd = &cobra.Command{
 	Use:   "voice-interactor-abort-voice-request",
 	Short: "VoiceInteractorAbortVoiceRequestService operations",
@@ -8538,6 +9134,22 @@ var appVoiceInteractorAbortVoiceRequestOnAbortResultCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAbortResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appVoiceInteractorAbortVoiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorAbortVoiceRequestServiceClient(grpcConn)
+		req := &pb.VoiceInteractorAbortVoiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8572,6 +9184,22 @@ var appVoiceInteractorCommandRequestOnCommandResultCmd = &cobra.Command{
 	},
 }
 
+var appVoiceInteractorCommandRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorCommandRequestServiceClient(grpcConn)
+		req := &pb.VoiceInteractorCommandRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appVoiceInteractorCompleteVoiceRequestCmd = &cobra.Command{
 	Use:   "voice-interactor-complete-voice-request",
 	Short: "VoiceInteractorCompleteVoiceRequestService operations",
@@ -8589,6 +9217,22 @@ var appVoiceInteractorCompleteVoiceRequestOnCompleteResultCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnCompleteResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appVoiceInteractorCompleteVoiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorCompleteVoiceRequestServiceClient(grpcConn)
+		req := &pb.VoiceInteractorCompleteVoiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8623,6 +9267,22 @@ var appVoiceInteractorConfirmationRequestOnConfirmationResultCmd = &cobra.Comman
 	},
 }
 
+var appVoiceInteractorConfirmationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorConfirmationRequestServiceClient(grpcConn)
+		req := &pb.VoiceInteractorConfirmationRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appVoiceInteractorPickOptionRequestCmd = &cobra.Command{
 	Use:   "voice-interactor-pick-option-request",
 	Short: "VoiceInteractorPickOptionRequestService operations",
@@ -8646,6 +9306,22 @@ var appVoiceInteractorPickOptionRequestOnPickOptionResultCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnPickOptionResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appVoiceInteractorPickOptionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVoiceInteractorPickOptionRequestServiceClient(grpcConn)
+		req := &pb.VoiceInteractorPickOptionRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8732,7 +9408,7 @@ var appVoiceInteractorPromptToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewVoiceInteractorPromptServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.VoiceInteractorPromptToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -8890,7 +9566,7 @@ var appVoiceInteractorRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewVoiceInteractorRequestServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.VoiceInteractorRequestToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -9429,6 +10105,25 @@ var appDialogFragmentShow2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Show2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appDialogFragmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogFragmentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11875,7 +12570,7 @@ var appIntentToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIntentServiceClient(grpcConn)
-		req := &pb.IntentToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -12250,6 +12945,22 @@ var appIntentFilterComparisonHashCodeCmd = &cobra.Command{
 	},
 }
 
+var appIntentFilterComparisonToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentFilterComparisonServiceClient(grpcConn)
+		req := &pb.IntentFilterComparisonToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appIntentShortcutIconResourceCmd = &cobra.Command{
 	Use:   "intent-shortcut-icon-resource",
 	Short: "IntentShortcutIconResourceService operations",
@@ -12278,7 +12989,7 @@ var appIntentShortcutIconResourceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIntentShortcutIconResourceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.IntentShortcutIconResourceToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -12434,6 +13145,22 @@ var appLocaleManagerSetOverrideLocaleConfigCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetOverrideLocaleConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLocaleManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleManagerServiceClient(grpcConn)
+		req := &pb.LocaleManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13292,6 +14019,22 @@ var appWallpaperManagerSuggestDesiredDimensionsCmd = &cobra.Command{
 	},
 }
 
+var appWallpaperManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWallpaperManagerServiceClient(grpcConn)
+		req := &pb.WallpaperManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appWallpaperManagerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -13331,6 +14074,22 @@ var appWallpaperManagerOnColorsChangedListenerOnColorsChangedCmd = &cobra.Comman
 			req.Arg1 = v
 		}
 		resp, err := client.OnColorsChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appWallpaperManagerOnColorsChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWallpaperManagerOnColorsChangedListenerServiceClient(grpcConn)
+		req := &pb.WallpaperManagerOnColorsChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13632,6 +14391,25 @@ var appExpandableListActivitySetSelectedGroupCmd = &cobra.Command{
 	},
 }
 
+var appExpandableListActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExpandableListActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appStatusBarManagerCmd = &cobra.Command{
 	Use:   "status-bar-manager",
 	Short: "StatusBarManagerService operations",
@@ -13649,6 +14427,22 @@ var appStatusBarManagerCanLaunchCaptureContentActivityForNoteCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.CanLaunchCaptureContentActivityForNote(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appStatusBarManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatusBarManagerServiceClient(grpcConn)
+		req := &pb.StatusBarManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13836,6 +14630,25 @@ var appComponentFactoryInstantiateServiceCmd = &cobra.Command{
 	},
 }
 
+var appComponentFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComponentFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appFragmentBreadCrumbsCmd = &cobra.Command{
 	Use:   "fragment-bread-crumbs",
 	Short: "FragmentBreadCrumbsService operations",
@@ -13998,6 +14811,25 @@ var appFragmentBreadCrumbsSetTitleCmd = &cobra.Command{
 	},
 }
 
+var appFragmentBreadCrumbsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentBreadCrumbsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appFragmentBreadCrumbsOnBreadCrumbClickListenerCmd = &cobra.Command{
 	Use:   "fragment-bread-crumbs-on-bread-crumb-click-listener",
 	Short: "FragmentBreadCrumbsOnBreadCrumbClickListenerService operations",
@@ -14018,6 +14850,22 @@ var appFragmentBreadCrumbsOnBreadCrumbClickListenerOnBreadCrumbClickCmd = &cobra
 			req.Arg1 = v
 		}
 		resp, err := client.OnBreadCrumbClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentBreadCrumbsOnBreadCrumbClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentBreadCrumbsOnBreadCrumbClickListenerServiceClient(grpcConn)
+		req := &pb.FragmentBreadCrumbsOnBreadCrumbClickListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14364,6 +15212,25 @@ var appRemoteActionClone0_1Cmd = &cobra.Command{
 	},
 }
 
+var appRemoteActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityGroupCmd = &cobra.Command{
 	Use:   "activity-group",
 	Short: "ActivityGroupService operations",
@@ -14416,6 +15283,25 @@ var appActivityGroupGetLocalActivityManagerCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetLocalActivityManager(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActivityGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityGroupServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14484,6 +15370,25 @@ var appInvalidForegroundServiceTypeExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appInvalidForegroundServiceTypeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidForegroundServiceTypeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14698,7 +15603,7 @@ var appPictureInPictureParamsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPictureInPictureParamsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PictureInPictureParamsToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -14902,6 +15807,43 @@ var appPictureInPictureParamsBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var appPictureInPictureParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureInPictureParamsBuilderServiceClient(grpcConn)
+		req := &pb.PictureInPictureParamsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appServiceStartNotAllowedExceptionCmd = &cobra.Command{
+	Use:   "service-start-not-allowed-exception",
+	Short: "ServiceStartNotAllowedExceptionService operations",
+}
+
+var appServiceStartNotAllowedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceStartNotAllowedExceptionServiceClient(grpcConn)
+		req := &pb.ServiceStartNotAllowedExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appGameManagerCmd = &cobra.Command{
 	Use:   "game-manager",
 	Short: "GameManagerService operations",
@@ -14935,6 +15877,22 @@ var appGameManagerSetGameStateCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetGameState(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appGameManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGameManagerServiceClient(grpcConn)
+		req := &pb.GameManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16498,6 +17456,25 @@ var appInstrumentationWaitForMonitorWithTimeoutCmd = &cobra.Command{
 	},
 }
 
+var appInstrumentationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstrumentationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appInstrumentationActivityMonitorCmd = &cobra.Command{
 	Use:   "instrumentation-activity-monitor",
 	Short: "InstrumentationActivityMonitorService operations",
@@ -16637,6 +17614,22 @@ var appInstrumentationActivityMonitorWaitForActivityWithTimeoutCmd = &cobra.Comm
 	},
 }
 
+var appInstrumentationActivityMonitorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstrumentationActivityMonitorServiceClient(grpcConn)
+		req := &pb.InstrumentationActivityMonitorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appInstrumentationActivityResultCmd = &cobra.Command{
 	Use:   "instrumentation-activity-result",
 	Short: "InstrumentationActivityResultService operations",
@@ -16667,6 +17660,22 @@ var appInstrumentationActivityResultGetResultDataCmd = &cobra.Command{
 		client := pb.NewInstrumentationActivityResultServiceClient(grpcConn)
 		req := &pb.GetResultDataRequest{}
 		resp, err := client.GetResultData(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appInstrumentationActivityResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstrumentationActivityResultServiceClient(grpcConn)
+		req := &pb.InstrumentationActivityResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16735,6 +17744,25 @@ var appMissingForegroundServiceTypeExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appMissingForegroundServiceTypeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMissingForegroundServiceTypeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16842,6 +17870,25 @@ var appCancellationSignalThrowIfCanceledCmd = &cobra.Command{
 	},
 }
 
+var appCancellationSignalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCancellationSignalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appCancellationSignalOnCancelListenerCmd = &cobra.Command{
 	Use:   "cancellation-signal-on-cancel-listener",
 	Short: "CancellationSignalOnCancelListenerService operations",
@@ -16856,6 +17903,22 @@ var appCancellationSignalOnCancelListenerOnCancelCmd = &cobra.Command{
 		client := pb.NewCancellationSignalOnCancelListenerServiceClient(grpcConn)
 		req := &pb.CancellationSignalOnCancelListenerOnCancelRequest{}
 		resp, err := client.OnCancel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appCancellationSignalOnCancelListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCancellationSignalOnCancelListenerServiceClient(grpcConn)
+		req := &pb.CancellationSignalOnCancelListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17810,6 +18873,22 @@ var appOpsManagerUnsafeCheckOpRawNoThrowCmd = &cobra.Command{
 	},
 }
 
+var appOpsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpsManagerServiceClient(grpcConn)
+		req := &pb.OpsManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appOpsManagerPermissionToOpCmd = &cobra.Command{
 	Use:   "permission-to-op",
 	Short: "PermissionToOp RPC",
@@ -17862,6 +18941,22 @@ var appOpsManagerOnOpActiveChangedListenerOnOpActiveChangedCmd = &cobra.Command{
 	},
 }
 
+var appOpsManagerOnOpActiveChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpsManagerOnOpActiveChangedListenerServiceClient(grpcConn)
+		req := &pb.OpsManagerOnOpActiveChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appOpsManagerOnOpChangedListenerCmd = &cobra.Command{
 	Use:   "ops-manager-on-op-changed-listener",
 	Short: "OpsManagerOnOpChangedListenerService operations",
@@ -17882,6 +18977,22 @@ var appOpsManagerOnOpChangedListenerOnOpChangedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnOpChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appOpsManagerOnOpChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpsManagerOnOpChangedListenerServiceClient(grpcConn)
+		req := &pb.OpsManagerOnOpChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17944,6 +19055,22 @@ var appOpsManagerOnOpNotedCallbackOnSelfNotedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSelfNoted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appOpsManagerOnOpNotedCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOpsManagerOnOpNotedCallbackServiceClient(grpcConn)
+		req := &pb.OpsManagerOnOpNotedCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18056,6 +19183,25 @@ var appRecoverableSecurityExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appRecoverableSecurityExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecoverableSecurityExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18444,7 +19590,7 @@ var appActivityOptionsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewActivityOptionsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ActivityOptionsToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -18705,6 +19851,22 @@ var appFragmentContainerOnHasViewCmd = &cobra.Command{
 		client := pb.NewFragmentContainerServiceClient(grpcConn)
 		req := &pb.OnHasViewRequest{}
 		resp, err := client.OnHasView(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentContainerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentContainerServiceClient(grpcConn)
+		req := &pb.FragmentContainerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19928,6 +21090,25 @@ var appBundleWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appBundleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBundleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appMediaRouteButtonCmd = &cobra.Command{
 	Use:   "media-route-button",
 	Short: "MediaRouteButtonService operations",
@@ -20154,6 +21335,25 @@ var appMediaRouteButtonShowDialogCmd = &cobra.Command{
 	},
 }
 
+var appMediaRouteButtonToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRouteButtonServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appForegroundServiceStartNotAllowedExceptionCmd = &cobra.Command{
 	Use:   "foreground-service-start-not-allowed-exception",
 	Short: "ForegroundServiceStartNotAllowedExceptionService operations",
@@ -20215,6 +21415,25 @@ var appForegroundServiceStartNotAllowedExceptionWriteToParcelCmd = &cobra.Comman
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appForegroundServiceStartNotAllowedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewForegroundServiceStartNotAllowedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20476,6 +21695,25 @@ var appLicationUnregisterOnProvideAssistDataListenerCmd = &cobra.Command{
 	},
 }
 
+var appLicationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLicationGetProcessNameCmd = &cobra.Command{
 	Use:   "get-process-name",
 	Short: "GetProcessName RPC",
@@ -20639,6 +21877,22 @@ var appLicationActivityLifecycleCallbacksOnActivityStoppedCmd = &cobra.Command{
 	},
 }
 
+var appLicationActivityLifecycleCallbacksToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationActivityLifecycleCallbacksServiceClient(grpcConn)
+		req := &pb.LicationActivityLifecycleCallbacksToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLicationOnProvideAssistDataListenerCmd = &cobra.Command{
 	Use:   "lication-on-provide-assist-data-listener",
 	Short: "LicationOnProvideAssistDataListenerService operations",
@@ -20659,6 +21913,22 @@ var appLicationOnProvideAssistDataListenerOnProvideAssistDataCmd = &cobra.Comman
 			req.Arg1 = v
 		}
 		resp, err := client.OnProvideAssistData(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLicationOnProvideAssistDataListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationOnProvideAssistDataListenerServiceClient(grpcConn)
+		req := &pb.LicationOnProvideAssistDataListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20945,6 +22215,25 @@ var appLocalActivityManagerStartActivityCmd = &cobra.Command{
 	},
 }
 
+var appLocalActivityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalActivityManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appZygotePreloadCmd = &cobra.Command{
 	Use:   "zygote-preload",
 	Short: "ZygotePreloadService operations",
@@ -20962,6 +22251,22 @@ var appZygotePreloadDoPreloadCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.DoPreload(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appZygotePreloadToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewZygotePreloadServiceClient(grpcConn)
+		req := &pb.ZygotePreloadToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21213,6 +22518,25 @@ var appNativeActivitySurfaceRedrawNeededCmd = &cobra.Command{
 	},
 }
 
+var appNativeActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNativeActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appPresentationCmd = &cobra.Command{
 	Use:   "presentation",
 	Short: "PresentationService operations",
@@ -21328,6 +22652,25 @@ var appPresentationShowCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Show(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appPresentationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresentationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21475,6 +22818,25 @@ var appGameStateWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appGameStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGameStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21646,6 +23008,22 @@ var appRemoteInputWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appRemoteInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteInputServiceClient(grpcConn)
+		req := &pb.RemoteInputToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21885,6 +23263,22 @@ var appRemoteInputBuilderSetLabelCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetLabel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appRemoteInputBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteInputBuilderServiceClient(grpcConn)
+		req := &pb.RemoteInputBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27772,6 +29166,25 @@ var appActivityUnregisterScreenCaptureCallbackCmd = &cobra.Command{
 	},
 }
 
+var appActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityScreenCaptureCallbackCmd = &cobra.Command{
 	Use:   "activity-screen-capture-callback",
 	Short: "ActivityScreenCaptureCallbackService operations",
@@ -27786,6 +29199,22 @@ var appActivityScreenCaptureCallbackOnScreenCapturedCmd = &cobra.Command{
 		client := pb.NewActivityScreenCaptureCallbackServiceClient(grpcConn)
 		req := &pb.OnScreenCapturedRequest{}
 		resp, err := client.OnScreenCaptured(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActivityScreenCaptureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityScreenCaptureCallbackServiceClient(grpcConn)
+		req := &pb.ActivityScreenCaptureCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27936,7 +29365,7 @@ var appAsyncNotedAppOpToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAsyncNotedAppOpServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.AsyncNotedAppOpToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -28019,6 +29448,22 @@ var appLoaderManagerDumpCmd = &cobra.Command{
 	},
 }
 
+var appLoaderManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoaderManagerServiceClient(grpcConn)
+		req := &pb.LoaderManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLoaderManagerEnableDebugLoggingCmd = &cobra.Command{
 	Use:   "enable-debug-logging",
 	Short: "EnableDebugLogging RPC",
@@ -28058,6 +29503,22 @@ var appLoaderManagerLoaderCallbacksOnCreateLoaderCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnCreateLoader(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLoaderManagerLoaderCallbacksToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoaderManagerLoaderCallbacksServiceClient(grpcConn)
+		req := &pb.LoaderManagerLoaderCallbacksToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -28507,6 +29968,22 @@ var appAlertDialogSetView5_1Cmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.SetView5_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appAlertDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlertDialogServiceClient(grpcConn)
+		req := &pb.AlertDialogToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -29275,6 +30752,22 @@ var appAlertDialogBuilderShowCmd = &cobra.Command{
 	},
 }
 
+var appAlertDialogBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlertDialogBuilderServiceClient(grpcConn)
+		req := &pb.AlertDialogBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appAutomaticZenRuleCmd = &cobra.Command{
 	Use:   "automatic-zen-rule",
 	Short: "AutomaticZenRuleService operations",
@@ -29767,7 +31260,7 @@ var appAutomaticZenRuleToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAutomaticZenRuleServiceClient(grpcConn)
-		req := &pb.AutomaticZenRuleToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -30046,6 +31539,22 @@ var appAutomaticZenRuleBuilderSetZenPolicyCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZenPolicy(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appAutomaticZenRuleBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAutomaticZenRuleBuilderServiceClient(grpcConn)
+		req := &pb.AutomaticZenRuleBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -32877,9 +34386,41 @@ var appContextUpdateServiceGroupCmd = &cobra.Command{
 	},
 }
 
+var appContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextServiceClient(grpcConn)
+		req := &pb.ContextToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appContextBindServiceFlagsCmd = &cobra.Command{
 	Use:   "context-bind-service-flags",
 	Short: "ContextBindServiceFlagsService operations",
+}
+
+var appContextBindServiceFlagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextBindServiceFlagsServiceClient(grpcConn)
+		req := &pb.ContextBindServiceFlagsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var appContextBindServiceFlagsOfCmd = &cobra.Command{
@@ -33091,6 +34632,25 @@ var appDatePickerDialogUpdateDateCmd = &cobra.Command{
 	},
 }
 
+var appDatePickerDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDatePickerDialogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appDatePickerDialogOnDateSetListenerCmd = &cobra.Command{
 	Use:   "date-picker-dialog-on-date-set-listener",
 	Short: "DatePickerDialogOnDateSetListenerService operations",
@@ -33117,6 +34677,22 @@ var appDatePickerDialogOnDateSetListenerOnDateSetCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnDateSet(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appDatePickerDialogOnDateSetListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDatePickerDialogOnDateSetListenerServiceClient(grpcConn)
+		req := &pb.DatePickerDialogOnDateSetListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -33185,6 +34761,25 @@ var appBackgroundServiceStartNotAllowedExceptionWriteToParcelCmd = &cobra.Comman
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appBackgroundServiceStartNotAllowedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBackgroundServiceStartNotAllowedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -35478,7 +37073,7 @@ var appFragmentToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFragmentServiceClient(grpcConn)
-		req := &pb.FragmentToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -35565,6 +37160,27 @@ var appFragmentInstantiate3_1Cmd = &cobra.Command{
 	},
 }
 
+var appFragmentInstantiationExceptionCmd = &cobra.Command{
+	Use:   "fragment-instantiation-exception",
+	Short: "FragmentInstantiationExceptionService operations",
+}
+
+var appFragmentInstantiationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentInstantiationExceptionServiceClient(grpcConn)
+		req := &pb.FragmentInstantiationExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appFragmentSavedStateCmd = &cobra.Command{
 	Use:   "fragment-saved-state",
 	Short: "FragmentSavedStateService operations",
@@ -35601,6 +37217,22 @@ var appFragmentSavedStateWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appFragmentSavedStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentSavedStateServiceClient(grpcConn)
+		req := &pb.FragmentSavedStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -35667,6 +37299,22 @@ var appLauncherActivitySetTitle1_1Cmd = &cobra.Command{
 	},
 }
 
+var appLauncherActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherActivityServiceClient(grpcConn)
+		req := &pb.LauncherActivityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLauncherActivityIconResizerCmd = &cobra.Command{
 	Use:   "launcher-activity-icon-resizer",
 	Short: "LauncherActivityIconResizerService operations",
@@ -35684,6 +37332,43 @@ var appLauncherActivityIconResizerCreateIconThumbnailCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.CreateIconThumbnail(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLauncherActivityIconResizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherActivityIconResizerServiceClient(grpcConn)
+		req := &pb.LauncherActivityIconResizerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLauncherActivityListItemCmd = &cobra.Command{
+	Use:   "launcher-activity-list-item",
+	Short: "LauncherActivityListItemService operations",
+}
+
+var appLauncherActivityListItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherActivityListItemServiceClient(grpcConn)
+		req := &pb.LauncherActivityListItemToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -35951,6 +37636,22 @@ var appFragmentHostCallbackOnUseFragmentManagerInflaterFactoryCmd = &cobra.Comma
 	},
 }
 
+var appFragmentHostCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentHostCallbackServiceClient(grpcConn)
+		req := &pb.FragmentHostCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appTimePickerDialogCmd = &cobra.Command{
 	Use:   "time-picker-dialog",
 	Short: "TimePickerDialogService operations",
@@ -36125,6 +37826,25 @@ var appTimePickerDialogUpdateTimeCmd = &cobra.Command{
 	},
 }
 
+var appTimePickerDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimePickerDialogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appTimePickerDialogOnTimeSetListenerCmd = &cobra.Command{
 	Use:   "time-picker-dialog-on-time-set-listener",
 	Short: "TimePickerDialogOnTimeSetListenerService operations",
@@ -36148,6 +37868,22 @@ var appTimePickerDialogOnTimeSetListenerOnTimeSetCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnTimeSet(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appTimePickerDialogOnTimeSetListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimePickerDialogOnTimeSetListenerServiceClient(grpcConn)
+		req := &pb.TimePickerDialogOnTimeSetListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -38018,6 +39754,25 @@ var appDialogUnregisterForContextMenuCmd = &cobra.Command{
 	},
 }
 
+var appDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerCmd = &cobra.Command{
 	Use:   "activity-manager",
 	Short: "ActivityManagerService operations",
@@ -38663,6 +40418,22 @@ var appActivityManagerSetWatchHeapLimitCmd = &cobra.Command{
 	},
 }
 
+var appActivityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerServiceClient(grpcConn)
+		req := &pb.ActivityManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerGetMyMemoryStateCmd = &cobra.Command{
 	Use:   "get-my-memory-state",
 	Short: "GetMyMemoryState RPC",
@@ -38862,6 +40633,22 @@ var appActivityManagerAppTaskStartActivityCmd = &cobra.Command{
 	},
 }
 
+var appActivityManagerAppTaskToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerAppTaskServiceClient(grpcConn)
+		req := &pb.ActivityManagerAppTaskToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerMemoryInfoCmd = &cobra.Command{
 	Use:   "activity-manager-memory-info",
 	Short: "ActivityManagerMemoryInfoService operations",
@@ -38917,6 +40704,22 @@ var appActivityManagerMemoryInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActivityManagerMemoryInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerMemoryInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerMemoryInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -38986,6 +40789,22 @@ var appActivityManagerProcessErrorStateInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appActivityManagerProcessErrorStateInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerProcessErrorStateInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerProcessErrorStateInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerRecentTaskInfoCmd = &cobra.Command{
 	Use:   "activity-manager-recent-task-info",
 	Short: "ActivityManagerRecentTaskInfoService operations",
@@ -39041,6 +40860,22 @@ var appActivityManagerRecentTaskInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActivityManagerRecentTaskInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerRecentTaskInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerRecentTaskInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -39110,6 +40945,22 @@ var appActivityManagerRunningAppProcessInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appActivityManagerRunningAppProcessInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerRunningAppProcessInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerRunningAppProcessInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerRunningServiceInfoCmd = &cobra.Command{
 	Use:   "activity-manager-running-service-info",
 	Short: "ActivityManagerRunningServiceInfoService operations",
@@ -39172,6 +41023,22 @@ var appActivityManagerRunningServiceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appActivityManagerRunningServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerRunningServiceInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerRunningServiceInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appActivityManagerRunningTaskInfoCmd = &cobra.Command{
 	Use:   "activity-manager-running-task-info",
 	Short: "ActivityManagerRunningTaskInfoService operations",
@@ -39227,6 +41094,22 @@ var appActivityManagerRunningTaskInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appActivityManagerRunningTaskInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityManagerRunningTaskInfoServiceClient(grpcConn)
+		req := &pb.ActivityManagerRunningTaskInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -39412,7 +41295,7 @@ var appActivityManagerTaskDescriptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewActivityManagerTaskDescriptionServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ActivityManagerTaskDescriptionToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -39683,6 +41566,22 @@ var appUiModeManagerSetNightModeCmd = &cobra.Command{
 	},
 }
 
+var appUiModeManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiModeManagerServiceClient(grpcConn)
+		req := &pb.UiModeManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appUiModeManagerContrastChangeListenerCmd = &cobra.Command{
 	Use:   "ui-mode-manager-contrast-change-listener",
 	Short: "UiModeManagerContrastChangeListenerService operations",
@@ -39700,6 +41599,22 @@ var appUiModeManagerContrastChangeListenerOnContrastChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnContrastChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appUiModeManagerContrastChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiModeManagerContrastChangeListenerServiceClient(grpcConn)
+		req := &pb.UiModeManagerContrastChangeListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -40133,6 +42048,22 @@ var appServiceStopSelfResultCmd = &cobra.Command{
 	},
 }
 
+var appServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appComponentCallerCmd = &cobra.Command{
 	Use:   "component-caller",
 	Short: "ComponentCallerService operations",
@@ -40220,6 +42151,22 @@ var appComponentCallerHashCodeCmd = &cobra.Command{
 		client := pb.NewComponentCallerServiceClient(grpcConn)
 		req := &pb.ComponentCallerHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appComponentCallerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComponentCallerServiceClient(grpcConn)
+		req := &pb.ComponentCallerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -40545,7 +42492,7 @@ var appPendingIntentToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPendingIntentServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PendingIntentToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -40819,6 +42766,27 @@ var appPendingIntentWritePendingIntentOrNullToParcelCmd = &cobra.Command{
 	},
 }
 
+var appPendingIntentCanceledExceptionCmd = &cobra.Command{
+	Use:   "pending-intent-canceled-exception",
+	Short: "PendingIntentCanceledExceptionService operations",
+}
+
+var appPendingIntentCanceledExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPendingIntentCanceledExceptionServiceClient(grpcConn)
+		req := &pb.PendingIntentCanceledExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appPendingIntentOnFinishedCmd = &cobra.Command{
 	Use:   "pending-intent-on-finished",
 	Short: "PendingIntentOnFinishedService operations",
@@ -40848,6 +42816,22 @@ var appPendingIntentOnFinishedOnSendFinishedCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.OnSendFinished(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appPendingIntentOnFinishedToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPendingIntentOnFinishedServiceClient(grpcConn)
+		req := &pb.PendingIntentOnFinishedToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -41125,6 +43109,22 @@ var appLicationStartInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLicationStartInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationStartInfoServiceClient(grpcConn)
+		req := &pb.LicationStartInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appTaskStackBuilderCmd = &cobra.Command{
 	Use:   "task-stack-builder",
 	Short: "TaskStackBuilderService operations",
@@ -41339,6 +43339,22 @@ var appTaskStackBuilderStartActivities1_1Cmd = &cobra.Command{
 	},
 }
 
+var appTaskStackBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTaskStackBuilderServiceClient(grpcConn)
+		req := &pb.TaskStackBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appTaskStackBuilderCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -41351,6 +43367,46 @@ var appTaskStackBuilderCreateCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Create(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appAliasActivityCmd = &cobra.Command{
+	Use:   "alias-activity",
+	Short: "AliasActivityService operations",
+}
+
+var appAliasActivityNewAliasActivityCmd = &cobra.Command{
+	Use:   "new-alias-activity",
+	Short: "NewAliasActivity RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAliasActivityServiceClient(grpcConn)
+		req := &pb.NewAliasActivityRequest{}
+		resp, err := client.NewAliasActivity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appAliasActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAliasActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -41937,7 +43993,7 @@ var appUiAutomationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUiAutomationServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UiAutomationToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -41992,6 +44048,22 @@ var appUiAutomationAccessibilityEventFilterAcceptCmd = &cobra.Command{
 	},
 }
 
+var appUiAutomationAccessibilityEventFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiAutomationAccessibilityEventFilterServiceClient(grpcConn)
+		req := &pb.UiAutomationAccessibilityEventFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appUiAutomationOnAccessibilityEventListenerCmd = &cobra.Command{
 	Use:   "ui-automation-on-accessibility-event-listener",
 	Short: "UiAutomationOnAccessibilityEventListenerService operations",
@@ -42009,6 +44081,22 @@ var appUiAutomationOnAccessibilityEventListenerOnAccessibilityEventCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.OnAccessibilityEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appUiAutomationOnAccessibilityEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiAutomationOnAccessibilityEventListenerServiceClient(grpcConn)
+		req := &pb.UiAutomationOnAccessibilityEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -42099,6 +44187,25 @@ var appAuthenticationRequiredExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appAuthenticationRequiredExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAuthenticationRequiredExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -42318,6 +44425,22 @@ var appBroadcastOptionsToBundleCmd = &cobra.Command{
 	},
 }
 
+var appBroadcastOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBroadcastOptionsServiceClient(grpcConn)
+		req := &pb.BroadcastOptionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appBroadcastOptionsFromBundleCmd = &cobra.Command{
 	Use:   "from-bundle",
 	Short: "FromBundle RPC",
@@ -42465,6 +44588,25 @@ var appLicationErrorReportWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLicationErrorReportToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationErrorReportServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLicationErrorReportGetErrorReportReceiverCmd = &cobra.Command{
 	Use:   "get-error-report-receiver",
 	Short: "GetErrorReportReceiver RPC",
@@ -42542,6 +44684,22 @@ var appLicationErrorReportAnrInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLicationErrorReportAnrInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationErrorReportAnrInfoServiceClient(grpcConn)
+		req := &pb.LicationErrorReportAnrInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLicationErrorReportBatteryInfoCmd = &cobra.Command{
 	Use:   "lication-error-report-battery-info",
 	Short: "LicationErrorReportBatteryInfoService operations",
@@ -42584,6 +44742,22 @@ var appLicationErrorReportBatteryInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appLicationErrorReportBatteryInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationErrorReportBatteryInfoServiceClient(grpcConn)
+		req := &pb.LicationErrorReportBatteryInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -42640,6 +44814,22 @@ var appLicationErrorReportCrashInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLicationErrorReportCrashInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationErrorReportCrashInfoServiceClient(grpcConn)
+		req := &pb.LicationErrorReportCrashInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appLicationErrorReportRunningServiceInfoCmd = &cobra.Command{
 	Use:   "lication-error-report-running-service-info",
 	Short: "LicationErrorReportRunningServiceInfoService operations",
@@ -42689,6 +44879,22 @@ var appLicationErrorReportRunningServiceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var appLicationErrorReportRunningServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLicationErrorReportRunningServiceInfoServiceClient(grpcConn)
+		req := &pb.LicationErrorReportRunningServiceInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	appTabActivityCmd.AddCommand(appTabActivityNewTabActivityCmd)
 	appTabActivityGetTabHostCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -42703,10 +44909,14 @@ func init() {
 	appTabActivitySetDefaultTab1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	appTabActivitySetDefaultTab1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	appTabActivityCmd.AddCommand(appTabActivitySetDefaultTab1_1Cmd)
+	appTabActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appTabActivityCmd.AddCommand(appTabActivityToStringCmd)
 	appCmd.AddCommand(appTabActivityCmd)
 	appTaskInfoCmd.AddCommand(appTaskInfoIsVisibleCmd)
 	appTaskInfoCmd.AddCommand(appTaskInfoToStringCmd)
 	appCmd.AddCommand(appTaskInfoCmd)
+	appForegroundServiceTypeExceptionCmd.AddCommand(appForegroundServiceTypeExceptionToStringCmd)
+	appCmd.AddCommand(appForegroundServiceTypeExceptionCmd)
 	appFragmentManagerAddOnBackStackChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentManagerCmd.AddCommand(appFragmentManagerAddOnBackStackChangedListenerCmd)
 	appFragmentManagerCmd.AddCommand(appFragmentManagerBeginTransactionCmd)
@@ -42758,6 +44968,7 @@ func init() {
 	appFragmentManagerCmd.AddCommand(appFragmentManagerSaveFragmentInstanceStateCmd)
 	appFragmentManagerUnregisterFragmentLifecycleCallbacksCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentManagerCmd.AddCommand(appFragmentManagerUnregisterFragmentLifecycleCallbacksCmd)
+	appFragmentManagerCmd.AddCommand(appFragmentManagerToStringCmd)
 	appFragmentManagerEnableDebugLoggingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appFragmentManagerCmd.AddCommand(appFragmentManagerEnableDebugLoggingCmd)
 	appCmd.AddCommand(appFragmentManagerCmd)
@@ -42767,6 +44978,7 @@ func init() {
 	appFragmentManagerBackStackEntryCmd.AddCommand(appFragmentManagerBackStackEntryGetBreadCrumbTitleResCmd)
 	appFragmentManagerBackStackEntryCmd.AddCommand(appFragmentManagerBackStackEntryGetIdCmd)
 	appFragmentManagerBackStackEntryCmd.AddCommand(appFragmentManagerBackStackEntryGetNameCmd)
+	appFragmentManagerBackStackEntryCmd.AddCommand(appFragmentManagerBackStackEntryToStringCmd)
 	appCmd.AddCommand(appFragmentManagerBackStackEntryCmd)
 	appFragmentManagerFragmentLifecycleCallbacksOnFragmentActivityCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentManagerFragmentLifecycleCallbacksOnFragmentActivityCreatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -42818,8 +45030,10 @@ func init() {
 	appFragmentManagerFragmentLifecycleCallbacksOnFragmentViewDestroyedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentManagerFragmentLifecycleCallbacksOnFragmentViewDestroyedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appFragmentManagerFragmentLifecycleCallbacksCmd.AddCommand(appFragmentManagerFragmentLifecycleCallbacksOnFragmentViewDestroyedCmd)
+	appFragmentManagerFragmentLifecycleCallbacksCmd.AddCommand(appFragmentManagerFragmentLifecycleCallbacksToStringCmd)
 	appCmd.AddCommand(appFragmentManagerFragmentLifecycleCallbacksCmd)
 	appFragmentManagerOnBackStackChangedListenerCmd.AddCommand(appFragmentManagerOnBackStackChangedListenerOnBackStackChangedCmd)
+	appFragmentManagerOnBackStackChangedListenerCmd.AddCommand(appFragmentManagerOnBackStackChangedListenerToStringCmd)
 	appCmd.AddCommand(appFragmentManagerOnBackStackChangedListenerCmd)
 	appProgressDialogNewProgressDialogCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appProgressDialogCmd.AddCommand(appProgressDialogNewProgressDialogCmd)
@@ -42869,6 +45083,8 @@ func init() {
 	appProgressDialogSetSecondaryProgressCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appProgressDialogSetSecondaryProgressCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appProgressDialogCmd.AddCommand(appProgressDialogSetSecondaryProgressCmd)
+	appProgressDialogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appProgressDialogCmd.AddCommand(appProgressDialogToStringCmd)
 	appProgressDialogShow3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	appProgressDialogShow3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appProgressDialogShow3Cmd.Flags().String("arg1", "", "arg1 (string)")
@@ -42942,6 +45158,8 @@ func init() {
 	appLocaleConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLocaleConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLocaleConfigCmd.AddCommand(appLocaleConfigWriteToParcelCmd)
+	appLocaleConfigToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appLocaleConfigCmd.AddCommand(appLocaleConfigToStringCmd)
 	appLocaleConfigFromContextIgnoringOverrideCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appLocaleConfigFromContextIgnoringOverrideCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLocaleConfigCmd.AddCommand(appLocaleConfigFromContextIgnoringOverrideCmd)
@@ -42956,12 +45174,14 @@ func init() {
 	appDirectActionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDirectActionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appDirectActionCmd.AddCommand(appDirectActionWriteToParcelCmd)
+	appDirectActionCmd.AddCommand(appDirectActionToStringCmd)
 	appCmd.AddCommand(appDirectActionCmd)
 	appDirectActionBuilderCmd.AddCommand(appDirectActionBuilderBuildCmd)
 	appDirectActionBuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDirectActionBuilderCmd.AddCommand(appDirectActionBuilderSetExtrasCmd)
 	appDirectActionBuilderSetLocusIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDirectActionBuilderCmd.AddCommand(appDirectActionBuilderSetLocusIdCmd)
+	appDirectActionBuilderCmd.AddCommand(appDirectActionBuilderToStringCmd)
 	appCmd.AddCommand(appDirectActionBuilderCmd)
 	appActionBarAddOnMenuVisibilityListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActionBarCmd.AddCommand(appActionBarAddOnMenuVisibilityListenerCmd)
@@ -43073,13 +45293,18 @@ func init() {
 	appActionBarSetTitle1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	appActionBarCmd.AddCommand(appActionBarSetTitle1_1Cmd)
 	appActionBarCmd.AddCommand(appActionBarShowCmd)
+	appActionBarCmd.AddCommand(appActionBarToStringCmd)
 	appCmd.AddCommand(appActionBarCmd)
+	appActionBarLayoutParamsCmd.AddCommand(appActionBarLayoutParamsToStringCmd)
+	appCmd.AddCommand(appActionBarLayoutParamsCmd)
 	appActionBarOnMenuVisibilityListenerOnMenuVisibilityChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appActionBarOnMenuVisibilityListenerCmd.AddCommand(appActionBarOnMenuVisibilityListenerOnMenuVisibilityChangedCmd)
+	appActionBarOnMenuVisibilityListenerCmd.AddCommand(appActionBarOnMenuVisibilityListenerToStringCmd)
 	appCmd.AddCommand(appActionBarOnMenuVisibilityListenerCmd)
 	appActionBarOnNavigationListenerOnNavigationItemSelectedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appActionBarOnNavigationListenerOnNavigationItemSelectedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appActionBarOnNavigationListenerCmd.AddCommand(appActionBarOnNavigationListenerOnNavigationItemSelectedCmd)
+	appActionBarOnNavigationListenerCmd.AddCommand(appActionBarOnNavigationListenerToStringCmd)
 	appCmd.AddCommand(appActionBarOnNavigationListenerCmd)
 	appActionBarTabCmd.AddCommand(appActionBarTabGetContentDescriptionCmd)
 	appActionBarTabCmd.AddCommand(appActionBarTabGetCustomViewCmd)
@@ -43108,6 +45333,7 @@ func init() {
 	appActionBarTabCmd.AddCommand(appActionBarTabSetText1Cmd)
 	appActionBarTabSetText1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	appActionBarTabCmd.AddCommand(appActionBarTabSetText1_1Cmd)
+	appActionBarTabCmd.AddCommand(appActionBarTabToStringCmd)
 	appCmd.AddCommand(appActionBarTabCmd)
 	appActionBarTabListenerOnTabReselectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActionBarTabListenerOnTabReselectedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -43118,6 +45344,7 @@ func init() {
 	appActionBarTabListenerOnTabUnselectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActionBarTabListenerOnTabUnselectedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appActionBarTabListenerCmd.AddCommand(appActionBarTabListenerOnTabUnselectedCmd)
+	appActionBarTabListenerCmd.AddCommand(appActionBarTabListenerToStringCmd)
 	appCmd.AddCommand(appActionBarTabListenerCmd)
 	appSharedElementCallbackOnCaptureSharedElementSnapshotCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appSharedElementCallbackOnCaptureSharedElementSnapshotCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -43126,8 +45353,10 @@ func init() {
 	appSharedElementCallbackOnCreateSnapshotViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appSharedElementCallbackOnCreateSnapshotViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appSharedElementCallbackCmd.AddCommand(appSharedElementCallbackOnCreateSnapshotViewCmd)
+	appSharedElementCallbackCmd.AddCommand(appSharedElementCallbackToStringCmd)
 	appCmd.AddCommand(appSharedElementCallbackCmd)
 	appSharedElementCallbackOnSharedElementsReadyListenerCmd.AddCommand(appSharedElementCallbackOnSharedElementsReadyListenerOnSharedElementsReadyCmd)
+	appSharedElementCallbackOnSharedElementsReadyListenerCmd.AddCommand(appSharedElementCallbackOnSharedElementsReadyListenerToStringCmd)
 	appCmd.AddCommand(appSharedElementCallbackOnSharedElementsReadyListenerCmd)
 	appIntentServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appIntentServiceCmd.AddCommand(appIntentServiceOnBindCmd)
@@ -43142,6 +45371,7 @@ func init() {
 	appIntentServiceCmd.AddCommand(appIntentServiceOnStartCommandCmd)
 	appIntentServiceSetIntentRedeliveryCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appIntentServiceCmd.AddCommand(appIntentServiceSetIntentRedeliveryCmd)
+	appIntentServiceCmd.AddCommand(appIntentServiceToStringCmd)
 	appCmd.AddCommand(appIntentServiceCmd)
 	appLicationExitInfoCmd.AddCommand(appLicationExitInfoDescribeContentsCmd)
 	appLicationExitInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -43208,7 +45438,11 @@ func init() {
 	appListFragmentSetSelectionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appListFragmentSetSelectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appListFragmentCmd.AddCommand(appListFragmentSetSelectionCmd)
+	appListFragmentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appListFragmentCmd.AddCommand(appListFragmentToStringCmd)
 	appCmd.AddCommand(appListFragmentCmd)
+	appFragmentManagerNonConfigCmd.AddCommand(appFragmentManagerNonConfigToStringCmd)
+	appCmd.AddCommand(appFragmentManagerNonConfigCmd)
 	appFragmentControllerAttachHostCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentControllerCmd.AddCommand(appFragmentControllerAttachHostCmd)
 	appFragmentControllerCmd.AddCommand(appFragmentControllerDispatchActivityCreatedCmd)
@@ -43272,11 +45506,13 @@ func init() {
 	appFragmentControllerCmd.AddCommand(appFragmentControllerRetainNestedNonConfigCmd)
 	appFragmentControllerCmd.AddCommand(appFragmentControllerRetainNonConfigCmd)
 	appFragmentControllerCmd.AddCommand(appFragmentControllerSaveAllStateCmd)
+	appFragmentControllerCmd.AddCommand(appFragmentControllerToStringCmd)
 	appCmd.AddCommand(appFragmentControllerCmd)
 	appGrammaticalInflectionManagerCmd.AddCommand(appGrammaticalInflectionManagerGetApplicationGrammaticalGenderCmd)
 	appGrammaticalInflectionManagerCmd.AddCommand(appGrammaticalInflectionManagerGetSystemGrammaticalGenderCmd)
 	appGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGenderCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appGrammaticalInflectionManagerCmd.AddCommand(appGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGenderCmd)
+	appGrammaticalInflectionManagerCmd.AddCommand(appGrammaticalInflectionManagerToStringCmd)
 	appCmd.AddCommand(appGrammaticalInflectionManagerCmd)
 	appFragmentTransactionAdd2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentTransactionAdd2Cmd.Flags().String("arg1", "", "arg1 (string)")
@@ -43343,6 +45579,7 @@ func init() {
 	appFragmentTransactionCmd.AddCommand(appFragmentTransactionSetTransitionStyleCmd)
 	appFragmentTransactionShowCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentTransactionCmd.AddCommand(appFragmentTransactionShowCmd)
+	appFragmentTransactionCmd.AddCommand(appFragmentTransactionToStringCmd)
 	appCmd.AddCommand(appFragmentTransactionCmd)
 	appMediaRouteActionProviderNewMediaRouteActionProviderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appMediaRouteActionProviderCmd.AddCommand(appMediaRouteActionProviderNewMediaRouteActionProviderCmd)
@@ -43363,6 +45600,8 @@ func init() {
 	appMediaRouteActionProviderSetRouteTypesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appMediaRouteActionProviderSetRouteTypesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appMediaRouteActionProviderCmd.AddCommand(appMediaRouteActionProviderSetRouteTypesCmd)
+	appMediaRouteActionProviderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appMediaRouteActionProviderCmd.AddCommand(appMediaRouteActionProviderToStringCmd)
 	appCmd.AddCommand(appMediaRouteActionProviderCmd)
 	appSearchableInfoCmd.AddCommand(appSearchableInfoAutoUrlDetectCmd)
 	appSearchableInfoCmd.AddCommand(appSearchableInfoDescribeContentsCmd)
@@ -43392,6 +45631,7 @@ func init() {
 	appSearchableInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appSearchableInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appSearchableInfoCmd.AddCommand(appSearchableInfoWriteToParcelCmd)
+	appSearchableInfoCmd.AddCommand(appSearchableInfoToStringCmd)
 	appCmd.AddCommand(appSearchableInfoCmd)
 	appNotificationChannelGroupNewNotificationChannelGroupCmd.Flags().String("arg0", "", "arg0 (string)")
 	appNotificationChannelGroupNewNotificationChannelGroupCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -43517,6 +45757,7 @@ func init() {
 	appPersonWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appPersonWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appPersonCmd.AddCommand(appPersonWriteToParcelCmd)
+	appPersonCmd.AddCommand(appPersonToStringCmd)
 	appCmd.AddCommand(appPersonCmd)
 	appPersonBuilderCmd.AddCommand(appPersonBuilderBuildCmd)
 	appPersonBuilderSetBotCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -43531,6 +45772,7 @@ func init() {
 	appPersonBuilderCmd.AddCommand(appPersonBuilderSetNameCmd)
 	appPersonBuilderSetUriCmd.Flags().String("arg0", "", "arg0 (string)")
 	appPersonBuilderCmd.AddCommand(appPersonBuilderSetUriCmd)
+	appPersonBuilderCmd.AddCommand(appPersonBuilderToStringCmd)
 	appCmd.AddCommand(appPersonBuilderCmd)
 	appSearchManagerCmd.AddCommand(appSearchManagerGetGlobalSearchActivityCmd)
 	appSearchManagerGetSearchableInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -43555,10 +45797,13 @@ func init() {
 	appSearchManagerTriggerSearchCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appSearchManagerTriggerSearchCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appSearchManagerCmd.AddCommand(appSearchManagerTriggerSearchCmd)
+	appSearchManagerCmd.AddCommand(appSearchManagerToStringCmd)
 	appCmd.AddCommand(appSearchManagerCmd)
 	appSearchManagerOnCancelListenerCmd.AddCommand(appSearchManagerOnCancelListenerOnCancelCmd)
+	appSearchManagerOnCancelListenerCmd.AddCommand(appSearchManagerOnCancelListenerToStringCmd)
 	appCmd.AddCommand(appSearchManagerOnCancelListenerCmd)
 	appSearchManagerOnDismissListenerCmd.AddCommand(appSearchManagerOnDismissListenerOnDismissCmd)
+	appSearchManagerOnDismissListenerCmd.AddCommand(appSearchManagerOnDismissListenerToStringCmd)
 	appCmd.AddCommand(appSearchManagerOnDismissListenerCmd)
 	appPictureInPictureUiStateCmd.AddCommand(appPictureInPictureUiStateDescribeContentsCmd)
 	appPictureInPictureUiStateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -43569,6 +45814,7 @@ func init() {
 	appPictureInPictureUiStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appPictureInPictureUiStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appPictureInPictureUiStateCmd.AddCommand(appPictureInPictureUiStateWriteToParcelCmd)
+	appPictureInPictureUiStateCmd.AddCommand(appPictureInPictureUiStateToStringCmd)
 	appCmd.AddCommand(appPictureInPictureUiStateCmd)
 	appListActivityCmd.AddCommand(appListActivityNewListActivityCmd)
 	appListActivityGetListAdapterCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -43587,6 +45833,8 @@ func init() {
 	appListActivitySetSelectionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appListActivitySetSelectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appListActivityCmd.AddCommand(appListActivitySetSelectionCmd)
+	appListActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appListActivityCmd.AddCommand(appListActivityToStringCmd)
 	appCmd.AddCommand(appListActivityCmd)
 	appStartForegroundCalledOnStoppedServiceExceptionNewStartForegroundCalledOnStoppedServiceExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	appStartForegroundCalledOnStoppedServiceExceptionCmd.AddCommand(appStartForegroundCalledOnStoppedServiceExceptionNewStartForegroundCalledOnStoppedServiceExceptionCmd)
@@ -43596,6 +45844,8 @@ func init() {
 	appStartForegroundCalledOnStoppedServiceExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appStartForegroundCalledOnStoppedServiceExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appStartForegroundCalledOnStoppedServiceExceptionCmd.AddCommand(appStartForegroundCalledOnStoppedServiceExceptionWriteToParcelCmd)
+	appStartForegroundCalledOnStoppedServiceExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appStartForegroundCalledOnStoppedServiceExceptionCmd.AddCommand(appStartForegroundCalledOnStoppedServiceExceptionToStringCmd)
 	appCmd.AddCommand(appStartForegroundCalledOnStoppedServiceExceptionCmd)
 	appVoiceInteractorGetActiveRequestCmd.Flags().String("arg0", "", "arg0 (string)")
 	appVoiceInteractorCmd.AddCommand(appVoiceInteractorGetActiveRequestCmd)
@@ -43615,25 +45865,31 @@ func init() {
 	appVoiceInteractorCmd.AddCommand(appVoiceInteractorSupportsCommandsCmd)
 	appVoiceInteractorUnregisterOnDestroyedCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appVoiceInteractorCmd.AddCommand(appVoiceInteractorUnregisterOnDestroyedCallbackCmd)
+	appVoiceInteractorCmd.AddCommand(appVoiceInteractorToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorCmd)
 	appVoiceInteractorAbortVoiceRequestOnAbortResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appVoiceInteractorAbortVoiceRequestCmd.AddCommand(appVoiceInteractorAbortVoiceRequestOnAbortResultCmd)
+	appVoiceInteractorAbortVoiceRequestCmd.AddCommand(appVoiceInteractorAbortVoiceRequestToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorAbortVoiceRequestCmd)
 	appVoiceInteractorCommandRequestOnCommandResultCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appVoiceInteractorCommandRequestOnCommandResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appVoiceInteractorCommandRequestCmd.AddCommand(appVoiceInteractorCommandRequestOnCommandResultCmd)
+	appVoiceInteractorCommandRequestCmd.AddCommand(appVoiceInteractorCommandRequestToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorCommandRequestCmd)
 	appVoiceInteractorCompleteVoiceRequestOnCompleteResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appVoiceInteractorCompleteVoiceRequestCmd.AddCommand(appVoiceInteractorCompleteVoiceRequestOnCompleteResultCmd)
+	appVoiceInteractorCompleteVoiceRequestCmd.AddCommand(appVoiceInteractorCompleteVoiceRequestToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorCompleteVoiceRequestCmd)
 	appVoiceInteractorConfirmationRequestOnConfirmationResultCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appVoiceInteractorConfirmationRequestOnConfirmationResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appVoiceInteractorConfirmationRequestCmd.AddCommand(appVoiceInteractorConfirmationRequestOnConfirmationResultCmd)
+	appVoiceInteractorConfirmationRequestCmd.AddCommand(appVoiceInteractorConfirmationRequestToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorConfirmationRequestCmd)
 	appVoiceInteractorPickOptionRequestOnPickOptionResultCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appVoiceInteractorPickOptionRequestOnPickOptionResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appVoiceInteractorPickOptionRequestOnPickOptionResultCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appVoiceInteractorPickOptionRequestCmd.AddCommand(appVoiceInteractorPickOptionRequestOnPickOptionResultCmd)
+	appVoiceInteractorPickOptionRequestCmd.AddCommand(appVoiceInteractorPickOptionRequestToStringCmd)
 	appCmd.AddCommand(appVoiceInteractorPickOptionRequestCmd)
 	appVoiceInteractorPromptCmd.AddCommand(appVoiceInteractorPromptCountVoicePromptsCmd)
 	appVoiceInteractorPromptCmd.AddCommand(appVoiceInteractorPromptDescribeContentsCmd)
@@ -43724,6 +45980,8 @@ func init() {
 	appDialogFragmentShow2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDialogFragmentShow2_1Cmd.Flags().String("arg1", "", "arg1 (string)")
 	appDialogFragmentCmd.AddCommand(appDialogFragmentShow2_1Cmd)
+	appDialogFragmentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appDialogFragmentCmd.AddCommand(appDialogFragmentToStringCmd)
 	appCmd.AddCommand(appDialogFragmentCmd)
 	appIntentNewIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appIntentNewIntentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -44119,6 +46377,7 @@ func init() {
 	appIntentFilterComparisonCmd.AddCommand(appIntentFilterComparisonEqualsCmd)
 	appIntentFilterComparisonCmd.AddCommand(appIntentFilterComparisonGetIntentCmd)
 	appIntentFilterComparisonCmd.AddCommand(appIntentFilterComparisonHashCodeCmd)
+	appIntentFilterComparisonCmd.AddCommand(appIntentFilterComparisonToStringCmd)
 	appCmd.AddCommand(appIntentFilterComparisonCmd)
 	appIntentShortcutIconResourceCmd.AddCommand(appIntentShortcutIconResourceDescribeContentsCmd)
 	appIntentShortcutIconResourceCmd.AddCommand(appIntentShortcutIconResourceToStringCmd)
@@ -44138,6 +46397,7 @@ func init() {
 	appLocaleManagerCmd.AddCommand(appLocaleManagerSetApplicationLocalesCmd)
 	appLocaleManagerSetOverrideLocaleConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLocaleManagerCmd.AddCommand(appLocaleManagerSetOverrideLocaleConfigCmd)
+	appLocaleManagerCmd.AddCommand(appLocaleManagerToStringCmd)
 	appCmd.AddCommand(appLocaleManagerCmd)
 	appWallpaperManagerCmd.AddCommand(appWallpaperManagerClear0Cmd)
 	appWallpaperManagerClear1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -44239,12 +46499,14 @@ func init() {
 	appWallpaperManagerSuggestDesiredDimensionsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appWallpaperManagerSuggestDesiredDimensionsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appWallpaperManagerCmd.AddCommand(appWallpaperManagerSuggestDesiredDimensionsCmd)
+	appWallpaperManagerCmd.AddCommand(appWallpaperManagerToStringCmd)
 	appWallpaperManagerGetInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appWallpaperManagerCmd.AddCommand(appWallpaperManagerGetInstanceCmd)
 	appCmd.AddCommand(appWallpaperManagerCmd)
 	appWallpaperManagerOnColorsChangedListenerOnColorsChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appWallpaperManagerOnColorsChangedListenerOnColorsChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appWallpaperManagerOnColorsChangedListenerCmd.AddCommand(appWallpaperManagerOnColorsChangedListenerOnColorsChangedCmd)
+	appWallpaperManagerOnColorsChangedListenerCmd.AddCommand(appWallpaperManagerOnColorsChangedListenerToStringCmd)
 	appCmd.AddCommand(appWallpaperManagerOnColorsChangedListenerCmd)
 	appExpandableListActivityCmd.AddCommand(appExpandableListActivityNewExpandableListActivityCmd)
 	appExpandableListActivityGetExpandableListAdapterCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -44286,9 +46548,12 @@ func init() {
 	appExpandableListActivitySetSelectedGroupCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appExpandableListActivitySetSelectedGroupCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appExpandableListActivityCmd.AddCommand(appExpandableListActivitySetSelectedGroupCmd)
+	appExpandableListActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appExpandableListActivityCmd.AddCommand(appExpandableListActivityToStringCmd)
 	appCmd.AddCommand(appExpandableListActivityCmd)
 	appStatusBarManagerCanLaunchCaptureContentActivityForNoteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appStatusBarManagerCmd.AddCommand(appStatusBarManagerCanLaunchCaptureContentActivityForNoteCmd)
+	appStatusBarManagerCmd.AddCommand(appStatusBarManagerToStringCmd)
 	appCmd.AddCommand(appStatusBarManagerCmd)
 	appComponentFactoryCmd.AddCommand(appComponentFactoryNewComponentFactoryCmd)
 	appComponentFactoryInstantiateActivityCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -44318,6 +46583,8 @@ func init() {
 	appComponentFactoryInstantiateServiceCmd.Flags().String("arg1", "", "arg1 (string)")
 	appComponentFactoryInstantiateServiceCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appComponentFactoryCmd.AddCommand(appComponentFactoryInstantiateServiceCmd)
+	appComponentFactoryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appComponentFactoryCmd.AddCommand(appComponentFactoryToStringCmd)
 	appCmd.AddCommand(appComponentFactoryCmd)
 	appFragmentBreadCrumbsNewFragmentBreadCrumbsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentBreadCrumbsCmd.AddCommand(appFragmentBreadCrumbsNewFragmentBreadCrumbsCmd)
@@ -44341,10 +46608,13 @@ func init() {
 	appFragmentBreadCrumbsSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	appFragmentBreadCrumbsSetTitleCmd.Flags().String("arg1", "", "arg1 (string)")
 	appFragmentBreadCrumbsCmd.AddCommand(appFragmentBreadCrumbsSetTitleCmd)
+	appFragmentBreadCrumbsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appFragmentBreadCrumbsCmd.AddCommand(appFragmentBreadCrumbsToStringCmd)
 	appCmd.AddCommand(appFragmentBreadCrumbsCmd)
 	appFragmentBreadCrumbsOnBreadCrumbClickListenerOnBreadCrumbClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentBreadCrumbsOnBreadCrumbClickListenerOnBreadCrumbClickCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appFragmentBreadCrumbsOnBreadCrumbClickListenerCmd.AddCommand(appFragmentBreadCrumbsOnBreadCrumbClickListenerOnBreadCrumbClickCmd)
+	appFragmentBreadCrumbsOnBreadCrumbClickListenerCmd.AddCommand(appFragmentBreadCrumbsOnBreadCrumbClickListenerToStringCmd)
 	appCmd.AddCommand(appFragmentBreadCrumbsOnBreadCrumbClickListenerCmd)
 	appRemoteActionNewRemoteActionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appRemoteActionNewRemoteActionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -44388,12 +46658,16 @@ func init() {
 	appRemoteActionCmd.AddCommand(appRemoteActionWriteToParcelCmd)
 	appRemoteActionClone0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	appRemoteActionCmd.AddCommand(appRemoteActionClone0_1Cmd)
+	appRemoteActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appRemoteActionCmd.AddCommand(appRemoteActionToStringCmd)
 	appCmd.AddCommand(appRemoteActionCmd)
 	appActivityGroupCmd.AddCommand(appActivityGroupNewActivityGroupCmd)
 	appActivityGroupGetCurrentActivityCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appActivityGroupCmd.AddCommand(appActivityGroupGetCurrentActivityCmd)
 	appActivityGroupGetLocalActivityManagerCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appActivityGroupCmd.AddCommand(appActivityGroupGetLocalActivityManagerCmd)
+	appActivityGroupToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appActivityGroupCmd.AddCommand(appActivityGroupToStringCmd)
 	appCmd.AddCommand(appActivityGroupCmd)
 	appInvalidForegroundServiceTypeExceptionNewInvalidForegroundServiceTypeExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	appInvalidForegroundServiceTypeExceptionCmd.AddCommand(appInvalidForegroundServiceTypeExceptionNewInvalidForegroundServiceTypeExceptionCmd)
@@ -44403,6 +46677,8 @@ func init() {
 	appInvalidForegroundServiceTypeExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appInvalidForegroundServiceTypeExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appInvalidForegroundServiceTypeExceptionCmd.AddCommand(appInvalidForegroundServiceTypeExceptionWriteToParcelCmd)
+	appInvalidForegroundServiceTypeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appInvalidForegroundServiceTypeExceptionCmd.AddCommand(appInvalidForegroundServiceTypeExceptionToStringCmd)
 	appCmd.AddCommand(appInvalidForegroundServiceTypeExceptionCmd)
 	appPictureInPictureParamsCmd.AddCommand(appPictureInPictureParamsDescribeContentsCmd)
 	appPictureInPictureParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -44439,10 +46715,14 @@ func init() {
 	appPictureInPictureParamsBuilderCmd.AddCommand(appPictureInPictureParamsBuilderSetSubtitleCmd)
 	appPictureInPictureParamsBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	appPictureInPictureParamsBuilderCmd.AddCommand(appPictureInPictureParamsBuilderSetTitleCmd)
+	appPictureInPictureParamsBuilderCmd.AddCommand(appPictureInPictureParamsBuilderToStringCmd)
 	appCmd.AddCommand(appPictureInPictureParamsBuilderCmd)
+	appServiceStartNotAllowedExceptionCmd.AddCommand(appServiceStartNotAllowedExceptionToStringCmd)
+	appCmd.AddCommand(appServiceStartNotAllowedExceptionCmd)
 	appGameManagerCmd.AddCommand(appGameManagerGetGameModeCmd)
 	appGameManagerSetGameStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appGameManagerCmd.AddCommand(appGameManagerSetGameStateCmd)
+	appGameManagerCmd.AddCommand(appGameManagerToStringCmd)
 	appCmd.AddCommand(appGameManagerCmd)
 	appInstrumentationCmd.AddCommand(appInstrumentationNewInstrumentationCmd)
 	appInstrumentationAcquireLooperManagerCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -44662,6 +46942,8 @@ func init() {
 	appInstrumentationWaitForMonitorWithTimeoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appInstrumentationWaitForMonitorWithTimeoutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appInstrumentationCmd.AddCommand(appInstrumentationWaitForMonitorWithTimeoutCmd)
+	appInstrumentationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appInstrumentationCmd.AddCommand(appInstrumentationToStringCmd)
 	appCmd.AddCommand(appInstrumentationCmd)
 	appInstrumentationActivityMonitorCmd.AddCommand(appInstrumentationActivityMonitorGetFilterCmd)
 	appInstrumentationActivityMonitorCmd.AddCommand(appInstrumentationActivityMonitorGetHitsCmd)
@@ -44673,9 +46955,11 @@ func init() {
 	appInstrumentationActivityMonitorCmd.AddCommand(appInstrumentationActivityMonitorWaitForActivityCmd)
 	appInstrumentationActivityMonitorWaitForActivityWithTimeoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appInstrumentationActivityMonitorCmd.AddCommand(appInstrumentationActivityMonitorWaitForActivityWithTimeoutCmd)
+	appInstrumentationActivityMonitorCmd.AddCommand(appInstrumentationActivityMonitorToStringCmd)
 	appCmd.AddCommand(appInstrumentationActivityMonitorCmd)
 	appInstrumentationActivityResultCmd.AddCommand(appInstrumentationActivityResultGetResultCodeCmd)
 	appInstrumentationActivityResultCmd.AddCommand(appInstrumentationActivityResultGetResultDataCmd)
+	appInstrumentationActivityResultCmd.AddCommand(appInstrumentationActivityResultToStringCmd)
 	appCmd.AddCommand(appInstrumentationActivityResultCmd)
 	appMissingForegroundServiceTypeExceptionNewMissingForegroundServiceTypeExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	appMissingForegroundServiceTypeExceptionCmd.AddCommand(appMissingForegroundServiceTypeExceptionNewMissingForegroundServiceTypeExceptionCmd)
@@ -44685,6 +46969,8 @@ func init() {
 	appMissingForegroundServiceTypeExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appMissingForegroundServiceTypeExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appMissingForegroundServiceTypeExceptionCmd.AddCommand(appMissingForegroundServiceTypeExceptionWriteToParcelCmd)
+	appMissingForegroundServiceTypeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appMissingForegroundServiceTypeExceptionCmd.AddCommand(appMissingForegroundServiceTypeExceptionToStringCmd)
 	appCmd.AddCommand(appMissingForegroundServiceTypeExceptionCmd)
 	appCancellationSignalCmd.AddCommand(appCancellationSignalNewCancellationSignalCmd)
 	appCancellationSignalCancelCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -44696,8 +46982,11 @@ func init() {
 	appCancellationSignalCmd.AddCommand(appCancellationSignalSetOnCancelListenerCmd)
 	appCancellationSignalThrowIfCanceledCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appCancellationSignalCmd.AddCommand(appCancellationSignalThrowIfCanceledCmd)
+	appCancellationSignalToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appCancellationSignalCmd.AddCommand(appCancellationSignalToStringCmd)
 	appCmd.AddCommand(appCancellationSignalCmd)
 	appCancellationSignalOnCancelListenerCmd.AddCommand(appCancellationSignalOnCancelListenerOnCancelCmd)
+	appCancellationSignalOnCancelListenerCmd.AddCommand(appCancellationSignalOnCancelListenerToStringCmd)
 	appCmd.AddCommand(appCancellationSignalOnCancelListenerCmd)
 	appOpsManagerCheckOp3Cmd.Flags().String("arg0", "", "arg0 (string)")
 	appOpsManagerCheckOp3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -44857,6 +47146,7 @@ func init() {
 	appOpsManagerUnsafeCheckOpRawNoThrowCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appOpsManagerUnsafeCheckOpRawNoThrowCmd.Flags().String("arg2", "", "arg2 (string)")
 	appOpsManagerCmd.AddCommand(appOpsManagerUnsafeCheckOpRawNoThrowCmd)
+	appOpsManagerCmd.AddCommand(appOpsManagerToStringCmd)
 	appOpsManagerPermissionToOpCmd.Flags().String("arg0", "", "arg0 (string)")
 	appOpsManagerCmd.AddCommand(appOpsManagerPermissionToOpCmd)
 	appCmd.AddCommand(appOpsManagerCmd)
@@ -44865,10 +47155,12 @@ func init() {
 	appOpsManagerOnOpActiveChangedListenerOnOpActiveChangedCmd.Flags().String("arg2", "", "arg2 (string)")
 	appOpsManagerOnOpActiveChangedListenerOnOpActiveChangedCmd.Flags().Bool("arg3", false, "arg3 (bool)")
 	appOpsManagerOnOpActiveChangedListenerCmd.AddCommand(appOpsManagerOnOpActiveChangedListenerOnOpActiveChangedCmd)
+	appOpsManagerOnOpActiveChangedListenerCmd.AddCommand(appOpsManagerOnOpActiveChangedListenerToStringCmd)
 	appCmd.AddCommand(appOpsManagerOnOpActiveChangedListenerCmd)
 	appOpsManagerOnOpChangedListenerOnOpChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	appOpsManagerOnOpChangedListenerOnOpChangedCmd.Flags().String("arg1", "", "arg1 (string)")
 	appOpsManagerOnOpChangedListenerCmd.AddCommand(appOpsManagerOnOpChangedListenerOnOpChangedCmd)
+	appOpsManagerOnOpChangedListenerCmd.AddCommand(appOpsManagerOnOpChangedListenerToStringCmd)
 	appCmd.AddCommand(appOpsManagerOnOpChangedListenerCmd)
 	appOpsManagerOnOpNotedCallbackOnAsyncNotedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appOpsManagerOnOpNotedCallbackCmd.AddCommand(appOpsManagerOnOpNotedCallbackOnAsyncNotedCmd)
@@ -44876,6 +47168,7 @@ func init() {
 	appOpsManagerOnOpNotedCallbackCmd.AddCommand(appOpsManagerOnOpNotedCallbackOnNotedCmd)
 	appOpsManagerOnOpNotedCallbackOnSelfNotedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appOpsManagerOnOpNotedCallbackCmd.AddCommand(appOpsManagerOnOpNotedCallbackOnSelfNotedCmd)
+	appOpsManagerOnOpNotedCallbackCmd.AddCommand(appOpsManagerOnOpNotedCallbackToStringCmd)
 	appCmd.AddCommand(appOpsManagerOnOpNotedCallbackCmd)
 	appRecoverableSecurityExceptionNewRecoverableSecurityExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appRecoverableSecurityExceptionNewRecoverableSecurityExceptionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -44891,6 +47184,8 @@ func init() {
 	appRecoverableSecurityExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appRecoverableSecurityExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appRecoverableSecurityExceptionCmd.AddCommand(appRecoverableSecurityExceptionWriteToParcelCmd)
+	appRecoverableSecurityExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appRecoverableSecurityExceptionCmd.AddCommand(appRecoverableSecurityExceptionToStringCmd)
 	appCmd.AddCommand(appRecoverableSecurityExceptionCmd)
 	appActivityOptionsCmd.AddCommand(appActivityOptionsGetLaunchBoundsCmd)
 	appActivityOptionsCmd.AddCommand(appActivityOptionsGetLaunchDisplayIdCmd)
@@ -44963,6 +47258,7 @@ func init() {
 	appActivityOptionsCmd.AddCommand(appActivityOptionsMakeThumbnailScaleUpAnimationCmd)
 	appCmd.AddCommand(appActivityOptionsCmd)
 	appFragmentContainerCmd.AddCommand(appFragmentContainerOnHasViewCmd)
+	appFragmentContainerCmd.AddCommand(appFragmentContainerToStringCmd)
 	appCmd.AddCommand(appFragmentContainerCmd)
 	appBundleCmd.AddCommand(appBundleNewBundleCmd)
 	appBundleClearCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -45138,6 +47434,8 @@ func init() {
 	appBundleWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appBundleWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appBundleCmd.AddCommand(appBundleWriteToParcelCmd)
+	appBundleToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appBundleCmd.AddCommand(appBundleToStringCmd)
 	appCmd.AddCommand(appBundleCmd)
 	appMediaRouteButtonNewMediaRouteButtonCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appMediaRouteButtonCmd.AddCommand(appMediaRouteButtonNewMediaRouteButtonCmd)
@@ -45165,6 +47463,8 @@ func init() {
 	appMediaRouteButtonCmd.AddCommand(appMediaRouteButtonSetVisibilityCmd)
 	appMediaRouteButtonShowDialogCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appMediaRouteButtonCmd.AddCommand(appMediaRouteButtonShowDialogCmd)
+	appMediaRouteButtonToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appMediaRouteButtonCmd.AddCommand(appMediaRouteButtonToStringCmd)
 	appCmd.AddCommand(appMediaRouteButtonCmd)
 	appForegroundServiceStartNotAllowedExceptionNewForegroundServiceStartNotAllowedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	appForegroundServiceStartNotAllowedExceptionCmd.AddCommand(appForegroundServiceStartNotAllowedExceptionNewForegroundServiceStartNotAllowedExceptionCmd)
@@ -45174,6 +47474,8 @@ func init() {
 	appForegroundServiceStartNotAllowedExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appForegroundServiceStartNotAllowedExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appForegroundServiceStartNotAllowedExceptionCmd.AddCommand(appForegroundServiceStartNotAllowedExceptionWriteToParcelCmd)
+	appForegroundServiceStartNotAllowedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appForegroundServiceStartNotAllowedExceptionCmd.AddCommand(appForegroundServiceStartNotAllowedExceptionToStringCmd)
 	appCmd.AddCommand(appForegroundServiceStartNotAllowedExceptionCmd)
 	appLicationCmd.AddCommand(appLicationNewLicationCmd)
 	appLicationOnConfigurationChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -45206,6 +47508,8 @@ func init() {
 	appLicationUnregisterOnProvideAssistDataListenerCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appLicationUnregisterOnProvideAssistDataListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationCmd.AddCommand(appLicationUnregisterOnProvideAssistDataListenerCmd)
+	appLicationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appLicationCmd.AddCommand(appLicationToStringCmd)
 	appLicationGetProcessNameCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appLicationCmd.AddCommand(appLicationGetProcessNameCmd)
 	appCmd.AddCommand(appLicationCmd)
@@ -45225,10 +47529,12 @@ func init() {
 	appLicationActivityLifecycleCallbacksCmd.AddCommand(appLicationActivityLifecycleCallbacksOnActivityStartedCmd)
 	appLicationActivityLifecycleCallbacksOnActivityStoppedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationActivityLifecycleCallbacksCmd.AddCommand(appLicationActivityLifecycleCallbacksOnActivityStoppedCmd)
+	appLicationActivityLifecycleCallbacksCmd.AddCommand(appLicationActivityLifecycleCallbacksToStringCmd)
 	appCmd.AddCommand(appLicationActivityLifecycleCallbacksCmd)
 	appLicationOnProvideAssistDataListenerOnProvideAssistDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationOnProvideAssistDataListenerOnProvideAssistDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appLicationOnProvideAssistDataListenerCmd.AddCommand(appLicationOnProvideAssistDataListenerOnProvideAssistDataCmd)
+	appLicationOnProvideAssistDataListenerCmd.AddCommand(appLicationOnProvideAssistDataListenerToStringCmd)
 	appCmd.AddCommand(appLicationOnProvideAssistDataListenerCmd)
 	appLocalActivityManagerNewLocalActivityManagerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLocalActivityManagerNewLocalActivityManagerCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -45265,9 +47571,12 @@ func init() {
 	appLocalActivityManagerStartActivityCmd.Flags().String("arg0", "", "arg0 (string)")
 	appLocalActivityManagerStartActivityCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appLocalActivityManagerCmd.AddCommand(appLocalActivityManagerStartActivityCmd)
+	appLocalActivityManagerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appLocalActivityManagerCmd.AddCommand(appLocalActivityManagerToStringCmd)
 	appCmd.AddCommand(appLocalActivityManagerCmd)
 	appZygotePreloadDoPreloadCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appZygotePreloadCmd.AddCommand(appZygotePreloadDoPreloadCmd)
+	appZygotePreloadCmd.AddCommand(appZygotePreloadToStringCmd)
 	appCmd.AddCommand(appZygotePreloadCmd)
 	appNativeActivityCmd.AddCommand(appNativeActivityNewNativeActivityCmd)
 	appNativeActivityOnConfigurationChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -45301,6 +47610,8 @@ func init() {
 	appNativeActivitySurfaceRedrawNeededCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appNativeActivitySurfaceRedrawNeededCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appNativeActivityCmd.AddCommand(appNativeActivitySurfaceRedrawNeededCmd)
+	appNativeActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appNativeActivityCmd.AddCommand(appNativeActivityToStringCmd)
 	appCmd.AddCommand(appNativeActivityCmd)
 	appPresentationNewPresentationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appPresentationNewPresentationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -45315,6 +47626,8 @@ func init() {
 	appPresentationCmd.AddCommand(appPresentationOnDisplayRemovedCmd)
 	appPresentationShowCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appPresentationCmd.AddCommand(appPresentationShowCmd)
+	appPresentationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appPresentationCmd.AddCommand(appPresentationToStringCmd)
 	appCmd.AddCommand(appPresentationCmd)
 	appGameStateNewGameStateCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appGameStateNewGameStateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -45333,6 +47646,8 @@ func init() {
 	appGameStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appGameStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appGameStateCmd.AddCommand(appGameStateWriteToParcelCmd)
+	appGameStateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appGameStateCmd.AddCommand(appGameStateToStringCmd)
 	appCmd.AddCommand(appGameStateCmd)
 	appRemoteInputCmd.AddCommand(appRemoteInputDescribeContentsCmd)
 	appRemoteInputCmd.AddCommand(appRemoteInputGetAllowFreeFormInputCmd)
@@ -45346,6 +47661,7 @@ func init() {
 	appRemoteInputWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appRemoteInputWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appRemoteInputCmd.AddCommand(appRemoteInputWriteToParcelCmd)
+	appRemoteInputCmd.AddCommand(appRemoteInputToStringCmd)
 	appRemoteInputAddResultsToIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appRemoteInputAddResultsToIntentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appRemoteInputAddResultsToIntentCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -45373,6 +47689,7 @@ func init() {
 	appRemoteInputBuilderCmd.AddCommand(appRemoteInputBuilderSetEditChoicesBeforeSendingCmd)
 	appRemoteInputBuilderSetLabelCmd.Flags().String("arg0", "", "arg0 (string)")
 	appRemoteInputBuilderCmd.AddCommand(appRemoteInputBuilderSetLabelCmd)
+	appRemoteInputBuilderCmd.AddCommand(appRemoteInputBuilderToStringCmd)
 	appCmd.AddCommand(appRemoteInputBuilderCmd)
 	appActivityCmd.AddCommand(appActivityNewActivityCmd)
 	appActivityAddContentViewCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -46197,8 +48514,11 @@ func init() {
 	appActivityUnregisterScreenCaptureCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appActivityUnregisterScreenCaptureCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityCmd.AddCommand(appActivityUnregisterScreenCaptureCallbackCmd)
+	appActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appActivityCmd.AddCommand(appActivityToStringCmd)
 	appCmd.AddCommand(appActivityCmd)
 	appActivityScreenCaptureCallbackCmd.AddCommand(appActivityScreenCaptureCallbackOnScreenCapturedCmd)
+	appActivityScreenCaptureCallbackCmd.AddCommand(appActivityScreenCaptureCallbackToStringCmd)
 	appCmd.AddCommand(appActivityScreenCaptureCallbackCmd)
 	appAsyncNotedAppOpCmd.AddCommand(appAsyncNotedAppOpDescribeContentsCmd)
 	appAsyncNotedAppOpEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -46221,12 +48541,14 @@ func init() {
 	appLoaderManagerDumpCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appLoaderManagerDumpCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	appLoaderManagerCmd.AddCommand(appLoaderManagerDumpCmd)
+	appLoaderManagerCmd.AddCommand(appLoaderManagerToStringCmd)
 	appLoaderManagerEnableDebugLoggingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appLoaderManagerCmd.AddCommand(appLoaderManagerEnableDebugLoggingCmd)
 	appCmd.AddCommand(appLoaderManagerCmd)
 	appLoaderManagerLoaderCallbacksOnCreateLoaderCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appLoaderManagerLoaderCallbacksOnCreateLoaderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appLoaderManagerLoaderCallbacksCmd.AddCommand(appLoaderManagerLoaderCallbacksOnCreateLoaderCmd)
+	appLoaderManagerLoaderCallbacksCmd.AddCommand(appLoaderManagerLoaderCallbacksToStringCmd)
 	appCmd.AddCommand(appLoaderManagerLoaderCallbacksCmd)
 	appAlertDialogGetButtonCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appAlertDialogCmd.AddCommand(appAlertDialogGetButtonCmd)
@@ -46285,6 +48607,7 @@ func init() {
 	appAlertDialogSetView5_1Cmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	appAlertDialogSetView5_1Cmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	appAlertDialogCmd.AddCommand(appAlertDialogSetView5_1Cmd)
+	appAlertDialogCmd.AddCommand(appAlertDialogToStringCmd)
 	appCmd.AddCommand(appAlertDialogCmd)
 	appAlertDialogBuilderCmd.AddCommand(appAlertDialogBuilderCreateCmd)
 	appAlertDialogBuilderCmd.AddCommand(appAlertDialogBuilderGetContextCmd)
@@ -46382,6 +48705,7 @@ func init() {
 	appAlertDialogBuilderSetView1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appAlertDialogBuilderCmd.AddCommand(appAlertDialogBuilderSetView1_1Cmd)
 	appAlertDialogBuilderCmd.AddCommand(appAlertDialogBuilderShowCmd)
+	appAlertDialogBuilderCmd.AddCommand(appAlertDialogBuilderToStringCmd)
 	appCmd.AddCommand(appAlertDialogBuilderCmd)
 	appAutomaticZenRuleNewAutomaticZenRuleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appAutomaticZenRuleCmd.AddCommand(appAutomaticZenRuleNewAutomaticZenRuleCmd)
@@ -46471,6 +48795,7 @@ func init() {
 	appAutomaticZenRuleBuilderCmd.AddCommand(appAutomaticZenRuleBuilderSetTypeCmd)
 	appAutomaticZenRuleBuilderSetZenPolicyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appAutomaticZenRuleBuilderCmd.AddCommand(appAutomaticZenRuleBuilderSetZenPolicyCmd)
+	appAutomaticZenRuleBuilderCmd.AddCommand(appAutomaticZenRuleBuilderToStringCmd)
 	appCmd.AddCommand(appAutomaticZenRuleBuilderCmd)
 	appContextBindIsolatedService5Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appContextBindIsolatedService5Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -46818,7 +49143,9 @@ func init() {
 	appContextUpdateServiceGroupCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appContextUpdateServiceGroupCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	appContextCmd.AddCommand(appContextUpdateServiceGroupCmd)
+	appContextCmd.AddCommand(appContextToStringCmd)
 	appCmd.AddCommand(appContextCmd)
+	appContextBindServiceFlagsCmd.AddCommand(appContextBindServiceFlagsToStringCmd)
 	appContextBindServiceFlagsOfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appContextBindServiceFlagsCmd.AddCommand(appContextBindServiceFlagsOfCmd)
 	appCmd.AddCommand(appContextBindServiceFlagsCmd)
@@ -46849,12 +49176,15 @@ func init() {
 	appDatePickerDialogUpdateDateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appDatePickerDialogUpdateDateCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	appDatePickerDialogCmd.AddCommand(appDatePickerDialogUpdateDateCmd)
+	appDatePickerDialogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appDatePickerDialogCmd.AddCommand(appDatePickerDialogToStringCmd)
 	appCmd.AddCommand(appDatePickerDialogCmd)
 	appDatePickerDialogOnDateSetListenerOnDateSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDatePickerDialogOnDateSetListenerOnDateSetCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appDatePickerDialogOnDateSetListenerOnDateSetCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	appDatePickerDialogOnDateSetListenerOnDateSetCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	appDatePickerDialogOnDateSetListenerCmd.AddCommand(appDatePickerDialogOnDateSetListenerOnDateSetCmd)
+	appDatePickerDialogOnDateSetListenerCmd.AddCommand(appDatePickerDialogOnDateSetListenerToStringCmd)
 	appCmd.AddCommand(appDatePickerDialogOnDateSetListenerCmd)
 	appBackgroundServiceStartNotAllowedExceptionNewBackgroundServiceStartNotAllowedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	appBackgroundServiceStartNotAllowedExceptionCmd.AddCommand(appBackgroundServiceStartNotAllowedExceptionNewBackgroundServiceStartNotAllowedExceptionCmd)
@@ -46864,6 +49194,8 @@ func init() {
 	appBackgroundServiceStartNotAllowedExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appBackgroundServiceStartNotAllowedExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appBackgroundServiceStartNotAllowedExceptionCmd.AddCommand(appBackgroundServiceStartNotAllowedExceptionWriteToParcelCmd)
+	appBackgroundServiceStartNotAllowedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appBackgroundServiceStartNotAllowedExceptionCmd.AddCommand(appBackgroundServiceStartNotAllowedExceptionToStringCmd)
 	appCmd.AddCommand(appBackgroundServiceStartNotAllowedExceptionCmd)
 	appFragmentCmd.AddCommand(appFragmentNewFragmentCmd)
 	appFragmentDumpCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -47183,20 +49515,27 @@ func init() {
 	appFragmentInstantiate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appFragmentCmd.AddCommand(appFragmentInstantiate3_1Cmd)
 	appCmd.AddCommand(appFragmentCmd)
+	appFragmentInstantiationExceptionCmd.AddCommand(appFragmentInstantiationExceptionToStringCmd)
+	appCmd.AddCommand(appFragmentInstantiationExceptionCmd)
 	appFragmentSavedStateCmd.AddCommand(appFragmentSavedStateDescribeContentsCmd)
 	appFragmentSavedStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentSavedStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appFragmentSavedStateCmd.AddCommand(appFragmentSavedStateWriteToParcelCmd)
+	appFragmentSavedStateCmd.AddCommand(appFragmentSavedStateToStringCmd)
 	appCmd.AddCommand(appFragmentSavedStateCmd)
 	appLauncherActivityCmd.AddCommand(appLauncherActivityMakeListItemsCmd)
 	appLauncherActivitySetTitle1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appLauncherActivityCmd.AddCommand(appLauncherActivitySetTitle1Cmd)
 	appLauncherActivitySetTitle1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	appLauncherActivityCmd.AddCommand(appLauncherActivitySetTitle1_1Cmd)
+	appLauncherActivityCmd.AddCommand(appLauncherActivityToStringCmd)
 	appCmd.AddCommand(appLauncherActivityCmd)
 	appLauncherActivityIconResizerCreateIconThumbnailCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLauncherActivityIconResizerCmd.AddCommand(appLauncherActivityIconResizerCreateIconThumbnailCmd)
+	appLauncherActivityIconResizerCmd.AddCommand(appLauncherActivityIconResizerToStringCmd)
 	appCmd.AddCommand(appLauncherActivityIconResizerCmd)
+	appLauncherActivityListItemCmd.AddCommand(appLauncherActivityListItemToStringCmd)
+	appCmd.AddCommand(appLauncherActivityListItemCmd)
 	appFragmentHostCallbackOnAttachFragmentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appFragmentHostCallbackCmd.AddCommand(appFragmentHostCallbackOnAttachFragmentCmd)
 	appFragmentHostCallbackOnDumpCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -47230,6 +49569,7 @@ func init() {
 	appFragmentHostCallbackOnStartIntentSenderFromFragmentCmd.Flags().Int64("arg7", 0, "arg7 (int64)")
 	appFragmentHostCallbackCmd.AddCommand(appFragmentHostCallbackOnStartIntentSenderFromFragmentCmd)
 	appFragmentHostCallbackCmd.AddCommand(appFragmentHostCallbackOnUseFragmentManagerInflaterFactoryCmd)
+	appFragmentHostCallbackCmd.AddCommand(appFragmentHostCallbackToStringCmd)
 	appCmd.AddCommand(appFragmentHostCallbackCmd)
 	appTimePickerDialogNewTimePickerDialogCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appTimePickerDialogNewTimePickerDialogCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -47257,11 +49597,14 @@ func init() {
 	appTimePickerDialogUpdateTimeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appTimePickerDialogUpdateTimeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appTimePickerDialogCmd.AddCommand(appTimePickerDialogUpdateTimeCmd)
+	appTimePickerDialogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appTimePickerDialogCmd.AddCommand(appTimePickerDialogToStringCmd)
 	appCmd.AddCommand(appTimePickerDialogCmd)
 	appTimePickerDialogOnTimeSetListenerOnTimeSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appTimePickerDialogOnTimeSetListenerOnTimeSetCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appTimePickerDialogOnTimeSetListenerOnTimeSetCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	appTimePickerDialogOnTimeSetListenerCmd.AddCommand(appTimePickerDialogOnTimeSetListenerOnTimeSetCmd)
+	appTimePickerDialogOnTimeSetListenerCmd.AddCommand(appTimePickerDialogOnTimeSetListenerToStringCmd)
 	appCmd.AddCommand(appTimePickerDialogOnTimeSetListenerCmd)
 	appDialogNewDialogCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDialogCmd.AddCommand(appDialogNewDialogCmd)
@@ -47514,6 +49857,8 @@ func init() {
 	appDialogUnregisterForContextMenuCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appDialogUnregisterForContextMenuCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appDialogCmd.AddCommand(appDialogUnregisterForContextMenuCmd)
+	appDialogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appDialogCmd.AddCommand(appDialogToStringCmd)
 	appCmd.AddCommand(appDialogCmd)
 	appActivityManagerAddAppTaskCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerAddAppTaskCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -47581,6 +49926,7 @@ func init() {
 	appActivityManagerCmd.AddCommand(appActivityManagerSetProcessStateSummaryCmd)
 	appActivityManagerSetWatchHeapLimitCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerCmd.AddCommand(appActivityManagerSetWatchHeapLimitCmd)
+	appActivityManagerCmd.AddCommand(appActivityManagerToStringCmd)
 	appActivityManagerGetMyMemoryStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerCmd.AddCommand(appActivityManagerGetMyMemoryStateCmd)
 	appActivityManagerCmd.AddCommand(appActivityManagerIsLowMemoryKillReportSupportedCmd)
@@ -47599,6 +49945,7 @@ func init() {
 	appActivityManagerAppTaskStartActivityCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appActivityManagerAppTaskStartActivityCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appActivityManagerAppTaskCmd.AddCommand(appActivityManagerAppTaskStartActivityCmd)
+	appActivityManagerAppTaskCmd.AddCommand(appActivityManagerAppTaskToStringCmd)
 	appCmd.AddCommand(appActivityManagerAppTaskCmd)
 	appActivityManagerMemoryInfoCmd.AddCommand(appActivityManagerMemoryInfoDescribeContentsCmd)
 	appActivityManagerMemoryInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47606,6 +49953,7 @@ func init() {
 	appActivityManagerMemoryInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerMemoryInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerMemoryInfoCmd.AddCommand(appActivityManagerMemoryInfoWriteToParcelCmd)
+	appActivityManagerMemoryInfoCmd.AddCommand(appActivityManagerMemoryInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerMemoryInfoCmd)
 	appActivityManagerProcessErrorStateInfoCmd.AddCommand(appActivityManagerProcessErrorStateInfoDescribeContentsCmd)
 	appActivityManagerProcessErrorStateInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47613,6 +49961,7 @@ func init() {
 	appActivityManagerProcessErrorStateInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerProcessErrorStateInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerProcessErrorStateInfoCmd.AddCommand(appActivityManagerProcessErrorStateInfoWriteToParcelCmd)
+	appActivityManagerProcessErrorStateInfoCmd.AddCommand(appActivityManagerProcessErrorStateInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerProcessErrorStateInfoCmd)
 	appActivityManagerRecentTaskInfoCmd.AddCommand(appActivityManagerRecentTaskInfoDescribeContentsCmd)
 	appActivityManagerRecentTaskInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47620,6 +49969,7 @@ func init() {
 	appActivityManagerRecentTaskInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerRecentTaskInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerRecentTaskInfoCmd.AddCommand(appActivityManagerRecentTaskInfoWriteToParcelCmd)
+	appActivityManagerRecentTaskInfoCmd.AddCommand(appActivityManagerRecentTaskInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerRecentTaskInfoCmd)
 	appActivityManagerRunningAppProcessInfoCmd.AddCommand(appActivityManagerRunningAppProcessInfoDescribeContentsCmd)
 	appActivityManagerRunningAppProcessInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47627,6 +49977,7 @@ func init() {
 	appActivityManagerRunningAppProcessInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerRunningAppProcessInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerRunningAppProcessInfoCmd.AddCommand(appActivityManagerRunningAppProcessInfoWriteToParcelCmd)
+	appActivityManagerRunningAppProcessInfoCmd.AddCommand(appActivityManagerRunningAppProcessInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerRunningAppProcessInfoCmd)
 	appActivityManagerRunningServiceInfoCmd.AddCommand(appActivityManagerRunningServiceInfoDescribeContentsCmd)
 	appActivityManagerRunningServiceInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47634,6 +49985,7 @@ func init() {
 	appActivityManagerRunningServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerRunningServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerRunningServiceInfoCmd.AddCommand(appActivityManagerRunningServiceInfoWriteToParcelCmd)
+	appActivityManagerRunningServiceInfoCmd.AddCommand(appActivityManagerRunningServiceInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerRunningServiceInfoCmd)
 	appActivityManagerRunningTaskInfoCmd.AddCommand(appActivityManagerRunningTaskInfoDescribeContentsCmd)
 	appActivityManagerRunningTaskInfoReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47641,6 +49993,7 @@ func init() {
 	appActivityManagerRunningTaskInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appActivityManagerRunningTaskInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appActivityManagerRunningTaskInfoCmd.AddCommand(appActivityManagerRunningTaskInfoWriteToParcelCmd)
+	appActivityManagerRunningTaskInfoCmd.AddCommand(appActivityManagerRunningTaskInfoToStringCmd)
 	appCmd.AddCommand(appActivityManagerRunningTaskInfoCmd)
 	appActivityManagerTaskDescriptionCmd.AddCommand(appActivityManagerTaskDescriptionDescribeContentsCmd)
 	appActivityManagerTaskDescriptionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47681,9 +50034,11 @@ func init() {
 	appUiModeManagerCmd.AddCommand(appUiModeManagerSetCustomNightModeStartCmd)
 	appUiModeManagerSetNightModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appUiModeManagerCmd.AddCommand(appUiModeManagerSetNightModeCmd)
+	appUiModeManagerCmd.AddCommand(appUiModeManagerToStringCmd)
 	appCmd.AddCommand(appUiModeManagerCmd)
 	appUiModeManagerContrastChangeListenerOnContrastChangedCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	appUiModeManagerContrastChangeListenerCmd.AddCommand(appUiModeManagerContrastChangeListenerOnContrastChangedCmd)
+	appUiModeManagerContrastChangeListenerCmd.AddCommand(appUiModeManagerContrastChangeListenerToStringCmd)
 	appCmd.AddCommand(appUiModeManagerContrastChangeListenerCmd)
 	appServiceCmd.AddCommand(appServiceGetApplicationCmd)
 	appServiceCmd.AddCommand(appServiceGetForegroundServiceTypeCmd)
@@ -47730,6 +50085,7 @@ func init() {
 	appServiceCmd.AddCommand(appServiceStopSelf1_1Cmd)
 	appServiceStopSelfResultCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	appServiceCmd.AddCommand(appServiceStopSelfResultCmd)
+	appServiceCmd.AddCommand(appServiceToStringCmd)
 	appCmd.AddCommand(appServiceCmd)
 	appComponentCallerCheckContentUriPermissionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appComponentCallerCheckContentUriPermissionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -47739,6 +50095,7 @@ func init() {
 	appComponentCallerCmd.AddCommand(appComponentCallerGetPackageCmd)
 	appComponentCallerCmd.AddCommand(appComponentCallerGetUidCmd)
 	appComponentCallerCmd.AddCommand(appComponentCallerHashCodeCmd)
+	appComponentCallerCmd.AddCommand(appComponentCallerToStringCmd)
 	appCmd.AddCommand(appComponentCallerCmd)
 	appPendingIntentCmd.AddCommand(appPendingIntentCancelCmd)
 	appPendingIntentCmd.AddCommand(appPendingIntentDescribeContentsCmd)
@@ -47811,12 +50168,15 @@ func init() {
 	appPendingIntentWritePendingIntentOrNullToParcelCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appPendingIntentCmd.AddCommand(appPendingIntentWritePendingIntentOrNullToParcelCmd)
 	appCmd.AddCommand(appPendingIntentCmd)
+	appPendingIntentCanceledExceptionCmd.AddCommand(appPendingIntentCanceledExceptionToStringCmd)
+	appCmd.AddCommand(appPendingIntentCanceledExceptionCmd)
 	appPendingIntentOnFinishedOnSendFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appPendingIntentOnFinishedOnSendFinishedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appPendingIntentOnFinishedOnSendFinishedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	appPendingIntentOnFinishedOnSendFinishedCmd.Flags().String("arg3", "", "arg3 (string)")
 	appPendingIntentOnFinishedOnSendFinishedCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	appPendingIntentOnFinishedCmd.AddCommand(appPendingIntentOnFinishedOnSendFinishedCmd)
+	appPendingIntentOnFinishedCmd.AddCommand(appPendingIntentOnFinishedToStringCmd)
 	appCmd.AddCommand(appPendingIntentOnFinishedCmd)
 	appLicationStartInfoCmd.AddCommand(appLicationStartInfoDescribeContentsCmd)
 	appLicationStartInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -47837,6 +50197,7 @@ func init() {
 	appLicationStartInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationStartInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationStartInfoCmd.AddCommand(appLicationStartInfoWriteToParcelCmd)
+	appLicationStartInfoCmd.AddCommand(appLicationStartInfoToStringCmd)
 	appCmd.AddCommand(appLicationStartInfoCmd)
 	appTaskStackBuilderAddNextIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appTaskStackBuilderCmd.AddCommand(appTaskStackBuilderAddNextIntentCmd)
@@ -47860,9 +50221,14 @@ func init() {
 	appTaskStackBuilderCmd.AddCommand(appTaskStackBuilderStartActivities0Cmd)
 	appTaskStackBuilderStartActivities1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appTaskStackBuilderCmd.AddCommand(appTaskStackBuilderStartActivities1_1Cmd)
+	appTaskStackBuilderCmd.AddCommand(appTaskStackBuilderToStringCmd)
 	appTaskStackBuilderCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appTaskStackBuilderCmd.AddCommand(appTaskStackBuilderCreateCmd)
 	appCmd.AddCommand(appTaskStackBuilderCmd)
+	appAliasActivityCmd.AddCommand(appAliasActivityNewAliasActivityCmd)
+	appAliasActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appAliasActivityCmd.AddCommand(appAliasActivityToStringCmd)
+	appCmd.AddCommand(appAliasActivityCmd)
 	appUiAutomationCmd.AddCommand(appUiAutomationAdoptShellPermissionIdentity0Cmd)
 	appUiAutomationAdoptShellPermissionIdentity1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appUiAutomationCmd.AddCommand(appUiAutomationAdoptShellPermissionIdentity1_1Cmd)
@@ -47929,9 +50295,11 @@ func init() {
 	appCmd.AddCommand(appUiAutomationCmd)
 	appUiAutomationAccessibilityEventFilterAcceptCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appUiAutomationAccessibilityEventFilterCmd.AddCommand(appUiAutomationAccessibilityEventFilterAcceptCmd)
+	appUiAutomationAccessibilityEventFilterCmd.AddCommand(appUiAutomationAccessibilityEventFilterToStringCmd)
 	appCmd.AddCommand(appUiAutomationAccessibilityEventFilterCmd)
 	appUiAutomationOnAccessibilityEventListenerOnAccessibilityEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appUiAutomationOnAccessibilityEventListenerCmd.AddCommand(appUiAutomationOnAccessibilityEventListenerOnAccessibilityEventCmd)
+	appUiAutomationOnAccessibilityEventListenerCmd.AddCommand(appUiAutomationOnAccessibilityEventListenerToStringCmd)
 	appCmd.AddCommand(appUiAutomationOnAccessibilityEventListenerCmd)
 	appAuthenticationRequiredExceptionNewAuthenticationRequiredExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appAuthenticationRequiredExceptionNewAuthenticationRequiredExceptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -47944,6 +50312,8 @@ func init() {
 	appAuthenticationRequiredExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appAuthenticationRequiredExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appAuthenticationRequiredExceptionCmd.AddCommand(appAuthenticationRequiredExceptionWriteToParcelCmd)
+	appAuthenticationRequiredExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appAuthenticationRequiredExceptionCmd.AddCommand(appAuthenticationRequiredExceptionToStringCmd)
 	appCmd.AddCommand(appAuthenticationRequiredExceptionCmd)
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsClearDeferralPolicyCmd)
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsClearDeliveryGroupMatchingKeyCmd)
@@ -47962,6 +50332,7 @@ func init() {
 	appBroadcastOptionsSetShareIdentityEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsSetShareIdentityEnabledCmd)
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsToBundleCmd)
+	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsToStringCmd)
 	appBroadcastOptionsFromBundleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsFromBundleCmd)
 	appBroadcastOptionsCmd.AddCommand(appBroadcastOptionsMakeBasicCmd)
@@ -47980,6 +50351,8 @@ func init() {
 	appLicationErrorReportWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationErrorReportCmd.AddCommand(appLicationErrorReportWriteToParcelCmd)
+	appLicationErrorReportToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appLicationErrorReportCmd.AddCommand(appLicationErrorReportToStringCmd)
 	appLicationErrorReportGetErrorReportReceiverCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appLicationErrorReportGetErrorReportReceiverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportGetErrorReportReceiverCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -47992,6 +50365,7 @@ func init() {
 	appLicationErrorReportAnrInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportAnrInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationErrorReportAnrInfoCmd.AddCommand(appLicationErrorReportAnrInfoWriteToParcelCmd)
+	appLicationErrorReportAnrInfoCmd.AddCommand(appLicationErrorReportAnrInfoToStringCmd)
 	appCmd.AddCommand(appLicationErrorReportAnrInfoCmd)
 	appLicationErrorReportBatteryInfoDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportBatteryInfoDumpCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -47999,6 +50373,7 @@ func init() {
 	appLicationErrorReportBatteryInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportBatteryInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationErrorReportBatteryInfoCmd.AddCommand(appLicationErrorReportBatteryInfoWriteToParcelCmd)
+	appLicationErrorReportBatteryInfoCmd.AddCommand(appLicationErrorReportBatteryInfoToStringCmd)
 	appCmd.AddCommand(appLicationErrorReportBatteryInfoCmd)
 	appLicationErrorReportCrashInfoDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportCrashInfoDumpCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -48006,6 +50381,7 @@ func init() {
 	appLicationErrorReportCrashInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportCrashInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationErrorReportCrashInfoCmd.AddCommand(appLicationErrorReportCrashInfoWriteToParcelCmd)
+	appLicationErrorReportCrashInfoCmd.AddCommand(appLicationErrorReportCrashInfoToStringCmd)
 	appCmd.AddCommand(appLicationErrorReportCrashInfoCmd)
 	appLicationErrorReportRunningServiceInfoDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportRunningServiceInfoDumpCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -48013,6 +50389,7 @@ func init() {
 	appLicationErrorReportRunningServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appLicationErrorReportRunningServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	appLicationErrorReportRunningServiceInfoCmd.AddCommand(appLicationErrorReportRunningServiceInfoWriteToParcelCmd)
+	appLicationErrorReportRunningServiceInfoCmd.AddCommand(appLicationErrorReportRunningServiceInfoToStringCmd)
 	appCmd.AddCommand(appLicationErrorReportRunningServiceInfoCmd)
 	rootCmd.AddCommand(appCmd)
 }

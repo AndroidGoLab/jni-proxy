@@ -303,6 +303,25 @@ var browseMediaBrowserUnsubscribe2_1Cmd = &cobra.Command{
 	},
 }
 
+var browseMediaBrowserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaBrowserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var browseMediaBrowserConnectionCallbackCmd = &cobra.Command{
 	Use:   "media-browser-connection-callback",
 	Short: "MediaBrowserConnectionCallbackService operations",
@@ -356,6 +375,22 @@ var browseMediaBrowserConnectionCallbackOnConnectionSuspendedCmd = &cobra.Comman
 	},
 }
 
+var browseMediaBrowserConnectionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaBrowserConnectionCallbackServiceClient(grpcConn)
+		req := &pb.MediaBrowserConnectionCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var browseMediaBrowserItemCallbackCmd = &cobra.Command{
 	Use:   "media-browser-item-callback",
 	Short: "MediaBrowserItemCallbackService operations",
@@ -392,6 +427,22 @@ var browseMediaBrowserItemCallbackOnItemLoadedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnItemLoaded(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var browseMediaBrowserItemCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaBrowserItemCallbackServiceClient(grpcConn)
+		req := &pb.MediaBrowserItemCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -507,7 +558,7 @@ var browseMediaBrowserMediaItemToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMediaBrowserMediaItemServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.MediaBrowserMediaItemToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -584,6 +635,22 @@ var browseMediaBrowserSubscriptionCallbackOnError2_1Cmd = &cobra.Command{
 	},
 }
 
+var browseMediaBrowserSubscriptionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaBrowserSubscriptionCallbackServiceClient(grpcConn)
+		req := &pb.MediaBrowserSubscriptionCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	browseMediaBrowserNewMediaBrowserCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	browseMediaBrowserNewMediaBrowserCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -624,15 +691,19 @@ func init() {
 	browseMediaBrowserUnsubscribe2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	browseMediaBrowserUnsubscribe2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	browseMediaBrowserCmd.AddCommand(browseMediaBrowserUnsubscribe2_1Cmd)
+	browseMediaBrowserToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	browseMediaBrowserCmd.AddCommand(browseMediaBrowserToStringCmd)
 	browseCmd.AddCommand(browseMediaBrowserCmd)
 	browseMediaBrowserConnectionCallbackCmd.AddCommand(browseMediaBrowserConnectionCallbackOnConnectedCmd)
 	browseMediaBrowserConnectionCallbackCmd.AddCommand(browseMediaBrowserConnectionCallbackOnConnectionFailedCmd)
 	browseMediaBrowserConnectionCallbackCmd.AddCommand(browseMediaBrowserConnectionCallbackOnConnectionSuspendedCmd)
+	browseMediaBrowserConnectionCallbackCmd.AddCommand(browseMediaBrowserConnectionCallbackToStringCmd)
 	browseCmd.AddCommand(browseMediaBrowserConnectionCallbackCmd)
 	browseMediaBrowserItemCallbackOnErrorCmd.Flags().String("arg0", "", "arg0 (string)")
 	browseMediaBrowserItemCallbackCmd.AddCommand(browseMediaBrowserItemCallbackOnErrorCmd)
 	browseMediaBrowserItemCallbackOnItemLoadedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	browseMediaBrowserItemCallbackCmd.AddCommand(browseMediaBrowserItemCallbackOnItemLoadedCmd)
+	browseMediaBrowserItemCallbackCmd.AddCommand(browseMediaBrowserItemCallbackToStringCmd)
 	browseCmd.AddCommand(browseMediaBrowserItemCallbackCmd)
 	browseMediaBrowserMediaItemCmd.AddCommand(browseMediaBrowserMediaItemDescribeContentsCmd)
 	browseMediaBrowserMediaItemCmd.AddCommand(browseMediaBrowserMediaItemGetDescriptionCmd)
@@ -650,6 +721,7 @@ func init() {
 	browseMediaBrowserSubscriptionCallbackOnError2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	browseMediaBrowserSubscriptionCallbackOnError2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	browseMediaBrowserSubscriptionCallbackCmd.AddCommand(browseMediaBrowserSubscriptionCallbackOnError2_1Cmd)
+	browseMediaBrowserSubscriptionCallbackCmd.AddCommand(browseMediaBrowserSubscriptionCallbackToStringCmd)
 	browseCmd.AddCommand(browseMediaBrowserSubscriptionCallbackCmd)
 	rootCmd.AddCommand(browseCmd)
 }

@@ -122,6 +122,22 @@ var measurementWebSourceParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var measurementWebSourceParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSourceParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementWebSourceParamsBuilderCmd = &cobra.Command{
 	Use:   "web-source-params-builder",
 	Short: "WebSourceParamsBuilderService operations",
@@ -155,6 +171,22 @@ var measurementWebSourceParamsBuilderSetDebugKeyAllowedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetDebugKeyAllowed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var measurementWebSourceParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSourceParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -263,6 +295,22 @@ var measurementDeletionRequestGetStartCmd = &cobra.Command{
 	},
 }
 
+var measurementDeletionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeletionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementDeletionRequestBuilderCmd = &cobra.Command{
 	Use:   "deletion-request-builder",
 	Short: "DeletionRequestBuilderService operations",
@@ -353,6 +401,22 @@ var measurementDeletionRequestBuilderSetStartCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var measurementDeletionRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeletionRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -470,6 +534,22 @@ var measurementWebTriggerParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var measurementWebTriggerParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementWebTriggerParamsBuilderCmd = &cobra.Command{
 	Use:   "web-trigger-params-builder",
 	Short: "WebTriggerParamsBuilderService operations",
@@ -503,6 +583,22 @@ var measurementWebTriggerParamsBuilderSetDebugKeyAllowedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetDebugKeyAllowed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var measurementWebTriggerParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -620,6 +716,22 @@ var measurementWebTriggerRegistrationRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var measurementWebTriggerRegistrationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerRegistrationRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementWebTriggerRegistrationRequestBuilderCmd = &cobra.Command{
 	Use:   "web-trigger-registration-request-builder",
 	Short: "WebTriggerRegistrationRequestBuilderService operations",
@@ -641,9 +753,41 @@ var measurementWebTriggerRegistrationRequestBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var measurementWebTriggerRegistrationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebTriggerRegistrationRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
+}
+
+var measurementManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var measurementManagerGetCmd = &cobra.Command{
@@ -839,6 +983,22 @@ var measurementWebSourceRegistrationRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var measurementWebSourceRegistrationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSourceRegistrationRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementWebSourceRegistrationRequestBuilderCmd = &cobra.Command{
 	Use:   "web-source-registration-request-builder",
 	Short: "WebSourceRegistrationRequestBuilderService operations",
@@ -929,6 +1089,22 @@ var measurementWebSourceRegistrationRequestBuilderSetWebDestinationCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.SetWebDestination(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var measurementWebSourceRegistrationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSourceRegistrationRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1046,6 +1222,22 @@ var measurementSourceRegistrationRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var measurementSourceRegistrationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSourceRegistrationRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var measurementSourceRegistrationRequestBuilderCmd = &cobra.Command{
 	Use:   "source-registration-request-builder",
 	Short: "SourceRegistrationRequestBuilderService operations",
@@ -1086,6 +1278,22 @@ var measurementSourceRegistrationRequestBuilderSetInputEventCmd = &cobra.Command
 	},
 }
 
+var measurementSourceRegistrationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSourceRegistrationRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	measurementWebSourceParamsCmd.AddCommand(measurementWebSourceParamsDescribeContentsCmd)
 	measurementWebSourceParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1096,10 +1304,12 @@ func init() {
 	measurementWebSourceParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementWebSourceParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	measurementWebSourceParamsCmd.AddCommand(measurementWebSourceParamsWriteToParcelCmd)
+	measurementWebSourceParamsCmd.AddCommand(measurementWebSourceParamsToStringCmd)
 	measurementCmd.AddCommand(measurementWebSourceParamsCmd)
 	measurementWebSourceParamsBuilderCmd.AddCommand(measurementWebSourceParamsBuilderBuildCmd)
 	measurementWebSourceParamsBuilderSetDebugKeyAllowedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	measurementWebSourceParamsBuilderCmd.AddCommand(measurementWebSourceParamsBuilderSetDebugKeyAllowedCmd)
+	measurementWebSourceParamsBuilderCmd.AddCommand(measurementWebSourceParamsBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementWebSourceParamsBuilderCmd)
 	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestGetDeletionModeCmd)
 	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestGetDomainUrisCmd)
@@ -1107,6 +1317,7 @@ func init() {
 	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestGetMatchBehaviorCmd)
 	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestGetOriginUrisCmd)
 	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestGetStartCmd)
+	measurementDeletionRequestCmd.AddCommand(measurementDeletionRequestToStringCmd)
 	measurementCmd.AddCommand(measurementDeletionRequestCmd)
 	measurementDeletionRequestBuilderCmd.AddCommand(measurementDeletionRequestBuilderBuildCmd)
 	measurementDeletionRequestBuilderSetDeletionModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1117,6 +1328,7 @@ func init() {
 	measurementDeletionRequestBuilderCmd.AddCommand(measurementDeletionRequestBuilderSetMatchBehaviorCmd)
 	measurementDeletionRequestBuilderSetStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementDeletionRequestBuilderCmd.AddCommand(measurementDeletionRequestBuilderSetStartCmd)
+	measurementDeletionRequestBuilderCmd.AddCommand(measurementDeletionRequestBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementDeletionRequestBuilderCmd)
 	measurementWebTriggerParamsCmd.AddCommand(measurementWebTriggerParamsDescribeContentsCmd)
 	measurementWebTriggerParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1127,10 +1339,12 @@ func init() {
 	measurementWebTriggerParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementWebTriggerParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	measurementWebTriggerParamsCmd.AddCommand(measurementWebTriggerParamsWriteToParcelCmd)
+	measurementWebTriggerParamsCmd.AddCommand(measurementWebTriggerParamsToStringCmd)
 	measurementCmd.AddCommand(measurementWebTriggerParamsCmd)
 	measurementWebTriggerParamsBuilderCmd.AddCommand(measurementWebTriggerParamsBuilderBuildCmd)
 	measurementWebTriggerParamsBuilderSetDebugKeyAllowedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	measurementWebTriggerParamsBuilderCmd.AddCommand(measurementWebTriggerParamsBuilderSetDebugKeyAllowedCmd)
+	measurementWebTriggerParamsBuilderCmd.AddCommand(measurementWebTriggerParamsBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementWebTriggerParamsBuilderCmd)
 	measurementWebTriggerRegistrationRequestCmd.AddCommand(measurementWebTriggerRegistrationRequestDescribeContentsCmd)
 	measurementWebTriggerRegistrationRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1141,9 +1355,12 @@ func init() {
 	measurementWebTriggerRegistrationRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementWebTriggerRegistrationRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	measurementWebTriggerRegistrationRequestCmd.AddCommand(measurementWebTriggerRegistrationRequestWriteToParcelCmd)
+	measurementWebTriggerRegistrationRequestCmd.AddCommand(measurementWebTriggerRegistrationRequestToStringCmd)
 	measurementCmd.AddCommand(measurementWebTriggerRegistrationRequestCmd)
 	measurementWebTriggerRegistrationRequestBuilderCmd.AddCommand(measurementWebTriggerRegistrationRequestBuilderBuildCmd)
+	measurementWebTriggerRegistrationRequestBuilderCmd.AddCommand(measurementWebTriggerRegistrationRequestBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementWebTriggerRegistrationRequestBuilderCmd)
+	measurementManagerCmd.AddCommand(measurementManagerToStringCmd)
 	measurementManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementManagerCmd.AddCommand(measurementManagerGetCmd)
 	measurementCmd.AddCommand(measurementManagerCmd)
@@ -1160,6 +1377,7 @@ func init() {
 	measurementWebSourceRegistrationRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementWebSourceRegistrationRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	measurementWebSourceRegistrationRequestCmd.AddCommand(measurementWebSourceRegistrationRequestWriteToParcelCmd)
+	measurementWebSourceRegistrationRequestCmd.AddCommand(measurementWebSourceRegistrationRequestToStringCmd)
 	measurementCmd.AddCommand(measurementWebSourceRegistrationRequestCmd)
 	measurementWebSourceRegistrationRequestBuilderCmd.AddCommand(measurementWebSourceRegistrationRequestBuilderBuildCmd)
 	measurementWebSourceRegistrationRequestBuilderSetAppDestinationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1170,6 +1388,7 @@ func init() {
 	measurementWebSourceRegistrationRequestBuilderCmd.AddCommand(measurementWebSourceRegistrationRequestBuilderSetVerifiedDestinationCmd)
 	measurementWebSourceRegistrationRequestBuilderSetWebDestinationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementWebSourceRegistrationRequestBuilderCmd.AddCommand(measurementWebSourceRegistrationRequestBuilderSetWebDestinationCmd)
+	measurementWebSourceRegistrationRequestBuilderCmd.AddCommand(measurementWebSourceRegistrationRequestBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementWebSourceRegistrationRequestBuilderCmd)
 	measurementSourceRegistrationRequestCmd.AddCommand(measurementSourceRegistrationRequestDescribeContentsCmd)
 	measurementSourceRegistrationRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1180,10 +1399,12 @@ func init() {
 	measurementSourceRegistrationRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementSourceRegistrationRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	measurementSourceRegistrationRequestCmd.AddCommand(measurementSourceRegistrationRequestWriteToParcelCmd)
+	measurementSourceRegistrationRequestCmd.AddCommand(measurementSourceRegistrationRequestToStringCmd)
 	measurementCmd.AddCommand(measurementSourceRegistrationRequestCmd)
 	measurementSourceRegistrationRequestBuilderCmd.AddCommand(measurementSourceRegistrationRequestBuilderBuildCmd)
 	measurementSourceRegistrationRequestBuilderSetInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	measurementSourceRegistrationRequestBuilderCmd.AddCommand(measurementSourceRegistrationRequestBuilderSetInputEventCmd)
+	measurementSourceRegistrationRequestBuilderCmd.AddCommand(measurementSourceRegistrationRequestBuilderToStringCmd)
 	measurementCmd.AddCommand(measurementSourceRegistrationRequestBuilderCmd)
 	rootCmd.AddCommand(measurementCmd)
 }

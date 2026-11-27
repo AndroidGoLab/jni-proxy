@@ -171,3 +171,12 @@ func (c *HealthConnectManagerClient) UpsertMedicalResources(ctx context.Context,
 	})
 	return err
 }
+
+// ToString calls the ToString RPC.
+func (c *HealthConnectManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

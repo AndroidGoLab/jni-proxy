@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// CharArrayBufferClient wraps the gRPC CharArrayBufferService client.
+type CharArrayBufferClient struct {
+	svc pb.CharArrayBufferServiceClient
+}
+
+// NewCharArrayBufferClient creates a new CharArrayBuffer client.
+func NewCharArrayBufferClient(cc grpc.ClientConnInterface) *CharArrayBufferClient {
+	return &CharArrayBufferClient{
+		svc: pb.NewCharArrayBufferServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CharArrayBufferClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MatrixCursorClient wraps the gRPC MatrixCursorService client.
 type MatrixCursorClient struct {
 	svc pb.MatrixCursorServiceClient
@@ -171,6 +194,17 @@ func (c *MatrixCursorClient) NewRow(ctx context.Context, handle int64) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MatrixCursorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MatrixCursorRowBuilderClient wraps the gRPC MatrixCursorRowBuilderService client.
 type MatrixCursorRowBuilderClient struct {
 	svc pb.MatrixCursorRowBuilderServiceClient
@@ -202,6 +236,38 @@ func (c *MatrixCursorRowBuilderClient) Add2_1(ctx context.Context, arg0 string, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MatrixCursorRowBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MatrixCursorRowBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLExceptionClient wraps the gRPC SQLExceptionService client.
+type SQLExceptionClient struct {
+	svc pb.SQLExceptionServiceClient
+}
+
+// NewSQLExceptionClient creates a new SQLException client.
+func NewSQLExceptionClient(cc grpc.ClientConnInterface) *SQLExceptionClient {
+	return &SQLExceptionClient{
+		svc: pb.NewSQLExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -396,6 +462,15 @@ func (c *AbstractWindowedCursorClient) SetWindow(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AbstractWindowedCursorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractWindowedCursorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CrossProcessCursorClient wraps the gRPC CrossProcessCursorService client.
 type CrossProcessCursorClient struct {
 	svc pb.CrossProcessCursorServiceClient
@@ -438,6 +513,15 @@ func (c *CrossProcessCursorClient) OnMove(ctx context.Context, arg0 int32, arg1 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CrossProcessCursorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CrossProcessCursorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataSetObserverClient wraps the gRPC DataSetObserverService client.
 type DataSetObserverClient struct {
 	svc pb.DataSetObserverServiceClient
@@ -462,6 +546,38 @@ func (c *DataSetObserverClient) OnInvalidated(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DataSetObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DataSetObserverToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// StaleDataExceptionClient wraps the gRPC StaleDataExceptionService client.
+type StaleDataExceptionClient struct {
+	svc pb.StaleDataExceptionServiceClient
+}
+
+// NewStaleDataExceptionClient creates a new StaleDataException client.
+func NewStaleDataExceptionClient(cc grpc.ClientConnInterface) *StaleDataExceptionClient {
+	return &StaleDataExceptionClient{
+		svc: pb.NewStaleDataExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StaleDataExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UtilsClient wraps the gRPC UtilsService client.
 type UtilsClient struct {
 	svc pb.UtilsServiceClient
@@ -472,6 +588,17 @@ func NewUtilsClient(cc grpc.ClientConnInterface) *UtilsClient {
 	return &UtilsClient{
 		svc: pb.NewUtilsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UtilsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AppendEscapedSQLString calls the AppendEscapedSQLString RPC.
@@ -1156,6 +1283,15 @@ func (c *UtilsInsertHelperClient) Replace(ctx context.Context, arg0 int64) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UtilsInsertHelperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UtilsInsertHelperToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CrossProcessCursorWrapperClient wraps the gRPC CrossProcessCursorWrapperService client.
 type CrossProcessCursorWrapperClient struct {
 	svc pb.CrossProcessCursorWrapperServiceClient
@@ -1198,6 +1334,17 @@ func (c *CrossProcessCursorWrapperClient) OnMove(ctx context.Context, handle int
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CrossProcessCursorWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1277,6 +1424,15 @@ func (c *ContentObserverClient) OnChange3_2(ctx context.Context, arg0 bool, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ContentObserverToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DefaultDatabaseErrorHandlerClient wraps the gRPC DefaultDatabaseErrorHandlerService client.
 type DefaultDatabaseErrorHandlerClient struct {
 	svc pb.DefaultDatabaseErrorHandlerServiceClient
@@ -1296,6 +1452,17 @@ func (c *DefaultDatabaseErrorHandlerClient) OnCorruption(ctx context.Context, ha
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DefaultDatabaseErrorHandlerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ContentObservableClient wraps the gRPC ContentObservableService client.
@@ -1354,6 +1521,17 @@ func (c *ContentObservableClient) RegisterObserver1_1(ctx context.Context, handl
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ContentObservableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CursorWindowClient wraps the gRPC CursorWindowService client.
@@ -1751,6 +1929,15 @@ func (c *ErrorHandlerClient) OnCorruption(ctx context.Context, arg0 int64) error
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ErrorHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ErrorHandlerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ObservableClient wraps the gRPC ObservableService client.
 type ObservableClient struct {
 	svc pb.ObservableServiceClient
@@ -1767,6 +1954,15 @@ func NewObservableClient(cc grpc.ClientConnInterface) *ObservableClient {
 func (c *ObservableClient) UnregisterAll(ctx context.Context) error {
 	_, err := c.svc.UnregisterAll(ctx, &pb.UnregisterAllRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ObservableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ObservableToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MergeCursorClient wraps the gRPC MergeCursorService client.
@@ -1985,6 +2181,17 @@ func (c *MergeCursorClient) UnregisterDataSetObserver(ctx context.Context, handl
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MergeCursorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AbstractCursorClient wraps the gRPC AbstractCursorService client.
@@ -2426,6 +2633,15 @@ func (c *AbstractCursorClient) UnregisterDataSetObserver(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AbstractCursorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractCursorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AbstractCursorSelfContentObserverClient wraps the gRPC AbstractCursorSelfContentObserverService client.
 type AbstractCursorSelfContentObserverClient struct {
 	svc pb.AbstractCursorSelfContentObserverServiceClient
@@ -2453,6 +2669,15 @@ func (c *AbstractCursorSelfContentObserverClient) OnChange(ctx context.Context, 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AbstractCursorSelfContentObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractCursorSelfContentObserverToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CursorJoinerClient wraps the gRPC CursorJoinerService client.
@@ -2519,6 +2744,17 @@ func (c *CursorJoinerClient) Next0_1(ctx context.Context, handle int64) (int64, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CursorJoinerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CursorJoinerResultClient wraps the gRPC CursorJoinerResultService client.
 type CursorJoinerResultClient struct {
 	svc pb.CursorJoinerResultServiceClient
@@ -2529,6 +2765,15 @@ func NewCursorJoinerResultClient(cc grpc.ClientConnInterface) *CursorJoinerResul
 	return &CursorJoinerResultClient{
 		svc: pb.NewCursorJoinerResultServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CursorJoinerResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CursorJoinerResultToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -2547,6 +2792,29 @@ func (c *CursorJoinerResultClient) ValueOf(ctx context.Context, arg0 string) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// CursorWindowAllocationExceptionClient wraps the gRPC CursorWindowAllocationExceptionService client.
+type CursorWindowAllocationExceptionClient struct {
+	svc pb.CursorWindowAllocationExceptionServiceClient
+}
+
+// NewCursorWindowAllocationExceptionClient creates a new CursorWindowAllocationException client.
+func NewCursorWindowAllocationExceptionClient(cc grpc.ClientConnInterface) *CursorWindowAllocationExceptionClient {
+	return &CursorWindowAllocationExceptionClient{
+		svc: pb.NewCursorWindowAllocationExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CursorWindowAllocationExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3033,6 +3301,17 @@ func (c *CursorWrapperClient) UnregisterDataSetObserver(ctx context.Context, han
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CursorWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataSetObservableClient wraps the gRPC DataSetObservableService client.
 type DataSetObservableClient struct {
 	svc pb.DataSetObservableServiceClient
@@ -3059,4 +3338,38 @@ func (c *DataSetObservableClient) NotifyInvalidated(ctx context.Context, handle 
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DataSetObservableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CursorIndexOutOfBoundsExceptionClient wraps the gRPC CursorIndexOutOfBoundsExceptionService client.
+type CursorIndexOutOfBoundsExceptionClient struct {
+	svc pb.CursorIndexOutOfBoundsExceptionServiceClient
+}
+
+// NewCursorIndexOutOfBoundsExceptionClient creates a new CursorIndexOutOfBoundsException client.
+func NewCursorIndexOutOfBoundsExceptionClient(cc grpc.ClientConnInterface) *CursorIndexOutOfBoundsExceptionClient {
+	return &CursorIndexOutOfBoundsExceptionClient{
+		svc: pb.NewCursorIndexOutOfBoundsExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CursorIndexOutOfBoundsExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

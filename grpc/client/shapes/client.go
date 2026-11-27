@@ -112,6 +112,15 @@ func (c *ShapeClient) Clone0_1(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ShapeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RoundRectShapeClient wraps the gRPC RoundRectShapeService client.
 type RoundRectShapeClient struct {
 	svc pb.RoundRectShapeServiceClient
@@ -210,6 +219,17 @@ func (c *RoundRectShapeClient) Clone0_3(ctx context.Context, handle int64) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RoundRectShapeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RoundRectShapeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RectShapeClient wraps the gRPC RectShapeService client.
 type RectShapeClient struct {
 	svc pb.RectShapeServiceClient
@@ -293,6 +313,17 @@ func (c *RectShapeClient) Clone0_2(ctx context.Context, handle int64) (int64, er
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RectShapeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RectShapeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -417,6 +448,17 @@ func (c *ArcShapeClient) Clone0_3(ctx context.Context, handle int64) (int64, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ArcShapeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ArcShapeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OvalShapeClient wraps the gRPC OvalShapeService client.
 type OvalShapeClient struct {
 	svc pb.OvalShapeServiceClient
@@ -488,6 +530,17 @@ func (c *OvalShapeClient) Clone0_3(ctx context.Context, handle int64) (int64, er
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OvalShapeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.OvalShapeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -566,6 +619,17 @@ func (c *PathShapeClient) Clone0_2(ctx context.Context, handle int64) (int64, er
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PathShapeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathShapeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

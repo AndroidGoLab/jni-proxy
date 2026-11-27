@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// SanitizerClient wraps the gRPC SanitizerService client.
+type SanitizerClient struct {
+	svc pb.SanitizerServiceClient
+}
+
+// NewSanitizerClient creates a new Sanitizer client.
+func NewSanitizerClient(cc grpc.ClientConnInterface) *SanitizerClient {
+	return &SanitizerClient{
+		svc: pb.NewSanitizerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SanitizerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LuhnChecksumValidatorClient wraps the gRPC LuhnChecksumValidatorService client.
 type LuhnChecksumValidatorClient struct {
 	svc pb.LuhnChecksumValidatorServiceClient
@@ -34,7 +55,7 @@ func (c *LuhnChecksumValidatorClient) DescribeContents(ctx context.Context, hand
 
 // ToString calls the ToString RPC.
 func (c *LuhnChecksumValidatorClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.LuhnChecksumValidatorToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -76,7 +97,7 @@ func (c *BatchUpdatesClient) DescribeContents(ctx context.Context) (int32, error
 
 // ToString calls the ToString RPC.
 func (c *BatchUpdatesClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.BatchUpdatesToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -136,6 +157,15 @@ func (c *BatchUpdatesBuilderClient) UpdateTemplate(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BatchUpdatesBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SavedDatasetsInfoCallbackClient wraps the gRPC SavedDatasetsInfoCallbackService client.
 type SavedDatasetsInfoCallbackClient struct {
 	svc pb.SavedDatasetsInfoCallbackServiceClient
@@ -154,6 +184,15 @@ func (c *SavedDatasetsInfoCallbackClient) OnError(ctx context.Context, arg0 int3
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SavedDatasetsInfoCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SaveInfoClient wraps the gRPC SaveInfoService client.
@@ -179,7 +218,7 @@ func (c *SaveInfoClient) DescribeContents(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *SaveInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.SaveInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -317,6 +356,15 @@ func (c *SaveInfoBuilderClient) SetValidator(ctx context.Context, arg0 int64) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SaveInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SaveRequestClient wraps the gRPC SaveRequestService client.
 type SaveRequestClient struct {
 	svc pb.SaveRequestServiceClient
@@ -374,6 +422,15 @@ func (c *SaveRequestClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SaveRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FillCallbackClient wraps the gRPC FillCallbackService client.
 type FillCallbackClient struct {
 	svc pb.FillCallbackServiceClient
@@ -402,6 +459,15 @@ func (c *FillCallbackClient) OnSuccess(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FillCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DateTransformationClient wraps the gRPC DateTransformationService client.
 type DateTransformationClient struct {
 	svc pb.DateTransformationServiceClient
@@ -427,7 +493,7 @@ func (c *DateTransformationClient) DescribeContents(ctx context.Context, handle 
 
 // ToString calls the ToString RPC.
 func (c *DateTransformationClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.DateTransformationToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -469,7 +535,7 @@ func (c *ImageTransformationClient) DescribeContents(ctx context.Context) (int32
 
 // ToString calls the ToString RPC.
 func (c *ImageTransformationClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ImageTransformationToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -527,6 +593,36 @@ func (c *ImageTransformationBuilderClient) Build(ctx context.Context) (int64, er
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ImageTransformationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TransformationClient wraps the gRPC TransformationService client.
+type TransformationClient struct {
+	svc pb.TransformationServiceClient
+}
+
+// NewTransformationClient creates a new Transformation client.
+func NewTransformationClient(cc grpc.ClientConnInterface) *TransformationClient {
+	return &TransformationClient{
+		svc: pb.NewTransformationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TransformationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -616,6 +712,15 @@ func (c *ServiceClient) OnSessionDestroyed(ctx context.Context, arg0 int64) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CharSequenceTransformationClient wraps the gRPC CharSequenceTransformationService client.
 type CharSequenceTransformationClient struct {
 	svc pb.CharSequenceTransformationServiceClient
@@ -639,7 +744,7 @@ func (c *CharSequenceTransformationClient) DescribeContents(ctx context.Context)
 
 // ToString calls the ToString RPC.
 func (c *CharSequenceTransformationClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CharSequenceTransformationToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -685,6 +790,15 @@ func (c *CharSequenceTransformationBuilderClient) Build(ctx context.Context) (in
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CharSequenceTransformationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -748,7 +862,7 @@ func (c *SavedDatasetsInfoClient) HashCode(ctx context.Context, handle int64) (i
 
 // ToString calls the ToString RPC.
 func (c *SavedDatasetsInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SavedDatasetsInfoToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -780,7 +894,7 @@ func (c *FillResponseClient) DescribeContents(ctx context.Context) (int32, error
 
 // ToString calls the ToString RPC.
 func (c *FillResponseClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FillResponseToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1059,6 +1173,15 @@ func (c *FillResponseBuilderClient) SetUserData(ctx context.Context, arg0 int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FillResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FillContextClient wraps the gRPC FillContextService client.
 type FillContextClient struct {
 	svc pb.FillContextServiceClient
@@ -1109,7 +1232,7 @@ func (c *FillContextClient) GetStructure(ctx context.Context) (int64, error) {
 
 // ToString calls the ToString RPC.
 func (c *FillContextClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FillContextToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1157,6 +1280,15 @@ func (c *SaveCallbackClient) OnSuccess1_1(ctx context.Context, arg0 int64) error
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SaveCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InlinePresentationClient wraps the gRPC InlinePresentationService client.
@@ -1240,7 +1372,7 @@ func (c *InlinePresentationClient) IsPinned(ctx context.Context, handle int64) (
 
 // ToString calls the ToString RPC.
 func (c *InlinePresentationClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.InlinePresentationToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1297,7 +1429,7 @@ func (c *DateValueSanitizerClient) DescribeContents(ctx context.Context, handle 
 
 // ToString calls the ToString RPC.
 func (c *DateValueSanitizerClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.DateValueSanitizerToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1402,7 +1534,7 @@ func (c *FillRequestClient) GetInlineSuggestionsRequest(ctx context.Context) (in
 
 // ToString calls the ToString RPC.
 func (c *FillRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FillRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1441,7 +1573,7 @@ func (c *DatasetClient) DescribeContents(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *DatasetClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.DatasetToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1670,6 +1802,15 @@ func (c *DatasetBuilderClient) SetValue6_7(ctx context.Context, arg0 int64, arg1
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DatasetBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FillEventHistoryClient wraps the gRPC FillEventHistoryService client.
 type FillEventHistoryClient struct {
 	svc pb.FillEventHistoryServiceClient
@@ -1720,7 +1861,7 @@ func (c *FillEventHistoryClient) GetSessionId(ctx context.Context) (int32, error
 
 // ToString calls the ToString RPC.
 func (c *FillEventHistoryClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FillEventHistoryToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1831,7 +1972,7 @@ func (c *FillEventHistoryEventClient) GetUiType(ctx context.Context) (int32, err
 
 // ToString calls the ToString RPC.
 func (c *FillEventHistoryEventClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FillEventHistoryEventToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1861,7 +2002,7 @@ func (c *VisibilitySetterActionClient) DescribeContents(ctx context.Context) (in
 
 // ToString calls the ToString RPC.
 func (c *VisibilitySetterActionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.VisibilitySetterActionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1910,6 +2051,15 @@ func (c *VisibilitySetterActionBuilderClient) SetVisibility(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *VisibilitySetterActionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ValidatorsClient wraps the gRPC ValidatorsService client.
 type ValidatorsClient struct {
 	svc pb.ValidatorsServiceClient
@@ -1920,6 +2070,15 @@ func NewValidatorsClient(cc grpc.ClientConnInterface) *ValidatorsClient {
 	return &ValidatorsClient{
 		svc: pb.NewValidatorsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ValidatorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // And calls the And RPC.
@@ -2003,6 +2162,15 @@ func (c *PresentationsClient) GetMenuPresentation(ctx context.Context) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PresentationsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PresentationsBuilderClient wraps the gRPC PresentationsBuilderService client.
 type PresentationsBuilderClient struct {
 	svc pb.PresentationsBuilderServiceClient
@@ -2068,6 +2236,15 @@ func (c *PresentationsBuilderClient) SetMenuPresentation(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PresentationsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FieldClient wraps the gRPC FieldService client.
 type FieldClient struct {
 	svc pb.FieldServiceClient
@@ -2103,6 +2280,15 @@ func (c *FieldClient) GetValue(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetValue(ctx, &pb.GetValueRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FieldClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2161,6 +2347,15 @@ func (c *FieldBuilderClient) SetValue(ctx context.Context, arg0 int64) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FieldBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextValueSanitizerClient wraps the gRPC TextValueSanitizerService client.
 type TextValueSanitizerClient struct {
 	svc pb.TextValueSanitizerServiceClient
@@ -2186,7 +2381,7 @@ func (c *TextValueSanitizerClient) DescribeContents(ctx context.Context, handle 
 
 // ToString calls the ToString RPC.
 func (c *TextValueSanitizerClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.TextValueSanitizerToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2228,7 +2423,7 @@ func (c *CustomDescriptionClient) DescribeContents(ctx context.Context) (int32, 
 
 // ToString calls the ToString RPC.
 func (c *CustomDescriptionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CustomDescriptionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2301,6 +2496,36 @@ func (c *CustomDescriptionBuilderClient) Build(ctx context.Context) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CustomDescriptionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// OnClickActionClient wraps the gRPC OnClickActionService client.
+type OnClickActionClient struct {
+	svc pb.OnClickActionServiceClient
+}
+
+// NewOnClickActionClient creates a new OnClickAction client.
+func NewOnClickActionClient(cc grpc.ClientConnInterface) *OnClickActionClient {
+	return &OnClickActionClient{
+		svc: pb.NewOnClickActionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OnClickActionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FieldClassificationClient wraps the gRPC FieldClassificationService client.
 type FieldClassificationClient struct {
 	svc pb.FieldClassificationServiceClient
@@ -2324,7 +2549,7 @@ func (c *FieldClassificationClient) GetMatches(ctx context.Context) (int64, erro
 
 // ToString calls the ToString RPC.
 func (c *FieldClassificationClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FieldClassificationToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2363,7 +2588,7 @@ func (c *FieldClassificationMatchClient) GetScore(ctx context.Context) (float32,
 
 // ToString calls the ToString RPC.
 func (c *FieldClassificationMatchClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FieldClassificationMatchToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2395,7 +2620,7 @@ func (c *RegexValidatorClient) DescribeContents(ctx context.Context, handle int6
 
 // ToString calls the ToString RPC.
 func (c *RegexValidatorClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.RegexValidatorToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2466,7 +2691,7 @@ func (c *UserDataClient) GetId(ctx context.Context) (string, error) {
 
 // ToString calls the ToString RPC.
 func (c *UserDataClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.UserDataToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2581,6 +2806,36 @@ func (c *UserDataBuilderClient) SetFieldClassificationAlgorithmForCategory(ctx c
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UserDataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ValidatorClient wraps the gRPC ValidatorService client.
+type ValidatorClient struct {
+	svc pb.ValidatorServiceClient
+}
+
+// NewValidatorClient creates a new Validator client.
+func NewValidatorClient(cc grpc.ClientConnInterface) *ValidatorClient {
+	return &ValidatorClient{
+		svc: pb.NewValidatorServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ValidatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2859,6 +3114,15 @@ func (c *ManagerClient) UnregisterCallback(ctx context.Context, arg0 int64) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAutofillCallbackClient wraps the gRPC ManagerAutofillCallbackService client.
 type ManagerAutofillCallbackClient struct {
 	svc pb.ManagerAutofillCallbackServiceClient
@@ -2890,6 +3154,15 @@ func (c *ManagerAutofillCallbackClient) OnAutofillEvent3_1(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAutofillCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VirtualViewFillInfoClient wraps the gRPC VirtualViewFillInfoService client.
 type VirtualViewFillInfoClient struct {
 	svc pb.VirtualViewFillInfoServiceClient
@@ -2907,6 +3180,15 @@ func (c *VirtualViewFillInfoClient) GetAutofillHints(ctx context.Context) (int64
 	resp, err := c.svc.GetAutofillHints(ctx, &pb.GetAutofillHintsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *VirtualViewFillInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2939,6 +3221,15 @@ func (c *VirtualViewFillInfoBuilderClient) SetAutofillHints(ctx context.Context,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *VirtualViewFillInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3031,7 +3322,7 @@ func (c *IdClient) IsVirtual(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *IdClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.IdToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3174,7 +3465,7 @@ func (c *ValueClient) IsToggle(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *ValueClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.IdToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}

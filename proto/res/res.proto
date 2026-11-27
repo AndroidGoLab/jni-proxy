@@ -22,6 +22,13 @@ message ConvertSpToDpResponse {
   float result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ForScaleRequest {
   float arg0 = 1;
 }
@@ -51,13 +58,6 @@ message DescribeContentsRequest {
 
 message DescribeContentsResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -926,11 +926,13 @@ message Write1_2Response {
 service FontScaleConverterService {
   rpc ConvertDpToSp (ConvertDpToSpRequest) returns (ConvertDpToSpResponse);
   rpc ConvertSpToDp (ConvertSpToDpRequest) returns (ConvertSpToDpResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ForScale (ForScaleRequest) returns (ForScaleResponse);
   rpc IsNonLinearFontScalingActive (IsNonLinearFontScalingActiveRequest) returns (IsNonLinearFontScalingActiveResponse);
 }
 
 service ObbScannerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetObbInfo (GetObbInfoRequest) returns (GetObbInfoResponse);
 }
 
@@ -951,6 +953,7 @@ service AssetManagerService {
   rpc OpenNonAssetFd1_1 (OpenNonAssetFd1_1Request) returns (OpenNonAssetFd1_1Response);
   rpc OpenXmlResourceParser2 (OpenXmlResourceParser2Request) returns (OpenXmlResourceParser2Response);
   rpc OpenXmlResourceParser1_1 (OpenXmlResourceParser1_1Request) returns (OpenXmlResourceParser1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AssetManagerAssetInputStreamService {
@@ -963,6 +966,7 @@ service AssetManagerAssetInputStreamService {
   rpc Read3_2 (Read3_2Request) returns (Read3_2Response);
   rpc Reset (ResetRequest) returns (ResetResponse);
   rpc Skip (SkipRequest) returns (SkipResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigurationService {
@@ -998,6 +1002,7 @@ service ConfigurationService {
 service XmlResourceParserService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetAttributeNamespace (GetAttributeNamespaceRequest) returns (GetAttributeNamespaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TypedArrayService {
@@ -1080,10 +1085,12 @@ service AssetFileDescriptorAutoCloseInputStreamService {
   rpc Read1_1 (Read1_1Request) returns (Read1_1Response);
   rpc Read3_2 (Read3_2Request) returns (Read3_2Response);
   rpc Skip (SkipRequest) returns (SkipResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AssetFileDescriptorAutoCloseOutputStreamService {
   rpc Write1 (Write1Request) returns (Write1Response);
   rpc Write3_1 (Write3_1Request) returns (Write3_1Response);
   rpc Write1_2 (Write1_2Request) returns (Write1_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

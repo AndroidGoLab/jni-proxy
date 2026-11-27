@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/view"
@@ -168,6 +167,20 @@ func (s *ContextThemeWrapperServer) SetTheme1_1(ctx context.Context, req *pb.Set
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTheme1_1Response{}, nil
+}
+
+func (s *ContextThemeWrapperServer) ToString(ctx context.Context, req *pb.ContextThemeWrapperToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ContextThemeWrapper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LayoutInflaterServer implements pb.LayoutInflaterServiceServer.
@@ -490,6 +503,20 @@ func (s *LayoutInflaterServer) SetFilter(ctx context.Context, req *pb.SetFilterR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFilterResponse{}, nil
+}
+
+func (s *LayoutInflaterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewLayoutInflater(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *LayoutInflaterServer) From(ctx context.Context, req *pb.FromRequest) (*pb.FromResponse, error) {
@@ -1635,6 +1662,20 @@ func (s *ScaleGestureDetectorServer) SetStylusScaleEnabled(ctx context.Context, 
 	return &pb.SetStylusScaleEnabledResponse{}, nil
 }
 
+func (s *ScaleGestureDetectorServer) ToString(ctx context.Context, req *pb.ScaleGestureDetectorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScaleGestureDetector{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // MotionPredictorServer implements pb.MotionPredictorServiceServer.
 type MotionPredictorServer struct {
 	pb.UnimplementedMotionPredictorServiceServer
@@ -1705,6 +1746,20 @@ func (s *MotionPredictorServer) Record(ctx context.Context, req *pb.RecordReques
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RecordResponse{}, nil
+}
+
+func (s *MotionPredictorServer) ToString(ctx context.Context, req *pb.MotionPredictorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MotionPredictor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // WindowInsetsServer implements pb.WindowInsetsServiceServer.
@@ -2541,6 +2596,20 @@ func (s *ScrollCaptureSessionServer) GetSurface(ctx context.Context, req *pb.Get
 	return &pb.GetSurfaceResponse{Result: handle}, nil
 }
 
+func (s *ScrollCaptureSessionServer) ToString(ctx context.Context, req *pb.ScrollCaptureSessionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScrollCaptureSession{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FrameMetricsServer implements pb.FrameMetricsServiceServer.
 type FrameMetricsServer struct {
 	pb.UnimplementedFrameMetricsServiceServer
@@ -2577,6 +2646,20 @@ func (s *FrameMetricsServer) GetMetric(ctx context.Context, req *pb.GetMetricReq
 	return &pb.GetMetricResponse{Result: result}, nil
 }
 
+func (s *FrameMetricsServer) ToString(ctx context.Context, req *pb.FrameMetricsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FrameMetrics{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DebugServer implements pb.DebugServiceServer.
 type DebugServer struct {
 	pb.UnimplementedDebugServiceServer
@@ -2597,6 +2680,20 @@ func (s *DebugServer) NewDebug(ctx context.Context, req *pb.NewDebugRequest) (*p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDebugResponse{Result: handle}, nil
+}
+
+func (s *DebugServer) ToString(ctx context.Context, req *pb.DebugToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Debug{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *DebugServer) DumpCapturedView(ctx context.Context, req *pb.DumpCapturedViewRequest) (*pb.DumpCapturedViewResponse, error) {
@@ -2809,6 +2906,20 @@ func (s *SurfaceControlViewHostServer) TransferTouchGestureToHost(ctx context.Co
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransferTouchGestureToHostResponse{Result: result}, nil
+}
+
+func (s *SurfaceControlViewHostServer) ToString(ctx context.Context, req *pb.SurfaceControlViewHostToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SurfaceControlViewHost{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RoundedCornerServer implements pb.RoundedCornerServiceServer.
@@ -3056,6 +3167,20 @@ func (s *GestureDetectorServer) SetOnDoubleTapListener(ctx context.Context, req 
 	return &pb.SetOnDoubleTapListenerResponse{}, nil
 }
 
+func (s *GestureDetectorServer) ToString(ctx context.Context, req *pb.GestureDetectorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GestureDetector{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // KeyboardShortcutInfoServer implements pb.KeyboardShortcutInfoServiceServer.
 type KeyboardShortcutInfoServer struct {
 	pb.UnimplementedKeyboardShortcutInfoServiceServer
@@ -3168,6 +3293,20 @@ func (s *KeyboardShortcutInfoServer) WriteToParcel(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *KeyboardShortcutInfoServer) ToString(ctx context.Context, req *pb.KeyboardShortcutInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyboardShortcutInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DisplayCutoutServer implements pb.DisplayCutoutServiceServer.
@@ -3471,6 +3610,20 @@ func (s *GravityServer) NewGravity(ctx context.Context, req *pb.NewGravityReques
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGravityResponse{Result: handle}, nil
+}
+
+func (s *GravityServer) ToString(ctx context.Context, req *pb.GravityToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Gravity{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *GravityServer) Apply5(ctx context.Context, req *pb.Apply5Request) (*pb.Apply5Response, error) {
@@ -3935,6 +4088,20 @@ func (s *ConfigurationServer) ShouldShowMenuShortcutsWhenKeyboardPresent(ctx con
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldShowMenuShortcutsWhenKeyboardPresentResponse{Result: result}, nil
+}
+
+func (s *ConfigurationServer) ToString(ctx context.Context, req *pb.ConfigurationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ConfigurationServer) Get(ctx context.Context, req *pb.ConfigurationGetRequest) (*pb.ConfigurationGetResponse, error) {
@@ -4792,6 +4959,20 @@ func (s *TextureViewServer) UnlockCanvasAndPost(ctx context.Context, req *pb.Unl
 	return &pb.UnlockCanvasAndPostResponse{}, nil
 }
 
+func (s *TextureViewServer) ToString(ctx context.Context, req *pb.TextureViewToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextureView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SearchEventServer implements pb.SearchEventServiceServer.
 type SearchEventServer struct {
 	pb.UnimplementedSearchEventServiceServer
@@ -4835,6 +5016,20 @@ func (s *SearchEventServer) GetInputDevice(ctx context.Context, req *pb.GetInput
 		}
 	}
 	return &pb.GetInputDeviceResponse{Result: handle}, nil
+}
+
+func (s *SearchEventServer) ToString(ctx context.Context, req *pb.SearchEventToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SearchEvent{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // KeyboardShortcutGroupServer implements pb.KeyboardShortcutGroupServiceServer.
@@ -4945,6 +5140,20 @@ func (s *KeyboardShortcutGroupServer) WriteToParcel(ctx context.Context, req *pb
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *KeyboardShortcutGroupServer) ToString(ctx context.Context, req *pb.KeyboardShortcutGroupToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyboardShortcutGroup{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // MenuInflaterServer implements pb.MenuInflaterServiceServer.
 type MenuInflaterServer struct {
 	pb.UnimplementedMenuInflaterServiceServer
@@ -4978,6 +5187,20 @@ func (s *MenuInflaterServer) Inflate(ctx context.Context, req *pb.InflateRequest
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InflateResponse{}, nil
+}
+
+func (s *MenuInflaterServer) ToString(ctx context.Context, req *pb.MenuInflaterToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MenuInflater{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ScrollCaptureTargetServer implements pb.ScrollCaptureTargetServiceServer.
@@ -5312,6 +5535,56 @@ func (s *WindowInsetsAnimationServer) SetFraction(ctx context.Context, req *pb.S
 	return &pb.SetFractionResponse{}, nil
 }
 
+func (s *WindowInsetsAnimationServer) ToString(ctx context.Context, req *pb.WindowInsetsAnimationToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WindowInsetsAnimation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// InflateExceptionServer implements pb.InflateExceptionServiceServer.
+type InflateExceptionServer struct {
+	pb.UnimplementedInflateExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InflateExceptionServer) NewInflateException(ctx context.Context, req *pb.NewInflateExceptionRequest) (*pb.NewInflateExceptionResponse, error) {
+	obj, err := jnipkg.NewInflateException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInflateExceptionResponse{Result: handle}, nil
+}
+
+func (s *InflateExceptionServer) ToString(ctx context.Context, req *pb.InflateExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InflateException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StubServer implements pb.StubServiceServer.
 type StubServer struct {
 	pb.UnimplementedStubServiceServer
@@ -5486,6 +5759,20 @@ func (s *StubServer) SetVisibility(ctx context.Context, req *pb.StubSetVisibilit
 	return &pb.SetVisibilityResponse{}, nil
 }
 
+func (s *StubServer) ToString(ctx context.Context, req *pb.StubToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Stub{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TouchDelegateServer implements pb.TouchDelegateServiceServer.
 type TouchDelegateServer struct {
 	pb.UnimplementedTouchDelegateServiceServer
@@ -5557,4 +5844,18 @@ func (s *TouchDelegateServer) OnTouchExplorationHoverEvent(ctx context.Context, 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTouchExplorationHoverEventResponse{Result: result}, nil
+}
+
+func (s *TouchDelegateServer) ToString(ctx context.Context, req *pb.TouchDelegateToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TouchDelegate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

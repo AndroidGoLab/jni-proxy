@@ -13,6 +13,14 @@ message NewContractResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message IsProfileIdRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -20,6 +28,27 @@ message IsProfileIdRequest {
 
 message IsProfileIdResponse {
   bool result = 1;
+}
+
+message ContractAggregationExceptionsToStringRequest {
+}
+
+message ContractBaseSyncColumnsToStringRequest {
+}
+
+message ContractCommonDataKindsToStringRequest {
+}
+
+message ContractContactNameColumnsToStringRequest {
+}
+
+message ContractContactOptionsColumnsToStringRequest {
+}
+
+message ContractContactStatusColumnsToStringRequest {
+}
+
+message ContractContactsToStringRequest {
 }
 
 message GetLookupUri2Request {
@@ -84,6 +113,12 @@ message OpenContactPhotoInputStream3_1Response {
   int64 result = 1;
 }
 
+message ContractContactsColumnsToStringRequest {
+}
+
+message ContractDataToStringRequest {
+}
+
 message GetContactLookupUriRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -91,6 +126,27 @@ message GetContactLookupUriRequest {
 
 message GetContactLookupUriResponse {
   int64 result = 1;
+}
+
+message ContractDataColumnsToStringRequest {
+}
+
+message ContractDataColumnsWithJoinsToStringRequest {
+}
+
+message ContractDataUsageFeedbackToStringRequest {
+}
+
+message ContractDataUsageStatColumnsToStringRequest {
+}
+
+message ContractDeletedContactsToStringRequest {
+}
+
+message ContractDeletedContactsColumnsToStringRequest {
+}
+
+message ContractDirectoryToStringRequest {
 }
 
 message IsEnterpriseDirectoryIdRequest {
@@ -116,12 +172,42 @@ message NotifyDirectoryChangeRequest {
 message NotifyDirectoryChangeResponse {
 }
 
+message ContractDisplayNameSourcesToStringRequest {
+}
+
+message ContractDisplayPhotoToStringRequest {
+}
+
+message ContractFullNameStyleToStringRequest {
+}
+
+message ContractGroupsToStringRequest {
+}
+
 message NewEntityIteratorRequest {
   int64 arg0 = 1;
 }
 
 message NewEntityIteratorResponse {
   int64 result = 1;
+}
+
+message ContractGroupsColumnsToStringRequest {
+}
+
+message ContractIntentsToStringRequest {
+}
+
+message ContractPhoneLookupToStringRequest {
+}
+
+message ContractPhoneLookupColumnsToStringRequest {
+}
+
+message ContractPhoneticNameStyleToStringRequest {
+}
+
+message ContractPinnedPositionsToStringRequest {
 }
 
 message PinRequest {
@@ -139,6 +225,18 @@ message UndemoteRequest {
 }
 
 message UndemoteResponse {
+}
+
+message ContractPresenceToStringRequest {
+}
+
+message ContractPresenceColumnsToStringRequest {
+}
+
+message ContractProfileToStringRequest {
+}
+
+message ContractProfileSyncStateToStringRequest {
 }
 
 message GetRequest {
@@ -166,6 +264,12 @@ message SetRequest {
 }
 
 message SetResponse {
+}
+
+message ContractProviderStatusToStringRequest {
+}
+
+message ContractQuickContactToStringRequest {
 }
 
 message ShowQuickContact5Request {
@@ -212,6 +316,9 @@ message ShowQuickContact5_3Request {
 message ShowQuickContact5_3Response {
 }
 
+message ContractRawContactsToStringRequest {
+}
+
 message GetLocalAccountNameRequest {
   int64 arg0 = 1;
 }
@@ -228,12 +335,27 @@ message GetLocalAccountTypeResponse {
   string result = 1;
 }
 
+message ContractRawContactsColumnsToStringRequest {
+}
+
+message ContractRawContactsEntityToStringRequest {
+}
+
+message ContractSearchSnippetsToStringRequest {
+}
+
+message ContractSettingsToStringRequest {
+}
+
 message GetDefaultAccountRequest {
   int64 arg0 = 1;
 }
 
 message GetDefaultAccountResponse {
   int64 result = 1;
+}
+
+message ContractSettingsColumnsToStringRequest {
 }
 
 message DescribeContentsRequest {
@@ -294,12 +416,24 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ContractSimAccountToStringRequest {
+}
+
+message ContractSimContactsToStringRequest {
+}
+
 message GetSimAccountsRequest {
   int64 arg0 = 1;
 }
 
 message GetSimAccountsResponse {
   int64 result = 1;
+}
+
+message ContractStatusColumnsToStringRequest {
+}
+
+message ContractStatusUpdatesToStringRequest {
 }
 
 message GetPresenceIconResourceIdRequest {
@@ -318,12 +452,44 @@ message GetPresencePrecedenceResponse {
   int32 result = 1;
 }
 
+message ContractSyncColumnsToStringRequest {
+}
+
+message ContractSyncStateToStringRequest {
+}
+
 service ContractService {
   rpc NewContract (NewContractRequest) returns (NewContractResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsProfileId (IsProfileIdRequest) returns (IsProfileIdResponse);
 }
 
+service ContractAggregationExceptionsService {
+  rpc ToString (ContractAggregationExceptionsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractBaseSyncColumnsService {
+  rpc ToString (ContractBaseSyncColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCommonDataKindsService {
+  rpc ToString (ContractCommonDataKindsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractContactNameColumnsService {
+  rpc ToString (ContractContactNameColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractContactOptionsColumnsService {
+  rpc ToString (ContractContactOptionsColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractContactStatusColumnsService {
+  rpc ToString (ContractContactStatusColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractContactsService {
+  rpc ToString (ContractContactsToStringRequest) returns (ToStringResponse);
   rpc GetLookupUri2 (GetLookupUri2Request) returns (GetLookupUri2Response);
   rpc GetLookupUri2_1 (GetLookupUri2_1Request) returns (GetLookupUri2_1Response);
   rpc IsEnterpriseContactId (IsEnterpriseContactIdRequest) returns (IsEnterpriseContactIdResponse);
@@ -333,32 +499,114 @@ service ContractContactsService {
   rpc OpenContactPhotoInputStream3_1 (OpenContactPhotoInputStream3_1Request) returns (OpenContactPhotoInputStream3_1Response);
 }
 
+service ContractContactsColumnsService {
+  rpc ToString (ContractContactsColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractDataService {
+  rpc ToString (ContractDataToStringRequest) returns (ToStringResponse);
   rpc GetContactLookupUri (GetContactLookupUriRequest) returns (GetContactLookupUriResponse);
 }
 
+service ContractDataColumnsService {
+  rpc ToString (ContractDataColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDataColumnsWithJoinsService {
+  rpc ToString (ContractDataColumnsWithJoinsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDataUsageFeedbackService {
+  rpc ToString (ContractDataUsageFeedbackToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDataUsageStatColumnsService {
+  rpc ToString (ContractDataUsageStatColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDeletedContactsService {
+  rpc ToString (ContractDeletedContactsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDeletedContactsColumnsService {
+  rpc ToString (ContractDeletedContactsColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractDirectoryService {
+  rpc ToString (ContractDirectoryToStringRequest) returns (ToStringResponse);
   rpc IsEnterpriseDirectoryId (IsEnterpriseDirectoryIdRequest) returns (IsEnterpriseDirectoryIdResponse);
   rpc IsRemoteDirectoryId (IsRemoteDirectoryIdRequest) returns (IsRemoteDirectoryIdResponse);
   rpc NotifyDirectoryChange (NotifyDirectoryChangeRequest) returns (NotifyDirectoryChangeResponse);
 }
 
+service ContractDisplayNameSourcesService {
+  rpc ToString (ContractDisplayNameSourcesToStringRequest) returns (ToStringResponse);
+}
+
+service ContractDisplayPhotoService {
+  rpc ToString (ContractDisplayPhotoToStringRequest) returns (ToStringResponse);
+}
+
+service ContractFullNameStyleService {
+  rpc ToString (ContractFullNameStyleToStringRequest) returns (ToStringResponse);
+}
+
 service ContractGroupsService {
+  rpc ToString (ContractGroupsToStringRequest) returns (ToStringResponse);
   rpc NewEntityIterator (NewEntityIteratorRequest) returns (NewEntityIteratorResponse);
 }
 
+service ContractGroupsColumnsService {
+  rpc ToString (ContractGroupsColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractIntentsService {
+  rpc ToString (ContractIntentsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractPhoneLookupService {
+  rpc ToString (ContractPhoneLookupToStringRequest) returns (ToStringResponse);
+}
+
+service ContractPhoneLookupColumnsService {
+  rpc ToString (ContractPhoneLookupColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractPhoneticNameStyleService {
+  rpc ToString (ContractPhoneticNameStyleToStringRequest) returns (ToStringResponse);
+}
+
 service ContractPinnedPositionsService {
+  rpc ToString (ContractPinnedPositionsToStringRequest) returns (ToStringResponse);
   rpc Pin (PinRequest) returns (PinResponse);
   rpc Undemote (UndemoteRequest) returns (UndemoteResponse);
 }
 
+service ContractPresenceService {
+  rpc ToString (ContractPresenceToStringRequest) returns (ToStringResponse);
+}
+
+service ContractPresenceColumnsService {
+  rpc ToString (ContractPresenceColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractProfileService {
+  rpc ToString (ContractProfileToStringRequest) returns (ToStringResponse);
+}
+
 service ContractProfileSyncStateService {
+  rpc ToString (ContractProfileSyncStateToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
   rpc NewSetOperation (NewSetOperationRequest) returns (NewSetOperationResponse);
   rpc Set (SetRequest) returns (SetResponse);
 }
 
+service ContractProviderStatusService {
+  rpc ToString (ContractProviderStatusToStringRequest) returns (ToStringResponse);
+}
+
 service ContractQuickContactService {
+  rpc ToString (ContractQuickContactToStringRequest) returns (ToStringResponse);
   rpc ShowQuickContact5 (ShowQuickContact5Request) returns (ShowQuickContact5Response);
   rpc ShowQuickContact5_1 (ShowQuickContact5_1Request) returns (ShowQuickContact5_1Response);
   rpc ShowQuickContact5_2 (ShowQuickContact5_2Request) returns (ShowQuickContact5_2Response);
@@ -366,14 +614,32 @@ service ContractQuickContactService {
 }
 
 service ContractRawContactsService {
+  rpc ToString (ContractRawContactsToStringRequest) returns (ToStringResponse);
   rpc GetContactLookupUri (GetContactLookupUriRequest) returns (GetContactLookupUriResponse);
   rpc GetLocalAccountName (GetLocalAccountNameRequest) returns (GetLocalAccountNameResponse);
   rpc GetLocalAccountType (GetLocalAccountTypeRequest) returns (GetLocalAccountTypeResponse);
   rpc NewEntityIterator (NewEntityIteratorRequest) returns (NewEntityIteratorResponse);
 }
 
+service ContractRawContactsColumnsService {
+  rpc ToString (ContractRawContactsColumnsToStringRequest) returns (ToStringResponse);
+}
+
+service ContractRawContactsEntityService {
+  rpc ToString (ContractRawContactsEntityToStringRequest) returns (ToStringResponse);
+}
+
+service ContractSearchSnippetsService {
+  rpc ToString (ContractSearchSnippetsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractSettingsService {
+  rpc ToString (ContractSettingsToStringRequest) returns (ToStringResponse);
   rpc GetDefaultAccount (GetDefaultAccountRequest) returns (GetDefaultAccountResponse);
+}
+
+service ContractSettingsColumnsService {
+  rpc ToString (ContractSettingsColumnsToStringRequest) returns (ToStringResponse);
 }
 
 service ContractSimAccountService {
@@ -385,18 +651,30 @@ service ContractSimAccountService {
   rpc GetSimSlotIndex (GetSimSlotIndexRequest) returns (GetSimSlotIndexResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ContractSimAccountToStringRequest) returns (ToStringResponse);
 }
 
 service ContractSimContactsService {
+  rpc ToString (ContractSimContactsToStringRequest) returns (ToStringResponse);
   rpc GetSimAccounts (GetSimAccountsRequest) returns (GetSimAccountsResponse);
 }
 
+service ContractStatusColumnsService {
+  rpc ToString (ContractStatusColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractStatusUpdatesService {
+  rpc ToString (ContractStatusUpdatesToStringRequest) returns (ToStringResponse);
   rpc GetPresenceIconResourceId (GetPresenceIconResourceIdRequest) returns (GetPresenceIconResourceIdResponse);
   rpc GetPresencePrecedence (GetPresencePrecedenceRequest) returns (GetPresencePrecedenceResponse);
 }
 
+service ContractSyncColumnsService {
+  rpc ToString (ContractSyncColumnsToStringRequest) returns (ToStringResponse);
+}
+
 service ContractSyncStateService {
+  rpc ToString (ContractSyncStateToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
   rpc NewSetOperation (NewSetOperationRequest) returns (NewSetOperationResponse);
   rpc Set (SetRequest) returns (SetResponse);

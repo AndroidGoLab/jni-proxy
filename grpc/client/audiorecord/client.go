@@ -475,6 +475,17 @@ func (c *AudioRecordClient) UnregisterAudioRecordingCallback(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioRecordClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetMinBufferSize calls the GetMinBufferSize RPC.
 func (c *AudioRecordClient) GetMinBufferSize(ctx context.Context, handle int64, arg0 int32, arg1 int32, arg2 int32) (int32, error) {
 	resp, err := c.svc.GetMinBufferSize(ctx, &pb.GetMinBufferSizeRequest{
@@ -576,6 +587,36 @@ func (c *AudioRecordBuilderClient) SetPrivacySensitive(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioRecordBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AudioRecordMetricsConstantsClient wraps the gRPC AudioRecordMetricsConstantsService client.
+type AudioRecordMetricsConstantsClient struct {
+	svc pb.AudioRecordMetricsConstantsServiceClient
+}
+
+// NewAudioRecordMetricsConstantsClient creates a new AudioRecordMetricsConstants client.
+func NewAudioRecordMetricsConstantsClient(cc grpc.ClientConnInterface) *AudioRecordMetricsConstantsClient {
+	return &AudioRecordMetricsConstantsClient{
+		svc: pb.NewAudioRecordMetricsConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioRecordMetricsConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioRecordMetricsConstantsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioRecordOnRecordPositionUpdateListenerClient wraps the gRPC AudioRecordOnRecordPositionUpdateListenerService client.
 type AudioRecordOnRecordPositionUpdateListenerClient struct {
 	svc pb.AudioRecordOnRecordPositionUpdateListenerServiceClient
@@ -604,6 +645,15 @@ func (c *AudioRecordOnRecordPositionUpdateListenerClient) OnPeriodicNotification
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioRecordOnRecordPositionUpdateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioRecordOnRecordPositionUpdateListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioRecordOnRoutingChangedListenerClient wraps the gRPC AudioRecordOnRoutingChangedListenerService client.
 type AudioRecordOnRoutingChangedListenerClient struct {
 	svc pb.AudioRecordOnRoutingChangedListenerServiceClient
@@ -622,4 +672,13 @@ func (c *AudioRecordOnRoutingChangedListenerClient) OnRoutingChanged(ctx context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioRecordOnRoutingChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioRecordOnRoutingChangedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

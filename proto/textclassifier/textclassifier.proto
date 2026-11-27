@@ -574,6 +574,10 @@ message ConversationActionsWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message ConversationActionsToStringRequest {
+  int64 handle = 1;
+}
+
 message GetAuthorRequest {
 }
 
@@ -774,11 +778,16 @@ service TextClassificationSessionIdService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service TextClassifierService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TextClassifierEntityConfigService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetHints (GetHintsRequest) returns (GetHintsResponse);
   rpc ShouldIncludeTypesFromTextClassifier (ShouldIncludeTypesFromTextClassifierRequest) returns (ShouldIncludeTypesFromTextClassifierResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationActionService {
@@ -789,6 +798,7 @@ service ConversationActionService {
   rpc GetTextReply (GetTextReplyRequest) returns (GetTextReplyResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationActionBuilderService {
@@ -797,10 +807,12 @@ service ConversationActionBuilderService {
   rpc SetConfidenceScore (SetConfidenceScoreRequest) returns (SetConfidenceScoreResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetTextReply (SetTextReplyRequest) returns (SetTextReplyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassificationSessionFactoryService {
   rpc CreateTextClassificationSession (CreateTextClassificationSessionRequest) returns (CreateTextClassificationSessionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassificationContextService {
@@ -815,6 +827,7 @@ service TextClassificationContextService {
 service TextClassificationContextBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetWidgetVersion (SetWidgetVersionRequest) returns (SetWidgetVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextLinksService {
@@ -830,6 +843,7 @@ service TextLinksBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ClearTextLinks (ClearTextLinksRequest) returns (ClearTextLinksResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextLinksRequestService {
@@ -841,6 +855,7 @@ service TextLinksRequestService {
   rpc GetReferenceTime (GetReferenceTimeRequest) returns (GetReferenceTimeResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextLinksTextLinkService {
@@ -858,6 +873,7 @@ service TextLinksTextLinkService {
 service TextLinksTextLinkSpanService {
   rpc GetTextLink (GetTextLinkRequest) returns (GetTextLinkResponse);
   rpc OnClick (OnClickRequest) returns (OnClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassifierEventService {
@@ -877,12 +893,29 @@ service TextClassifierEventService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service TextClassifierEventBuilderService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TextClassifierEventConversationActionsEventService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TextClassifierEventLanguageDetectionEventService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TextClassifierEventTextLinkifyEventService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TextClassifierEventTextSelectionEventService {
   rpc GetRelativeSuggestedWordEndIndex (GetRelativeSuggestedWordEndIndexRequest) returns (GetRelativeSuggestedWordEndIndexResponse);
   rpc GetRelativeSuggestedWordStartIndex (GetRelativeSuggestedWordStartIndexRequest) returns (GetRelativeSuggestedWordStartIndexResponse);
   rpc GetRelativeWordEndIndex (GetRelativeWordEndIndexRequest) returns (GetRelativeWordEndIndexResponse);
   rpc GetRelativeWordStartIndex (GetRelativeWordStartIndexRequest) returns (GetRelativeWordStartIndexResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextLanguageService {
@@ -901,6 +934,7 @@ service TextLanguageBuilderService {
   rpc PutLocale (PutLocaleRequest) returns (PutLocaleResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetId (SetIdRequest) returns (SetIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextLanguageRequestService {
@@ -909,6 +943,7 @@ service TextLanguageRequestService {
   rpc GetExtras (GetExtrasRequest) returns (GetExtrasResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassificationService {
@@ -939,6 +974,7 @@ service TextClassificationBuilderService {
   rpc SetLabel (SetLabelRequest) returns (SetLabelResponse);
   rpc SetOnClickListener (SetOnClickListenerRequest) returns (SetOnClickListenerResponse);
   rpc SetText (SetTextRequest) returns (SetTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassificationRequestService {
@@ -951,6 +987,7 @@ service TextClassificationRequestService {
   rpc GetStartIndex (GetStartIndexRequest) returns (GetStartIndexResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextClassificationManagerService {
@@ -958,6 +995,7 @@ service TextClassificationManagerService {
   rpc GetTextClassifier (GetTextClassifierRequest) returns (GetTextClassifierResponse);
   rpc SetTextClassificationSessionFactory (SetTextClassificationSessionFactoryRequest) returns (SetTextClassificationSessionFactoryResponse);
   rpc SetTextClassifier (SetTextClassifierRequest) returns (SetTextClassifierResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationActionsService {
@@ -966,6 +1004,7 @@ service ConversationActionsService {
   rpc GetConversationActions (GetConversationActionsRequest) returns (GetConversationActionsResponse);
   rpc GetId (ConversationActionsGetIdRequest) returns (GetIdResponse);
   rpc WriteToParcel (ConversationActionsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ConversationActionsToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationActionsMessageService {
@@ -975,6 +1014,7 @@ service ConversationActionsMessageService {
   rpc GetReferenceTime (GetReferenceTimeRequest) returns (GetReferenceTimeResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationActionsRequestService {
@@ -986,6 +1026,7 @@ service ConversationActionsRequestService {
   rpc GetMaxSuggestions (GetMaxSuggestionsRequest) returns (GetMaxSuggestionsResponse);
   rpc GetTypeConfig (GetTypeConfigRequest) returns (GetTypeConfigResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextSelectionService {
@@ -1008,6 +1049,7 @@ service TextSelectionBuilderService {
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetId (SetIdRequest) returns (SetIdResponse);
   rpc SetTextClassification (SetTextClassificationRequest) returns (SetTextClassificationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextSelectionRequestService {
@@ -1020,6 +1062,7 @@ service TextSelectionRequestService {
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc ShouldIncludeTextClassification (ShouldIncludeTextClassificationRequest) returns (ShouldIncludeTextClassificationResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SelectionEventService {

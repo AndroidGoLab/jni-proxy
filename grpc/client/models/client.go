@@ -113,6 +113,15 @@ func (c *FormEditRecordClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FormEditRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FormEditRecordBuilderClient wraps the gRPC FormEditRecordBuilderService client.
 type FormEditRecordBuilderClient struct {
 	svc pb.FormEditRecordBuilderServiceClient
@@ -163,6 +172,15 @@ func (c *FormEditRecordBuilderClient) SetText(ctx context.Context, arg0 string) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FormEditRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -220,6 +238,17 @@ func (c *PageMatchBoundsClient) WriteToParcel(ctx context.Context, handle int64,
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PageMatchBoundsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PageMatchBoundsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ListItemClient wraps the gRPC ListItemService client.
@@ -292,7 +321,7 @@ func (c *ListItemClient) IsSelected(ctx context.Context, handle int64) (bool, er
 
 // ToString calls the ToString RPC.
 func (c *ListItemClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ListItemToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -462,7 +491,7 @@ func (c *FormWidgetInfoClient) IsReadOnly(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *FormWidgetInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FormWidgetInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -561,6 +590,15 @@ func (c *FormWidgetInfoBuilderClient) SetReadOnly(ctx context.Context, arg0 bool
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FormWidgetInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

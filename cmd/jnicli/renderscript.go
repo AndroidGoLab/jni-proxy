@@ -12,6 +12,46 @@ var renderscriptCmd = &cobra.Command{
 	Short: "renderscript service operations",
 }
 
+var renderscriptFloat4Cmd = &cobra.Command{
+	Use:   "float4",
+	Short: "Float4Service operations",
+}
+
+var renderscriptFloat4NewFloat4Cmd = &cobra.Command{
+	Use:   "new-float4",
+	Short: "NewFloat4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat4ServiceClient(grpcConn)
+		req := &pb.NewFloat4Request{}
+		resp, err := client.NewFloat4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptFloat4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsic3DLUTCmd = &cobra.Command{
 	Use:   "script-intrinsic3dlut",
 	Short: "ScriptIntrinsic3DLUTService operations",
@@ -99,6 +139,22 @@ var renderscriptScriptIntrinsic3DLUTSetLUTCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsic3DLUTToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsic3DLUTServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsic3DLUTToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsic3DLUTCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -114,6 +170,46 @@ var renderscriptScriptIntrinsic3DLUTCreateCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Create(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte3Cmd = &cobra.Command{
+	Use:   "byte3",
+	Short: "Byte3Service operations",
+}
+
+var renderscriptByte3NewByte3Cmd = &cobra.Command{
+	Use:   "new-byte3",
+	Short: "NewByte3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte3ServiceClient(grpcConn)
+		req := &pb.NewByte3Request{}
+		resp, err := client.NewByte3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -221,6 +317,22 @@ var renderscriptAllocationAdapterSetZCmd = &cobra.Command{
 	},
 }
 
+var renderscriptAllocationAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAllocationAdapterServiceClient(grpcConn)
+		req := &pb.AllocationAdapterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptAllocationAdapterCreate1DCmd = &cobra.Command{
 	Use:   "create1d",
 	Short: "Create1D RPC",
@@ -283,6 +395,86 @@ var renderscriptAllocationAdapterCreateTypedCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.CreateTyped(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble3Cmd = &cobra.Command{
+	Use:   "double3",
+	Short: "Double3Service operations",
+}
+
+var renderscriptDouble3NewDouble3Cmd = &cobra.Command{
+	Use:   "new-double3",
+	Short: "NewDouble3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble3ServiceClient(grpcConn)
+		req := &pb.NewDouble3Request{}
+		resp, err := client.NewDouble3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort2Cmd = &cobra.Command{
+	Use:   "short2",
+	Short: "Short2Service operations",
+}
+
+var renderscriptShort2NewShort2Cmd = &cobra.Command{
+	Use:   "new-short2",
+	Short: "NewShort2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort2ServiceClient(grpcConn)
+		req := &pb.NewShort2Request{}
+		resp, err := client.NewShort2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -399,6 +591,22 @@ var renderscriptScriptIntrinsicConvolve5x5SetInputCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetInput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicConvolve5x5ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicConvolve5X5ServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicConvolve5X5ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -629,6 +837,22 @@ var renderscriptScriptIntrinsicColorMatrixSetYUVtoRGBCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsicColorMatrixToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicColorMatrixServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicColorMatrixToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicColorMatrixCreate1Cmd = &cobra.Command{
 	Use:   "create1",
 	Short: "Create1 RPC",
@@ -748,6 +972,22 @@ var renderscriptSamplerGetWrapTCmd = &cobra.Command{
 		client := pb.NewSamplerServiceClient(grpcConn)
 		req := &pb.GetWrapTRequest{}
 		resp, err := client.GetWrapT(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptSamplerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSamplerServiceClient(grpcConn)
+		req := &pb.SamplerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1042,9 +1282,41 @@ var renderscriptSamplerBuilderSetWrapTCmd = &cobra.Command{
 	},
 }
 
+var renderscriptSamplerBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSamplerBuilderServiceClient(grpcConn)
+		req := &pb.SamplerBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptSamplerValueCmd = &cobra.Command{
 	Use:   "sampler-value",
 	Short: "SamplerValueService operations",
+}
+
+var renderscriptSamplerValueToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSamplerValueServiceClient(grpcConn)
+		req := &pb.SamplerValueToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var renderscriptSamplerValueValuesCmd = &cobra.Command{
@@ -1241,6 +1513,22 @@ var renderscriptScriptIntrinsicHistogramSetOutputCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetOutput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicHistogramToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicHistogramServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicHistogramToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1732,6 +2020,188 @@ var renderscriptMatrix3fTransposeCmd = &cobra.Command{
 	},
 }
 
+var renderscriptMatrix3fToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrix3FServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptFloat3Cmd = &cobra.Command{
+	Use:   "float3",
+	Short: "Float3Service operations",
+}
+
+var renderscriptFloat3NewFloat3Cmd = &cobra.Command{
+	Use:   "new-float3",
+	Short: "NewFloat3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat3ServiceClient(grpcConn)
+		req := &pb.NewFloat3Request{}
+		resp, err := client.NewFloat3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptFloat3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort4Cmd = &cobra.Command{
+	Use:   "short4",
+	Short: "Short4Service operations",
+}
+
+var renderscriptShort4NewShort4Cmd = &cobra.Command{
+	Use:   "new-short4",
+	Short: "NewShort4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort4ServiceClient(grpcConn)
+		req := &pb.NewShort4Request{}
+		resp, err := client.NewShort4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte4Cmd = &cobra.Command{
+	Use:   "byte4",
+	Short: "Byte4Service operations",
+}
+
+var renderscriptByte4NewByte4Cmd = &cobra.Command{
+	Use:   "new-byte4",
+	Short: "NewByte4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte4ServiceClient(grpcConn)
+		req := &pb.NewByte4Request{}
+		resp, err := client.NewByte4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSIllegalArgumentExceptionCmd = &cobra.Command{
+	Use:   "rs-illegal-argument-exception",
+	Short: "RSIllegalArgumentExceptionService operations",
+}
+
+var renderscriptRSIllegalArgumentExceptionNewRSIllegalArgumentExceptionCmd = &cobra.Command{
+	Use:   "new-rs-illegal-argument-exception",
+	Short: "NewRSIllegalArgumentException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSIllegalArgumentExceptionServiceClient(grpcConn)
+		req := &pb.NewRSIllegalArgumentExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewRSIllegalArgumentException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSIllegalArgumentExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSIllegalArgumentExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicResizeCmd = &cobra.Command{
 	Use:   "script-intrinsic-resize",
 	Short: "ScriptIntrinsicResizeService operations",
@@ -1829,6 +2299,22 @@ var renderscriptScriptIntrinsicResizeSetInputCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsicResizeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicResizeServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicResizeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicResizeCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -1841,6 +2327,46 @@ var renderscriptScriptIntrinsicResizeCreateCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Create(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong3Cmd = &cobra.Command{
+	Use:   "long3",
+	Short: "Long3Service operations",
+}
+
+var renderscriptLong3NewLong3Cmd = &cobra.Command{
+	Use:   "new-long3",
+	Short: "NewLong3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong3ServiceClient(grpcConn)
+		req := &pb.NewLong3Request{}
+		resp, err := client.NewLong3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1974,6 +2500,22 @@ var renderscriptTypeHasMipmapsCmd = &cobra.Command{
 		client := pb.NewTypeServiceClient(grpcConn)
 		req := &pb.HasMipmapsRequest{}
 		resp, err := client.HasMipmaps(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypeServiceClient(grpcConn)
+		req := &pb.TypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2200,9 +2742,41 @@ var renderscriptTypeBuilderSetZCmd = &cobra.Command{
 	},
 }
 
+var renderscriptTypeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypeBuilderServiceClient(grpcConn)
+		req := &pb.TypeBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptTypeCubemapFaceCmd = &cobra.Command{
 	Use:   "type-cubemap-face",
 	Short: "TypeCubemapFaceService operations",
+}
+
+var renderscriptTypeCubemapFaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypeCubemapFaceServiceClient(grpcConn)
+		req := &pb.TypeCubemapFaceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var renderscriptTypeCubemapFaceValuesCmd = &cobra.Command{
@@ -2324,6 +2898,22 @@ var renderscriptBaseObjSetNameCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptBaseObjToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseObjServiceClient(grpcConn)
+		req := &pb.BaseObjToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2891,6 +3481,25 @@ var renderscriptMatrix4fTransposeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Transpose(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptMatrix4fToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrix4FServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4630,6 +5239,22 @@ var renderscriptAllocationSyncAllCmd = &cobra.Command{
 	},
 }
 
+var renderscriptAllocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAllocationServiceClient(grpcConn)
+		req := &pb.AllocationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptAllocationCreateAllocationsCmd = &cobra.Command{
 	Use:   "create-allocations",
 	Short: "CreateAllocations RPC",
@@ -5052,6 +5677,22 @@ var renderscriptAllocationMipmapControlCmd = &cobra.Command{
 	Short: "AllocationMipmapControlService operations",
 }
 
+var renderscriptAllocationMipmapControlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAllocationMipmapControlServiceClient(grpcConn)
+		req := &pb.AllocationMipmapControlToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptAllocationMipmapControlValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -5104,6 +5745,222 @@ var renderscriptAllocationOnBufferAvailableListenerOnBufferAvailableCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.OnBufferAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptAllocationOnBufferAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAllocationOnBufferAvailableListenerServiceClient(grpcConn)
+		req := &pb.AllocationOnBufferAvailableListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt3Cmd = &cobra.Command{
+	Use:   "int3",
+	Short: "Int3Service operations",
+}
+
+var renderscriptInt3NewInt3Cmd = &cobra.Command{
+	Use:   "new-int3",
+	Short: "NewInt3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt3ServiceClient(grpcConn)
+		req := &pb.NewInt3Request{}
+		resp, err := client.NewInt3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble2Cmd = &cobra.Command{
+	Use:   "double2",
+	Short: "Double2Service operations",
+}
+
+var renderscriptDouble2NewDouble2Cmd = &cobra.Command{
+	Use:   "new-double2",
+	Short: "NewDouble2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble2ServiceClient(grpcConn)
+		req := &pb.NewDouble2Request{}
+		resp, err := client.NewDouble2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong4Cmd = &cobra.Command{
+	Use:   "long4",
+	Short: "Long4Service operations",
+}
+
+var renderscriptLong4NewLong4Cmd = &cobra.Command{
+	Use:   "new-long4",
+	Short: "NewLong4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong4ServiceClient(grpcConn)
+		req := &pb.NewLong4Request{}
+		resp, err := client.NewLong4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt4Cmd = &cobra.Command{
+	Use:   "int4",
+	Short: "Int4Service operations",
+}
+
+var renderscriptInt4NewInt4Cmd = &cobra.Command{
+	Use:   "new-int4",
+	Short: "NewInt4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt4ServiceClient(grpcConn)
+		req := &pb.NewInt4Request{}
+		resp, err := client.NewInt4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort3Cmd = &cobra.Command{
+	Use:   "short3",
+	Short: "Short3Service operations",
+}
+
+var renderscriptShort3NewShort3Cmd = &cobra.Command{
+	Use:   "new-short3",
+	Short: "NewShort3 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort3ServiceClient(grpcConn)
+		req := &pb.NewShort3Request{}
+		resp, err := client.NewShort3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptShort3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShort3ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5220,6 +6077,22 @@ var renderscriptScriptIntrinsicConvolve3x3SetInputCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetInput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicConvolve3x3ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicConvolve3X3ServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicConvolve3X3ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6921,6 +7794,108 @@ var renderscriptFieldPackerSubalignCmd = &cobra.Command{
 	},
 }
 
+var renderscriptFieldPackerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFieldPackerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte2Cmd = &cobra.Command{
+	Use:   "byte2",
+	Short: "Byte2Service operations",
+}
+
+var renderscriptByte2NewByte2Cmd = &cobra.Command{
+	Use:   "new-byte2",
+	Short: "NewByte2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte2ServiceClient(grpcConn)
+		req := &pb.NewByte2Request{}
+		resp, err := client.NewByte2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptByte2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewByte2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSRuntimeExceptionCmd = &cobra.Command{
+	Use:   "rs-runtime-exception",
+	Short: "RSRuntimeExceptionService operations",
+}
+
+var renderscriptRSRuntimeExceptionNewRSRuntimeExceptionCmd = &cobra.Command{
+	Use:   "new-rs-runtime-exception",
+	Short: "NewRSRuntimeException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSRuntimeExceptionServiceClient(grpcConn)
+		req := &pb.NewRSRuntimeExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewRSRuntimeException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSRuntimeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSRuntimeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptRenderScriptCmd = &cobra.Command{
 	Use:   "render-script",
 	Short: "RenderScriptService operations",
@@ -7063,6 +8038,22 @@ var renderscriptRenderScriptSetPriorityCmd = &cobra.Command{
 	},
 }
 
+var renderscriptRenderScriptToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderScriptServiceClient(grpcConn)
+		req := &pb.RenderScriptToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptRenderScriptCreate1Cmd = &cobra.Command{
 	Use:   "create1",
 	Short: "Create1 RPC",
@@ -7194,6 +8185,22 @@ var renderscriptRenderScriptContextTypeCmd = &cobra.Command{
 	Short: "RenderScriptContextTypeService operations",
 }
 
+var renderscriptRenderScriptContextTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderScriptContextTypeServiceClient(grpcConn)
+		req := &pb.RenderScriptContextTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptRenderScriptContextTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -7232,6 +8239,22 @@ var renderscriptRenderScriptContextTypeValueOfCmd = &cobra.Command{
 var renderscriptRenderScriptPriorityCmd = &cobra.Command{
 	Use:   "render-script-priority",
 	Short: "RenderScriptPriorityService operations",
+}
+
+var renderscriptRenderScriptPriorityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderScriptPriorityServiceClient(grpcConn)
+		req := &pb.RenderScriptPriorityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var renderscriptRenderScriptPriorityValuesCmd = &cobra.Command{
@@ -7290,6 +8313,22 @@ var renderscriptRenderScriptRSErrorHandlerRunCmd = &cobra.Command{
 	},
 }
 
+var renderscriptRenderScriptRSErrorHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderScriptRSErrorHandlerServiceClient(grpcConn)
+		req := &pb.RenderScriptRSErrorHandlerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptRenderScriptRSMessageHandlerCmd = &cobra.Command{
 	Use:   "render-script-rs-message-handler",
 	Short: "RenderScriptRSMessageHandlerService operations",
@@ -7304,6 +8343,169 @@ var renderscriptRenderScriptRSMessageHandlerRunCmd = &cobra.Command{
 		client := pb.NewRenderScriptRSMessageHandlerServiceClient(grpcConn)
 		req := &pb.RunRequest{}
 		resp, err := client.Run(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRenderScriptRSMessageHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderScriptRSMessageHandlerServiceClient(grpcConn)
+		req := &pb.RenderScriptRSMessageHandlerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSDriverExceptionCmd = &cobra.Command{
+	Use:   "rs-driver-exception",
+	Short: "RSDriverExceptionService operations",
+}
+
+var renderscriptRSDriverExceptionNewRSDriverExceptionCmd = &cobra.Command{
+	Use:   "new-rs-driver-exception",
+	Short: "NewRSDriverException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSDriverExceptionServiceClient(grpcConn)
+		req := &pb.NewRSDriverExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewRSDriverException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSDriverExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSDriverExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSInvalidStateExceptionCmd = &cobra.Command{
+	Use:   "rs-invalid-state-exception",
+	Short: "RSInvalidStateExceptionService operations",
+}
+
+var renderscriptRSInvalidStateExceptionNewRSInvalidStateExceptionCmd = &cobra.Command{
+	Use:   "new-rs-invalid-state-exception",
+	Short: "NewRSInvalidStateException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSInvalidStateExceptionServiceClient(grpcConn)
+		req := &pb.NewRSInvalidStateExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewRSInvalidStateException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptRSInvalidStateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRSInvalidStateExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble4Cmd = &cobra.Command{
+	Use:   "double4",
+	Short: "Double4Service operations",
+}
+
+var renderscriptDouble4NewDouble4Cmd = &cobra.Command{
+	Use:   "new-double4",
+	Short: "NewDouble4 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble4ServiceClient(grpcConn)
+		req := &pb.NewDouble4Request{}
+		resp, err := client.NewDouble4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptDouble4ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDouble4ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptCCmd = &cobra.Command{
+	Use:   "script-c",
+	Short: "ScriptCService operations",
+}
+
+var renderscriptScriptCToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptCServiceClient(grpcConn)
+		req := &pb.ScriptCToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7420,6 +8622,22 @@ var renderscriptScriptIntrinsicBlurSetRadiusCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRadius(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicBlurToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicBlurServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicBlurToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7614,6 +8832,22 @@ var renderscriptScriptIntrinsicLUTSetRedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetRed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicLUTToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicLUTServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicLUTToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7937,6 +9171,25 @@ var renderscriptMatrix2fTransposeCmd = &cobra.Command{
 	},
 }
 
+var renderscriptMatrix2fToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrix2FServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicYuvToRGBCmd = &cobra.Command{
 	Use:   "script-intrinsic-yuv-to-rgb",
 	Short: "ScriptIntrinsicYuvToRGBService operations",
@@ -8005,6 +9258,22 @@ var renderscriptScriptIntrinsicYuvToRGBSetInputCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetInput(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptIntrinsicYuvToRGBToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicYuvToRGBServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicYuvToRGBToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8223,6 +9492,22 @@ var renderscriptElementIsComplexCmd = &cobra.Command{
 		client := pb.NewElementServiceClient(grpcConn)
 		req := &pb.IsComplexRequest{}
 		resp, err := client.IsComplex(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptElementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElementServiceClient(grpcConn)
+		req := &pb.ElementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9621,9 +10906,41 @@ var renderscriptElementBuilderCreateCmd = &cobra.Command{
 	},
 }
 
+var renderscriptElementBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElementBuilderServiceClient(grpcConn)
+		req := &pb.ElementBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptElementDataKindCmd = &cobra.Command{
 	Use:   "element-data-kind",
 	Short: "ElementDataKindService operations",
+}
+
+var renderscriptElementDataKindToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElementDataKindServiceClient(grpcConn)
+		req := &pb.ElementDataKindToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var renderscriptElementDataKindValuesCmd = &cobra.Command{
@@ -9666,6 +10983,22 @@ var renderscriptElementDataTypeCmd = &cobra.Command{
 	Short: "ElementDataTypeService operations",
 }
 
+var renderscriptElementDataTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElementDataTypeServiceClient(grpcConn)
+		req := &pb.ElementDataTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptElementDataTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -9694,6 +11027,46 @@ var renderscriptElementDataTypeValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong2Cmd = &cobra.Command{
+	Use:   "long2",
+	Short: "Long2Service operations",
+}
+
+var renderscriptLong2NewLong2Cmd = &cobra.Command{
+	Use:   "new-long2",
+	Short: "NewLong2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong2ServiceClient(grpcConn)
+		req := &pb.NewLong2Request{}
+		resp, err := client.NewLong2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptLong2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLong2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13259,6 +14632,22 @@ var renderscriptScriptIntrinsicBLASZTRSVCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsicBLASToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicBLASServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicBLASToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicBLASCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -13623,6 +15012,43 @@ var renderscriptScriptSetVar2_7Cmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptServiceClient(grpcConn)
+		req := &pb.ScriptToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptBuilderCmd = &cobra.Command{
+	Use:   "script-builder",
+	Short: "ScriptBuilderService operations",
+}
+
+var renderscriptScriptBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptBuilderServiceClient(grpcConn)
+		req := &pb.ScriptBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptFieldBaseCmd = &cobra.Command{
 	Use:   "script-field-base",
 	Short: "ScriptFieldBaseService operations",
@@ -13685,6 +15111,85 @@ var renderscriptScriptFieldBaseUpdateAllocationCmd = &cobra.Command{
 		client := pb.NewScriptFieldBaseServiceClient(grpcConn)
 		req := &pb.UpdateAllocationRequest{}
 		resp, err := client.UpdateAllocation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptFieldBaseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptFieldBaseServiceClient(grpcConn)
+		req := &pb.ScriptFieldBaseToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptFieldIDCmd = &cobra.Command{
+	Use:   "script-field-id",
+	Short: "ScriptFieldIDService operations",
+}
+
+var renderscriptScriptFieldIDToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptFieldIDServiceClient(grpcConn)
+		req := &pb.ScriptFieldIDToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptInvokeIDCmd = &cobra.Command{
+	Use:   "script-invoke-id",
+	Short: "ScriptInvokeIDService operations",
+}
+
+var renderscriptScriptInvokeIDToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptInvokeIDServiceClient(grpcConn)
+		req := &pb.ScriptInvokeIDToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptKernelIDCmd = &cobra.Command{
+	Use:   "script-kernel-id",
+	Short: "ScriptKernelIDService operations",
+}
+
+var renderscriptScriptKernelIDToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptKernelIDServiceClient(grpcConn)
+		req := &pb.ScriptKernelIDToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13859,6 +15364,22 @@ var renderscriptScriptLaunchOptionsSetZCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptLaunchOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptLaunchOptionsServiceClient(grpcConn)
+		req := &pb.ScriptLaunchOptionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptGroupCmd = &cobra.Command{
 	Use:   "script-group",
 	Short: "ScriptGroupService operations",
@@ -13959,6 +15480,43 @@ var renderscriptScriptGroupSetOutputCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupServiceClient(grpcConn)
+		req := &pb.ScriptGroupToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptGroupBindingCmd = &cobra.Command{
+	Use:   "script-group-binding",
+	Short: "ScriptGroupBindingService operations",
+}
+
+var renderscriptScriptGroupBindingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupBindingServiceClient(grpcConn)
+		req := &pb.ScriptGroupBindingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptGroupBuilderCmd = &cobra.Command{
 	Use:   "script-group-builder",
 	Short: "ScriptGroupBuilderService operations",
@@ -14042,6 +15600,22 @@ var renderscriptScriptGroupBuilderCreateCmd = &cobra.Command{
 		client := pb.NewScriptGroupBuilderServiceClient(grpcConn)
 		req := &pb.ScriptGroupBuilderCreateRequest{}
 		resp, err := client.Create(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptGroupBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupBuilderServiceClient(grpcConn)
+		req := &pb.ScriptGroupBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14139,6 +15713,22 @@ var renderscriptScriptGroupBuilder2CreateCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptGroupBuilder2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupBuilder2ServiceClient(grpcConn)
+		req := &pb.ScriptGroupBuilder2ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptGroupClosureCmd = &cobra.Command{
 	Use:   "script-group-closure",
 	Short: "ScriptGroupClosureService operations",
@@ -14188,6 +15778,104 @@ var renderscriptScriptGroupClosureGetReturnCmd = &cobra.Command{
 		client := pb.NewScriptGroupClosureServiceClient(grpcConn)
 		req := &pb.GetReturnRequest{}
 		resp, err := client.GetReturn(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptGroupClosureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupClosureServiceClient(grpcConn)
+		req := &pb.ScriptGroupClosureToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptGroupFutureCmd = &cobra.Command{
+	Use:   "script-group-future",
+	Short: "ScriptGroupFutureService operations",
+}
+
+var renderscriptScriptGroupFutureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupFutureServiceClient(grpcConn)
+		req := &pb.ScriptGroupFutureToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptScriptGroupInputCmd = &cobra.Command{
+	Use:   "script-group-input",
+	Short: "ScriptGroupInputService operations",
+}
+
+var renderscriptScriptGroupInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptGroupInputServiceClient(grpcConn)
+		req := &pb.ScriptGroupInputToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptFloat2Cmd = &cobra.Command{
+	Use:   "float2",
+	Short: "Float2Service operations",
+}
+
+var renderscriptFloat2NewFloat2Cmd = &cobra.Command{
+	Use:   "new-float2",
+	Short: "NewFloat2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat2ServiceClient(grpcConn)
+		req := &pb.NewFloat2Request{}
+		resp, err := client.NewFloat2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptFloat2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloat2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15145,6 +16833,22 @@ var renderscriptScriptIntrinsicBlendGetKernelIDXorCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsicBlendToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicBlendServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicBlendToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var renderscriptScriptIntrinsicBlendCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -15167,7 +16871,72 @@ var renderscriptScriptIntrinsicBlendCreateCmd = &cobra.Command{
 	},
 }
 
+var renderscriptScriptIntrinsicCmd = &cobra.Command{
+	Use:   "script-intrinsic",
+	Short: "ScriptIntrinsicService operations",
+}
+
+var renderscriptScriptIntrinsicToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScriptIntrinsicServiceClient(grpcConn)
+		req := &pb.ScriptIntrinsicToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt2Cmd = &cobra.Command{
+	Use:   "int2",
+	Short: "Int2Service operations",
+}
+
+var renderscriptInt2NewInt2Cmd = &cobra.Command{
+	Use:   "new-int2",
+	Short: "NewInt2 RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt2ServiceClient(grpcConn)
+		req := &pb.NewInt2Request{}
+		resp, err := client.NewInt2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var renderscriptInt2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInt2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	renderscriptFloat4Cmd.AddCommand(renderscriptFloat4NewFloat4Cmd)
+	renderscriptFloat4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptFloat4Cmd.AddCommand(renderscriptFloat4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptFloat4Cmd)
 	renderscriptScriptIntrinsic3DLUTForEach2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsic3DLUTForEach2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsic3DLUTCmd.AddCommand(renderscriptScriptIntrinsic3DLUTForEach2Cmd)
@@ -15178,10 +16947,15 @@ func init() {
 	renderscriptScriptIntrinsic3DLUTCmd.AddCommand(renderscriptScriptIntrinsic3DLUTGetKernelIDCmd)
 	renderscriptScriptIntrinsic3DLUTSetLUTCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsic3DLUTCmd.AddCommand(renderscriptScriptIntrinsic3DLUTSetLUTCmd)
+	renderscriptScriptIntrinsic3DLUTCmd.AddCommand(renderscriptScriptIntrinsic3DLUTToStringCmd)
 	renderscriptScriptIntrinsic3DLUTCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsic3DLUTCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsic3DLUTCmd.AddCommand(renderscriptScriptIntrinsic3DLUTCreateCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptIntrinsic3DLUTCmd)
+	renderscriptByte3Cmd.AddCommand(renderscriptByte3NewByte3Cmd)
+	renderscriptByte3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptByte3Cmd.AddCommand(renderscriptByte3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptByte3Cmd)
 	renderscriptAllocationAdapterSetFaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterSetFaceCmd)
 	renderscriptAllocationAdapterSetLODCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -15192,6 +16966,7 @@ func init() {
 	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterSetYCmd)
 	renderscriptAllocationAdapterSetZCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterSetZCmd)
+	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterToStringCmd)
 	renderscriptAllocationAdapterCreate1DCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptAllocationAdapterCreate1DCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterCreate1DCmd)
@@ -15203,6 +16978,14 @@ func init() {
 	renderscriptAllocationAdapterCreateTypedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	renderscriptAllocationAdapterCmd.AddCommand(renderscriptAllocationAdapterCreateTypedCmd)
 	renderscriptCmd.AddCommand(renderscriptAllocationAdapterCmd)
+	renderscriptDouble3Cmd.AddCommand(renderscriptDouble3NewDouble3Cmd)
+	renderscriptDouble3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptDouble3Cmd.AddCommand(renderscriptDouble3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptDouble3Cmd)
+	renderscriptShort2Cmd.AddCommand(renderscriptShort2NewShort2Cmd)
+	renderscriptShort2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptShort2Cmd.AddCommand(renderscriptShort2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptShort2Cmd)
 	renderscriptScriptIntrinsicConvolve5x5ForEach1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve5x5Cmd.AddCommand(renderscriptScriptIntrinsicConvolve5x5ForEach1Cmd)
 	renderscriptScriptIntrinsicConvolve5x5ForEach2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15214,6 +16997,7 @@ func init() {
 	renderscriptScriptIntrinsicConvolve5x5Cmd.AddCommand(renderscriptScriptIntrinsicConvolve5x5SetCoefficientsCmd)
 	renderscriptScriptIntrinsicConvolve5x5SetInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve5x5Cmd.AddCommand(renderscriptScriptIntrinsicConvolve5x5SetInputCmd)
+	renderscriptScriptIntrinsicConvolve5x5Cmd.AddCommand(renderscriptScriptIntrinsicConvolve5x5ToStringCmd)
 	renderscriptScriptIntrinsicConvolve5x5CreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve5x5CreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicConvolve5x5Cmd.AddCommand(renderscriptScriptIntrinsicConvolve5x5CreateCmd)
@@ -15240,6 +17024,7 @@ func init() {
 	renderscriptScriptIntrinsicColorMatrixCmd.AddCommand(renderscriptScriptIntrinsicColorMatrixSetGreyscaleCmd)
 	renderscriptScriptIntrinsicColorMatrixCmd.AddCommand(renderscriptScriptIntrinsicColorMatrixSetRGBtoYUVCmd)
 	renderscriptScriptIntrinsicColorMatrixCmd.AddCommand(renderscriptScriptIntrinsicColorMatrixSetYUVtoRGBCmd)
+	renderscriptScriptIntrinsicColorMatrixCmd.AddCommand(renderscriptScriptIntrinsicColorMatrixToStringCmd)
 	renderscriptScriptIntrinsicColorMatrixCreate1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicColorMatrixCmd.AddCommand(renderscriptScriptIntrinsicColorMatrixCreate1Cmd)
 	renderscriptScriptIntrinsicColorMatrixCreate2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15251,6 +17036,7 @@ func init() {
 	renderscriptSamplerCmd.AddCommand(renderscriptSamplerGetMinificationCmd)
 	renderscriptSamplerCmd.AddCommand(renderscriptSamplerGetWrapSCmd)
 	renderscriptSamplerCmd.AddCommand(renderscriptSamplerGetWrapTCmd)
+	renderscriptSamplerCmd.AddCommand(renderscriptSamplerToStringCmd)
 	renderscriptSamplerCLAMP_LINEARCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptSamplerCmd.AddCommand(renderscriptSamplerCLAMP_LINEARCmd)
 	renderscriptSamplerCLAMP_LINEAR_MIP_LINEARCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15281,7 +17067,9 @@ func init() {
 	renderscriptSamplerBuilderCmd.AddCommand(renderscriptSamplerBuilderSetWrapSCmd)
 	renderscriptSamplerBuilderSetWrapTCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptSamplerBuilderCmd.AddCommand(renderscriptSamplerBuilderSetWrapTCmd)
+	renderscriptSamplerBuilderCmd.AddCommand(renderscriptSamplerBuilderToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptSamplerBuilderCmd)
+	renderscriptSamplerValueCmd.AddCommand(renderscriptSamplerValueToStringCmd)
 	renderscriptSamplerValueCmd.AddCommand(renderscriptSamplerValueValuesCmd)
 	renderscriptSamplerValueValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptSamplerValueCmd.AddCommand(renderscriptSamplerValueValueOfCmd)
@@ -15305,6 +17093,7 @@ func init() {
 	renderscriptScriptIntrinsicHistogramCmd.AddCommand(renderscriptScriptIntrinsicHistogramSetDotCoefficientsCmd)
 	renderscriptScriptIntrinsicHistogramSetOutputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicHistogramCmd.AddCommand(renderscriptScriptIntrinsicHistogramSetOutputCmd)
+	renderscriptScriptIntrinsicHistogramCmd.AddCommand(renderscriptScriptIntrinsicHistogramToStringCmd)
 	renderscriptScriptIntrinsicHistogramCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicHistogramCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicHistogramCmd.AddCommand(renderscriptScriptIntrinsicHistogramCreateCmd)
@@ -15379,7 +17168,26 @@ func init() {
 	renderscriptMatrix3fCmd.AddCommand(renderscriptMatrix3fTranslateCmd)
 	renderscriptMatrix3fTransposeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	renderscriptMatrix3fCmd.AddCommand(renderscriptMatrix3fTransposeCmd)
+	renderscriptMatrix3fToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptMatrix3fCmd.AddCommand(renderscriptMatrix3fToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptMatrix3fCmd)
+	renderscriptFloat3Cmd.AddCommand(renderscriptFloat3NewFloat3Cmd)
+	renderscriptFloat3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptFloat3Cmd.AddCommand(renderscriptFloat3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptFloat3Cmd)
+	renderscriptShort4Cmd.AddCommand(renderscriptShort4NewShort4Cmd)
+	renderscriptShort4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptShort4Cmd.AddCommand(renderscriptShort4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptShort4Cmd)
+	renderscriptByte4Cmd.AddCommand(renderscriptByte4NewByte4Cmd)
+	renderscriptByte4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptByte4Cmd.AddCommand(renderscriptByte4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptByte4Cmd)
+	renderscriptRSIllegalArgumentExceptionNewRSIllegalArgumentExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	renderscriptRSIllegalArgumentExceptionCmd.AddCommand(renderscriptRSIllegalArgumentExceptionNewRSIllegalArgumentExceptionCmd)
+	renderscriptRSIllegalArgumentExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptRSIllegalArgumentExceptionCmd.AddCommand(renderscriptRSIllegalArgumentExceptionToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptRSIllegalArgumentExceptionCmd)
 	renderscriptScriptIntrinsicResizeForEach_bicubic1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicResizeCmd.AddCommand(renderscriptScriptIntrinsicResizeForEach_bicubic1Cmd)
 	renderscriptScriptIntrinsicResizeForEach_bicubic2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15389,9 +17197,14 @@ func init() {
 	renderscriptScriptIntrinsicResizeCmd.AddCommand(renderscriptScriptIntrinsicResizeGetKernelID_bicubicCmd)
 	renderscriptScriptIntrinsicResizeSetInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicResizeCmd.AddCommand(renderscriptScriptIntrinsicResizeSetInputCmd)
+	renderscriptScriptIntrinsicResizeCmd.AddCommand(renderscriptScriptIntrinsicResizeToStringCmd)
 	renderscriptScriptIntrinsicResizeCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicResizeCmd.AddCommand(renderscriptScriptIntrinsicResizeCreateCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptIntrinsicResizeCmd)
+	renderscriptLong3Cmd.AddCommand(renderscriptLong3NewLong3Cmd)
+	renderscriptLong3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptLong3Cmd.AddCommand(renderscriptLong3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptLong3Cmd)
 	renderscriptTypeCmd.AddCommand(renderscriptTypeGetCountCmd)
 	renderscriptTypeCmd.AddCommand(renderscriptTypeGetElementCmd)
 	renderscriptTypeCmd.AddCommand(renderscriptTypeGetXCmd)
@@ -15400,6 +17213,7 @@ func init() {
 	renderscriptTypeCmd.AddCommand(renderscriptTypeGetZCmd)
 	renderscriptTypeCmd.AddCommand(renderscriptTypeHasFacesCmd)
 	renderscriptTypeCmd.AddCommand(renderscriptTypeHasMipmapsCmd)
+	renderscriptTypeCmd.AddCommand(renderscriptTypeToStringCmd)
 	renderscriptTypeCreateXCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptTypeCreateXCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptTypeCreateXCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -15429,7 +17243,9 @@ func init() {
 	renderscriptTypeBuilderCmd.AddCommand(renderscriptTypeBuilderSetYuvFormatCmd)
 	renderscriptTypeBuilderSetZCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptTypeBuilderCmd.AddCommand(renderscriptTypeBuilderSetZCmd)
+	renderscriptTypeBuilderCmd.AddCommand(renderscriptTypeBuilderToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptTypeBuilderCmd)
+	renderscriptTypeCubemapFaceCmd.AddCommand(renderscriptTypeCubemapFaceToStringCmd)
 	renderscriptTypeCubemapFaceCmd.AddCommand(renderscriptTypeCubemapFaceValuesCmd)
 	renderscriptTypeCubemapFaceValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptTypeCubemapFaceCmd.AddCommand(renderscriptTypeCubemapFaceValueOfCmd)
@@ -15441,6 +17257,7 @@ func init() {
 	renderscriptBaseObjCmd.AddCommand(renderscriptBaseObjHashCodeCmd)
 	renderscriptBaseObjSetNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptBaseObjCmd.AddCommand(renderscriptBaseObjSetNameCmd)
+	renderscriptBaseObjCmd.AddCommand(renderscriptBaseObjToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptBaseObjCmd)
 	renderscriptMatrix4fCmd.AddCommand(renderscriptMatrix4fNewMatrix4fCmd)
 	renderscriptMatrix4fGetCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15534,6 +17351,8 @@ func init() {
 	renderscriptMatrix4fCmd.AddCommand(renderscriptMatrix4fTranslateCmd)
 	renderscriptMatrix4fTransposeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	renderscriptMatrix4fCmd.AddCommand(renderscriptMatrix4fTransposeCmd)
+	renderscriptMatrix4fToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptMatrix4fCmd.AddCommand(renderscriptMatrix4fToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptMatrix4fCmd)
 	renderscriptAllocationCopy1DRangeFrom4Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptAllocationCopy1DRangeFrom4Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -15790,6 +17609,7 @@ func init() {
 	renderscriptAllocationCmd.AddCommand(renderscriptAllocationSetSurfaceCmd)
 	renderscriptAllocationSyncAllCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptAllocationCmd.AddCommand(renderscriptAllocationSyncAllCmd)
+	renderscriptAllocationCmd.AddCommand(renderscriptAllocationToStringCmd)
 	renderscriptAllocationCreateAllocationsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptAllocationCreateAllocationsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptAllocationCreateAllocationsCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -15865,13 +17685,35 @@ func init() {
 	renderscriptAllocationCreateTyped3_2Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	renderscriptAllocationCmd.AddCommand(renderscriptAllocationCreateTyped3_2Cmd)
 	renderscriptCmd.AddCommand(renderscriptAllocationCmd)
+	renderscriptAllocationMipmapControlCmd.AddCommand(renderscriptAllocationMipmapControlToStringCmd)
 	renderscriptAllocationMipmapControlCmd.AddCommand(renderscriptAllocationMipmapControlValuesCmd)
 	renderscriptAllocationMipmapControlValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptAllocationMipmapControlCmd.AddCommand(renderscriptAllocationMipmapControlValueOfCmd)
 	renderscriptCmd.AddCommand(renderscriptAllocationMipmapControlCmd)
 	renderscriptAllocationOnBufferAvailableListenerOnBufferAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptAllocationOnBufferAvailableListenerCmd.AddCommand(renderscriptAllocationOnBufferAvailableListenerOnBufferAvailableCmd)
+	renderscriptAllocationOnBufferAvailableListenerCmd.AddCommand(renderscriptAllocationOnBufferAvailableListenerToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptAllocationOnBufferAvailableListenerCmd)
+	renderscriptInt3Cmd.AddCommand(renderscriptInt3NewInt3Cmd)
+	renderscriptInt3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptInt3Cmd.AddCommand(renderscriptInt3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptInt3Cmd)
+	renderscriptDouble2Cmd.AddCommand(renderscriptDouble2NewDouble2Cmd)
+	renderscriptDouble2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptDouble2Cmd.AddCommand(renderscriptDouble2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptDouble2Cmd)
+	renderscriptLong4Cmd.AddCommand(renderscriptLong4NewLong4Cmd)
+	renderscriptLong4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptLong4Cmd.AddCommand(renderscriptLong4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptLong4Cmd)
+	renderscriptInt4Cmd.AddCommand(renderscriptInt4NewInt4Cmd)
+	renderscriptInt4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptInt4Cmd.AddCommand(renderscriptInt4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptInt4Cmd)
+	renderscriptShort3Cmd.AddCommand(renderscriptShort3NewShort3Cmd)
+	renderscriptShort3ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptShort3Cmd.AddCommand(renderscriptShort3ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptShort3Cmd)
 	renderscriptScriptIntrinsicConvolve3x3ForEach1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve3x3Cmd.AddCommand(renderscriptScriptIntrinsicConvolve3x3ForEach1Cmd)
 	renderscriptScriptIntrinsicConvolve3x3ForEach2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15883,6 +17725,7 @@ func init() {
 	renderscriptScriptIntrinsicConvolve3x3Cmd.AddCommand(renderscriptScriptIntrinsicConvolve3x3SetCoefficientsCmd)
 	renderscriptScriptIntrinsicConvolve3x3SetInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve3x3Cmd.AddCommand(renderscriptScriptIntrinsicConvolve3x3SetInputCmd)
+	renderscriptScriptIntrinsicConvolve3x3Cmd.AddCommand(renderscriptScriptIntrinsicConvolve3x3ToStringCmd)
 	renderscriptScriptIntrinsicConvolve3x3CreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicConvolve3x3CreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicConvolve3x3Cmd.AddCommand(renderscriptScriptIntrinsicConvolve3x3CreateCmd)
@@ -16096,7 +17939,18 @@ func init() {
 	renderscriptFieldPackerSubalignCmd.Flags().Int64("handle", 0, "handle (int64)")
 	renderscriptFieldPackerSubalignCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptFieldPackerCmd.AddCommand(renderscriptFieldPackerSubalignCmd)
+	renderscriptFieldPackerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptFieldPackerCmd.AddCommand(renderscriptFieldPackerToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptFieldPackerCmd)
+	renderscriptByte2Cmd.AddCommand(renderscriptByte2NewByte2Cmd)
+	renderscriptByte2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptByte2Cmd.AddCommand(renderscriptByte2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptByte2Cmd)
+	renderscriptRSRuntimeExceptionNewRSRuntimeExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	renderscriptRSRuntimeExceptionCmd.AddCommand(renderscriptRSRuntimeExceptionNewRSRuntimeExceptionCmd)
+	renderscriptRSRuntimeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptRSRuntimeExceptionCmd.AddCommand(renderscriptRSRuntimeExceptionToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptRSRuntimeExceptionCmd)
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptContextDumpCmd)
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptDestroyCmd)
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptFinishCmd)
@@ -16108,6 +17962,7 @@ func init() {
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptSendMessageCmd)
 	renderscriptRenderScriptSetPriorityCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptSetPriorityCmd)
+	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptToStringCmd)
 	renderscriptRenderScriptCreate1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptCreate1Cmd)
 	renderscriptRenderScriptCreate2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -16125,18 +17980,38 @@ func init() {
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptGetMinorVersionCmd)
 	renderscriptRenderScriptCmd.AddCommand(renderscriptRenderScriptReleaseAllContextsCmd)
 	renderscriptCmd.AddCommand(renderscriptRenderScriptCmd)
+	renderscriptRenderScriptContextTypeCmd.AddCommand(renderscriptRenderScriptContextTypeToStringCmd)
 	renderscriptRenderScriptContextTypeCmd.AddCommand(renderscriptRenderScriptContextTypeValuesCmd)
 	renderscriptRenderScriptContextTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptRenderScriptContextTypeCmd.AddCommand(renderscriptRenderScriptContextTypeValueOfCmd)
 	renderscriptCmd.AddCommand(renderscriptRenderScriptContextTypeCmd)
+	renderscriptRenderScriptPriorityCmd.AddCommand(renderscriptRenderScriptPriorityToStringCmd)
 	renderscriptRenderScriptPriorityCmd.AddCommand(renderscriptRenderScriptPriorityValuesCmd)
 	renderscriptRenderScriptPriorityValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptRenderScriptPriorityCmd.AddCommand(renderscriptRenderScriptPriorityValueOfCmd)
 	renderscriptCmd.AddCommand(renderscriptRenderScriptPriorityCmd)
 	renderscriptRenderScriptRSErrorHandlerCmd.AddCommand(renderscriptRenderScriptRSErrorHandlerRunCmd)
+	renderscriptRenderScriptRSErrorHandlerCmd.AddCommand(renderscriptRenderScriptRSErrorHandlerToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptRenderScriptRSErrorHandlerCmd)
 	renderscriptRenderScriptRSMessageHandlerCmd.AddCommand(renderscriptRenderScriptRSMessageHandlerRunCmd)
+	renderscriptRenderScriptRSMessageHandlerCmd.AddCommand(renderscriptRenderScriptRSMessageHandlerToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptRenderScriptRSMessageHandlerCmd)
+	renderscriptRSDriverExceptionNewRSDriverExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	renderscriptRSDriverExceptionCmd.AddCommand(renderscriptRSDriverExceptionNewRSDriverExceptionCmd)
+	renderscriptRSDriverExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptRSDriverExceptionCmd.AddCommand(renderscriptRSDriverExceptionToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptRSDriverExceptionCmd)
+	renderscriptRSInvalidStateExceptionNewRSInvalidStateExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	renderscriptRSInvalidStateExceptionCmd.AddCommand(renderscriptRSInvalidStateExceptionNewRSInvalidStateExceptionCmd)
+	renderscriptRSInvalidStateExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptRSInvalidStateExceptionCmd.AddCommand(renderscriptRSInvalidStateExceptionToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptRSInvalidStateExceptionCmd)
+	renderscriptDouble4Cmd.AddCommand(renderscriptDouble4NewDouble4Cmd)
+	renderscriptDouble4ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptDouble4Cmd.AddCommand(renderscriptDouble4ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptDouble4Cmd)
+	renderscriptScriptCCmd.AddCommand(renderscriptScriptCToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptCCmd)
 	renderscriptScriptIntrinsicBlurForEach1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBlurCmd.AddCommand(renderscriptScriptIntrinsicBlurForEach1Cmd)
 	renderscriptScriptIntrinsicBlurForEach2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -16148,6 +18023,7 @@ func init() {
 	renderscriptScriptIntrinsicBlurCmd.AddCommand(renderscriptScriptIntrinsicBlurSetInputCmd)
 	renderscriptScriptIntrinsicBlurSetRadiusCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	renderscriptScriptIntrinsicBlurCmd.AddCommand(renderscriptScriptIntrinsicBlurSetRadiusCmd)
+	renderscriptScriptIntrinsicBlurCmd.AddCommand(renderscriptScriptIntrinsicBlurToStringCmd)
 	renderscriptScriptIntrinsicBlurCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBlurCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicBlurCmd.AddCommand(renderscriptScriptIntrinsicBlurCreateCmd)
@@ -16173,6 +18049,7 @@ func init() {
 	renderscriptScriptIntrinsicLUTSetRedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptScriptIntrinsicLUTSetRedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	renderscriptScriptIntrinsicLUTCmd.AddCommand(renderscriptScriptIntrinsicLUTSetRedCmd)
+	renderscriptScriptIntrinsicLUTCmd.AddCommand(renderscriptScriptIntrinsicLUTToStringCmd)
 	renderscriptScriptIntrinsicLUTCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicLUTCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicLUTCmd.AddCommand(renderscriptScriptIntrinsicLUTCreateCmd)
@@ -16217,6 +18094,8 @@ func init() {
 	renderscriptMatrix2fCmd.AddCommand(renderscriptMatrix2fSetCmd)
 	renderscriptMatrix2fTransposeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	renderscriptMatrix2fCmd.AddCommand(renderscriptMatrix2fTransposeCmd)
+	renderscriptMatrix2fToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptMatrix2fCmd.AddCommand(renderscriptMatrix2fToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptMatrix2fCmd)
 	renderscriptScriptIntrinsicYuvToRGBForEachCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicYuvToRGBCmd.AddCommand(renderscriptScriptIntrinsicYuvToRGBForEachCmd)
@@ -16224,6 +18103,7 @@ func init() {
 	renderscriptScriptIntrinsicYuvToRGBCmd.AddCommand(renderscriptScriptIntrinsicYuvToRGBGetKernelIDCmd)
 	renderscriptScriptIntrinsicYuvToRGBSetInputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicYuvToRGBCmd.AddCommand(renderscriptScriptIntrinsicYuvToRGBSetInputCmd)
+	renderscriptScriptIntrinsicYuvToRGBCmd.AddCommand(renderscriptScriptIntrinsicYuvToRGBToStringCmd)
 	renderscriptScriptIntrinsicYuvToRGBCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicYuvToRGBCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicYuvToRGBCmd.AddCommand(renderscriptScriptIntrinsicYuvToRGBCreateCmd)
@@ -16244,6 +18124,7 @@ func init() {
 	renderscriptElementIsCompatibleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptElementCmd.AddCommand(renderscriptElementIsCompatibleCmd)
 	renderscriptElementCmd.AddCommand(renderscriptElementIsComplexCmd)
+	renderscriptElementCmd.AddCommand(renderscriptElementToStringCmd)
 	renderscriptElementALLOCATIONCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptElementCmd.AddCommand(renderscriptElementALLOCATIONCmd)
 	renderscriptElementA_8Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -16395,15 +18276,22 @@ func init() {
 	renderscriptElementBuilderAdd3_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	renderscriptElementBuilderCmd.AddCommand(renderscriptElementBuilderAdd3_1Cmd)
 	renderscriptElementBuilderCmd.AddCommand(renderscriptElementBuilderCreateCmd)
+	renderscriptElementBuilderCmd.AddCommand(renderscriptElementBuilderToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptElementBuilderCmd)
+	renderscriptElementDataKindCmd.AddCommand(renderscriptElementDataKindToStringCmd)
 	renderscriptElementDataKindCmd.AddCommand(renderscriptElementDataKindValuesCmd)
 	renderscriptElementDataKindValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptElementDataKindCmd.AddCommand(renderscriptElementDataKindValueOfCmd)
 	renderscriptCmd.AddCommand(renderscriptElementDataKindCmd)
+	renderscriptElementDataTypeCmd.AddCommand(renderscriptElementDataTypeToStringCmd)
 	renderscriptElementDataTypeCmd.AddCommand(renderscriptElementDataTypeValuesCmd)
 	renderscriptElementDataTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptElementDataTypeCmd.AddCommand(renderscriptElementDataTypeValueOfCmd)
 	renderscriptCmd.AddCommand(renderscriptElementDataTypeCmd)
+	renderscriptLong2Cmd.AddCommand(renderscriptLong2NewLong2Cmd)
+	renderscriptLong2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptLong2Cmd.AddCommand(renderscriptLong2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptLong2Cmd)
 	renderscriptScriptIntrinsicBLASBNNMCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBLASBNNMCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	renderscriptScriptIntrinsicBLASBNNMCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17168,6 +19056,7 @@ func init() {
 	renderscriptScriptIntrinsicBLASZTRSVCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	renderscriptScriptIntrinsicBLASZTRSVCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	renderscriptScriptIntrinsicBLASCmd.AddCommand(renderscriptScriptIntrinsicBLASZTRSVCmd)
+	renderscriptScriptIntrinsicBLASCmd.AddCommand(renderscriptScriptIntrinsicBLASToStringCmd)
 	renderscriptScriptIntrinsicBLASCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBLASCmd.AddCommand(renderscriptScriptIntrinsicBLASCreateCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptIntrinsicBLASCmd)
@@ -17215,12 +19104,22 @@ func init() {
 	renderscriptScriptSetVar2_7Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptScriptSetVar2_7Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptCmd.AddCommand(renderscriptScriptSetVar2_7Cmd)
+	renderscriptScriptCmd.AddCommand(renderscriptScriptToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptCmd)
+	renderscriptScriptBuilderCmd.AddCommand(renderscriptScriptBuilderToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptBuilderCmd)
 	renderscriptScriptFieldBaseCmd.AddCommand(renderscriptScriptFieldBaseGetAllocationCmd)
 	renderscriptScriptFieldBaseCmd.AddCommand(renderscriptScriptFieldBaseGetElementCmd)
 	renderscriptScriptFieldBaseCmd.AddCommand(renderscriptScriptFieldBaseGetTypeCmd)
 	renderscriptScriptFieldBaseCmd.AddCommand(renderscriptScriptFieldBaseUpdateAllocationCmd)
+	renderscriptScriptFieldBaseCmd.AddCommand(renderscriptScriptFieldBaseToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptFieldBaseCmd)
+	renderscriptScriptFieldIDCmd.AddCommand(renderscriptScriptFieldIDToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptFieldIDCmd)
+	renderscriptScriptInvokeIDCmd.AddCommand(renderscriptScriptInvokeIDToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptInvokeIDCmd)
+	renderscriptScriptKernelIDCmd.AddCommand(renderscriptScriptKernelIDToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptKernelIDCmd)
 	renderscriptScriptLaunchOptionsCmd.AddCommand(renderscriptScriptLaunchOptionsGetXEndCmd)
 	renderscriptScriptLaunchOptionsCmd.AddCommand(renderscriptScriptLaunchOptionsGetXStartCmd)
 	renderscriptScriptLaunchOptionsCmd.AddCommand(renderscriptScriptLaunchOptionsGetYEndCmd)
@@ -17236,6 +19135,7 @@ func init() {
 	renderscriptScriptLaunchOptionsSetZCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	renderscriptScriptLaunchOptionsSetZCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	renderscriptScriptLaunchOptionsCmd.AddCommand(renderscriptScriptLaunchOptionsSetZCmd)
+	renderscriptScriptLaunchOptionsCmd.AddCommand(renderscriptScriptLaunchOptionsToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptLaunchOptionsCmd)
 	renderscriptScriptGroupCmd.AddCommand(renderscriptScriptGroupDestroyCmd)
 	renderscriptScriptGroupCmd.AddCommand(renderscriptScriptGroupExecute0Cmd)
@@ -17247,7 +19147,10 @@ func init() {
 	renderscriptScriptGroupSetOutputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptGroupSetOutputCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptGroupCmd.AddCommand(renderscriptScriptGroupSetOutputCmd)
+	renderscriptScriptGroupCmd.AddCommand(renderscriptScriptGroupToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptGroupCmd)
+	renderscriptScriptGroupBindingCmd.AddCommand(renderscriptScriptGroupBindingToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptGroupBindingCmd)
 	renderscriptScriptGroupBuilderAddConnection3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptGroupBuilderAddConnection3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptGroupBuilderAddConnection3Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17259,6 +19162,7 @@ func init() {
 	renderscriptScriptGroupBuilderAddKernelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptGroupBuilderCmd.AddCommand(renderscriptScriptGroupBuilderAddKernelCmd)
 	renderscriptScriptGroupBuilderCmd.AddCommand(renderscriptScriptGroupBuilderCreateCmd)
+	renderscriptScriptGroupBuilderCmd.AddCommand(renderscriptScriptGroupBuilderToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptGroupBuilderCmd)
 	renderscriptScriptGroupBuilder2Cmd.AddCommand(renderscriptScriptGroupBuilder2AddInputCmd)
 	renderscriptScriptGroupBuilder2AddInvokeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17271,12 +19175,22 @@ func init() {
 	renderscriptScriptGroupBuilder2CreateCmd.Flags().String("arg0", "", "arg0 (string)")
 	renderscriptScriptGroupBuilder2CreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptGroupBuilder2Cmd.AddCommand(renderscriptScriptGroupBuilder2CreateCmd)
+	renderscriptScriptGroupBuilder2Cmd.AddCommand(renderscriptScriptGroupBuilder2ToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptGroupBuilder2Cmd)
 	renderscriptScriptGroupClosureCmd.AddCommand(renderscriptScriptGroupClosureDestroyCmd)
 	renderscriptScriptGroupClosureGetGlobalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptGroupClosureCmd.AddCommand(renderscriptScriptGroupClosureGetGlobalCmd)
 	renderscriptScriptGroupClosureCmd.AddCommand(renderscriptScriptGroupClosureGetReturnCmd)
+	renderscriptScriptGroupClosureCmd.AddCommand(renderscriptScriptGroupClosureToStringCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptGroupClosureCmd)
+	renderscriptScriptGroupFutureCmd.AddCommand(renderscriptScriptGroupFutureToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptGroupFutureCmd)
+	renderscriptScriptGroupInputCmd.AddCommand(renderscriptScriptGroupInputToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptGroupInputCmd)
+	renderscriptFloat2Cmd.AddCommand(renderscriptFloat2NewFloat2Cmd)
+	renderscriptFloat2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptFloat2Cmd.AddCommand(renderscriptFloat2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptFloat2Cmd)
 	renderscriptScriptIntrinsicBlendForEachAdd2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBlendForEachAdd2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendForEachAdd2Cmd)
@@ -17397,9 +19311,16 @@ func init() {
 	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendGetKernelIDSrcOverCmd)
 	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendGetKernelIDSubtractCmd)
 	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendGetKernelIDXorCmd)
+	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendToStringCmd)
 	renderscriptScriptIntrinsicBlendCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	renderscriptScriptIntrinsicBlendCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	renderscriptScriptIntrinsicBlendCmd.AddCommand(renderscriptScriptIntrinsicBlendCreateCmd)
 	renderscriptCmd.AddCommand(renderscriptScriptIntrinsicBlendCmd)
+	renderscriptScriptIntrinsicCmd.AddCommand(renderscriptScriptIntrinsicToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptScriptIntrinsicCmd)
+	renderscriptInt2Cmd.AddCommand(renderscriptInt2NewInt2Cmd)
+	renderscriptInt2ToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	renderscriptInt2Cmd.AddCommand(renderscriptInt2ToStringCmd)
+	renderscriptCmd.AddCommand(renderscriptInt2Cmd)
 	rootCmd.AddCommand(renderscriptCmd)
 }

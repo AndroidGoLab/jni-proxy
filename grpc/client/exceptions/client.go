@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// AdServicesExceptionClient wraps the gRPC AdServicesExceptionService client.
+type AdServicesExceptionClient struct {
+	svc pb.AdServicesExceptionServiceClient
+}
+
+// NewAdServicesExceptionClient creates a new AdServicesException client.
+func NewAdServicesExceptionClient(cc grpc.ClientConnInterface) *AdServicesExceptionClient {
+	return &AdServicesExceptionClient{
+		svc: pb.NewAdServicesExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdServicesExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppSearchExceptionClient wraps the gRPC AppSearchExceptionService client.
 type AppSearchExceptionClient struct {
 	svc pb.AppSearchExceptionServiceClient
@@ -32,6 +55,17 @@ func (c *AppSearchExceptionClient) GetResultCode(ctx context.Context, handle int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSearchExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IkeProtocolExceptionClient wraps the gRPC IkeProtocolExceptionService client.
 type IkeProtocolExceptionClient struct {
 	svc pb.IkeProtocolExceptionServiceClient
@@ -49,6 +83,15 @@ func (c *IkeProtocolExceptionClient) GetErrorType(ctx context.Context) (int32, e
 	resp, err := c.svc.GetErrorType(ctx, &pb.GetErrorTypeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeProtocolExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeProtocolExceptionToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -87,6 +130,17 @@ func (c *InvalidSelectorsExceptionClient) GetIpSecSpi(ctx context.Context, handl
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InvalidSelectorsExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InvalidSelectorsExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InvalidKeExceptionClient wraps the gRPC InvalidKeExceptionService client.
 type InvalidKeExceptionClient struct {
 	svc pb.InvalidKeExceptionServiceClient
@@ -106,6 +160,17 @@ func (c *InvalidKeExceptionClient) GetDhGroup(ctx context.Context, handle int64)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InvalidKeExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InvalidKeExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -133,6 +198,38 @@ func (c *IkeNetworkLostExceptionClient) GetNetwork(ctx context.Context, handle i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *IkeNetworkLostExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeNetworkLostExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IkeExceptionClient wraps the gRPC IkeExceptionService client.
+type IkeExceptionClient struct {
+	svc pb.IkeExceptionServiceClient
+}
+
+// NewIkeExceptionClient creates a new IkeException client.
+func NewIkeExceptionClient(cc grpc.ClientConnInterface) *IkeExceptionClient {
+	return &IkeExceptionClient{
+		svc: pb.NewIkeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeProtocolExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InvalidMajorVersionExceptionClient wraps the gRPC InvalidMajorVersionExceptionService client.
 type InvalidMajorVersionExceptionClient struct {
 	svc pb.InvalidMajorVersionExceptionServiceClient
@@ -154,6 +251,40 @@ func (c *InvalidMajorVersionExceptionClient) GetMajorVersion(ctx context.Context
 		return 0, err
 	}
 	return int8(resp.GetResult()), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InvalidMajorVersionExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InvalidMajorVersionExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IkeInternalExceptionClient wraps the gRPC IkeInternalExceptionService client.
+type IkeInternalExceptionClient struct {
+	svc pb.IkeInternalExceptionServiceClient
+}
+
+// NewIkeInternalExceptionClient creates a new IkeInternalException client.
+func NewIkeInternalExceptionClient(cc grpc.ClientConnInterface) *IkeInternalExceptionClient {
+	return &IkeInternalExceptionClient{
+		svc: pb.NewIkeInternalExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeInternalExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeInternalExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IkeIOExceptionClient wraps the gRPC IkeIOExceptionService client.
@@ -186,6 +317,61 @@ func (c *IkeIOExceptionClient) GetCause0_1(ctx context.Context, handle int64) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeIOExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeIOExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IkeNonProtocolExceptionClient wraps the gRPC IkeNonProtocolExceptionService client.
+type IkeNonProtocolExceptionClient struct {
+	svc pb.IkeNonProtocolExceptionServiceClient
+}
+
+// NewIkeNonProtocolExceptionClient creates a new IkeNonProtocolException client.
+func NewIkeNonProtocolExceptionClient(cc grpc.ClientConnInterface) *IkeNonProtocolExceptionClient {
+	return &IkeNonProtocolExceptionClient{
+		svc: pb.NewIkeNonProtocolExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeNonProtocolExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeProtocolExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IkeTimeoutExceptionClient wraps the gRPC IkeTimeoutExceptionService client.
+type IkeTimeoutExceptionClient struct {
+	svc pb.IkeTimeoutExceptionServiceClient
+}
+
+// NewIkeTimeoutExceptionClient creates a new IkeTimeoutException client.
+func NewIkeTimeoutExceptionClient(cc grpc.ClientConnInterface) *IkeTimeoutExceptionClient {
+	return &IkeTimeoutExceptionClient{
+		svc: pb.NewIkeTimeoutExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeTimeoutExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IkeTimeoutExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

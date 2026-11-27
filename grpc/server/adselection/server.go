@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/adselection"
@@ -122,6 +121,20 @@ func (s *AddAdSelectionOverrideRequestServer) GetTrustedScoringSignals(ctx conte
 	return &pb.GetTrustedScoringSignalsResponse{Result: handle}, nil
 }
 
+func (s *AddAdSelectionOverrideRequestServer) ToString(ctx context.Context, req *pb.AddAdSelectionOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AddAdSelectionOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DecisionLogicServer implements pb.DecisionLogicServiceServer.
 type DecisionLogicServer struct {
 	pb.UnimplementedDecisionLogicServiceServer
@@ -200,7 +213,7 @@ func (s *DecisionLogicServer) HashCode(ctx context.Context, req *pb.DecisionLogi
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DecisionLogicServer) ToString(ctx context.Context, req *pb.DecisionLogicToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -304,6 +317,20 @@ func (s *PerBuyerDecisionLogicServer) WriteToParcel(ctx context.Context, req *pb
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *PerBuyerDecisionLogicServer) ToString(ctx context.Context, req *pb.PerBuyerDecisionLogicToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PerBuyerDecisionLogic{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RemoveAdSelectionOverrideRequestServer implements pb.RemoveAdSelectionOverrideRequestServiceServer.
 type RemoveAdSelectionOverrideRequestServer struct {
 	pb.UnimplementedRemoveAdSelectionOverrideRequestServiceServer
@@ -347,6 +374,20 @@ func (s *RemoveAdSelectionOverrideRequestServer) GetAdSelectionConfig(ctx contex
 		}
 	}
 	return &pb.GetAdSelectionConfigResponse{Result: handle}, nil
+}
+
+func (s *RemoveAdSelectionOverrideRequestServer) ToString(ctx context.Context, req *pb.RemoveAdSelectionOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoveAdSelectionOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ReportImpressionRequestServer implements pb.ReportImpressionRequestServiceServer.
@@ -406,6 +447,20 @@ func (s *ReportImpressionRequestServer) GetAdSelectionId(ctx context.Context, re
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAdSelectionIdResponse{Result: result}, nil
+}
+
+func (s *ReportImpressionRequestServer) ToString(ctx context.Context, req *pb.ReportImpressionRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ReportImpressionRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AddAdSelectionFromOutcomesOverrideRequestServer implements pb.AddAdSelectionFromOutcomesOverrideRequestServiceServer.
@@ -490,6 +545,20 @@ func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionTru
 	return &pb.GetOutcomeSelectionTrustedSignalsResponse{Result: handle}, nil
 }
 
+func (s *AddAdSelectionFromOutcomesOverrideRequestServer) ToString(ctx context.Context, req *pb.AddAdSelectionFromOutcomesOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AddAdSelectionFromOutcomesOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RemoveAdSelectionFromOutcomesOverrideRequestServer implements pb.RemoveAdSelectionFromOutcomesOverrideRequestServiceServer.
 type RemoveAdSelectionFromOutcomesOverrideRequestServer struct {
 	pb.UnimplementedRemoveAdSelectionFromOutcomesOverrideRequestServiceServer
@@ -533,6 +602,20 @@ func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromO
 		}
 	}
 	return &pb.GetAdSelectionFromOutcomesConfigResponse{Result: handle}, nil
+}
+
+func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) ToString(ctx context.Context, req *pb.RemoveAdSelectionFromOutcomesOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoveAdSelectionFromOutcomesOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AdWithBidServer implements pb.AdWithBidServiceServer.
@@ -647,4 +730,18 @@ func (s *AdWithBidServer) WriteToParcel(ctx context.Context, req *pb.AdWithBidWr
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *AdWithBidServer) ToString(ctx context.Context, req *pb.AdWithBidToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AdWithBid{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

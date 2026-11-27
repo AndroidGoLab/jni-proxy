@@ -15,6 +15,13 @@ message GetBooleanFlagValueResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message LoadRequest {
   string arg0 = 1;
 }
@@ -48,8 +55,13 @@ message GetMessageResponse {
   string result = 1;
 }
 
+message AconfigStorageReadExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 service AconfigPackageService {
   rpc GetBooleanFlagValue (GetBooleanFlagValueRequest) returns (GetBooleanFlagValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Load (LoadRequest) returns (LoadResponse);
 }
 
@@ -57,4 +69,5 @@ service AconfigStorageReadExceptionService {
   rpc NewAconfigStorageReadException (NewAconfigStorageReadExceptionRequest) returns (NewAconfigStorageReadExceptionResponse);
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
+  rpc ToString (AconfigStorageReadExceptionToStringRequest) returns (ToStringResponse);
 }

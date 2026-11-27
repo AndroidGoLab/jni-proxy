@@ -381,6 +381,22 @@ var alarmManagerSetWindow6_1Cmd = &cobra.Command{
 	},
 }
 
+var alarmManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var alarmManagerAlarmClockInfoCmd = &cobra.Command{
 	Use:   "manager-alarm-clock-info",
 	Short: "ManagerAlarmClockInfoService operations",
@@ -456,6 +472,22 @@ var alarmManagerAlarmClockInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var alarmManagerAlarmClockInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAlarmClockInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var alarmManagerOnAlarmListenerCmd = &cobra.Command{
 	Use:   "manager-on-alarm-listener",
 	Short: "ManagerOnAlarmListenerService operations",
@@ -470,6 +502,22 @@ var alarmManagerOnAlarmListenerOnAlarmCmd = &cobra.Command{
 		client := pb.NewManagerOnAlarmListenerServiceClient(grpcConn)
 		req := &pb.OnAlarmRequest{}
 		resp, err := client.OnAlarm(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var alarmManagerOnAlarmListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnAlarmListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -530,6 +578,7 @@ func init() {
 	alarmManagerSetWindow6_1Cmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	alarmManagerSetWindow6_1Cmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	alarmManagerCmd.AddCommand(alarmManagerSetWindow6_1Cmd)
+	alarmManagerCmd.AddCommand(alarmManagerToStringCmd)
 	alarmCmd.AddCommand(alarmManagerCmd)
 	alarmManagerAlarmClockInfoCmd.AddCommand(alarmManagerAlarmClockInfoDescribeContentsCmd)
 	alarmManagerAlarmClockInfoCmd.AddCommand(alarmManagerAlarmClockInfoGetShowIntentCmd)
@@ -537,8 +586,10 @@ func init() {
 	alarmManagerAlarmClockInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	alarmManagerAlarmClockInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	alarmManagerAlarmClockInfoCmd.AddCommand(alarmManagerAlarmClockInfoWriteToParcelCmd)
+	alarmManagerAlarmClockInfoCmd.AddCommand(alarmManagerAlarmClockInfoToStringCmd)
 	alarmCmd.AddCommand(alarmManagerAlarmClockInfoCmd)
 	alarmManagerOnAlarmListenerCmd.AddCommand(alarmManagerOnAlarmListenerOnAlarmCmd)
+	alarmManagerOnAlarmListenerCmd.AddCommand(alarmManagerOnAlarmListenerToStringCmd)
 	alarmCmd.AddCommand(alarmManagerOnAlarmListenerCmd)
 	rootCmd.AddCommand(alarmCmd)
 }

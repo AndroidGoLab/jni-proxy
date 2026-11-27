@@ -211,6 +211,22 @@ var downloadManagerRemoveCmd = &cobra.Command{
 	},
 }
 
+var downloadManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var downloadManagerGetMaxBytesOverMobileCmd = &cobra.Command{
 	Use:   "get-max-bytes-over-mobile",
 	Short: "GetMaxBytesOverMobile RPC",
@@ -285,6 +301,22 @@ var downloadManagerQuerySvcSetFilterByStatusCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetFilterByStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var downloadManagerQuerySvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerQueryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -610,6 +642,22 @@ var downloadManagerRequestSetVisibleInDownloadsUiCmd = &cobra.Command{
 	},
 }
 
+var downloadManagerRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	downloadManagerAddCompletedDownload7Cmd.Flags().String("arg0", "", "arg0 (string)")
 	downloadManagerAddCompletedDownload7Cmd.Flags().String("arg1", "", "arg1 (string)")
@@ -641,6 +689,7 @@ func init() {
 	downloadManagerCmd.AddCommand(downloadManagerQueryCmd)
 	downloadManagerRemoveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	downloadManagerCmd.AddCommand(downloadManagerRemoveCmd)
+	downloadManagerCmd.AddCommand(downloadManagerToStringCmd)
 	downloadManagerGetMaxBytesOverMobileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	downloadManagerCmd.AddCommand(downloadManagerGetMaxBytesOverMobileCmd)
 	downloadManagerGetRecommendedMaxBytesOverMobileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -650,6 +699,7 @@ func init() {
 	downloadManagerQuerySvcCmd.AddCommand(downloadManagerQuerySvcSetFilterByIdCmd)
 	downloadManagerQuerySvcSetFilterByStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	downloadManagerQuerySvcCmd.AddCommand(downloadManagerQuerySvcSetFilterByStatusCmd)
+	downloadManagerQuerySvcCmd.AddCommand(downloadManagerQuerySvcToStringCmd)
 	downloadCmd.AddCommand(downloadManagerQuerySvcCmd)
 	downloadManagerRequestAddRequestHeaderCmd.Flags().String("arg0", "", "arg0 (string)")
 	downloadManagerRequestAddRequestHeaderCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -686,6 +736,7 @@ func init() {
 	downloadManagerRequestCmd.AddCommand(downloadManagerRequestSetTitleCmd)
 	downloadManagerRequestSetVisibleInDownloadsUiCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	downloadManagerRequestCmd.AddCommand(downloadManagerRequestSetVisibleInDownloadsUiCmd)
+	downloadManagerRequestCmd.AddCommand(downloadManagerRequestToStringCmd)
 	downloadCmd.AddCommand(downloadManagerRequestCmd)
 	rootCmd.AddCommand(downloadCmd)
 }

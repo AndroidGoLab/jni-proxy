@@ -369,6 +369,14 @@ message UnregisterAudioRecordingCallbackRequest {
 message UnregisterAudioRecordingCallbackResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetMinBufferSizeRequest {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -435,6 +443,12 @@ message SetPrivacySensitiveResponse {
   int64 result = 1;
 }
 
+message AudioRecordBuilderToStringRequest {
+}
+
+message AudioRecordMetricsConstantsToStringRequest {
+}
+
 message OnMarkerReachedRequest {
   int64 arg0 = 1;
 }
@@ -449,11 +463,17 @@ message OnPeriodicNotificationRequest {
 message OnPeriodicNotificationResponse {
 }
 
+message AudioRecordOnRecordPositionUpdateListenerToStringRequest {
+}
+
 message OnRoutingChangedRequest {
   int64 arg0 = 1;
 }
 
 message OnRoutingChangedResponse {
+}
+
+message AudioRecordOnRoutingChangedListenerToStringRequest {
 }
 
 service AudioRecordService {
@@ -499,6 +519,7 @@ service AudioRecordService {
   rpc StartRecording1_1 (StartRecording1_1Request) returns (StartRecording1_1Response);
   rpc Stop (StopRequest) returns (StopResponse);
   rpc UnregisterAudioRecordingCallback (UnregisterAudioRecordingCallbackRequest) returns (UnregisterAudioRecordingCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMinBufferSize (GetMinBufferSizeRequest) returns (GetMinBufferSizeResponse);
 }
 
@@ -510,13 +531,20 @@ service AudioRecordBuilderService {
   rpc SetBufferSizeInBytes (SetBufferSizeInBytesRequest) returns (SetBufferSizeInBytesResponse);
   rpc SetContext (SetContextRequest) returns (SetContextResponse);
   rpc SetPrivacySensitive (SetPrivacySensitiveRequest) returns (SetPrivacySensitiveResponse);
+  rpc ToString (AudioRecordBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service AudioRecordMetricsConstantsService {
+  rpc ToString (AudioRecordMetricsConstantsToStringRequest) returns (ToStringResponse);
 }
 
 service AudioRecordOnRecordPositionUpdateListenerService {
   rpc OnMarkerReached (OnMarkerReachedRequest) returns (OnMarkerReachedResponse);
   rpc OnPeriodicNotification (OnPeriodicNotificationRequest) returns (OnPeriodicNotificationResponse);
+  rpc ToString (AudioRecordOnRecordPositionUpdateListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AudioRecordOnRoutingChangedListenerService {
   rpc OnRoutingChanged (OnRoutingChangedRequest) returns (OnRoutingChangedResponse);
+  rpc ToString (AudioRecordOnRoutingChangedListenerToStringRequest) returns (ToStringResponse);
 }

@@ -6,6 +6,13 @@ package appsetid;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/appsetid";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -56,7 +63,12 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
+message AppSetIdToStringRequest {
+  int64 handle = 1;
+}
+
 service AppSetIdManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -66,4 +78,5 @@ service AppSetIdService {
   rpc GetId (GetIdRequest) returns (GetIdResponse);
   rpc GetScope (GetScopeRequest) returns (GetScopeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (AppSetIdToStringRequest) returns (ToStringResponse);
 }

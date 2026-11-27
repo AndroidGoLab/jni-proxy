@@ -775,6 +775,17 @@ func (c *MediaPlayerClient) Stop(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create2 calls the Create2 RPC.
 func (c *MediaPlayerClient) Create2(ctx context.Context, handle int64, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.Create2(ctx, &pb.Create2Request{
@@ -867,6 +878,57 @@ func (c *MediaPlayerDrmInfoClient) GetSupportedSchemes(ctx context.Context) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerDrmInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerDrmInfoToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaPlayerMetricsConstantsClient wraps the gRPC MediaPlayerMetricsConstantsService client.
+type MediaPlayerMetricsConstantsClient struct {
+	svc pb.MediaPlayerMetricsConstantsServiceClient
+}
+
+// NewMediaPlayerMetricsConstantsClient creates a new MediaPlayerMetricsConstants client.
+func NewMediaPlayerMetricsConstantsClient(cc grpc.ClientConnInterface) *MediaPlayerMetricsConstantsClient {
+	return &MediaPlayerMetricsConstantsClient{
+		svc: pb.NewMediaPlayerMetricsConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerMetricsConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerMetricsConstantsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaPlayerNoDrmSchemeExceptionClient wraps the gRPC MediaPlayerNoDrmSchemeExceptionService client.
+type MediaPlayerNoDrmSchemeExceptionClient struct {
+	svc pb.MediaPlayerNoDrmSchemeExceptionServiceClient
+}
+
+// NewMediaPlayerNoDrmSchemeExceptionClient creates a new MediaPlayerNoDrmSchemeException client.
+func NewMediaPlayerNoDrmSchemeExceptionClient(cc grpc.ClientConnInterface) *MediaPlayerNoDrmSchemeExceptionClient {
+	return &MediaPlayerNoDrmSchemeExceptionClient{
+		svc: pb.NewMediaPlayerNoDrmSchemeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerNoDrmSchemeExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerNoDrmSchemeExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnBufferingUpdateListenerClient wraps the gRPC MediaPlayerOnBufferingUpdateListenerService client.
 type MediaPlayerOnBufferingUpdateListenerClient struct {
 	svc pb.MediaPlayerOnBufferingUpdateListenerServiceClient
@@ -886,6 +948,15 @@ func (c *MediaPlayerOnBufferingUpdateListenerClient) OnBufferingUpdate(ctx conte
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnBufferingUpdateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnBufferingUpdateListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnCompletionListenerClient wraps the gRPC MediaPlayerOnCompletionListenerService client.
@@ -908,6 +979,15 @@ func (c *MediaPlayerOnCompletionListenerClient) OnCompletion(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnCompletionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnCompletionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnDrmConfigHelperClient wraps the gRPC MediaPlayerOnDrmConfigHelperService client.
 type MediaPlayerOnDrmConfigHelperClient struct {
 	svc pb.MediaPlayerOnDrmConfigHelperServiceClient
@@ -926,6 +1006,15 @@ func (c *MediaPlayerOnDrmConfigHelperClient) OnDrmConfig(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnDrmConfigHelperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnDrmConfigHelperToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnDrmInfoListenerClient wraps the gRPC MediaPlayerOnDrmInfoListenerService client.
@@ -949,6 +1038,15 @@ func (c *MediaPlayerOnDrmInfoListenerClient) OnDrmInfo(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnDrmInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnDrmInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnDrmPreparedListenerClient wraps the gRPC MediaPlayerOnDrmPreparedListenerService client.
 type MediaPlayerOnDrmPreparedListenerClient struct {
 	svc pb.MediaPlayerOnDrmPreparedListenerServiceClient
@@ -968,6 +1066,15 @@ func (c *MediaPlayerOnDrmPreparedListenerClient) OnDrmPrepared(ctx context.Conte
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnDrmPreparedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnDrmPreparedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnErrorListenerClient wraps the gRPC MediaPlayerOnErrorListenerService client.
@@ -991,6 +1098,15 @@ func (c *MediaPlayerOnErrorListenerClient) OnError(ctx context.Context, arg0 int
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnErrorListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnErrorListenerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1020,6 +1136,15 @@ func (c *MediaPlayerOnInfoListenerClient) OnInfo(ctx context.Context, arg0 int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnMediaTimeDiscontinuityListenerClient wraps the gRPC MediaPlayerOnMediaTimeDiscontinuityListenerService client.
 type MediaPlayerOnMediaTimeDiscontinuityListenerClient struct {
 	svc pb.MediaPlayerOnMediaTimeDiscontinuityListenerServiceClient
@@ -1039,6 +1164,15 @@ func (c *MediaPlayerOnMediaTimeDiscontinuityListenerClient) OnMediaTimeDiscontin
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnMediaTimeDiscontinuityListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnMediaTimeDiscontinuityListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnPreparedListenerClient wraps the gRPC MediaPlayerOnPreparedListenerService client.
@@ -1061,6 +1195,15 @@ func (c *MediaPlayerOnPreparedListenerClient) OnPrepared(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnPreparedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnPreparedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnSeekCompleteListenerClient wraps the gRPC MediaPlayerOnSeekCompleteListenerService client.
 type MediaPlayerOnSeekCompleteListenerClient struct {
 	svc pb.MediaPlayerOnSeekCompleteListenerServiceClient
@@ -1079,6 +1222,15 @@ func (c *MediaPlayerOnSeekCompleteListenerClient) OnSeekComplete(ctx context.Con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnSeekCompleteListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnSeekCompleteListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnSubtitleDataListenerClient wraps the gRPC MediaPlayerOnSubtitleDataListenerService client.
@@ -1102,6 +1254,15 @@ func (c *MediaPlayerOnSubtitleDataListenerClient) OnSubtitleData(ctx context.Con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnSubtitleDataListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnSubtitleDataListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnTimedMetaDataAvailableListenerClient wraps the gRPC MediaPlayerOnTimedMetaDataAvailableListenerService client.
 type MediaPlayerOnTimedMetaDataAvailableListenerClient struct {
 	svc pb.MediaPlayerOnTimedMetaDataAvailableListenerServiceClient
@@ -1121,6 +1282,15 @@ func (c *MediaPlayerOnTimedMetaDataAvailableListenerClient) OnTimedMetaDataAvail
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnTimedMetaDataAvailableListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnTimedMetaDataAvailableListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerOnTimedTextListenerClient wraps the gRPC MediaPlayerOnTimedTextListenerService client.
@@ -1144,6 +1314,15 @@ func (c *MediaPlayerOnTimedTextListenerClient) OnTimedText(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnTimedTextListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnTimedTextListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaPlayerOnVideoSizeChangedListenerClient wraps the gRPC MediaPlayerOnVideoSizeChangedListenerService client.
 type MediaPlayerOnVideoSizeChangedListenerClient struct {
 	svc pb.MediaPlayerOnVideoSizeChangedListenerServiceClient
@@ -1164,6 +1343,57 @@ func (c *MediaPlayerOnVideoSizeChangedListenerClient) OnVideoSizeChanged(ctx con
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerOnVideoSizeChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerOnVideoSizeChangedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaPlayerProvisioningNetworkErrorExceptionClient wraps the gRPC MediaPlayerProvisioningNetworkErrorExceptionService client.
+type MediaPlayerProvisioningNetworkErrorExceptionClient struct {
+	svc pb.MediaPlayerProvisioningNetworkErrorExceptionServiceClient
+}
+
+// NewMediaPlayerProvisioningNetworkErrorExceptionClient creates a new MediaPlayerProvisioningNetworkErrorException client.
+func NewMediaPlayerProvisioningNetworkErrorExceptionClient(cc grpc.ClientConnInterface) *MediaPlayerProvisioningNetworkErrorExceptionClient {
+	return &MediaPlayerProvisioningNetworkErrorExceptionClient{
+		svc: pb.NewMediaPlayerProvisioningNetworkErrorExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerProvisioningNetworkErrorExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerProvisioningNetworkErrorExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaPlayerProvisioningServerErrorExceptionClient wraps the gRPC MediaPlayerProvisioningServerErrorExceptionService client.
+type MediaPlayerProvisioningServerErrorExceptionClient struct {
+	svc pb.MediaPlayerProvisioningServerErrorExceptionServiceClient
+}
+
+// NewMediaPlayerProvisioningServerErrorExceptionClient creates a new MediaPlayerProvisioningServerErrorException client.
+func NewMediaPlayerProvisioningServerErrorExceptionClient(cc grpc.ClientConnInterface) *MediaPlayerProvisioningServerErrorExceptionClient {
+	return &MediaPlayerProvisioningServerErrorExceptionClient{
+		svc: pb.NewMediaPlayerProvisioningServerErrorExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaPlayerProvisioningServerErrorExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerProvisioningServerErrorExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaPlayerTrackInfoClient wraps the gRPC MediaPlayerTrackInfoService client.
@@ -1216,7 +1446,7 @@ func (c *MediaPlayerTrackInfoClient) GetTrackType(ctx context.Context) (int32, e
 
 // ToString calls the ToString RPC.
 func (c *MediaPlayerTrackInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.MediaPlayerTrackInfoToStringRequest{})
 	if err != nil {
 		return "", err
 	}

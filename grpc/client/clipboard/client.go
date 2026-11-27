@@ -104,6 +104,15 @@ func (c *ManagerClient) SetText(ctx context.Context, arg0 string) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnPrimaryClipChangedListenerClient wraps the gRPC ManagerOnPrimaryClipChangedListenerService client.
 type ManagerOnPrimaryClipChangedListenerClient struct {
 	svc pb.ManagerOnPrimaryClipChangedListenerServiceClient
@@ -120,6 +129,15 @@ func NewManagerOnPrimaryClipChangedListenerClient(cc grpc.ClientConnInterface) *
 func (c *ManagerOnPrimaryClipChangedListenerClient) OnPrimaryClipChanged(ctx context.Context) error {
 	_, err := c.svc.OnPrimaryClipChanged(ctx, &pb.OnPrimaryClipChangedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnPrimaryClipChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ClipDataClient wraps the gRPC ClipDataService client.
@@ -200,7 +218,7 @@ func (c *ClipDataClient) GetItemCount(ctx context.Context, handle int64) (int32,
 
 // ToString calls the ToString RPC.
 func (c *ClipDataClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ClipDataToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -387,7 +405,7 @@ func (c *ClipDataItemClient) GetUri(ctx context.Context) (int64, error) {
 
 // ToString calls the ToString RPC.
 func (c *ClipDataItemClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ClipDataItemToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/templates"
@@ -113,6 +112,20 @@ func (s *ThumbnailTemplateServer) IsActive(ctx context.Context, req *pb.IsActive
 	return &pb.IsActiveResponse{Result: result}, nil
 }
 
+func (s *ThumbnailTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ThumbnailTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StatelessTemplateServer implements pb.StatelessTemplateServiceServer.
 type StatelessTemplateServer struct {
 	pb.UnimplementedStatelessTemplateServiceServer
@@ -147,6 +160,20 @@ func (s *StatelessTemplateServer) GetTemplateType(ctx context.Context, req *pb.G
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
+}
+
+func (s *StatelessTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StatelessTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ToggleRangeTemplateServer implements pb.ToggleRangeTemplateServiceServer.
@@ -243,6 +270,20 @@ func (s *ToggleRangeTemplateServer) IsChecked(ctx context.Context, req *pb.IsChe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckedResponse{Result: result}, nil
+}
+
+func (s *ToggleRangeTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ToggleRangeTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RangeTemplateServer implements pb.RangeTemplateServiceServer.
@@ -360,6 +401,20 @@ func (s *RangeTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTe
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
 
+func (s *RangeTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RangeTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TemperatureControlTemplateServer implements pb.TemperatureControlTemplateServiceServer.
 type TemperatureControlTemplateServer struct {
 	pb.UnimplementedTemperatureControlTemplateServiceServer
@@ -461,6 +516,20 @@ func (s *TemperatureControlTemplateServer) GetTemplateType(ctx context.Context, 
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
 
+func (s *TemperatureControlTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TemperatureControlTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ToggleTemplateServer implements pb.ToggleTemplateServiceServer.
 type ToggleTemplateServer struct {
 	pb.UnimplementedToggleTemplateServiceServer
@@ -532,6 +601,20 @@ func (s *ToggleTemplateServer) IsChecked(ctx context.Context, req *pb.IsCheckedR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckedResponse{Result: result}, nil
+}
+
+func (s *ToggleTemplateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ToggleTemplate{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ControlButtonServer implements pb.ControlButtonServiceServer.
@@ -618,4 +701,18 @@ func (s *ControlButtonServer) WriteToParcel(ctx context.Context, req *pb.WriteTo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ControlButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ControlButton{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

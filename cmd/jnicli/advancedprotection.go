@@ -74,6 +74,22 @@ var advancedprotectionAdvancedProtectionManagerUnregisterAdvancedProtectionCallb
 	},
 }
 
+var advancedprotectionAdvancedProtectionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvancedProtectionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var advancedprotectionAdvancedProtectionManagerCallbackCmd = &cobra.Command{
 	Use:   "advanced-protection-manager-callback",
 	Short: "AdvancedProtectionManagerCallbackService operations",
@@ -98,6 +114,22 @@ var advancedprotectionAdvancedProtectionManagerCallbackOnAdvancedProtectionChang
 	},
 }
 
+var advancedprotectionAdvancedProtectionManagerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvancedProtectionManagerCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	advancedprotectionAdvancedProtectionManagerCmd.AddCommand(advancedprotectionAdvancedProtectionManagerIsAdvancedProtectionEnabledCmd)
 	advancedprotectionAdvancedProtectionManagerRegisterAdvancedProtectionCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -105,9 +137,11 @@ func init() {
 	advancedprotectionAdvancedProtectionManagerCmd.AddCommand(advancedprotectionAdvancedProtectionManagerRegisterAdvancedProtectionCallbackCmd)
 	advancedprotectionAdvancedProtectionManagerUnregisterAdvancedProtectionCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	advancedprotectionAdvancedProtectionManagerCmd.AddCommand(advancedprotectionAdvancedProtectionManagerUnregisterAdvancedProtectionCallbackCmd)
+	advancedprotectionAdvancedProtectionManagerCmd.AddCommand(advancedprotectionAdvancedProtectionManagerToStringCmd)
 	advancedprotectionCmd.AddCommand(advancedprotectionAdvancedProtectionManagerCmd)
 	advancedprotectionAdvancedProtectionManagerCallbackOnAdvancedProtectionChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	advancedprotectionAdvancedProtectionManagerCallbackCmd.AddCommand(advancedprotectionAdvancedProtectionManagerCallbackOnAdvancedProtectionChangedCmd)
+	advancedprotectionAdvancedProtectionManagerCallbackCmd.AddCommand(advancedprotectionAdvancedProtectionManagerCallbackToStringCmd)
 	advancedprotectionCmd.AddCommand(advancedprotectionAdvancedProtectionManagerCallbackCmd)
 	rootCmd.AddCommand(advancedprotectionCmd)
 }

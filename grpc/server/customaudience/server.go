@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/customaudience"
@@ -74,6 +73,20 @@ func (s *RemoveCustomAudienceOverrideRequestServer) GetName(ctx context.Context,
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNameResponse{Result: result}, nil
+}
+
+func (s *RemoveCustomAudienceOverrideRequestServer) ToString(ctx context.Context, req *pb.RemoveCustomAudienceOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoveCustomAudienceOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AddCustomAudienceOverrideRequestServer implements pb.AddCustomAudienceOverrideRequestServiceServer.
@@ -184,4 +197,18 @@ func (s *AddCustomAudienceOverrideRequestServer) GetTrustedBiddingSignals(ctx co
 		}
 	}
 	return &pb.GetTrustedBiddingSignalsResponse{Result: handle}, nil
+}
+
+func (s *AddCustomAudienceOverrideRequestServer) ToString(ctx context.Context, req *pb.AddCustomAudienceOverrideRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AddCustomAudienceOverrideRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

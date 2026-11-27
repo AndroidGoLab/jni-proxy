@@ -93,6 +93,17 @@ func (c *AppWidgetProviderClient) OnUpdate(ctx context.Context, handle int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AppWidgetProviderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppWidgetHostViewClient wraps the gRPC AppWidgetHostViewService client.
 type AppWidgetHostViewClient struct {
 	svc pb.AppWidgetHostViewServiceClient
@@ -236,6 +247,17 @@ func (c *AppWidgetHostViewClient) GenerateLayoutParams1_1(ctx context.Context, h
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppWidgetHostViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultPaddingForWidget calls the GetDefaultPaddingForWidget RPC.
 func (c *AppWidgetHostViewClient) GetDefaultPaddingForWidget(ctx context.Context, handle int64, arg0 int64, arg1 int64, arg2 int64) (int64, error) {
 	resp, err := c.svc.GetDefaultPaddingForWidget(ctx, &pb.GetDefaultPaddingForWidgetRequest{
@@ -351,6 +373,17 @@ func (c *AppWidgetHostClient) StopListening(ctx context.Context, handle int64) e
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AppWidgetHostClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DeleteAllHosts calls the DeleteAllHosts RPC.
@@ -613,6 +646,15 @@ func (c *AppWidgetManagerClient) UpdateAppWidgetProviderInfo(ctx context.Context
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AppWidgetManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AppWidgetManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetInstance calls the GetInstance RPC.

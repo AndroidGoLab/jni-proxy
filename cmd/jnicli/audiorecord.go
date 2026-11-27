@@ -926,6 +926,25 @@ var audiorecordAudioRecordUnregisterAudioRecordingCallbackCmd = &cobra.Command{
 	},
 }
 
+var audiorecordAudioRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiorecordAudioRecordGetMinBufferSizeCmd = &cobra.Command{
 	Use:   "get-min-buffer-size",
 	Short: "GetMinBufferSize RPC",
@@ -1089,6 +1108,43 @@ var audiorecordAudioRecordBuilderSetPrivacySensitiveCmd = &cobra.Command{
 	},
 }
 
+var audiorecordAudioRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordBuilderServiceClient(grpcConn)
+		req := &pb.AudioRecordBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiorecordAudioRecordMetricsConstantsCmd = &cobra.Command{
+	Use:   "audio-record-metrics-constants",
+	Short: "AudioRecordMetricsConstantsService operations",
+}
+
+var audiorecordAudioRecordMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordMetricsConstantsServiceClient(grpcConn)
+		req := &pb.AudioRecordMetricsConstantsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiorecordAudioRecordOnRecordPositionUpdateListenerCmd = &cobra.Command{
 	Use:   "audio-record-on-record-position-update-listener",
 	Short: "AudioRecordOnRecordPositionUpdateListenerService operations",
@@ -1132,6 +1188,22 @@ var audiorecordAudioRecordOnRecordPositionUpdateListenerOnPeriodicNotificationCm
 	},
 }
 
+var audiorecordAudioRecordOnRecordPositionUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordOnRecordPositionUpdateListenerServiceClient(grpcConn)
+		req := &pb.AudioRecordOnRecordPositionUpdateListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiorecordAudioRecordOnRoutingChangedListenerCmd = &cobra.Command{
 	Use:   "audio-record-on-routing-changed-listener",
 	Short: "AudioRecordOnRoutingChangedListenerService operations",
@@ -1149,6 +1221,22 @@ var audiorecordAudioRecordOnRoutingChangedListenerOnRoutingChangedCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.OnRoutingChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiorecordAudioRecordOnRoutingChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordOnRoutingChangedListenerServiceClient(grpcConn)
+		req := &pb.AudioRecordOnRoutingChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1278,6 +1366,8 @@ func init() {
 	audiorecordAudioRecordUnregisterAudioRecordingCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiorecordAudioRecordUnregisterAudioRecordingCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiorecordAudioRecordCmd.AddCommand(audiorecordAudioRecordUnregisterAudioRecordingCallbackCmd)
+	audiorecordAudioRecordToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiorecordAudioRecordCmd.AddCommand(audiorecordAudioRecordToStringCmd)
 	audiorecordAudioRecordGetMinBufferSizeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiorecordAudioRecordGetMinBufferSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiorecordAudioRecordGetMinBufferSizeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1297,14 +1387,19 @@ func init() {
 	audiorecordAudioRecordBuilderCmd.AddCommand(audiorecordAudioRecordBuilderSetContextCmd)
 	audiorecordAudioRecordBuilderSetPrivacySensitiveCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	audiorecordAudioRecordBuilderCmd.AddCommand(audiorecordAudioRecordBuilderSetPrivacySensitiveCmd)
+	audiorecordAudioRecordBuilderCmd.AddCommand(audiorecordAudioRecordBuilderToStringCmd)
 	audiorecordCmd.AddCommand(audiorecordAudioRecordBuilderCmd)
+	audiorecordAudioRecordMetricsConstantsCmd.AddCommand(audiorecordAudioRecordMetricsConstantsToStringCmd)
+	audiorecordCmd.AddCommand(audiorecordAudioRecordMetricsConstantsCmd)
 	audiorecordAudioRecordOnRecordPositionUpdateListenerOnMarkerReachedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiorecordAudioRecordOnRecordPositionUpdateListenerCmd.AddCommand(audiorecordAudioRecordOnRecordPositionUpdateListenerOnMarkerReachedCmd)
 	audiorecordAudioRecordOnRecordPositionUpdateListenerOnPeriodicNotificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiorecordAudioRecordOnRecordPositionUpdateListenerCmd.AddCommand(audiorecordAudioRecordOnRecordPositionUpdateListenerOnPeriodicNotificationCmd)
+	audiorecordAudioRecordOnRecordPositionUpdateListenerCmd.AddCommand(audiorecordAudioRecordOnRecordPositionUpdateListenerToStringCmd)
 	audiorecordCmd.AddCommand(audiorecordAudioRecordOnRecordPositionUpdateListenerCmd)
 	audiorecordAudioRecordOnRoutingChangedListenerOnRoutingChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiorecordAudioRecordOnRoutingChangedListenerCmd.AddCommand(audiorecordAudioRecordOnRoutingChangedListenerOnRoutingChangedCmd)
+	audiorecordAudioRecordOnRoutingChangedListenerCmd.AddCommand(audiorecordAudioRecordOnRoutingChangedListenerToStringCmd)
 	audiorecordCmd.AddCommand(audiorecordAudioRecordOnRoutingChangedListenerCmd)
 	rootCmd.AddCommand(audiorecordCmd)
 }

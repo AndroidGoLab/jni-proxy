@@ -12,6 +12,27 @@ var devicelockCmd = &cobra.Command{
 	Short: "devicelock service operations",
 }
 
+var devicelockDeviceLockManagerCmd = &cobra.Command{
+	Use:   "device-lock-manager",
+	Short: "DeviceLockManagerService operations",
+}
+
+var devicelockDeviceLockManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceLockManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var devicelockDeviceIdCmd = &cobra.Command{
 	Use:   "device-id",
 	Short: "DeviceIdService operations",
@@ -49,9 +70,28 @@ var devicelockDeviceIdGetTypeCmd = &cobra.Command{
 	},
 }
 
+var devicelockDeviceIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceIdServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	devicelockDeviceLockManagerCmd.AddCommand(devicelockDeviceLockManagerToStringCmd)
+	devicelockCmd.AddCommand(devicelockDeviceLockManagerCmd)
 	devicelockDeviceIdCmd.AddCommand(devicelockDeviceIdGetIdCmd)
 	devicelockDeviceIdCmd.AddCommand(devicelockDeviceIdGetTypeCmd)
+	devicelockDeviceIdCmd.AddCommand(devicelockDeviceIdToStringCmd)
 	devicelockCmd.AddCommand(devicelockDeviceIdCmd)
 	rootCmd.AddCommand(devicelockCmd)
 }

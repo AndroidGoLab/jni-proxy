@@ -35,6 +35,13 @@ message OnSendRequest {
 message OnSendResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetDeviceInfoRequest {
 }
 
@@ -104,13 +111,6 @@ message IsInputPortOpenRequest {
 
 message IsInputPortOpenResponse {
   bool result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -348,6 +348,7 @@ service InputPortService {
   rpc GetPortNumber (GetPortNumberRequest) returns (GetPortNumberResponse);
   rpc OnFlush (OnFlushRequest) returns (OnFlushResponse);
   rpc OnSend (OnSendRequest) returns (OnSendResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UmpDeviceServiceService {
@@ -358,6 +359,7 @@ service UmpDeviceServiceService {
   rpc OnCreate (OnCreateRequest) returns (OnCreateResponse);
   rpc OnDeviceStatusChanged (OnDeviceStatusChangedRequest) returns (OnDeviceStatusChangedResponse);
   rpc OnGetInputPortReceivers (OnGetInputPortReceiversRequest) returns (OnGetInputPortReceiversResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceStatusService {
@@ -389,6 +391,7 @@ service DeviceInfoPortInfoService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetPortNumber (GetPortNumberRequest) returns (GetPortNumberResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceServiceService {
@@ -399,6 +402,7 @@ service DeviceServiceService {
   rpc OnCreate (OnCreateRequest) returns (OnCreateResponse);
   rpc OnDeviceStatusChanged (OnDeviceStatusChangedRequest) returns (OnDeviceStatusChangedResponse);
   rpc OnGetInputPortReceivers (OnGetInputPortReceiversRequest) returns (OnGetInputPortReceiversResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceService {
@@ -412,6 +416,7 @@ service DeviceService {
 
 service DeviceMidiConnectionService {
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SenderService {
@@ -419,6 +424,7 @@ service SenderService {
   rpc Disconnect (DisconnectRequest) returns (DisconnectResponse);
   rpc OnConnect (OnConnectRequest) returns (OnConnectResponse);
   rpc OnDisconnect (OnDisconnectRequest) returns (OnDisconnectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReceiverService {
@@ -428,6 +434,7 @@ service ReceiverService {
   rpc OnSend (OnSendRequest) returns (OnSendResponse);
   rpc Send3 (Send3Request) returns (Send3Response);
   rpc Send4_1 (Send4_1Request) returns (Send4_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -435,16 +442,19 @@ service ManagerService {
   rpc GetDevicesForTransport (GetDevicesForTransportRequest) returns (GetDevicesForTransportResponse);
   rpc RegisterDeviceCallback (RegisterDeviceCallbackRequest) returns (RegisterDeviceCallbackResponse);
   rpc UnregisterDeviceCallback (UnregisterDeviceCallbackRequest) returns (UnregisterDeviceCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerDeviceCallbackService {
   rpc OnDeviceAdded (OnDeviceAddedRequest) returns (OnDeviceAddedResponse);
   rpc OnDeviceRemoved (OnDeviceRemovedRequest) returns (OnDeviceRemovedResponse);
   rpc OnDeviceStatusChanged (OnDeviceStatusChangedRequest) returns (OnDeviceStatusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnDeviceOpenedListenerService {
   rpc OnDeviceOpened (OnDeviceOpenedRequest) returns (OnDeviceOpenedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OutputPortService {
@@ -452,4 +462,5 @@ service OutputPortService {
   rpc GetPortNumber (GetPortNumberRequest) returns (GetPortNumberResponse);
   rpc OnConnect (OnConnectRequest) returns (OnConnectResponse);
   rpc OnDisconnect (OnDisconnectRequest) returns (OnDisconnectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

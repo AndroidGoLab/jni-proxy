@@ -6,6 +6,41 @@ package identity;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/identity";
 
+message NewEphemeralPublicKeyNotFoundExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewEphemeralPublicKeyNotFoundExceptionResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
+message NewNoAuthenticationKeyAvailableExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewNoAuthenticationKeyAvailableExceptionResponse {
+  int64 result = 1;
+}
+
+message NewAlreadyPersonalizedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewAlreadyPersonalizedExceptionResponse {
+  int64 result = 1;
+}
+
+message PersonalizationDataToStringRequest {
+}
+
 message AddAccessControlProfileRequest {
   int64 arg0 = 1;
 }
@@ -18,6 +53,25 @@ message BuildRequest {
 }
 
 message BuildResponse {
+  int64 result = 1;
+}
+
+message PersonalizationDataBuilderToStringRequest {
+}
+
+message NewSessionTranscriptMismatchExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewSessionTranscriptMismatchExceptionResponse {
+  int64 result = 1;
+}
+
+message NewCipherSuiteNotSupportedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewCipherSuiteNotSupportedExceptionResponse {
   int64 result = 1;
 }
 
@@ -79,6 +133,9 @@ message GetStaticAuthenticationDataResponse {
   int64 result = 1;
 }
 
+message CredentialDataResultToStringRequest {
+}
+
 message GetEntryRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -120,6 +177,9 @@ message GetStatusResponse {
   int32 result = 1;
 }
 
+message CredentialDataResultEntriesToStringRequest {
+}
+
 message GetExpirationDateRequest {
 }
 
@@ -132,6 +192,9 @@ message GetUsageCountRequest {
 
 message GetUsageCountResponse {
   int32 result = 1;
+}
+
+message AuthenticationKeyMetadataToStringRequest {
 }
 
 message GetCredentialDataRequest {
@@ -162,6 +225,41 @@ message SetSessionTranscriptRequest {
 }
 
 message SetSessionTranscriptResponse {
+}
+
+message PresentationSessionToStringRequest {
+}
+
+message NewMessageDecryptionExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewMessageDecryptionExceptionResponse {
+  int64 result = 1;
+}
+
+message NewInvalidReaderSignatureExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewInvalidReaderSignatureExceptionResponse {
+  int64 result = 1;
+}
+
+message NewCredentialExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewCredentialExceptionResponse {
+  int64 result = 1;
+}
+
+message NewInvalidRequestMessageExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewInvalidRequestMessageExceptionResponse {
+  int64 result = 1;
 }
 
 message CreateEphemeralKeyPairRequest {
@@ -287,6 +385,9 @@ message UpdateResponse {
   int64 result = 1;
 }
 
+message CredentialToStringRequest {
+}
+
 message CreateCredentialRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -328,6 +429,9 @@ message GetSupportedDocTypesResponse {
   int64 result = 1;
 }
 
+message CredentialStoreToStringRequest {
+}
+
 message GetDirectAccessInstanceRequest {
   int64 arg0 = 1;
 }
@@ -342,6 +446,9 @@ message GetInstanceRequest {
 
 message GetInstanceResponse {
   int64 result = 1;
+}
+
+message AccessControlProfileToStringRequest {
 }
 
 message SetReaderCertificateRequest {
@@ -368,6 +475,9 @@ message SetUserAuthenticationTimeoutResponse {
   int64 result = 1;
 }
 
+message AccessControlProfileBuilderToStringRequest {
+}
+
 message GetAuthenticatedDataRequest {
 }
 
@@ -382,6 +492,9 @@ message GetMessageAuthenticationCodeResponse {
   int64 result = 1;
 }
 
+message ResultDataToStringRequest {
+}
+
 message WritableIdentityCredentialGetCredentialKeyCertificateChainRequest {
   int64 arg0 = 1;
 }
@@ -391,6 +504,17 @@ message PersonalizeRequest {
 }
 
 message PersonalizeResponse {
+  int64 result = 1;
+}
+
+message WritableIdentityCredentialToStringRequest {
+}
+
+message NewUnknownAuthenticationKeyExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewUnknownAuthenticationKeyExceptionResponse {
   int64 result = 1;
 }
 
@@ -429,6 +553,9 @@ message IsIncrementUseCountResponse {
   bool result = 1;
 }
 
+message CredentialDataRequestToStringRequest {
+}
+
 message CredentialDataRequestBuilderSetAllowUsingExhaustedKeysResponse {
   int64 result = 1;
 }
@@ -461,14 +588,56 @@ message SetRequestMessageResponse {
   int64 result = 1;
 }
 
+message CredentialDataRequestBuilderToStringRequest {
+}
+
+message NewDocTypeNotSupportedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewDocTypeNotSupportedExceptionResponse {
+  int64 result = 1;
+}
+
+service EphemeralPublicKeyNotFoundExceptionService {
+  rpc NewEphemeralPublicKeyNotFoundException (NewEphemeralPublicKeyNotFoundExceptionRequest) returns (NewEphemeralPublicKeyNotFoundExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service NoAuthenticationKeyAvailableExceptionService {
+  rpc NewNoAuthenticationKeyAvailableException (NewNoAuthenticationKeyAvailableExceptionRequest) returns (NewNoAuthenticationKeyAvailableExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AlreadyPersonalizedExceptionService {
+  rpc NewAlreadyPersonalizedException (NewAlreadyPersonalizedExceptionRequest) returns (NewAlreadyPersonalizedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PersonalizationDataService {
+  rpc ToString (PersonalizationDataToStringRequest) returns (ToStringResponse);
+}
+
 service PersonalizationDataBuilderService {
   rpc AddAccessControlProfile (AddAccessControlProfileRequest) returns (AddAccessControlProfileResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (PersonalizationDataBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service SessionTranscriptMismatchExceptionService {
+  rpc NewSessionTranscriptMismatchException (NewSessionTranscriptMismatchExceptionRequest) returns (NewSessionTranscriptMismatchExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CipherSuiteNotSupportedExceptionService {
+  rpc NewCipherSuiteNotSupportedException (NewCipherSuiteNotSupportedExceptionRequest) returns (NewCipherSuiteNotSupportedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AccessControlProfileIdService {
   rpc NewAccessControlProfileId (NewAccessControlProfileIdRequest) returns (NewAccessControlProfileIdResponse);
   rpc GetId (GetIdRequest) returns (GetIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialDataResultService {
@@ -478,6 +647,7 @@ service CredentialDataResultService {
   rpc GetDeviceSignedEntries (GetDeviceSignedEntriesRequest) returns (GetDeviceSignedEntriesResponse);
   rpc GetIssuerSignedEntries (GetIssuerSignedEntriesRequest) returns (GetIssuerSignedEntriesResponse);
   rpc GetStaticAuthenticationData (GetStaticAuthenticationDataRequest) returns (GetStaticAuthenticationDataResponse);
+  rpc ToString (CredentialDataResultToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialDataResultEntriesService {
@@ -486,11 +656,13 @@ service CredentialDataResultEntriesService {
   rpc GetNamespaces (GetNamespacesRequest) returns (GetNamespacesResponse);
   rpc GetRetrievedEntryNames (GetRetrievedEntryNamesRequest) returns (GetRetrievedEntryNamesResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+  rpc ToString (CredentialDataResultEntriesToStringRequest) returns (ToStringResponse);
 }
 
 service AuthenticationKeyMetadataService {
   rpc GetExpirationDate (GetExpirationDateRequest) returns (GetExpirationDateResponse);
   rpc GetUsageCount (GetUsageCountRequest) returns (GetUsageCountResponse);
+  rpc ToString (AuthenticationKeyMetadataToStringRequest) returns (ToStringResponse);
 }
 
 service PresentationSessionService {
@@ -498,6 +670,27 @@ service PresentationSessionService {
   rpc GetEphemeralKeyPair (GetEphemeralKeyPairRequest) returns (GetEphemeralKeyPairResponse);
   rpc SetReaderEphemeralPublicKey (SetReaderEphemeralPublicKeyRequest) returns (SetReaderEphemeralPublicKeyResponse);
   rpc SetSessionTranscript (SetSessionTranscriptRequest) returns (SetSessionTranscriptResponse);
+  rpc ToString (PresentationSessionToStringRequest) returns (ToStringResponse);
+}
+
+service MessageDecryptionExceptionService {
+  rpc NewMessageDecryptionException (NewMessageDecryptionExceptionRequest) returns (NewMessageDecryptionExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InvalidReaderSignatureExceptionService {
+  rpc NewInvalidReaderSignatureException (NewInvalidReaderSignatureExceptionRequest) returns (NewInvalidReaderSignatureExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CredentialExceptionService {
+  rpc NewCredentialException (NewCredentialExceptionRequest) returns (NewCredentialExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InvalidRequestMessageExceptionService {
+  rpc NewInvalidRequestMessageException (NewInvalidRequestMessageExceptionRequest) returns (NewInvalidRequestMessageExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialService {
@@ -518,6 +711,7 @@ service CredentialService {
   rpc StoreStaticAuthenticationData2 (StoreStaticAuthenticationData2Request) returns (StoreStaticAuthenticationData2Response);
   rpc StoreStaticAuthenticationData3_1 (StoreStaticAuthenticationData3_1Request) returns (StoreStaticAuthenticationData3_1Response);
   rpc Update (UpdateRequest) returns (UpdateResponse);
+  rpc ToString (CredentialToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialStoreService {
@@ -526,8 +720,13 @@ service CredentialStoreService {
   rpc DeleteCredentialByName (DeleteCredentialByNameRequest) returns (DeleteCredentialByNameResponse);
   rpc GetCredentialByName (GetCredentialByNameRequest) returns (GetCredentialByNameResponse);
   rpc GetSupportedDocTypes (GetSupportedDocTypesRequest) returns (GetSupportedDocTypesResponse);
+  rpc ToString (CredentialStoreToStringRequest) returns (ToStringResponse);
   rpc GetDirectAccessInstance (GetDirectAccessInstanceRequest) returns (GetDirectAccessInstanceResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
+}
+
+service AccessControlProfileService {
+  rpc ToString (AccessControlProfileToStringRequest) returns (ToStringResponse);
 }
 
 service AccessControlProfileBuilderService {
@@ -535,6 +734,7 @@ service AccessControlProfileBuilderService {
   rpc SetReaderCertificate (SetReaderCertificateRequest) returns (SetReaderCertificateResponse);
   rpc SetUserAuthenticationRequired (SetUserAuthenticationRequiredRequest) returns (SetUserAuthenticationRequiredResponse);
   rpc SetUserAuthenticationTimeout (SetUserAuthenticationTimeoutRequest) returns (SetUserAuthenticationTimeoutResponse);
+  rpc ToString (AccessControlProfileBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ResultDataService {
@@ -546,11 +746,18 @@ service ResultDataService {
   rpc GetRetrievedEntryNames (GetRetrievedEntryNamesRequest) returns (GetRetrievedEntryNamesResponse);
   rpc GetStaticAuthenticationData (GetStaticAuthenticationDataRequest) returns (GetStaticAuthenticationDataResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+  rpc ToString (ResultDataToStringRequest) returns (ToStringResponse);
 }
 
 service WritableIdentityCredentialService {
   rpc GetCredentialKeyCertificateChain (WritableIdentityCredentialGetCredentialKeyCertificateChainRequest) returns (GetCredentialKeyCertificateChainResponse);
   rpc Personalize (PersonalizeRequest) returns (PersonalizeResponse);
+  rpc ToString (WritableIdentityCredentialToStringRequest) returns (ToStringResponse);
+}
+
+service UnknownAuthenticationKeyExceptionService {
+  rpc NewUnknownAuthenticationKeyException (NewUnknownAuthenticationKeyExceptionRequest) returns (NewUnknownAuthenticationKeyExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialDataRequestService {
@@ -559,6 +766,7 @@ service CredentialDataRequestService {
   rpc IsAllowUsingExhaustedKeys (IsAllowUsingExhaustedKeysRequest) returns (IsAllowUsingExhaustedKeysResponse);
   rpc IsAllowUsingExpiredKeys (IsAllowUsingExpiredKeysRequest) returns (IsAllowUsingExpiredKeysResponse);
   rpc IsIncrementUseCount (IsIncrementUseCountRequest) returns (IsIncrementUseCountResponse);
+  rpc ToString (CredentialDataRequestToStringRequest) returns (ToStringResponse);
 }
 
 service CredentialDataRequestBuilderService {
@@ -568,4 +776,10 @@ service CredentialDataRequestBuilderService {
   rpc SetIncrementUseCount (SetIncrementUseCountRequest) returns (SetIncrementUseCountResponse);
   rpc SetReaderSignature (SetReaderSignatureRequest) returns (SetReaderSignatureResponse);
   rpc SetRequestMessage (SetRequestMessageRequest) returns (SetRequestMessageResponse);
+  rpc ToString (CredentialDataRequestBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service DocTypeNotSupportedExceptionService {
+  rpc NewDocTypeNotSupportedException (NewDocTypeNotSupportedExceptionRequest) returns (NewDocTypeNotSupportedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

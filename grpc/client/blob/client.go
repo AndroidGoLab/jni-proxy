@@ -126,6 +126,15 @@ func (c *StoreManagerClient) ReleaseLease(ctx context.Context, arg0 int64) error
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StoreManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StoreManagerSessionClient wraps the gRPC StoreManagerSessionService client.
 type StoreManagerSessionClient struct {
 	svc pb.StoreManagerSessionServiceClient
@@ -227,6 +236,15 @@ func (c *StoreManagerSessionClient) OpenWrite(ctx context.Context, arg0 int64, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StoreManagerSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

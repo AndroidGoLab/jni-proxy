@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/flagging"
@@ -65,4 +64,18 @@ func (s *AconfigStorageReadExceptionServer) GetMessage(ctx context.Context, req 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMessageResponse{Result: result}, nil
+}
+
+func (s *AconfigStorageReadExceptionServer) ToString(ctx context.Context, req *pb.AconfigStorageReadExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AconfigStorageReadException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

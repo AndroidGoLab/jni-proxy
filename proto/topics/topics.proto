@@ -65,6 +65,9 @@ message ToStringResponse {
   string result = 1;
 }
 
+message ManagerToStringRequest {
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -128,11 +131,17 @@ message GetTopicsResponse {
 message GetTopicsResponseHashCodeRequest {
 }
 
+message GetTopicsResponseToStringRequest {
+}
+
 message BuildRequest {
 }
 
 message BuildResponse {
   int64 result = 1;
+}
+
+message GetTopicsResponseBuilderToStringRequest {
 }
 
 message GetAdsSdkNameRequest {
@@ -147,6 +156,9 @@ message ShouldRecordObservationRequest {
 
 message ShouldRecordObservationResponse {
   bool result = 1;
+}
+
+message GetTopicsRequestToStringRequest {
 }
 
 message SetAdsSdkNameRequest {
@@ -165,6 +177,9 @@ message SetShouldRecordObservationResponse {
   int64 result = 1;
 }
 
+message GetTopicsRequestBuilderToStringRequest {
+}
+
 service EncryptedTopicService {
   rpc NewEncryptedTopic (NewEncryptedTopicRequest) returns (NewEncryptedTopicResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
@@ -176,6 +191,7 @@ service EncryptedTopicService {
 }
 
 service ManagerService {
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -194,19 +210,23 @@ service GetTopicsResponseService {
   rpc GetEncryptedTopics (GetEncryptedTopicsRequest) returns (GetEncryptedTopicsResponse);
   rpc GetTopics (GetTopicsRequest) returns (GetTopicsResponse);
   rpc HashCode (GetTopicsResponseHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (GetTopicsResponseToStringRequest) returns (ToStringResponse);
 }
 
 service GetTopicsResponseBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (GetTopicsResponseBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GetTopicsRequestService {
   rpc GetAdsSdkName (GetAdsSdkNameRequest) returns (GetAdsSdkNameResponse);
   rpc ShouldRecordObservation (ShouldRecordObservationRequest) returns (ShouldRecordObservationResponse);
+  rpc ToString (GetTopicsRequestToStringRequest) returns (ToStringResponse);
 }
 
 service GetTopicsRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAdsSdkName (SetAdsSdkNameRequest) returns (SetAdsSdkNameResponse);
   rpc SetShouldRecordObservation (SetShouldRecordObservationRequest) returns (SetShouldRecordObservationResponse);
+  rpc ToString (GetTopicsRequestBuilderToStringRequest) returns (ToStringResponse);
 }

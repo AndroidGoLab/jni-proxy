@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/inputmethodservice"
@@ -355,6 +354,20 @@ func (s *KeyboardViewServer) SetVerticalCorrection(ctx context.Context, req *pb.
 	return &pb.SetVerticalCorrectionResponse{}, nil
 }
 
+func (s *KeyboardViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // KeyboardServer implements pb.KeyboardServiceServer.
 type KeyboardServer struct {
 	pb.UnimplementedKeyboardServiceServer
@@ -516,6 +529,20 @@ func (s *KeyboardServer) SetShifted(ctx context.Context, req *pb.SetShiftedReque
 	return &pb.SetShiftedResponse{Result: result}, nil
 }
 
+func (s *KeyboardServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Keyboard{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExtractEditTextServer implements pb.ExtractEditTextServiceServer.
 type ExtractEditTextServer struct {
 	pb.UnimplementedExtractEditTextServiceServer
@@ -673,6 +700,20 @@ func (s *ExtractEditTextServer) StartInternalChanges(ctx context.Context, req *p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartInternalChangesResponse{}, nil
+}
+
+func (s *ExtractEditTextServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExtractEditText{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InputMethodServiceServer implements pb.InputMethodServiceServiceServer.
@@ -2173,6 +2214,20 @@ func (s *InputMethodServiceServer) UpdateInputViewShown(ctx context.Context, req
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateInputViewShownResponse{}, nil
+}
+
+func (s *InputMethodServiceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *InputMethodServiceServer) GetStylusHandwritingIdleTimeoutMax(ctx context.Context, req *pb.GetStylusHandwritingIdleTimeoutMaxRequest) (*pb.GetStylusHandwritingIdleTimeoutMaxResponse, error) {

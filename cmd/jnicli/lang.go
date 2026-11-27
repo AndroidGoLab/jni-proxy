@@ -12,6 +12,69 @@ var langCmd = &cobra.Command{
 	Short: "lang service operations",
 }
 
+var langUCharacterEnumsCmd = &cobra.Command{
+	Use:   "u-character-enums",
+	Short: "UCharacterEnumsService operations",
+}
+
+var langUCharacterEnumsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterEnumsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterEnumsECharacterCategoryCmd = &cobra.Command{
+	Use:   "u-character-enums-e-character-category",
+	Short: "UCharacterEnumsECharacterCategoryService operations",
+}
+
+var langUCharacterEnumsECharacterCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterEnumsECharacterCategoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterEnumsECharacterDirectionCmd = &cobra.Command{
+	Use:   "u-character-enums-e-character-direction",
+	Short: "UCharacterEnumsECharacterDirectionService operations",
+}
+
+var langUCharacterEnumsECharacterDirectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterEnumsECharacterDirectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var langUCharacterCategoryCmd = &cobra.Command{
 	Use:   "u-character-category",
 	Short: "UCharacterCategoryService operations",
@@ -24,7 +87,7 @@ var langUCharacterCategoryToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUCharacterCategoryServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UCharacterCategoryToStringRequest{}
 		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
 			req.Arg0 = v
 		}
@@ -39,6 +102,22 @@ var langUCharacterCategoryToStringCmd = &cobra.Command{
 var langUScriptCmd = &cobra.Command{
 	Use:   "u-script",
 	Short: "UScriptService operations",
+}
+
+var langUScriptToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUScriptServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var langUScriptBreaksBetweenLettersCmd = &cobra.Command{
@@ -318,6 +397,22 @@ var langUScriptScriptUsageCmd = &cobra.Command{
 	Short: "UScriptScriptUsageService operations",
 }
 
+var langUScriptScriptUsageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUScriptScriptUsageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var langUScriptScriptUsageValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -353,6 +448,48 @@ var langUScriptScriptUsageValueOfCmd = &cobra.Command{
 	},
 }
 
+var langUPropertyCmd = &cobra.Command{
+	Use:   "u-property",
+	Short: "UPropertyService operations",
+}
+
+var langUPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUPropertyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUPropertyNameChoiceCmd = &cobra.Command{
+	Use:   "u-property-name-choice",
+	Short: "UPropertyNameChoiceService operations",
+}
+
+var langUPropertyNameChoiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUPropertyNameChoiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var langUCharacterDirectionCmd = &cobra.Command{
 	Use:   "u-character-direction",
 	Short: "UCharacterDirectionService operations",
@@ -365,7 +502,7 @@ var langUCharacterDirectionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUCharacterDirectionServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UCharacterDirectionToStringRequest{}
 		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
 			req.Arg0 = v
 		}
@@ -2270,7 +2407,7 @@ var langUCharacterToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUCharacterServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UCharacterToStringRequest{}
 		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
 			req.Arg0 = v
 		}
@@ -2511,6 +2648,258 @@ var langUCharacterToUpperCase2_3Cmd = &cobra.Command{
 	},
 }
 
+var langUCharacterBidiPairedBracketTypeCmd = &cobra.Command{
+	Use:   "u-character-bidi-paired-bracket-type",
+	Short: "UCharacterBidiPairedBracketTypeService operations",
+}
+
+var langUCharacterBidiPairedBracketTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterBidiPairedBracketTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterDecompositionTypeCmd = &cobra.Command{
+	Use:   "u-character-decomposition-type",
+	Short: "UCharacterDecompositionTypeService operations",
+}
+
+var langUCharacterDecompositionTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterDecompositionTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterEastAsianWidthCmd = &cobra.Command{
+	Use:   "u-character-east-asian-width",
+	Short: "UCharacterEastAsianWidthService operations",
+}
+
+var langUCharacterEastAsianWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterEastAsianWidthServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterGraphemeClusterBreakCmd = &cobra.Command{
+	Use:   "u-character-grapheme-cluster-break",
+	Short: "UCharacterGraphemeClusterBreakService operations",
+}
+
+var langUCharacterGraphemeClusterBreakToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterGraphemeClusterBreakServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterHangulSyllableTypeCmd = &cobra.Command{
+	Use:   "u-character-hangul-syllable-type",
+	Short: "UCharacterHangulSyllableTypeService operations",
+}
+
+var langUCharacterHangulSyllableTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterHangulSyllableTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterIndicPositionalCategoryCmd = &cobra.Command{
+	Use:   "u-character-indic-positional-category",
+	Short: "UCharacterIndicPositionalCategoryService operations",
+}
+
+var langUCharacterIndicPositionalCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterIndicPositionalCategoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterIndicSyllabicCategoryCmd = &cobra.Command{
+	Use:   "u-character-indic-syllabic-category",
+	Short: "UCharacterIndicSyllabicCategoryService operations",
+}
+
+var langUCharacterIndicSyllabicCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterIndicSyllabicCategoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterJoiningGroupCmd = &cobra.Command{
+	Use:   "u-character-joining-group",
+	Short: "UCharacterJoiningGroupService operations",
+}
+
+var langUCharacterJoiningGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterJoiningGroupServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterJoiningTypeCmd = &cobra.Command{
+	Use:   "u-character-joining-type",
+	Short: "UCharacterJoiningTypeService operations",
+}
+
+var langUCharacterJoiningTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterJoiningTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterLineBreakCmd = &cobra.Command{
+	Use:   "u-character-line-break",
+	Short: "UCharacterLineBreakService operations",
+}
+
+var langUCharacterLineBreakToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterLineBreakServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterNumericTypeCmd = &cobra.Command{
+	Use:   "u-character-numeric-type",
+	Short: "UCharacterNumericTypeService operations",
+}
+
+var langUCharacterNumericTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterNumericTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterSentenceBreakCmd = &cobra.Command{
+	Use:   "u-character-sentence-break",
+	Short: "UCharacterSentenceBreakService operations",
+}
+
+var langUCharacterSentenceBreakToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterSentenceBreakServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var langUCharacterUnicodeBlockCmd = &cobra.Command{
 	Use:   "u-character-unicode-block",
 	Short: "UCharacterUnicodeBlockService operations",
@@ -2525,6 +2914,22 @@ var langUCharacterUnicodeBlockGetIDCmd = &cobra.Command{
 		client := pb.NewUCharacterUnicodeBlockServiceClient(grpcConn)
 		req := &pb.GetIDRequest{}
 		resp, err := client.GetID(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterUnicodeBlockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterUnicodeBlockServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2589,10 +2994,59 @@ var langUCharacterUnicodeBlockOfCmd = &cobra.Command{
 	},
 }
 
+var langUCharacterVerticalOrientationCmd = &cobra.Command{
+	Use:   "u-character-vertical-orientation",
+	Short: "UCharacterVerticalOrientationService operations",
+}
+
+var langUCharacterVerticalOrientationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterVerticalOrientationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var langUCharacterWordBreakCmd = &cobra.Command{
+	Use:   "u-character-word-break",
+	Short: "UCharacterWordBreakService operations",
+}
+
+var langUCharacterWordBreakToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterWordBreakServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	langUCharacterEnumsCmd.AddCommand(langUCharacterEnumsToStringCmd)
+	langCmd.AddCommand(langUCharacterEnumsCmd)
+	langUCharacterEnumsECharacterCategoryCmd.AddCommand(langUCharacterEnumsECharacterCategoryToStringCmd)
+	langCmd.AddCommand(langUCharacterEnumsECharacterCategoryCmd)
+	langUCharacterEnumsECharacterDirectionCmd.AddCommand(langUCharacterEnumsECharacterDirectionToStringCmd)
+	langCmd.AddCommand(langUCharacterEnumsECharacterDirectionCmd)
 	langUCharacterCategoryToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	langUCharacterCategoryCmd.AddCommand(langUCharacterCategoryToStringCmd)
 	langCmd.AddCommand(langUCharacterCategoryCmd)
+	langUScriptCmd.AddCommand(langUScriptToStringCmd)
 	langUScriptBreaksBetweenLettersCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	langUScriptCmd.AddCommand(langUScriptBreaksBetweenLettersCmd)
 	langUScriptGetCode1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2624,10 +3078,15 @@ func init() {
 	langUScriptIsRightToLeftCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	langUScriptCmd.AddCommand(langUScriptIsRightToLeftCmd)
 	langCmd.AddCommand(langUScriptCmd)
+	langUScriptScriptUsageCmd.AddCommand(langUScriptScriptUsageToStringCmd)
 	langUScriptScriptUsageCmd.AddCommand(langUScriptScriptUsageValuesCmd)
 	langUScriptScriptUsageValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	langUScriptScriptUsageCmd.AddCommand(langUScriptScriptUsageValueOfCmd)
 	langCmd.AddCommand(langUScriptScriptUsageCmd)
+	langUPropertyCmd.AddCommand(langUPropertyToStringCmd)
+	langCmd.AddCommand(langUPropertyCmd)
+	langUPropertyNameChoiceCmd.AddCommand(langUPropertyNameChoiceToStringCmd)
+	langCmd.AddCommand(langUPropertyNameChoiceCmd)
 	langUCharacterDirectionToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	langUCharacterDirectionCmd.AddCommand(langUCharacterDirectionToStringCmd)
 	langCmd.AddCommand(langUCharacterDirectionCmd)
@@ -2891,7 +3350,32 @@ func init() {
 	langUCharacterToUpperCase2_3Cmd.Flags().String("arg1", "", "arg1 (string)")
 	langUCharacterCmd.AddCommand(langUCharacterToUpperCase2_3Cmd)
 	langCmd.AddCommand(langUCharacterCmd)
+	langUCharacterBidiPairedBracketTypeCmd.AddCommand(langUCharacterBidiPairedBracketTypeToStringCmd)
+	langCmd.AddCommand(langUCharacterBidiPairedBracketTypeCmd)
+	langUCharacterDecompositionTypeCmd.AddCommand(langUCharacterDecompositionTypeToStringCmd)
+	langCmd.AddCommand(langUCharacterDecompositionTypeCmd)
+	langUCharacterEastAsianWidthCmd.AddCommand(langUCharacterEastAsianWidthToStringCmd)
+	langCmd.AddCommand(langUCharacterEastAsianWidthCmd)
+	langUCharacterGraphemeClusterBreakCmd.AddCommand(langUCharacterGraphemeClusterBreakToStringCmd)
+	langCmd.AddCommand(langUCharacterGraphemeClusterBreakCmd)
+	langUCharacterHangulSyllableTypeCmd.AddCommand(langUCharacterHangulSyllableTypeToStringCmd)
+	langCmd.AddCommand(langUCharacterHangulSyllableTypeCmd)
+	langUCharacterIndicPositionalCategoryCmd.AddCommand(langUCharacterIndicPositionalCategoryToStringCmd)
+	langCmd.AddCommand(langUCharacterIndicPositionalCategoryCmd)
+	langUCharacterIndicSyllabicCategoryCmd.AddCommand(langUCharacterIndicSyllabicCategoryToStringCmd)
+	langCmd.AddCommand(langUCharacterIndicSyllabicCategoryCmd)
+	langUCharacterJoiningGroupCmd.AddCommand(langUCharacterJoiningGroupToStringCmd)
+	langCmd.AddCommand(langUCharacterJoiningGroupCmd)
+	langUCharacterJoiningTypeCmd.AddCommand(langUCharacterJoiningTypeToStringCmd)
+	langCmd.AddCommand(langUCharacterJoiningTypeCmd)
+	langUCharacterLineBreakCmd.AddCommand(langUCharacterLineBreakToStringCmd)
+	langCmd.AddCommand(langUCharacterLineBreakCmd)
+	langUCharacterNumericTypeCmd.AddCommand(langUCharacterNumericTypeToStringCmd)
+	langCmd.AddCommand(langUCharacterNumericTypeCmd)
+	langUCharacterSentenceBreakCmd.AddCommand(langUCharacterSentenceBreakToStringCmd)
+	langCmd.AddCommand(langUCharacterSentenceBreakCmd)
 	langUCharacterUnicodeBlockCmd.AddCommand(langUCharacterUnicodeBlockGetIDCmd)
+	langUCharacterUnicodeBlockCmd.AddCommand(langUCharacterUnicodeBlockToStringCmd)
 	langUCharacterUnicodeBlockForNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	langUCharacterUnicodeBlockCmd.AddCommand(langUCharacterUnicodeBlockForNameCmd)
 	langUCharacterUnicodeBlockGetInstanceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -2899,5 +3383,9 @@ func init() {
 	langUCharacterUnicodeBlockOfCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	langUCharacterUnicodeBlockCmd.AddCommand(langUCharacterUnicodeBlockOfCmd)
 	langCmd.AddCommand(langUCharacterUnicodeBlockCmd)
+	langUCharacterVerticalOrientationCmd.AddCommand(langUCharacterVerticalOrientationToStringCmd)
+	langCmd.AddCommand(langUCharacterVerticalOrientationCmd)
+	langUCharacterWordBreakCmd.AddCommand(langUCharacterWordBreakToStringCmd)
+	langCmd.AddCommand(langUCharacterWordBreakCmd)
 	rootCmd.AddCommand(langCmd)
 }

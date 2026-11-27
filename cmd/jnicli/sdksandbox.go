@@ -77,6 +77,25 @@ var sdksandboxRequestSurfacePackageExceptionGetRequestSurfacePackageErrorCodeCmd
 	},
 }
 
+var sdksandboxRequestSurfacePackageExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestSurfacePackageExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sdksandboxSandboxedSdkProviderCmd = &cobra.Command{
 	Use:   "sandboxed-sdk-provider",
 	Short: "SandboxedSdkProviderService operations",
@@ -173,6 +192,22 @@ var sdksandboxSandboxedSdkProviderOnLoadSdkCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnLoadSdk(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sdksandboxSandboxedSdkProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSandboxedSdkProviderServiceClient(grpcConn)
+		req := &pb.SandboxedSdkProviderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -353,6 +388,22 @@ var sdksandboxSdkSandboxManagerUnregisterAppOwnedSdkSandboxInterfaceCmd = &cobra
 	},
 }
 
+var sdksandboxSdkSandboxManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkSandboxManagerServiceClient(grpcConn)
+		req := &pb.SdkSandboxManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sdksandboxSdkSandboxManagerGetSdkSandboxStateCmd = &cobra.Command{
 	Use:   "get-sdk-sandbox-state",
 	Short: "GetSdkSandboxState RPC",
@@ -383,6 +434,22 @@ var sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackOnSdkSandboxDiedCmd
 		client := pb.NewSdkSandboxManagerSdkSandboxProcessDeathCallbackServiceClient(grpcConn)
 		req := &pb.OnSdkSandboxDiedRequest{}
 		resp, err := client.OnSdkSandboxDied(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkSandboxManagerSdkSandboxProcessDeathCallbackServiceClient(grpcConn)
+		req := &pb.SdkSandboxManagerSdkSandboxProcessDeathCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -489,6 +556,25 @@ var sdksandboxSandboxedSdkWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sdksandboxSandboxedSdkToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSandboxedSdkServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -627,6 +713,25 @@ var sdksandboxAppOwnedSdkSandboxInterfaceWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var sdksandboxAppOwnedSdkSandboxInterfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppOwnedSdkSandboxInterfaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sdksandboxLoadSdkExceptionCmd = &cobra.Command{
 	Use:   "load-sdk-exception",
 	Short: "LoadSdkExceptionService operations",
@@ -736,6 +841,25 @@ var sdksandboxLoadSdkExceptionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var sdksandboxLoadSdkExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoadSdkExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	sdksandboxRequestSurfacePackageExceptionNewRequestSurfacePackageExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	sdksandboxRequestSurfacePackageExceptionNewRequestSurfacePackageExceptionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -744,6 +868,8 @@ func init() {
 	sdksandboxRequestSurfacePackageExceptionCmd.AddCommand(sdksandboxRequestSurfacePackageExceptionGetExtraErrorInformationCmd)
 	sdksandboxRequestSurfacePackageExceptionGetRequestSurfacePackageErrorCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sdksandboxRequestSurfacePackageExceptionCmd.AddCommand(sdksandboxRequestSurfacePackageExceptionGetRequestSurfacePackageErrorCodeCmd)
+	sdksandboxRequestSurfacePackageExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sdksandboxRequestSurfacePackageExceptionCmd.AddCommand(sdksandboxRequestSurfacePackageExceptionToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxRequestSurfacePackageExceptionCmd)
 	sdksandboxSandboxedSdkProviderAttachContextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxSandboxedSdkProviderCmd.AddCommand(sdksandboxSandboxedSdkProviderAttachContextCmd)
@@ -756,6 +882,7 @@ func init() {
 	sdksandboxSandboxedSdkProviderCmd.AddCommand(sdksandboxSandboxedSdkProviderGetViewCmd)
 	sdksandboxSandboxedSdkProviderOnLoadSdkCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxSandboxedSdkProviderCmd.AddCommand(sdksandboxSandboxedSdkProviderOnLoadSdkCmd)
+	sdksandboxSandboxedSdkProviderCmd.AddCommand(sdksandboxSandboxedSdkProviderToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxSandboxedSdkProviderCmd)
 	sdksandboxSdkSandboxManagerAddSdkSandboxProcessDeathCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxSdkSandboxManagerAddSdkSandboxProcessDeathCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -774,9 +901,11 @@ func init() {
 	sdksandboxSdkSandboxManagerCmd.AddCommand(sdksandboxSdkSandboxManagerUnloadSdkCmd)
 	sdksandboxSdkSandboxManagerUnregisterAppOwnedSdkSandboxInterfaceCmd.Flags().String("arg0", "", "arg0 (string)")
 	sdksandboxSdkSandboxManagerCmd.AddCommand(sdksandboxSdkSandboxManagerUnregisterAppOwnedSdkSandboxInterfaceCmd)
+	sdksandboxSdkSandboxManagerCmd.AddCommand(sdksandboxSdkSandboxManagerToStringCmd)
 	sdksandboxSdkSandboxManagerCmd.AddCommand(sdksandboxSdkSandboxManagerGetSdkSandboxStateCmd)
 	sdksandboxCmd.AddCommand(sdksandboxSdkSandboxManagerCmd)
 	sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackCmd.AddCommand(sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackOnSdkSandboxDiedCmd)
+	sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackCmd.AddCommand(sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxSdkSandboxManagerSdkSandboxProcessDeathCallbackCmd)
 	sdksandboxSandboxedSdkNewSandboxedSdkCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxSandboxedSdkCmd.AddCommand(sdksandboxSandboxedSdkNewSandboxedSdkCmd)
@@ -790,6 +919,8 @@ func init() {
 	sdksandboxSandboxedSdkWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxSandboxedSdkWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sdksandboxSandboxedSdkCmd.AddCommand(sdksandboxSandboxedSdkWriteToParcelCmd)
+	sdksandboxSandboxedSdkToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sdksandboxSandboxedSdkCmd.AddCommand(sdksandboxSandboxedSdkToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxSandboxedSdkCmd)
 	sdksandboxAppOwnedSdkSandboxInterfaceNewAppOwnedSdkSandboxInterfaceCmd.Flags().String("arg0", "", "arg0 (string)")
 	sdksandboxAppOwnedSdkSandboxInterfaceNewAppOwnedSdkSandboxInterfaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -807,6 +938,8 @@ func init() {
 	sdksandboxAppOwnedSdkSandboxInterfaceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxAppOwnedSdkSandboxInterfaceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sdksandboxAppOwnedSdkSandboxInterfaceCmd.AddCommand(sdksandboxAppOwnedSdkSandboxInterfaceWriteToParcelCmd)
+	sdksandboxAppOwnedSdkSandboxInterfaceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sdksandboxAppOwnedSdkSandboxInterfaceCmd.AddCommand(sdksandboxAppOwnedSdkSandboxInterfaceToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxAppOwnedSdkSandboxInterfaceCmd)
 	sdksandboxLoadSdkExceptionNewLoadSdkExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxLoadSdkExceptionNewLoadSdkExceptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -821,6 +954,8 @@ func init() {
 	sdksandboxLoadSdkExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdksandboxLoadSdkExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sdksandboxLoadSdkExceptionCmd.AddCommand(sdksandboxLoadSdkExceptionWriteToParcelCmd)
+	sdksandboxLoadSdkExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sdksandboxLoadSdkExceptionCmd.AddCommand(sdksandboxLoadSdkExceptionToStringCmd)
 	sdksandboxCmd.AddCommand(sdksandboxLoadSdkExceptionCmd)
 	rootCmd.AddCommand(sdksandboxCmd)
 }

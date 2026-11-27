@@ -34,6 +34,13 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -109,13 +116,6 @@ message GetTimeSinceCreatedMillisRequest {
 
 message GetTimeSinceCreatedMillisResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -983,6 +983,7 @@ service RecordingSessionService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EditingEndedEventService {
@@ -1014,6 +1015,7 @@ service EditingEndedEventBuilderService {
   rpc SetMuxerName (SetMuxerNameRequest) returns (SetMuxerNameResponse);
   rpc SetOutputMediaItemInfo (SetOutputMediaItemInfoRequest) returns (SetOutputMediaItemInfoResponse);
   rpc SetTimeSinceCreatedMillis (SetTimeSinceCreatedMillisRequest) returns (SetTimeSinceCreatedMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackStateEventService {
@@ -1024,6 +1026,7 @@ service PlaybackStateEventService {
   rpc GetTimeSinceCreatedMillis (GetTimeSinceCreatedMillisRequest) returns (GetTimeSinceCreatedMillisResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackStateEventBuilderService {
@@ -1031,6 +1034,7 @@ service PlaybackStateEventBuilderService {
   rpc SetMetricsBundle (SetMetricsBundleRequest) returns (SetMetricsBundleResponse);
   rpc SetState (SetStateRequest) returns (SetStateResponse);
   rpc SetTimeSinceCreatedMillis (SetTimeSinceCreatedMillisRequest) returns (SetTimeSinceCreatedMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaMetricsManagerService {
@@ -1040,6 +1044,7 @@ service MediaMetricsManagerService {
   rpc CreateRecordingSession (CreateRecordingSessionRequest) returns (CreateRecordingSessionResponse);
   rpc CreateTranscodingSession (CreateTranscodingSessionRequest) returns (CreateTranscodingSessionResponse);
   rpc ReleaseSessionId (ReleaseSessionIdRequest) returns (ReleaseSessionIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrackChangeEventService {
@@ -1083,6 +1088,7 @@ service TrackChangeEventBuilderService {
   rpc SetTrackState (SetTrackStateRequest) returns (SetTrackStateResponse);
   rpc SetVideoFrameRate (SetVideoFrameRateRequest) returns (SetVideoFrameRateResponse);
   rpc SetWidth (SetWidthRequest) returns (SetWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackMetricsService {
@@ -1129,6 +1135,7 @@ service PlaybackMetricsBuilderService {
   rpc SetStreamType (SetStreamTypeRequest) returns (SetStreamTypeResponse);
   rpc SetVideoFramesDropped (SetVideoFramesDroppedRequest) returns (SetVideoFramesDroppedResponse);
   rpc SetVideoFramesPlayed (SetVideoFramesPlayedRequest) returns (SetVideoFramesPlayedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackErrorEventService {
@@ -1150,6 +1157,7 @@ service PlaybackErrorEventBuilderService {
   rpc SetMetricsBundle (SetMetricsBundleRequest) returns (SetMetricsBundleResponse);
   rpc SetSubErrorCode (SetSubErrorCodeRequest) returns (SetSubErrorCodeResponse);
   rpc SetTimeSinceCreatedMillis (SetTimeSinceCreatedMillisRequest) returns (SetTimeSinceCreatedMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkEventService {
@@ -1168,6 +1176,7 @@ service NetworkEventBuilderService {
   rpc SetMetricsBundle (SetMetricsBundleRequest) returns (SetMetricsBundleResponse);
   rpc SetNetworkType (SetNetworkTypeRequest) returns (SetNetworkTypeResponse);
   rpc SetTimeSinceCreatedMillis (SetTimeSinceCreatedMillisRequest) returns (SetTimeSinceCreatedMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TranscodingSessionService {
@@ -1175,6 +1184,7 @@ service TranscodingSessionService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LogSessionIdService {
@@ -1222,6 +1232,7 @@ service MediaItemInfoBuilderService {
   rpc SetVideoFrameRate (SetVideoFrameRateRequest) returns (SetVideoFrameRateResponse);
   rpc SetVideoSampleCount (SetVideoSampleCountRequest) returns (SetVideoSampleCountResponse);
   rpc SetVideoSize (SetVideoSizeRequest) returns (SetVideoSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BundleSessionService {
@@ -1230,6 +1241,7 @@ service BundleSessionService {
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc ReportBundleMetrics (ReportBundleMetricsRequest) returns (ReportBundleMetricsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackSessionService {
@@ -1242,6 +1254,7 @@ service PlaybackSessionService {
   rpc ReportPlaybackMetrics (ReportPlaybackMetricsRequest) returns (ReportPlaybackMetricsResponse);
   rpc ReportPlaybackStateEvent (ReportPlaybackStateEventRequest) returns (ReportPlaybackStateEventResponse);
   rpc ReportTrackChangeEvent (ReportTrackChangeEventRequest) returns (ReportTrackChangeEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EditingSessionService {
@@ -1250,9 +1263,11 @@ service EditingSessionService {
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc ReportEditingEndedEvent (ReportEditingEndedEventRequest) returns (ReportEditingEndedEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventService {
   rpc GetMetricsBundle (GetMetricsBundleRequest) returns (GetMetricsBundleResponse);
   rpc GetTimeSinceCreatedMillis (GetTimeSinceCreatedMillisRequest) returns (GetTimeSinceCreatedMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

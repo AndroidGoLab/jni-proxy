@@ -6,6 +6,13 @@ package wifi_rtt;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/wifi_rtt";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -384,13 +391,6 @@ message IsSecureHeLtfEnabledRequest {
 
 message IsSecureHeLtfEnabledResponse {
   bool result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message BuildRequest {
@@ -961,6 +961,10 @@ message SetWifiSsidResponse {
   int64 result = 1;
 }
 
+service CivicLocationKeysService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ResponderLocationService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
@@ -988,6 +992,7 @@ service ResponderLocationService {
   rpc ToCivicLocationSparseArray (ToCivicLocationSparseArrayRequest) returns (ToCivicLocationSparseArrayResponse);
   rpc ToLocation (ToLocationRequest) returns (ToLocationResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RangingResultService {
@@ -1056,6 +1061,7 @@ service RangingResultBuilderService {
   rpc SetSecureHeLtfProtocolVersion (SetSecureHeLtfProtocolVersionRequest) returns (SetSecureHeLtfProtocolVersionResponse);
   rpc SetStatus (SetStatusRequest) returns (SetStatusResponse);
   rpc SetUnverifiedResponderLocation (SetUnverifiedResponderLocationRequest) returns (SetUnverifiedResponderLocationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SecureRangingConfigService {
@@ -1073,12 +1079,14 @@ service SecureRangingConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRangingFrameProtectionEnabled (SetRangingFrameProtectionEnabledRequest) returns (SetRangingFrameProtectionEnabledResponse);
   rpc SetSecureHeLtfEnabled (SetSecureHeLtfEnabledRequest) returns (SetSecureHeLtfEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiRttManagerService {
   rpc GetRttCharacteristics (GetRttCharacteristicsRequest) returns (GetRttCharacteristicsResponse);
   rpc IsAvailable (IsAvailableRequest) returns (IsAvailableResponse);
   rpc StartRanging (StartRangingRequest) returns (StartRangingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RangingRequestService {
@@ -1104,10 +1112,12 @@ service RangingRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRttBurstSize (SetRttBurstSizeRequest) returns (SetRttBurstSizeResponse);
   rpc SetSecurityMode (SetSecurityModeRequest) returns (SetSecurityModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RangingResultCallbackService {
   rpc OnRangingFailure (OnRangingFailureRequest) returns (OnRangingFailureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResponderConfigService {
@@ -1141,6 +1151,7 @@ service ResponderConfigBuilderService {
   rpc SetPreamble (SetPreambleRequest) returns (SetPreambleResponse);
   rpc SetResponderType (SetResponderTypeRequest) returns (SetResponderTypeResponse);
   rpc SetSecureRangingConfig (SetSecureRangingConfigRequest) returns (SetSecureRangingConfigResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PasnConfigService {
@@ -1161,4 +1172,5 @@ service PasnConfigBuilderService {
   rpc SetPasnComebackCookie (SetPasnComebackCookieRequest) returns (SetPasnComebackCookieResponse);
   rpc SetPassword (SetPasswordRequest) returns (SetPasswordResponse);
   rpc SetWifiSsid (SetWifiSsidRequest) returns (SetWifiSsidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

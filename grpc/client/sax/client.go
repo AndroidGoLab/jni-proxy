@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// ElementListenerClient wraps the gRPC ElementListenerService client.
+type ElementListenerClient struct {
+	svc pb.ElementListenerServiceClient
+}
+
+// NewElementListenerClient creates a new ElementListener client.
+func NewElementListenerClient(cc grpc.ClientConnInterface) *ElementListenerClient {
+	return &ElementListenerClient{
+		svc: pb.NewElementListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ElementListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EndElementListenerClient wraps the gRPC EndElementListenerService client.
 type EndElementListenerClient struct {
 	svc pb.EndElementListenerServiceClient
@@ -25,6 +46,15 @@ func NewEndElementListenerClient(cc grpc.ClientConnInterface) *EndElementListene
 func (c *EndElementListenerClient) End(ctx context.Context) error {
 	_, err := c.svc.End(ctx, &pb.EndRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EndElementListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ElementClient wraps the gRPC ElementService client.
@@ -134,6 +164,27 @@ func (c *ElementClient) ToString(ctx context.Context) (string, error) {
 	return resp.GetResult(), nil
 }
 
+// TextElementListenerClient wraps the gRPC TextElementListenerService client.
+type TextElementListenerClient struct {
+	svc pb.TextElementListenerServiceClient
+}
+
+// NewTextElementListenerClient creates a new TextElementListener client.
+func NewTextElementListenerClient(cc grpc.ClientConnInterface) *TextElementListenerClient {
+	return &TextElementListenerClient{
+		svc: pb.NewTextElementListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextElementListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StartElementListenerClient wraps the gRPC StartElementListenerService client.
 type StartElementListenerClient struct {
 	svc pb.StartElementListenerServiceClient
@@ -152,6 +203,15 @@ func (c *StartElementListenerClient) Start(ctx context.Context, arg0 int64) erro
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StartElementListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EndTextElementListenerClient wraps the gRPC EndTextElementListenerService client.
@@ -174,6 +234,15 @@ func (c *EndTextElementListenerClient) End(ctx context.Context, arg0 string) err
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EndTextElementListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RootElementClient wraps the gRPC RootElementService client.
 type RootElementClient struct {
 	svc pb.RootElementServiceClient
@@ -193,6 +262,17 @@ func (c *RootElementClient) GetContentHandler(ctx context.Context, handle int64)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RootElementClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RootElementToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

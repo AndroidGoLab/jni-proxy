@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/nfc"
@@ -16,6 +15,42 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// TagLostExceptionServer implements pb.TagLostExceptionServiceServer.
+type TagLostExceptionServer struct {
+	pb.UnimplementedTagLostExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *TagLostExceptionServer) NewTagLostException(ctx context.Context, req *pb.NewTagLostExceptionRequest) (*pb.NewTagLostExceptionResponse, error) {
+	obj, err := jnipkg.NewTagLostException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewTagLostExceptionResponse{Result: handle}, nil
+}
+
+func (s *TagLostExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TagLostException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // NdefRecordServer implements pb.NdefRecordServiceServer.
 type NdefRecordServer struct {
@@ -689,6 +724,20 @@ func (s *ManagerServer) GetDefaultAdapter(ctx context.Context, req *pb.GetDefaul
 	return &pb.GetDefaultAdapterResponse{Result: handle}, nil
 }
 
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AntennaInfoServer implements pb.AntennaInfoServiceServer.
 type AntennaInfoServer struct {
 	pb.UnimplementedAntennaInfoServiceServer
@@ -801,4 +850,54 @@ func (s *AntennaInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToPa
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *AntennaInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AntennaInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// FormatExceptionServer implements pb.FormatExceptionServiceServer.
+type FormatExceptionServer struct {
+	pb.UnimplementedFormatExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *FormatExceptionServer) NewFormatException(ctx context.Context, req *pb.NewFormatExceptionRequest) (*pb.NewFormatExceptionResponse, error) {
+	obj, err := jnipkg.NewFormatException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewFormatExceptionResponse{Result: handle}, nil
+}
+
+func (s *FormatExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FormatException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

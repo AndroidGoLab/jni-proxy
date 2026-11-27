@@ -335,6 +335,17 @@ func (c *SuggestionSpanClient) WriteToParcel(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SuggestionSpanClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextAppearanceSpanClient wraps the gRPC TextAppearanceSpanService client.
 type TextAppearanceSpanClient struct {
 	svc pb.TextAppearanceSpanServiceClient
@@ -859,6 +870,15 @@ func (c *TabStopSpanClient) GetTabStop(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TabStopSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TabStopSpanToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TabStopSpanStandardClient wraps the gRPC TabStopSpanStandardService client.
 type TabStopSpanStandardClient struct {
 	svc pb.TabStopSpanStandardServiceClient
@@ -883,6 +903,27 @@ func (c *TabStopSpanStandardClient) GetTabStop(ctx context.Context) (int32, erro
 // ToString calls the ToString RPC.
 func (c *TabStopSpanStandardClient) ToString(ctx context.Context) (string, error) {
 	resp, err := c.svc.ToString(ctx, &pb.TabStopSpanStandardToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UpdateLayoutClient wraps the gRPC UpdateLayoutService client.
+type UpdateLayoutClient struct {
+	svc pb.UpdateLayoutServiceClient
+}
+
+// NewUpdateLayoutClient creates a new UpdateLayout client.
+func NewUpdateLayoutClient(cc grpc.ClientConnInterface) *UpdateLayoutClient {
+	return &UpdateLayoutClient{
+		svc: pb.NewUpdateLayoutServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UpdateLayoutClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UpdateLayoutToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1035,6 +1076,17 @@ func (c *SuggestionRangeSpanClient) WriteToParcel(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SuggestionRangeSpanClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LineBreakConfigSpanClient wraps the gRPC LineBreakConfigSpanService client.
 type LineBreakConfigSpanClient struct {
 	svc pb.LineBreakConfigSpanServiceClient
@@ -1142,6 +1194,27 @@ func (c *LineBreakConfigSpanClient) CreateNoHyphenationSpan(ctx context.Context,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// UpdateAppearanceClient wraps the gRPC UpdateAppearanceService client.
+type UpdateAppearanceClient struct {
+	svc pb.UpdateAppearanceServiceClient
+}
+
+// NewUpdateAppearanceClient creates a new UpdateAppearance client.
+func NewUpdateAppearanceClient(cc grpc.ClientConnInterface) *UpdateAppearanceClient {
+	return &UpdateAppearanceClient{
+		svc: pb.NewUpdateAppearanceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UpdateAppearanceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UpdateAppearanceToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1307,6 +1380,17 @@ func (c *TtsSpanClient) WriteToParcel(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanBuilderClient wraps the gRPC TtsSpanBuilderService client.
 type TtsSpanBuilderClient struct {
 	svc pb.TtsSpanBuilderServiceClient
@@ -1324,6 +1408,15 @@ func (c *TtsSpanBuilderClient) Build(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1358,6 +1451,15 @@ func (c *TtsSpanCardinalBuilderClient) SetNumber1_1(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanCardinalBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanCardinalBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1414,6 +1516,15 @@ func (c *TtsSpanDateBuilderClient) SetYear(ctx context.Context, arg0 int32) (int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanDateBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanDateBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1476,6 +1587,15 @@ func (c *TtsSpanDecimalBuilderClient) SetIntegerPart1_1(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanDecimalBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanDecimalBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanDigitsBuilderClient wraps the gRPC TtsSpanDigitsBuilderService client.
 type TtsSpanDigitsBuilderClient struct {
 	svc pb.TtsSpanDigitsBuilderServiceClient
@@ -1495,6 +1615,15 @@ func (c *TtsSpanDigitsBuilderClient) SetDigits(ctx context.Context, arg0 string)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanDigitsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanDigitsBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1540,6 +1669,15 @@ func (c *TtsSpanDurationBuilderClient) SetSeconds(ctx context.Context, arg0 int3
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanDurationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanDurationBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1656,6 +1794,15 @@ func (c *TtsSpanElectronicBuilderClient) SetUsername(ctx context.Context, arg0 s
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanElectronicBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanElectronicBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanFractionBuilderClient wraps the gRPC TtsSpanFractionBuilderService client.
 type TtsSpanFractionBuilderClient struct {
 	svc pb.TtsSpanFractionBuilderServiceClient
@@ -1730,6 +1877,15 @@ func (c *TtsSpanFractionBuilderClient) SetNumerator1_1(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanFractionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanFractionBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1856,6 +2012,15 @@ func (c *TtsSpanMeasureBuilderClient) SetUnit(ctx context.Context, arg0 string) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanMeasureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanMeasureBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanMoneyBuilderClient wraps the gRPC TtsSpanMoneyBuilderService client.
 type TtsSpanMoneyBuilderClient struct {
 	svc pb.TtsSpanMoneyBuilderServiceClient
@@ -1923,6 +2088,15 @@ func (c *TtsSpanMoneyBuilderClient) SetQuantity(ctx context.Context, arg0 string
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanMoneyBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanMoneyBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanOrdinalBuilderClient wraps the gRPC TtsSpanOrdinalBuilderService client.
 type TtsSpanOrdinalBuilderClient struct {
 	svc pb.TtsSpanOrdinalBuilderServiceClient
@@ -1953,6 +2127,36 @@ func (c *TtsSpanOrdinalBuilderClient) SetNumber1_1(ctx context.Context, arg0 int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanOrdinalBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanOrdinalBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TtsSpanSemioticClassBuilderClient wraps the gRPC TtsSpanSemioticClassBuilderService client.
+type TtsSpanSemioticClassBuilderClient struct {
+	svc pb.TtsSpanSemioticClassBuilderServiceClient
+}
+
+// NewTtsSpanSemioticClassBuilderClient creates a new TtsSpanSemioticClassBuilder client.
+func NewTtsSpanSemioticClassBuilderClient(cc grpc.ClientConnInterface) *TtsSpanSemioticClassBuilderClient {
+	return &TtsSpanSemioticClassBuilderClient{
+		svc: pb.NewTtsSpanSemioticClassBuilderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanSemioticClassBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanSemioticClassBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2002,6 +2206,15 @@ func (c *TtsSpanTelephoneBuilderClient) SetNumberParts(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanTelephoneBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanTelephoneBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanTextBuilderClient wraps the gRPC TtsSpanTextBuilderService client.
 type TtsSpanTextBuilderClient struct {
 	svc pb.TtsSpanTextBuilderServiceClient
@@ -2021,6 +2234,15 @@ func (c *TtsSpanTextBuilderClient) SetText(ctx context.Context, arg0 string) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanTextBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanTextBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2070,6 +2292,15 @@ func (c *TtsSpanTimeBuilderClient) SetSeconds(ctx context.Context, arg0 int32) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TtsSpanTimeBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanTimeBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TtsSpanVerbatimBuilderClient wraps the gRPC TtsSpanVerbatimBuilderService client.
 type TtsSpanVerbatimBuilderClient struct {
 	svc pb.TtsSpanVerbatimBuilderServiceClient
@@ -2089,6 +2320,15 @@ func (c *TtsSpanVerbatimBuilderClient) SetVerbatim(ctx context.Context, arg0 str
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TtsSpanVerbatimBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TtsSpanVerbatimBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2177,6 +2417,27 @@ func (c *RelativeSizeSpanClient) WriteToParcel(ctx context.Context, handle int64
 	return err
 }
 
+// ParagraphStyleClient wraps the gRPC ParagraphStyleService client.
+type ParagraphStyleClient struct {
+	svc pb.ParagraphStyleServiceClient
+}
+
+// NewParagraphStyleClient creates a new ParagraphStyle client.
+func NewParagraphStyleClient(cc grpc.ClientConnInterface) *ParagraphStyleClient {
+	return &ParagraphStyleClient{
+		svc: pb.NewParagraphStyleServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ParagraphStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ParagraphStyleToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EasyEditSpanClient wraps the gRPC EasyEditSpanService client.
 type EasyEditSpanClient struct {
 	svc pb.EasyEditSpanServiceClient
@@ -2219,6 +2480,17 @@ func (c *EasyEditSpanClient) WriteToParcel(ctx context.Context, handle int64, ar
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EasyEditSpanClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // URLSpanClient wraps the gRPC URLSpanService client.
@@ -2447,6 +2719,15 @@ func (c *ReplacementSpanClient) UpdateMeasureState(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ReplacementSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ReplacementSpanToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LineHeightSpanClient wraps the gRPC LineHeightSpanService client.
 type LineHeightSpanClient struct {
 	svc pb.LineHeightSpanServiceClient
@@ -2470,6 +2751,15 @@ func (c *LineHeightSpanClient) ChooseHeight(ctx context.Context, arg0 string, ar
 		Arg5: arg5,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LineHeightSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LineHeightSpanToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LineHeightSpanStandardClient wraps the gRPC LineHeightSpanStandardService client.
@@ -2533,6 +2823,15 @@ func (c *LineHeightSpanStandardClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LineHeightSpanStandardClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LineHeightSpanStandardToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LineHeightSpanWithDensityClient wraps the gRPC LineHeightSpanWithDensityService client.
 type LineHeightSpanWithDensityClient struct {
 	svc pb.LineHeightSpanWithDensityServiceClient
@@ -2559,6 +2858,15 @@ func (c *LineHeightSpanWithDensityClient) ChooseHeight(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LineHeightSpanWithDensityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LineHeightSpanWithDensityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AlignmentSpanClient wraps the gRPC AlignmentSpanService client.
 type AlignmentSpanClient struct {
 	svc pb.AlignmentSpanServiceClient
@@ -2576,6 +2884,15 @@ func (c *AlignmentSpanClient) GetAlignment(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetAlignment(ctx, &pb.GetAlignmentRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AlignmentSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AlignmentSpanToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2667,6 +2984,15 @@ func (c *LineBackgroundSpanClient) DrawBackground(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LineBackgroundSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LineBackgroundSpanToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LineBackgroundSpanStandardClient wraps the gRPC LineBackgroundSpanStandardService client.
 type LineBackgroundSpanStandardClient struct {
 	svc pb.LineBackgroundSpanStandardServiceClient
@@ -2731,6 +3057,15 @@ func (c *LineBackgroundSpanStandardClient) WriteToParcel(ctx context.Context, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LineBackgroundSpanStandardClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LineBackgroundSpanStandardToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DrawableMarginSpanClient wraps the gRPC DrawableMarginSpanService client.
@@ -2961,6 +3296,15 @@ func (c *LeadingMarginSpanClient) GetLeadingMargin(ctx context.Context, arg0 boo
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LeadingMarginSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LeadingMarginSpanToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LeadingMarginSpanLeadingMarginSpan2Client wraps the gRPC LeadingMarginSpanLeadingMarginSpan2Service client.
 type LeadingMarginSpanLeadingMarginSpan2Client struct {
 	svc pb.LeadingMarginSpanLeadingMarginSpan2ServiceClient
@@ -2978,6 +3322,15 @@ func (c *LeadingMarginSpanLeadingMarginSpan2Client) GetLeadingMarginLineCount(ct
 	resp, err := c.svc.GetLeadingMarginLineCount(ctx, &pb.GetLeadingMarginLineCountRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LeadingMarginSpanLeadingMarginSpan2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LeadingMarginSpanLeadingMarginSpan2ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3051,6 +3404,15 @@ func (c *LeadingMarginSpanStandardClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LeadingMarginSpanStandardClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LeadingMarginSpanStandardToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CharacterStyleClient wraps the gRPC CharacterStyleService client.
 type CharacterStyleClient struct {
 	svc pb.CharacterStyleServiceClient
@@ -3080,6 +3442,15 @@ func (c *CharacterStyleClient) UpdateDrawState(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CharacterStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CharacterStyleToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Wrap calls the Wrap RPC.
 func (c *CharacterStyleClient) Wrap(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Wrap(ctx, &pb.WrapRequest{
@@ -3087,6 +3458,27 @@ func (c *CharacterStyleClient) Wrap(ctx context.Context, arg0 int64) (int64, err
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// WrapTogetherSpanClient wraps the gRPC WrapTogetherSpanService client.
+type WrapTogetherSpanClient struct {
+	svc pb.WrapTogetherSpanServiceClient
+}
+
+// NewWrapTogetherSpanClient creates a new WrapTogetherSpan client.
+func NewWrapTogetherSpanClient(cc grpc.ClientConnInterface) *WrapTogetherSpanClient {
+	return &WrapTogetherSpanClient{
+		svc: pb.NewWrapTogetherSpanServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WrapTogetherSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WrapTogetherSpanToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3480,6 +3872,15 @@ func (c *MetricAffectingSpanClient) GetUnderlying0_1(ctx context.Context) (int64
 	resp, err := c.svc.GetUnderlying0_1(ctx, &pb.GetUnderlying0_1Request{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MetricAffectingSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MetricAffectingSpanToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

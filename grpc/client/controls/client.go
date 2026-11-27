@@ -21,6 +21,15 @@ func NewDeviceTypesClient(cc grpc.ClientConnInterface) *DeviceTypesClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceTypesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ValidDeviceType calls the ValidDeviceType RPC.
 func (c *DeviceTypesClient) ValidDeviceType(ctx context.Context, arg0 int32) (bool, error) {
 	resp, err := c.svc.ValidDeviceType(ctx, &pb.ValidDeviceTypeRequest{
@@ -80,6 +89,15 @@ func (c *ProviderServiceClient) OnUnbind(ctx context.Context, arg0 int64) (bool,
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ProviderServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -239,6 +257,15 @@ func (c *ControlClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int3
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ControlClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ControlStatefulBuilderClient wraps the gRPC ControlStatefulBuilderService client.
@@ -405,6 +432,15 @@ func (c *ControlStatefulBuilderClient) SetZone(ctx context.Context, arg0 string)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ControlStatefulBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ControlStatelessBuilderClient wraps the gRPC ControlStatelessBuilderService client.
 type ControlStatelessBuilderClient struct {
 	svc pb.ControlStatelessBuilderServiceClient
@@ -521,6 +557,15 @@ func (c *ControlStatelessBuilderClient) SetZone(ctx context.Context, arg0 string
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ControlStatelessBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/pdf"
@@ -123,6 +122,20 @@ func (s *DocumentServer) WriteTo(ctx context.Context, req *pb.WriteToRequest) (*
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToResponse{}, nil
+}
+
+func (s *DocumentServer) ToString(ctx context.Context, req *pb.DocumentToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Document{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CanvasServer implements pb.CanvasServiceServer.
@@ -1710,6 +1723,20 @@ func (s *CanvasServer) Translate(ctx context.Context, req *pb.TranslateRequest) 
 	return &pb.TranslateResponse{}, nil
 }
 
+func (s *CanvasServer) ToString(ctx context.Context, req *pb.CanvasToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Canvas{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RendererPreVServer implements pb.RendererPreVServiceServer.
 type RendererPreVServer struct {
 	pb.UnimplementedRendererPreVServiceServer
@@ -1821,6 +1848,20 @@ func (s *RendererPreVServer) Write(ctx context.Context, req *pb.WriteRequest) (*
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteResponse{}, nil
+}
+
+func (s *RendererPreVServer) ToString(ctx context.Context, req *pb.RendererPreVToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RendererPreV{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RendererServer implements pb.RendererServiceServer.
@@ -1948,6 +1989,20 @@ func (s *RendererServer) Write(ctx context.Context, req *pb.WriteRequest) (*pb.W
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteResponse{}, nil
+}
+
+func (s *RendererServer) ToString(ctx context.Context, req *pb.RendererToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Renderer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ParcelFileDescriptorServer implements pb.ParcelFileDescriptorServiceServer.
@@ -2127,7 +2182,7 @@ func (s *ParcelFileDescriptorServer) GetStatSize(ctx context.Context, req *pb.Ge
 	return &pb.GetStatSizeResponse{Result: result}, nil
 }
 
-func (s *ParcelFileDescriptorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ParcelFileDescriptorServer) ToString(ctx context.Context, req *pb.ParcelFileDescriptorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4383,6 +4438,20 @@ func (s *PaintServer) SetXfermode(ctx context.Context, req *pb.SetXfermodeReques
 	return &pb.SetXfermodeResponse{Result: handle}, nil
 }
 
+func (s *PaintServer) ToString(ctx context.Context, req *pb.PaintToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Paint{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PrintedPdfDocumentServer implements pb.PrintedPdfDocumentServiceServer.
 type PrintedPdfDocumentServer struct {
 	pb.UnimplementedPrintedPdfDocumentServiceServer
@@ -4477,4 +4546,18 @@ func (s *PrintedPdfDocumentServer) StartPage(ctx context.Context, req *pb.Printe
 		}
 	}
 	return &pb.StartPageResponse{Result: handle}, nil
+}
+
+func (s *PrintedPdfDocumentServer) ToString(ctx context.Context, req *pb.PrintedPdfDocumentToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.PrintedPdfDocument{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

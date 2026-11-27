@@ -2547,6 +2547,22 @@ var telephonyManagerUnregisterTelephonyCallbackCmd = &cobra.Command{
 	},
 }
 
+var telephonyManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyManagerGetMaximumCallComposerPictureSizeCmd = &cobra.Command{
 	Use:   "get-maximum-call-composer-picture-size",
 	Short: "GetMaximumCallComposerPictureSize RPC",
@@ -2600,6 +2616,22 @@ var telephonyManagerCallComposerExceptionGetIOExceptionCmd = &cobra.Command{
 	},
 }
 
+var telephonyManagerCallComposerExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerCallComposerExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyManagerCellInfoCallbackCmd = &cobra.Command{
 	Use:   "manager-cell-info-callback",
 	Short: "ManagerCellInfoCallbackService operations",
@@ -2627,6 +2659,43 @@ var telephonyManagerCellInfoCallbackOnErrorCmd = &cobra.Command{
 	},
 }
 
+var telephonyManagerCellInfoCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerCellInfoCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyManagerModemErrorExceptionCmd = &cobra.Command{
+	Use:   "manager-modem-error-exception",
+	Short: "ManagerModemErrorExceptionService operations",
+}
+
+var telephonyManagerModemErrorExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerModemErrorExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyManagerNetworkSlicingExceptionCmd = &cobra.Command{
 	Use:   "manager-network-slicing-exception",
 	Short: "ManagerNetworkSlicingExceptionService operations",
@@ -2639,6 +2708,27 @@ var telephonyManagerNetworkSlicingExceptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewManagerNetworkSlicingExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyManagerTimeoutExceptionCmd = &cobra.Command{
+	Use:   "manager-timeout-exception",
+	Short: "ManagerTimeoutExceptionService operations",
+}
+
+var telephonyManagerTimeoutExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerTimeoutExceptionServiceClient(grpcConn)
 		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
@@ -2696,6 +2786,22 @@ var telephonyManagerUssdResponseCallbackOnReceiveUssdResponseFailedCmd = &cobra.
 			req.Arg2 = v
 		}
 		resp, err := client.OnReceiveUssdResponseFailed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyManagerUssdResponseCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerUssdResponseCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3326,6 +3432,22 @@ var telephonyMbmsGroupCallSessionCloseCmd = &cobra.Command{
 	},
 }
 
+var telephonyMbmsGroupCallSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMbmsGroupCallSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyMbmsGroupCallSessionCreate4Cmd = &cobra.Command{
 	Use:   "create4",
 	Short: "Create4 RPC",
@@ -3535,6 +3657,22 @@ var telephonyNetworkScanStopScanCmd = &cobra.Command{
 		client := pb.NewNetworkScanServiceClient(grpcConn)
 		req := &pb.StopScanRequest{}
 		resp, err := client.StopScan(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyNetworkScanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkScanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4615,6 +4753,22 @@ var telephonyVisualVoicemailSmsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telephonyVisualVoicemailSmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualVoicemailSmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionInfoCmd = &cobra.Command{
 	Use:   "subscription-info",
 	Short: "SubscriptionInfoService operations",
@@ -5573,6 +5727,22 @@ var telephonySmsManagerSetSmscAddressCmd = &cobra.Command{
 	},
 }
 
+var telephonySmsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySmsManagerGetDefaultCmd = &cobra.Command{
 	Use:   "get-default",
 	Short: "GetDefault RPC",
@@ -5641,6 +5811,22 @@ var telephonySmsManagerFinancialSmsCallbackOnFinancialSmsMessagesCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.OnFinancialSmsMessages(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonySmsManagerFinancialSmsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsManagerFinancialSmsCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5913,6 +6099,43 @@ var telephonyAvailableNetworkInfoBuilderSetPriorityCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPriority(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAvailableNetworkInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAvailableNetworkInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyDisconnectCauseCmd = &cobra.Command{
+	Use:   "disconnect-cause",
+	Short: "DisconnectCauseService operations",
+}
+
+var telephonyDisconnectCauseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisconnectCauseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6885,6 +7108,22 @@ var telephonyVisualVoicemailServiceOnStoppedCmd = &cobra.Command{
 	},
 }
 
+var telephonyVisualVoicemailServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualVoicemailServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyVisualVoicemailServiceVisualVoicemailTaskCmd = &cobra.Command{
 	Use:   "visual-voicemail-service-visual-voicemail-task",
 	Short: "VisualVoicemailServiceVisualVoicemailTaskService operations",
@@ -6934,6 +7173,22 @@ var telephonyVisualVoicemailServiceVisualVoicemailTaskHashCodeCmd = &cobra.Comma
 		client := pb.NewVisualVoicemailServiceVisualVoicemailTaskServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyVisualVoicemailServiceVisualVoicemailTaskToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualVoicemailServiceVisualVoicemailTaskServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7205,6 +7460,22 @@ var telephonyMbmsDownloadSessionSetTempFileRootDirectoryCmd = &cobra.Command{
 	},
 }
 
+var telephonyMbmsDownloadSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMbmsDownloadSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyMbmsDownloadSessionCreate3Cmd = &cobra.Command{
 	Use:   "create3",
 	Short: "Create3 RPC",
@@ -7362,6 +7633,62 @@ var telephonyCellSignalStrengthHashCodeCmd = &cobra.Command{
 	},
 }
 
+var telephonyCellSignalStrengthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCellSignalStrengthServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackCmd = &cobra.Command{
+	Use:   "callback",
+	Short: "CallbackService operations",
+}
+
+var telephonyCallbackNewCallbackCmd = &cobra.Command{
+	Use:   "new-callback",
+	Short: "NewCallback RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceClient(grpcConn)
+		req := &pb.NewCallbackRequest{}
+		resp, err := client.NewCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceClient(grpcConn)
+		req := &pb.CallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackActiveDataSubscriptionIdListenerCmd = &cobra.Command{
 	Use:   "callback-active-data-subscription-id-listener",
 	Short: "CallbackActiveDataSubscriptionIdListenerService operations",
@@ -7386,6 +7713,22 @@ var telephonyCallbackActiveDataSubscriptionIdListenerOnActiveDataSubscriptionIdC
 	},
 }
 
+var telephonyCallbackActiveDataSubscriptionIdListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackActiveDataSubscriptionIdListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackBarringInfoListenerCmd = &cobra.Command{
 	Use:   "callback-barring-info-listener",
 	Short: "CallbackBarringInfoListenerService operations",
@@ -7403,6 +7746,22 @@ var telephonyCallbackBarringInfoListenerOnBarringInfoChangedCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnBarringInfoChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackBarringInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackBarringInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7437,6 +7796,22 @@ var telephonyCallbackCallDisconnectCauseListenerOnCallDisconnectCauseChangedCmd 
 	},
 }
 
+var telephonyCallbackCallDisconnectCauseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCallDisconnectCauseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackCallForwardingIndicatorListenerCmd = &cobra.Command{
 	Use:   "callback-call-forwarding-indicator-listener",
 	Short: "CallbackCallForwardingIndicatorListenerService operations",
@@ -7454,6 +7829,22 @@ var telephonyCallbackCallForwardingIndicatorListenerOnCallForwardingIndicatorCha
 			req.Arg0 = v
 		}
 		resp, err := client.OnCallForwardingIndicatorChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackCallForwardingIndicatorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCallForwardingIndicatorListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7485,6 +7876,22 @@ var telephonyCallbackCallStateListenerOnCallStateChangedCmd = &cobra.Command{
 	},
 }
 
+var telephonyCallbackCallStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCallStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackCarrierNetworkListenerCmd = &cobra.Command{
 	Use:   "callback-carrier-network-listener",
 	Short: "CallbackCarrierNetworkListenerService operations",
@@ -7502,6 +7909,43 @@ var telephonyCallbackCarrierNetworkListenerOnCarrierNetworkChangeCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.OnCarrierNetworkChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackCarrierNetworkListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCarrierNetworkListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackCellInfoListenerCmd = &cobra.Command{
+	Use:   "callback-cell-info-listener",
+	Short: "CallbackCellInfoListenerService operations",
+}
+
+var telephonyCallbackCellInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCellInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7533,6 +7977,22 @@ var telephonyCallbackCellLocationListenerOnCellLocationChangedCmd = &cobra.Comma
 	},
 }
 
+var telephonyCallbackCellLocationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackCellLocationListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackDataActivationStateListenerCmd = &cobra.Command{
 	Use:   "callback-data-activation-state-listener",
 	Short: "CallbackDataActivationStateListenerService operations",
@@ -7557,6 +8017,22 @@ var telephonyCallbackDataActivationStateListenerOnDataActivationStateChangedCmd 
 	},
 }
 
+var telephonyCallbackDataActivationStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackDataActivationStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackDataActivityListenerCmd = &cobra.Command{
 	Use:   "callback-data-activity-listener",
 	Short: "CallbackDataActivityListenerService operations",
@@ -7574,6 +8050,22 @@ var telephonyCallbackDataActivityListenerOnDataActivityCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDataActivity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackDataActivityListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackDataActivityListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7608,6 +8100,22 @@ var telephonyCallbackDataConnectionStateListenerOnDataConnectionStateChangedCmd 
 	},
 }
 
+var telephonyCallbackDataConnectionStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackDataConnectionStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackDisplayInfoListenerCmd = &cobra.Command{
 	Use:   "callback-display-info-listener",
 	Short: "CallbackDisplayInfoListenerService operations",
@@ -7625,6 +8133,43 @@ var telephonyCallbackDisplayInfoListenerOnDisplayInfoChangedCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnDisplayInfoChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackDisplayInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackDisplayInfoListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackEmergencyNumberListListenerCmd = &cobra.Command{
+	Use:   "callback-emergency-number-list-listener",
+	Short: "CallbackEmergencyNumberListListenerService operations",
+}
+
+var telephonyCallbackEmergencyNumberListListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackEmergencyNumberListListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7656,6 +8201,22 @@ var telephonyCallbackImsCallDisconnectCauseListenerOnImsCallDisconnectCauseChang
 	},
 }
 
+var telephonyCallbackImsCallDisconnectCauseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackImsCallDisconnectCauseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackMessageWaitingIndicatorListenerCmd = &cobra.Command{
 	Use:   "callback-message-waiting-indicator-listener",
 	Short: "CallbackMessageWaitingIndicatorListenerService operations",
@@ -7680,6 +8241,43 @@ var telephonyCallbackMessageWaitingIndicatorListenerOnMessageWaitingIndicatorCha
 	},
 }
 
+var telephonyCallbackMessageWaitingIndicatorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackMessageWaitingIndicatorListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackPhysicalChannelConfigListenerCmd = &cobra.Command{
+	Use:   "callback-physical-channel-config-listener",
+	Short: "CallbackPhysicalChannelConfigListenerService operations",
+}
+
+var telephonyCallbackPhysicalChannelConfigListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackPhysicalChannelConfigListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackPreciseDataConnectionStateListenerCmd = &cobra.Command{
 	Use:   "callback-precise-data-connection-state-listener",
 	Short: "CallbackPreciseDataConnectionStateListenerService operations",
@@ -7697,6 +8295,22 @@ var telephonyCallbackPreciseDataConnectionStateListenerOnPreciseDataConnectionSt
 			req.Arg0 = v
 		}
 		resp, err := client.OnPreciseDataConnectionStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackPreciseDataConnectionStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackPreciseDataConnectionStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7740,6 +8354,22 @@ var telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd = &cobra.
 	},
 }
 
+var telephonyCallbackRegistrationFailedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackRegistrationFailedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackServiceStateListenerCmd = &cobra.Command{
 	Use:   "callback-service-state-listener",
 	Short: "CallbackServiceStateListenerService operations",
@@ -7757,6 +8387,22 @@ var telephonyCallbackServiceStateListenerOnServiceStateChangedCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.OnServiceStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackServiceStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7788,6 +8434,22 @@ var telephonyCallbackSignalStrengthsListenerOnSignalStrengthsChangedCmd = &cobra
 	},
 }
 
+var telephonyCallbackSignalStrengthsListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackSignalStrengthsListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCallbackUserMobileDataStateListenerCmd = &cobra.Command{
 	Use:   "callback-user-mobile-data-state-listener",
 	Short: "CallbackUserMobileDataStateListenerService operations",
@@ -7805,6 +8467,22 @@ var telephonyCallbackUserMobileDataStateListenerOnUserMobileDataStateChangedCmd 
 			req.Arg0 = v
 		}
 		resp, err := client.OnUserMobileDataStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCallbackUserMobileDataStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackUserMobileDataStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8078,6 +8756,22 @@ var telephonySignalStrengthUpdateRequestBuilderSetReportingRequestedWhileIdleCmd
 			req.Arg0 = v
 		}
 		resp, err := client.SetReportingRequestedWhileIdle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonySignalStrengthUpdateRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignalStrengthUpdateRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8386,6 +9080,25 @@ var telephonyPhoneNumberUtilsNewPhoneNumberUtilsCmd = &cobra.Command{
 		client := pb.NewPhoneNumberUtilsServiceClient(grpcConn)
 		req := &pb.NewPhoneNumberUtilsRequest{}
 		resp, err := client.NewPhoneNumberUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyPhoneNumberUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPhoneNumberUtilsServiceClient(grpcConn)
+		req := &pb.PhoneNumberUtilsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9597,6 +10310,22 @@ var telephonyVisualVoicemailSmsFilterSettingsBuilderSetDestinationPortCmd = &cob
 			req.Arg0 = v
 		}
 		resp, err := client.SetDestinationPort(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyVisualVoicemailSmsFilterSettingsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualVoicemailSmsFilterSettingsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10829,6 +11558,27 @@ var telephonyNeighboringCellInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telephonyDataFailCauseCmd = &cobra.Command{
+	Use:   "data-fail-cause",
+	Short: "DataFailCauseService operations",
+}
+
+var telephonyDataFailCauseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataFailCauseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionManagerCmd = &cobra.Command{
 	Use:   "subscription-manager",
 	Short: "SubscriptionManagerService operations",
@@ -11472,6 +12222,22 @@ var telephonySubscriptionManagerSwitchToSubscriptionCmd = &cobra.Command{
 	},
 }
 
+var telephonySubscriptionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscriptionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionManagerFromCmd = &cobra.Command{
 	Use:   "from",
 	Short: "From RPC",
@@ -11668,6 +12434,22 @@ var telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerOnOpp
 	},
 }
 
+var telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscriptionManagerOnOpportunisticSubscriptionsChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionManagerOnSubscriptionsChangedListenerCmd = &cobra.Command{
 	Use:   "subscription-manager-on-subscriptions-changed-listener",
 	Short: "SubscriptionManagerOnSubscriptionsChangedListenerService operations",
@@ -11682,6 +12464,22 @@ var telephonySubscriptionManagerOnSubscriptionsChangedListenerOnSubscriptionsCha
 		client := pb.NewSubscriptionManagerOnSubscriptionsChangedListenerServiceClient(grpcConn)
 		req := &pb.OnSubscriptionsChangedRequest{}
 		resp, err := client.OnSubscriptionsChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonySubscriptionManagerOnSubscriptionsChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscriptionManagerOnSubscriptionsChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12571,6 +13369,25 @@ var telephonyPhoneStateListenerOnUserMobileDataStateChangedCmd = &cobra.Command{
 	},
 }
 
+var telephonyPhoneStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPhoneStateListenerServiceClient(grpcConn)
+		req := &pb.PhoneStateListenerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionPlanCmd = &cobra.Command{
 	Use:   "subscription-plan",
 	Short: "SubscriptionPlanService operations",
@@ -12982,6 +13799,22 @@ var telephonySubscriptionPlanBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var telephonySubscriptionPlanBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscriptionPlanBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySubscriptionPlanBuilderCreateNonrecurringCmd = &cobra.Command{
 	Use:   "create-nonrecurring",
 	Short: "CreateNonrecurring RPC",
@@ -13280,6 +14113,46 @@ var telephonyCellIdentityGsmWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telephonyScanManagerCmd = &cobra.Command{
+	Use:   "scan-manager",
+	Short: "ScanManagerService operations",
+}
+
+var telephonyScanManagerNewScanManagerCmd = &cobra.Command{
+	Use:   "new-scan-manager",
+	Short: "NewScanManager RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanManagerServiceClient(grpcConn)
+		req := &pb.NewScanManagerRequest{}
+		resp, err := client.NewScanManager(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyScanManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanManagerServiceClient(grpcConn)
+		req := &pb.ScanManagerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyScanManagerNetworkScanCallbackCmd = &cobra.Command{
 	Use:   "scan-manager-network-scan-callback",
 	Short: "ScanManagerNetworkScanCallbackService operations",
@@ -13313,6 +14186,22 @@ var telephonyScanManagerNetworkScanCallbackOnErrorCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyScanManagerNetworkScanCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanManagerNetworkScanCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13573,6 +14462,25 @@ var telephonyNetworkScanRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyNetworkScanRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkScanRequestServiceClient(grpcConn)
+		req := &pb.NetworkScanRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13871,6 +14779,22 @@ var telephonyCellLocationCmd = &cobra.Command{
 	Short: "CellLocationService operations",
 }
 
+var telephonyCellLocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCellLocationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCellLocationGetEmptyCmd = &cobra.Command{
 	Use:   "get-empty",
 	Short: "GetEmpty RPC",
@@ -13896,6 +14820,132 @@ var telephonyCellLocationRequestLocationUpdateCmd = &cobra.Command{
 		client := pb.NewCellLocationServiceClient(grpcConn)
 		req := &pb.RequestLocationUpdateRequest{}
 		resp, err := client.RequestLocationUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsCmd = &cobra.Command{
+	Use:   "access-network-constants",
+	Short: "AccessNetworkConstantsService operations",
+}
+
+var telephonyAccessNetworkConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsAccessNetworkTypeCmd = &cobra.Command{
+	Use:   "access-network-constants-access-network-type",
+	Short: "AccessNetworkConstantsAccessNetworkTypeService operations",
+}
+
+var telephonyAccessNetworkConstantsAccessNetworkTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsAccessNetworkTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsEutranBandCmd = &cobra.Command{
+	Use:   "access-network-constants-eutran-band",
+	Short: "AccessNetworkConstantsEutranBandService operations",
+}
+
+var telephonyAccessNetworkConstantsEutranBandToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsEutranBandServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsGeranBandCmd = &cobra.Command{
+	Use:   "access-network-constants-geran-band",
+	Short: "AccessNetworkConstantsGeranBandService operations",
+}
+
+var telephonyAccessNetworkConstantsGeranBandToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsGeranBandServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsNgranBandsCmd = &cobra.Command{
+	Use:   "access-network-constants-ngran-bands",
+	Short: "AccessNetworkConstantsNgranBandsService operations",
+}
+
+var telephonyAccessNetworkConstantsNgranBandsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsNgranBandsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyAccessNetworkConstantsUtranBandCmd = &cobra.Command{
+	Use:   "access-network-constants-utran-band",
+	Short: "AccessNetworkConstantsUtranBandService operations",
+}
+
+var telephonyAccessNetworkConstantsUtranBandToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccessNetworkConstantsUtranBandServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14562,6 +15612,22 @@ var telephonySmsMessageIsStatusReportMessageCmd = &cobra.Command{
 	},
 }
 
+var telephonySmsMessageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsMessageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySmsMessageCalculateLength2Cmd = &cobra.Command{
 	Use:   "calculate-length2",
 	Short: "CalculateLength2 RPC",
@@ -14728,6 +15794,22 @@ var telephonySmsMessageGetTPLayerLengthForPDUCmd = &cobra.Command{
 var telephonySmsMessageMessageClassCmd = &cobra.Command{
 	Use:   "sms-message-message-class",
 	Short: "SmsMessageMessageClassService operations",
+}
+
+var telephonySmsMessageMessageClassToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSmsMessageMessageClassServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var telephonySmsMessageMessageClassValuesCmd = &cobra.Command{
@@ -15767,6 +16849,22 @@ var telephonyCellIdentityWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var telephonyCellIdentityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCellIdentityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCellIdentityWcdmaCmd = &cobra.Command{
 	Use:   "cell-identity-wcdma",
 	Short: "CellIdentityWcdmaService operations",
@@ -16104,6 +17202,25 @@ var telephonyPhoneNumberFormattingTextWatcherOnTextChangedCmd = &cobra.Command{
 	},
 }
 
+var telephonyPhoneNumberFormattingTextWatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPhoneNumberFormattingTextWatcherServiceClient(grpcConn)
+		req := &pb.PhoneNumberFormattingTextWatcherToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonySignalThresholdInfoCmd = &cobra.Command{
 	Use:   "signal-threshold-info",
 	Short: "SignalThresholdInfoService operations",
@@ -16391,6 +17508,22 @@ var telephonySignalThresholdInfoBuilderSetThresholdsCmd = &cobra.Command{
 	},
 }
 
+var telephonySignalThresholdInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignalThresholdInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyMbmsStreamingSessionCmd = &cobra.Command{
 	Use:   "mbms-streaming-session",
 	Short: "MbmsStreamingSessionService operations",
@@ -16430,6 +17563,22 @@ var telephonyMbmsStreamingSessionStartStreamingCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.StartStreaming(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyMbmsStreamingSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMbmsStreamingSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16907,6 +18056,22 @@ var telephonyCarrierConfigManagerUnregisterCarrierConfigChangeListenerCmd = &cob
 	},
 }
 
+var telephonyCarrierConfigManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var telephonyCarrierConfigManagerIsConfigForIdentifiedCarrierCmd = &cobra.Command{
 	Use:   "is-config-for-identified-carrier",
 	Short: "IsConfigForIdentifiedCarrier RPC",
@@ -16919,6 +18084,48 @@ var telephonyCarrierConfigManagerIsConfigForIdentifiedCarrierCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.IsConfigForIdentifiedCarrier(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerApnCmd = &cobra.Command{
+	Use:   "carrier-config-manager-apn",
+	Short: "CarrierConfigManagerApnService operations",
+}
+
+var telephonyCarrierConfigManagerApnToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerApnServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerBsfCmd = &cobra.Command{
+	Use:   "carrier-config-manager-bsf",
+	Short: "CarrierConfigManagerBsfService operations",
+}
+
+var telephonyCarrierConfigManagerBsfToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerBsfServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16952,6 +18159,253 @@ var telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChang
 			req.Arg3 = v
 		}
 		resp, err := client.OnCarrierConfigChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerCarrierConfigChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerCarrierConfigChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerGpsCmd = &cobra.Command{
+	Use:   "carrier-config-manager-gps",
+	Short: "CarrierConfigManagerGpsService operations",
+}
+
+var telephonyCarrierConfigManagerGpsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerGpsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims",
+	Short: "CarrierConfigManagerImsService operations",
+}
+
+var telephonyCarrierConfigManagerImsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsEmergencyCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-emergency",
+	Short: "CarrierConfigManagerImsEmergencyService operations",
+}
+
+var telephonyCarrierConfigManagerImsEmergencyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsEmergencyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsRttCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-rtt",
+	Short: "CarrierConfigManagerImsRttService operations",
+}
+
+var telephonyCarrierConfigManagerImsRttToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsRttServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsServiceEntitlementCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-service-entitlement",
+	Short: "CarrierConfigManagerImsServiceEntitlementService operations",
+}
+
+var telephonyCarrierConfigManagerImsServiceEntitlementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsServiceEntitlementServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsSmsCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-sms",
+	Short: "CarrierConfigManagerImsSmsService operations",
+}
+
+var telephonyCarrierConfigManagerImsSmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsSmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsSsCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-ss",
+	Short: "CarrierConfigManagerImsSsService operations",
+}
+
+var telephonyCarrierConfigManagerImsSsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsSsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsVoiceCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-voice",
+	Short: "CarrierConfigManagerImsVoiceService operations",
+}
+
+var telephonyCarrierConfigManagerImsVoiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsVoiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsVtCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-vt",
+	Short: "CarrierConfigManagerImsVtService operations",
+}
+
+var telephonyCarrierConfigManagerImsVtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsVtServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerImsWfcCmd = &cobra.Command{
+	Use:   "carrier-config-manager-ims-wfc",
+	Short: "CarrierConfigManagerImsWfcService operations",
+}
+
+var telephonyCarrierConfigManagerImsWfcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerImsWfcServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var telephonyCarrierConfigManagerIwlanCmd = &cobra.Command{
+	Use:   "carrier-config-manager-iwlan",
+	Short: "CarrierConfigManagerIwlanService operations",
+}
+
+var telephonyCarrierConfigManagerIwlanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarrierConfigManagerIwlanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17196,17 +18650,24 @@ func init() {
 	telephonyManagerCmd.AddCommand(telephonyManagerSwitchMultiSimConfigCmd)
 	telephonyManagerUnregisterTelephonyCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyManagerCmd.AddCommand(telephonyManagerUnregisterTelephonyCallbackCmd)
+	telephonyManagerCmd.AddCommand(telephonyManagerToStringCmd)
 	telephonyManagerCmd.AddCommand(telephonyManagerGetMaximumCallComposerPictureSizeCmd)
 	telephonyCmd.AddCommand(telephonyManagerCmd)
 	telephonyManagerCallComposerExceptionCmd.AddCommand(telephonyManagerCallComposerExceptionGetErrorCodeCmd)
 	telephonyManagerCallComposerExceptionCmd.AddCommand(telephonyManagerCallComposerExceptionGetIOExceptionCmd)
+	telephonyManagerCallComposerExceptionCmd.AddCommand(telephonyManagerCallComposerExceptionToStringCmd)
 	telephonyCmd.AddCommand(telephonyManagerCallComposerExceptionCmd)
 	telephonyManagerCellInfoCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyManagerCellInfoCallbackOnErrorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonyManagerCellInfoCallbackCmd.AddCommand(telephonyManagerCellInfoCallbackOnErrorCmd)
+	telephonyManagerCellInfoCallbackCmd.AddCommand(telephonyManagerCellInfoCallbackToStringCmd)
 	telephonyCmd.AddCommand(telephonyManagerCellInfoCallbackCmd)
+	telephonyManagerModemErrorExceptionCmd.AddCommand(telephonyManagerModemErrorExceptionToStringCmd)
+	telephonyCmd.AddCommand(telephonyManagerModemErrorExceptionCmd)
 	telephonyManagerNetworkSlicingExceptionCmd.AddCommand(telephonyManagerNetworkSlicingExceptionToStringCmd)
 	telephonyCmd.AddCommand(telephonyManagerNetworkSlicingExceptionCmd)
+	telephonyManagerTimeoutExceptionCmd.AddCommand(telephonyManagerTimeoutExceptionToStringCmd)
+	telephonyCmd.AddCommand(telephonyManagerTimeoutExceptionCmd)
 	telephonyManagerUssdResponseCallbackOnReceiveUssdResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyManagerUssdResponseCallbackOnReceiveUssdResponseCmd.Flags().String("arg1", "", "arg1 (string)")
 	telephonyManagerUssdResponseCallbackOnReceiveUssdResponseCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -17215,6 +18676,7 @@ func init() {
 	telephonyManagerUssdResponseCallbackOnReceiveUssdResponseFailedCmd.Flags().String("arg1", "", "arg1 (string)")
 	telephonyManagerUssdResponseCallbackOnReceiveUssdResponseFailedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	telephonyManagerUssdResponseCallbackCmd.AddCommand(telephonyManagerUssdResponseCallbackOnReceiveUssdResponseFailedCmd)
+	telephonyManagerUssdResponseCallbackCmd.AddCommand(telephonyManagerUssdResponseCallbackToStringCmd)
 	telephonyCmd.AddCommand(telephonyManagerUssdResponseCallbackCmd)
 	telephonyUiccCardInfoCmd.AddCommand(telephonyUiccCardInfoDescribeContentsCmd)
 	telephonyUiccCardInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17264,6 +18726,7 @@ func init() {
 	telephonyCellInfoTdscdmaCmd.AddCommand(telephonyCellInfoTdscdmaGetCellIdentity0_1Cmd)
 	telephonyCmd.AddCommand(telephonyCellInfoTdscdmaCmd)
 	telephonyMbmsGroupCallSessionCmd.AddCommand(telephonyMbmsGroupCallSessionCloseCmd)
+	telephonyMbmsGroupCallSessionCmd.AddCommand(telephonyMbmsGroupCallSessionToStringCmd)
 	telephonyMbmsGroupCallSessionCreate4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsGroupCallSessionCreate4Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyMbmsGroupCallSessionCreate4Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17287,6 +18750,7 @@ func init() {
 	telephonyClosedSubscriberGroupInfoCmd.AddCommand(telephonyClosedSubscriberGroupInfoWriteToParcelCmd)
 	telephonyCmd.AddCommand(telephonyClosedSubscriberGroupInfoCmd)
 	telephonyNetworkScanCmd.AddCommand(telephonyNetworkScanStopScanCmd)
+	telephonyNetworkScanCmd.AddCommand(telephonyNetworkScanToStringCmd)
 	telephonyCmd.AddCommand(telephonyNetworkScanCmd)
 	telephonyDisplayInfoCmd.AddCommand(telephonyDisplayInfoDescribeContentsCmd)
 	telephonyDisplayInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17372,6 +18836,7 @@ func init() {
 	telephonyVisualVoicemailSmsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyVisualVoicemailSmsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyVisualVoicemailSmsCmd.AddCommand(telephonyVisualVoicemailSmsWriteToParcelCmd)
+	telephonyVisualVoicemailSmsCmd.AddCommand(telephonyVisualVoicemailSmsToStringCmd)
 	telephonyCmd.AddCommand(telephonyVisualVoicemailSmsCmd)
 	telephonySubscriptionInfoCreateIconBitmapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySubscriptionInfoCmd.AddCommand(telephonySubscriptionInfoCreateIconBitmapCmd)
@@ -17482,6 +18947,7 @@ func init() {
 	telephonySmsManagerCmd.AddCommand(telephonySmsManagerSendTextMessageWithoutPersistingCmd)
 	telephonySmsManagerSetSmscAddressCmd.Flags().String("arg0", "", "arg0 (string)")
 	telephonySmsManagerCmd.AddCommand(telephonySmsManagerSetSmscAddressCmd)
+	telephonySmsManagerCmd.AddCommand(telephonySmsManagerToStringCmd)
 	telephonySmsManagerCmd.AddCommand(telephonySmsManagerGetDefaultCmd)
 	telephonySmsManagerCmd.AddCommand(telephonySmsManagerGetDefaultSmsSubscriptionIdCmd)
 	telephonySmsManagerGetSmsManagerForSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -17489,6 +18955,7 @@ func init() {
 	telephonyCmd.AddCommand(telephonySmsManagerCmd)
 	telephonySmsManagerFinancialSmsCallbackOnFinancialSmsMessagesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySmsManagerFinancialSmsCallbackCmd.AddCommand(telephonySmsManagerFinancialSmsCallbackOnFinancialSmsMessagesCmd)
+	telephonySmsManagerFinancialSmsCallbackCmd.AddCommand(telephonySmsManagerFinancialSmsCallbackToStringCmd)
 	telephonyCmd.AddCommand(telephonySmsManagerFinancialSmsCallbackCmd)
 	telephonyAvailableNetworkInfoNewAvailableNetworkInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyAvailableNetworkInfoNewAvailableNetworkInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -17522,7 +18989,10 @@ func init() {
 	telephonyAvailableNetworkInfoBuilderCmd.AddCommand(telephonyAvailableNetworkInfoBuilderBuildCmd)
 	telephonyAvailableNetworkInfoBuilderSetPriorityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyAvailableNetworkInfoBuilderCmd.AddCommand(telephonyAvailableNetworkInfoBuilderSetPriorityCmd)
+	telephonyAvailableNetworkInfoBuilderCmd.AddCommand(telephonyAvailableNetworkInfoBuilderToStringCmd)
 	telephonyCmd.AddCommand(telephonyAvailableNetworkInfoBuilderCmd)
+	telephonyDisconnectCauseCmd.AddCommand(telephonyDisconnectCauseToStringCmd)
+	telephonyCmd.AddCommand(telephonyDisconnectCauseCmd)
 	telephonyCellInfoLteCmd.AddCommand(telephonyCellInfoLteDescribeContentsCmd)
 	telephonyCellInfoLteEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCellInfoLteCmd.AddCommand(telephonyCellInfoLteEqualsCmd)
@@ -17602,11 +19072,13 @@ func init() {
 	telephonyVisualVoicemailServiceCmd.AddCommand(telephonyVisualVoicemailServiceOnSmsReceivedCmd)
 	telephonyVisualVoicemailServiceOnStoppedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyVisualVoicemailServiceCmd.AddCommand(telephonyVisualVoicemailServiceOnStoppedCmd)
+	telephonyVisualVoicemailServiceCmd.AddCommand(telephonyVisualVoicemailServiceToStringCmd)
 	telephonyCmd.AddCommand(telephonyVisualVoicemailServiceCmd)
 	telephonyVisualVoicemailServiceVisualVoicemailTaskEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyVisualVoicemailServiceVisualVoicemailTaskCmd.AddCommand(telephonyVisualVoicemailServiceVisualVoicemailTaskEqualsCmd)
 	telephonyVisualVoicemailServiceVisualVoicemailTaskCmd.AddCommand(telephonyVisualVoicemailServiceVisualVoicemailTaskFinishCmd)
 	telephonyVisualVoicemailServiceVisualVoicemailTaskCmd.AddCommand(telephonyVisualVoicemailServiceVisualVoicemailTaskHashCodeCmd)
+	telephonyVisualVoicemailServiceVisualVoicemailTaskCmd.AddCommand(telephonyVisualVoicemailServiceVisualVoicemailTaskToStringCmd)
 	telephonyCmd.AddCommand(telephonyVisualVoicemailServiceVisualVoicemailTaskCmd)
 	telephonyMbmsDownloadSessionAddProgressListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsDownloadSessionAddProgressListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -17638,6 +19110,7 @@ func init() {
 	telephonyMbmsDownloadSessionCmd.AddCommand(telephonyMbmsDownloadSessionResetDownloadKnowledgeCmd)
 	telephonyMbmsDownloadSessionSetTempFileRootDirectoryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsDownloadSessionCmd.AddCommand(telephonyMbmsDownloadSessionSetTempFileRootDirectoryCmd)
+	telephonyMbmsDownloadSessionCmd.AddCommand(telephonyMbmsDownloadSessionToStringCmd)
 	telephonyMbmsDownloadSessionCreate3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsDownloadSessionCreate3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonyMbmsDownloadSessionCreate3Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17655,50 +19128,75 @@ func init() {
 	telephonyCellSignalStrengthCmd.AddCommand(telephonyCellSignalStrengthGetDbmCmd)
 	telephonyCellSignalStrengthCmd.AddCommand(telephonyCellSignalStrengthGetLevelCmd)
 	telephonyCellSignalStrengthCmd.AddCommand(telephonyCellSignalStrengthHashCodeCmd)
+	telephonyCellSignalStrengthCmd.AddCommand(telephonyCellSignalStrengthToStringCmd)
 	telephonyCmd.AddCommand(telephonyCellSignalStrengthCmd)
+	telephonyCallbackCmd.AddCommand(telephonyCallbackNewCallbackCmd)
+	telephonyCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyCallbackCmd.AddCommand(telephonyCallbackToStringCmd)
+	telephonyCmd.AddCommand(telephonyCallbackCmd)
 	telephonyCallbackActiveDataSubscriptionIdListenerOnActiveDataSubscriptionIdChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackActiveDataSubscriptionIdListenerCmd.AddCommand(telephonyCallbackActiveDataSubscriptionIdListenerOnActiveDataSubscriptionIdChangedCmd)
+	telephonyCallbackActiveDataSubscriptionIdListenerCmd.AddCommand(telephonyCallbackActiveDataSubscriptionIdListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackActiveDataSubscriptionIdListenerCmd)
 	telephonyCallbackBarringInfoListenerOnBarringInfoChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackBarringInfoListenerCmd.AddCommand(telephonyCallbackBarringInfoListenerOnBarringInfoChangedCmd)
+	telephonyCallbackBarringInfoListenerCmd.AddCommand(telephonyCallbackBarringInfoListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackBarringInfoListenerCmd)
 	telephonyCallbackCallDisconnectCauseListenerOnCallDisconnectCauseChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackCallDisconnectCauseListenerOnCallDisconnectCauseChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCallbackCallDisconnectCauseListenerCmd.AddCommand(telephonyCallbackCallDisconnectCauseListenerOnCallDisconnectCauseChangedCmd)
+	telephonyCallbackCallDisconnectCauseListenerCmd.AddCommand(telephonyCallbackCallDisconnectCauseListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackCallDisconnectCauseListenerCmd)
 	telephonyCallbackCallForwardingIndicatorListenerOnCallForwardingIndicatorChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonyCallbackCallForwardingIndicatorListenerCmd.AddCommand(telephonyCallbackCallForwardingIndicatorListenerOnCallForwardingIndicatorChangedCmd)
+	telephonyCallbackCallForwardingIndicatorListenerCmd.AddCommand(telephonyCallbackCallForwardingIndicatorListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackCallForwardingIndicatorListenerCmd)
 	telephonyCallbackCallStateListenerOnCallStateChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackCallStateListenerCmd.AddCommand(telephonyCallbackCallStateListenerOnCallStateChangedCmd)
+	telephonyCallbackCallStateListenerCmd.AddCommand(telephonyCallbackCallStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackCallStateListenerCmd)
 	telephonyCallbackCarrierNetworkListenerOnCarrierNetworkChangeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonyCallbackCarrierNetworkListenerCmd.AddCommand(telephonyCallbackCarrierNetworkListenerOnCarrierNetworkChangeCmd)
+	telephonyCallbackCarrierNetworkListenerCmd.AddCommand(telephonyCallbackCarrierNetworkListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackCarrierNetworkListenerCmd)
+	telephonyCallbackCellInfoListenerCmd.AddCommand(telephonyCallbackCellInfoListenerToStringCmd)
+	telephonyCmd.AddCommand(telephonyCallbackCellInfoListenerCmd)
 	telephonyCallbackCellLocationListenerOnCellLocationChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackCellLocationListenerCmd.AddCommand(telephonyCallbackCellLocationListenerOnCellLocationChangedCmd)
+	telephonyCallbackCellLocationListenerCmd.AddCommand(telephonyCallbackCellLocationListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackCellLocationListenerCmd)
 	telephonyCallbackDataActivationStateListenerOnDataActivationStateChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackDataActivationStateListenerCmd.AddCommand(telephonyCallbackDataActivationStateListenerOnDataActivationStateChangedCmd)
+	telephonyCallbackDataActivationStateListenerCmd.AddCommand(telephonyCallbackDataActivationStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackDataActivationStateListenerCmd)
 	telephonyCallbackDataActivityListenerOnDataActivityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackDataActivityListenerCmd.AddCommand(telephonyCallbackDataActivityListenerOnDataActivityCmd)
+	telephonyCallbackDataActivityListenerCmd.AddCommand(telephonyCallbackDataActivityListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackDataActivityListenerCmd)
 	telephonyCallbackDataConnectionStateListenerOnDataConnectionStateChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCallbackDataConnectionStateListenerOnDataConnectionStateChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCallbackDataConnectionStateListenerCmd.AddCommand(telephonyCallbackDataConnectionStateListenerOnDataConnectionStateChangedCmd)
+	telephonyCallbackDataConnectionStateListenerCmd.AddCommand(telephonyCallbackDataConnectionStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackDataConnectionStateListenerCmd)
 	telephonyCallbackDisplayInfoListenerOnDisplayInfoChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackDisplayInfoListenerCmd.AddCommand(telephonyCallbackDisplayInfoListenerOnDisplayInfoChangedCmd)
+	telephonyCallbackDisplayInfoListenerCmd.AddCommand(telephonyCallbackDisplayInfoListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackDisplayInfoListenerCmd)
+	telephonyCallbackEmergencyNumberListListenerCmd.AddCommand(telephonyCallbackEmergencyNumberListListenerToStringCmd)
+	telephonyCmd.AddCommand(telephonyCallbackEmergencyNumberListListenerCmd)
 	telephonyCallbackImsCallDisconnectCauseListenerOnImsCallDisconnectCauseChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackImsCallDisconnectCauseListenerCmd.AddCommand(telephonyCallbackImsCallDisconnectCauseListenerOnImsCallDisconnectCauseChangedCmd)
+	telephonyCallbackImsCallDisconnectCauseListenerCmd.AddCommand(telephonyCallbackImsCallDisconnectCauseListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackImsCallDisconnectCauseListenerCmd)
 	telephonyCallbackMessageWaitingIndicatorListenerOnMessageWaitingIndicatorChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonyCallbackMessageWaitingIndicatorListenerCmd.AddCommand(telephonyCallbackMessageWaitingIndicatorListenerOnMessageWaitingIndicatorChangedCmd)
+	telephonyCallbackMessageWaitingIndicatorListenerCmd.AddCommand(telephonyCallbackMessageWaitingIndicatorListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackMessageWaitingIndicatorListenerCmd)
+	telephonyCallbackPhysicalChannelConfigListenerCmd.AddCommand(telephonyCallbackPhysicalChannelConfigListenerToStringCmd)
+	telephonyCmd.AddCommand(telephonyCallbackPhysicalChannelConfigListenerCmd)
 	telephonyCallbackPreciseDataConnectionStateListenerOnPreciseDataConnectionStateChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackPreciseDataConnectionStateListenerCmd.AddCommand(telephonyCallbackPreciseDataConnectionStateListenerOnPreciseDataConnectionStateChangedCmd)
+	telephonyCallbackPreciseDataConnectionStateListenerCmd.AddCommand(telephonyCallbackPreciseDataConnectionStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackPreciseDataConnectionStateListenerCmd)
 	telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -17706,15 +19204,19 @@ func init() {
 	telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	telephonyCallbackRegistrationFailedListenerCmd.AddCommand(telephonyCallbackRegistrationFailedListenerOnRegistrationFailedCmd)
+	telephonyCallbackRegistrationFailedListenerCmd.AddCommand(telephonyCallbackRegistrationFailedListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackRegistrationFailedListenerCmd)
 	telephonyCallbackServiceStateListenerOnServiceStateChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackServiceStateListenerCmd.AddCommand(telephonyCallbackServiceStateListenerOnServiceStateChangedCmd)
+	telephonyCallbackServiceStateListenerCmd.AddCommand(telephonyCallbackServiceStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackServiceStateListenerCmd)
 	telephonyCallbackSignalStrengthsListenerOnSignalStrengthsChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCallbackSignalStrengthsListenerCmd.AddCommand(telephonyCallbackSignalStrengthsListenerOnSignalStrengthsChangedCmd)
+	telephonyCallbackSignalStrengthsListenerCmd.AddCommand(telephonyCallbackSignalStrengthsListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackSignalStrengthsListenerCmd)
 	telephonyCallbackUserMobileDataStateListenerOnUserMobileDataStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonyCallbackUserMobileDataStateListenerCmd.AddCommand(telephonyCallbackUserMobileDataStateListenerOnUserMobileDataStateChangedCmd)
+	telephonyCallbackUserMobileDataStateListenerCmd.AddCommand(telephonyCallbackUserMobileDataStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCallbackUserMobileDataStateListenerCmd)
 	telephonyIccOpenLogicalChannelResponseCmd.AddCommand(telephonyIccOpenLogicalChannelResponseDescribeContentsCmd)
 	telephonyIccOpenLogicalChannelResponseCmd.AddCommand(telephonyIccOpenLogicalChannelResponseGetChannelCmd)
@@ -17739,6 +19241,7 @@ func init() {
 	telephonySignalStrengthUpdateRequestBuilderCmd.AddCommand(telephonySignalStrengthUpdateRequestBuilderBuildCmd)
 	telephonySignalStrengthUpdateRequestBuilderSetReportingRequestedWhileIdleCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonySignalStrengthUpdateRequestBuilderCmd.AddCommand(telephonySignalStrengthUpdateRequestBuilderSetReportingRequestedWhileIdleCmd)
+	telephonySignalStrengthUpdateRequestBuilderCmd.AddCommand(telephonySignalStrengthUpdateRequestBuilderToStringCmd)
 	telephonyCmd.AddCommand(telephonySignalStrengthUpdateRequestBuilderCmd)
 	telephonyBarringInfoCmd.AddCommand(telephonyBarringInfoDescribeContentsCmd)
 	telephonyBarringInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17766,6 +19269,8 @@ func init() {
 	telephonyBarringInfoBarringServiceInfoCmd.AddCommand(telephonyBarringInfoBarringServiceInfoWriteToParcelCmd)
 	telephonyCmd.AddCommand(telephonyBarringInfoBarringServiceInfoCmd)
 	telephonyPhoneNumberUtilsCmd.AddCommand(telephonyPhoneNumberUtilsNewPhoneNumberUtilsCmd)
+	telephonyPhoneNumberUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyPhoneNumberUtilsCmd.AddCommand(telephonyPhoneNumberUtilsToStringCmd)
 	telephonyPhoneNumberUtilsAddTtsSpanCmd.Flags().Int64("handle", 0, "handle (int64)")
 	telephonyPhoneNumberUtilsAddTtsSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyPhoneNumberUtilsAddTtsSpanCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -17943,6 +19448,7 @@ func init() {
 	telephonyVisualVoicemailSmsFilterSettingsBuilderCmd.AddCommand(telephonyVisualVoicemailSmsFilterSettingsBuilderSetClientPrefixCmd)
 	telephonyVisualVoicemailSmsFilterSettingsBuilderSetDestinationPortCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyVisualVoicemailSmsFilterSettingsBuilderCmd.AddCommand(telephonyVisualVoicemailSmsFilterSettingsBuilderSetDestinationPortCmd)
+	telephonyVisualVoicemailSmsFilterSettingsBuilderCmd.AddCommand(telephonyVisualVoicemailSmsFilterSettingsBuilderToStringCmd)
 	telephonyCmd.AddCommand(telephonyVisualVoicemailSmsFilterSettingsBuilderCmd)
 	telephonyRadioAccessSpecifierNewRadioAccessSpecifierCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyRadioAccessSpecifierNewRadioAccessSpecifierCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18071,6 +19577,8 @@ func init() {
 	telephonyNeighboringCellInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyNeighboringCellInfoCmd.AddCommand(telephonyNeighboringCellInfoWriteToParcelCmd)
 	telephonyCmd.AddCommand(telephonyNeighboringCellInfoCmd)
+	telephonyDataFailCauseCmd.AddCommand(telephonyDataFailCauseToStringCmd)
+	telephonyCmd.AddCommand(telephonyDataFailCauseCmd)
 	telephonySubscriptionManagerAddOnOpportunisticSubscriptionsChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySubscriptionManagerAddOnOpportunisticSubscriptionsChangedListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerAddOnOpportunisticSubscriptionsChangedListenerCmd)
@@ -18145,6 +19653,7 @@ func init() {
 	telephonySubscriptionManagerSwitchToSubscriptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonySubscriptionManagerSwitchToSubscriptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerSwitchToSubscriptionCmd)
+	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerToStringCmd)
 	telephonySubscriptionManagerFromCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerFromCmd)
 	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerGetActiveDataSubscriptionIdCmd)
@@ -18162,8 +19671,10 @@ func init() {
 	telephonySubscriptionManagerCmd.AddCommand(telephonySubscriptionManagerIsValidSubscriptionIdCmd)
 	telephonyCmd.AddCommand(telephonySubscriptionManagerCmd)
 	telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerCmd.AddCommand(telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerOnOpportunisticSubscriptionsChangedCmd)
+	telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerCmd.AddCommand(telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonySubscriptionManagerOnOpportunisticSubscriptionsChangedListenerCmd)
 	telephonySubscriptionManagerOnSubscriptionsChangedListenerCmd.AddCommand(telephonySubscriptionManagerOnSubscriptionsChangedListenerOnSubscriptionsChangedCmd)
+	telephonySubscriptionManagerOnSubscriptionsChangedListenerCmd.AddCommand(telephonySubscriptionManagerOnSubscriptionsChangedListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonySubscriptionManagerOnSubscriptionsChangedListenerCmd)
 	telephonyCellSignalStrengthNrCmd.AddCommand(telephonyCellSignalStrengthNrDescribeContentsCmd)
 	telephonyCellSignalStrengthNrEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -18261,6 +19772,8 @@ func init() {
 	telephonyPhoneStateListenerOnUserMobileDataStateChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	telephonyPhoneStateListenerOnUserMobileDataStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	telephonyPhoneStateListenerCmd.AddCommand(telephonyPhoneStateListenerOnUserMobileDataStateChangedCmd)
+	telephonyPhoneStateListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyPhoneStateListenerCmd.AddCommand(telephonyPhoneStateListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyPhoneStateListenerCmd)
 	telephonySubscriptionPlanCmd.AddCommand(telephonySubscriptionPlanCycleIteratorCmd)
 	telephonySubscriptionPlanCmd.AddCommand(telephonySubscriptionPlanDescribeContentsCmd)
@@ -18297,6 +19810,7 @@ func init() {
 	telephonySubscriptionPlanBuilderCmd.AddCommand(telephonySubscriptionPlanBuilderSetSummaryCmd)
 	telephonySubscriptionPlanBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	telephonySubscriptionPlanBuilderCmd.AddCommand(telephonySubscriptionPlanBuilderSetTitleCmd)
+	telephonySubscriptionPlanBuilderCmd.AddCommand(telephonySubscriptionPlanBuilderToStringCmd)
 	telephonySubscriptionPlanBuilderCreateNonrecurringCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySubscriptionPlanBuilderCreateNonrecurringCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonySubscriptionPlanBuilderCmd.AddCommand(telephonySubscriptionPlanBuilderCreateNonrecurringCmd)
@@ -18323,9 +19837,14 @@ func init() {
 	telephonyCellIdentityGsmWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCellIdentityGsmCmd.AddCommand(telephonyCellIdentityGsmWriteToParcelCmd)
 	telephonyCmd.AddCommand(telephonyCellIdentityGsmCmd)
+	telephonyScanManagerCmd.AddCommand(telephonyScanManagerNewScanManagerCmd)
+	telephonyScanManagerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyScanManagerCmd.AddCommand(telephonyScanManagerToStringCmd)
+	telephonyCmd.AddCommand(telephonyScanManagerCmd)
 	telephonyScanManagerNetworkScanCallbackCmd.AddCommand(telephonyScanManagerNetworkScanCallbackOnCompleteCmd)
 	telephonyScanManagerNetworkScanCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyScanManagerNetworkScanCallbackCmd.AddCommand(telephonyScanManagerNetworkScanCallbackOnErrorCmd)
+	telephonyScanManagerNetworkScanCallbackCmd.AddCommand(telephonyScanManagerNetworkScanCallbackToStringCmd)
 	telephonyCmd.AddCommand(telephonyScanManagerNetworkScanCallbackCmd)
 	telephonyNetworkScanRequestNewNetworkScanRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyNetworkScanRequestNewNetworkScanRequestCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18360,6 +19879,8 @@ func init() {
 	telephonyNetworkScanRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyNetworkScanRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyNetworkScanRequestCmd.AddCommand(telephonyNetworkScanRequestWriteToParcelCmd)
+	telephonyNetworkScanRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyNetworkScanRequestCmd.AddCommand(telephonyNetworkScanRequestToStringCmd)
 	telephonyCmd.AddCommand(telephonyNetworkScanRequestCmd)
 	telephonyCellIdentityLteEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCellIdentityLteCmd.AddCommand(telephonyCellIdentityLteEqualsCmd)
@@ -18382,9 +19903,22 @@ func init() {
 	telephonyCellIdentityLteWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCellIdentityLteCmd.AddCommand(telephonyCellIdentityLteWriteToParcelCmd)
 	telephonyCmd.AddCommand(telephonyCellIdentityLteCmd)
+	telephonyCellLocationCmd.AddCommand(telephonyCellLocationToStringCmd)
 	telephonyCellLocationCmd.AddCommand(telephonyCellLocationGetEmptyCmd)
 	telephonyCellLocationCmd.AddCommand(telephonyCellLocationRequestLocationUpdateCmd)
 	telephonyCmd.AddCommand(telephonyCellLocationCmd)
+	telephonyAccessNetworkConstantsCmd.AddCommand(telephonyAccessNetworkConstantsToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsCmd)
+	telephonyAccessNetworkConstantsAccessNetworkTypeCmd.AddCommand(telephonyAccessNetworkConstantsAccessNetworkTypeToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsAccessNetworkTypeCmd)
+	telephonyAccessNetworkConstantsEutranBandCmd.AddCommand(telephonyAccessNetworkConstantsEutranBandToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsEutranBandCmd)
+	telephonyAccessNetworkConstantsGeranBandCmd.AddCommand(telephonyAccessNetworkConstantsGeranBandToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsGeranBandCmd)
+	telephonyAccessNetworkConstantsNgranBandsCmd.AddCommand(telephonyAccessNetworkConstantsNgranBandsToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsNgranBandsCmd)
+	telephonyAccessNetworkConstantsUtranBandCmd.AddCommand(telephonyAccessNetworkConstantsUtranBandToStringCmd)
+	telephonyCmd.AddCommand(telephonyAccessNetworkConstantsUtranBandCmd)
 	telephonyPreciseDataConnectionStateCmd.AddCommand(telephonyPreciseDataConnectionStateDescribeContentsCmd)
 	telephonyPreciseDataConnectionStateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyPreciseDataConnectionStateCmd.AddCommand(telephonyPreciseDataConnectionStateEqualsCmd)
@@ -18429,6 +19963,7 @@ func init() {
 	telephonySmsMessageCmd.AddCommand(telephonySmsMessageIsReplaceCmd)
 	telephonySmsMessageCmd.AddCommand(telephonySmsMessageIsReplyPathPresentCmd)
 	telephonySmsMessageCmd.AddCommand(telephonySmsMessageIsStatusReportMessageCmd)
+	telephonySmsMessageCmd.AddCommand(telephonySmsMessageToStringCmd)
 	telephonySmsMessageCalculateLength2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	telephonySmsMessageCalculateLength2Cmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	telephonySmsMessageCmd.AddCommand(telephonySmsMessageCalculateLength2Cmd)
@@ -18454,6 +19989,7 @@ func init() {
 	telephonySmsMessageGetTPLayerLengthForPDUCmd.Flags().String("arg0", "", "arg0 (string)")
 	telephonySmsMessageCmd.AddCommand(telephonySmsMessageGetTPLayerLengthForPDUCmd)
 	telephonyCmd.AddCommand(telephonySmsMessageCmd)
+	telephonySmsMessageMessageClassCmd.AddCommand(telephonySmsMessageMessageClassToStringCmd)
 	telephonySmsMessageMessageClassCmd.AddCommand(telephonySmsMessageMessageClassValuesCmd)
 	telephonySmsMessageMessageClassValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	telephonySmsMessageMessageClassCmd.AddCommand(telephonySmsMessageMessageClassValueOfCmd)
@@ -18558,6 +20094,7 @@ func init() {
 	telephonyCellIdentityWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCellIdentityWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCellIdentityCmd.AddCommand(telephonyCellIdentityWriteToParcelCmd)
+	telephonyCellIdentityCmd.AddCommand(telephonyCellIdentityToStringCmd)
 	telephonyCmd.AddCommand(telephonyCellIdentityCmd)
 	telephonyCellIdentityWcdmaEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCellIdentityWcdmaCmd.AddCommand(telephonyCellIdentityWcdmaEqualsCmd)
@@ -18591,6 +20128,8 @@ func init() {
 	telephonyPhoneNumberFormattingTextWatcherOnTextChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	telephonyPhoneNumberFormattingTextWatcherOnTextChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	telephonyPhoneNumberFormattingTextWatcherCmd.AddCommand(telephonyPhoneNumberFormattingTextWatcherOnTextChangedCmd)
+	telephonyPhoneNumberFormattingTextWatcherToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	telephonyPhoneNumberFormattingTextWatcherCmd.AddCommand(telephonyPhoneNumberFormattingTextWatcherToStringCmd)
 	telephonyCmd.AddCommand(telephonyPhoneNumberFormattingTextWatcherCmd)
 	telephonySignalThresholdInfoCmd.AddCommand(telephonySignalThresholdInfoDescribeContentsCmd)
 	telephonySignalThresholdInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -18616,12 +20155,14 @@ func init() {
 	telephonySignalThresholdInfoBuilderCmd.AddCommand(telephonySignalThresholdInfoBuilderSetSignalMeasurementTypeCmd)
 	telephonySignalThresholdInfoBuilderSetThresholdsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonySignalThresholdInfoBuilderCmd.AddCommand(telephonySignalThresholdInfoBuilderSetThresholdsCmd)
+	telephonySignalThresholdInfoBuilderCmd.AddCommand(telephonySignalThresholdInfoBuilderToStringCmd)
 	telephonyCmd.AddCommand(telephonySignalThresholdInfoBuilderCmd)
 	telephonyMbmsStreamingSessionCmd.AddCommand(telephonyMbmsStreamingSessionCloseCmd)
 	telephonyMbmsStreamingSessionStartStreamingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsStreamingSessionStartStreamingCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonyMbmsStreamingSessionStartStreamingCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	telephonyMbmsStreamingSessionCmd.AddCommand(telephonyMbmsStreamingSessionStartStreamingCmd)
+	telephonyMbmsStreamingSessionCmd.AddCommand(telephonyMbmsStreamingSessionToStringCmd)
 	telephonyMbmsStreamingSessionCreate3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyMbmsStreamingSessionCreate3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	telephonyMbmsStreamingSessionCreate3Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -18669,14 +20210,42 @@ func init() {
 	telephonyCarrierConfigManagerCmd.AddCommand(telephonyCarrierConfigManagerRegisterCarrierConfigChangeListenerCmd)
 	telephonyCarrierConfigManagerUnregisterCarrierConfigChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCarrierConfigManagerCmd.AddCommand(telephonyCarrierConfigManagerUnregisterCarrierConfigChangeListenerCmd)
+	telephonyCarrierConfigManagerCmd.AddCommand(telephonyCarrierConfigManagerToStringCmd)
 	telephonyCarrierConfigManagerIsConfigForIdentifiedCarrierCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	telephonyCarrierConfigManagerCmd.AddCommand(telephonyCarrierConfigManagerIsConfigForIdentifiedCarrierCmd)
 	telephonyCmd.AddCommand(telephonyCarrierConfigManagerCmd)
+	telephonyCarrierConfigManagerApnCmd.AddCommand(telephonyCarrierConfigManagerApnToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerApnCmd)
+	telephonyCarrierConfigManagerBsfCmd.AddCommand(telephonyCarrierConfigManagerBsfToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerBsfCmd)
 	telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	telephonyCarrierConfigManagerCarrierConfigChangeListenerCmd.AddCommand(telephonyCarrierConfigManagerCarrierConfigChangeListenerOnCarrierConfigChangedCmd)
+	telephonyCarrierConfigManagerCarrierConfigChangeListenerCmd.AddCommand(telephonyCarrierConfigManagerCarrierConfigChangeListenerToStringCmd)
 	telephonyCmd.AddCommand(telephonyCarrierConfigManagerCarrierConfigChangeListenerCmd)
+	telephonyCarrierConfigManagerGpsCmd.AddCommand(telephonyCarrierConfigManagerGpsToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerGpsCmd)
+	telephonyCarrierConfigManagerImsCmd.AddCommand(telephonyCarrierConfigManagerImsToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsCmd)
+	telephonyCarrierConfigManagerImsEmergencyCmd.AddCommand(telephonyCarrierConfigManagerImsEmergencyToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsEmergencyCmd)
+	telephonyCarrierConfigManagerImsRttCmd.AddCommand(telephonyCarrierConfigManagerImsRttToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsRttCmd)
+	telephonyCarrierConfigManagerImsServiceEntitlementCmd.AddCommand(telephonyCarrierConfigManagerImsServiceEntitlementToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsServiceEntitlementCmd)
+	telephonyCarrierConfigManagerImsSmsCmd.AddCommand(telephonyCarrierConfigManagerImsSmsToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsSmsCmd)
+	telephonyCarrierConfigManagerImsSsCmd.AddCommand(telephonyCarrierConfigManagerImsSsToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsSsCmd)
+	telephonyCarrierConfigManagerImsVoiceCmd.AddCommand(telephonyCarrierConfigManagerImsVoiceToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsVoiceCmd)
+	telephonyCarrierConfigManagerImsVtCmd.AddCommand(telephonyCarrierConfigManagerImsVtToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsVtCmd)
+	telephonyCarrierConfigManagerImsWfcCmd.AddCommand(telephonyCarrierConfigManagerImsWfcToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerImsWfcCmd)
+	telephonyCarrierConfigManagerIwlanCmd.AddCommand(telephonyCarrierConfigManagerIwlanToStringCmd)
+	telephonyCmd.AddCommand(telephonyCarrierConfigManagerIwlanCmd)
 	rootCmd.AddCommand(telephonyCmd)
 }

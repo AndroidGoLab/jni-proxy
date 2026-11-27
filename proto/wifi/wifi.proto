@@ -205,6 +205,9 @@ message ScanResultInformationElementWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ScanResultInformationElementToStringRequest {
+}
+
 message NetworkSuggestionDescribeContentsRequest {
 }
 
@@ -605,6 +608,9 @@ message SetWpa3PassphraseResponse {
   int64 result = 1;
 }
 
+message NetworkSuggestionBuilderToStringRequest {
+}
+
 message NewEnterpriseConfigRequest {
 }
 
@@ -942,6 +948,12 @@ message SetSubjectMatchRequest {
 message SetSubjectMatchResponse {
 }
 
+message EnterpriseConfigEapToStringRequest {
+}
+
+message EnterpriseConfigPhase2ToStringRequest {
+}
+
 message NewMloLinkRequest {
 }
 
@@ -1118,6 +1130,9 @@ message SetSsidPatternResponse {
   int64 result = 1;
 }
 
+message NetworkSpecifierBuilderToStringRequest {
+}
+
 message NewAvailableChannelRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -1194,6 +1209,9 @@ message SetChannelsRequest {
 
 message SetChannelsResponse {
   int64 result = 1;
+}
+
+message SoftApConfigurationBuilderToStringRequest {
 }
 
 message NewConfigurationRequest {
@@ -1279,12 +1297,36 @@ message SetSecurityParamsRequest {
 message SetSecurityParamsResponse {
 }
 
+message ConfigurationAuthAlgorithmToStringRequest {
+}
+
+message ConfigurationGroupCipherToStringRequest {
+}
+
+message ConfigurationGroupMgmtCipherToStringRequest {
+}
+
+message ConfigurationKeyMgmtToStringRequest {
+}
+
+message ConfigurationPairwiseCipherToStringRequest {
+}
+
+message ConfigurationProtocolToStringRequest {
+}
+
+message ConfigurationStatusToStringRequest {
+}
+
 message SupplicantStateDescribeContentsRequest {
 }
 
 message SupplicantStateWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message SupplicantStateToStringRequest {
 }
 
 message ValuesRequest {
@@ -1510,6 +1552,9 @@ message SetRssiResponse {
 
 message InfoBuilderSetSsidRequest {
   int64 arg0 = 1;
+}
+
+message InfoBuilderToStringRequest {
 }
 
 message AddLocalOnlyConnectionFailureListenerRequest {
@@ -2259,6 +2304,9 @@ message ValidateSoftApConfigurationResponse {
   bool result = 1;
 }
 
+message ManagerToStringRequest {
+}
+
 message CalculateSignalLevel2_1Request {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -2285,6 +2333,9 @@ message ManagerAddNetworkResultWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ManagerAddNetworkResultToStringRequest {
+}
+
 message GetInterfaceTypeRequest {
 }
 
@@ -2299,12 +2350,18 @@ message GetPackagesResponse {
   int64 result = 1;
 }
 
+message ManagerInterfaceCreationImpactToStringRequest {
+}
+
 message OnConnectionFailedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
 }
 
 message OnConnectionFailedResponse {
+}
+
+message ManagerLocalOnlyConnectionFailureListenerToStringRequest {
 }
 
 message OnFailedRequest {
@@ -2327,6 +2384,9 @@ message OnStoppedRequest {
 message OnStoppedResponse {
 }
 
+message ManagerLocalOnlyHotspotCallbackToStringRequest {
+}
+
 message CloseRequest {
 }
 
@@ -2345,6 +2405,9 @@ message GetWifiConfigurationRequest {
 
 message GetWifiConfigurationResponse {
   int64 result = 1;
+}
+
+message ManagerLocalOnlyHotspotReservationToStringRequest {
 }
 
 message AcquireRequest {
@@ -2382,6 +2445,9 @@ message OnScanResultsAvailableRequest {
 message OnScanResultsAvailableResponse {
 }
 
+message ManagerScanResultsCallbackToStringRequest {
+}
+
 message OnSubsystemRestartedRequest {
 }
 
@@ -2394,6 +2460,9 @@ message OnSubsystemRestartingRequest {
 message OnSubsystemRestartingResponse {
 }
 
+message ManagerSubsystemRestartTrackingCallbackToStringRequest {
+}
+
 message OnConnectionStatusRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -2402,11 +2471,17 @@ message OnConnectionStatusRequest {
 message OnConnectionStatusResponse {
 }
 
+message ManagerSuggestionConnectionStatusListenerToStringRequest {
+}
+
 message OnUserApprovalStatusChangeRequest {
   int32 arg0 = 1;
 }
 
 message OnUserApprovalStatusChangeResponse {
+}
+
+message ManagerSuggestionUserApprovalStatusListenerToStringRequest {
 }
 
 message SetWorkSourceRequest {
@@ -2425,6 +2500,9 @@ message OnWifiStateChangedRequest {
 message OnWifiStateChangedResponse {
 }
 
+message ManagerWifiStateChangedListenerToStringRequest {
+}
+
 message ManagerWpsCallbackOnStartedRequest {
   string arg0 = 1;
 }
@@ -2433,6 +2511,9 @@ message OnSucceededRequest {
 }
 
 message OnSucceededResponse {
+}
+
+message ManagerWpsCallbackToStringRequest {
 }
 
 message BlockingOptionDescribeContentsRequest {
@@ -2466,6 +2547,12 @@ message SetBlockingBssidOnlyRequest {
 
 message SetBlockingBssidOnlyResponse {
   int64 result = 1;
+}
+
+message BlockingOptionBuilderToStringRequest {
+}
+
+message EasyConnectStatusCallbackToStringRequest {
 }
 
 message NewWpsInfoRequest {
@@ -2505,6 +2592,7 @@ service ScanResultInformationElementService {
   rpc GetIdExt (GetIdExtRequest) returns (GetIdExtResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (ScanResultInformationElementWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ScanResultInformationElementToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkSuggestionService {
@@ -2568,6 +2656,7 @@ service NetworkSuggestionBuilderService {
   rpc SetWpa3EnterpriseConfig (SetWpa3EnterpriseConfigRequest) returns (SetWpa3EnterpriseConfigResponse);
   rpc SetWpa3EnterpriseStandardModeConfig (SetWpa3EnterpriseStandardModeConfigRequest) returns (SetWpa3EnterpriseStandardModeConfigResponse);
   rpc SetWpa3Passphrase (SetWpa3PassphraseRequest) returns (SetWpa3PassphraseResponse);
+  rpc ToString (NetworkSuggestionBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service EnterpriseConfigService {
@@ -2616,6 +2705,14 @@ service EnterpriseConfigService {
   rpc SetSubjectMatch (SetSubjectMatchRequest) returns (SetSubjectMatchResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service EnterpriseConfigEapService {
+  rpc ToString (EnterpriseConfigEapToStringRequest) returns (ToStringResponse);
+}
+
+service EnterpriseConfigPhase2Service {
+  rpc ToString (EnterpriseConfigPhase2ToStringRequest) returns (ToStringResponse);
 }
 
 service MloLinkService {
@@ -2674,6 +2771,7 @@ service NetworkSpecifierBuilderService {
   rpc SetWpa3EnterpriseConfig (SetWpa3EnterpriseConfigRequest) returns (SetWpa3EnterpriseConfigResponse);
   rpc SetWpa3EnterpriseStandardModeConfig (SetWpa3EnterpriseStandardModeConfigRequest) returns (SetWpa3EnterpriseStandardModeConfigResponse);
   rpc SetWpa3Passphrase (SetWpa3PassphraseRequest) returns (SetWpa3PassphraseResponse);
+  rpc ToString (NetworkSpecifierBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service AvailableChannelService {
@@ -2706,6 +2804,7 @@ service SoftApConfigurationService {
 service SoftApConfigurationBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetChannels (SetChannelsRequest) returns (SetChannelsResponse);
+  rpc ToString (SoftApConfigurationBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigurationService {
@@ -2725,9 +2824,38 @@ service ConfigurationService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service ConfigurationAuthAlgorithmService {
+  rpc ToString (ConfigurationAuthAlgorithmToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationGroupCipherService {
+  rpc ToString (ConfigurationGroupCipherToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationGroupMgmtCipherService {
+  rpc ToString (ConfigurationGroupMgmtCipherToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationKeyMgmtService {
+  rpc ToString (ConfigurationKeyMgmtToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationPairwiseCipherService {
+  rpc ToString (ConfigurationPairwiseCipherToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationProtocolService {
+  rpc ToString (ConfigurationProtocolToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigurationStatusService {
+  rpc ToString (ConfigurationStatusToStringRequest) returns (ToStringResponse);
+}
+
 service SupplicantStateService {
   rpc DescribeContents (SupplicantStateDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (SupplicantStateWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SupplicantStateToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
   rpc IsValidState (IsValidStateRequest) returns (IsValidStateResponse);
@@ -2778,6 +2906,7 @@ service InfoBuilderService {
   rpc SetRssi (SetRssiRequest) returns (SetRssiResponse);
   rpc SetSsid (InfoBuilderSetSsidRequest) returns (SetSsidResponse);
   rpc SetSubscriptionId (SetSubscriptionIdRequest) returns (SetSubscriptionIdResponse);
+  rpc ToString (InfoBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -2883,6 +3012,7 @@ service ManagerService {
   rpc UnregisterSubsystemRestartTrackingCallback (UnregisterSubsystemRestartTrackingCallbackRequest) returns (UnregisterSubsystemRestartTrackingCallbackResponse);
   rpc UpdateNetwork (UpdateNetworkRequest) returns (UpdateNetworkResponse);
   rpc ValidateSoftApConfiguration (ValidateSoftApConfigurationRequest) returns (ValidateSoftApConfigurationResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
   rpc CalculateSignalLevel2_1 (CalculateSignalLevel2_1Request) returns (CalculateSignalLevel2_1Response);
   rpc CompareSignalLevel (CompareSignalLevelRequest) returns (CompareSignalLevelResponse);
 }
@@ -2890,6 +3020,7 @@ service ManagerService {
 service ManagerAddNetworkResultService {
   rpc DescribeContents (ManagerAddNetworkResultDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (ManagerAddNetworkResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ManagerAddNetworkResultToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerInterfaceCreationImpactService {
@@ -2897,22 +3028,26 @@ service ManagerInterfaceCreationImpactService {
   rpc GetInterfaceType (GetInterfaceTypeRequest) returns (GetInterfaceTypeResponse);
   rpc GetPackages (GetPackagesRequest) returns (GetPackagesResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ManagerInterfaceCreationImpactToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerLocalOnlyConnectionFailureListenerService {
   rpc OnConnectionFailed (OnConnectionFailedRequest) returns (OnConnectionFailedResponse);
+  rpc ToString (ManagerLocalOnlyConnectionFailureListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerLocalOnlyHotspotCallbackService {
   rpc OnFailed (OnFailedRequest) returns (OnFailedResponse);
   rpc OnStarted (OnStartedRequest) returns (OnStartedResponse);
   rpc OnStopped (OnStoppedRequest) returns (OnStoppedResponse);
+  rpc ToString (ManagerLocalOnlyHotspotCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerLocalOnlyHotspotReservationService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetSoftApConfiguration (GetSoftApConfigurationRequest) returns (GetSoftApConfigurationResponse);
   rpc GetWifiConfiguration (GetWifiConfigurationRequest) returns (GetWifiConfigurationResponse);
+  rpc ToString (ManagerLocalOnlyHotspotReservationToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerMulticastLockService {
@@ -2925,19 +3060,23 @@ service ManagerMulticastLockService {
 
 service ManagerScanResultsCallbackService {
   rpc OnScanResultsAvailable (OnScanResultsAvailableRequest) returns (OnScanResultsAvailableResponse);
+  rpc ToString (ManagerScanResultsCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerSubsystemRestartTrackingCallbackService {
   rpc OnSubsystemRestarted (OnSubsystemRestartedRequest) returns (OnSubsystemRestartedResponse);
   rpc OnSubsystemRestarting (OnSubsystemRestartingRequest) returns (OnSubsystemRestartingResponse);
+  rpc ToString (ManagerSubsystemRestartTrackingCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerSuggestionConnectionStatusListenerService {
   rpc OnConnectionStatus (OnConnectionStatusRequest) returns (OnConnectionStatusResponse);
+  rpc ToString (ManagerSuggestionConnectionStatusListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerSuggestionUserApprovalStatusListenerService {
   rpc OnUserApprovalStatusChange (OnUserApprovalStatusChangeRequest) returns (OnUserApprovalStatusChangeResponse);
+  rpc ToString (ManagerSuggestionUserApprovalStatusListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerWifiLockService {
@@ -2951,12 +3090,14 @@ service ManagerWifiLockService {
 
 service ManagerWifiStateChangedListenerService {
   rpc OnWifiStateChanged (OnWifiStateChangedRequest) returns (OnWifiStateChangedResponse);
+  rpc ToString (ManagerWifiStateChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerWpsCallbackService {
   rpc OnFailed (OnFailedRequest) returns (OnFailedResponse);
   rpc OnStarted (ManagerWpsCallbackOnStartedRequest) returns (OnStartedResponse);
   rpc OnSucceeded (OnSucceededRequest) returns (OnSucceededResponse);
+  rpc ToString (ManagerWpsCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service BlockingOptionService {
@@ -2972,6 +3113,11 @@ service BlockingOptionService {
 service BlockingOptionBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetBlockingBssidOnly (SetBlockingBssidOnlyRequest) returns (SetBlockingBssidOnlyResponse);
+  rpc ToString (BlockingOptionBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service EasyConnectStatusCallbackService {
+  rpc ToString (EasyConnectStatusCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service WpsInfoService {

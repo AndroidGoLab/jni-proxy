@@ -31,6 +31,14 @@ message GetRequestSurfacePackageErrorCodeResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AttachContextRequest {
   int64 arg0 = 1;
 }
@@ -68,6 +76,9 @@ message OnLoadSdkRequest {
 
 message OnLoadSdkResponse {
   int64 result = 1;
+}
+
+message SandboxedSdkProviderToStringRequest {
 }
 
 message AddSdkSandboxProcessDeathCallbackRequest {
@@ -135,6 +146,9 @@ message UnregisterAppOwnedSdkSandboxInterfaceRequest {
 message UnregisterAppOwnedSdkSandboxInterfaceResponse {
 }
 
+message SdkSandboxManagerToStringRequest {
+}
+
 message GetSdkSandboxStateRequest {
 }
 
@@ -146,6 +160,9 @@ message OnSdkSandboxDiedRequest {
 }
 
 message OnSdkSandboxDiedResponse {
+}
+
+message SdkSandboxManagerSdkSandboxProcessDeathCallbackToStringRequest {
 }
 
 message NewSandboxedSdkRequest {
@@ -244,6 +261,7 @@ service RequestSurfacePackageExceptionService {
   rpc NewRequestSurfacePackageException (NewRequestSurfacePackageExceptionRequest) returns (NewRequestSurfacePackageExceptionResponse);
   rpc GetExtraErrorInformation (GetExtraErrorInformationRequest) returns (GetExtraErrorInformationResponse);
   rpc GetRequestSurfacePackageErrorCode (GetRequestSurfacePackageErrorCodeRequest) returns (GetRequestSurfacePackageErrorCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SandboxedSdkProviderService {
@@ -252,6 +270,7 @@ service SandboxedSdkProviderService {
   rpc GetContext (GetContextRequest) returns (GetContextResponse);
   rpc GetView (GetViewRequest) returns (GetViewResponse);
   rpc OnLoadSdk (OnLoadSdkRequest) returns (OnLoadSdkResponse);
+  rpc ToString (SandboxedSdkProviderToStringRequest) returns (ToStringResponse);
 }
 
 service SdkSandboxManagerService {
@@ -264,11 +283,13 @@ service SdkSandboxManagerService {
   rpc StartSdkSandboxActivity (StartSdkSandboxActivityRequest) returns (StartSdkSandboxActivityResponse);
   rpc UnloadSdk (UnloadSdkRequest) returns (UnloadSdkResponse);
   rpc UnregisterAppOwnedSdkSandboxInterface (UnregisterAppOwnedSdkSandboxInterfaceRequest) returns (UnregisterAppOwnedSdkSandboxInterfaceResponse);
+  rpc ToString (SdkSandboxManagerToStringRequest) returns (ToStringResponse);
   rpc GetSdkSandboxState (GetSdkSandboxStateRequest) returns (GetSdkSandboxStateResponse);
 }
 
 service SdkSandboxManagerSdkSandboxProcessDeathCallbackService {
   rpc OnSdkSandboxDied (OnSdkSandboxDiedRequest) returns (OnSdkSandboxDiedResponse);
+  rpc ToString (SdkSandboxManagerSdkSandboxProcessDeathCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service SandboxedSdkService {
@@ -277,6 +298,7 @@ service SandboxedSdkService {
   rpc GetInterface (GetInterfaceRequest) returns (GetInterfaceResponse);
   rpc GetSharedLibraryInfo (GetSharedLibraryInfoRequest) returns (GetSharedLibraryInfoResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppOwnedSdkSandboxInterfaceService {
@@ -286,6 +308,7 @@ service AppOwnedSdkSandboxInterfaceService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LoadSdkExceptionService {
@@ -294,4 +317,5 @@ service LoadSdkExceptionService {
   rpc GetExtraInformation (GetExtraInformationRequest) returns (GetExtraInformationResponse);
   rpc GetLoadSdkErrorCode (GetLoadSdkErrorCodeRequest) returns (GetLoadSdkErrorCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

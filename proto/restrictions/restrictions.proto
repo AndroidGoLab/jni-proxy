@@ -25,7 +25,15 @@ message OnRequestPermissionRequest {
 message OnRequestPermissionResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 service ReceiverService {
   rpc OnReceive (OnReceiveRequest) returns (OnReceiveResponse);
   rpc OnRequestPermission (OnRequestPermissionRequest) returns (OnRequestPermissionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

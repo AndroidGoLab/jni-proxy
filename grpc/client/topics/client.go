@@ -100,6 +100,15 @@ func NewManagerClient(cc grpc.ClientConnInterface) *ManagerClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *ManagerClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -240,6 +249,15 @@ func (c *GetTopicsResponseClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GetTopicsResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetTopicsResponseToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetTopicsResponseBuilderClient wraps the gRPC GetTopicsResponseBuilderService client.
 type GetTopicsResponseBuilderClient struct {
 	svc pb.GetTopicsResponseBuilderServiceClient
@@ -257,6 +275,15 @@ func (c *GetTopicsResponseBuilderClient) Build(ctx context.Context) (int64, erro
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetTopicsResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetTopicsResponseBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -287,6 +314,15 @@ func (c *GetTopicsRequestClient) ShouldRecordObservation(ctx context.Context) (b
 	resp, err := c.svc.ShouldRecordObservation(ctx, &pb.ShouldRecordObservationRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetTopicsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetTopicsRequestToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -330,6 +366,15 @@ func (c *GetTopicsRequestBuilderClient) SetShouldRecordObservation(ctx context.C
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetTopicsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetTopicsRequestBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -74,6 +74,22 @@ var webkitWebStorageSetQuotaForOriginCmd = &cobra.Command{
 	},
 }
 
+var webkitWebStorageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebStorageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebStorageGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -143,6 +159,22 @@ var webkitWebStorageOriginGetUsageCmd = &cobra.Command{
 	},
 }
 
+var webkitWebStorageOriginToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebStorageOriginServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebStorageQuotaUpdaterCmd = &cobra.Command{
 	Use:   "web-storage-quota-updater",
 	Short: "WebStorageQuotaUpdaterService operations",
@@ -160,6 +192,22 @@ var webkitWebStorageQuotaUpdaterUpdateQuotaCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UpdateQuota(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebStorageQuotaUpdaterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebStorageQuotaUpdaterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -197,6 +245,22 @@ var webkitSslErrorHandlerProceedCmd = &cobra.Command{
 		client := pb.NewSslErrorHandlerServiceClient(grpcConn)
 		req := &pb.ProceedRequest{}
 		resp, err := client.Proceed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitSslErrorHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSslErrorHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -256,6 +320,22 @@ var webkitHttpAuthHandlerUseHttpAuthUsernamePasswordCmd = &cobra.Command{
 		client := pb.NewHttpAuthHandlerServiceClient(grpcConn)
 		req := &pb.UseHttpAuthUsernamePasswordRequest{}
 		resp, err := client.UseHttpAuthUsernamePassword(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitHttpAuthHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHttpAuthHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1954,6 +2034,22 @@ var webkitWebSettingsSupportZoomCmd = &cobra.Command{
 	},
 }
 
+var webkitWebSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebSettingsGetDefaultUserAgentCmd = &cobra.Command{
 	Use:   "get-default-user-agent",
 	Short: "GetDefaultUserAgent RPC",
@@ -1976,6 +2072,22 @@ var webkitWebSettingsGetDefaultUserAgentCmd = &cobra.Command{
 var webkitWebSettingsLayoutAlgorithmCmd = &cobra.Command{
 	Use:   "web-settings-layout-algorithm",
 	Short: "WebSettingsLayoutAlgorithmService operations",
+}
+
+var webkitWebSettingsLayoutAlgorithmToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsLayoutAlgorithmServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var webkitWebSettingsLayoutAlgorithmValuesCmd = &cobra.Command{
@@ -2018,6 +2130,22 @@ var webkitWebSettingsPluginStateCmd = &cobra.Command{
 	Short: "WebSettingsPluginStateService operations",
 }
 
+var webkitWebSettingsPluginStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsPluginStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebSettingsPluginStateValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -2056,6 +2184,22 @@ var webkitWebSettingsPluginStateValueOfCmd = &cobra.Command{
 var webkitWebSettingsRenderPriorityCmd = &cobra.Command{
 	Use:   "web-settings-render-priority",
 	Short: "WebSettingsRenderPriorityService operations",
+}
+
+var webkitWebSettingsRenderPriorityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsRenderPriorityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var webkitWebSettingsRenderPriorityValuesCmd = &cobra.Command{
@@ -2098,6 +2242,22 @@ var webkitWebSettingsTextSizeCmd = &cobra.Command{
 	Short: "WebSettingsTextSizeService operations",
 }
 
+var webkitWebSettingsTextSizeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsTextSizeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebSettingsTextSizeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -2136,6 +2296,22 @@ var webkitWebSettingsTextSizeValueOfCmd = &cobra.Command{
 var webkitWebSettingsZoomDensityCmd = &cobra.Command{
 	Use:   "web-settings-zoom-density",
 	Short: "WebSettingsZoomDensityService operations",
+}
+
+var webkitWebSettingsZoomDensityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebSettingsZoomDensityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var webkitWebSettingsZoomDensityValuesCmd = &cobra.Command{
@@ -4944,6 +5120,25 @@ var webkitWebViewZoomOutCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewServiceClient(grpcConn)
+		req := &pb.WebViewToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewClearClientCertPreferencesCmd = &cobra.Command{
 	Use:   "clear-client-cert-preferences",
 	Short: "ClearClientCertPreferences RPC",
@@ -5157,6 +5352,22 @@ var webkitWebViewFindListenerOnFindResultReceivedCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewFindListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewFindListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewHitTestResultCmd = &cobra.Command{
 	Use:   "web-view-hit-test-result",
 	Short: "WebViewHitTestResultService operations",
@@ -5194,6 +5405,22 @@ var webkitWebViewHitTestResultGetTypeCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewHitTestResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewHitTestResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewPictureListenerCmd = &cobra.Command{
 	Use:   "web-view-picture-listener",
 	Short: "WebViewPictureListenerService operations",
@@ -5221,6 +5448,22 @@ var webkitWebViewPictureListenerOnNewPictureCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewPictureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewPictureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewVisualStateCallbackCmd = &cobra.Command{
 	Use:   "web-view-visual-state-callback",
 	Short: "WebViewVisualStateCallbackService operations",
@@ -5238,6 +5481,43 @@ var webkitWebViewVisualStateCallbackOnCompleteCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnComplete(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebViewVisualStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewVisualStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebViewWebViewTransportCmd = &cobra.Command{
+	Use:   "web-view-web-view-transport",
+	Short: "WebViewWebViewTransportService operations",
+}
+
+var webkitWebViewWebViewTransportToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewWebViewTransportServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5278,6 +5558,22 @@ var webkitServiceWorkerControllerSetServiceWorkerClientCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetServiceWorkerClient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitServiceWorkerControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceWorkerControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5886,6 +6182,25 @@ var webkitWebViewClientShouldOverrideUrlLoading2_1Cmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewClientServiceClient(grpcConn)
+		req := &pb.WebViewClientToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitCookieSyncManagerCmd = &cobra.Command{
 	Use:   "cookie-sync-manager",
 	Short: "CookieSyncManagerService operations",
@@ -5964,6 +6279,22 @@ var webkitCookieSyncManagerSyncCmd = &cobra.Command{
 		client := pb.NewCookieSyncManagerServiceClient(grpcConn)
 		req := &pb.SyncRequest{}
 		resp, err := client.Sync(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitCookieSyncManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCookieSyncManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6065,6 +6396,22 @@ var webkitGeolocationPermissionsClearAllCmd = &cobra.Command{
 	},
 }
 
+var webkitGeolocationPermissionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGeolocationPermissionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitGeolocationPermissionsGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -6104,6 +6451,22 @@ var webkitGeolocationPermissionsCallbackInvokeCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Invoke(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitGeolocationPermissionsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGeolocationPermissionsCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6153,6 +6516,22 @@ var webkitWebViewRenderProcessClientOnRenderProcessUnresponsiveCmd = &cobra.Comm
 			req.Arg1 = v
 		}
 		resp, err := client.OnRenderProcessUnresponsive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebViewRenderProcessClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewRenderProcessClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6362,6 +6741,22 @@ var webkitCookieManagerSetCookieCmd = &cobra.Command{
 	},
 }
 
+var webkitCookieManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCookieManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitCookieManagerAllowFileSchemeCookiesCmd = &cobra.Command{
 	Use:   "allow-file-scheme-cookies",
 	Short: "AllowFileSchemeCookies RPC",
@@ -6427,6 +6822,25 @@ var webkitURLUtilNewURLUtilCmd = &cobra.Command{
 		client := pb.NewURLUtilServiceClient(grpcConn)
 		req := &pb.NewURLUtilRequest{}
 		resp, err := client.NewURLUtil(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitURLUtilToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewURLUtilServiceClient(grpcConn)
+		req := &pb.URLUtilToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6921,6 +7335,22 @@ var webkitClientCertRequestProceedCmd = &cobra.Command{
 	},
 }
 
+var webkitClientCertRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClientCertRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitTracingConfigCmd = &cobra.Command{
 	Use:   "tracing-config",
 	Short: "TracingConfigService operations",
@@ -6967,6 +7397,22 @@ var webkitTracingConfigGetTracingModeCmd = &cobra.Command{
 		client := pb.NewTracingConfigServiceClient(grpcConn)
 		req := &pb.GetTracingModeRequest{}
 		resp, err := client.GetTracingMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitTracingConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTracingConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7045,6 +7491,22 @@ var webkitTracingConfigBuilderSetTracingModeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTracingMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitTracingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTracingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7682,6 +8144,25 @@ var webkitWebChromeClientOnShowCustomView3_1Cmd = &cobra.Command{
 	},
 }
 
+var webkitWebChromeClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebChromeClientServiceClient(grpcConn)
+		req := &pb.WebChromeClientToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebChromeClientCustomViewCallbackCmd = &cobra.Command{
 	Use:   "web-chrome-client-custom-view-callback",
 	Short: "WebChromeClientCustomViewCallbackService operations",
@@ -7696,6 +8177,22 @@ var webkitWebChromeClientCustomViewCallbackOnCustomViewHiddenCmd = &cobra.Comman
 		client := pb.NewWebChromeClientCustomViewCallbackServiceClient(grpcConn)
 		req := &pb.OnCustomViewHiddenRequest{}
 		resp, err := client.OnCustomViewHidden(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebChromeClientCustomViewCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebChromeClientCustomViewCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7797,6 +8294,22 @@ var webkitWebChromeClientFileChooserParamsIsCaptureEnabledCmd = &cobra.Command{
 		client := pb.NewWebChromeClientFileChooserParamsServiceClient(grpcConn)
 		req := &pb.IsCaptureEnabledRequest{}
 		resp, err := client.IsCaptureEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebChromeClientFileChooserParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebChromeClientFileChooserParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7971,6 +8484,22 @@ var webkitServiceWorkerWebSettingsSetCacheModeCmd = &cobra.Command{
 	},
 }
 
+var webkitServiceWorkerWebSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceWorkerWebSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitRenderProcessGoneDetailCmd = &cobra.Command{
 	Use:   "render-process-gone-detail",
 	Short: "RenderProcessGoneDetailService operations",
@@ -8001,6 +8530,22 @@ var webkitRenderProcessGoneDetailRendererPriorityAtExitCmd = &cobra.Command{
 		client := pb.NewRenderProcessGoneDetailServiceClient(grpcConn)
 		req := &pb.RendererPriorityAtExitRequest{}
 		resp, err := client.RendererPriorityAtExit(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitRenderProcessGoneDetailToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderProcessGoneDetailServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8098,6 +8643,25 @@ var webkitDateSorterGetLabelCmd = &cobra.Command{
 	},
 }
 
+var webkitDateSorterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateSorterServiceClient(grpcConn)
+		req := &pb.DateSorterToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitPluginStubCmd = &cobra.Command{
 	Use:   "plugin-stub",
 	Short: "PluginStubService operations",
@@ -8147,6 +8711,43 @@ var webkitPluginStubGetFullScreenViewCmd = &cobra.Command{
 	},
 }
 
+var webkitPluginStubToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPluginStubServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitValueCallbackCmd = &cobra.Command{
+	Use:   "value-callback",
+	Short: "ValueCallbackService operations",
+}
+
+var webkitValueCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValueCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewRenderProcessCmd = &cobra.Command{
 	Use:   "web-view-render-process",
 	Short: "WebViewRenderProcessService operations",
@@ -8161,6 +8762,22 @@ var webkitWebViewRenderProcessTerminateCmd = &cobra.Command{
 		client := pb.NewWebViewRenderProcessServiceClient(grpcConn)
 		req := &pb.TerminateRequest{}
 		resp, err := client.Terminate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebViewRenderProcessToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewRenderProcessServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8393,6 +9010,25 @@ var webkitWebResourceResponseSetStatusCodeAndReasonPhraseCmd = &cobra.Command{
 	},
 }
 
+var webkitWebResourceResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebResourceResponseServiceClient(grpcConn)
+		req := &pb.WebResourceResponseToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitConsoleMessageCmd = &cobra.Command{
 	Use:   "console-message",
 	Short: "ConsoleMessageService operations",
@@ -8502,9 +9138,44 @@ var webkitConsoleMessageSourceIdCmd = &cobra.Command{
 	},
 }
 
+var webkitConsoleMessageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConsoleMessageServiceClient(grpcConn)
+		req := &pb.ConsoleMessageToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitConsoleMessageMessageLevelSvcCmd = &cobra.Command{
 	Use:   "console-message-message-level",
 	Short: "ConsoleMessageMessageLevelService operations",
+}
+
+var webkitConsoleMessageMessageLevelSvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConsoleMessageMessageLevelServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var webkitConsoleMessageMessageLevelSvcValuesCmd = &cobra.Command{
@@ -8566,6 +9237,22 @@ var webkitJsPromptResultConfirmCmd = &cobra.Command{
 	},
 }
 
+var webkitJsPromptResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJsPromptResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitJsResultCmd = &cobra.Command{
 	Use:   "js-result",
 	Short: "JsResultService operations",
@@ -8596,6 +9283,22 @@ var webkitJsResultConfirmCmd = &cobra.Command{
 		client := pb.NewJsResultServiceClient(grpcConn)
 		req := &pb.JsResultConfirmRequest{}
 		resp, err := client.Confirm(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitJsResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJsResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8662,6 +9365,22 @@ var webkitWebMessagePortSetWebMessageCallbackCmd = &cobra.Command{
 	},
 }
 
+var webkitWebMessagePortToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebMessagePortServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebMessagePortWebMessageCallbackCmd = &cobra.Command{
 	Use:   "web-message-port-web-message-callback",
 	Short: "WebMessagePortWebMessageCallbackService operations",
@@ -8682,6 +9401,22 @@ var webkitWebMessagePortWebMessageCallbackOnMessageCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebMessagePortWebMessageCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebMessagePortWebMessageCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8770,6 +9505,22 @@ var webkitMimeTypeMapHasMimeTypeCmd = &cobra.Command{
 	},
 }
 
+var webkitMimeTypeMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMimeTypeMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitMimeTypeMapGetFileExtensionFromUrlCmd = &cobra.Command{
 	Use:   "get-file-extension-from-url",
 	Short: "GetFileExtensionFromUrl RPC",
@@ -8842,6 +9593,22 @@ var webkitWebResourceErrorGetErrorCodeCmd = &cobra.Command{
 	},
 }
 
+var webkitWebResourceErrorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebResourceErrorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitSafeBrowsingResponseCmd = &cobra.Command{
 	Use:   "safe-browsing-response",
 	Short: "SafeBrowsingResponseService operations",
@@ -8897,6 +9664,22 @@ var webkitSafeBrowsingResponseShowInterstitialCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ShowInterstitial(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitSafeBrowsingResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSafeBrowsingResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8973,6 +9756,22 @@ var webkitWebHistoryItemGetUrlCmd = &cobra.Command{
 	},
 }
 
+var webkitWebHistoryItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebHistoryItemServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebMessageCmd = &cobra.Command{
 	Use:   "web-message",
 	Short: "WebMessageService operations",
@@ -9028,6 +9827,25 @@ var webkitWebMessageGetPortsCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetPorts(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebMessageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebMessageServiceClient(grpcConn)
+		req := &pb.WebMessageToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9179,6 +9997,25 @@ var webkitWebViewFragmentOnResumeCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewFragmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewFragmentServiceClient(grpcConn)
+		req := &pb.WebViewFragmentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitPermissionRequestCmd = &cobra.Command{
 	Use:   "permission-request",
 	Short: "PermissionRequestService operations",
@@ -9244,6 +10081,22 @@ var webkitPermissionRequestGrantCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Grant(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitPermissionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPermissionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9367,6 +10220,22 @@ var webkitWebIconDatabaseRetainIconForPageUrlCmd = &cobra.Command{
 	},
 }
 
+var webkitWebIconDatabaseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebIconDatabaseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebIconDatabaseGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -9410,6 +10279,22 @@ var webkitWebIconDatabaseIconListenerOnReceivedIconCmd = &cobra.Command{
 	},
 }
 
+var webkitWebIconDatabaseIconListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebIconDatabaseIconListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitDownloadListenerCmd = &cobra.Command{
 	Use:   "download-listener",
 	Short: "DownloadListenerService operations",
@@ -9439,6 +10324,43 @@ var webkitDownloadListenerOnDownloadStartCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.OnDownloadStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitDownloadListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDownloadListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitJavascriptInterfaceCmd = &cobra.Command{
+	Use:   "javascript-interface",
+	Short: "JavascriptInterfaceService operations",
+}
+
+var webkitJavascriptInterfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJavascriptInterfaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9511,6 +10433,22 @@ var webkitWebBackForwardListGetSizeCmd = &cobra.Command{
 		client := pb.NewWebBackForwardListServiceClient(grpcConn)
 		req := &pb.GetSizeRequest{}
 		resp, err := client.GetSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitWebBackForwardListToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebBackForwardListServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9603,6 +10541,22 @@ var webkitWebResourceRequestIsRedirectCmd = &cobra.Command{
 	},
 }
 
+var webkitWebResourceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebResourceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitServiceWorkerClientCmd = &cobra.Command{
 	Use:   "service-worker-client",
 	Short: "ServiceWorkerClientService operations",
@@ -9639,6 +10593,25 @@ var webkitServiceWorkerClientShouldInterceptRequestCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ShouldInterceptRequest(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var webkitServiceWorkerClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceWorkerClientServiceClient(grpcConn)
+		req := &pb.ServiceWorkerClientToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9797,6 +10770,22 @@ var webkitWebViewDatabaseSetHttpAuthUsernamePasswordCmd = &cobra.Command{
 	},
 }
 
+var webkitWebViewDatabaseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWebViewDatabaseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitWebViewDatabaseGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -9878,6 +10867,22 @@ var webkitTracingControllerStopCmd = &cobra.Command{
 	},
 }
 
+var webkitTracingControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTracingControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var webkitTracingControllerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -9901,23 +10906,28 @@ func init() {
 	webkitWebStorageSetQuotaForOriginCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebStorageSetQuotaForOriginCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebStorageCmd.AddCommand(webkitWebStorageSetQuotaForOriginCmd)
+	webkitWebStorageCmd.AddCommand(webkitWebStorageToStringCmd)
 	webkitWebStorageCmd.AddCommand(webkitWebStorageGetInstanceCmd)
 	webkitCmd.AddCommand(webkitWebStorageCmd)
 	webkitWebStorageOriginCmd.AddCommand(webkitWebStorageOriginGetOriginCmd)
 	webkitWebStorageOriginCmd.AddCommand(webkitWebStorageOriginGetQuotaCmd)
 	webkitWebStorageOriginCmd.AddCommand(webkitWebStorageOriginGetUsageCmd)
+	webkitWebStorageOriginCmd.AddCommand(webkitWebStorageOriginToStringCmd)
 	webkitCmd.AddCommand(webkitWebStorageOriginCmd)
 	webkitWebStorageQuotaUpdaterUpdateQuotaCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebStorageQuotaUpdaterCmd.AddCommand(webkitWebStorageQuotaUpdaterUpdateQuotaCmd)
+	webkitWebStorageQuotaUpdaterCmd.AddCommand(webkitWebStorageQuotaUpdaterToStringCmd)
 	webkitCmd.AddCommand(webkitWebStorageQuotaUpdaterCmd)
 	webkitSslErrorHandlerCmd.AddCommand(webkitSslErrorHandlerCancelCmd)
 	webkitSslErrorHandlerCmd.AddCommand(webkitSslErrorHandlerProceedCmd)
+	webkitSslErrorHandlerCmd.AddCommand(webkitSslErrorHandlerToStringCmd)
 	webkitCmd.AddCommand(webkitSslErrorHandlerCmd)
 	webkitHttpAuthHandlerCmd.AddCommand(webkitHttpAuthHandlerCancelCmd)
 	webkitHttpAuthHandlerProceedCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitHttpAuthHandlerProceedCmd.Flags().String("arg1", "", "arg1 (string)")
 	webkitHttpAuthHandlerCmd.AddCommand(webkitHttpAuthHandlerProceedCmd)
 	webkitHttpAuthHandlerCmd.AddCommand(webkitHttpAuthHandlerUseHttpAuthUsernamePasswordCmd)
+	webkitHttpAuthHandlerCmd.AddCommand(webkitHttpAuthHandlerToStringCmd)
 	webkitCmd.AddCommand(webkitHttpAuthHandlerCmd)
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsEnableSmoothTransitionCmd)
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsGetAllowContentAccessCmd)
@@ -10065,25 +11075,31 @@ func init() {
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsSetUserAgentStringCmd)
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsSupportMultipleWindowsCmd)
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsSupportZoomCmd)
+	webkitWebSettingsCmd.AddCommand(webkitWebSettingsToStringCmd)
 	webkitWebSettingsGetDefaultUserAgentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebSettingsCmd.AddCommand(webkitWebSettingsGetDefaultUserAgentCmd)
 	webkitCmd.AddCommand(webkitWebSettingsCmd)
+	webkitWebSettingsLayoutAlgorithmCmd.AddCommand(webkitWebSettingsLayoutAlgorithmToStringCmd)
 	webkitWebSettingsLayoutAlgorithmCmd.AddCommand(webkitWebSettingsLayoutAlgorithmValuesCmd)
 	webkitWebSettingsLayoutAlgorithmValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebSettingsLayoutAlgorithmCmd.AddCommand(webkitWebSettingsLayoutAlgorithmValueOfCmd)
 	webkitCmd.AddCommand(webkitWebSettingsLayoutAlgorithmCmd)
+	webkitWebSettingsPluginStateCmd.AddCommand(webkitWebSettingsPluginStateToStringCmd)
 	webkitWebSettingsPluginStateCmd.AddCommand(webkitWebSettingsPluginStateValuesCmd)
 	webkitWebSettingsPluginStateValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebSettingsPluginStateCmd.AddCommand(webkitWebSettingsPluginStateValueOfCmd)
 	webkitCmd.AddCommand(webkitWebSettingsPluginStateCmd)
+	webkitWebSettingsRenderPriorityCmd.AddCommand(webkitWebSettingsRenderPriorityToStringCmd)
 	webkitWebSettingsRenderPriorityCmd.AddCommand(webkitWebSettingsRenderPriorityValuesCmd)
 	webkitWebSettingsRenderPriorityValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebSettingsRenderPriorityCmd.AddCommand(webkitWebSettingsRenderPriorityValueOfCmd)
 	webkitCmd.AddCommand(webkitWebSettingsRenderPriorityCmd)
+	webkitWebSettingsTextSizeCmd.AddCommand(webkitWebSettingsTextSizeToStringCmd)
 	webkitWebSettingsTextSizeCmd.AddCommand(webkitWebSettingsTextSizeValuesCmd)
 	webkitWebSettingsTextSizeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebSettingsTextSizeCmd.AddCommand(webkitWebSettingsTextSizeValueOfCmd)
 	webkitCmd.AddCommand(webkitWebSettingsTextSizeCmd)
+	webkitWebSettingsZoomDensityCmd.AddCommand(webkitWebSettingsZoomDensityToStringCmd)
 	webkitWebSettingsZoomDensityCmd.AddCommand(webkitWebSettingsZoomDensityValuesCmd)
 	webkitWebSettingsZoomDensityValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebSettingsZoomDensityCmd.AddCommand(webkitWebSettingsZoomDensityValueOfCmd)
@@ -10451,6 +11467,8 @@ func init() {
 	webkitWebViewCmd.AddCommand(webkitWebViewZoomInCmd)
 	webkitWebViewZoomOutCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitWebViewCmd.AddCommand(webkitWebViewZoomOutCmd)
+	webkitWebViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebViewCmd.AddCommand(webkitWebViewToStringCmd)
 	webkitWebViewClearClientCertPreferencesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitWebViewClearClientCertPreferencesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewCmd.AddCommand(webkitWebViewClearClientCertPreferencesCmd)
@@ -10478,20 +11496,27 @@ func init() {
 	webkitWebViewFindListenerOnFindResultReceivedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	webkitWebViewFindListenerOnFindResultReceivedCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	webkitWebViewFindListenerCmd.AddCommand(webkitWebViewFindListenerOnFindResultReceivedCmd)
+	webkitWebViewFindListenerCmd.AddCommand(webkitWebViewFindListenerToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewFindListenerCmd)
 	webkitWebViewHitTestResultCmd.AddCommand(webkitWebViewHitTestResultGetExtraCmd)
 	webkitWebViewHitTestResultCmd.AddCommand(webkitWebViewHitTestResultGetTypeCmd)
+	webkitWebViewHitTestResultCmd.AddCommand(webkitWebViewHitTestResultToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewHitTestResultCmd)
 	webkitWebViewPictureListenerOnNewPictureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewPictureListenerOnNewPictureCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebViewPictureListenerCmd.AddCommand(webkitWebViewPictureListenerOnNewPictureCmd)
+	webkitWebViewPictureListenerCmd.AddCommand(webkitWebViewPictureListenerToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewPictureListenerCmd)
 	webkitWebViewVisualStateCallbackOnCompleteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewVisualStateCallbackCmd.AddCommand(webkitWebViewVisualStateCallbackOnCompleteCmd)
+	webkitWebViewVisualStateCallbackCmd.AddCommand(webkitWebViewVisualStateCallbackToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewVisualStateCallbackCmd)
+	webkitWebViewWebViewTransportCmd.AddCommand(webkitWebViewWebViewTransportToStringCmd)
+	webkitCmd.AddCommand(webkitWebViewWebViewTransportCmd)
 	webkitServiceWorkerControllerCmd.AddCommand(webkitServiceWorkerControllerGetServiceWorkerWebSettingsCmd)
 	webkitServiceWorkerControllerSetServiceWorkerClientCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitServiceWorkerControllerCmd.AddCommand(webkitServiceWorkerControllerSetServiceWorkerClientCmd)
+	webkitServiceWorkerControllerCmd.AddCommand(webkitServiceWorkerControllerToStringCmd)
 	webkitServiceWorkerControllerCmd.AddCommand(webkitServiceWorkerControllerGetInstanceCmd)
 	webkitCmd.AddCommand(webkitServiceWorkerControllerCmd)
 	webkitWebViewClientCmd.AddCommand(webkitWebViewClientNewWebViewClientCmd)
@@ -10592,12 +11617,15 @@ func init() {
 	webkitWebViewClientShouldOverrideUrlLoading2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewClientShouldOverrideUrlLoading2_1Cmd.Flags().String("arg1", "", "arg1 (string)")
 	webkitWebViewClientCmd.AddCommand(webkitWebViewClientShouldOverrideUrlLoading2_1Cmd)
+	webkitWebViewClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebViewClientCmd.AddCommand(webkitWebViewClientToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewClientCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerResetSyncCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerRunCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerStartSyncCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerStopSyncCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerSyncCmd)
+	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerToStringCmd)
 	webkitCookieSyncManagerCreateInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerCreateInstanceCmd)
 	webkitCookieSyncManagerCmd.AddCommand(webkitCookieSyncManagerGetInstanceCmd)
@@ -10607,12 +11635,14 @@ func init() {
 	webkitGeolocationPermissionsClearCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitGeolocationPermissionsCmd.AddCommand(webkitGeolocationPermissionsClearCmd)
 	webkitGeolocationPermissionsCmd.AddCommand(webkitGeolocationPermissionsClearAllCmd)
+	webkitGeolocationPermissionsCmd.AddCommand(webkitGeolocationPermissionsToStringCmd)
 	webkitGeolocationPermissionsCmd.AddCommand(webkitGeolocationPermissionsGetInstanceCmd)
 	webkitCmd.AddCommand(webkitGeolocationPermissionsCmd)
 	webkitGeolocationPermissionsCallbackInvokeCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitGeolocationPermissionsCallbackInvokeCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	webkitGeolocationPermissionsCallbackInvokeCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	webkitGeolocationPermissionsCallbackCmd.AddCommand(webkitGeolocationPermissionsCallbackInvokeCmd)
+	webkitGeolocationPermissionsCallbackCmd.AddCommand(webkitGeolocationPermissionsCallbackToStringCmd)
 	webkitCmd.AddCommand(webkitGeolocationPermissionsCallbackCmd)
 	webkitWebViewRenderProcessClientOnRenderProcessResponsiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewRenderProcessClientOnRenderProcessResponsiveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -10620,6 +11650,7 @@ func init() {
 	webkitWebViewRenderProcessClientOnRenderProcessUnresponsiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewRenderProcessClientOnRenderProcessUnresponsiveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebViewRenderProcessClientCmd.AddCommand(webkitWebViewRenderProcessClientOnRenderProcessUnresponsiveCmd)
+	webkitWebViewRenderProcessClientCmd.AddCommand(webkitWebViewRenderProcessClientToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewRenderProcessClientCmd)
 	webkitCookieManagerCmd.AddCommand(webkitCookieManagerAcceptCookieCmd)
 	webkitCookieManagerAcceptThirdPartyCookiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10639,12 +11670,15 @@ func init() {
 	webkitCookieManagerSetCookieCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitCookieManagerSetCookieCmd.Flags().String("arg1", "", "arg1 (string)")
 	webkitCookieManagerCmd.AddCommand(webkitCookieManagerSetCookieCmd)
+	webkitCookieManagerCmd.AddCommand(webkitCookieManagerToStringCmd)
 	webkitCookieManagerCmd.AddCommand(webkitCookieManagerAllowFileSchemeCookiesCmd)
 	webkitCookieManagerCmd.AddCommand(webkitCookieManagerGetInstanceCmd)
 	webkitCookieManagerSetAcceptFileSchemeCookiesCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	webkitCookieManagerCmd.AddCommand(webkitCookieManagerSetAcceptFileSchemeCookiesCmd)
 	webkitCmd.AddCommand(webkitCookieManagerCmd)
 	webkitURLUtilCmd.AddCommand(webkitURLUtilNewURLUtilCmd)
+	webkitURLUtilToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitURLUtilCmd.AddCommand(webkitURLUtilToStringCmd)
 	webkitURLUtilComposeSearchUrlCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitURLUtilComposeSearchUrlCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitURLUtilComposeSearchUrlCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -10707,10 +11741,12 @@ func init() {
 	webkitClientCertRequestProceedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitClientCertRequestProceedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitClientCertRequestCmd.AddCommand(webkitClientCertRequestProceedCmd)
+	webkitClientCertRequestCmd.AddCommand(webkitClientCertRequestToStringCmd)
 	webkitCmd.AddCommand(webkitClientCertRequestCmd)
 	webkitTracingConfigCmd.AddCommand(webkitTracingConfigGetCustomIncludedCategoriesCmd)
 	webkitTracingConfigCmd.AddCommand(webkitTracingConfigGetPredefinedCategoriesCmd)
 	webkitTracingConfigCmd.AddCommand(webkitTracingConfigGetTracingModeCmd)
+	webkitTracingConfigCmd.AddCommand(webkitTracingConfigToStringCmd)
 	webkitCmd.AddCommand(webkitTracingConfigCmd)
 	webkitTracingConfigBuilderAddCategories1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitTracingConfigBuilderCmd.AddCommand(webkitTracingConfigBuilderAddCategories1Cmd)
@@ -10719,6 +11755,7 @@ func init() {
 	webkitTracingConfigBuilderCmd.AddCommand(webkitTracingConfigBuilderBuildCmd)
 	webkitTracingConfigBuilderSetTracingModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitTracingConfigBuilderCmd.AddCommand(webkitTracingConfigBuilderSetTracingModeCmd)
+	webkitTracingConfigBuilderCmd.AddCommand(webkitTracingConfigBuilderToStringCmd)
 	webkitCmd.AddCommand(webkitTracingConfigBuilderCmd)
 	webkitWebChromeClientCmd.AddCommand(webkitWebChromeClientNewWebChromeClientCmd)
 	webkitWebChromeClientGetDefaultVideoPosterCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -10820,8 +11857,11 @@ func init() {
 	webkitWebChromeClientOnShowCustomView3_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	webkitWebChromeClientOnShowCustomView3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	webkitWebChromeClientCmd.AddCommand(webkitWebChromeClientOnShowCustomView3_1Cmd)
+	webkitWebChromeClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebChromeClientCmd.AddCommand(webkitWebChromeClientToStringCmd)
 	webkitCmd.AddCommand(webkitWebChromeClientCmd)
 	webkitWebChromeClientCustomViewCallbackCmd.AddCommand(webkitWebChromeClientCustomViewCallbackOnCustomViewHiddenCmd)
+	webkitWebChromeClientCustomViewCallbackCmd.AddCommand(webkitWebChromeClientCustomViewCallbackToStringCmd)
 	webkitCmd.AddCommand(webkitWebChromeClientCustomViewCallbackCmd)
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsCreateIntentCmd)
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsGetAcceptTypesCmd)
@@ -10829,6 +11869,7 @@ func init() {
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsGetModeCmd)
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsGetTitleCmd)
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsIsCaptureEnabledCmd)
+	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsToStringCmd)
 	webkitWebChromeClientFileChooserParamsParseResultCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitWebChromeClientFileChooserParamsParseResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebChromeClientFileChooserParamsCmd.AddCommand(webkitWebChromeClientFileChooserParamsParseResultCmd)
@@ -10845,9 +11886,11 @@ func init() {
 	webkitServiceWorkerWebSettingsCmd.AddCommand(webkitServiceWorkerWebSettingsSetBlockNetworkLoadsCmd)
 	webkitServiceWorkerWebSettingsSetCacheModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitServiceWorkerWebSettingsCmd.AddCommand(webkitServiceWorkerWebSettingsSetCacheModeCmd)
+	webkitServiceWorkerWebSettingsCmd.AddCommand(webkitServiceWorkerWebSettingsToStringCmd)
 	webkitCmd.AddCommand(webkitServiceWorkerWebSettingsCmd)
 	webkitRenderProcessGoneDetailCmd.AddCommand(webkitRenderProcessGoneDetailDidCrashCmd)
 	webkitRenderProcessGoneDetailCmd.AddCommand(webkitRenderProcessGoneDetailRendererPriorityAtExitCmd)
+	webkitRenderProcessGoneDetailCmd.AddCommand(webkitRenderProcessGoneDetailToStringCmd)
 	webkitCmd.AddCommand(webkitRenderProcessGoneDetailCmd)
 	webkitDateSorterNewDateSorterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitDateSorterCmd.AddCommand(webkitDateSorterNewDateSorterCmd)
@@ -10860,6 +11903,8 @@ func init() {
 	webkitDateSorterGetLabelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitDateSorterGetLabelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitDateSorterCmd.AddCommand(webkitDateSorterGetLabelCmd)
+	webkitDateSorterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitDateSorterCmd.AddCommand(webkitDateSorterToStringCmd)
 	webkitCmd.AddCommand(webkitDateSorterCmd)
 	webkitPluginStubGetEmbeddedViewCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitPluginStubGetEmbeddedViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -10867,8 +11912,12 @@ func init() {
 	webkitPluginStubGetFullScreenViewCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitPluginStubGetFullScreenViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitPluginStubCmd.AddCommand(webkitPluginStubGetFullScreenViewCmd)
+	webkitPluginStubCmd.AddCommand(webkitPluginStubToStringCmd)
 	webkitCmd.AddCommand(webkitPluginStubCmd)
+	webkitValueCallbackCmd.AddCommand(webkitValueCallbackToStringCmd)
+	webkitCmd.AddCommand(webkitValueCallbackCmd)
 	webkitWebViewRenderProcessCmd.AddCommand(webkitWebViewRenderProcessTerminateCmd)
+	webkitWebViewRenderProcessCmd.AddCommand(webkitWebViewRenderProcessToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewRenderProcessCmd)
 	webkitWebResourceResponseNewWebResourceResponseCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebResourceResponseNewWebResourceResponseCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -10900,6 +11949,8 @@ func init() {
 	webkitWebResourceResponseSetStatusCodeAndReasonPhraseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitWebResourceResponseSetStatusCodeAndReasonPhraseCmd.Flags().String("arg1", "", "arg1 (string)")
 	webkitWebResourceResponseCmd.AddCommand(webkitWebResourceResponseSetStatusCodeAndReasonPhraseCmd)
+	webkitWebResourceResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebResourceResponseCmd.AddCommand(webkitWebResourceResponseToStringCmd)
 	webkitCmd.AddCommand(webkitWebResourceResponseCmd)
 	webkitConsoleMessageNewConsoleMessageCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitConsoleMessageNewConsoleMessageCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -10914,26 +11965,33 @@ func init() {
 	webkitConsoleMessageCmd.AddCommand(webkitConsoleMessageMessageLevelCmd)
 	webkitConsoleMessageSourceIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitConsoleMessageCmd.AddCommand(webkitConsoleMessageSourceIdCmd)
+	webkitConsoleMessageToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitConsoleMessageCmd.AddCommand(webkitConsoleMessageToStringCmd)
 	webkitCmd.AddCommand(webkitConsoleMessageCmd)
+	webkitConsoleMessageMessageLevelSvcCmd.AddCommand(webkitConsoleMessageMessageLevelSvcToStringCmd)
 	webkitConsoleMessageMessageLevelSvcCmd.AddCommand(webkitConsoleMessageMessageLevelSvcValuesCmd)
 	webkitConsoleMessageMessageLevelSvcValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitConsoleMessageMessageLevelSvcCmd.AddCommand(webkitConsoleMessageMessageLevelSvcValueOfCmd)
 	webkitCmd.AddCommand(webkitConsoleMessageMessageLevelSvcCmd)
 	webkitJsPromptResultConfirmCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitJsPromptResultCmd.AddCommand(webkitJsPromptResultConfirmCmd)
+	webkitJsPromptResultCmd.AddCommand(webkitJsPromptResultToStringCmd)
 	webkitCmd.AddCommand(webkitJsPromptResultCmd)
 	webkitJsResultCmd.AddCommand(webkitJsResultCancelCmd)
 	webkitJsResultCmd.AddCommand(webkitJsResultConfirmCmd)
+	webkitJsResultCmd.AddCommand(webkitJsResultToStringCmd)
 	webkitCmd.AddCommand(webkitJsResultCmd)
 	webkitWebMessagePortCmd.AddCommand(webkitWebMessagePortCloseCmd)
 	webkitWebMessagePortPostMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebMessagePortCmd.AddCommand(webkitWebMessagePortPostMessageCmd)
 	webkitWebMessagePortSetWebMessageCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebMessagePortCmd.AddCommand(webkitWebMessagePortSetWebMessageCallbackCmd)
+	webkitWebMessagePortCmd.AddCommand(webkitWebMessagePortToStringCmd)
 	webkitCmd.AddCommand(webkitWebMessagePortCmd)
 	webkitWebMessagePortWebMessageCallbackOnMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebMessagePortWebMessageCallbackOnMessageCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebMessagePortWebMessageCallbackCmd.AddCommand(webkitWebMessagePortWebMessageCallbackOnMessageCmd)
+	webkitWebMessagePortWebMessageCallbackCmd.AddCommand(webkitWebMessagePortWebMessageCallbackToStringCmd)
 	webkitCmd.AddCommand(webkitWebMessagePortWebMessageCallbackCmd)
 	webkitMimeTypeMapGetExtensionFromMimeTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapGetExtensionFromMimeTypeCmd)
@@ -10943,12 +12001,14 @@ func init() {
 	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapHasExtensionCmd)
 	webkitMimeTypeMapHasMimeTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapHasMimeTypeCmd)
+	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapToStringCmd)
 	webkitMimeTypeMapGetFileExtensionFromUrlCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapGetFileExtensionFromUrlCmd)
 	webkitMimeTypeMapCmd.AddCommand(webkitMimeTypeMapGetSingletonCmd)
 	webkitCmd.AddCommand(webkitMimeTypeMapCmd)
 	webkitWebResourceErrorCmd.AddCommand(webkitWebResourceErrorGetDescriptionCmd)
 	webkitWebResourceErrorCmd.AddCommand(webkitWebResourceErrorGetErrorCodeCmd)
+	webkitWebResourceErrorCmd.AddCommand(webkitWebResourceErrorToStringCmd)
 	webkitCmd.AddCommand(webkitWebResourceErrorCmd)
 	webkitSafeBrowsingResponseBackToSafetyCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	webkitSafeBrowsingResponseCmd.AddCommand(webkitSafeBrowsingResponseBackToSafetyCmd)
@@ -10956,11 +12016,13 @@ func init() {
 	webkitSafeBrowsingResponseCmd.AddCommand(webkitSafeBrowsingResponseProceedCmd)
 	webkitSafeBrowsingResponseShowInterstitialCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	webkitSafeBrowsingResponseCmd.AddCommand(webkitSafeBrowsingResponseShowInterstitialCmd)
+	webkitSafeBrowsingResponseCmd.AddCommand(webkitSafeBrowsingResponseToStringCmd)
 	webkitCmd.AddCommand(webkitSafeBrowsingResponseCmd)
 	webkitWebHistoryItemCmd.AddCommand(webkitWebHistoryItemGetFaviconCmd)
 	webkitWebHistoryItemCmd.AddCommand(webkitWebHistoryItemGetOriginalUrlCmd)
 	webkitWebHistoryItemCmd.AddCommand(webkitWebHistoryItemGetTitleCmd)
 	webkitWebHistoryItemCmd.AddCommand(webkitWebHistoryItemGetUrlCmd)
+	webkitWebHistoryItemCmd.AddCommand(webkitWebHistoryItemToStringCmd)
 	webkitCmd.AddCommand(webkitWebHistoryItemCmd)
 	webkitWebMessageNewWebMessageCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebMessageCmd.AddCommand(webkitWebMessageNewWebMessageCmd)
@@ -10968,6 +12030,8 @@ func init() {
 	webkitWebMessageCmd.AddCommand(webkitWebMessageGetDataCmd)
 	webkitWebMessageGetPortsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitWebMessageCmd.AddCommand(webkitWebMessageGetPortsCmd)
+	webkitWebMessageToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebMessageCmd.AddCommand(webkitWebMessageToStringCmd)
 	webkitCmd.AddCommand(webkitWebMessageCmd)
 	webkitWebViewFragmentCmd.AddCommand(webkitWebViewFragmentNewWebViewFragmentCmd)
 	webkitWebViewFragmentGetWebViewCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -10985,12 +12049,15 @@ func init() {
 	webkitWebViewFragmentCmd.AddCommand(webkitWebViewFragmentOnPauseCmd)
 	webkitWebViewFragmentOnResumeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitWebViewFragmentCmd.AddCommand(webkitWebViewFragmentOnResumeCmd)
+	webkitWebViewFragmentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitWebViewFragmentCmd.AddCommand(webkitWebViewFragmentToStringCmd)
 	webkitCmd.AddCommand(webkitWebViewFragmentCmd)
 	webkitPermissionRequestCmd.AddCommand(webkitPermissionRequestDenyCmd)
 	webkitPermissionRequestCmd.AddCommand(webkitPermissionRequestGetOriginCmd)
 	webkitPermissionRequestCmd.AddCommand(webkitPermissionRequestGetResourcesCmd)
 	webkitPermissionRequestGrantCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitPermissionRequestCmd.AddCommand(webkitPermissionRequestGrantCmd)
+	webkitPermissionRequestCmd.AddCommand(webkitPermissionRequestToStringCmd)
 	webkitCmd.AddCommand(webkitPermissionRequestCmd)
 	webkitWebIconDatabaseCmd.AddCommand(webkitWebIconDatabaseCloseCmd)
 	webkitWebIconDatabaseOpenCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -11003,11 +12070,13 @@ func init() {
 	webkitWebIconDatabaseCmd.AddCommand(webkitWebIconDatabaseRequestIconForPageUrlCmd)
 	webkitWebIconDatabaseRetainIconForPageUrlCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebIconDatabaseCmd.AddCommand(webkitWebIconDatabaseRetainIconForPageUrlCmd)
+	webkitWebIconDatabaseCmd.AddCommand(webkitWebIconDatabaseToStringCmd)
 	webkitWebIconDatabaseCmd.AddCommand(webkitWebIconDatabaseGetInstanceCmd)
 	webkitCmd.AddCommand(webkitWebIconDatabaseCmd)
 	webkitWebIconDatabaseIconListenerOnReceivedIconCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitWebIconDatabaseIconListenerOnReceivedIconCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitWebIconDatabaseIconListenerCmd.AddCommand(webkitWebIconDatabaseIconListenerOnReceivedIconCmd)
+	webkitWebIconDatabaseIconListenerCmd.AddCommand(webkitWebIconDatabaseIconListenerToStringCmd)
 	webkitCmd.AddCommand(webkitWebIconDatabaseIconListenerCmd)
 	webkitDownloadListenerOnDownloadStartCmd.Flags().String("arg0", "", "arg0 (string)")
 	webkitDownloadListenerOnDownloadStartCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -11015,23 +12084,30 @@ func init() {
 	webkitDownloadListenerOnDownloadStartCmd.Flags().String("arg3", "", "arg3 (string)")
 	webkitDownloadListenerOnDownloadStartCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	webkitDownloadListenerCmd.AddCommand(webkitDownloadListenerOnDownloadStartCmd)
+	webkitDownloadListenerCmd.AddCommand(webkitDownloadListenerToStringCmd)
 	webkitCmd.AddCommand(webkitDownloadListenerCmd)
+	webkitJavascriptInterfaceCmd.AddCommand(webkitJavascriptInterfaceToStringCmd)
+	webkitCmd.AddCommand(webkitJavascriptInterfaceCmd)
 	webkitWebBackForwardListCmd.AddCommand(webkitWebBackForwardListGetCurrentIndexCmd)
 	webkitWebBackForwardListCmd.AddCommand(webkitWebBackForwardListGetCurrentItemCmd)
 	webkitWebBackForwardListGetItemAtIndexCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	webkitWebBackForwardListCmd.AddCommand(webkitWebBackForwardListGetItemAtIndexCmd)
 	webkitWebBackForwardListCmd.AddCommand(webkitWebBackForwardListGetSizeCmd)
+	webkitWebBackForwardListCmd.AddCommand(webkitWebBackForwardListToStringCmd)
 	webkitCmd.AddCommand(webkitWebBackForwardListCmd)
 	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestGetMethodCmd)
 	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestGetUrlCmd)
 	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestHasGestureCmd)
 	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestIsForMainFrameCmd)
 	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestIsRedirectCmd)
+	webkitWebResourceRequestCmd.AddCommand(webkitWebResourceRequestToStringCmd)
 	webkitCmd.AddCommand(webkitWebResourceRequestCmd)
 	webkitServiceWorkerClientCmd.AddCommand(webkitServiceWorkerClientNewServiceWorkerClientCmd)
 	webkitServiceWorkerClientShouldInterceptRequestCmd.Flags().Int64("handle", 0, "handle (int64)")
 	webkitServiceWorkerClientShouldInterceptRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitServiceWorkerClientCmd.AddCommand(webkitServiceWorkerClientShouldInterceptRequestCmd)
+	webkitServiceWorkerClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	webkitServiceWorkerClientCmd.AddCommand(webkitServiceWorkerClientToStringCmd)
 	webkitCmd.AddCommand(webkitServiceWorkerClientCmd)
 	webkitWebViewDatabaseCmd.AddCommand(webkitWebViewDatabaseClearFormDataCmd)
 	webkitWebViewDatabaseCmd.AddCommand(webkitWebViewDatabaseClearHttpAuthUsernamePasswordCmd)
@@ -11047,6 +12123,7 @@ func init() {
 	webkitWebViewDatabaseSetHttpAuthUsernamePasswordCmd.Flags().String("arg2", "", "arg2 (string)")
 	webkitWebViewDatabaseSetHttpAuthUsernamePasswordCmd.Flags().String("arg3", "", "arg3 (string)")
 	webkitWebViewDatabaseCmd.AddCommand(webkitWebViewDatabaseSetHttpAuthUsernamePasswordCmd)
+	webkitWebViewDatabaseCmd.AddCommand(webkitWebViewDatabaseToStringCmd)
 	webkitWebViewDatabaseGetInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitWebViewDatabaseCmd.AddCommand(webkitWebViewDatabaseGetInstanceCmd)
 	webkitCmd.AddCommand(webkitWebViewDatabaseCmd)
@@ -11056,6 +12133,7 @@ func init() {
 	webkitTracingControllerStopCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	webkitTracingControllerStopCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	webkitTracingControllerCmd.AddCommand(webkitTracingControllerStopCmd)
+	webkitTracingControllerCmd.AddCommand(webkitTracingControllerToStringCmd)
 	webkitTracingControllerCmd.AddCommand(webkitTracingControllerGetInstanceCmd)
 	webkitCmd.AddCommand(webkitTracingControllerCmd)
 	rootCmd.AddCommand(webkitCmd)

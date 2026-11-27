@@ -6,6 +6,13 @@ package controls;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/controls";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ValidDeviceTypeRequest {
   int32 arg0 = 1;
 }
@@ -271,6 +278,7 @@ message SetZoneResponse {
 }
 
 service DeviceTypesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ValidDeviceType (ValidDeviceTypeRequest) returns (ValidDeviceTypeResponse);
 }
 
@@ -279,6 +287,7 @@ service ProviderServiceService {
   rpc CreatePublisherForSuggested (CreatePublisherForSuggestedRequest) returns (CreatePublisherForSuggestedResponse);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnUnbind (OnUnbindRequest) returns (OnUnbindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc RequestAddControl (RequestAddControlRequest) returns (RequestAddControlResponse);
 }
 
@@ -298,6 +307,7 @@ service ControlService {
   rpc GetZone (GetZoneRequest) returns (GetZoneResponse);
   rpc IsAuthRequired (IsAuthRequiredRequest) returns (IsAuthRequiredResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ControlStatefulBuilderService {
@@ -315,6 +325,7 @@ service ControlStatefulBuilderService {
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
   rpc SetZone (SetZoneRequest) returns (SetZoneResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ControlStatelessBuilderService {
@@ -328,4 +339,5 @@ service ControlStatelessBuilderService {
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
   rpc SetZone (SetZoneRequest) returns (SetZoneResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

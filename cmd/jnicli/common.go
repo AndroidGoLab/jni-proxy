@@ -232,6 +232,43 @@ var commonKeyedFrequencyCapBuilderSetMaxCountCmd = &cobra.Command{
 	},
 }
 
+var commonKeyedFrequencyCapBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyedFrequencyCapBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var commonAdServicesPermissionsCmd = &cobra.Command{
+	Use:   "ad-services-permissions",
+	Short: "AdServicesPermissionsService operations",
+}
+
+var commonAdServicesPermissionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdServicesPermissionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var commonAdSelectionSignalsCmd = &cobra.Command{
 	Use:   "ad-selection-signals",
 	Short: "AdSelectionSignalsService operations",
@@ -524,6 +561,22 @@ var commonFrequencyCapFiltersBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var commonFrequencyCapFiltersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFrequencyCapFiltersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var commonComponentAdDataCmd = &cobra.Command{
 	Use:   "component-ad-data",
 	Short: "ComponentAdDataService operations",
@@ -686,6 +739,27 @@ var commonComponentAdDataWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var commonAdServicesOutcomeReceiverCmd = &cobra.Command{
+	Use:   "ad-services-outcome-receiver",
+	Short: "AdServicesOutcomeReceiverService operations",
+}
+
+var commonAdServicesOutcomeReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdServicesOutcomeReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1077,6 +1151,22 @@ var commonAdDataBuilderSetRenderUriCmd = &cobra.Command{
 	},
 }
 
+var commonAdDataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdDataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var commonAdFiltersCmd = &cobra.Command{
 	Use:   "ad-filters",
 	Short: "AdFiltersService operations",
@@ -1262,6 +1352,22 @@ var commonAdFiltersBuilderSetFrequencyCapFiltersCmd = &cobra.Command{
 	},
 }
 
+var commonAdFiltersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdFiltersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var commonAppInstallFiltersCmd = &cobra.Command{
 	Use:   "app-install-filters",
 	Short: "AppInstallFiltersService operations",
@@ -1393,6 +1499,22 @@ var commonAppInstallFiltersBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var commonAppInstallFiltersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppInstallFiltersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	commonKeyedFrequencyCapCmd.AddCommand(commonKeyedFrequencyCapDescribeContentsCmd)
 	commonKeyedFrequencyCapEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1413,7 +1535,10 @@ func init() {
 	commonKeyedFrequencyCapBuilderCmd.AddCommand(commonKeyedFrequencyCapBuilderSetIntervalCmd)
 	commonKeyedFrequencyCapBuilderSetMaxCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	commonKeyedFrequencyCapBuilderCmd.AddCommand(commonKeyedFrequencyCapBuilderSetMaxCountCmd)
+	commonKeyedFrequencyCapBuilderCmd.AddCommand(commonKeyedFrequencyCapBuilderToStringCmd)
 	commonCmd.AddCommand(commonKeyedFrequencyCapBuilderCmd)
+	commonAdServicesPermissionsCmd.AddCommand(commonAdServicesPermissionsToStringCmd)
+	commonCmd.AddCommand(commonAdServicesPermissionsCmd)
 	commonAdSelectionSignalsCmd.AddCommand(commonAdSelectionSignalsDescribeContentsCmd)
 	commonAdSelectionSignalsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	commonAdSelectionSignalsCmd.AddCommand(commonAdSelectionSignalsEqualsCmd)
@@ -1439,6 +1564,7 @@ func init() {
 	commonFrequencyCapFiltersCmd.AddCommand(commonFrequencyCapFiltersWriteToParcelCmd)
 	commonCmd.AddCommand(commonFrequencyCapFiltersCmd)
 	commonFrequencyCapFiltersBuilderCmd.AddCommand(commonFrequencyCapFiltersBuilderBuildCmd)
+	commonFrequencyCapFiltersBuilderCmd.AddCommand(commonFrequencyCapFiltersBuilderToStringCmd)
 	commonCmd.AddCommand(commonFrequencyCapFiltersBuilderCmd)
 	commonComponentAdDataNewComponentAdDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	commonComponentAdDataNewComponentAdDataCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1461,6 +1587,8 @@ func init() {
 	commonComponentAdDataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	commonComponentAdDataCmd.AddCommand(commonComponentAdDataWriteToParcelCmd)
 	commonCmd.AddCommand(commonComponentAdDataCmd)
+	commonAdServicesOutcomeReceiverCmd.AddCommand(commonAdServicesOutcomeReceiverToStringCmd)
+	commonCmd.AddCommand(commonAdServicesOutcomeReceiverCmd)
 	commonAdTechIdentifierCmd.AddCommand(commonAdTechIdentifierDescribeContentsCmd)
 	commonAdTechIdentifierEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	commonAdTechIdentifierCmd.AddCommand(commonAdTechIdentifierEqualsCmd)
@@ -1495,6 +1623,7 @@ func init() {
 	commonAdDataBuilderCmd.AddCommand(commonAdDataBuilderSetMetadataCmd)
 	commonAdDataBuilderSetRenderUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	commonAdDataBuilderCmd.AddCommand(commonAdDataBuilderSetRenderUriCmd)
+	commonAdDataBuilderCmd.AddCommand(commonAdDataBuilderToStringCmd)
 	commonCmd.AddCommand(commonAdDataBuilderCmd)
 	commonAdFiltersCmd.AddCommand(commonAdFiltersDescribeContentsCmd)
 	commonAdFiltersEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1512,6 +1641,7 @@ func init() {
 	commonAdFiltersBuilderCmd.AddCommand(commonAdFiltersBuilderSetAppInstallFiltersCmd)
 	commonAdFiltersBuilderSetFrequencyCapFiltersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	commonAdFiltersBuilderCmd.AddCommand(commonAdFiltersBuilderSetFrequencyCapFiltersCmd)
+	commonAdFiltersBuilderCmd.AddCommand(commonAdFiltersBuilderToStringCmd)
 	commonCmd.AddCommand(commonAdFiltersBuilderCmd)
 	commonAppInstallFiltersCmd.AddCommand(commonAppInstallFiltersDescribeContentsCmd)
 	commonAppInstallFiltersEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1524,6 +1654,7 @@ func init() {
 	commonAppInstallFiltersCmd.AddCommand(commonAppInstallFiltersWriteToParcelCmd)
 	commonCmd.AddCommand(commonAppInstallFiltersCmd)
 	commonAppInstallFiltersBuilderCmd.AddCommand(commonAppInstallFiltersBuilderBuildCmd)
+	commonAppInstallFiltersBuilderCmd.AddCommand(commonAppInstallFiltersBuilderToStringCmd)
 	commonCmd.AddCommand(commonAppInstallFiltersBuilderCmd)
 	rootCmd.AddCommand(commonCmd)
 }

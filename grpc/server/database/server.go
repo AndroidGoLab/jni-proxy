@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/database"
@@ -16,6 +15,42 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// CharArrayBufferServer implements pb.CharArrayBufferServiceServer.
+type CharArrayBufferServer struct {
+	pb.UnimplementedCharArrayBufferServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CharArrayBufferServer) NewCharArrayBuffer(ctx context.Context, req *pb.NewCharArrayBufferRequest) (*pb.NewCharArrayBufferResponse, error) {
+	obj, err := jnipkg.NewCharArrayBuffer(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCharArrayBufferResponse{Result: handle}, nil
+}
+
+func (s *CharArrayBufferServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CharArrayBuffer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // MatrixCursorServer implements pb.MatrixCursorServiceServer.
 type MatrixCursorServer struct {
@@ -247,6 +282,92 @@ func (s *MatrixCursorServer) NewRow(ctx context.Context, req *pb.NewRowRequest) 
 	return &pb.NewRowResponse{Result: handle}, nil
 }
 
+func (s *MatrixCursorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MatrixCursor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLExceptionServer implements pb.SQLExceptionServiceServer.
+type SQLExceptionServer struct {
+	pb.UnimplementedSQLExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLExceptionServer) NewSQLException(ctx context.Context, req *pb.NewSQLExceptionRequest) (*pb.NewSQLExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// StaleDataExceptionServer implements pb.StaleDataExceptionServiceServer.
+type StaleDataExceptionServer struct {
+	pb.UnimplementedStaleDataExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *StaleDataExceptionServer) NewStaleDataException(ctx context.Context, req *pb.NewStaleDataExceptionRequest) (*pb.NewStaleDataExceptionResponse, error) {
+	obj, err := jnipkg.NewStaleDataException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewStaleDataExceptionResponse{Result: handle}, nil
+}
+
+func (s *StaleDataExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StaleDataException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // UtilsServer implements pb.UtilsServiceServer.
 type UtilsServer struct {
 	pb.UnimplementedUtilsServiceServer
@@ -267,6 +388,20 @@ func (s *UtilsServer) NewUtils(ctx context.Context, req *pb.NewUtilsRequest) (*p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewUtilsResponse{Result: handle}, nil
+}
+
+func (s *UtilsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *UtilsServer) AppendEscapedSQLString(ctx context.Context, req *pb.AppendEscapedSQLStringRequest) (*pb.AppendEscapedSQLStringResponse, error) {
@@ -996,6 +1131,20 @@ func (s *CrossProcessCursorWrapperServer) OnMove(ctx context.Context, req *pb.Cr
 	return &pb.OnMoveResponse{Result: result}, nil
 }
 
+func (s *CrossProcessCursorWrapperServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CrossProcessCursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DefaultDatabaseErrorHandlerServer implements pb.DefaultDatabaseErrorHandlerServiceServer.
 type DefaultDatabaseErrorHandlerServer struct {
 	pb.UnimplementedDefaultDatabaseErrorHandlerServiceServer
@@ -1029,6 +1178,20 @@ func (s *DefaultDatabaseErrorHandlerServer) OnCorruption(ctx context.Context, re
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCorruptionResponse{}, nil
+}
+
+func (s *DefaultDatabaseErrorHandlerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DefaultDatabaseErrorHandler{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ContentObservableServer implements pb.ContentObservableServiceServer.
@@ -1116,6 +1279,20 @@ func (s *ContentObservableServer) RegisterObserver1_1(ctx context.Context, req *
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterObserver1_1Response{}, nil
+}
+
+func (s *ContentObservableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ContentObservable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CursorWindowServer implements pb.CursorWindowServiceServer.
@@ -1873,6 +2050,20 @@ func (s *MergeCursorServer) UnregisterDataSetObserver(ctx context.Context, req *
 	return &pb.UnregisterDataSetObserverResponse{}, nil
 }
 
+func (s *MergeCursorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MergeCursor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CursorJoinerServer implements pb.CursorJoinerServiceServer.
 type CursorJoinerServer struct {
 	pb.UnimplementedCursorJoinerServiceServer
@@ -1989,6 +2180,56 @@ func (s *CursorJoinerServer) Next0_1(ctx context.Context, req *pb.Next0_1Request
 		}
 	}
 	return &pb.Next0_1Response{Result: handle}, nil
+}
+
+func (s *CursorJoinerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CursorJoiner{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// CursorWindowAllocationExceptionServer implements pb.CursorWindowAllocationExceptionServiceServer.
+type CursorWindowAllocationExceptionServer struct {
+	pb.UnimplementedCursorWindowAllocationExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CursorWindowAllocationExceptionServer) NewCursorWindowAllocationException(ctx context.Context, req *pb.NewCursorWindowAllocationExceptionRequest) (*pb.NewCursorWindowAllocationExceptionResponse, error) {
+	obj, err := jnipkg.NewCursorWindowAllocationException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCursorWindowAllocationExceptionResponse{Result: handle}, nil
+}
+
+func (s *CursorWindowAllocationExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CursorWindowAllocationException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CursorWrapperServer implements pb.CursorWrapperServiceServer.
@@ -2669,6 +2910,20 @@ func (s *CursorWrapperServer) UnregisterDataSetObserver(ctx context.Context, req
 	return &pb.UnregisterDataSetObserverResponse{}, nil
 }
 
+func (s *CursorWrapperServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DataSetObservableServer implements pb.DataSetObservableServiceServer.
 type DataSetObservableServer struct {
 	pb.UnimplementedDataSetObservableServiceServer
@@ -2715,4 +2970,54 @@ func (s *DataSetObservableServer) NotifyInvalidated(ctx context.Context, req *pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyInvalidatedResponse{}, nil
+}
+
+func (s *DataSetObservableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DataSetObservable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// CursorIndexOutOfBoundsExceptionServer implements pb.CursorIndexOutOfBoundsExceptionServiceServer.
+type CursorIndexOutOfBoundsExceptionServer struct {
+	pb.UnimplementedCursorIndexOutOfBoundsExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CursorIndexOutOfBoundsExceptionServer) NewCursorIndexOutOfBoundsException(ctx context.Context, req *pb.NewCursorIndexOutOfBoundsExceptionRequest) (*pb.NewCursorIndexOutOfBoundsExceptionResponse, error) {
+	obj, err := jnipkg.NewCursorIndexOutOfBoundsException(s.Ctx.VM, req.GetArg0(), req.GetArg1())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCursorIndexOutOfBoundsExceptionResponse{Result: handle}, nil
+}
+
+func (s *CursorIndexOutOfBoundsExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CursorIndexOutOfBoundsException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

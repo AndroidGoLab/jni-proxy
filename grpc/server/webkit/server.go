@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/webkit"
@@ -1990,6 +1989,20 @@ func (s *WebViewServer) ZoomOut(ctx context.Context, req *pb.ZoomOutRequest) (*p
 	return &pb.ZoomOutResponse{Result: result}, nil
 }
 
+func (s *WebViewServer) ToString(ctx context.Context, req *pb.WebViewToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *WebViewServer) ClearClientCertPreferences(ctx context.Context, req *pb.ClearClientCertPreferencesRequest) (*pb.ClearClientCertPreferencesResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -2457,6 +2470,20 @@ func (s *WebViewClientServer) ShouldOverrideUrlLoading2_1(ctx context.Context, r
 	return &pb.ShouldOverrideUrlLoading2_1Response{Result: result}, nil
 }
 
+func (s *WebViewClientServer) ToString(ctx context.Context, req *pb.WebViewClientToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // URLUtilServer implements pb.URLUtilServiceServer.
 type URLUtilServer struct {
 	pb.UnimplementedURLUtilServiceServer
@@ -2477,6 +2504,20 @@ func (s *URLUtilServer) NewURLUtil(ctx context.Context, req *pb.NewURLUtilReques
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewURLUtilResponse{Result: handle}, nil
+}
+
+func (s *URLUtilServer) ToString(ctx context.Context, req *pb.URLUtilToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.URLUtil{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *URLUtilServer) ComposeSearchUrl(ctx context.Context, req *pb.ComposeSearchUrlRequest) (*pb.ComposeSearchUrlResponse, error) {
@@ -3073,6 +3114,20 @@ func (s *WebChromeClientServer) OnShowCustomView3_1(ctx context.Context, req *pb
 	return &pb.OnShowCustomView3_1Response{}, nil
 }
 
+func (s *WebChromeClientServer) ToString(ctx context.Context, req *pb.WebChromeClientToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DateSorterServer implements pb.DateSorterServiceServer.
 type DateSorterServer struct {
 	pb.UnimplementedDateSorterServiceServer
@@ -3135,6 +3190,20 @@ func (s *DateSorterServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLabelResponse{Result: result}, nil
+}
+
+func (s *DateSorterServer) ToString(ctx context.Context, req *pb.DateSorterToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DateSorter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // WebResourceResponseServer implements pb.WebResourceResponseServiceServer.
@@ -3290,6 +3359,20 @@ func (s *WebResourceResponseServer) SetStatusCodeAndReasonPhrase(ctx context.Con
 	return &pb.SetStatusCodeAndReasonPhraseResponse{}, nil
 }
 
+func (s *WebResourceResponseServer) ToString(ctx context.Context, req *pb.WebResourceResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebResourceResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ConsoleMessageServer implements pb.ConsoleMessageServiceServer.
 type ConsoleMessageServer struct {
 	pb.UnimplementedConsoleMessageServiceServer
@@ -3377,6 +3460,20 @@ func (s *ConsoleMessageServer) SourceId(ctx context.Context, req *pb.SourceIdReq
 	return &pb.SourceIdResponse{Result: result}, nil
 }
 
+func (s *ConsoleMessageServer) ToString(ctx context.Context, req *pb.ConsoleMessageToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConsoleMessage{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // WebMessageServer implements pb.WebMessageServiceServer.
 type WebMessageServer struct {
 	pb.UnimplementedWebMessageServiceServer
@@ -3434,6 +3531,20 @@ func (s *WebMessageServer) GetPorts(ctx context.Context, req *pb.GetPortsRequest
 		}
 	}
 	return &pb.GetPortsResponse{Result: handle}, nil
+}
+
+func (s *WebMessageServer) ToString(ctx context.Context, req *pb.WebMessageToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebMessage{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // WebViewFragmentServer implements pb.WebViewFragmentServiceServer.
@@ -3556,6 +3667,20 @@ func (s *WebViewFragmentServer) OnResume(ctx context.Context, req *pb.OnResumeRe
 	return &pb.OnResumeResponse{}, nil
 }
 
+func (s *WebViewFragmentServer) ToString(ctx context.Context, req *pb.WebViewFragmentToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebViewFragment{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ServiceWorkerClientServer implements pb.ServiceWorkerClientServiceServer.
 type ServiceWorkerClientServer struct {
 	pb.UnimplementedServiceWorkerClientServiceServer
@@ -3599,4 +3724,18 @@ func (s *ServiceWorkerClientServer) ShouldInterceptRequest(ctx context.Context, 
 		}
 	}
 	return &pb.ShouldInterceptRequestResponse{Result: handle}, nil
+}
+
+func (s *ServiceWorkerClientServer) ToString(ctx context.Context, req *pb.ServiceWorkerClientToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ServiceWorkerClient{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

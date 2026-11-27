@@ -37,6 +37,13 @@ message GetStatusesResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -108,13 +115,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -175,6 +175,7 @@ service ManagerService {
   rpc ClearStatus (ClearStatusRequest) returns (ClearStatusResponse);
   rpc ClearStatuses (ClearStatusesRequest) returns (ClearStatusesResponse);
   rpc GetStatuses (GetStatusesRequest) returns (GetStatusesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConversationStatusService {
@@ -199,4 +200,5 @@ service ConversationStatusBuilderService {
   rpc SetEndTimeMillis (SetEndTimeMillisRequest) returns (SetEndTimeMillisResponse);
   rpc SetIcon (SetIconRequest) returns (SetIconResponse);
   rpc SetStartTimeMillis (SetStartTimeMillisRequest) returns (SetStartTimeMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

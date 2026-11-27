@@ -6,6 +6,13 @@ package calendar;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/calendar";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message StartViewCalendarEventInManagedProfileRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -86,31 +93,110 @@ message Query5_1Response {
 }
 
 service ContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc StartViewCalendarEventInManagedProfile (StartViewCalendarEventInManagedProfileRequest) returns (StartViewCalendarEventInManagedProfileResponse);
 }
 
 service ContractAttendeesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Query (QueryRequest) returns (QueryResponse);
 }
 
+service ContractAttendeesColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarAlertsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarAlertsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarCacheService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarCacheColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContractCalendarEntityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc NewEntityIterator (NewEntityIteratorRequest) returns (NewEntityIteratorResponse);
 }
 
+service ContractCalendarSyncColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractCalendarsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractColorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractColorsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContractEventDaysService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Query (ContractEventDaysQueryRequest) returns (QueryResponse);
 }
 
+service ContractEventDaysColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractEventsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractEventsColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContractEventsEntityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc NewEntityIterator2 (NewEntityIterator2Request) returns (NewEntityIterator2Response);
   rpc NewEntityIterator2_1 (NewEntityIterator2_1Request) returns (NewEntityIterator2_1Response);
 }
 
+service ContractExtendedPropertiesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractExtendedPropertiesColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContractInstancesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Query4 (Query4Request) returns (Query4Response);
   rpc Query5_1 (Query5_1Request) returns (Query5_1Response);
 }
 
 service ContractRemindersService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Query (QueryRequest) returns (QueryResponse);
+}
+
+service ContractRemindersColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractSyncColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ContractSyncStateService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

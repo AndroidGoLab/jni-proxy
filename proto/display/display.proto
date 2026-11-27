@@ -98,6 +98,13 @@ message UnlockCanvasAndPostRequest {
 message UnlockCanvasAndPostResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetAppVsyncOffsetNanosRequest {
 }
 
@@ -366,13 +373,6 @@ message RegisterHdrSdrRatioChangedListenerRequest {
 }
 
 message RegisterHdrSdrRatioChangedListenerResponse {
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message UnregisterHdrSdrRatioChangedListenerRequest {
@@ -6063,6 +6063,9 @@ message UnregisterDisplayListenerRequest {
 message UnregisterDisplayListenerResponse {
 }
 
+message ManagerToStringRequest {
+}
+
 message OnDisplayAddedRequest {
   int32 arg0 = 1;
 }
@@ -6082,6 +6085,9 @@ message OnDisplayRemovedRequest {
 }
 
 message OnDisplayRemovedResponse {
+}
+
+message ManagerDisplayListenerToStringRequest {
 }
 
 message VirtualDisplayConfigDescribeContentsRequest {
@@ -6147,6 +6153,9 @@ message OnBrightnessChangedRequest {
 message OnBrightnessChangedResponse {
 }
 
+message VirtualDisplayConfigBrightnessListenerToStringRequest {
+}
+
 message AddDisplayCategoryRequest {
   string arg0 = 1;
 }
@@ -6209,6 +6218,9 @@ message SetSurfaceRequest {
 
 message SetSurfaceResponse {
   int64 result = 1;
+}
+
+message VirtualDisplayConfigBuilderToStringRequest {
 }
 
 message HdrCapabilitiesEqualsRequest {
@@ -6378,6 +6390,10 @@ message SurfaceViewSetZOrderMediaOverlayRequest {
 message SurfaceViewSetZOrderOnTopRequest {
   int64 handle = 1;
   bool arg0 = 2;
+}
+
+message SurfaceViewToStringRequest {
+  int64 handle = 1;
 }
 
 message NewViewRequest {
@@ -10032,6 +10048,7 @@ service SurfaceHolderService {
   rpc SetSizeFromLayout (SetSizeFromLayoutRequest) returns (SetSizeFromLayoutResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
   rpc UnlockCanvasAndPost (UnlockCanvasAndPostRequest) returns (UnlockCanvasAndPostResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayService {
@@ -10090,6 +10107,7 @@ service MetricsService {
 service WindowManagerService {
   rpc GetDefaultDisplay (GetDefaultDisplayRequest) returns (GetDefaultDisplayResponse);
   rpc RemoveViewImmediate (RemoveViewImmediateRequest) returns (RemoveViewImmediateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewService {
@@ -10883,6 +10901,7 @@ service ViewGroupService {
   rpc SuppressLayout (SuppressLayoutRequest) returns (SuppressLayoutResponse);
   rpc UpdateViewLayout (UpdateViewLayoutRequest) returns (UpdateViewLayoutResponse);
   rpc GetOverlay0_1 (GetOverlay0_1Request) returns (GetOverlay0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetChildMeasureSpec (GetChildMeasureSpecRequest) returns (GetChildMeasureSpecResponse);
 }
 
@@ -10909,6 +10928,7 @@ service SurfaceViewService {
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
   rpc SetZOrderMediaOverlay (SetZOrderMediaOverlayRequest) returns (SetZOrderMediaOverlayResponse);
   rpc SetZOrderOnTop (SetZOrderOnTopRequest) returns (SetZOrderOnTopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc NewSurfaceView (NewSurfaceViewRequest) returns (NewSurfaceViewResponse);
 }
 
@@ -10949,12 +10969,14 @@ service ManagerService {
   rpc GetMatchContentFrameRateUserPreference (GetMatchContentFrameRateUserPreferenceRequest) returns (GetMatchContentFrameRateUserPreferenceResponse);
   rpc RegisterDisplayListener (RegisterDisplayListenerRequest) returns (RegisterDisplayListenerResponse);
   rpc UnregisterDisplayListener (UnregisterDisplayListenerRequest) returns (UnregisterDisplayListenerResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerDisplayListenerService {
   rpc OnDisplayAdded (OnDisplayAddedRequest) returns (OnDisplayAddedResponse);
   rpc OnDisplayChanged (OnDisplayChangedRequest) returns (OnDisplayChangedResponse);
   rpc OnDisplayRemoved (OnDisplayRemovedRequest) returns (OnDisplayRemovedResponse);
+  rpc ToString (ManagerDisplayListenerToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualDisplayConfigService {
@@ -10977,6 +10999,7 @@ service VirtualDisplayConfigService {
 
 service VirtualDisplayConfigBrightnessListenerService {
   rpc OnBrightnessChanged (OnBrightnessChangedRequest) returns (OnBrightnessChangedResponse);
+  rpc ToString (VirtualDisplayConfigBrightnessListenerToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualDisplayConfigBuilderService {
@@ -10988,6 +11011,7 @@ service VirtualDisplayConfigBuilderService {
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
   rpc SetRequestedRefreshRate (SetRequestedRefreshRateRequest) returns (SetRequestedRefreshRateResponse);
   rpc SetSurface (SetSurfaceRequest) returns (SetSurfaceResponse);
+  rpc ToString (VirtualDisplayConfigBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service HdrCapabilitiesService {
@@ -11027,16 +11051,19 @@ service ViewAccessibilityDelegateService {
   rpc PerformAccessibilityAction (ViewAccessibilityDelegatePerformAccessibilityActionRequest) returns (PerformAccessibilityActionResponse);
   rpc SendAccessibilityEvent (ViewAccessibilityDelegateSendAccessibilityEventRequest) returns (SendAccessibilityEventResponse);
   rpc SendAccessibilityEventUnchecked (ViewAccessibilityDelegateSendAccessibilityEventUncheckedRequest) returns (SendAccessibilityEventUncheckedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewBaseSavedStateService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewDragShadowBuilderService {
   rpc GetView (GetViewRequest) returns (GetViewResponse);
   rpc OnDrawShadow (OnDrawShadowRequest) returns (OnDrawShadowResponse);
   rpc OnProvideShadowMetrics (OnProvideShadowMetricsRequest) returns (OnProvideShadowMetricsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewMeasureSpecService {
@@ -11048,85 +11075,113 @@ service ViewMeasureSpecService {
 
 service ViewOnApplyWindowInsetsListenerService {
   rpc OnApplyWindowInsets (ViewOnApplyWindowInsetsListenerOnApplyWindowInsetsRequest) returns (OnApplyWindowInsetsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnAttachStateChangeListenerService {
   rpc OnViewAttachedToWindow (OnViewAttachedToWindowRequest) returns (OnViewAttachedToWindowResponse);
   rpc OnViewDetachedFromWindow (OnViewDetachedFromWindowRequest) returns (OnViewDetachedFromWindowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnCapturedPointerListenerService {
   rpc OnCapturedPointer (OnCapturedPointerRequest) returns (OnCapturedPointerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnClickListenerService {
   rpc OnClick (OnClickRequest) returns (OnClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnContextClickListenerService {
   rpc OnContextClick (OnContextClickRequest) returns (OnContextClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnCreateContextMenuListenerService {
   rpc OnCreateContextMenu (OnCreateContextMenuRequest) returns (OnCreateContextMenuResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnDragListenerService {
   rpc OnDrag (OnDragRequest) returns (OnDragResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnFocusChangeListenerService {
   rpc OnFocusChange (OnFocusChangeRequest) returns (OnFocusChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnGenericMotionListenerService {
   rpc OnGenericMotion (OnGenericMotionRequest) returns (OnGenericMotionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnHoverListenerService {
   rpc OnHover (OnHoverRequest) returns (OnHoverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnKeyListenerService {
   rpc OnKey (OnKeyRequest) returns (OnKeyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnLayoutChangeListenerService {
   rpc OnLayoutChange (OnLayoutChangeRequest) returns (OnLayoutChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnLongClickListenerService {
   rpc OnLongClick (OnLongClickRequest) returns (OnLongClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnScrollChangeListenerService {
   rpc OnScrollChange (OnScrollChangeRequest) returns (OnScrollChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnSystemUiVisibilityChangeListenerService {
   rpc OnSystemUiVisibilityChange (OnSystemUiVisibilityChangeRequest) returns (OnSystemUiVisibilityChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnTouchListenerService {
   rpc OnTouch (OnTouchRequest) returns (OnTouchResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewOnUnhandledKeyEventListenerService {
   rpc OnUnhandledKeyEvent (OnUnhandledKeyEventRequest) returns (OnUnhandledKeyEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SurfaceOutOfResourcesExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SurfaceHolderBadSurfaceTypeExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceHolderCallbackService {
   rpc SurfaceChanged (SurfaceChangedRequest) returns (SurfaceChangedResponse);
   rpc SurfaceCreated (SurfaceCreatedRequest) returns (SurfaceCreatedResponse);
   rpc SurfaceDestroyed (SurfaceDestroyedRequest) returns (SurfaceDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceHolderCallback2Service {
   rpc SurfaceRedrawNeeded (SurfaceRedrawNeededRequest) returns (SurfaceRedrawNeededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewGroupLayoutParamsService {
   rpc ResolveLayoutDirection (ResolveLayoutDirectionRequest) returns (ResolveLayoutDirectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewGroupMarginLayoutParamsService {
@@ -11139,11 +11194,21 @@ service ViewGroupMarginLayoutParamsService {
   rpc SetMarginEnd (SetMarginEndRequest) returns (SetMarginEndResponse);
   rpc SetMarginStart (SetMarginStartRequest) returns (SetMarginStartResponse);
   rpc SetMargins (SetMarginsRequest) returns (SetMarginsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewGroupOnHierarchyChangeListenerService {
   rpc OnChildViewAdded (OnChildViewAddedRequest) returns (OnChildViewAddedResponse);
   rpc OnChildViewRemoved (OnChildViewRemovedRequest) returns (OnChildViewRemovedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WindowManagerBadTokenExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WindowManagerInvalidDisplayExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowManagerLayoutParamsService {

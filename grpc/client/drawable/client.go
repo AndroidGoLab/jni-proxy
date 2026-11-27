@@ -55,6 +55,17 @@ func (c *LevelListDrawableClient) Mutate(ctx context.Context, handle int64) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LevelListDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LayerDrawableClient wraps the gRPC LayerDrawableService client.
 type LayerDrawableClient struct {
 	svc pb.LayerDrawableServiceClient
@@ -856,6 +867,17 @@ func (c *LayerDrawableClient) UnscheduleDrawable(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LayerDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VectorDrawableClient wraps the gRPC VectorDrawableService client.
 type VectorDrawableClient struct {
 	svc pb.VectorDrawableServiceClient
@@ -1084,6 +1106,17 @@ func (c *VectorDrawableClient) SetTintList(ctx context.Context, handle int64, ar
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VectorDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ContainerClient wraps the gRPC ContainerService client.
@@ -1480,6 +1513,17 @@ func (c *ContainerClient) UnscheduleDrawable(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContainerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContainerDrawableContainerStateClient wraps the gRPC ContainerDrawableContainerStateService client.
 type ContainerDrawableContainerStateClient struct {
 	svc pb.ContainerDrawableContainerStateServiceClient
@@ -1681,6 +1725,15 @@ func (c *ContainerDrawableContainerStateClient) SetVariablePadding(ctx context.C
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContainerDrawableContainerStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ContainerDrawableContainerStateToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StateListDrawableClient wraps the gRPC StateListDrawableService client.
 type StateListDrawableClient struct {
 	svc pb.StateListDrawableServiceClient
@@ -1800,6 +1853,17 @@ func (c *StateListDrawableClient) Mutate(ctx context.Context, handle int64) (int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StateListDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1927,7 +1991,7 @@ func (c *IconClient) SetTintMode(ctx context.Context, arg0 int64) (int64, error)
 
 // ToString calls the ToString RPC.
 func (c *IconClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.IconToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2075,6 +2139,15 @@ func (c *IconOnDrawableLoadedListenerClient) OnDrawableLoaded(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *IconOnDrawableLoadedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IconOnDrawableLoadedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ShapeDrawableClient wraps the gRPC ShapeDrawableService client.
@@ -2374,6 +2447,17 @@ func (c *ShapeDrawableClient) SetTintList(ctx context.Context, handle int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ShapeDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ShapeDrawableShaderFactoryClient wraps the gRPC ShapeDrawableShaderFactoryService client.
 type ShapeDrawableShaderFactoryClient struct {
 	svc pb.ShapeDrawableShaderFactoryServiceClient
@@ -2394,6 +2478,15 @@ func (c *ShapeDrawableShaderFactoryClient) Resize(ctx context.Context, arg0 int3
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ShapeDrawableShaderFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ShapeDrawableShaderFactoryToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2632,6 +2725,17 @@ func (c *ColorStateListDrawableClient) UnscheduleDrawable(ctx context.Context, h
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ColorStateListDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PictureDrawableClient wraps the gRPC PictureDrawableService client.
 type PictureDrawableClient struct {
 	svc pb.PictureDrawableServiceClient
@@ -2722,6 +2826,17 @@ func (c *PictureDrawableClient) SetPicture(ctx context.Context, handle int64, ar
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PictureDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DrawableClient wraps the gRPC DrawableService client.
@@ -3278,6 +3393,15 @@ func (c *DrawableClient) UnscheduleSelf(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DrawableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DrawableToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateFromPath calls the CreateFromPath RPC.
 func (c *DrawableClient) CreateFromPath(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.CreateFromPath(ctx, &pb.CreateFromPathRequest{
@@ -3433,6 +3557,15 @@ func (c *CallbackClient) UnscheduleDrawable(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConstantStateClient wraps the gRPC ConstantStateService client.
 type ConstantStateClient struct {
 	svc pb.ConstantStateServiceClient
@@ -3491,6 +3624,15 @@ func (c *ConstantStateClient) NewDrawable2_2(ctx context.Context, arg0 int64, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConstantStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConstantStateToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3886,6 +4028,17 @@ func (c *AdaptiveIconDrawableClient) UnscheduleDrawable(ctx context.Context, han
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdaptiveIconDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetExtraInsetFraction calls the GetExtraInsetFraction RPC.
 func (c *AdaptiveIconDrawableClient) GetExtraInsetFraction(ctx context.Context, handle int64) (float32, error) {
 	resp, err := c.svc.GetExtraInsetFraction(ctx, &pb.GetExtraInsetFractionRequest{
@@ -4101,6 +4254,17 @@ func (c *ColorDrawableClient) SetTintList(ctx context.Context, handle int64, arg
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AnimatedVectorDrawableClient wraps the gRPC AnimatedVectorDrawableService client.
@@ -4422,6 +4586,17 @@ func (c *AnimatedVectorDrawableClient) UnregisterAnimationCallback(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimatedVectorDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ClipDrawableClient wraps the gRPC ClipDrawableService client.
 type ClipDrawableClient struct {
 	svc pb.ClipDrawableServiceClient
@@ -4475,6 +4650,17 @@ func (c *ClipDrawableClient) Inflate(ctx context.Context, handle int64, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ClipDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PaintDrawableClient wraps the gRPC PaintDrawableService client.
 type PaintDrawableClient struct {
 	svc pb.PaintDrawableServiceClient
@@ -4503,6 +4689,17 @@ func (c *PaintDrawableClient) SetCornerRadius(ctx context.Context, handle int64,
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GradientDrawableClient wraps the gRPC GradientDrawableService client.
@@ -5122,6 +5319,17 @@ func (c *GradientDrawableClient) SetUseLevel(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GradientDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GradientDrawableOrientationClient wraps the gRPC GradientDrawableOrientationService client.
 type GradientDrawableOrientationClient struct {
 	svc pb.GradientDrawableOrientationServiceClient
@@ -5132,6 +5340,15 @@ func NewGradientDrawableOrientationClient(cc grpc.ClientConnInterface) *Gradient
 	return &GradientDrawableOrientationClient{
 		svc: pb.NewGradientDrawableOrientationServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GradientDrawableOrientationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GradientDrawableOrientationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -5191,6 +5408,15 @@ func (c *Animatable2Client) UnregisterAnimationCallback(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *Animatable2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.Animatable2ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Animatable2AnimationCallbackClient wraps the gRPC Animatable2AnimationCallbackService client.
 type Animatable2AnimationCallbackClient struct {
 	svc pb.Animatable2AnimationCallbackServiceClient
@@ -5217,6 +5443,15 @@ func (c *Animatable2AnimationCallbackClient) OnAnimationStart(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *Animatable2AnimationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.Animatable2AnimationCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BitmapDrawableClient wraps the gRPC BitmapDrawableService client.
@@ -5655,6 +5890,17 @@ func (c *BitmapDrawableClient) SetTintList(ctx context.Context, handle int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BitmapDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TransitionDrawableClient wraps the gRPC TransitionDrawableService client.
 type TransitionDrawableClient struct {
 	svc pb.TransitionDrawableServiceClient
@@ -5720,6 +5966,17 @@ func (c *TransitionDrawableClient) StartTransition(ctx context.Context, handle i
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TransitionDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WrapperClient wraps the gRPC WrapperService client.
@@ -6021,6 +6278,15 @@ func (c *WrapperClient) UnscheduleDrawable(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WrapperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WrapperToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RippleDrawableClient wraps the gRPC RippleDrawableService client.
 type RippleDrawableClient struct {
 	svc pb.RippleDrawableServiceClient
@@ -6291,6 +6557,17 @@ func (c *RippleDrawableClient) SetVisible(ctx context.Context, handle int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RippleDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScaleDrawableClient wraps the gRPC ScaleDrawableService client.
 type ScaleDrawableClient struct {
 	svc pb.ScaleDrawableServiceClient
@@ -6342,6 +6619,17 @@ func (c *ScaleDrawableClient) Inflate(ctx context.Context, handle int64, arg0 in
 		Arg3:   arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScaleDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RotateDrawableClient wraps the gRPC RotateDrawableService client.
@@ -6506,6 +6794,17 @@ func (c *RotateDrawableClient) SetToDegrees(ctx context.Context, handle int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RotateDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsetDrawableClient wraps the gRPC InsetDrawableService client.
 type InsetDrawableClient struct {
 	svc pb.InsetDrawableServiceClient
@@ -6602,6 +6901,17 @@ func (c *InsetDrawableClient) Inflate(ctx context.Context, handle int64, arg0 in
 		Arg3:   arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InsetDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // NinePatchDrawableClient wraps the gRPC NinePatchDrawableService client.
@@ -6922,6 +7232,17 @@ func (c *NinePatchDrawableClient) SetTintList(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *NinePatchDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimationDrawableClient wraps the gRPC AnimationDrawableService client.
 type AnimationDrawableClient struct {
 	svc pb.AnimationDrawableServiceClient
@@ -7079,6 +7400,17 @@ func (c *AnimationDrawableClient) UnscheduleSelf(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimationDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatedStateListDrawableClient wraps the gRPC AnimatedStateListDrawableService client.
 type AnimatedStateListDrawableClient struct {
 	svc pb.AnimatedStateListDrawableServiceClient
@@ -7162,6 +7494,17 @@ func (c *AnimatedStateListDrawableClient) SetVisible(ctx context.Context, handle
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimatedStateListDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7400,6 +7743,17 @@ func (c *AnimatedImageDrawableClient) UnregisterAnimationCallback(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimatedImageDrawableClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatableClient wraps the gRPC AnimatableService client.
 type AnimatableClient struct {
 	svc pb.AnimatableServiceClient
@@ -7431,4 +7785,13 @@ func (c *AnimatableClient) Start(ctx context.Context) error {
 func (c *AnimatableClient) Stop(ctx context.Context) error {
 	_, err := c.svc.Stop(ctx, &pb.AnimatableStopRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimatableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatableToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

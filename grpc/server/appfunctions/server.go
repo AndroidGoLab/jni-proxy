@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appfunctions"
@@ -131,6 +130,40 @@ func (s *AppFunctionExceptionServer) WriteToParcel(ctx context.Context, req *pb.
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *AppFunctionExceptionServer) ToString(ctx context.Context, req *pb.AppFunctionExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppFunctionException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AppFunctionManagerServer implements pb.AppFunctionManagerServiceServer.
+type AppFunctionManagerServer struct {
+	pb.UnimplementedAppFunctionManagerServiceServer
+	Ctx *app.Context
+}
+
+func (s *AppFunctionManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewAppFunctionManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExecuteAppFunctionResponseServer implements pb.ExecuteAppFunctionResponseServiceServer.
 type ExecuteAppFunctionResponseServer struct {
 	pb.UnimplementedExecuteAppFunctionResponseServiceServer
@@ -224,4 +257,18 @@ func (s *ExecuteAppFunctionResponseServer) WriteToParcel(ctx context.Context, re
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ExecuteAppFunctionResponseServer) ToString(ctx context.Context, req *pb.ExecuteAppFunctionResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExecuteAppFunctionResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

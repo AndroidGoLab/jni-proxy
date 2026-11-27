@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/telephony"
@@ -2019,6 +2018,20 @@ func (s *ManagerServer) UnregisterTelephonyCallback(ctx context.Context, req *pb
 	return &pb.UnregisterTelephonyCallbackResponse{}, nil
 }
 
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ManagerServer) GetMaximumCallComposerPictureSize(ctx context.Context, req *pb.GetMaximumCallComposerPictureSizeRequest) (*pb.GetMaximumCallComposerPictureSizeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
@@ -2221,6 +2234,42 @@ func (s *AvailableNetworkInfoServer) WriteToParcel(ctx context.Context, req *pb.
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+// CallbackServer implements pb.CallbackServiceServer.
+type CallbackServer struct {
+	pb.UnimplementedCallbackServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CallbackServer) NewCallback(ctx context.Context, req *pb.NewCallbackRequest) (*pb.NewCallbackResponse, error) {
+	obj, err := jnipkg.NewCallback(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCallbackResponse{Result: handle}, nil
+}
+
+func (s *CallbackServer) ToString(ctx context.Context, req *pb.CallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Callback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PhoneNumberUtilsServer implements pb.PhoneNumberUtilsServiceServer.
 type PhoneNumberUtilsServer struct {
 	pb.UnimplementedPhoneNumberUtilsServiceServer
@@ -2241,6 +2290,20 @@ func (s *PhoneNumberUtilsServer) NewPhoneNumberUtils(ctx context.Context, req *p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPhoneNumberUtilsResponse{Result: handle}, nil
+}
+
+func (s *PhoneNumberUtilsServer) ToString(ctx context.Context, req *pb.PhoneNumberUtilsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PhoneNumberUtils{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *PhoneNumberUtilsServer) AddTtsSpan(ctx context.Context, req *pb.AddTtsSpanRequest) (*pb.AddTtsSpanResponse, error) {
@@ -3757,6 +3820,56 @@ func (s *PhoneStateListenerServer) OnUserMobileDataStateChanged(ctx context.Cont
 	return &pb.OnUserMobileDataStateChangedResponse{}, nil
 }
 
+func (s *PhoneStateListenerServer) ToString(ctx context.Context, req *pb.PhoneStateListenerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PhoneStateListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ScanManagerServer implements pb.ScanManagerServiceServer.
+type ScanManagerServer struct {
+	pb.UnimplementedScanManagerServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ScanManagerServer) NewScanManager(ctx context.Context, req *pb.NewScanManagerRequest) (*pb.NewScanManagerResponse, error) {
+	obj, err := jnipkg.NewScanManager(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewScanManagerResponse{Result: handle}, nil
+}
+
+func (s *ScanManagerServer) ToString(ctx context.Context, req *pb.ScanManagerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScanManager{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // NetworkScanRequestServer implements pb.NetworkScanRequestServiceServer.
 type NetworkScanRequestServer struct {
 	pb.UnimplementedNetworkScanRequestServiceServer
@@ -3948,6 +4061,20 @@ func (s *NetworkScanRequestServer) WriteToParcel(ctx context.Context, req *pb.Ne
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *NetworkScanRequestServer) ToString(ctx context.Context, req *pb.NetworkScanRequestToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NetworkScanRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ServiceStateServer implements pb.ServiceStateServiceServer.
@@ -4381,6 +4508,20 @@ func (s *PhoneNumberFormattingTextWatcherServer) OnTextChanged(ctx context.Conte
 	return &pb.OnTextChangedResponse{}, nil
 }
 
+func (s *PhoneNumberFormattingTextWatcherServer) ToString(ctx context.Context, req *pb.PhoneNumberFormattingTextWatcherToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PhoneNumberFormattingTextWatcher{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CarrierConfigManagerServer implements pb.CarrierConfigManagerServiceServer.
 type CarrierConfigManagerServer struct {
 	pb.UnimplementedCarrierConfigManagerServiceServer
@@ -4540,6 +4681,20 @@ func (s *CarrierConfigManagerServer) UnregisterCarrierConfigChangeListener(ctx c
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCarrierConfigChangeListenerResponse{}, nil
+}
+
+func (s *CarrierConfigManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewCarrierConfigManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CarrierConfigManagerServer) IsConfigForIdentifiedCarrier(ctx context.Context, req *pb.IsConfigForIdentifiedCarrierRequest) (*pb.IsConfigForIdentifiedCarrierResponse, error) {

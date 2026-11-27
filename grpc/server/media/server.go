@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/media"
@@ -104,6 +103,20 @@ func (s *ScannerConnectionServer) ScanFile2_1(ctx context.Context, req *pb.ScanF
 	return &pb.ScanFile2_1Response{}, nil
 }
 
+func (s *ScannerConnectionServer) ToString(ctx context.Context, req *pb.ScannerConnectionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScannerConnection{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ScannerConnectionServer) ScanFile4(ctx context.Context, req *pb.ScanFile4Request) (*pb.ScanFile4Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -177,6 +190,20 @@ func (s *CryptoServer) SetMediaDrmSession(ctx context.Context, req *pb.SetMediaD
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMediaDrmSessionResponse{}, nil
+}
+
+func (s *CryptoServer) ToString(ctx context.Context, req *pb.CryptoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Crypto{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CryptoServer) IsCryptoSchemeSupported(ctx context.Context, req *pb.IsCryptoSchemeSupportedRequest) (*pb.IsCryptoSchemeSupportedResponse, error) {
@@ -280,6 +307,20 @@ func (s *SubtitleDataServer) GetTrackIndex(ctx context.Context, req *pb.GetTrack
 	return &pb.GetTrackIndexResponse{Result: result}, nil
 }
 
+func (s *SubtitleDataServer) ToString(ctx context.Context, req *pb.SubtitleDataToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SubtitleData{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AsyncPlayerServer implements pb.AsyncPlayerServiceServer.
 type AsyncPlayerServer struct {
 	pb.UnimplementedAsyncPlayerServiceServer
@@ -339,6 +380,92 @@ func (s *AsyncPlayerServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopResponse{}, nil
+}
+
+func (s *AsyncPlayerServer) ToString(ctx context.Context, req *pb.AsyncPlayerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AsyncPlayer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// DrmResetExceptionServer implements pb.DrmResetExceptionServiceServer.
+type DrmResetExceptionServer struct {
+	pb.UnimplementedDrmResetExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *DrmResetExceptionServer) NewDrmResetException(ctx context.Context, req *pb.NewDrmResetExceptionRequest) (*pb.NewDrmResetExceptionResponse, error) {
+	obj, err := jnipkg.NewDrmResetException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewDrmResetExceptionResponse{Result: handle}, nil
+}
+
+func (s *DrmResetExceptionServer) ToString(ctx context.Context, req *pb.DrmResetExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DrmResetException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// NotProvisionedExceptionServer implements pb.NotProvisionedExceptionServiceServer.
+type NotProvisionedExceptionServer struct {
+	pb.UnimplementedNotProvisionedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *NotProvisionedExceptionServer) NewNotProvisionedException(ctx context.Context, req *pb.NewNotProvisionedExceptionRequest) (*pb.NewNotProvisionedExceptionResponse, error) {
+	obj, err := jnipkg.NewNotProvisionedException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewNotProvisionedExceptionResponse{Result: handle}, nil
+}
+
+func (s *NotProvisionedExceptionServer) ToString(ctx context.Context, req *pb.NotProvisionedExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NotProvisionedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RouterServer implements pb.RouterServiceServer.
@@ -628,6 +755,20 @@ func (s *RouterServer) SelectRoute(ctx context.Context, req *pb.SelectRouteReque
 	return &pb.SelectRouteResponse{}, nil
 }
 
+func (s *RouterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewRouter(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DescramblerServer implements pb.DescramblerServiceServer.
 type DescramblerServer struct {
 	pb.UnimplementedDescramblerServiceServer
@@ -688,6 +829,20 @@ func (s *DescramblerServer) SetMediaCasSession(ctx context.Context, req *pb.SetM
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMediaCasSessionResponse{}, nil
+}
+
+func (s *DescramblerServer) ToString(ctx context.Context, req *pb.DescramblerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Descrambler{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RemoteControllerServer implements pb.RemoteControllerServiceServer.
@@ -819,6 +974,20 @@ func (s *RemoteControllerServer) SetSynchronizationMode(ctx context.Context, req
 	return &pb.SetSynchronizationModeResponse{Result: result}, nil
 }
 
+func (s *RemoteControllerServer) ToString(ctx context.Context, req *pb.RemoteControllerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoteController{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // MuxerServer implements pb.MuxerServiceServer.
 type MuxerServer struct {
 	pb.UnimplementedMuxerServiceServer
@@ -918,6 +1087,20 @@ func (s *MuxerServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.StopRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopResponse{}, nil
+}
+
+func (s *MuxerServer) ToString(ctx context.Context, req *pb.MuxerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Muxer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RemoteControlClientServer implements pb.RemoteControlClientServiceServer.
@@ -1066,6 +1249,20 @@ func (s *RemoteControlClientServer) SetTransportControlFlags(ctx context.Context
 	return &pb.SetTransportControlFlagsResponse{}, nil
 }
 
+func (s *RemoteControlClientServer) ToString(ctx context.Context, req *pb.RemoteControlClientToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoteControlClient{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TimedMetaDataServer implements pb.TimedMetaDataServiceServer.
 type TimedMetaDataServer struct {
 	pb.UnimplementedTimedMetaDataServiceServer
@@ -1123,6 +1320,20 @@ func (s *TimedMetaDataServer) GetTimestamp(ctx context.Context, req *pb.TimedMet
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTimestampResponse{Result: result}, nil
+}
+
+func (s *TimedMetaDataServer) ToString(ctx context.Context, req *pb.TimedMetaDataToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TimedMetaData{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CasServer implements pb.CasServiceServer.
@@ -1282,6 +1493,20 @@ func (s *CasServer) SetPrivateData(ctx context.Context, req *pb.SetPrivateDataRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPrivateDataResponse{}, nil
+}
+
+func (s *CasServer) ToString(ctx context.Context, req *pb.CasToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Cas{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CasServer) EnumeratePlugins(ctx context.Context, req *pb.EnumeratePluginsRequest) (*pb.EnumeratePluginsResponse, error) {
@@ -1684,6 +1909,20 @@ func (s *SyncParamsServer) SetTolerance(ctx context.Context, req *pb.SetToleranc
 	return &pb.SetToleranceResponse{Result: handle}, nil
 }
 
+func (s *SyncParamsServer) ToString(ctx context.Context, req *pb.SyncParamsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SyncParams{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ActionSoundServer implements pb.ActionSoundServiceServer.
 type ActionSoundServer struct {
 	pb.UnimplementedActionSoundServiceServer
@@ -1743,6 +1982,20 @@ func (s *ActionSoundServer) Release(ctx context.Context, req *pb.ReleaseRequest)
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseResponse{}, nil
+}
+
+func (s *ActionSoundServer) ToString(ctx context.Context, req *pb.ActionSoundToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ActionSound{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ActionSoundServer) MustPlayShutterSound(ctx context.Context, req *pb.MustPlayShutterSoundRequest) (*pb.MustPlayShutterSoundResponse, error) {
@@ -2492,6 +2745,20 @@ func (s *DrmServer) SetPropertyString(ctx context.Context, req *pb.SetPropertySt
 	return &pb.SetPropertyStringResponse{}, nil
 }
 
+func (s *DrmServer) ToString(ctx context.Context, req *pb.DrmToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Drm{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *DrmServer) GetMaxSecurityLevel(ctx context.Context, req *pb.GetMaxSecurityLevelRequest) (*pb.GetMaxSecurityLevelResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -2699,6 +2966,20 @@ func (s *Session2CommandServer) WriteToParcel(ctx context.Context, req *pb.Sessi
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *Session2CommandServer) ToString(ctx context.Context, req *pb.Session2CommandToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Session2Command{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CryptoExceptionServer implements pb.CryptoExceptionServiceServer.
 type CryptoExceptionServer struct {
 	pb.UnimplementedCryptoExceptionServiceServer
@@ -2761,6 +3042,20 @@ func (s *CryptoExceptionServer) GetVendorError(ctx context.Context, req *pb.Cryp
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVendorErrorResponse{Result: result}, nil
+}
+
+func (s *CryptoExceptionServer) ToString(ctx context.Context, req *pb.CryptoExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CryptoException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // FormatServer implements pb.FormatServiceServer.
@@ -3594,6 +3889,20 @@ func (s *ExifInterfaceServer) SetAttribute(ctx context.Context, req *pb.SetAttri
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAttributeResponse{}, nil
+}
+
+func (s *ExifInterfaceServer) ToString(ctx context.Context, req *pb.ExifInterfaceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExifInterface{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ExifInterfaceServer) IsSupportedMimeType(ctx context.Context, req *pb.IsSupportedMimeTypeRequest) (*pb.IsSupportedMimeTypeResponse, error) {
@@ -4663,6 +4972,20 @@ func (s *AudioTrackServer) Write4_4(ctx context.Context, req *pb.Write4_4Request
 	return &pb.Write4_4Response{Result: result}, nil
 }
 
+func (s *AudioTrackServer) ToString(ctx context.Context, req *pb.AudioTrackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AudioTrack{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *AudioTrackServer) GetMaxVolume(ctx context.Context, req *pb.AudioTrackGetMaxVolumeRequest) (*pb.AudioTrackGetMaxVolumeResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -4733,6 +5056,42 @@ func (s *AudioTrackServer) IsDirectPlaybackSupported(ctx context.Context, req *p
 	return &pb.IsDirectPlaybackSupportedResponse{Result: result}, nil
 }
 
+// ResourceBusyExceptionServer implements pb.ResourceBusyExceptionServiceServer.
+type ResourceBusyExceptionServer struct {
+	pb.UnimplementedResourceBusyExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ResourceBusyExceptionServer) NewResourceBusyException(ctx context.Context, req *pb.NewResourceBusyExceptionRequest) (*pb.NewResourceBusyExceptionResponse, error) {
+	obj, err := jnipkg.NewResourceBusyException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewResourceBusyExceptionResponse{Result: handle}, nil
+}
+
+func (s *ResourceBusyExceptionServer) ToString(ctx context.Context, req *pb.ResourceBusyExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ResourceBusyException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ThumbnailUtilsServer implements pb.ThumbnailUtilsServiceServer.
 type ThumbnailUtilsServer struct {
 	pb.UnimplementedThumbnailUtilsServiceServer
@@ -4753,6 +5112,20 @@ func (s *ThumbnailUtilsServer) NewThumbnailUtils(ctx context.Context, req *pb.Ne
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewThumbnailUtilsResponse{Result: handle}, nil
+}
+
+func (s *ThumbnailUtilsServer) ToString(ctx context.Context, req *pb.ThumbnailUtilsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ThumbnailUtils{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ThumbnailUtilsServer) CreateAudioThumbnail3(ctx context.Context, req *pb.CreateAudioThumbnail3Request) (*pb.CreateAudioThumbnail3Response, error) {
@@ -5300,6 +5673,92 @@ func (s *SyncServer) SetSyncParams(ctx context.Context, req *pb.SetSyncParamsReq
 	return &pb.SetSyncParamsResponse{}, nil
 }
 
+func (s *SyncServer) ToString(ctx context.Context, req *pb.SyncToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Sync{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// UnsupportedSchemeExceptionServer implements pb.UnsupportedSchemeExceptionServiceServer.
+type UnsupportedSchemeExceptionServer struct {
+	pb.UnimplementedUnsupportedSchemeExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *UnsupportedSchemeExceptionServer) NewUnsupportedSchemeException(ctx context.Context, req *pb.NewUnsupportedSchemeExceptionRequest) (*pb.NewUnsupportedSchemeExceptionResponse, error) {
+	obj, err := jnipkg.NewUnsupportedSchemeException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewUnsupportedSchemeExceptionResponse{Result: handle}, nil
+}
+
+func (s *UnsupportedSchemeExceptionServer) ToString(ctx context.Context, req *pb.UnsupportedSchemeExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UnsupportedSchemeException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// DeniedByServerExceptionServer implements pb.DeniedByServerExceptionServiceServer.
+type DeniedByServerExceptionServer struct {
+	pb.UnimplementedDeniedByServerExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *DeniedByServerExceptionServer) NewDeniedByServerException(ctx context.Context, req *pb.NewDeniedByServerExceptionRequest) (*pb.NewDeniedByServerExceptionResponse, error) {
+	obj, err := jnipkg.NewDeniedByServerException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewDeniedByServerExceptionResponse{Result: handle}, nil
+}
+
+func (s *DeniedByServerExceptionServer) ToString(ctx context.Context, req *pb.DeniedByServerExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DeniedByServerException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FaceDetectorServer implements pb.FaceDetectorServiceServer.
 type FaceDetectorServer struct {
 	pb.UnimplementedFaceDetectorServiceServer
@@ -5336,6 +5795,20 @@ func (s *FaceDetectorServer) FindFaces(ctx context.Context, req *pb.FindFacesReq
 	return &pb.FindFacesResponse{Result: result}, nil
 }
 
+func (s *FaceDetectorServer) ToString(ctx context.Context, req *pb.FaceDetectorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FaceDetector{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CameraProfileServer implements pb.CameraProfileServiceServer.
 type CameraProfileServer struct {
 	pb.UnimplementedCameraProfileServiceServer
@@ -5356,6 +5829,20 @@ func (s *CameraProfileServer) NewCameraProfile(ctx context.Context, req *pb.NewC
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCameraProfileResponse{Result: handle}, nil
+}
+
+func (s *CameraProfileServer) ToString(ctx context.Context, req *pb.CameraProfileToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CameraProfile{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CameraProfileServer) GetJpegEncodingQualityParameter1(ctx context.Context, req *pb.GetJpegEncodingQualityParameter1Request) (*pb.GetJpegEncodingQualityParameter1Response, error) {
@@ -5428,6 +5915,56 @@ func (s *CommunicationManagerServer) GetVersion(ctx context.Context, req *pb.Get
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVersionResponse{Result: result}, nil
+}
+
+func (s *CommunicationManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewCommunicationManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// FeatureServer implements pb.FeatureServiceServer.
+type FeatureServer struct {
+	pb.UnimplementedFeatureServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *FeatureServer) NewFeature(ctx context.Context, req *pb.NewFeatureRequest) (*pb.NewFeatureResponse, error) {
+	obj, err := jnipkg.NewFeature(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewFeatureResponse{Result: handle}, nil
+}
+
+func (s *FeatureServer) ToString(ctx context.Context, req *pb.FeatureToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Feature{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ExtractorServer implements pb.ExtractorServiceServer.
@@ -5859,6 +6396,20 @@ func (s *ExtractorServer) UnselectTrack(ctx context.Context, req *pb.UnselectTra
 	return &pb.UnselectTrackResponse{}, nil
 }
 
+func (s *ExtractorServer) ToString(ctx context.Context, req *pb.ExtractorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Extractor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DrmExceptionServer implements pb.DrmExceptionServiceServer.
 type DrmExceptionServer struct {
 	pb.UnimplementedDrmExceptionServiceServer
@@ -5921,6 +6472,20 @@ func (s *DrmExceptionServer) GetVendorError(ctx context.Context, req *pb.DrmExce
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVendorErrorResponse{Result: result}, nil
+}
+
+func (s *DrmExceptionServer) ToString(ctx context.Context, req *pb.DrmExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DrmException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SoundPoolServer implements pb.SoundPoolServiceServer.
@@ -6170,6 +6735,20 @@ func (s *SoundPoolServer) Unload(ctx context.Context, req *pb.UnloadRequest) (*p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnloadResponse{Result: result}, nil
+}
+
+func (s *SoundPoolServer) ToString(ctx context.Context, req *pb.SoundPoolToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SoundPool{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MetadataRetrieverServer implements pb.MetadataRetrieverServiceServer.
@@ -6644,6 +7223,20 @@ func (s *MetadataRetrieverServer) SetDataSource1_4(ctx context.Context, req *pb.
 	return &pb.SetDataSource1_4Response{}, nil
 }
 
+func (s *MetadataRetrieverServer) ToString(ctx context.Context, req *pb.MetadataRetrieverToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MetadataRetriever{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CodecListServer implements pb.CodecListServiceServer.
 type CodecListServer struct {
 	pb.UnimplementedCodecListServiceServer
@@ -6715,6 +7308,20 @@ func (s *CodecListServer) GetCodecInfos(ctx context.Context, req *pb.GetCodecInf
 		}
 	}
 	return &pb.GetCodecInfosResponse{Result: handle}, nil
+}
+
+func (s *CodecListServer) ToString(ctx context.Context, req *pb.CodecListToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CodecList{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CodecListServer) GetCodecCount(ctx context.Context, req *pb.GetCodecCountRequest) (*pb.GetCodecCountResponse, error) {
@@ -6842,6 +7449,20 @@ func (s *ToneGeneratorServer) StopTone(ctx context.Context, req *pb.StopToneRequ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopToneResponse{}, nil
+}
+
+func (s *ToneGeneratorServer) ToString(ctx context.Context, req *pb.ToneGeneratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ToneGenerator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PlaybackParamsServer implements pb.PlaybackParamsServiceServer.
@@ -7025,4 +7646,18 @@ func (s *PlaybackParamsServer) WriteToParcel(ctx context.Context, req *pb.Playba
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *PlaybackParamsServer) ToString(ctx context.Context, req *pb.PlaybackParamsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PlaybackParams{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

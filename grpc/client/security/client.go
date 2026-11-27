@@ -52,6 +52,15 @@ func (c *NetworkSecurityPolicyClient) IsCleartextTrafficPermitted1_1(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NetworkSecurityPolicyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *NetworkSecurityPolicyClient) GetInstance(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{})
@@ -79,6 +88,15 @@ func (c *KeyChainAliasCallbackClient) Alias(ctx context.Context, arg0 string) er
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyChainAliasCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FileIntegrityManagerClient wraps the gRPC FileIntegrityManagerService client.
@@ -113,6 +131,15 @@ func (c *FileIntegrityManagerClient) IsAppSourceCertificateTrusted(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FileIntegrityManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyChainClient wraps the gRPC KeyChainService client.
 type KeyChainClient struct {
 	svc pb.KeyChainServiceClient
@@ -123,6 +150,17 @@ func NewKeyChainClient(cc grpc.ClientConnInterface) *KeyChainClient {
 	return &KeyChainClient{
 		svc: pb.NewKeyChainServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyChainClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyChainToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ChoosePrivateKeyAlias6 calls the ChoosePrivateKeyAlias6 RPC.
@@ -290,6 +328,15 @@ func (c *ConfirmationPromptClient) PresentPrompt(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ConfirmationPromptClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsSupported calls the IsSupported RPC.
 func (c *ConfirmationPromptClient) IsSupported(ctx context.Context, arg0 int64) (bool, error) {
 	resp, err := c.svc.IsSupported(ctx, &pb.IsSupportedRequest{
@@ -344,6 +391,15 @@ func (c *ConfirmationPromptBuilderClient) SetPromptText(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ConfirmationPromptBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttestedKeyPairClient wraps the gRPC AttestedKeyPairService client.
 type AttestedKeyPairClient struct {
 	svc pb.AttestedKeyPairServiceClient
@@ -374,6 +430,17 @@ func (c *AttestedKeyPairClient) GetKeyPair(ctx context.Context, handle int64) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AttestedKeyPairClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AttestedKeyPairToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -537,6 +604,38 @@ func (c *AppUriAuthenticationPolicyBuilderClient) Build(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AppUriAuthenticationPolicyBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ConfirmationNotAvailableExceptionClient wraps the gRPC ConfirmationNotAvailableExceptionService client.
+type ConfirmationNotAvailableExceptionClient struct {
+	svc pb.ConfirmationNotAvailableExceptionServiceClient
+}
+
+// NewConfirmationNotAvailableExceptionClient creates a new ConfirmationNotAvailableException client.
+func NewConfirmationNotAvailableExceptionClient(cc grpc.ClientConnInterface) *ConfirmationNotAvailableExceptionClient {
+	return &ConfirmationNotAvailableExceptionClient{
+		svc: pb.NewConfirmationNotAvailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfirmationNotAvailableExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConfirmationNotAvailableExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyPairGeneratorSpecClient wraps the gRPC KeyPairGeneratorSpecService client.
 type KeyPairGeneratorSpecClient struct {
 	svc pb.KeyPairGeneratorSpecServiceClient
@@ -635,6 +734,15 @@ func (c *KeyPairGeneratorSpecClient) IsEncryptionRequired(ctx context.Context) (
 	resp, err := c.svc.IsEncryptionRequired(ctx, &pb.IsEncryptionRequiredRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyPairGeneratorSpecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -757,6 +865,15 @@ func (c *KeyPairGeneratorSpecBuilderClient) SetSubject(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyPairGeneratorSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyStoreParameterClient wraps the gRPC KeyStoreParameterService client.
 type KeyStoreParameterClient struct {
 	svc pb.KeyStoreParameterServiceClient
@@ -774,6 +891,15 @@ func (c *KeyStoreParameterClient) IsEncryptionRequired(ctx context.Context) (boo
 	resp, err := c.svc.IsEncryptionRequired(ctx, &pb.IsEncryptionRequiredRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyStoreParameterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -806,6 +932,61 @@ func (c *KeyStoreParameterBuilderClient) SetEncryptionRequired(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyStoreParameterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyChainExceptionClient wraps the gRPC KeyChainExceptionService client.
+type KeyChainExceptionClient struct {
+	svc pb.KeyChainExceptionServiceClient
+}
+
+// NewKeyChainExceptionClient creates a new KeyChainException client.
+func NewKeyChainExceptionClient(cc grpc.ClientConnInterface) *KeyChainExceptionClient {
+	return &KeyChainExceptionClient{
+		svc: pb.NewKeyChainExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyChainExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyChainExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ConfirmationAlreadyPresentingExceptionClient wraps the gRPC ConfirmationAlreadyPresentingExceptionService client.
+type ConfirmationAlreadyPresentingExceptionClient struct {
+	svc pb.ConfirmationAlreadyPresentingExceptionServiceClient
+}
+
+// NewConfirmationAlreadyPresentingExceptionClient creates a new ConfirmationAlreadyPresentingException client.
+func NewConfirmationAlreadyPresentingExceptionClient(cc grpc.ClientConnInterface) *ConfirmationAlreadyPresentingExceptionClient {
+	return &ConfirmationAlreadyPresentingExceptionClient{
+		svc: pb.NewConfirmationAlreadyPresentingExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfirmationAlreadyPresentingExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConfirmationAlreadyPresentingExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -848,4 +1029,13 @@ func (c *ConfirmationCallbackClient) OnError(ctx context.Context, arg0 int64) er
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfirmationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

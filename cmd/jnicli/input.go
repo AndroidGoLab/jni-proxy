@@ -160,6 +160,22 @@ var inputManagerVerifyInputEventCmd = &cobra.Command{
 	},
 }
 
+var inputManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inputManagerInputDeviceListenerCmd = &cobra.Command{
 	Use:   "manager-input-device-listener",
 	Short: "ManagerInputDeviceListenerService operations",
@@ -215,6 +231,22 @@ var inputManagerInputDeviceListenerOnInputDeviceRemovedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnInputDeviceRemoved(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inputManagerInputDeviceListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerInputDeviceListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -362,6 +394,7 @@ func init() {
 	inputManagerCmd.AddCommand(inputManagerUnregisterInputDeviceListenerCmd)
 	inputManagerVerifyInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inputManagerCmd.AddCommand(inputManagerVerifyInputEventCmd)
+	inputManagerCmd.AddCommand(inputManagerToStringCmd)
 	inputCmd.AddCommand(inputManagerCmd)
 	inputManagerInputDeviceListenerOnInputDeviceAddedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputManagerInputDeviceListenerCmd.AddCommand(inputManagerInputDeviceListenerOnInputDeviceAddedCmd)
@@ -369,6 +402,7 @@ func init() {
 	inputManagerInputDeviceListenerCmd.AddCommand(inputManagerInputDeviceListenerOnInputDeviceChangedCmd)
 	inputManagerInputDeviceListenerOnInputDeviceRemovedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inputManagerInputDeviceListenerCmd.AddCommand(inputManagerInputDeviceListenerOnInputDeviceRemovedCmd)
+	inputManagerInputDeviceListenerCmd.AddCommand(inputManagerInputDeviceListenerToStringCmd)
 	inputCmd.AddCommand(inputManagerInputDeviceListenerCmd)
 	inputHostUsiVersionCmd.AddCommand(inputHostUsiVersionDescribeContentsCmd)
 	inputHostUsiVersionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

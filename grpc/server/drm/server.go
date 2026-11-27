@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/drm"
@@ -16,6 +15,78 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// StoreServer implements pb.StoreServiceServer.
+type StoreServer struct {
+	pb.UnimplementedStoreServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *StoreServer) NewStore(ctx context.Context, req *pb.NewStoreRequest) (*pb.NewStoreResponse, error) {
+	obj, err := jnipkg.NewStore(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewStoreResponse{Result: handle}, nil
+}
+
+func (s *StoreServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ErrorEventServer implements pb.ErrorEventServiceServer.
+type ErrorEventServer struct {
+	pb.UnimplementedErrorEventServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ErrorEventServer) NewErrorEvent(ctx context.Context, req *pb.NewErrorEventRequest) (*pb.NewErrorEventResponse, error) {
+	obj, err := jnipkg.NewErrorEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewErrorEventResponse{Result: handle}, nil
+}
+
+func (s *ErrorEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ErrorEvent{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // ManagerClientServer implements pb.ManagerClientServiceServer.
 type ManagerClientServer struct {
@@ -510,6 +581,56 @@ func (s *ManagerClientServer) SaveRights(ctx context.Context, req *pb.SaveRights
 	return &pb.SaveRightsResponse{Result: result}, nil
 }
 
+func (s *ManagerClientServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ManagerClient{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// InfoStatusServer implements pb.InfoStatusServiceServer.
+type InfoStatusServer struct {
+	pb.UnimplementedInfoStatusServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InfoStatusServer) NewInfoStatus(ctx context.Context, req *pb.NewInfoStatusRequest) (*pb.NewInfoStatusResponse, error) {
+	obj, err := jnipkg.NewInfoStatus(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInfoStatusResponse{Result: handle}, nil
+}
+
+func (s *InfoStatusServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InfoStatus{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SupportInfoServer implements pb.SupportInfoServiceServer.
 type SupportInfoServer struct {
 	pb.UnimplementedSupportInfoServiceServer
@@ -673,6 +794,20 @@ func (s *SupportInfoServer) SetDescription(ctx context.Context, req *pb.SetDescr
 	return &pb.SetDescriptionResponse{}, nil
 }
 
+func (s *SupportInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SupportInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RightsServer implements pb.RightsServiceServer.
 type RightsServer struct {
 	pb.UnimplementedRightsServiceServer
@@ -758,6 +893,20 @@ func (s *RightsServer) GetSubscriptionId(ctx context.Context, req *pb.RightsGetS
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubscriptionIdResponse{Result: result}, nil
+}
+
+func (s *RightsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Rights{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InfoServer implements pb.InfoServiceServer.
@@ -915,6 +1064,20 @@ func (s *InfoServer) Put(ctx context.Context, req *pb.PutRequest) (*pb.PutRespon
 	return &pb.PutResponse{}, nil
 }
 
+func (s *InfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Info{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // UtilsServer implements pb.UtilsServiceServer.
 type UtilsServer struct {
 	pb.UnimplementedUtilsServiceServer
@@ -935,6 +1098,20 @@ func (s *UtilsServer) NewUtils(ctx context.Context, req *pb.NewUtilsRequest) (*p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewUtilsResponse{Result: handle}, nil
+}
+
+func (s *UtilsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *UtilsServer) GetExtendedMetadataParser(ctx context.Context, req *pb.GetExtendedMetadataParserRequest) (*pb.GetExtendedMetadataParserResponse, error) {
@@ -958,6 +1135,42 @@ func (s *UtilsServer) GetExtendedMetadataParser(ctx context.Context, req *pb.Get
 		}
 	}
 	return &pb.GetExtendedMetadataParserResponse{Result: handle}, nil
+}
+
+// InfoEventServer implements pb.InfoEventServiceServer.
+type InfoEventServer struct {
+	pb.UnimplementedInfoEventServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InfoEventServer) NewInfoEvent(ctx context.Context, req *pb.NewInfoEventRequest) (*pb.NewInfoEventResponse, error) {
+	obj, err := jnipkg.NewInfoEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInfoEventResponse{Result: handle}, nil
+}
+
+func (s *InfoEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InfoEvent{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InfoRequestServer implements pb.InfoRequestServiceServer.
@@ -1090,4 +1303,54 @@ func (s *InfoRequestServer) Put(ctx context.Context, req *pb.PutRequest) (*pb.Pu
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutResponse{}, nil
+}
+
+func (s *InfoRequestServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InfoRequest{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ConvertedStatusServer implements pb.ConvertedStatusServiceServer.
+type ConvertedStatusServer struct {
+	pb.UnimplementedConvertedStatusServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ConvertedStatusServer) NewConvertedStatus(ctx context.Context, req *pb.NewConvertedStatusRequest) (*pb.NewConvertedStatusResponse, error) {
+	obj, err := jnipkg.NewConvertedStatus(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewConvertedStatusResponse{Result: handle}, nil
+}
+
+func (s *ConvertedStatusServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConvertedStatus{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

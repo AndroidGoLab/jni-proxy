@@ -99,6 +99,9 @@ message OnDisplayHashResultRequest {
 message OnDisplayHashResultResponse {
 }
 
+message DisplayHashResultCallbackToStringRequest {
+}
+
 message GetSupportedHashAlgorithmsRequest {
 }
 
@@ -112,6 +115,9 @@ message VerifyDisplayHashRequest {
 
 message VerifyDisplayHashResponse {
   int64 result = 1;
+}
+
+message DisplayHashManagerToStringRequest {
 }
 
 service VerifiedDisplayHashService {
@@ -134,9 +140,11 @@ service DisplayHashService {
 service DisplayHashResultCallbackService {
   rpc OnDisplayHashError (OnDisplayHashErrorRequest) returns (OnDisplayHashErrorResponse);
   rpc OnDisplayHashResult (OnDisplayHashResultRequest) returns (OnDisplayHashResultResponse);
+  rpc ToString (DisplayHashResultCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service DisplayHashManagerService {
   rpc GetSupportedHashAlgorithms (GetSupportedHashAlgorithmsRequest) returns (GetSupportedHashAlgorithmsResponse);
   rpc VerifyDisplayHash (VerifyDisplayHashRequest) returns (VerifyDisplayHashResponse);
+  rpc ToString (DisplayHashManagerToStringRequest) returns (ToStringResponse);
 }

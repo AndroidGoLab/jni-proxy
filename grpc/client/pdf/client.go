@@ -86,6 +86,15 @@ func (c *TypefaceClient) IsItalic(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TypefaceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create2 calls the Create2 RPC.
 func (c *TypefaceClient) Create2(ctx context.Context, arg0 int64, arg1 int32) (int64, error) {
 	resp, err := c.svc.Create2(ctx, &pb.Create2Request{
@@ -255,6 +264,15 @@ func (c *TypefaceBuilderClient) SetWeight(ctx context.Context, arg0 int32) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TypefaceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TypefaceCustomFallbackBuilderClient wraps the gRPC TypefaceCustomFallbackBuilderService client.
 type TypefaceCustomFallbackBuilderClient struct {
 	svc pb.TypefaceCustomFallbackBuilderServiceClient
@@ -305,6 +323,15 @@ func (c *TypefaceCustomFallbackBuilderClient) SetSystemFallback(ctx context.Cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TypefaceCustomFallbackBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -379,6 +406,17 @@ func (c *DocumentClient) WriteTo(ctx context.Context, handle int64, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DocumentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DocumentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DocumentPageClient wraps the gRPC DocumentPageService client.
 type DocumentPageClient struct {
 	svc pb.DocumentPageServiceClient
@@ -405,6 +443,15 @@ func (c *DocumentPageClient) GetInfo(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInfo(ctx, &pb.GetInfoRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DocumentPageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -453,6 +500,15 @@ func (c *DocumentPageInfoClient) GetPageWidth(ctx context.Context) (int32, error
 	resp, err := c.svc.GetPageWidth(ctx, &pb.GetPageWidthRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DocumentPageInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1857,6 +1913,17 @@ func (c *CanvasClient) Translate(ctx context.Context, handle int64, arg0 float32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CanvasClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CanvasToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CanvasEdgeTypeClient wraps the gRPC CanvasEdgeTypeService client.
 type CanvasEdgeTypeClient struct {
 	svc pb.CanvasEdgeTypeServiceClient
@@ -1867,6 +1934,15 @@ func NewCanvasEdgeTypeClient(cc grpc.ClientConnInterface) *CanvasEdgeTypeClient 
 	return &CanvasEdgeTypeClient{
 		svc: pb.NewCanvasEdgeTypeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CanvasEdgeTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1899,6 +1975,15 @@ func NewCanvasVertexModeClient(cc grpc.ClientConnInterface) *CanvasVertexModeCli
 	return &CanvasVertexModeClient{
 		svc: pb.NewCanvasVertexModeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CanvasVertexModeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1994,6 +2079,17 @@ func (c *RendererPreVClient) Write(ctx context.Context, handle int64, arg0 int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RendererPreVClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RendererPreVToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RendererPreVPageClient wraps the gRPC RendererPreVPageService client.
@@ -2161,6 +2257,15 @@ func (c *RendererPreVPageClient) SelectContent(ctx context.Context, arg0 int64, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RendererPreVPageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2677,6 +2782,15 @@ func (c *BitmapClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BitmapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateBitmap1 calls the CreateBitmap1 RPC.
 func (c *BitmapClient) CreateBitmap1(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.CreateBitmap1(ctx, &pb.CreateBitmap1Request{
@@ -2932,6 +3046,15 @@ func NewBitmapCompressFormatClient(cc grpc.ClientConnInterface) *BitmapCompressF
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *BitmapCompressFormatClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *BitmapCompressFormatClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -2962,6 +3085,15 @@ func NewBitmapConfigClient(cc grpc.ClientConnInterface) *BitmapConfigClient {
 	return &BitmapConfigClient{
 		svc: pb.NewBitmapConfigServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BitmapConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -3005,6 +3137,15 @@ func (c *LoadParamsClient) GetPassword(ctx context.Context) (string, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LoadParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LoadParamsBuilderClient wraps the gRPC LoadParamsBuilderService client.
 type LoadParamsBuilderClient struct {
 	svc pb.LoadParamsBuilderServiceClient
@@ -3033,6 +3174,15 @@ func (c *LoadParamsBuilderClient) SetPassword(ctx context.Context, arg0 string) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LoadParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3121,6 +3271,17 @@ func (c *RendererClient) Write(ctx context.Context, handle int64, arg0 int64, ar
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RendererClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RendererToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RendererPageClient wraps the gRPC RendererPageService client.
@@ -3303,6 +3464,15 @@ func (c *RendererPageClient) SelectContent(ctx context.Context, arg0 int64, arg1
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RendererPageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParcelFileDescriptorClient wraps the gRPC ParcelFileDescriptorService client.
 type ParcelFileDescriptorClient struct {
 	svc pb.ParcelFileDescriptorServiceClient
@@ -3419,7 +3589,7 @@ func (c *ParcelFileDescriptorClient) GetStatSize(ctx context.Context, handle int
 
 // ToString calls the ToString RPC.
 func (c *ParcelFileDescriptorClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ParcelFileDescriptorToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -3618,6 +3788,15 @@ func (c *ParcelFileDescriptorAutoCloseInputStreamClient) Read3_2(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ParcelFileDescriptorAutoCloseInputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParcelFileDescriptorAutoCloseOutputStreamClient wraps the gRPC ParcelFileDescriptorAutoCloseOutputStreamService client.
 type ParcelFileDescriptorAutoCloseOutputStreamClient struct {
 	svc pb.ParcelFileDescriptorAutoCloseOutputStreamServiceClient
@@ -3634,6 +3813,36 @@ func NewParcelFileDescriptorAutoCloseOutputStreamClient(cc grpc.ClientConnInterf
 func (c *ParcelFileDescriptorAutoCloseOutputStreamClient) Close(ctx context.Context) error {
 	_, err := c.svc.Close(ctx, &pb.ParcelFileDescriptorAutoCloseOutputStreamCloseRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ParcelFileDescriptorAutoCloseOutputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ParcelFileDescriptorFileDescriptorDetachedExceptionClient wraps the gRPC ParcelFileDescriptorFileDescriptorDetachedExceptionService client.
+type ParcelFileDescriptorFileDescriptorDetachedExceptionClient struct {
+	svc pb.ParcelFileDescriptorFileDescriptorDetachedExceptionServiceClient
+}
+
+// NewParcelFileDescriptorFileDescriptorDetachedExceptionClient creates a new ParcelFileDescriptorFileDescriptorDetachedException client.
+func NewParcelFileDescriptorFileDescriptorDetachedExceptionClient(cc grpc.ClientConnInterface) *ParcelFileDescriptorFileDescriptorDetachedExceptionClient {
+	return &ParcelFileDescriptorFileDescriptorDetachedExceptionClient{
+		svc: pb.NewParcelFileDescriptorFileDescriptorDetachedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ParcelFileDescriptorFileDescriptorDetachedExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ParcelFileDescriptorOnCloseListenerClient wraps the gRPC ParcelFileDescriptorOnCloseListenerService client.
@@ -3654,6 +3863,15 @@ func (c *ParcelFileDescriptorOnCloseListenerClient) OnClose(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ParcelFileDescriptorOnCloseListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RenderParamsClient wraps the gRPC RenderParamsService client.
@@ -3682,6 +3900,15 @@ func (c *RenderParamsClient) GetRenderMode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetRenderMode(ctx, &pb.GetRenderModeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3726,6 +3953,15 @@ func (c *RenderParamsBuilderClient) SetRenderFlags2_1(ctx context.Context, arg0 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5236,6 +5472,17 @@ func (c *PaintClient) SetXfermode(ctx context.Context, handle int64, arg0 int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PaintClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PaintToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PaintAlignClient wraps the gRPC PaintAlignService client.
 type PaintAlignClient struct {
 	svc pb.PaintAlignServiceClient
@@ -5246,6 +5493,15 @@ func NewPaintAlignClient(cc grpc.ClientConnInterface) *PaintAlignClient {
 	return &PaintAlignClient{
 		svc: pb.NewPaintAlignServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintAlignClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -5278,6 +5534,15 @@ func NewPaintCapClient(cc grpc.ClientConnInterface) *PaintCapClient {
 	return &PaintCapClient{
 		svc: pb.NewPaintCapServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintCapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -5334,7 +5599,7 @@ func (c *PaintFontMetricsClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *PaintFontMetricsClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.PaintFontMetricsToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -5391,7 +5656,7 @@ func (c *PaintFontMetricsIntClient) Set1_1(ctx context.Context, arg0 int64) erro
 
 // ToString calls the ToString RPC.
 func (c *PaintFontMetricsIntClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.PaintFontMetricsIntToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -5408,6 +5673,15 @@ func NewPaintJoinClient(cc grpc.ClientConnInterface) *PaintJoinClient {
 	return &PaintJoinClient{
 		svc: pb.NewPaintJoinServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintJoinClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -5440,6 +5714,15 @@ func NewPaintStyleClient(cc grpc.ClientConnInterface) *PaintStyleClient {
 	return &PaintStyleClient{
 		svc: pb.NewPaintStyleServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -5515,6 +5798,17 @@ func (c *PrintedPdfDocumentClient) StartPage(ctx context.Context, handle int64, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PrintedPdfDocumentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PrintedPdfDocumentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

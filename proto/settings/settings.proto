@@ -13,6 +13,14 @@ message NewSettingsResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CanDrawOverlaysRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -20,6 +28,9 @@ message CanDrawOverlaysRequest {
 
 message CanDrawOverlaysResponse {
   bool result = 1;
+}
+
+message GlobalToStringRequest {
 }
 
 message GetFloat2Request {
@@ -136,9 +147,18 @@ message PutStringResponse {
   bool result = 1;
 }
 
+message NameValueTableToStringRequest {
+}
+
 message NameValueTableGetUriForRequest {
   int64 arg0 = 1;
   string arg1 = 2;
+}
+
+message PanelToStringRequest {
+}
+
+message SecureToStringRequest {
 }
 
 message IsLocationProviderEnabledRequest {
@@ -157,6 +177,12 @@ message SetLocationProviderEnabledRequest {
 }
 
 message SetLocationProviderEnabledResponse {
+}
+
+message SettingNotFoundExceptionToStringRequest {
+}
+
+message SystemToStringRequest {
 }
 
 message CanWriteRequest {
@@ -202,10 +228,12 @@ message SetShowGTalkServiceStatusResponse {
 
 service SettingsService {
   rpc NewSettings (NewSettingsRequest) returns (NewSettingsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CanDrawOverlays (CanDrawOverlaysRequest) returns (CanDrawOverlaysResponse);
 }
 
 service GlobalService {
+  rpc ToString (GlobalToStringRequest) returns (ToStringResponse);
   rpc GetFloat2 (GetFloat2Request) returns (GetFloat2Response);
   rpc GetFloat3_1 (GetFloat3_1Request) returns (GetFloat3_1Response);
   rpc GetInt2 (GetInt2Request) returns (GetInt2Response);
@@ -221,10 +249,16 @@ service GlobalService {
 }
 
 service NameValueTableService {
+  rpc ToString (NameValueTableToStringRequest) returns (ToStringResponse);
   rpc GetUriFor (NameValueTableGetUriForRequest) returns (GetUriForResponse);
 }
 
+service PanelService {
+  rpc ToString (PanelToStringRequest) returns (ToStringResponse);
+}
+
 service SecureService {
+  rpc ToString (SecureToStringRequest) returns (ToStringResponse);
   rpc GetFloat2 (GetFloat2Request) returns (GetFloat2Response);
   rpc GetFloat3_1 (GetFloat3_1Request) returns (GetFloat3_1Response);
   rpc GetInt2 (GetInt2Request) returns (GetInt2Response);
@@ -241,7 +275,12 @@ service SecureService {
   rpc SetLocationProviderEnabled (SetLocationProviderEnabledRequest) returns (SetLocationProviderEnabledResponse);
 }
 
+service SettingNotFoundExceptionService {
+  rpc ToString (SettingNotFoundExceptionToStringRequest) returns (ToStringResponse);
+}
+
 service SystemService {
+  rpc ToString (SystemToStringRequest) returns (ToStringResponse);
   rpc CanWrite (CanWriteRequest) returns (CanWriteResponse);
   rpc GetConfiguration (GetConfigurationRequest) returns (GetConfigurationResponse);
   rpc GetFloat2 (GetFloat2Request) returns (GetFloat2Response);

@@ -187,6 +187,15 @@ func (c *VirtualDisplayCallbackClient) OnStopped(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VirtualDisplayCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaProjectionManagerClient wraps the gRPC MediaProjectionManagerService client.
 type MediaProjectionManagerClient struct {
 	svc pb.MediaProjectionManagerServiceClient
@@ -231,6 +240,15 @@ func (c *MediaProjectionManagerClient) GetMediaProjection(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaProjectionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaProjectionClient wraps the gRPC MediaProjectionService client.
 type MediaProjectionClient struct {
 	svc pb.MediaProjectionServiceClient
@@ -255,6 +273,15 @@ func (c *MediaProjectionClient) UnregisterCallback(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaProjectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaProjectionCallbackClient wraps the gRPC MediaProjectionCallbackService client.
@@ -290,4 +317,13 @@ func (c *MediaProjectionCallbackClient) OnCapturedContentVisibilityChanged(ctx c
 func (c *MediaProjectionCallbackClient) OnStop(ctx context.Context) error {
 	_, err := c.svc.OnStop(ctx, &pb.OnStopRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaProjectionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

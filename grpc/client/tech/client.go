@@ -69,6 +69,15 @@ func (c *NfcBarcodeClient) IsConnected(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NfcBarcodeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *NfcBarcodeClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -134,6 +143,15 @@ func (c *NdefFormatableClient) IsConnected(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsConnected(ctx, &pb.IsConnectedRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NdefFormatableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -257,6 +275,15 @@ func (c *MifareUltralightClient) WritePage(ctx context.Context, arg0 int32, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MifareUltralightClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *MifareUltralightClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -361,6 +388,15 @@ func (c *NfcAClient) Transceive(ctx context.Context, arg0 int64) (int64, error) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NfcAClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -602,6 +638,15 @@ func (c *MifareClassicClient) WriteBlock(ctx context.Context, arg0 int32, arg1 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MifareClassicClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *MifareClassicClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -689,6 +734,15 @@ func (c *NfcVClient) Transceive(ctx context.Context, arg0 int64) (int64, error) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NfcVClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -784,6 +838,15 @@ func (c *NfcBClient) Transceive(ctx context.Context, arg0 int64) (int64, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NfcBClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *NfcBClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -833,6 +896,15 @@ func (c *TagTechnologyClient) IsConnected(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsConnected(ctx, &pb.IsConnectedRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TagTechnologyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -930,6 +1002,15 @@ func (c *NfcFClient) Transceive(ctx context.Context, arg0 int64) (int64, error) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NfcFClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

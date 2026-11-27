@@ -21,6 +21,15 @@ func NewAppSetIdManagerClient(cc grpc.ClientConnInterface) *AppSetIdManagerClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AppSetIdManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *AppSetIdManagerClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -85,6 +94,17 @@ func (c *AppSetIdClient) HashCode(ctx context.Context, handle int64) (int32, err
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppSetIdClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AppSetIdToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/transition"
@@ -143,6 +142,56 @@ func (s *ArcMotionServer) SetMinimumVerticalAngle(ctx context.Context, req *pb.S
 	return &pb.SetMinimumVerticalAngleResponse{}, nil
 }
 
+func (s *ArcMotionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArcMotion{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AutoTransitionServer implements pb.AutoTransitionServiceServer.
+type AutoTransitionServer struct {
+	pb.UnimplementedAutoTransitionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AutoTransitionServer) NewAutoTransition(ctx context.Context, req *pb.NewAutoTransitionRequest) (*pb.NewAutoTransitionResponse, error) {
+	obj, err := jnipkg.NewAutoTransition(s.Ctx.VM, s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAutoTransitionResponse{Result: handle}, nil
+}
+
+func (s *AutoTransitionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AutoTransition{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ValuesServer implements pb.ValuesServiceServer.
 type ValuesServer struct {
 	pb.UnimplementedValuesServiceServer
@@ -256,6 +305,20 @@ func (s *CircularPropagationServer) SetPropagationSpeed(ctx context.Context, req
 	return &pb.SetPropagationSpeedResponse{}, nil
 }
 
+func (s *CircularPropagationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CircularPropagation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SidePropagationServer implements pb.SidePropagationServiceServer.
 type SidePropagationServer struct {
 	pb.UnimplementedSidePropagationServiceServer
@@ -318,6 +381,20 @@ func (s *SidePropagationServer) SetSide(ctx context.Context, req *pb.SetSideRequ
 	return &pb.SetSideResponse{}, nil
 }
 
+func (s *SidePropagationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SidePropagation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ManagerServer implements pb.ManagerServiceServer.
 type ManagerServer struct {
 	pb.UnimplementedManagerServiceServer
@@ -377,6 +454,20 @@ func (s *ManagerServer) TransitionTo(ctx context.Context, req *pb.TransitionToRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransitionToResponse{}, nil
+}
+
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ManagerServer) BeginDelayedTransition1(ctx context.Context, req *pb.BeginDelayedTransition1Request) (*pb.BeginDelayedTransition1Response, error) {
@@ -539,6 +630,20 @@ func (s *SceneServer) SetExitAction(ctx context.Context, req *pb.SetExitActionRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExitActionResponse{}, nil
+}
+
+func (s *SceneServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Scene{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *SceneServer) GetCurrentScene(ctx context.Context, req *pb.GetCurrentSceneRequest) (*pb.GetCurrentSceneResponse, error) {
@@ -735,6 +840,20 @@ func (s *ChangeTransformServer) SetReparentWithOverlay(ctx context.Context, req 
 	return &pb.SetReparentWithOverlayResponse{}, nil
 }
 
+func (s *ChangeTransformServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangeTransform{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ChangeScrollServer implements pb.ChangeScrollServiceServer.
 type ChangeScrollServer struct {
 	pb.UnimplementedChangeScrollServiceServer
@@ -827,6 +946,20 @@ func (s *ChangeScrollServer) GetTransitionProperties(ctx context.Context, req *p
 		}
 	}
 	return &pb.GetTransitionPropertiesResponse{Result: handle}, nil
+}
+
+func (s *ChangeScrollServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangeScroll{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ChangeBoundsServer implements pb.ChangeBoundsServiceServer.
@@ -963,6 +1096,20 @@ func (s *ChangeBoundsServer) SetResizeClip(ctx context.Context, req *pb.SetResiz
 	return &pb.SetResizeClipResponse{}, nil
 }
 
+func (s *ChangeBoundsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangeBounds{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FadeServer implements pb.FadeServiceServer.
 type FadeServer struct {
 	pb.UnimplementedFadeServiceServer
@@ -1042,6 +1189,20 @@ func (s *FadeServer) OnDisappear(ctx context.Context, req *pb.OnDisappearRequest
 		}
 	}
 	return &pb.OnDisappearResponse{Result: handle}, nil
+}
+
+func (s *FadeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Fade{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ChangeImageTransformServer implements pb.ChangeImageTransformServiceServer.
@@ -1138,6 +1299,20 @@ func (s *ChangeImageTransformServer) GetTransitionProperties(ctx context.Context
 	return &pb.GetTransitionPropertiesResponse{Result: handle}, nil
 }
 
+func (s *ChangeImageTransformServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangeImageTransform{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PatternPathMotionServer implements pb.PatternPathMotionServiceServer.
 type PatternPathMotionServer struct {
 	pb.UnimplementedPatternPathMotionServiceServer
@@ -1217,6 +1392,20 @@ func (s *PatternPathMotionServer) SetPatternPath(ctx context.Context, req *pb.Se
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPatternPathResponse{}, nil
+}
+
+func (s *PatternPathMotionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PatternPathMotion{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ChangeClipBoundsServer implements pb.ChangeClipBoundsServiceServer.
@@ -1311,6 +1500,20 @@ func (s *ChangeClipBoundsServer) GetTransitionProperties(ctx context.Context, re
 		}
 	}
 	return &pb.GetTransitionPropertiesResponse{Result: handle}, nil
+}
+
+func (s *ChangeClipBoundsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangeClipBounds{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SetServer implements pb.SetServiceServer.
@@ -2279,6 +2482,20 @@ func (s *SetServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.
 	return &pb.Clone0_2Response{Result: handle}, nil
 }
 
+func (s *SetServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Set{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SlideServer implements pb.SlideServiceServer.
 type SlideServer struct {
 	pb.UnimplementedSlideServiceServer
@@ -2400,6 +2617,20 @@ func (s *SlideServer) SetSlideEdge(ctx context.Context, req *pb.SetSlideEdgeRequ
 	return &pb.SetSlideEdgeResponse{}, nil
 }
 
+func (s *SlideServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Slide{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExplodeServer implements pb.ExplodeServiceServer.
 type ExplodeServer struct {
 	pb.UnimplementedExplodeServiceServer
@@ -2492,4 +2723,18 @@ func (s *ExplodeServer) OnDisappear(ctx context.Context, req *pb.OnDisappearRequ
 		}
 	}
 	return &pb.OnDisappearResponse{Result: handle}, nil
+}
+
+func (s *ExplodeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Explode{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

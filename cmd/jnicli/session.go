@@ -242,6 +242,43 @@ var sessionMediaSessionManagerRemoveOnSession2TokensChangedListenerCmd = &cobra.
 	},
 }
 
+var sessionMediaSessionManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaSessionManagerOnActiveSessionsChangedListenerCmd = &cobra.Command{
+	Use:   "media-session-manager-on-active-sessions-changed-listener",
+	Short: "MediaSessionManagerOnActiveSessionsChangedListenerService operations",
+}
+
+var sessionMediaSessionManagerOnActiveSessionsChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionManagerOnActiveSessionsChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerCmd = &cobra.Command{
 	Use:   "media-session-manager-on-media-key-event-session-changed-listener",
 	Short: "MediaSessionManagerOnMediaKeyEventSessionChangedListenerService operations",
@@ -262,6 +299,43 @@ var sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerOnMediaKeyEve
 			req.Arg1 = v
 		}
 		resp, err := client.OnMediaKeyEventSessionChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionManagerOnMediaKeyEventSessionChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaSessionManagerOnSession2TokensChangedListenerCmd = &cobra.Command{
+	Use:   "media-session-manager-on-session2tokens-changed-listener",
+	Short: "MediaSessionManagerOnSession2TokensChangedListenerService operations",
+}
+
+var sessionMediaSessionManagerOnSession2TokensChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionManagerOnSession2TokensChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -350,6 +424,22 @@ var sessionMediaSessionManagerRemoteUserInfoHashCodeCmd = &cobra.Command{
 		client := pb.NewMediaSessionManagerRemoteUserInfoServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaSessionManagerRemoteUserInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionManagerRemoteUserInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -790,6 +880,25 @@ var sessionMediaSessionSetSessionActivityCmd = &cobra.Command{
 	},
 }
 
+var sessionMediaSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionServiceClient(grpcConn)
+		req := &pb.MediaSessionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sessionMediaSessionCallbackCmd = &cobra.Command{
 	Use:   "media-session-callback",
 	Short: "MediaSessionCallbackService operations",
@@ -1197,6 +1306,22 @@ var sessionMediaSessionCallbackOnStopCmd = &cobra.Command{
 	},
 }
 
+var sessionMediaSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sessionMediaSessionQueueItemCmd = &cobra.Command{
 	Use:   "media-session-queue-item",
 	Short: "MediaSessionQueueItemService operations",
@@ -1378,6 +1503,22 @@ var sessionMediaSessionTokenWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaSessionTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaSessionTokenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1826,6 +1967,22 @@ var sessionPlaybackStateBuilderSetState4_1Cmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.SetState4_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionPlaybackStateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackStateBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2393,6 +2550,25 @@ var sessionMediaControllerUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var sessionMediaControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaControllerServiceClient(grpcConn)
+		req := &pb.MediaControllerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sessionMediaControllerCallbackCmd = &cobra.Command{
 	Use:   "media-controller-callback",
 	Short: "MediaControllerCallbackService operations",
@@ -2524,6 +2700,22 @@ var sessionMediaControllerCallbackOnSessionEventCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnSessionEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sessionMediaControllerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaControllerCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3071,6 +3263,22 @@ var sessionMediaControllerTransportControlsStopCmd = &cobra.Command{
 	},
 }
 
+var sessionMediaControllerTransportControlsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaControllerTransportControlsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	sessionMediaSessionManagerAddOnActiveSessionsChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionManagerAddOnActiveSessionsChangedListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3095,17 +3303,24 @@ func init() {
 	sessionMediaSessionManagerCmd.AddCommand(sessionMediaSessionManagerRemoveOnMediaKeyEventSessionChangedListenerCmd)
 	sessionMediaSessionManagerRemoveOnSession2TokensChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionManagerCmd.AddCommand(sessionMediaSessionManagerRemoveOnSession2TokensChangedListenerCmd)
+	sessionMediaSessionManagerCmd.AddCommand(sessionMediaSessionManagerToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionManagerCmd)
+	sessionMediaSessionManagerOnActiveSessionsChangedListenerCmd.AddCommand(sessionMediaSessionManagerOnActiveSessionsChangedListenerToStringCmd)
+	sessionCmd.AddCommand(sessionMediaSessionManagerOnActiveSessionsChangedListenerCmd)
 	sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerCmd.AddCommand(sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChangedCmd)
+	sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerCmd.AddCommand(sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionManagerOnMediaKeyEventSessionChangedListenerCmd)
+	sessionMediaSessionManagerOnSession2TokensChangedListenerCmd.AddCommand(sessionMediaSessionManagerOnSession2TokensChangedListenerToStringCmd)
+	sessionCmd.AddCommand(sessionMediaSessionManagerOnSession2TokensChangedListenerCmd)
 	sessionMediaSessionManagerRemoteUserInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoEqualsCmd)
 	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoGetPackageNameCmd)
 	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoGetPidCmd)
 	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoGetUidCmd)
 	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoHashCodeCmd)
+	sessionMediaSessionManagerRemoteUserInfoCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionManagerRemoteUserInfoCmd)
 	sessionMediaSessionNewMediaSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionNewMediaSessionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -3163,6 +3378,8 @@ func init() {
 	sessionMediaSessionSetSessionActivityCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sessionMediaSessionSetSessionActivityCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionCmd.AddCommand(sessionMediaSessionSetSessionActivityCmd)
+	sessionMediaSessionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sessionMediaSessionCmd.AddCommand(sessionMediaSessionToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionCmd)
 	sessionMediaSessionCallbackOnCommandCmd.Flags().String("arg0", "", "arg0 (string)")
 	sessionMediaSessionCallbackOnCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3207,6 +3424,7 @@ func init() {
 	sessionMediaSessionCallbackOnSkipToQueueItemCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionCallbackCmd.AddCommand(sessionMediaSessionCallbackOnSkipToQueueItemCmd)
 	sessionMediaSessionCallbackCmd.AddCommand(sessionMediaSessionCallbackOnStopCmd)
+	sessionMediaSessionCallbackCmd.AddCommand(sessionMediaSessionCallbackToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionCallbackCmd)
 	sessionMediaSessionQueueItemCmd.AddCommand(sessionMediaSessionQueueItemDescribeContentsCmd)
 	sessionMediaSessionQueueItemEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3225,6 +3443,7 @@ func init() {
 	sessionMediaSessionTokenWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaSessionTokenWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sessionMediaSessionTokenCmd.AddCommand(sessionMediaSessionTokenWriteToParcelCmd)
+	sessionMediaSessionTokenCmd.AddCommand(sessionMediaSessionTokenToStringCmd)
 	sessionCmd.AddCommand(sessionMediaSessionTokenCmd)
 	sessionPlaybackStateCmd.AddCommand(sessionPlaybackStateDescribeContentsCmd)
 	sessionPlaybackStateCmd.AddCommand(sessionPlaybackStateGetActionsCmd)
@@ -3269,6 +3488,7 @@ func init() {
 	sessionPlaybackStateBuilderSetState4_1Cmd.Flags().Float32("arg2", 0, "arg2 (float32)")
 	sessionPlaybackStateBuilderSetState4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	sessionPlaybackStateBuilderCmd.AddCommand(sessionPlaybackStateBuilderSetState4_1Cmd)
+	sessionPlaybackStateBuilderCmd.AddCommand(sessionPlaybackStateBuilderToStringCmd)
 	sessionCmd.AddCommand(sessionPlaybackStateBuilderCmd)
 	sessionPlaybackStateCustomActionCmd.AddCommand(sessionPlaybackStateCustomActionDescribeContentsCmd)
 	sessionPlaybackStateCustomActionCmd.AddCommand(sessionPlaybackStateCustomActionGetActionCmd)
@@ -3333,6 +3553,8 @@ func init() {
 	sessionMediaControllerUnregisterCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sessionMediaControllerUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaControllerCmd.AddCommand(sessionMediaControllerUnregisterCallbackCmd)
+	sessionMediaControllerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sessionMediaControllerCmd.AddCommand(sessionMediaControllerToStringCmd)
 	sessionCmd.AddCommand(sessionMediaControllerCmd)
 	sessionMediaControllerCallbackOnAudioInfoChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaControllerCallbackCmd.AddCommand(sessionMediaControllerCallbackOnAudioInfoChangedCmd)
@@ -3348,6 +3570,7 @@ func init() {
 	sessionMediaControllerCallbackOnSessionEventCmd.Flags().String("arg0", "", "arg0 (string)")
 	sessionMediaControllerCallbackOnSessionEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	sessionMediaControllerCallbackCmd.AddCommand(sessionMediaControllerCallbackOnSessionEventCmd)
+	sessionMediaControllerCallbackCmd.AddCommand(sessionMediaControllerCallbackToStringCmd)
 	sessionCmd.AddCommand(sessionMediaControllerCallbackCmd)
 	sessionMediaControllerPlaybackInfoCmd.AddCommand(sessionMediaControllerPlaybackInfoDescribeContentsCmd)
 	sessionMediaControllerPlaybackInfoCmd.AddCommand(sessionMediaControllerPlaybackInfoGetAudioAttributesCmd)
@@ -3401,6 +3624,7 @@ func init() {
 	sessionMediaControllerTransportControlsSkipToQueueItemCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sessionMediaControllerTransportControlsCmd.AddCommand(sessionMediaControllerTransportControlsSkipToQueueItemCmd)
 	sessionMediaControllerTransportControlsCmd.AddCommand(sessionMediaControllerTransportControlsStopCmd)
+	sessionMediaControllerTransportControlsCmd.AddCommand(sessionMediaControllerTransportControlsToStringCmd)
 	sessionCmd.AddCommand(sessionMediaControllerTransportControlsCmd)
 	rootCmd.AddCommand(sessionCmd)
 }

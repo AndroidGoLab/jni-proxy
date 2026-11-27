@@ -12,6 +12,27 @@ var wifirttCmd = &cobra.Command{
 	Short: "wifi_rtt service operations",
 }
 
+var wifirttCivicLocationKeysCmd = &cobra.Command{
+	Use:   "civic-location-keys",
+	Short: "CivicLocationKeysService operations",
+}
+
+var wifirttCivicLocationKeysToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCivicLocationKeysServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifirttResponderLocationCmd = &cobra.Command{
 	Use:   "responder-location",
 	Short: "ResponderLocationService operations",
@@ -435,6 +456,22 @@ var wifirttResponderLocationWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifirttResponderLocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponderLocationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1537,6 +1574,22 @@ var wifirttRangingResultBuilderSetUnverifiedResponderLocationCmd = &cobra.Comman
 	},
 }
 
+var wifirttRangingResultBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingResultBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifirttSecureRangingConfigCmd = &cobra.Command{
 	Use:   "secure-ranging-config",
 	Short: "SecureRangingConfigService operations",
@@ -1738,6 +1791,22 @@ var wifirttSecureRangingConfigBuilderSetSecureHeLtfEnabledCmd = &cobra.Command{
 	},
 }
 
+var wifirttSecureRangingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecureRangingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifirttWifiRttManagerCmd = &cobra.Command{
 	Use:   "wifi-rtt-manager",
 	Short: "WifiRttManagerService operations",
@@ -1793,6 +1862,22 @@ var wifirttWifiRttManagerStartRangingCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.StartRanging(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifirttWifiRttManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiRttManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2144,6 +2229,22 @@ var wifirttRangingRequestBuilderSetSecurityModeCmd = &cobra.Command{
 	},
 }
 
+var wifirttRangingRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifirttRangingResultCallbackCmd = &cobra.Command{
 	Use:   "ranging-result-callback",
 	Short: "RangingResultCallbackService operations",
@@ -2161,6 +2262,22 @@ var wifirttRangingResultCallbackOnRangingFailureCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnRangingFailure(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifirttRangingResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingResultCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2652,6 +2769,22 @@ var wifirttResponderConfigBuilderSetSecureRangingConfigCmd = &cobra.Command{
 	},
 }
 
+var wifirttResponderConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponderConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifirttPasnConfigCmd = &cobra.Command{
 	Use:   "pasn-config",
 	Short: "PasnConfigService operations",
@@ -2904,7 +3037,25 @@ var wifirttPasnConfigBuilderSetWifiSsidCmd = &cobra.Command{
 	},
 }
 
+var wifirttPasnConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPasnConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	wifirttCivicLocationKeysCmd.AddCommand(wifirttCivicLocationKeysToStringCmd)
+	wifirttCmd.AddCommand(wifirttCivicLocationKeysCmd)
 	wifirttResponderLocationCmd.AddCommand(wifirttResponderLocationDescribeContentsCmd)
 	wifirttResponderLocationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifirttResponderLocationCmd.AddCommand(wifirttResponderLocationEqualsCmd)
@@ -2934,6 +3085,7 @@ func init() {
 	wifirttResponderLocationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifirttResponderLocationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifirttResponderLocationCmd.AddCommand(wifirttResponderLocationWriteToParcelCmd)
+	wifirttResponderLocationCmd.AddCommand(wifirttResponderLocationToStringCmd)
 	wifirttCmd.AddCommand(wifirttResponderLocationCmd)
 	wifirttRangingResultCmd.AddCommand(wifirttRangingResultDescribeContentsCmd)
 	wifirttRangingResultEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3029,6 +3181,7 @@ func init() {
 	wifirttRangingResultBuilderCmd.AddCommand(wifirttRangingResultBuilderSetStatusCmd)
 	wifirttRangingResultBuilderSetUnverifiedResponderLocationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifirttRangingResultBuilderCmd.AddCommand(wifirttRangingResultBuilderSetUnverifiedResponderLocationCmd)
+	wifirttRangingResultBuilderCmd.AddCommand(wifirttRangingResultBuilderToStringCmd)
 	wifirttCmd.AddCommand(wifirttRangingResultBuilderCmd)
 	wifirttSecureRangingConfigCmd.AddCommand(wifirttSecureRangingConfigDescribeContentsCmd)
 	wifirttSecureRangingConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3047,6 +3200,7 @@ func init() {
 	wifirttSecureRangingConfigBuilderCmd.AddCommand(wifirttSecureRangingConfigBuilderSetRangingFrameProtectionEnabledCmd)
 	wifirttSecureRangingConfigBuilderSetSecureHeLtfEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	wifirttSecureRangingConfigBuilderCmd.AddCommand(wifirttSecureRangingConfigBuilderSetSecureHeLtfEnabledCmd)
+	wifirttSecureRangingConfigBuilderCmd.AddCommand(wifirttSecureRangingConfigBuilderToStringCmd)
 	wifirttCmd.AddCommand(wifirttSecureRangingConfigBuilderCmd)
 	wifirttWifiRttManagerCmd.AddCommand(wifirttWifiRttManagerGetRttCharacteristicsCmd)
 	wifirttWifiRttManagerCmd.AddCommand(wifirttWifiRttManagerIsAvailableCmd)
@@ -3054,6 +3208,7 @@ func init() {
 	wifirttWifiRttManagerStartRangingCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	wifirttWifiRttManagerStartRangingCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	wifirttWifiRttManagerCmd.AddCommand(wifirttWifiRttManagerStartRangingCmd)
+	wifirttWifiRttManagerCmd.AddCommand(wifirttWifiRttManagerToStringCmd)
 	wifirttCmd.AddCommand(wifirttWifiRttManagerCmd)
 	wifirttRangingRequestCmd.AddCommand(wifirttRangingRequestDescribeContentsCmd)
 	wifirttRangingRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3085,9 +3240,11 @@ func init() {
 	wifirttRangingRequestBuilderCmd.AddCommand(wifirttRangingRequestBuilderSetRttBurstSizeCmd)
 	wifirttRangingRequestBuilderSetSecurityModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifirttRangingRequestBuilderCmd.AddCommand(wifirttRangingRequestBuilderSetSecurityModeCmd)
+	wifirttRangingRequestBuilderCmd.AddCommand(wifirttRangingRequestBuilderToStringCmd)
 	wifirttCmd.AddCommand(wifirttRangingRequestBuilderCmd)
 	wifirttRangingResultCallbackOnRangingFailureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifirttRangingResultCallbackCmd.AddCommand(wifirttRangingResultCallbackOnRangingFailureCmd)
+	wifirttRangingResultCallbackCmd.AddCommand(wifirttRangingResultCallbackToStringCmd)
 	wifirttCmd.AddCommand(wifirttRangingResultCallbackCmd)
 	wifirttResponderConfigCmd.AddCommand(wifirttResponderConfigDescribeContentsCmd)
 	wifirttResponderConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3131,6 +3288,7 @@ func init() {
 	wifirttResponderConfigBuilderCmd.AddCommand(wifirttResponderConfigBuilderSetResponderTypeCmd)
 	wifirttResponderConfigBuilderSetSecureRangingConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifirttResponderConfigBuilderCmd.AddCommand(wifirttResponderConfigBuilderSetSecureRangingConfigCmd)
+	wifirttResponderConfigBuilderCmd.AddCommand(wifirttResponderConfigBuilderToStringCmd)
 	wifirttCmd.AddCommand(wifirttResponderConfigBuilderCmd)
 	wifirttPasnConfigCmd.AddCommand(wifirttPasnConfigDescribeContentsCmd)
 	wifirttPasnConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3153,6 +3311,7 @@ func init() {
 	wifirttPasnConfigBuilderCmd.AddCommand(wifirttPasnConfigBuilderSetPasswordCmd)
 	wifirttPasnConfigBuilderSetWifiSsidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifirttPasnConfigBuilderCmd.AddCommand(wifirttPasnConfigBuilderSetWifiSsidCmd)
+	wifirttPasnConfigBuilderCmd.AddCommand(wifirttPasnConfigBuilderToStringCmd)
 	wifirttCmd.AddCommand(wifirttPasnConfigBuilderCmd)
 	rootCmd.AddCommand(wifirttCmd)
 }

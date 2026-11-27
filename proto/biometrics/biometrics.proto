@@ -6,6 +6,13 @@ package biometrics;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/biometrics";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -99,6 +106,10 @@ message PromptContentItemBulletedTextWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message PromptContentItemBulletedTextToStringRequest {
+  int64 handle = 1;
+}
+
 message NewPromptContentItemPlainTextRequest {
   string arg0 = 1;
 }
@@ -117,6 +128,10 @@ message PromptContentItemPlainTextWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message PromptContentItemPlainTextToStringRequest {
+  int64 handle = 1;
+}
+
 message GetMoreOptionsButtonListenerRequest {
 }
 
@@ -133,11 +148,16 @@ message SetMoreOptionsButtonListenerResponse {
   int64 result = 1;
 }
 
+service PromptContentItemService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service PromptVerticalListContentViewService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetDescription (GetDescriptionRequest) returns (GetDescriptionResponse);
   rpc GetListItems (GetListItemsRequest) returns (GetListItemsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaxEachItemCharacterNumber (GetMaxEachItemCharacterNumberRequest) returns (GetMaxEachItemCharacterNumberResponse);
   rpc GetMaxItemCount (GetMaxItemCountRequest) returns (GetMaxItemCountResponse);
 }
@@ -147,18 +167,25 @@ service PromptVerticalListContentViewBuilderService {
   rpc AddListItem2_1 (AddListItem2_1Request) returns (AddListItem2_1Response);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDescription (SetDescriptionRequest) returns (SetDescriptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PromptContentViewService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptContentItemBulletedTextService {
   rpc NewPromptContentItemBulletedText (NewPromptContentItemBulletedTextRequest) returns (NewPromptContentItemBulletedTextResponse);
   rpc DescribeContents (PromptContentItemBulletedTextDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (PromptContentItemBulletedTextWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PromptContentItemBulletedTextToStringRequest) returns (ToStringResponse);
 }
 
 service PromptContentItemPlainTextService {
   rpc NewPromptContentItemPlainText (NewPromptContentItemPlainTextRequest) returns (NewPromptContentItemPlainTextResponse);
   rpc DescribeContents (PromptContentItemPlainTextDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (PromptContentItemPlainTextWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PromptContentItemPlainTextToStringRequest) returns (ToStringResponse);
 }
 
 service PromptContentViewWithMoreOptionsButtonService {
@@ -166,10 +193,12 @@ service PromptContentViewWithMoreOptionsButtonService {
   rpc GetDescription (GetDescriptionRequest) returns (GetDescriptionResponse);
   rpc GetMoreOptionsButtonListener (GetMoreOptionsButtonListenerRequest) returns (GetMoreOptionsButtonListenerResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PromptContentViewWithMoreOptionsButtonBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDescription (SetDescriptionRequest) returns (SetDescriptionResponse);
   rpc SetMoreOptionsButtonListener (SetMoreOptionsButtonListenerRequest) returns (SetMoreOptionsButtonListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

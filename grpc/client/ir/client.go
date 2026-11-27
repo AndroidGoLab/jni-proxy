@@ -48,6 +48,15 @@ func (c *ConsumerIrManagerClient) Transmit(ctx context.Context, arg0 int32, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ConsumerIrManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConsumerIrManagerCarrierFrequencyRangeClient wraps the gRPC ConsumerIrManagerCarrierFrequencyRangeService client.
 type ConsumerIrManagerCarrierFrequencyRangeClient struct {
 	svc pb.ConsumerIrManagerCarrierFrequencyRangeServiceClient
@@ -74,6 +83,15 @@ func (c *ConsumerIrManagerCarrierFrequencyRangeClient) GetMinFrequency(ctx conte
 	resp, err := c.svc.GetMinFrequency(ctx, &pb.GetMinFrequencyRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConsumerIrManagerCarrierFrequencyRangeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

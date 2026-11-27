@@ -127,6 +127,15 @@ func (c *PresentationSpecBuilderClient) SetStyle(ctx context.Context, arg0 int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PresentationSpecBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContentViewClient wraps the gRPC ContentViewService client.
 type ContentViewClient struct {
 	svc pb.ContentViewServiceClient
@@ -196,6 +205,15 @@ func (c *ContentViewClient) SetZOrderedOnTop(ctx context.Context, arg0 bool) (bo
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContentViewSurfaceControlCallbackClient wraps the gRPC ContentViewSurfaceControlCallbackService client.
 type ContentViewSurfaceControlCallbackClient struct {
 	svc pb.ContentViewSurfaceControlCallbackServiceClient
@@ -222,4 +240,13 @@ func (c *ContentViewSurfaceControlCallbackClient) OnDestroyed(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ContentViewSurfaceControlCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

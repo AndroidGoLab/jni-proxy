@@ -6,6 +6,13 @@ package sax;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/sax";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message EndRequest {
 }
 
@@ -81,13 +88,6 @@ message SetTextElementListenerRequest {
 message SetTextElementListenerResponse {
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message StartRequest {
   int64 arg0 = 1;
 }
@@ -115,8 +115,17 @@ message GetContentHandlerResponse {
   int64 result = 1;
 }
 
+message RootElementToStringRequest {
+  int64 handle = 1;
+}
+
+service ElementListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service EndElementListenerService {
   rpc End (EndRequest) returns (EndResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ElementService {
@@ -132,15 +141,22 @@ service ElementService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service TextElementListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service StartElementListenerService {
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EndTextElementListenerService {
   rpc End (EndTextElementListenerEndRequest) returns (EndResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RootElementService {
   rpc NewRootElement (NewRootElementRequest) returns (NewRootElementResponse);
   rpc GetContentHandler (GetContentHandlerRequest) returns (GetContentHandlerResponse);
+  rpc ToString (RootElementToStringRequest) returns (ToStringResponse);
 }

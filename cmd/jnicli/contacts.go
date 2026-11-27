@@ -33,6 +33,25 @@ var contactsContractNewContractCmd = &cobra.Command{
 	},
 }
 
+var contactsContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractIsProfileIdCmd = &cobra.Command{
 	Use:   "is-profile-id",
 	Short: "IsProfileId RPC",
@@ -55,9 +74,151 @@ var contactsContractIsProfileIdCmd = &cobra.Command{
 	},
 }
 
+var contactsContractAggregationExceptionsCmd = &cobra.Command{
+	Use:   "contract-aggregation-exceptions",
+	Short: "ContractAggregationExceptionsService operations",
+}
+
+var contactsContractAggregationExceptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractAggregationExceptionsServiceClient(grpcConn)
+		req := &pb.ContractAggregationExceptionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractBaseSyncColumnsCmd = &cobra.Command{
+	Use:   "contract-base-sync-columns",
+	Short: "ContractBaseSyncColumnsService operations",
+}
+
+var contactsContractBaseSyncColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractBaseSyncColumnsServiceClient(grpcConn)
+		req := &pb.ContractBaseSyncColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractCommonDataKindsCmd = &cobra.Command{
+	Use:   "contract-common-data-kinds",
+	Short: "ContractCommonDataKindsService operations",
+}
+
+var contactsContractCommonDataKindsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractCommonDataKindsServiceClient(grpcConn)
+		req := &pb.ContractCommonDataKindsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractContactNameColumnsCmd = &cobra.Command{
+	Use:   "contract-contact-name-columns",
+	Short: "ContractContactNameColumnsService operations",
+}
+
+var contactsContractContactNameColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractContactNameColumnsServiceClient(grpcConn)
+		req := &pb.ContractContactNameColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractContactOptionsColumnsCmd = &cobra.Command{
+	Use:   "contract-contact-options-columns",
+	Short: "ContractContactOptionsColumnsService operations",
+}
+
+var contactsContractContactOptionsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractContactOptionsColumnsServiceClient(grpcConn)
+		req := &pb.ContractContactOptionsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractContactStatusColumnsCmd = &cobra.Command{
+	Use:   "contract-contact-status-columns",
+	Short: "ContractContactStatusColumnsService operations",
+}
+
+var contactsContractContactStatusColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractContactStatusColumnsServiceClient(grpcConn)
+		req := &pb.ContractContactStatusColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractContactsCmd = &cobra.Command{
 	Use:   "contract-contacts",
 	Short: "ContractContactsService operations",
+}
+
+var contactsContractContactsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractContactsServiceClient(grpcConn)
+		req := &pb.ContractContactsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractContactsGetLookupUri2Cmd = &cobra.Command{
@@ -214,9 +375,46 @@ var contactsContractContactsOpenContactPhotoInputStream3_1Cmd = &cobra.Command{
 	},
 }
 
+var contactsContractContactsColumnsCmd = &cobra.Command{
+	Use:   "contract-contacts-columns",
+	Short: "ContractContactsColumnsService operations",
+}
+
+var contactsContractContactsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractContactsColumnsServiceClient(grpcConn)
+		req := &pb.ContractContactsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractDataCmd = &cobra.Command{
 	Use:   "contract-data",
 	Short: "ContractDataService operations",
+}
+
+var contactsContractDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDataServiceClient(grpcConn)
+		req := &pb.ContractDataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractDataGetContactLookupUriCmd = &cobra.Command{
@@ -241,9 +439,151 @@ var contactsContractDataGetContactLookupUriCmd = &cobra.Command{
 	},
 }
 
+var contactsContractDataColumnsCmd = &cobra.Command{
+	Use:   "contract-data-columns",
+	Short: "ContractDataColumnsService operations",
+}
+
+var contactsContractDataColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDataColumnsServiceClient(grpcConn)
+		req := &pb.ContractDataColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDataColumnsWithJoinsCmd = &cobra.Command{
+	Use:   "contract-data-columns-with-joins",
+	Short: "ContractDataColumnsWithJoinsService operations",
+}
+
+var contactsContractDataColumnsWithJoinsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDataColumnsWithJoinsServiceClient(grpcConn)
+		req := &pb.ContractDataColumnsWithJoinsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDataUsageFeedbackCmd = &cobra.Command{
+	Use:   "contract-data-usage-feedback",
+	Short: "ContractDataUsageFeedbackService operations",
+}
+
+var contactsContractDataUsageFeedbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDataUsageFeedbackServiceClient(grpcConn)
+		req := &pb.ContractDataUsageFeedbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDataUsageStatColumnsCmd = &cobra.Command{
+	Use:   "contract-data-usage-stat-columns",
+	Short: "ContractDataUsageStatColumnsService operations",
+}
+
+var contactsContractDataUsageStatColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDataUsageStatColumnsServiceClient(grpcConn)
+		req := &pb.ContractDataUsageStatColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDeletedContactsCmd = &cobra.Command{
+	Use:   "contract-deleted-contacts",
+	Short: "ContractDeletedContactsService operations",
+}
+
+var contactsContractDeletedContactsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDeletedContactsServiceClient(grpcConn)
+		req := &pb.ContractDeletedContactsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDeletedContactsColumnsCmd = &cobra.Command{
+	Use:   "contract-deleted-contacts-columns",
+	Short: "ContractDeletedContactsColumnsService operations",
+}
+
+var contactsContractDeletedContactsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDeletedContactsColumnsServiceClient(grpcConn)
+		req := &pb.ContractDeletedContactsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractDirectoryCmd = &cobra.Command{
 	Use:   "contract-directory",
 	Short: "ContractDirectoryService operations",
+}
+
+var contactsContractDirectoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDirectoryServiceClient(grpcConn)
+		req := &pb.ContractDirectoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractDirectoryIsEnterpriseDirectoryIdCmd = &cobra.Command{
@@ -303,9 +643,88 @@ var contactsContractDirectoryNotifyDirectoryChangeCmd = &cobra.Command{
 	},
 }
 
+var contactsContractDisplayNameSourcesCmd = &cobra.Command{
+	Use:   "contract-display-name-sources",
+	Short: "ContractDisplayNameSourcesService operations",
+}
+
+var contactsContractDisplayNameSourcesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDisplayNameSourcesServiceClient(grpcConn)
+		req := &pb.ContractDisplayNameSourcesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractDisplayPhotoCmd = &cobra.Command{
+	Use:   "contract-display-photo",
+	Short: "ContractDisplayPhotoService operations",
+}
+
+var contactsContractDisplayPhotoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractDisplayPhotoServiceClient(grpcConn)
+		req := &pb.ContractDisplayPhotoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractFullNameStyleCmd = &cobra.Command{
+	Use:   "contract-full-name-style",
+	Short: "ContractFullNameStyleService operations",
+}
+
+var contactsContractFullNameStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractFullNameStyleServiceClient(grpcConn)
+		req := &pb.ContractFullNameStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractGroupsCmd = &cobra.Command{
 	Use:   "contract-groups",
 	Short: "ContractGroupsService operations",
+}
+
+var contactsContractGroupsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractGroupsServiceClient(grpcConn)
+		req := &pb.ContractGroupsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractGroupsNewEntityIteratorCmd = &cobra.Command{
@@ -327,9 +746,130 @@ var contactsContractGroupsNewEntityIteratorCmd = &cobra.Command{
 	},
 }
 
+var contactsContractGroupsColumnsCmd = &cobra.Command{
+	Use:   "contract-groups-columns",
+	Short: "ContractGroupsColumnsService operations",
+}
+
+var contactsContractGroupsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractGroupsColumnsServiceClient(grpcConn)
+		req := &pb.ContractGroupsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractIntentsCmd = &cobra.Command{
+	Use:   "contract-intents",
+	Short: "ContractIntentsService operations",
+}
+
+var contactsContractIntentsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractIntentsServiceClient(grpcConn)
+		req := &pb.ContractIntentsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractPhoneLookupCmd = &cobra.Command{
+	Use:   "contract-phone-lookup",
+	Short: "ContractPhoneLookupService operations",
+}
+
+var contactsContractPhoneLookupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPhoneLookupServiceClient(grpcConn)
+		req := &pb.ContractPhoneLookupToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractPhoneLookupColumnsCmd = &cobra.Command{
+	Use:   "contract-phone-lookup-columns",
+	Short: "ContractPhoneLookupColumnsService operations",
+}
+
+var contactsContractPhoneLookupColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPhoneLookupColumnsServiceClient(grpcConn)
+		req := &pb.ContractPhoneLookupColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractPhoneticNameStyleCmd = &cobra.Command{
+	Use:   "contract-phonetic-name-style",
+	Short: "ContractPhoneticNameStyleService operations",
+}
+
+var contactsContractPhoneticNameStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPhoneticNameStyleServiceClient(grpcConn)
+		req := &pb.ContractPhoneticNameStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractPinnedPositionsCmd = &cobra.Command{
 	Use:   "contract-pinned-positions",
 	Short: "ContractPinnedPositionsService operations",
+}
+
+var contactsContractPinnedPositionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPinnedPositionsServiceClient(grpcConn)
+		req := &pb.ContractPinnedPositionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractPinnedPositionsPinCmd = &cobra.Command{
@@ -379,9 +919,88 @@ var contactsContractPinnedPositionsUndemoteCmd = &cobra.Command{
 	},
 }
 
+var contactsContractPresenceCmd = &cobra.Command{
+	Use:   "contract-presence",
+	Short: "ContractPresenceService operations",
+}
+
+var contactsContractPresenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPresenceServiceClient(grpcConn)
+		req := &pb.ContractPresenceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractPresenceColumnsCmd = &cobra.Command{
+	Use:   "contract-presence-columns",
+	Short: "ContractPresenceColumnsService operations",
+}
+
+var contactsContractPresenceColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPresenceColumnsServiceClient(grpcConn)
+		req := &pb.ContractPresenceColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractProfileCmd = &cobra.Command{
+	Use:   "contract-profile",
+	Short: "ContractProfileService operations",
+}
+
+var contactsContractProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractProfileServiceClient(grpcConn)
+		req := &pb.ContractProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractProfileSyncStateCmd = &cobra.Command{
 	Use:   "contract-profile-sync-state",
 	Short: "ContractProfileSyncStateService operations",
+}
+
+var contactsContractProfileSyncStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractProfileSyncStateServiceClient(grpcConn)
+		req := &pb.ContractProfileSyncStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractProfileSyncStateGetCmd = &cobra.Command{
@@ -453,9 +1072,46 @@ var contactsContractProfileSyncStateSetCmd = &cobra.Command{
 	},
 }
 
+var contactsContractProviderStatusCmd = &cobra.Command{
+	Use:   "contract-provider-status",
+	Short: "ContractProviderStatusService operations",
+}
+
+var contactsContractProviderStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractProviderStatusServiceClient(grpcConn)
+		req := &pb.ContractProviderStatusToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractQuickContactCmd = &cobra.Command{
 	Use:   "contract-quick-contact",
 	Short: "ContractQuickContactService operations",
+}
+
+var contactsContractQuickContactToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractQuickContactServiceClient(grpcConn)
+		req := &pb.ContractQuickContactToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractQuickContactShowQuickContact5Cmd = &cobra.Command{
@@ -587,6 +1243,22 @@ var contactsContractRawContactsCmd = &cobra.Command{
 	Short: "ContractRawContactsService operations",
 }
 
+var contactsContractRawContactsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRawContactsServiceClient(grpcConn)
+		req := &pb.ContractRawContactsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractRawContactsGetContactLookupUriCmd = &cobra.Command{
 	Use:   "get-contact-lookup-uri",
 	Short: "GetContactLookupUri RPC",
@@ -666,9 +1338,88 @@ var contactsContractRawContactsNewEntityIteratorCmd = &cobra.Command{
 	},
 }
 
+var contactsContractRawContactsColumnsCmd = &cobra.Command{
+	Use:   "contract-raw-contacts-columns",
+	Short: "ContractRawContactsColumnsService operations",
+}
+
+var contactsContractRawContactsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRawContactsColumnsServiceClient(grpcConn)
+		req := &pb.ContractRawContactsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractRawContactsEntityCmd = &cobra.Command{
+	Use:   "contract-raw-contacts-entity",
+	Short: "ContractRawContactsEntityService operations",
+}
+
+var contactsContractRawContactsEntityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRawContactsEntityServiceClient(grpcConn)
+		req := &pb.ContractRawContactsEntityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractSearchSnippetsCmd = &cobra.Command{
+	Use:   "contract-search-snippets",
+	Short: "ContractSearchSnippetsService operations",
+}
+
+var contactsContractSearchSnippetsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSearchSnippetsServiceClient(grpcConn)
+		req := &pb.ContractSearchSnippetsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractSettingsCmd = &cobra.Command{
 	Use:   "contract-settings",
 	Short: "ContractSettingsService operations",
+}
+
+var contactsContractSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSettingsServiceClient(grpcConn)
+		req := &pb.ContractSettingsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractSettingsGetDefaultAccountCmd = &cobra.Command{
@@ -683,6 +1434,27 @@ var contactsContractSettingsGetDefaultAccountCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetDefaultAccount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contactsContractSettingsColumnsCmd = &cobra.Command{
+	Use:   "contract-settings-columns",
+	Short: "ContractSettingsColumnsService operations",
+}
+
+var contactsContractSettingsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSettingsColumnsServiceClient(grpcConn)
+		req := &pb.ContractSettingsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -832,9 +1604,41 @@ var contactsContractSimAccountWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var contactsContractSimAccountToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSimAccountServiceClient(grpcConn)
+		req := &pb.ContractSimAccountToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractSimContactsCmd = &cobra.Command{
 	Use:   "contract-sim-contacts",
 	Short: "ContractSimContactsService operations",
+}
+
+var contactsContractSimContactsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSimContactsServiceClient(grpcConn)
+		req := &pb.ContractSimContactsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractSimContactsGetSimAccountsCmd = &cobra.Command{
@@ -856,9 +1660,46 @@ var contactsContractSimContactsGetSimAccountsCmd = &cobra.Command{
 	},
 }
 
+var contactsContractStatusColumnsCmd = &cobra.Command{
+	Use:   "contract-status-columns",
+	Short: "ContractStatusColumnsService operations",
+}
+
+var contactsContractStatusColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractStatusColumnsServiceClient(grpcConn)
+		req := &pb.ContractStatusColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractStatusUpdatesCmd = &cobra.Command{
 	Use:   "contract-status-updates",
 	Short: "ContractStatusUpdatesService operations",
+}
+
+var contactsContractStatusUpdatesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractStatusUpdatesServiceClient(grpcConn)
+		req := &pb.ContractStatusUpdatesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractStatusUpdatesGetPresenceIconResourceIdCmd = &cobra.Command{
@@ -899,9 +1740,46 @@ var contactsContractStatusUpdatesGetPresencePrecedenceCmd = &cobra.Command{
 	},
 }
 
+var contactsContractSyncColumnsCmd = &cobra.Command{
+	Use:   "contract-sync-columns",
+	Short: "ContractSyncColumnsService operations",
+}
+
+var contactsContractSyncColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSyncColumnsServiceClient(grpcConn)
+		req := &pb.ContractSyncColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contactsContractSyncStateCmd = &cobra.Command{
 	Use:   "contract-sync-state",
 	Short: "ContractSyncStateService operations",
+}
+
+var contactsContractSyncStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractSyncStateServiceClient(grpcConn)
+		req := &pb.ContractSyncStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var contactsContractSyncStateGetCmd = &cobra.Command{
@@ -975,10 +1853,25 @@ var contactsContractSyncStateSetCmd = &cobra.Command{
 
 func init() {
 	contactsContractCmd.AddCommand(contactsContractNewContractCmd)
+	contactsContractToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contactsContractCmd.AddCommand(contactsContractToStringCmd)
 	contactsContractIsProfileIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contactsContractIsProfileIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractCmd.AddCommand(contactsContractIsProfileIdCmd)
 	contactsCmd.AddCommand(contactsContractCmd)
+	contactsContractAggregationExceptionsCmd.AddCommand(contactsContractAggregationExceptionsToStringCmd)
+	contactsCmd.AddCommand(contactsContractAggregationExceptionsCmd)
+	contactsContractBaseSyncColumnsCmd.AddCommand(contactsContractBaseSyncColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractBaseSyncColumnsCmd)
+	contactsContractCommonDataKindsCmd.AddCommand(contactsContractCommonDataKindsToStringCmd)
+	contactsCmd.AddCommand(contactsContractCommonDataKindsCmd)
+	contactsContractContactNameColumnsCmd.AddCommand(contactsContractContactNameColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractContactNameColumnsCmd)
+	contactsContractContactOptionsColumnsCmd.AddCommand(contactsContractContactOptionsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractContactOptionsColumnsCmd)
+	contactsContractContactStatusColumnsCmd.AddCommand(contactsContractContactStatusColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractContactStatusColumnsCmd)
+	contactsContractContactsCmd.AddCommand(contactsContractContactsToStringCmd)
 	contactsContractContactsGetLookupUri2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractContactsGetLookupUri2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractContactsCmd.AddCommand(contactsContractContactsGetLookupUri2Cmd)
@@ -1001,10 +1894,26 @@ func init() {
 	contactsContractContactsOpenContactPhotoInputStream3_1Cmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	contactsContractContactsCmd.AddCommand(contactsContractContactsOpenContactPhotoInputStream3_1Cmd)
 	contactsCmd.AddCommand(contactsContractContactsCmd)
+	contactsContractContactsColumnsCmd.AddCommand(contactsContractContactsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractContactsColumnsCmd)
+	contactsContractDataCmd.AddCommand(contactsContractDataToStringCmd)
 	contactsContractDataGetContactLookupUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractDataGetContactLookupUriCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractDataCmd.AddCommand(contactsContractDataGetContactLookupUriCmd)
 	contactsCmd.AddCommand(contactsContractDataCmd)
+	contactsContractDataColumnsCmd.AddCommand(contactsContractDataColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractDataColumnsCmd)
+	contactsContractDataColumnsWithJoinsCmd.AddCommand(contactsContractDataColumnsWithJoinsToStringCmd)
+	contactsCmd.AddCommand(contactsContractDataColumnsWithJoinsCmd)
+	contactsContractDataUsageFeedbackCmd.AddCommand(contactsContractDataUsageFeedbackToStringCmd)
+	contactsCmd.AddCommand(contactsContractDataUsageFeedbackCmd)
+	contactsContractDataUsageStatColumnsCmd.AddCommand(contactsContractDataUsageStatColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractDataUsageStatColumnsCmd)
+	contactsContractDeletedContactsCmd.AddCommand(contactsContractDeletedContactsToStringCmd)
+	contactsCmd.AddCommand(contactsContractDeletedContactsCmd)
+	contactsContractDeletedContactsColumnsCmd.AddCommand(contactsContractDeletedContactsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractDeletedContactsColumnsCmd)
+	contactsContractDirectoryCmd.AddCommand(contactsContractDirectoryToStringCmd)
 	contactsContractDirectoryIsEnterpriseDirectoryIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractDirectoryCmd.AddCommand(contactsContractDirectoryIsEnterpriseDirectoryIdCmd)
 	contactsContractDirectoryIsRemoteDirectoryIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1012,9 +1921,27 @@ func init() {
 	contactsContractDirectoryNotifyDirectoryChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractDirectoryCmd.AddCommand(contactsContractDirectoryNotifyDirectoryChangeCmd)
 	contactsCmd.AddCommand(contactsContractDirectoryCmd)
+	contactsContractDisplayNameSourcesCmd.AddCommand(contactsContractDisplayNameSourcesToStringCmd)
+	contactsCmd.AddCommand(contactsContractDisplayNameSourcesCmd)
+	contactsContractDisplayPhotoCmd.AddCommand(contactsContractDisplayPhotoToStringCmd)
+	contactsCmd.AddCommand(contactsContractDisplayPhotoCmd)
+	contactsContractFullNameStyleCmd.AddCommand(contactsContractFullNameStyleToStringCmd)
+	contactsCmd.AddCommand(contactsContractFullNameStyleCmd)
+	contactsContractGroupsCmd.AddCommand(contactsContractGroupsToStringCmd)
 	contactsContractGroupsNewEntityIteratorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractGroupsCmd.AddCommand(contactsContractGroupsNewEntityIteratorCmd)
 	contactsCmd.AddCommand(contactsContractGroupsCmd)
+	contactsContractGroupsColumnsCmd.AddCommand(contactsContractGroupsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractGroupsColumnsCmd)
+	contactsContractIntentsCmd.AddCommand(contactsContractIntentsToStringCmd)
+	contactsCmd.AddCommand(contactsContractIntentsCmd)
+	contactsContractPhoneLookupCmd.AddCommand(contactsContractPhoneLookupToStringCmd)
+	contactsCmd.AddCommand(contactsContractPhoneLookupCmd)
+	contactsContractPhoneLookupColumnsCmd.AddCommand(contactsContractPhoneLookupColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractPhoneLookupColumnsCmd)
+	contactsContractPhoneticNameStyleCmd.AddCommand(contactsContractPhoneticNameStyleToStringCmd)
+	contactsCmd.AddCommand(contactsContractPhoneticNameStyleCmd)
+	contactsContractPinnedPositionsCmd.AddCommand(contactsContractPinnedPositionsToStringCmd)
 	contactsContractPinnedPositionsPinCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractPinnedPositionsPinCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractPinnedPositionsPinCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -1023,6 +1950,13 @@ func init() {
 	contactsContractPinnedPositionsUndemoteCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractPinnedPositionsCmd.AddCommand(contactsContractPinnedPositionsUndemoteCmd)
 	contactsCmd.AddCommand(contactsContractPinnedPositionsCmd)
+	contactsContractPresenceCmd.AddCommand(contactsContractPresenceToStringCmd)
+	contactsCmd.AddCommand(contactsContractPresenceCmd)
+	contactsContractPresenceColumnsCmd.AddCommand(contactsContractPresenceColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractPresenceColumnsCmd)
+	contactsContractProfileCmd.AddCommand(contactsContractProfileToStringCmd)
+	contactsCmd.AddCommand(contactsContractProfileCmd)
+	contactsContractProfileSyncStateCmd.AddCommand(contactsContractProfileSyncStateToStringCmd)
 	contactsContractProfileSyncStateGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractProfileSyncStateGetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractProfileSyncStateCmd.AddCommand(contactsContractProfileSyncStateGetCmd)
@@ -1034,6 +1968,9 @@ func init() {
 	contactsContractProfileSyncStateSetCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	contactsContractProfileSyncStateCmd.AddCommand(contactsContractProfileSyncStateSetCmd)
 	contactsCmd.AddCommand(contactsContractProfileSyncStateCmd)
+	contactsContractProviderStatusCmd.AddCommand(contactsContractProviderStatusToStringCmd)
+	contactsCmd.AddCommand(contactsContractProviderStatusCmd)
+	contactsContractQuickContactCmd.AddCommand(contactsContractQuickContactToStringCmd)
 	contactsContractQuickContactShowQuickContact5Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractQuickContactShowQuickContact5Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractQuickContactShowQuickContact5Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -1059,6 +1996,7 @@ func init() {
 	contactsContractQuickContactShowQuickContact5_3Cmd.Flags().String("arg4", "", "arg4 (string)")
 	contactsContractQuickContactCmd.AddCommand(contactsContractQuickContactShowQuickContact5_3Cmd)
 	contactsCmd.AddCommand(contactsContractQuickContactCmd)
+	contactsContractRawContactsCmd.AddCommand(contactsContractRawContactsToStringCmd)
 	contactsContractRawContactsGetContactLookupUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractRawContactsGetContactLookupUriCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractRawContactsCmd.AddCommand(contactsContractRawContactsGetContactLookupUriCmd)
@@ -1069,9 +2007,18 @@ func init() {
 	contactsContractRawContactsNewEntityIteratorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractRawContactsCmd.AddCommand(contactsContractRawContactsNewEntityIteratorCmd)
 	contactsCmd.AddCommand(contactsContractRawContactsCmd)
+	contactsContractRawContactsColumnsCmd.AddCommand(contactsContractRawContactsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractRawContactsColumnsCmd)
+	contactsContractRawContactsEntityCmd.AddCommand(contactsContractRawContactsEntityToStringCmd)
+	contactsCmd.AddCommand(contactsContractRawContactsEntityCmd)
+	contactsContractSearchSnippetsCmd.AddCommand(contactsContractSearchSnippetsToStringCmd)
+	contactsCmd.AddCommand(contactsContractSearchSnippetsCmd)
+	contactsContractSettingsCmd.AddCommand(contactsContractSettingsToStringCmd)
 	contactsContractSettingsGetDefaultAccountCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractSettingsCmd.AddCommand(contactsContractSettingsGetDefaultAccountCmd)
 	contactsCmd.AddCommand(contactsContractSettingsCmd)
+	contactsContractSettingsColumnsCmd.AddCommand(contactsContractSettingsColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractSettingsColumnsCmd)
 	contactsContractSimAccountCmd.AddCommand(contactsContractSimAccountDescribeContentsCmd)
 	contactsContractSimAccountEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractSimAccountCmd.AddCommand(contactsContractSimAccountEqualsCmd)
@@ -1083,15 +2030,23 @@ func init() {
 	contactsContractSimAccountWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractSimAccountWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contactsContractSimAccountCmd.AddCommand(contactsContractSimAccountWriteToParcelCmd)
+	contactsContractSimAccountCmd.AddCommand(contactsContractSimAccountToStringCmd)
 	contactsCmd.AddCommand(contactsContractSimAccountCmd)
+	contactsContractSimContactsCmd.AddCommand(contactsContractSimContactsToStringCmd)
 	contactsContractSimContactsGetSimAccountsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractSimContactsCmd.AddCommand(contactsContractSimContactsGetSimAccountsCmd)
 	contactsCmd.AddCommand(contactsContractSimContactsCmd)
+	contactsContractStatusColumnsCmd.AddCommand(contactsContractStatusColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractStatusColumnsCmd)
+	contactsContractStatusUpdatesCmd.AddCommand(contactsContractStatusUpdatesToStringCmd)
 	contactsContractStatusUpdatesGetPresenceIconResourceIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contactsContractStatusUpdatesCmd.AddCommand(contactsContractStatusUpdatesGetPresenceIconResourceIdCmd)
 	contactsContractStatusUpdatesGetPresencePrecedenceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contactsContractStatusUpdatesCmd.AddCommand(contactsContractStatusUpdatesGetPresencePrecedenceCmd)
 	contactsCmd.AddCommand(contactsContractStatusUpdatesCmd)
+	contactsContractSyncColumnsCmd.AddCommand(contactsContractSyncColumnsToStringCmd)
+	contactsCmd.AddCommand(contactsContractSyncColumnsCmd)
+	contactsContractSyncStateCmd.AddCommand(contactsContractSyncStateToStringCmd)
 	contactsContractSyncStateGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contactsContractSyncStateGetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contactsContractSyncStateCmd.AddCommand(contactsContractSyncStateGetCmd)

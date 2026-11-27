@@ -9,6 +9,90 @@ import (
 	"google.golang.org/grpc"
 )
 
+// AdditionalContentContractClient wraps the gRPC AdditionalContentContractService client.
+type AdditionalContentContractClient struct {
+	svc pb.AdditionalContentContractServiceClient
+}
+
+// NewAdditionalContentContractClient creates a new AdditionalContentContract client.
+func NewAdditionalContentContractClient(cc grpc.ClientConnInterface) *AdditionalContentContractClient {
+	return &AdditionalContentContractClient{
+		svc: pb.NewAdditionalContentContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdditionalContentContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AdditionalContentContractColumnsClient wraps the gRPC AdditionalContentContractColumnsService client.
+type AdditionalContentContractColumnsClient struct {
+	svc pb.AdditionalContentContractColumnsServiceClient
+}
+
+// NewAdditionalContentContractColumnsClient creates a new AdditionalContentContractColumns client.
+func NewAdditionalContentContractColumnsClient(cc grpc.ClientConnInterface) *AdditionalContentContractColumnsClient {
+	return &AdditionalContentContractColumnsClient{
+		svc: pb.NewAdditionalContentContractColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdditionalContentContractColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AdditionalContentContractCursorExtraKeysClient wraps the gRPC AdditionalContentContractCursorExtraKeysService client.
+type AdditionalContentContractCursorExtraKeysClient struct {
+	svc pb.AdditionalContentContractCursorExtraKeysServiceClient
+}
+
+// NewAdditionalContentContractCursorExtraKeysClient creates a new AdditionalContentContractCursorExtraKeys client.
+func NewAdditionalContentContractCursorExtraKeysClient(cc grpc.ClientConnInterface) *AdditionalContentContractCursorExtraKeysClient {
+	return &AdditionalContentContractCursorExtraKeysClient{
+		svc: pb.NewAdditionalContentContractCursorExtraKeysServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdditionalContentContractCursorExtraKeysClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AdditionalContentContractMethodNamesClient wraps the gRPC AdditionalContentContractMethodNamesService client.
+type AdditionalContentContractMethodNamesClient struct {
+	svc pb.AdditionalContentContractMethodNamesServiceClient
+}
+
+// NewAdditionalContentContractMethodNamesClient creates a new AdditionalContentContractMethodNames client.
+func NewAdditionalContentContractMethodNamesClient(cc grpc.ClientConnInterface) *AdditionalContentContractMethodNamesClient {
+	return &AdditionalContentContractMethodNamesClient{
+		svc: pb.NewAdditionalContentContractMethodNamesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdditionalContentContractMethodNamesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TargetClient wraps the gRPC TargetService client.
 type TargetClient struct {
 	svc pb.TargetServiceClient
@@ -89,7 +173,7 @@ func (c *TargetClient) GetTitle(ctx context.Context, handle int64) (int64, error
 
 // ToString calls the ToString RPC.
 func (c *TargetClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.TargetToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -158,7 +242,7 @@ func (c *ActionClient) GetLabel(ctx context.Context) (int64, error) {
 
 // ToString calls the ToString RPC.
 func (c *ActionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ActionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -195,6 +279,15 @@ func (c *ActionBuilderClient) Build(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ActionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TargetServiceClient wraps the gRPC TargetServiceService client.
 type TargetServiceClient struct {
 	svc pb.TargetServiceServiceClient
@@ -226,6 +319,15 @@ func (c *TargetServiceClient) OnGetChooserTargets(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TargetServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -305,4 +407,13 @@ func (c *ResultClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

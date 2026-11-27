@@ -248,6 +248,43 @@ var virtualDeviceManagerUnregisterVirtualDeviceListenerCmd = &cobra.Command{
 	},
 }
 
+var virtualDeviceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var virtualDeviceManagerVirtualDeviceListenerCmd = &cobra.Command{
+	Use:   "device-manager-virtual-device-listener",
+	Short: "DeviceManagerVirtualDeviceListenerService operations",
+}
+
+var virtualDeviceManagerVirtualDeviceListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceManagerVirtualDeviceListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	virtualDeviceCmd.AddCommand(virtualDeviceDescribeContentsCmd)
 	virtualDeviceCmd.AddCommand(virtualDeviceGetDeviceIdCmd)
@@ -269,6 +306,9 @@ func init() {
 	virtualDeviceManagerCmd.AddCommand(virtualDeviceManagerRegisterVirtualDeviceListenerCmd)
 	virtualDeviceManagerUnregisterVirtualDeviceListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	virtualDeviceManagerCmd.AddCommand(virtualDeviceManagerUnregisterVirtualDeviceListenerCmd)
+	virtualDeviceManagerCmd.AddCommand(virtualDeviceManagerToStringCmd)
 	virtualCmd.AddCommand(virtualDeviceManagerCmd)
+	virtualDeviceManagerVirtualDeviceListenerCmd.AddCommand(virtualDeviceManagerVirtualDeviceListenerToStringCmd)
+	virtualCmd.AddCommand(virtualDeviceManagerVirtualDeviceListenerCmd)
 	rootCmd.AddCommand(virtualCmd)
 }

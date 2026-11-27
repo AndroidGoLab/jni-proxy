@@ -21,6 +21,15 @@ func NewAutomaticGainControlClient(cc grpc.ClientConnInterface) *AutomaticGainCo
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AutomaticGainControlClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *AutomaticGainControlClient) Create(ctx context.Context, arg0 int32) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -102,6 +111,17 @@ func (c *PresetReverbClient) SetProperties(ctx context.Context, handle int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PresetReverbClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PresetReverbToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PresetReverbOnParameterChangeListenerClient wraps the gRPC PresetReverbOnParameterChangeListenerService client.
 type PresetReverbOnParameterChangeListenerClient struct {
 	svc pb.PresetReverbOnParameterChangeListenerServiceClient
@@ -123,6 +143,15 @@ func (c *PresetReverbOnParameterChangeListenerClient) OnParameterChange(ctx cont
 		Arg3: int32(arg3),
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PresetReverbOnParameterChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PresetReverbSettingsClient wraps the gRPC PresetReverbSettingsService client.
@@ -156,6 +185,15 @@ func NewAcousticEchoCancelerClient(cc grpc.ClientConnInterface) *AcousticEchoCan
 	return &AcousticEchoCancelerClient{
 		svc: pb.NewAcousticEchoCancelerServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AcousticEchoCancelerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -419,6 +457,17 @@ func (c *EnvironmentalReverbClient) SetRoomLevel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EnvironmentalReverbClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EnvironmentalReverbToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EnvironmentalReverbOnParameterChangeListenerClient wraps the gRPC EnvironmentalReverbOnParameterChangeListenerService client.
 type EnvironmentalReverbOnParameterChangeListenerClient struct {
 	svc pb.EnvironmentalReverbOnParameterChangeListenerServiceClient
@@ -440,6 +489,15 @@ func (c *EnvironmentalReverbOnParameterChangeListenerClient) OnParameterChange(c
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EnvironmentalReverbOnParameterChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EnvironmentalReverbSettingsClient wraps the gRPC EnvironmentalReverbSettingsService client.
@@ -473,6 +531,15 @@ func NewNoiseSuppressorClient(cc grpc.ClientConnInterface) *NoiseSuppressorClien
 	return &NoiseSuppressorClient{
 		svc: pb.NewNoiseSuppressorServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *NoiseSuppressorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -815,6 +882,17 @@ func (c *DynamicsProcessingClient) SetPreEqByChannelIndex(ctx context.Context, h
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DynamicsProcessingClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DynamicsProcessingToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DynamicsProcessingBandBaseClient wraps the gRPC DynamicsProcessingBandBaseService client.
@@ -1967,6 +2045,17 @@ func (c *BassBoostClient) SetStrength(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BassBoostClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BassBoostToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BassBoostOnParameterChangeListenerClient wraps the gRPC BassBoostOnParameterChangeListenerService client.
 type BassBoostOnParameterChangeListenerClient struct {
 	svc pb.BassBoostOnParameterChangeListenerServiceClient
@@ -1988,6 +2077,15 @@ func (c *BassBoostOnParameterChangeListenerClient) OnParameterChange(ctx context
 		Arg3: int32(arg3),
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BassBoostOnParameterChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BassBoostSettingsClient wraps the gRPC BassBoostSettingsService client.
@@ -2046,6 +2144,15 @@ func (c *HapticGeneratorClient) SetEnabled(ctx context.Context, arg0 bool) (int3
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HapticGeneratorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *HapticGeneratorClient) Create(ctx context.Context, arg0 int32) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -2096,6 +2203,17 @@ func (c *LoudnessEnhancerClient) SetTargetGain(ctx context.Context, handle int64
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LoudnessEnhancerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LoudnessEnhancerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AudioEffectClient wraps the gRPC AudioEffectService client.
@@ -2179,6 +2297,15 @@ func (c *AudioEffectClient) SetEnabled(ctx context.Context, arg0 bool) (int32, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioEffectClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // QueryEffects calls the QueryEffects RPC.
 func (c *AudioEffectClient) QueryEffects(ctx context.Context) (int64, error) {
 	resp, err := c.svc.QueryEffects(ctx, &pb.QueryEffectsRequest{})
@@ -2220,6 +2347,15 @@ func (c *AudioEffectDescriptorClient) HashCode(ctx context.Context) (int32, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioEffectDescriptorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioEffectOnControlStatusChangeListenerClient wraps the gRPC AudioEffectOnControlStatusChangeListenerService client.
 type AudioEffectOnControlStatusChangeListenerClient struct {
 	svc pb.AudioEffectOnControlStatusChangeListenerServiceClient
@@ -2241,6 +2377,15 @@ func (c *AudioEffectOnControlStatusChangeListenerClient) OnControlStatusChange(c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioEffectOnControlStatusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioEffectOnEnableStatusChangeListenerClient wraps the gRPC AudioEffectOnEnableStatusChangeListenerService client.
 type AudioEffectOnEnableStatusChangeListenerClient struct {
 	svc pb.AudioEffectOnEnableStatusChangeListenerServiceClient
@@ -2260,6 +2405,15 @@ func (c *AudioEffectOnEnableStatusChangeListenerClient) OnEnableStatusChange(ctx
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioEffectOnEnableStatusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EqualizerClient wraps the gRPC EqualizerService client.
@@ -2426,6 +2580,17 @@ func (c *EqualizerClient) UsePreset(ctx context.Context, handle int64, arg0 int1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EqualizerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EqualizerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EqualizerOnParameterChangeListenerClient wraps the gRPC EqualizerOnParameterChangeListenerService client.
 type EqualizerOnParameterChangeListenerClient struct {
 	svc pb.EqualizerOnParameterChangeListenerServiceClient
@@ -2448,6 +2613,15 @@ func (c *EqualizerOnParameterChangeListenerClient) OnParameterChange(ctx context
 		Arg4: arg4,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EqualizerOnParameterChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EqualizerSettingsClient wraps the gRPC EqualizerSettingsService client.
@@ -2645,6 +2819,17 @@ func (c *VisualizerClient) SetScalingMode(ctx context.Context, handle int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *VisualizerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VisualizerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetCaptureSizeRange calls the GetCaptureSizeRange RPC.
 func (c *VisualizerClient) GetCaptureSizeRange(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetCaptureSizeRange(ctx, &pb.GetCaptureSizeRangeRequest{
@@ -2663,6 +2848,27 @@ func (c *VisualizerClient) GetMaxCaptureRate(ctx context.Context, handle int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// VisualizerMeasurementPeakRmsClient wraps the gRPC VisualizerMeasurementPeakRmsService client.
+type VisualizerMeasurementPeakRmsClient struct {
+	svc pb.VisualizerMeasurementPeakRmsServiceClient
+}
+
+// NewVisualizerMeasurementPeakRmsClient creates a new VisualizerMeasurementPeakRms client.
+func NewVisualizerMeasurementPeakRmsClient(cc grpc.ClientConnInterface) *VisualizerMeasurementPeakRmsClient {
+	return &VisualizerMeasurementPeakRmsClient{
+		svc: pb.NewVisualizerMeasurementPeakRmsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VisualizerMeasurementPeakRmsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2697,6 +2903,15 @@ func (c *VisualizerOnDataCaptureListenerClient) OnWaveFormDataCapture(ctx contex
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VisualizerOnDataCaptureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // VirtualizerClient wraps the gRPC VirtualizerService client.
@@ -2821,6 +3036,17 @@ func (c *VirtualizerClient) SetStrength(ctx context.Context, handle int64, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VirtualizerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VirtualizerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VirtualizerOnParameterChangeListenerClient wraps the gRPC VirtualizerOnParameterChangeListenerService client.
 type VirtualizerOnParameterChangeListenerClient struct {
 	svc pb.VirtualizerOnParameterChangeListenerServiceClient
@@ -2842,6 +3068,15 @@ func (c *VirtualizerOnParameterChangeListenerClient) OnParameterChange(ctx conte
 		Arg3: int32(arg3),
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VirtualizerOnParameterChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // VirtualizerSettingsClient wraps the gRPC VirtualizerSettingsService client.

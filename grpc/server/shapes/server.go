@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/shapes"
@@ -185,6 +184,20 @@ func (s *RoundRectShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Req
 	return &pb.Clone0_3Response{Result: handle}, nil
 }
 
+func (s *RoundRectShapeServer) ToString(ctx context.Context, req *pb.RoundRectShapeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RoundRectShape{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RectShapeServer implements pb.RectShapeServiceServer.
 type RectShapeServer struct {
 	pb.UnimplementedRectShapeServiceServer
@@ -328,6 +341,20 @@ func (s *RectShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request)
 		}
 	}
 	return &pb.Clone0_2Response{Result: handle}, nil
+}
+
+func (s *RectShapeServer) ToString(ctx context.Context, req *pb.RectShapeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RectShape{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ArcShapeServer implements pb.ArcShapeServiceServer.
@@ -526,6 +553,20 @@ func (s *ArcShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Request) 
 	return &pb.Clone0_3Response{Result: handle}, nil
 }
 
+func (s *ArcShapeServer) ToString(ctx context.Context, req *pb.ArcShapeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArcShape{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // OvalShapeServer implements pb.OvalShapeServiceServer.
 type OvalShapeServer struct {
 	pb.UnimplementedOvalShapeServiceServer
@@ -666,6 +707,20 @@ func (s *OvalShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Request)
 	return &pb.Clone0_3Response{Result: handle}, nil
 }
 
+func (s *OvalShapeServer) ToString(ctx context.Context, req *pb.OvalShapeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OvalShape{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PathShapeServer implements pb.PathShapeServiceServer.
 type PathShapeServer struct {
 	pb.UnimplementedPathShapeServiceServer
@@ -796,4 +851,18 @@ func (s *PathShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request)
 		}
 	}
 	return &pb.Clone0_2Response{Result: handle}, nil
+}
+
+func (s *PathShapeServer) ToString(ctx context.Context, req *pb.PathShapeToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PathShape{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -832,6 +832,22 @@ var notificationManagerUpdateAutomaticZenRuleCmd = &cobra.Command{
 	},
 }
 
+var notificationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationManagerCreateNotificationChannelGroupsCmd = &cobra.Command{
 	Use:   "create-notification-channel-groups",
 	Short: "CreateNotificationChannelGroups RPC",
@@ -3068,6 +3084,22 @@ var notificationActionClone0_1Cmd = &cobra.Command{
 	},
 }
 
+var notificationActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationBigPictureStyleCmd = &cobra.Command{
 	Use:   "big-picture-style",
 	Short: "BigPictureStyleService operations",
@@ -3225,6 +3257,22 @@ var notificationBigPictureStyleShowBigPictureWhenCollapsedCmd = &cobra.Command{
 	},
 }
 
+var notificationBigPictureStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBigPictureStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationBigTextStyleCmd = &cobra.Command{
 	Use:   "big-text-style",
 	Short: "BigTextStyleService operations",
@@ -3280,6 +3328,22 @@ var notificationBigTextStyleSetSummaryTextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSummaryText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationBigTextStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBigTextStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3483,6 +3547,22 @@ var notificationBubbleMetadataWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationBubbleMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBubbleMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4878,6 +4958,22 @@ var notificationBuilderSetWhenCmd = &cobra.Command{
 	},
 }
 
+var notificationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationBuilderRecoverBuilderCmd = &cobra.Command{
 	Use:   "recover-builder",
 	Short: "RecoverBuilder RPC",
@@ -4993,6 +5089,22 @@ var notificationCallStyleSetVerificationTextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetVerificationText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationCallStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5201,6 +5313,64 @@ var notificationCarExtenderSetUnreadConversationCmd = &cobra.Command{
 	},
 }
 
+var notificationCarExtenderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCarExtenderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationDecoratedCustomViewStyleCmd = &cobra.Command{
+	Use:   "decorated-custom-view-style",
+	Short: "DecoratedCustomViewStyleService operations",
+}
+
+var notificationDecoratedCustomViewStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDecoratedCustomViewStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationDecoratedMediaCustomViewStyleCmd = &cobra.Command{
+	Use:   "decorated-media-custom-view-style",
+	Short: "DecoratedMediaCustomViewStyleService operations",
+}
+
+var notificationDecoratedMediaCustomViewStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDecoratedMediaCustomViewStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationExtenderCmd = &cobra.Command{
 	Use:   "extender",
 	Short: "ExtenderService operations",
@@ -5218,6 +5388,22 @@ var notificationExtenderExtendCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Extend(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationExtenderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtenderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5287,6 +5473,22 @@ var notificationInboxStyleSetSummaryTextCmd = &cobra.Command{
 	},
 }
 
+var notificationInboxStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInboxStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationMediaStyleCmd = &cobra.Command{
 	Use:   "media-style",
 	Short: "MediaStyleService operations",
@@ -5348,6 +5550,22 @@ var notificationMediaStyleSetShowActionsInCompactViewCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetShowActionsInCompactView(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationMediaStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5575,6 +5793,22 @@ var notificationMessagingStyleSetGroupConversationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetGroupConversation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationMessagingStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5883,6 +6117,22 @@ var notificationProgressStyleSetStyledByProgressCmd = &cobra.Command{
 	},
 }
 
+var notificationProgressStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProgressStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationStyleCmd = &cobra.Command{
 	Use:   "style",
 	Short: "StyleService operations",
@@ -5916,6 +6166,22 @@ var notificationStyleSetBuilderCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetBuilder(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6096,6 +6362,22 @@ var notificationTvExtenderSetSuppressShowOverAppsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSuppressShowOverApps(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationTvExtenderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvExtenderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6856,6 +7138,22 @@ var notificationWearableExtenderClone0_1Cmd = &cobra.Command{
 	},
 }
 
+var notificationWearableExtenderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWearableExtenderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationZenDeviceEffectsCmd = &cobra.Command{
 	Use:   "zen-device-effects",
 	Short: "ZenDeviceEffectsService operations",
@@ -7104,6 +7402,22 @@ var notificationZenDeviceEffectsBuilderSetShouldUseNightModeCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.SetShouldUseNightMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationZenDeviceEffectsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewZenDeviceEffectsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7808,6 +8122,22 @@ var notificationListenerServiceUpdateNotificationChannelCmd = &cobra.Command{
 	},
 }
 
+var notificationListenerServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationListenerServiceRequestRebindCmd = &cobra.Command{
 	Use:   "request-rebind",
 	Short: "RequestRebind RPC",
@@ -8174,6 +8504,22 @@ var notificationListenerServiceRankingMatchesInterruptionFilterCmd = &cobra.Comm
 	},
 }
 
+var notificationListenerServiceRankingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerServiceRankingServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var notificationListenerServiceRankingMapCmd = &cobra.Command{
 	Use:   "listener-service-ranking-map",
 	Short: "ListenerServiceRankingMapService operations",
@@ -8267,6 +8613,22 @@ var notificationListenerServiceRankingMapWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationListenerServiceRankingMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListenerServiceRankingMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8418,6 +8780,22 @@ var notificationConditionProviderServiceRequestUnbindCmd = &cobra.Command{
 		client := pb.NewConditionProviderServiceServiceClient(grpcConn)
 		req := &pb.RequestUnbindRequest{}
 		resp, err := client.RequestUnbind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var notificationConditionProviderServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConditionProviderServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9510,6 +9888,22 @@ var notificationZenPolicyBuilderShowStatusBarIconsCmd = &cobra.Command{
 	},
 }
 
+var notificationZenPolicyBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewZenPolicyBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	notificationManagerAddAutomaticZenRuleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationManagerCmd.AddCommand(notificationManagerAddAutomaticZenRuleCmd)
@@ -9592,6 +9986,7 @@ func init() {
 	notificationManagerUpdateAutomaticZenRuleCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationManagerUpdateAutomaticZenRuleCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	notificationManagerCmd.AddCommand(notificationManagerUpdateAutomaticZenRuleCmd)
+	notificationManagerCmd.AddCommand(notificationManagerToStringCmd)
 	notificationManagerCreateNotificationChannelGroupsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationManagerCmd.AddCommand(notificationManagerCreateNotificationChannelGroupsCmd)
 	notificationManagerCreateNotificationChannelsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -9840,6 +10235,7 @@ func init() {
 	notificationActionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	notificationActionCmd.AddCommand(notificationActionWriteToParcelCmd)
 	notificationActionCmd.AddCommand(notificationActionClone0_1Cmd)
+	notificationActionCmd.AddCommand(notificationActionToStringCmd)
 	notificationCmd.AddCommand(notificationActionCmd)
 	notificationBigPictureStyleBigLargeIcon1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationBigPictureStyleCmd.AddCommand(notificationBigPictureStyleBigLargeIcon1Cmd)
@@ -9857,6 +10253,7 @@ func init() {
 	notificationBigPictureStyleCmd.AddCommand(notificationBigPictureStyleSetSummaryTextCmd)
 	notificationBigPictureStyleShowBigPictureWhenCollapsedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationBigPictureStyleCmd.AddCommand(notificationBigPictureStyleShowBigPictureWhenCollapsedCmd)
+	notificationBigPictureStyleCmd.AddCommand(notificationBigPictureStyleToStringCmd)
 	notificationCmd.AddCommand(notificationBigPictureStyleCmd)
 	notificationBigTextStyleBigTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationBigTextStyleCmd.AddCommand(notificationBigTextStyleBigTextCmd)
@@ -9864,6 +10261,7 @@ func init() {
 	notificationBigTextStyleCmd.AddCommand(notificationBigTextStyleSetBigContentTitleCmd)
 	notificationBigTextStyleSetSummaryTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationBigTextStyleCmd.AddCommand(notificationBigTextStyleSetSummaryTextCmd)
+	notificationBigTextStyleCmd.AddCommand(notificationBigTextStyleToStringCmd)
 	notificationCmd.AddCommand(notificationBigTextStyleCmd)
 	notificationBubbleMetadataCmd.AddCommand(notificationBubbleMetadataDescribeContentsCmd)
 	notificationBubbleMetadataCmd.AddCommand(notificationBubbleMetadataGetAutoExpandBubbleCmd)
@@ -9879,6 +10277,7 @@ func init() {
 	notificationBubbleMetadataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationBubbleMetadataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	notificationBubbleMetadataCmd.AddCommand(notificationBubbleMetadataWriteToParcelCmd)
+	notificationBubbleMetadataCmd.AddCommand(notificationBubbleMetadataToStringCmd)
 	notificationCmd.AddCommand(notificationBubbleMetadataCmd)
 	notificationBuilderAddAction1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationBuilderCmd.AddCommand(notificationBuilderAddAction1Cmd)
@@ -10029,6 +10428,7 @@ func init() {
 	notificationBuilderCmd.AddCommand(notificationBuilderSetVisibilityCmd)
 	notificationBuilderSetWhenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationBuilderCmd.AddCommand(notificationBuilderSetWhenCmd)
+	notificationBuilderCmd.AddCommand(notificationBuilderToStringCmd)
 	notificationBuilderRecoverBuilderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationBuilderRecoverBuilderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	notificationBuilderCmd.AddCommand(notificationBuilderRecoverBuilderCmd)
@@ -10043,6 +10443,7 @@ func init() {
 	notificationCallStyleCmd.AddCommand(notificationCallStyleSetVerificationIconCmd)
 	notificationCallStyleSetVerificationTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationCallStyleCmd.AddCommand(notificationCallStyleSetVerificationTextCmd)
+	notificationCallStyleCmd.AddCommand(notificationCallStyleToStringCmd)
 	notificationCallStyleForIncomingCallCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationCallStyleForIncomingCallCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	notificationCallStyleForIncomingCallCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -10066,9 +10467,15 @@ func init() {
 	notificationCarExtenderCmd.AddCommand(notificationCarExtenderSetLargeIconCmd)
 	notificationCarExtenderSetUnreadConversationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationCarExtenderCmd.AddCommand(notificationCarExtenderSetUnreadConversationCmd)
+	notificationCarExtenderCmd.AddCommand(notificationCarExtenderToStringCmd)
 	notificationCmd.AddCommand(notificationCarExtenderCmd)
+	notificationDecoratedCustomViewStyleCmd.AddCommand(notificationDecoratedCustomViewStyleToStringCmd)
+	notificationCmd.AddCommand(notificationDecoratedCustomViewStyleCmd)
+	notificationDecoratedMediaCustomViewStyleCmd.AddCommand(notificationDecoratedMediaCustomViewStyleToStringCmd)
+	notificationCmd.AddCommand(notificationDecoratedMediaCustomViewStyleCmd)
 	notificationExtenderExtendCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationExtenderCmd.AddCommand(notificationExtenderExtendCmd)
+	notificationExtenderCmd.AddCommand(notificationExtenderToStringCmd)
 	notificationCmd.AddCommand(notificationExtenderCmd)
 	notificationInboxStyleAddLineCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationInboxStyleCmd.AddCommand(notificationInboxStyleAddLineCmd)
@@ -10076,6 +10483,7 @@ func init() {
 	notificationInboxStyleCmd.AddCommand(notificationInboxStyleSetBigContentTitleCmd)
 	notificationInboxStyleSetSummaryTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	notificationInboxStyleCmd.AddCommand(notificationInboxStyleSetSummaryTextCmd)
+	notificationInboxStyleCmd.AddCommand(notificationInboxStyleToStringCmd)
 	notificationCmd.AddCommand(notificationInboxStyleCmd)
 	notificationMediaStyleSetMediaSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationMediaStyleCmd.AddCommand(notificationMediaStyleSetMediaSessionCmd)
@@ -10085,6 +10493,7 @@ func init() {
 	notificationMediaStyleCmd.AddCommand(notificationMediaStyleSetRemotePlaybackInfoCmd)
 	notificationMediaStyleSetShowActionsInCompactViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationMediaStyleCmd.AddCommand(notificationMediaStyleSetShowActionsInCompactViewCmd)
+	notificationMediaStyleCmd.AddCommand(notificationMediaStyleToStringCmd)
 	notificationCmd.AddCommand(notificationMediaStyleCmd)
 	notificationMessagingStyleAddHistoricMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationMessagingStyleCmd.AddCommand(notificationMessagingStyleAddHistoricMessageCmd)
@@ -10108,6 +10517,7 @@ func init() {
 	notificationMessagingStyleCmd.AddCommand(notificationMessagingStyleSetConversationTitleCmd)
 	notificationMessagingStyleSetGroupConversationCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationMessagingStyleCmd.AddCommand(notificationMessagingStyleSetGroupConversationCmd)
+	notificationMessagingStyleCmd.AddCommand(notificationMessagingStyleToStringCmd)
 	notificationCmd.AddCommand(notificationMessagingStyleCmd)
 	notificationProgressStyleAddProgressPointCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationProgressStyleCmd.AddCommand(notificationProgressStyleAddProgressPointCmd)
@@ -10134,10 +10544,12 @@ func init() {
 	notificationProgressStyleCmd.AddCommand(notificationProgressStyleSetProgressTrackerIconCmd)
 	notificationProgressStyleSetStyledByProgressCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationProgressStyleCmd.AddCommand(notificationProgressStyleSetStyledByProgressCmd)
+	notificationProgressStyleCmd.AddCommand(notificationProgressStyleToStringCmd)
 	notificationCmd.AddCommand(notificationProgressStyleCmd)
 	notificationStyleCmd.AddCommand(notificationStyleBuildCmd)
 	notificationStyleSetBuilderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationStyleCmd.AddCommand(notificationStyleSetBuilderCmd)
+	notificationStyleCmd.AddCommand(notificationStyleToStringCmd)
 	notificationCmd.AddCommand(notificationStyleCmd)
 	notificationTvExtenderExtendCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationTvExtenderCmd.AddCommand(notificationTvExtenderExtendCmd)
@@ -10154,6 +10566,7 @@ func init() {
 	notificationTvExtenderCmd.AddCommand(notificationTvExtenderSetDeleteIntentCmd)
 	notificationTvExtenderSetSuppressShowOverAppsCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationTvExtenderCmd.AddCommand(notificationTvExtenderSetSuppressShowOverAppsCmd)
+	notificationTvExtenderCmd.AddCommand(notificationTvExtenderToStringCmd)
 	notificationCmd.AddCommand(notificationTvExtenderCmd)
 	notificationWearableExtenderAddActionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationWearableExtenderCmd.AddCommand(notificationWearableExtenderAddActionCmd)
@@ -10218,6 +10631,7 @@ func init() {
 	notificationWearableExtenderSetStartScrollBottomCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationWearableExtenderCmd.AddCommand(notificationWearableExtenderSetStartScrollBottomCmd)
 	notificationWearableExtenderCmd.AddCommand(notificationWearableExtenderClone0_1Cmd)
+	notificationWearableExtenderCmd.AddCommand(notificationWearableExtenderToStringCmd)
 	notificationCmd.AddCommand(notificationWearableExtenderCmd)
 	notificationZenDeviceEffectsCmd.AddCommand(notificationZenDeviceEffectsDescribeContentsCmd)
 	notificationZenDeviceEffectsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10241,6 +10655,7 @@ func init() {
 	notificationZenDeviceEffectsBuilderCmd.AddCommand(notificationZenDeviceEffectsBuilderSetShouldSuppressAmbientDisplayCmd)
 	notificationZenDeviceEffectsBuilderSetShouldUseNightModeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationZenDeviceEffectsBuilderCmd.AddCommand(notificationZenDeviceEffectsBuilderSetShouldUseNightModeCmd)
+	notificationZenDeviceEffectsBuilderCmd.AddCommand(notificationZenDeviceEffectsBuilderToStringCmd)
 	notificationCmd.AddCommand(notificationZenDeviceEffectsBuilderCmd)
 	notificationListenerServiceCmd.AddCommand(notificationListenerServiceCancelAllNotificationsCmd)
 	notificationListenerServiceCancelNotification1Cmd.Flags().String("arg0", "", "arg0 (string)")
@@ -10321,6 +10736,7 @@ func init() {
 	notificationListenerServiceUpdateNotificationChannelCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	notificationListenerServiceUpdateNotificationChannelCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	notificationListenerServiceCmd.AddCommand(notificationListenerServiceUpdateNotificationChannelCmd)
+	notificationListenerServiceCmd.AddCommand(notificationListenerServiceToStringCmd)
 	notificationListenerServiceRequestRebindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationListenerServiceCmd.AddCommand(notificationListenerServiceRequestRebindCmd)
 	notificationListenerServiceRequestUnbind1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10347,6 +10763,7 @@ func init() {
 	notificationListenerServiceRankingCmd.AddCommand(notificationListenerServiceRankingIsConversationCmd)
 	notificationListenerServiceRankingCmd.AddCommand(notificationListenerServiceRankingIsSuspendedCmd)
 	notificationListenerServiceRankingCmd.AddCommand(notificationListenerServiceRankingMatchesInterruptionFilterCmd)
+	notificationListenerServiceRankingCmd.AddCommand(notificationListenerServiceRankingToStringCmd)
 	notificationCmd.AddCommand(notificationListenerServiceRankingCmd)
 	notificationListenerServiceRankingMapCmd.AddCommand(notificationListenerServiceRankingMapDescribeContentsCmd)
 	notificationListenerServiceRankingMapEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10358,6 +10775,7 @@ func init() {
 	notificationListenerServiceRankingMapWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationListenerServiceRankingMapWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	notificationListenerServiceRankingMapCmd.AddCommand(notificationListenerServiceRankingMapWriteToParcelCmd)
+	notificationListenerServiceRankingMapCmd.AddCommand(notificationListenerServiceRankingMapToStringCmd)
 	notificationCmd.AddCommand(notificationListenerServiceRankingMapCmd)
 	notificationConditionProviderServiceNotifyConditionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationConditionProviderServiceCmd.AddCommand(notificationConditionProviderServiceNotifyConditionCmd)
@@ -10373,6 +10791,7 @@ func init() {
 	notificationConditionProviderServiceOnUnsubscribeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationConditionProviderServiceCmd.AddCommand(notificationConditionProviderServiceOnUnsubscribeCmd)
 	notificationConditionProviderServiceCmd.AddCommand(notificationConditionProviderServiceRequestUnbindCmd)
+	notificationConditionProviderServiceCmd.AddCommand(notificationConditionProviderServiceToStringCmd)
 	notificationConditionProviderServiceRequestRebindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	notificationConditionProviderServiceCmd.AddCommand(notificationConditionProviderServiceRequestRebindCmd)
 	notificationCmd.AddCommand(notificationConditionProviderServiceCmd)
@@ -10477,6 +10896,7 @@ func init() {
 	notificationZenPolicyBuilderCmd.AddCommand(notificationZenPolicyBuilderShowPeekingCmd)
 	notificationZenPolicyBuilderShowStatusBarIconsCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	notificationZenPolicyBuilderCmd.AddCommand(notificationZenPolicyBuilderShowStatusBarIconsCmd)
+	notificationZenPolicyBuilderCmd.AddCommand(notificationZenPolicyBuilderToStringCmd)
 	notificationCmd.AddCommand(notificationZenPolicyBuilderCmd)
 	rootCmd.AddCommand(notificationCmd)
 }

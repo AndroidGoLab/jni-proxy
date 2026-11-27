@@ -12,6 +12,27 @@ var saxCmd = &cobra.Command{
 	Short: "sax service operations",
 }
 
+var saxElementListenerCmd = &cobra.Command{
+	Use:   "element-listener",
+	Short: "ElementListenerService operations",
+}
+
+var saxElementListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElementListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var saxEndElementListenerCmd = &cobra.Command{
 	Use:   "end-element-listener",
 	Short: "EndElementListenerService operations",
@@ -26,6 +47,22 @@ var saxEndElementListenerEndCmd = &cobra.Command{
 		client := pb.NewEndElementListenerServiceClient(grpcConn)
 		req := &pb.EndRequest{}
 		resp, err := client.End(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var saxEndElementListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEndElementListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -231,6 +268,27 @@ var saxElementToStringCmd = &cobra.Command{
 	},
 }
 
+var saxTextElementListenerCmd = &cobra.Command{
+	Use:   "text-element-listener",
+	Short: "TextElementListenerService operations",
+}
+
+var saxTextElementListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextElementListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var saxStartElementListenerCmd = &cobra.Command{
 	Use:   "start-element-listener",
 	Short: "StartElementListenerService operations",
@@ -255,6 +313,22 @@ var saxStartElementListenerStartCmd = &cobra.Command{
 	},
 }
 
+var saxStartElementListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStartElementListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var saxEndTextElementListenerCmd = &cobra.Command{
 	Use:   "end-text-element-listener",
 	Short: "EndTextElementListenerService operations",
@@ -272,6 +346,22 @@ var saxEndTextElementListenerEndCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.End(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var saxEndTextElementListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEndTextElementListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -322,8 +412,30 @@ var saxRootElementGetContentHandlerCmd = &cobra.Command{
 	},
 }
 
+var saxRootElementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRootElementServiceClient(grpcConn)
+		req := &pb.RootElementToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	saxElementListenerCmd.AddCommand(saxElementListenerToStringCmd)
+	saxCmd.AddCommand(saxElementListenerCmd)
 	saxEndElementListenerCmd.AddCommand(saxEndElementListenerEndCmd)
+	saxEndElementListenerCmd.AddCommand(saxEndElementListenerToStringCmd)
 	saxCmd.AddCommand(saxEndElementListenerCmd)
 	saxElementGetChild1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	saxElementCmd.AddCommand(saxElementGetChild1Cmd)
@@ -347,16 +459,22 @@ func init() {
 	saxElementCmd.AddCommand(saxElementSetTextElementListenerCmd)
 	saxElementCmd.AddCommand(saxElementToStringCmd)
 	saxCmd.AddCommand(saxElementCmd)
+	saxTextElementListenerCmd.AddCommand(saxTextElementListenerToStringCmd)
+	saxCmd.AddCommand(saxTextElementListenerCmd)
 	saxStartElementListenerStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	saxStartElementListenerCmd.AddCommand(saxStartElementListenerStartCmd)
+	saxStartElementListenerCmd.AddCommand(saxStartElementListenerToStringCmd)
 	saxCmd.AddCommand(saxStartElementListenerCmd)
 	saxEndTextElementListenerEndCmd.Flags().String("arg0", "", "arg0 (string)")
 	saxEndTextElementListenerCmd.AddCommand(saxEndTextElementListenerEndCmd)
+	saxEndTextElementListenerCmd.AddCommand(saxEndTextElementListenerToStringCmd)
 	saxCmd.AddCommand(saxEndTextElementListenerCmd)
 	saxRootElementNewRootElementCmd.Flags().String("arg0", "", "arg0 (string)")
 	saxRootElementCmd.AddCommand(saxRootElementNewRootElementCmd)
 	saxRootElementGetContentHandlerCmd.Flags().Int64("handle", 0, "handle (int64)")
 	saxRootElementCmd.AddCommand(saxRootElementGetContentHandlerCmd)
+	saxRootElementToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	saxRootElementCmd.AddCommand(saxRootElementToStringCmd)
 	saxCmd.AddCommand(saxRootElementCmd)
 	rootCmd.AddCommand(saxCmd)
 }

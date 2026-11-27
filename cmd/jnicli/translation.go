@@ -58,6 +58,22 @@ var translationUiTranslationManagerUnregisterUiTranslationStateCallbackCmd = &co
 	},
 }
 
+var translationUiTranslationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiTranslationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationViewTranslationResponseCmd = &cobra.Command{
 	Use:   "view-translation-response",
 	Short: "ViewTranslationResponseService operations",
@@ -239,6 +255,22 @@ var translationViewTranslationResponseBuilderSetValueCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var translationViewTranslationResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewTranslationResponseBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -437,6 +469,22 @@ var translationViewTranslationCallbackOnShowTranslationCmd = &cobra.Command{
 	},
 }
 
+var translationViewTranslationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewTranslationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationCapabilityCmd = &cobra.Command{
 	Use:   "capability",
 	Short: "CapabilityService operations",
@@ -613,6 +661,22 @@ var translationUiTranslationStateCallbackOnPausedCmd = &cobra.Command{
 	},
 }
 
+var translationUiTranslationStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUiTranslationStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationContextCmd = &cobra.Command{
 	Use:   "context",
 	Short: "ContextService operations",
@@ -760,6 +824,22 @@ var translationContextBuilderSetTranslationFlagsCmd = &cobra.Command{
 	},
 }
 
+var translationContextBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -803,6 +883,22 @@ var translationManagerGetOnDeviceTranslationSettingsActivityIntentCmd = &cobra.C
 	},
 }
 
+var translationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationTranslatorCmd = &cobra.Command{
 	Use:   "translator",
 	Short: "TranslatorService operations",
@@ -833,6 +929,22 @@ var translationTranslatorIsDestroyedCmd = &cobra.Command{
 		client := pb.NewTranslatorServiceClient(grpcConn)
 		req := &pb.IsDestroyedRequest{}
 		resp, err := client.IsDestroyed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var translationTranslatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTranslatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1021,6 +1133,22 @@ var translationViewTranslationRequestBuilderSetValueCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var translationViewTranslationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewTranslationRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1235,6 +1363,22 @@ var translationResponseBuilderSetViewTranslationResponseCmd = &cobra.Command{
 	},
 }
 
+var translationResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponseBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationRequestCmd = &cobra.Command{
 	Use:   "request",
 	Short: "RequestService operations",
@@ -1375,6 +1519,22 @@ var translationRequestBuilderSetFlagsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetFlags(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var translationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1634,6 +1794,22 @@ var translationResponseValueBuilderSetTransliterationCmd = &cobra.Command{
 	},
 }
 
+var translationResponseValueBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponseValueBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var translationSpecCmd = &cobra.Command{
 	Use:   "spec",
 	Short: "SpecService operations",
@@ -1809,6 +1985,7 @@ func init() {
 	translationUiTranslationManagerCmd.AddCommand(translationUiTranslationManagerRegisterUiTranslationStateCallbackCmd)
 	translationUiTranslationManagerUnregisterUiTranslationStateCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	translationUiTranslationManagerCmd.AddCommand(translationUiTranslationManagerUnregisterUiTranslationStateCallbackCmd)
+	translationUiTranslationManagerCmd.AddCommand(translationUiTranslationManagerToStringCmd)
 	translationCmd.AddCommand(translationUiTranslationManagerCmd)
 	translationViewTranslationResponseCmd.AddCommand(translationViewTranslationResponseDescribeContentsCmd)
 	translationViewTranslationResponseEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1827,6 +2004,7 @@ func init() {
 	translationViewTranslationResponseBuilderSetValueCmd.Flags().String("arg0", "", "arg0 (string)")
 	translationViewTranslationResponseBuilderSetValueCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	translationViewTranslationResponseBuilderCmd.AddCommand(translationViewTranslationResponseBuilderSetValueCmd)
+	translationViewTranslationResponseBuilderCmd.AddCommand(translationViewTranslationResponseBuilderToStringCmd)
 	translationCmd.AddCommand(translationViewTranslationResponseBuilderCmd)
 	translationRequestValueCmd.AddCommand(translationRequestValueDescribeContentsCmd)
 	translationRequestValueEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1846,6 +2024,7 @@ func init() {
 	translationViewTranslationCallbackCmd.AddCommand(translationViewTranslationCallbackOnHideTranslationCmd)
 	translationViewTranslationCallbackOnShowTranslationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	translationViewTranslationCallbackCmd.AddCommand(translationViewTranslationCallbackOnShowTranslationCmd)
+	translationViewTranslationCallbackCmd.AddCommand(translationViewTranslationCallbackToStringCmd)
 	translationCmd.AddCommand(translationViewTranslationCallbackCmd)
 	translationCapabilityCmd.AddCommand(translationCapabilityDescribeContentsCmd)
 	translationCapabilityCmd.AddCommand(translationCapabilityGetSourceSpecCmd)
@@ -1860,6 +2039,7 @@ func init() {
 	translationCmd.AddCommand(translationCapabilityCmd)
 	translationUiTranslationStateCallbackCmd.AddCommand(translationUiTranslationStateCallbackOnFinishedCmd)
 	translationUiTranslationStateCallbackCmd.AddCommand(translationUiTranslationStateCallbackOnPausedCmd)
+	translationUiTranslationStateCallbackCmd.AddCommand(translationUiTranslationStateCallbackToStringCmd)
 	translationCmd.AddCommand(translationUiTranslationStateCallbackCmd)
 	translationContextCmd.AddCommand(translationContextDescribeContentsCmd)
 	translationContextCmd.AddCommand(translationContextGetSourceSpecCmd)
@@ -1873,14 +2053,17 @@ func init() {
 	translationContextBuilderCmd.AddCommand(translationContextBuilderBuildCmd)
 	translationContextBuilderSetTranslationFlagsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	translationContextBuilderCmd.AddCommand(translationContextBuilderSetTranslationFlagsCmd)
+	translationContextBuilderCmd.AddCommand(translationContextBuilderToStringCmd)
 	translationCmd.AddCommand(translationContextBuilderCmd)
 	translationManagerGetOnDeviceTranslationCapabilitiesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	translationManagerGetOnDeviceTranslationCapabilitiesCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	translationManagerCmd.AddCommand(translationManagerGetOnDeviceTranslationCapabilitiesCmd)
 	translationManagerCmd.AddCommand(translationManagerGetOnDeviceTranslationSettingsActivityIntentCmd)
+	translationManagerCmd.AddCommand(translationManagerToStringCmd)
 	translationCmd.AddCommand(translationManagerCmd)
 	translationTranslatorCmd.AddCommand(translationTranslatorDestroyCmd)
 	translationTranslatorCmd.AddCommand(translationTranslatorIsDestroyedCmd)
+	translationTranslatorCmd.AddCommand(translationTranslatorToStringCmd)
 	translationCmd.AddCommand(translationTranslatorCmd)
 	translationViewTranslationRequestCmd.AddCommand(translationViewTranslationRequestDescribeContentsCmd)
 	translationViewTranslationRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1899,6 +2082,7 @@ func init() {
 	translationViewTranslationRequestBuilderSetValueCmd.Flags().String("arg0", "", "arg0 (string)")
 	translationViewTranslationRequestBuilderSetValueCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	translationViewTranslationRequestBuilderCmd.AddCommand(translationViewTranslationRequestBuilderSetValueCmd)
+	translationViewTranslationRequestBuilderCmd.AddCommand(translationViewTranslationRequestBuilderToStringCmd)
 	translationCmd.AddCommand(translationViewTranslationRequestBuilderCmd)
 	translationResponseCmd.AddCommand(translationResponseDescribeContentsCmd)
 	translationResponseCmd.AddCommand(translationResponseGetTranslationResponseValuesCmd)
@@ -1919,6 +2103,7 @@ func init() {
 	translationResponseBuilderSetViewTranslationResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	translationResponseBuilderSetViewTranslationResponseCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	translationResponseBuilderCmd.AddCommand(translationResponseBuilderSetViewTranslationResponseCmd)
+	translationResponseBuilderCmd.AddCommand(translationResponseBuilderToStringCmd)
 	translationCmd.AddCommand(translationResponseBuilderCmd)
 	translationRequestCmd.AddCommand(translationRequestDescribeContentsCmd)
 	translationRequestCmd.AddCommand(translationRequestGetFlagsCmd)
@@ -1932,6 +2117,7 @@ func init() {
 	translationRequestBuilderCmd.AddCommand(translationRequestBuilderBuildCmd)
 	translationRequestBuilderSetFlagsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	translationRequestBuilderCmd.AddCommand(translationRequestBuilderSetFlagsCmd)
+	translationRequestBuilderCmd.AddCommand(translationRequestBuilderToStringCmd)
 	translationCmd.AddCommand(translationRequestBuilderCmd)
 	translationResponseValueCmd.AddCommand(translationResponseValueDescribeContentsCmd)
 	translationResponseValueEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1954,6 +2140,7 @@ func init() {
 	translationResponseValueBuilderCmd.AddCommand(translationResponseValueBuilderSetTextCmd)
 	translationResponseValueBuilderSetTransliterationCmd.Flags().String("arg0", "", "arg0 (string)")
 	translationResponseValueBuilderCmd.AddCommand(translationResponseValueBuilderSetTransliterationCmd)
+	translationResponseValueBuilderCmd.AddCommand(translationResponseValueBuilderToStringCmd)
 	translationCmd.AddCommand(translationResponseValueBuilderCmd)
 	translationSpecNewSpecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	translationSpecNewSpecCmd.Flags().Int32("arg1", 0, "arg1 (int32)")

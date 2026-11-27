@@ -30,6 +30,15 @@ func (c *TargetApiClient) Value(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TargetApiClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SuppressLintClient wraps the gRPC SuppressLintService client.
 type SuppressLintClient struct {
 	svc pb.SuppressLintServiceClient
@@ -47,6 +56,15 @@ func (c *SuppressLintClient) Value(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Value(ctx, &pb.ValueRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SuppressLintClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

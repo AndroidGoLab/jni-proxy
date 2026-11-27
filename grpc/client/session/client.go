@@ -128,6 +128,36 @@ func (c *MediaSessionManagerClient) RemoveOnSession2TokensChangedListener(ctx co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaSessionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaSessionManagerOnActiveSessionsChangedListenerClient wraps the gRPC MediaSessionManagerOnActiveSessionsChangedListenerService client.
+type MediaSessionManagerOnActiveSessionsChangedListenerClient struct {
+	svc pb.MediaSessionManagerOnActiveSessionsChangedListenerServiceClient
+}
+
+// NewMediaSessionManagerOnActiveSessionsChangedListenerClient creates a new MediaSessionManagerOnActiveSessionsChangedListener client.
+func NewMediaSessionManagerOnActiveSessionsChangedListenerClient(cc grpc.ClientConnInterface) *MediaSessionManagerOnActiveSessionsChangedListenerClient {
+	return &MediaSessionManagerOnActiveSessionsChangedListenerClient{
+		svc: pb.NewMediaSessionManagerOnActiveSessionsChangedListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaSessionManagerOnActiveSessionsChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaSessionManagerOnMediaKeyEventSessionChangedListenerClient wraps the gRPC MediaSessionManagerOnMediaKeyEventSessionChangedListenerService client.
 type MediaSessionManagerOnMediaKeyEventSessionChangedListenerClient struct {
 	svc pb.MediaSessionManagerOnMediaKeyEventSessionChangedListenerServiceClient
@@ -147,6 +177,36 @@ func (c *MediaSessionManagerOnMediaKeyEventSessionChangedListenerClient) OnMedia
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaSessionManagerOnMediaKeyEventSessionChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaSessionManagerOnSession2TokensChangedListenerClient wraps the gRPC MediaSessionManagerOnSession2TokensChangedListenerService client.
+type MediaSessionManagerOnSession2TokensChangedListenerClient struct {
+	svc pb.MediaSessionManagerOnSession2TokensChangedListenerServiceClient
+}
+
+// NewMediaSessionManagerOnSession2TokensChangedListenerClient creates a new MediaSessionManagerOnSession2TokensChangedListener client.
+func NewMediaSessionManagerOnSession2TokensChangedListenerClient(cc grpc.ClientConnInterface) *MediaSessionManagerOnSession2TokensChangedListenerClient {
+	return &MediaSessionManagerOnSession2TokensChangedListenerClient{
+		svc: pb.NewMediaSessionManagerOnSession2TokensChangedListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaSessionManagerOnSession2TokensChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaSessionManagerRemoteUserInfoClient wraps the gRPC MediaSessionManagerRemoteUserInfoService client.
@@ -204,6 +264,15 @@ func (c *MediaSessionManagerRemoteUserInfoClient) HashCode(ctx context.Context) 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaSessionManagerRemoteUserInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -399,6 +468,17 @@ func (c *MediaSessionClient) SetSessionActivity(ctx context.Context, handle int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaSessionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaSessionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaSessionCallbackClient wraps the gRPC MediaSessionCallbackService client.
 type MediaSessionCallbackClient struct {
 	svc pb.MediaSessionCallbackServiceClient
@@ -575,6 +655,15 @@ func (c *MediaSessionCallbackClient) OnStop(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaSessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaSessionQueueItemClient wraps the gRPC MediaSessionQueueItemService client.
 type MediaSessionQueueItemClient struct {
 	svc pb.MediaSessionQueueItemServiceClient
@@ -691,6 +780,15 @@ func (c *MediaSessionTokenClient) WriteToParcel(ctx context.Context, arg0 int64,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaSessionTokenClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PlaybackStateClient wraps the gRPC PlaybackStateService client.
@@ -954,6 +1052,15 @@ func (c *PlaybackStateBuilderClient) SetState4_1(ctx context.Context, arg0 int32
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PlaybackStateBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1260,6 +1367,17 @@ func (c *MediaControllerClient) UnregisterCallback(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaControllerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaControllerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaControllerCallbackClient wraps the gRPC MediaControllerCallbackService client.
 type MediaControllerCallbackClient struct {
 	svc pb.MediaControllerCallbackServiceClient
@@ -1325,6 +1443,15 @@ func (c *MediaControllerCallbackClient) OnSessionEvent(ctx context.Context, arg0
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaControllerCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaControllerPlaybackInfoClient wraps the gRPC MediaControllerPlaybackInfoService client.
@@ -1582,4 +1709,13 @@ func (c *MediaControllerTransportControlsClient) SkipToQueueItem(ctx context.Con
 func (c *MediaControllerTransportControlsClient) Stop(ctx context.Context) error {
 	_, err := c.svc.Stop(ctx, &pb.StopRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaControllerTransportControlsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

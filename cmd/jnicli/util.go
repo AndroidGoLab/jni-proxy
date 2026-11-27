@@ -17,6 +17,22 @@ var utilDocumentIdUtilCmd = &cobra.Command{
 	Short: "DocumentIdUtilService operations",
 }
 
+var utilDocumentIdUtilToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentIdUtilServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilDocumentIdUtilCreateQualifiedId3Cmd = &cobra.Command{
 	Use:   "create-qualified-id3",
 	Short: "CreateQualifiedId3 RPC",
@@ -116,6 +132,25 @@ var utilCurrencyAmountGetCurrencyCmd = &cobra.Command{
 	},
 }
 
+var utilCurrencyAmountToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCurrencyAmountServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilIndianCalendarCmd = &cobra.Command{
 	Use:   "indian-calendar",
 	Short: "IndianCalendarService operations",
@@ -156,6 +191,25 @@ var utilIndianCalendarGetTypeCmd = &cobra.Command{
 	},
 }
 
+var utilIndianCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIndianCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilOutputCmd = &cobra.Command{
 	Use:   "output",
 	Short: "OutputService operations",
@@ -184,7 +238,7 @@ var utilOutputToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewOutputServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CurrencyAmountToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -229,6 +283,25 @@ var utilIllformedLocaleExceptionGetErrorIndexCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetErrorIndex(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilIllformedLocaleExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIllformedLocaleExceptionServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2115,6 +2188,22 @@ var utilMeasureUnitComplexityCmd = &cobra.Command{
 	Short: "MeasureUnitComplexityService operations",
 }
 
+var utilMeasureUnitComplexityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasureUnitComplexityServiceClient(grpcConn)
+		req := &pb.MeasureUnitComplexityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilMeasureUnitComplexityValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -2180,6 +2269,22 @@ var utilMeasureUnitMeasurePrefixGetPowerCmd = &cobra.Command{
 		client := pb.NewMeasureUnitMeasurePrefixServiceClient(grpcConn)
 		req := &pb.GetPowerRequest{}
 		resp, err := client.GetPower(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMeasureUnitMeasurePrefixToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasureUnitMeasurePrefixServiceClient(grpcConn)
+		req := &pb.MeasureUnitMeasurePrefixToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2303,6 +2408,25 @@ var utilCopticCalendarSetTemporalMonthCodeCmd = &cobra.Command{
 	},
 }
 
+var utilCopticCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCopticCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilBuddhistCalendarCmd = &cobra.Command{
 	Use:   "buddhist-calendar",
 	Short: "BuddhistCalendarService operations",
@@ -2336,6 +2460,25 @@ var utilBuddhistCalendarGetTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilBuddhistCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBuddhistCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2493,9 +2636,44 @@ var utilChineseCalendarSetTemporalMonthCodeCmd = &cobra.Command{
 	},
 }
 
+var utilChineseCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChineseCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilUniversalTimeScaleCmd = &cobra.Command{
 	Use:   "universal-time-scale",
 	Short: "UniversalTimeScaleService operations",
+}
+
+var utilUniversalTimeScaleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUniversalTimeScaleServiceClient(grpcConn)
+		req := &pb.UniversalTimeScaleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilUniversalTimeScaleBigDecimalFrom2Cmd = &cobra.Command{
@@ -2736,6 +2914,25 @@ var utilJapaneseCalendarGetTypeCmd = &cobra.Command{
 	},
 }
 
+var utilJapaneseCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJapaneseCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilLocaleDataCmd = &cobra.Command{
 	Use:   "locale-data",
 	Short: "LocaleDataService operations",
@@ -2788,6 +2985,22 @@ var utilLocaleDataSetNoSubstituteCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNoSubstitute(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilLocaleDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleDataServiceClient(grpcConn)
+		req := &pb.LocaleDataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2884,6 +3097,27 @@ var utilLocaleDataGetPaperSizeCmd = &cobra.Command{
 	},
 }
 
+var utilLocaleDataMeasurementSystemCmd = &cobra.Command{
+	Use:   "locale-data-measurement-system",
+	Short: "LocaleDataMeasurementSystemService operations",
+}
+
+var utilLocaleDataMeasurementSystemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleDataMeasurementSystemServiceClient(grpcConn)
+		req := &pb.LocaleDataMeasurementSystemToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilLocaleDataPaperSizeCmd = &cobra.Command{
 	Use:   "locale-data-paper-size",
 	Short: "LocaleDataPaperSizeService operations",
@@ -2914,6 +3148,22 @@ var utilLocaleDataPaperSizeGetWidthCmd = &cobra.Command{
 		client := pb.NewLocaleDataPaperSizeServiceClient(grpcConn)
 		req := &pb.GetWidthRequest{}
 		resp, err := client.GetWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilLocaleDataPaperSizeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleDataPaperSizeServiceClient(grpcConn)
+		req := &pb.LocaleDataPaperSizeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3071,6 +3321,25 @@ var utilHebrewCalendarSetTemporalMonthCodeCmd = &cobra.Command{
 	},
 }
 
+var utilHebrewCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHebrewCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilEthiopicCalendarCmd = &cobra.Command{
 	Use:   "ethiopic-calendar",
 	Short: "EthiopicCalendarService operations",
@@ -3186,6 +3455,25 @@ var utilEthiopicCalendarSetTemporalMonthCodeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTemporalMonthCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilEthiopicCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEthiopicCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3689,6 +3977,22 @@ var utilTimeZoneCloneAsThawed0_1Cmd = &cobra.Command{
 	},
 }
 
+var utilTimeZoneToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneServiceClient(grpcConn)
+		req := &pb.TimeZoneToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilTimeZoneCountEquivalentIDsCmd = &cobra.Command{
 	Use:   "count-equivalent-i-ds",
 	Short: "CountEquivalentIDs RPC",
@@ -4026,6 +4330,22 @@ var utilTimeZoneSystemTimeZoneTypeCmd = &cobra.Command{
 	Short: "TimeZoneSystemTimeZoneTypeService operations",
 }
 
+var utilTimeZoneSystemTimeZoneTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneSystemTimeZoneTypeServiceClient(grpcConn)
+		req := &pb.TimeZoneSystemTimeZoneTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilTimeZoneSystemTimeZoneTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -4061,6 +4381,46 @@ var utilTimeZoneSystemTimeZoneTypeValueOfCmd = &cobra.Command{
 	},
 }
 
+var utilICUUncheckedIOExceptionCmd = &cobra.Command{
+	Use:   "icu-unchecked-io-exception",
+	Short: "ICUUncheckedIOExceptionService operations",
+}
+
+var utilICUUncheckedIOExceptionNewICUUncheckedIOExceptionCmd = &cobra.Command{
+	Use:   "new-icu-unchecked-io-exception",
+	Short: "NewICUUncheckedIOException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewICUUncheckedIOExceptionServiceClient(grpcConn)
+		req := &pb.NewICUUncheckedIOExceptionRequest{}
+		resp, err := client.NewICUUncheckedIOException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilICUUncheckedIOExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewICUUncheckedIOExceptionServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilFreezableCmd = &cobra.Command{
 	Use:   "freezable",
 	Short: "FreezableService operations",
@@ -4075,6 +4435,22 @@ var utilFreezableIsFrozenCmd = &cobra.Command{
 		client := pb.NewFreezableServiceClient(grpcConn)
 		req := &pb.IsFrozenRequest{}
 		resp, err := client.IsFrozen(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilFreezableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFreezableServiceClient(grpcConn)
+		req := &pb.FreezableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4639,6 +5015,22 @@ var utilCurrencyCurrencyUsageCmd = &cobra.Command{
 	Short: "CurrencyCurrencyUsageService operations",
 }
 
+var utilCurrencyCurrencyUsageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCurrencyCurrencyUsageServiceClient(grpcConn)
+		req := &pb.CurrencyCurrencyUsageToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilCurrencyCurrencyUsageValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -4729,6 +5121,43 @@ var utilValueIteratorSetRangeCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetRange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilValueIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValueIteratorServiceClient(grpcConn)
+		req := &pb.ValueIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilValueIteratorElementCmd = &cobra.Command{
+	Use:   "value-iterator-element",
+	Short: "ValueIteratorElementService operations",
+}
+
+var utilValueIteratorElementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValueIteratorElementServiceClient(grpcConn)
+		req := &pb.ValueIteratorElementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4836,9 +5265,44 @@ var utilIslamicCalendarSetCalculationTypeCmd = &cobra.Command{
 	},
 }
 
+var utilIslamicCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIslamicCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilIslamicCalendarCalculationTypeCmd = &cobra.Command{
 	Use:   "islamic-calendar-calculation-type",
 	Short: "IslamicCalendarCalculationTypeService operations",
+}
+
+var utilIslamicCalendarCalculationTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIslamicCalendarCalculationTypeServiceClient(grpcConn)
+		req := &pb.IslamicCalendarCalculationTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilIslamicCalendarCalculationTypeValuesCmd = &cobra.Command{
@@ -4989,7 +5453,7 @@ var utilMeasureToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMeasureServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CurrencyAmountToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -5207,6 +5671,25 @@ var utilGregorianCalendarSetGregorianChangeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetGregorianChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilGregorianCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGregorianCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6094,7 +6577,7 @@ var utilULocaleToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewULocaleServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CurrencyAmountToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7358,6 +7841,22 @@ var utilULocaleAvailableTypeCmd = &cobra.Command{
 	Short: "ULocaleAvailableTypeService operations",
 }
 
+var utilULocaleAvailableTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewULocaleAvailableTypeServiceClient(grpcConn)
+		req := &pb.ULocaleAvailableTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilULocaleAvailableTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -7642,9 +8141,41 @@ var utilULocaleBuilderSetVariantCmd = &cobra.Command{
 	},
 }
 
+var utilULocaleBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewULocaleBuilderServiceClient(grpcConn)
+		req := &pb.ULocaleBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilULocaleCategoryCmd = &cobra.Command{
 	Use:   "u-locale-category",
 	Short: "ULocaleCategoryService operations",
+}
+
+var utilULocaleCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewULocaleCategoryServiceClient(grpcConn)
+		req := &pb.ULocaleCategoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilULocaleCategoryValuesCmd = &cobra.Command{
@@ -7795,7 +8326,7 @@ var utilDateIntervalToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDateIntervalServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CurrencyAmountToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7847,6 +8378,25 @@ var utilTaiwanCalendarGetTypeCmd = &cobra.Command{
 	},
 }
 
+var utilTaiwanCalendarToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTaiwanCalendarServiceClient(grpcConn)
+		req := &pb.CurrencyAmountToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilRangeValueIteratorCmd = &cobra.Command{
 	Use:   "range-value-iterator",
 	Short: "RangeValueIteratorService operations",
@@ -7887,9 +8437,62 @@ var utilRangeValueIteratorResetCmd = &cobra.Command{
 	},
 }
 
+var utilRangeValueIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeValueIteratorServiceClient(grpcConn)
+		req := &pb.RangeValueIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilRangeValueIteratorElementCmd = &cobra.Command{
+	Use:   "range-value-iterator-element",
+	Short: "RangeValueIteratorElementService operations",
+}
+
+var utilRangeValueIteratorElementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeValueIteratorElementServiceClient(grpcConn)
+		req := &pb.RangeValueIteratorElementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilTimeUnitCmd = &cobra.Command{
 	Use:   "time-unit",
 	Short: "TimeUnitService operations",
+}
+
+var utilTimeUnitToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeUnitServiceClient(grpcConn)
+		req := &pb.TimeUnitToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilTimeUnitValuesCmd = &cobra.Command{
@@ -7922,6 +8525,25 @@ var utilLinkifyNewLinkifyCmd = &cobra.Command{
 		client := pb.NewLinkifyServiceClient(grpcConn)
 		req := &pb.NewLinkifyRequest{}
 		resp, err := client.NewLinkify(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilLinkifyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinkifyServiceClient(grpcConn)
+		req := &pb.LinkifyToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8207,6 +8829,22 @@ var utilLinkifyMatchFilterAcceptMatchCmd = &cobra.Command{
 	},
 }
 
+var utilLinkifyMatchFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinkifyMatchFilterServiceClient(grpcConn)
+		req := &pb.LinkifyMatchFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilLinkifyTransformFilterCmd = &cobra.Command{
 	Use:   "linkify-transform-filter",
 	Short: "LinkifyTransformFilterService operations",
@@ -8227,6 +8865,22 @@ var utilLinkifyTransformFilterTransformUrlCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.TransformUrl(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilLinkifyTransformFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinkifyTransformFilterServiceClient(grpcConn)
+		req := &pb.LinkifyTransformFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8435,7 +9089,7 @@ var utilRfc822TokenToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRfc822TokenServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LinkifyToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -8599,6 +9253,25 @@ var utilRfc822TokenizerTerminateTokenCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.TerminateToken(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilRfc822TokenizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRfc822TokenizerServiceClient(grpcConn)
+		req := &pb.LinkifyToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8986,7 +9659,7 @@ var utilSparseBooleanArrayToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSparseBooleanArrayServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -9228,7 +9901,7 @@ var utilAtomicFileToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAtomicFileServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -9413,7 +10086,7 @@ var utilTypedValueToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTypedValueServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -9687,6 +10360,49 @@ var utilTypedValueDeriveDimensionCmd = &cobra.Command{
 	},
 }
 
+var utilMutableShortCmd = &cobra.Command{
+	Use:   "mutable-short",
+	Short: "MutableShortService operations",
+}
+
+var utilMutableShortNewMutableShortCmd = &cobra.Command{
+	Use:   "new-mutable-short",
+	Short: "NewMutableShort RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableShortServiceClient(grpcConn)
+		req := &pb.NewMutableShortRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableShort(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableShortToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableShortServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilCloseGuardCmd = &cobra.Command{
 	Use:   "close-guard",
 	Short: "CloseGuardService operations",
@@ -9761,6 +10477,25 @@ var utilCloseGuardWarnIfOpenCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.WarnIfOpen(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilCloseGuardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCloseGuardServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9843,7 +10578,7 @@ var utilRangeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRangeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -9858,6 +10593,22 @@ var utilRangeToStringCmd = &cobra.Command{
 var utilJsonTokenCmd = &cobra.Command{
 	Use:   "json-token",
 	Short: "JsonTokenService operations",
+}
+
+var utilJsonTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJsonTokenServiceClient(grpcConn)
+		req := &pb.JsonTokenToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilJsonTokenValuesCmd = &cobra.Command{
@@ -9898,6 +10649,22 @@ var utilJsonTokenValueOfCmd = &cobra.Command{
 var utilBase64Cmd = &cobra.Command{
 	Use:   "base64",
 	Short: "Base64Service operations",
+}
+
+var utilBase64ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBase64ServiceClient(grpcConn)
+		req := &pb.Base64ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilBase64Decode2Cmd = &cobra.Command{
@@ -10072,6 +10839,49 @@ var utilBase64EncodeToString4_1Cmd = &cobra.Command{
 	},
 }
 
+var utilMutableFloatCmd = &cobra.Command{
+	Use:   "mutable-float",
+	Short: "MutableFloatService operations",
+}
+
+var utilMutableFloatNewMutableFloatCmd = &cobra.Command{
+	Use:   "new-mutable-float",
+	Short: "NewMutableFloat RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableFloatServiceClient(grpcConn)
+		req := &pb.NewMutableFloatRequest{}
+		if v, err := cmd.Flags().GetFloat32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableFloat(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableFloatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableFloatServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilFloatPropertyCmd = &cobra.Command{
 	Use:   "float-property",
 	Short: "FloatPropertyService operations",
@@ -10099,9 +10909,41 @@ var utilFloatPropertySetCmd = &cobra.Command{
 	},
 }
 
+var utilFloatPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloatPropertyServiceClient(grpcConn)
+		req := &pb.FloatPropertyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilTimeUtilsCmd = &cobra.Command{
 	Use:   "time-utils",
 	Short: "TimeUtilsService operations",
+}
+
+var utilTimeUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeUtilsServiceClient(grpcConn)
+		req := &pb.TimeUtilsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilTimeUtilsGetTimeZoneCmd = &cobra.Command{
@@ -11274,6 +12116,68 @@ var utilLogPrinterPrintlnCmd = &cobra.Command{
 	},
 }
 
+var utilLogPrinterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLogPrinterServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableBooleanCmd = &cobra.Command{
+	Use:   "mutable-boolean",
+	Short: "MutableBooleanService operations",
+}
+
+var utilMutableBooleanNewMutableBooleanCmd = &cobra.Command{
+	Use:   "new-mutable-boolean",
+	Short: "NewMutableBoolean RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableBooleanServiceClient(grpcConn)
+		req := &pb.NewMutableBooleanRequest{}
+		if v, err := cmd.Flags().GetBool("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableBoolean(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableBooleanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableBooleanServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilPrintWriterPrinterCmd = &cobra.Command{
 	Use:   "print-writer-printer",
 	Short: "PrintWriterPrinterService operations",
@@ -11313,6 +12217,25 @@ var utilPrintWriterPrinterPrintlnCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Println(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilPrintWriterPrinterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintWriterPrinterServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11425,6 +12348,68 @@ var utilTimingLoggerReset2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Reset2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilTimingLoggerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimingLoggerServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableIntCmd = &cobra.Command{
+	Use:   "mutable-int",
+	Short: "MutableIntService operations",
+}
+
+var utilMutableIntNewMutableIntCmd = &cobra.Command{
+	Use:   "new-mutable-int",
+	Short: "NewMutableInt RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableIntServiceClient(grpcConn)
+		req := &pb.NewMutableIntRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableInt(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableIntToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableIntServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11789,7 +12774,7 @@ var utilJsonReaderToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewJsonReaderServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -11825,9 +12810,84 @@ var utilPrinterPrintlnCmd = &cobra.Command{
 	},
 }
 
+var utilPrinterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrinterServiceClient(grpcConn)
+		req := &pb.PrinterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableDoubleCmd = &cobra.Command{
+	Use:   "mutable-double",
+	Short: "MutableDoubleService operations",
+}
+
+var utilMutableDoubleNewMutableDoubleCmd = &cobra.Command{
+	Use:   "new-mutable-double",
+	Short: "NewMutableDouble RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableDoubleServiceClient(grpcConn)
+		req := &pb.NewMutableDoubleRequest{}
+		if v, err := cmd.Flags().GetFloat64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableDouble(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableDoubleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableDoubleServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilEventLogCmd = &cobra.Command{
 	Use:   "event-log",
 	Short: "EventLogService operations",
+}
+
+var utilEventLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogServiceClient(grpcConn)
+		req := &pb.EventLogToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilEventLogGetTagCodeCmd = &cobra.Command{
@@ -12075,6 +13135,65 @@ var utilEventLogEventHashCodeCmd = &cobra.Command{
 		client := pb.NewEventLogEventServiceClient(grpcConn)
 		req := &pb.EventLogEventHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilEventLogEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogEventServiceClient(grpcConn)
+		req := &pb.EventLogEventToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableLongCmd = &cobra.Command{
+	Use:   "mutable-long",
+	Short: "MutableLongService operations",
+}
+
+var utilMutableLongNewMutableLongCmd = &cobra.Command{
+	Use:   "new-mutable-long",
+	Short: "NewMutableLong RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableLongServiceClient(grpcConn)
+		req := &pb.NewMutableLongRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableLong(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableLongToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableLongServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12374,7 +13493,7 @@ var utilSparseLongArrayToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSparseLongArrayServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -12485,6 +13604,107 @@ var utilEventLogTagsGet1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Get1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilEventLogTagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogTagsServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilEventLogTagsDescriptionCmd = &cobra.Command{
+	Use:   "event-log-tags-description",
+	Short: "EventLogTagsDescriptionService operations",
+}
+
+var utilEventLogTagsDescriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventLogTagsDescriptionServiceClient(grpcConn)
+		req := &pb.EventLogTagsDescriptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilAndroidRuntimeExceptionCmd = &cobra.Command{
+	Use:   "android-runtime-exception",
+	Short: "AndroidRuntimeExceptionService operations",
+}
+
+var utilAndroidRuntimeExceptionNewAndroidRuntimeExceptionCmd = &cobra.Command{
+	Use:   "new-android-runtime-exception",
+	Short: "NewAndroidRuntimeException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAndroidRuntimeExceptionServiceClient(grpcConn)
+		req := &pb.NewAndroidRuntimeExceptionRequest{}
+		resp, err := client.NewAndroidRuntimeException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilAndroidRuntimeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAndroidRuntimeExceptionServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilFloatMathCmd = &cobra.Command{
+	Use:   "float-math",
+	Short: "FloatMathService operations",
+}
+
+var utilFloatMathToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloatMathServiceClient(grpcConn)
+		req := &pb.FloatMathToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12963,9 +14183,41 @@ var utilAttributeSetGetStyleAttributeCmd = &cobra.Command{
 	},
 }
 
+var utilAttributeSetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttributeSetServiceClient(grpcConn)
+		req := &pb.AttributeSetToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilStateSetCmd = &cobra.Command{
 	Use:   "state-set",
 	Short: "StateSetService operations",
+}
+
+var utilStateSetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStateSetServiceClient(grpcConn)
+		req := &pb.StateSetToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilStateSetDumpCmd = &cobra.Command{
@@ -13099,6 +14351,22 @@ var utilDumpableDumpCmd = &cobra.Command{
 	},
 }
 
+var utilDumpableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDumpableServiceClient(grpcConn)
+		req := &pb.DumpableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilDumpableContainerCmd = &cobra.Command{
 	Use:   "dumpable-container",
 	Short: "DumpableContainerService operations",
@@ -13135,6 +14403,22 @@ var utilDumpableContainerRemoveDumpableCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.RemoveDumpable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilDumpableContainerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDumpableContainerServiceClient(grpcConn)
+		req := &pb.DumpableContainerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13274,7 +14558,7 @@ var utilSizeFToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSizeFServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -13594,7 +14878,7 @@ var utilSparseArrayToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSparseArrayServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -13628,6 +14912,22 @@ var utilSparseArrayClone0_1Cmd = &cobra.Command{
 var utilPatternsCmd = &cobra.Command{
 	Use:   "patterns",
 	Short: "PatternsService operations",
+}
+
+var utilPatternsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPatternsServiceClient(grpcConn)
+		req := &pb.PatternsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilPatternsConcatGroupsCmd = &cobra.Command{
@@ -13920,7 +15220,7 @@ var utilArraySetToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewArraySetServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -13935,6 +15235,22 @@ var utilArraySetToStringCmd = &cobra.Command{
 var utilStatsLogCmd = &cobra.Command{
 	Use:   "stats-log",
 	Short: "StatsLogService operations",
+}
+
+var utilStatsLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatsLogServiceClient(grpcConn)
+		req := &pb.StatsLogToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilStatsLogLogBinaryPushStateChangedCmd = &cobra.Command{
@@ -14342,7 +15658,7 @@ var utilSparseIntArrayToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSparseIntArrayServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -14434,6 +15750,25 @@ var utilPrintStreamPrinterPrintlnCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Println(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilPrintStreamPrinterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintStreamPrinterServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14736,9 +16071,44 @@ var utilMonthDisplayHelperPreviousMonthCmd = &cobra.Command{
 	},
 }
 
+var utilMonthDisplayHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMonthDisplayHelperServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilXmlCmd = &cobra.Command{
 	Use:   "xml",
 	Short: "XmlService operations",
+}
+
+var utilXmlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXmlServiceClient(grpcConn)
+		req := &pb.XmlToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilXmlAsAttributeSetCmd = &cobra.Command{
@@ -14814,6 +16184,22 @@ var utilXmlNewSerializerCmd = &cobra.Command{
 var utilXmlEncodingCmd = &cobra.Command{
 	Use:   "xml-encoding",
 	Short: "XmlEncodingService operations",
+}
+
+var utilXmlEncodingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXmlEncodingServiceClient(grpcConn)
+		req := &pb.XmlEncodingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilXmlEncodingValuesCmd = &cobra.Command{
@@ -15157,7 +16543,7 @@ var utilRationalToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRationalServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -15233,6 +16619,22 @@ var utilIntPropertySetCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Set(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilIntPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntPropertyServiceClient(grpcConn)
+		req := &pb.IntPropertyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15592,6 +16994,25 @@ var utilJsonWriterValue1_4Cmd = &cobra.Command{
 	},
 }
 
+var utilJsonWriterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJsonWriterServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilBase64OutputStreamCmd = &cobra.Command{
 	Use:   "base64output-stream",
 	Short: "Base64OutputStreamService operations",
@@ -15681,6 +17102,111 @@ var utilBase64OutputStreamWrite1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Write1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilBase64OutputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBase64OutputStreamServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableByteCmd = &cobra.Command{
+	Use:   "mutable-byte",
+	Short: "MutableByteService operations",
+}
+
+var utilMutableByteNewMutableByteCmd = &cobra.Command{
+	Use:   "new-mutable-byte",
+	Short: "NewMutableByte RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableByteServiceClient(grpcConn)
+		req := &pb.NewMutableByteRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableByte(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableByteToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableByteServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableCharCmd = &cobra.Command{
+	Use:   "mutable-char",
+	Short: "MutableCharService operations",
+}
+
+var utilMutableCharNewMutableCharCmd = &cobra.Command{
+	Use:   "new-mutable-char",
+	Short: "NewMutableChar RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableCharServiceClient(grpcConn)
+		req := &pb.NewMutableCharRequest{}
+		if v, err := cmd.Flags().GetUint32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMutableChar(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMutableCharToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableCharServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15801,7 +17327,7 @@ var utilSizeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSizeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -16090,7 +17616,7 @@ var utilArrayMapToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewArrayMapServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -16114,6 +17640,89 @@ var utilArrayMapValuesCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Values(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilBase64DataExceptionCmd = &cobra.Command{
+	Use:   "base64data-exception",
+	Short: "Base64DataExceptionService operations",
+}
+
+var utilBase64DataExceptionNewBase64DataExceptionCmd = &cobra.Command{
+	Use:   "new-base64data-exception",
+	Short: "NewBase64DataException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBase64DataExceptionServiceClient(grpcConn)
+		req := &pb.NewBase64DataExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewBase64DataException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilBase64DataExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBase64DataExceptionServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilAndroidExceptionCmd = &cobra.Command{
+	Use:   "android-exception",
+	Short: "AndroidExceptionService operations",
+}
+
+var utilAndroidExceptionNewAndroidExceptionCmd = &cobra.Command{
+	Use:   "new-android-exception",
+	Short: "NewAndroidException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAndroidExceptionServiceClient(grpcConn)
+		req := &pb.NewAndroidExceptionRequest{}
+		resp, err := client.NewAndroidException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilAndroidExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAndroidExceptionServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16316,7 +17925,7 @@ var utilLongSparseArrayToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLongSparseArrayServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -16393,6 +18002,22 @@ var utilPropertyIsReadOnlyCmd = &cobra.Command{
 		client := pb.NewPropertyServiceClient(grpcConn)
 		req := &pb.IsReadOnlyRequest{}
 		resp, err := client.IsReadOnly(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyServiceClient(grpcConn)
+		req := &pb.PropertyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16594,6 +18219,25 @@ var utilBase64InputStreamSkipCmd = &cobra.Command{
 	},
 }
 
+var utilBase64InputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBase64InputStreamServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilStringBuilderPrinterCmd = &cobra.Command{
 	Use:   "string-builder-printer",
 	Short: "StringBuilderPrinterService operations",
@@ -16640,9 +18284,65 @@ var utilStringBuilderPrinterPrintlnCmd = &cobra.Command{
 	},
 }
 
+var utilStringBuilderPrinterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStringBuilderPrinterServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilTimeFormatExceptionCmd = &cobra.Command{
+	Use:   "time-format-exception",
+	Short: "TimeFormatExceptionService operations",
+}
+
+var utilTimeFormatExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeFormatExceptionServiceClient(grpcConn)
+		req := &pb.TimeFormatExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilLogCmd = &cobra.Command{
 	Use:   "log",
 	Short: "LogService operations",
+}
+
+var utilLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLogServiceClient(grpcConn)
+		req := &pb.LogToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilLogD2Cmd = &cobra.Command{
@@ -17124,9 +18824,44 @@ var utilLruCacheTrimToSizeCmd = &cobra.Command{
 	},
 }
 
+var utilLruCacheToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLruCacheServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var utilDebugUtilsCmd = &cobra.Command{
 	Use:   "debug-utils",
 	Short: "DebugUtilsService operations",
+}
+
+var utilDebugUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugUtilsServiceClient(grpcConn)
+		req := &pb.DebugUtilsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var utilDebugUtilsIsObjectSelectedCmd = &cobra.Command{
@@ -17141,6 +18876,91 @@ var utilDebugUtilsIsObjectSelectedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsObjectSelected(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilLayoutDirectionCmd = &cobra.Command{
+	Use:   "layout-direction",
+	Short: "LayoutDirectionService operations",
+}
+
+var utilLayoutDirectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutDirectionServiceClient(grpcConn)
+		req := &pb.LayoutDirectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilConfigCmd = &cobra.Command{
+	Use:   "config",
+	Short: "ConfigService operations",
+}
+
+var utilConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigServiceClient(grpcConn)
+		req := &pb.ConfigToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilNoSuchPropertyExceptionCmd = &cobra.Command{
+	Use:   "no-such-property-exception",
+	Short: "NoSuchPropertyExceptionService operations",
+}
+
+var utilNoSuchPropertyExceptionNewNoSuchPropertyExceptionCmd = &cobra.Command{
+	Use:   "new-no-such-property-exception",
+	Short: "NewNoSuchPropertyException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoSuchPropertyExceptionServiceClient(grpcConn)
+		req := &pb.NewNoSuchPropertyExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewNoSuchPropertyException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilNoSuchPropertyExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoSuchPropertyExceptionServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17223,7 +19043,50 @@ var utilPairToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPairServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SparseBooleanArrayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMalformedJsonExceptionCmd = &cobra.Command{
+	Use:   "malformed-json-exception",
+	Short: "MalformedJsonExceptionService operations",
+}
+
+var utilMalformedJsonExceptionNewMalformedJsonExceptionCmd = &cobra.Command{
+	Use:   "new-malformed-json-exception",
+	Short: "NewMalformedJsonException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMalformedJsonExceptionServiceClient(grpcConn)
+		req := &pb.NewMalformedJsonExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewMalformedJsonException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var utilMalformedJsonExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMalformedJsonExceptionServiceClient(grpcConn)
+		req := &pb.SparseBooleanArrayToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -17236,6 +19099,7 @@ var utilPairToStringCmd = &cobra.Command{
 }
 
 func init() {
+	utilDocumentIdUtilCmd.AddCommand(utilDocumentIdUtilToStringCmd)
 	utilDocumentIdUtilCreateQualifiedId3Cmd.Flags().String("arg0", "", "arg0 (string)")
 	utilDocumentIdUtilCreateQualifiedId3Cmd.Flags().String("arg1", "", "arg1 (string)")
 	utilDocumentIdUtilCreateQualifiedId3Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17251,10 +19115,14 @@ func init() {
 	utilCurrencyAmountCmd.AddCommand(utilCurrencyAmountNewCurrencyAmountCmd)
 	utilCurrencyAmountGetCurrencyCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilCurrencyAmountCmd.AddCommand(utilCurrencyAmountGetCurrencyCmd)
+	utilCurrencyAmountToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilCurrencyAmountCmd.AddCommand(utilCurrencyAmountToStringCmd)
 	utilCmd.AddCommand(utilCurrencyAmountCmd)
 	utilIndianCalendarCmd.AddCommand(utilIndianCalendarNewIndianCalendarCmd)
 	utilIndianCalendarGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilIndianCalendarCmd.AddCommand(utilIndianCalendarGetTypeCmd)
+	utilIndianCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilIndianCalendarCmd.AddCommand(utilIndianCalendarToStringCmd)
 	utilCmd.AddCommand(utilIndianCalendarCmd)
 	utilOutputCmd.AddCommand(utilOutputNewOutputCmd)
 	utilOutputToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17263,6 +19131,8 @@ func init() {
 	utilIllformedLocaleExceptionCmd.AddCommand(utilIllformedLocaleExceptionNewIllformedLocaleExceptionCmd)
 	utilIllformedLocaleExceptionGetErrorIndexCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilIllformedLocaleExceptionCmd.AddCommand(utilIllformedLocaleExceptionGetErrorIndexCmd)
+	utilIllformedLocaleExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilIllformedLocaleExceptionCmd.AddCommand(utilIllformedLocaleExceptionToStringCmd)
 	utilCmd.AddCommand(utilIllformedLocaleExceptionCmd)
 	utilVersionInfoCompareTo1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilVersionInfoCmd.AddCommand(utilVersionInfoCompareTo1Cmd)
@@ -17457,12 +19327,14 @@ func init() {
 	utilMeasureUnitCmd.AddCommand(utilMeasureUnitGetAvailableCmd)
 	utilMeasureUnitCmd.AddCommand(utilMeasureUnitGetAvailableTypesCmd)
 	utilCmd.AddCommand(utilMeasureUnitCmd)
+	utilMeasureUnitComplexityCmd.AddCommand(utilMeasureUnitComplexityToStringCmd)
 	utilMeasureUnitComplexityCmd.AddCommand(utilMeasureUnitComplexityValuesCmd)
 	utilMeasureUnitComplexityValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilMeasureUnitComplexityCmd.AddCommand(utilMeasureUnitComplexityValueOfCmd)
 	utilCmd.AddCommand(utilMeasureUnitComplexityCmd)
 	utilMeasureUnitMeasurePrefixCmd.AddCommand(utilMeasureUnitMeasurePrefixGetBaseCmd)
 	utilMeasureUnitMeasurePrefixCmd.AddCommand(utilMeasureUnitMeasurePrefixGetPowerCmd)
+	utilMeasureUnitMeasurePrefixCmd.AddCommand(utilMeasureUnitMeasurePrefixToStringCmd)
 	utilMeasureUnitMeasurePrefixCmd.AddCommand(utilMeasureUnitMeasurePrefixValuesCmd)
 	utilMeasureUnitMeasurePrefixValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilMeasureUnitMeasurePrefixCmd.AddCommand(utilMeasureUnitMeasurePrefixValueOfCmd)
@@ -17475,10 +19347,14 @@ func init() {
 	utilCopticCalendarSetTemporalMonthCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilCopticCalendarSetTemporalMonthCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilCopticCalendarCmd.AddCommand(utilCopticCalendarSetTemporalMonthCodeCmd)
+	utilCopticCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilCopticCalendarCmd.AddCommand(utilCopticCalendarToStringCmd)
 	utilCmd.AddCommand(utilCopticCalendarCmd)
 	utilBuddhistCalendarCmd.AddCommand(utilBuddhistCalendarNewBuddhistCalendarCmd)
 	utilBuddhistCalendarGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilBuddhistCalendarCmd.AddCommand(utilBuddhistCalendarGetTypeCmd)
+	utilBuddhistCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilBuddhistCalendarCmd.AddCommand(utilBuddhistCalendarToStringCmd)
 	utilCmd.AddCommand(utilBuddhistCalendarCmd)
 	utilChineseCalendarCmd.AddCommand(utilChineseCalendarNewChineseCalendarCmd)
 	utilChineseCalendarAddCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17498,7 +19374,10 @@ func init() {
 	utilChineseCalendarSetTemporalMonthCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilChineseCalendarSetTemporalMonthCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilChineseCalendarCmd.AddCommand(utilChineseCalendarSetTemporalMonthCodeCmd)
+	utilChineseCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilChineseCalendarCmd.AddCommand(utilChineseCalendarToStringCmd)
 	utilCmd.AddCommand(utilChineseCalendarCmd)
+	utilUniversalTimeScaleCmd.AddCommand(utilUniversalTimeScaleToStringCmd)
 	utilUniversalTimeScaleBigDecimalFrom2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilUniversalTimeScaleBigDecimalFrom2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	utilUniversalTimeScaleCmd.AddCommand(utilUniversalTimeScaleBigDecimalFrom2Cmd)
@@ -17530,12 +19409,15 @@ func init() {
 	utilJapaneseCalendarCmd.AddCommand(utilJapaneseCalendarGetActualMaximumCmd)
 	utilJapaneseCalendarGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilJapaneseCalendarCmd.AddCommand(utilJapaneseCalendarGetTypeCmd)
+	utilJapaneseCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilJapaneseCalendarCmd.AddCommand(utilJapaneseCalendarToStringCmd)
 	utilCmd.AddCommand(utilJapaneseCalendarCmd)
 	utilLocaleDataGetDelimiterCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilLocaleDataCmd.AddCommand(utilLocaleDataGetDelimiterCmd)
 	utilLocaleDataCmd.AddCommand(utilLocaleDataGetNoSubstituteCmd)
 	utilLocaleDataSetNoSubstituteCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	utilLocaleDataCmd.AddCommand(utilLocaleDataSetNoSubstituteCmd)
+	utilLocaleDataCmd.AddCommand(utilLocaleDataToStringCmd)
 	utilLocaleDataCmd.AddCommand(utilLocaleDataGetCLDRVersionCmd)
 	utilLocaleDataCmd.AddCommand(utilLocaleDataGetInstance0Cmd)
 	utilLocaleDataGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17545,8 +19427,11 @@ func init() {
 	utilLocaleDataGetPaperSizeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilLocaleDataCmd.AddCommand(utilLocaleDataGetPaperSizeCmd)
 	utilCmd.AddCommand(utilLocaleDataCmd)
+	utilLocaleDataMeasurementSystemCmd.AddCommand(utilLocaleDataMeasurementSystemToStringCmd)
+	utilCmd.AddCommand(utilLocaleDataMeasurementSystemCmd)
 	utilLocaleDataPaperSizeCmd.AddCommand(utilLocaleDataPaperSizeGetHeightCmd)
 	utilLocaleDataPaperSizeCmd.AddCommand(utilLocaleDataPaperSizeGetWidthCmd)
+	utilLocaleDataPaperSizeCmd.AddCommand(utilLocaleDataPaperSizeToStringCmd)
 	utilCmd.AddCommand(utilLocaleDataPaperSizeCmd)
 	utilHebrewCalendarCmd.AddCommand(utilHebrewCalendarNewHebrewCalendarCmd)
 	utilHebrewCalendarAddCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17566,6 +19451,8 @@ func init() {
 	utilHebrewCalendarSetTemporalMonthCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilHebrewCalendarSetTemporalMonthCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilHebrewCalendarCmd.AddCommand(utilHebrewCalendarSetTemporalMonthCodeCmd)
+	utilHebrewCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilHebrewCalendarCmd.AddCommand(utilHebrewCalendarToStringCmd)
 	utilCmd.AddCommand(utilHebrewCalendarCmd)
 	utilEthiopicCalendarCmd.AddCommand(utilEthiopicCalendarNewEthiopicCalendarCmd)
 	utilEthiopicCalendarGetTemporalMonthCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17580,6 +19467,8 @@ func init() {
 	utilEthiopicCalendarSetTemporalMonthCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilEthiopicCalendarSetTemporalMonthCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilEthiopicCalendarCmd.AddCommand(utilEthiopicCalendarSetTemporalMonthCodeCmd)
+	utilEthiopicCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilEthiopicCalendarCmd.AddCommand(utilEthiopicCalendarToStringCmd)
 	utilCmd.AddCommand(utilEthiopicCalendarCmd)
 	utilTimeZoneCmd.AddCommand(utilTimeZoneCloneCmd)
 	utilTimeZoneCmd.AddCommand(utilTimeZoneCloneAsThawed0Cmd)
@@ -17632,6 +19521,7 @@ func init() {
 	utilTimeZoneCmd.AddCommand(utilTimeZoneUseDaylightTimeCmd)
 	utilTimeZoneCmd.AddCommand(utilTimeZoneFreeze0_1Cmd)
 	utilTimeZoneCmd.AddCommand(utilTimeZoneCloneAsThawed0_1Cmd)
+	utilTimeZoneCmd.AddCommand(utilTimeZoneToStringCmd)
 	utilTimeZoneCountEquivalentIDsCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilTimeZoneCmd.AddCommand(utilTimeZoneCountEquivalentIDsCmd)
 	utilTimeZoneCmd.AddCommand(utilTimeZoneGetAvailableIDs0Cmd)
@@ -17670,11 +19560,17 @@ func init() {
 	utilTimeZoneGetWindowsIDCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilTimeZoneCmd.AddCommand(utilTimeZoneGetWindowsIDCmd)
 	utilCmd.AddCommand(utilTimeZoneCmd)
+	utilTimeZoneSystemTimeZoneTypeCmd.AddCommand(utilTimeZoneSystemTimeZoneTypeToStringCmd)
 	utilTimeZoneSystemTimeZoneTypeCmd.AddCommand(utilTimeZoneSystemTimeZoneTypeValuesCmd)
 	utilTimeZoneSystemTimeZoneTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilTimeZoneSystemTimeZoneTypeCmd.AddCommand(utilTimeZoneSystemTimeZoneTypeValueOfCmd)
 	utilCmd.AddCommand(utilTimeZoneSystemTimeZoneTypeCmd)
+	utilICUUncheckedIOExceptionCmd.AddCommand(utilICUUncheckedIOExceptionNewICUUncheckedIOExceptionCmd)
+	utilICUUncheckedIOExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilICUUncheckedIOExceptionCmd.AddCommand(utilICUUncheckedIOExceptionToStringCmd)
+	utilCmd.AddCommand(utilICUUncheckedIOExceptionCmd)
 	utilFreezableCmd.AddCommand(utilFreezableIsFrozenCmd)
+	utilFreezableCmd.AddCommand(utilFreezableToStringCmd)
 	utilCmd.AddCommand(utilFreezableCmd)
 	utilCurrencyCmd.AddCommand(utilCurrencyGetCurrencyCodeCmd)
 	utilCurrencyCmd.AddCommand(utilCurrencyGetDefaultFractionDigits0Cmd)
@@ -17738,6 +19634,7 @@ func init() {
 	utilCurrencyIsAvailableCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	utilCurrencyCmd.AddCommand(utilCurrencyIsAvailableCmd)
 	utilCmd.AddCommand(utilCurrencyCmd)
+	utilCurrencyCurrencyUsageCmd.AddCommand(utilCurrencyCurrencyUsageToStringCmd)
 	utilCurrencyCurrencyUsageCmd.AddCommand(utilCurrencyCurrencyUsageValuesCmd)
 	utilCurrencyCurrencyUsageValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilCurrencyCurrencyUsageCmd.AddCommand(utilCurrencyCurrencyUsageValueOfCmd)
@@ -17748,7 +19645,10 @@ func init() {
 	utilValueIteratorSetRangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilValueIteratorSetRangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	utilValueIteratorCmd.AddCommand(utilValueIteratorSetRangeCmd)
+	utilValueIteratorCmd.AddCommand(utilValueIteratorToStringCmd)
 	utilCmd.AddCommand(utilValueIteratorCmd)
+	utilValueIteratorElementCmd.AddCommand(utilValueIteratorElementToStringCmd)
+	utilCmd.AddCommand(utilValueIteratorElementCmd)
 	utilIslamicCalendarCmd.AddCommand(utilIslamicCalendarNewIslamicCalendarCmd)
 	utilIslamicCalendarGetCalculationTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilIslamicCalendarCmd.AddCommand(utilIslamicCalendarGetCalculationTypeCmd)
@@ -17759,7 +19659,10 @@ func init() {
 	utilIslamicCalendarSetCalculationTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilIslamicCalendarSetCalculationTypeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilIslamicCalendarCmd.AddCommand(utilIslamicCalendarSetCalculationTypeCmd)
+	utilIslamicCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilIslamicCalendarCmd.AddCommand(utilIslamicCalendarToStringCmd)
 	utilCmd.AddCommand(utilIslamicCalendarCmd)
+	utilIslamicCalendarCalculationTypeCmd.AddCommand(utilIslamicCalendarCalculationTypeToStringCmd)
 	utilIslamicCalendarCalculationTypeCmd.AddCommand(utilIslamicCalendarCalculationTypeValuesCmd)
 	utilIslamicCalendarCalculationTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilIslamicCalendarCalculationTypeCmd.AddCommand(utilIslamicCalendarCalculationTypeValueOfCmd)
@@ -17805,6 +19708,8 @@ func init() {
 	utilGregorianCalendarSetGregorianChangeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilGregorianCalendarSetGregorianChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilGregorianCalendarCmd.AddCommand(utilGregorianCalendarSetGregorianChangeCmd)
+	utilGregorianCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilGregorianCalendarCmd.AddCommand(utilGregorianCalendarToStringCmd)
 	utilCmd.AddCommand(utilGregorianCalendarCmd)
 	utilULocaleNewULocaleCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilULocaleCmd.AddCommand(utilULocaleNewULocaleCmd)
@@ -18098,6 +20003,7 @@ func init() {
 	utilULocaleToUnicodeLocaleTypeCmd.Flags().String("arg1", "", "arg1 (string)")
 	utilULocaleCmd.AddCommand(utilULocaleToUnicodeLocaleTypeCmd)
 	utilCmd.AddCommand(utilULocaleCmd)
+	utilULocaleAvailableTypeCmd.AddCommand(utilULocaleAvailableTypeToStringCmd)
 	utilULocaleAvailableTypeCmd.AddCommand(utilULocaleAvailableTypeValuesCmd)
 	utilULocaleAvailableTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilULocaleAvailableTypeCmd.AddCommand(utilULocaleAvailableTypeValueOfCmd)
@@ -18127,7 +20033,9 @@ func init() {
 	utilULocaleBuilderCmd.AddCommand(utilULocaleBuilderSetUnicodeLocaleKeywordCmd)
 	utilULocaleBuilderSetVariantCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilULocaleBuilderCmd.AddCommand(utilULocaleBuilderSetVariantCmd)
+	utilULocaleBuilderCmd.AddCommand(utilULocaleBuilderToStringCmd)
 	utilCmd.AddCommand(utilULocaleBuilderCmd)
+	utilULocaleCategoryCmd.AddCommand(utilULocaleCategoryToStringCmd)
 	utilULocaleCategoryCmd.AddCommand(utilULocaleCategoryValuesCmd)
 	utilULocaleCategoryValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilULocaleCategoryCmd.AddCommand(utilULocaleCategoryValueOfCmd)
@@ -18150,14 +20058,22 @@ func init() {
 	utilTaiwanCalendarCmd.AddCommand(utilTaiwanCalendarNewTaiwanCalendarCmd)
 	utilTaiwanCalendarGetTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilTaiwanCalendarCmd.AddCommand(utilTaiwanCalendarGetTypeCmd)
+	utilTaiwanCalendarToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilTaiwanCalendarCmd.AddCommand(utilTaiwanCalendarToStringCmd)
 	utilCmd.AddCommand(utilTaiwanCalendarCmd)
 	utilRangeValueIteratorNextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilRangeValueIteratorCmd.AddCommand(utilRangeValueIteratorNextCmd)
 	utilRangeValueIteratorCmd.AddCommand(utilRangeValueIteratorResetCmd)
+	utilRangeValueIteratorCmd.AddCommand(utilRangeValueIteratorToStringCmd)
 	utilCmd.AddCommand(utilRangeValueIteratorCmd)
+	utilRangeValueIteratorElementCmd.AddCommand(utilRangeValueIteratorElementToStringCmd)
+	utilCmd.AddCommand(utilRangeValueIteratorElementCmd)
+	utilTimeUnitCmd.AddCommand(utilTimeUnitToStringCmd)
 	utilTimeUnitCmd.AddCommand(utilTimeUnitValuesCmd)
 	utilCmd.AddCommand(utilTimeUnitCmd)
 	utilLinkifyCmd.AddCommand(utilLinkifyNewLinkifyCmd)
+	utilLinkifyToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilLinkifyCmd.AddCommand(utilLinkifyToStringCmd)
 	utilLinkifyAddLinks2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilLinkifyAddLinks2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilLinkifyAddLinks2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -18211,10 +20127,12 @@ func init() {
 	utilLinkifyMatchFilterAcceptMatchCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	utilLinkifyMatchFilterAcceptMatchCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	utilLinkifyMatchFilterCmd.AddCommand(utilLinkifyMatchFilterAcceptMatchCmd)
+	utilLinkifyMatchFilterCmd.AddCommand(utilLinkifyMatchFilterToStringCmd)
 	utilCmd.AddCommand(utilLinkifyMatchFilterCmd)
 	utilLinkifyTransformFilterTransformUrlCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilLinkifyTransformFilterTransformUrlCmd.Flags().String("arg1", "", "arg1 (string)")
 	utilLinkifyTransformFilterCmd.AddCommand(utilLinkifyTransformFilterTransformUrlCmd)
+	utilLinkifyTransformFilterCmd.AddCommand(utilLinkifyTransformFilterToStringCmd)
 	utilCmd.AddCommand(utilLinkifyTransformFilterCmd)
 	utilRfc822TokenNewRfc822TokenCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilRfc822TokenNewRfc822TokenCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -18264,6 +20182,8 @@ func init() {
 	utilRfc822TokenizerTerminateTokenCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilRfc822TokenizerTerminateTokenCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilRfc822TokenizerCmd.AddCommand(utilRfc822TokenizerTerminateTokenCmd)
+	utilRfc822TokenizerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilRfc822TokenizerCmd.AddCommand(utilRfc822TokenizerToStringCmd)
 	utilRfc822TokenizerTokenizeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilRfc822TokenizerTokenizeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilRfc822TokenizerCmd.AddCommand(utilRfc822TokenizerTokenizeCmd)
@@ -18411,6 +20331,11 @@ func init() {
 	utilTypedValueDeriveDimensionCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	utilTypedValueCmd.AddCommand(utilTypedValueDeriveDimensionCmd)
 	utilCmd.AddCommand(utilTypedValueCmd)
+	utilMutableShortNewMutableShortCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	utilMutableShortCmd.AddCommand(utilMutableShortNewMutableShortCmd)
+	utilMutableShortToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableShortCmd.AddCommand(utilMutableShortToStringCmd)
+	utilCmd.AddCommand(utilMutableShortCmd)
 	utilCloseGuardCmd.AddCommand(utilCloseGuardNewCloseGuardCmd)
 	utilCloseGuardCloseCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilCloseGuardCmd.AddCommand(utilCloseGuardCloseCmd)
@@ -18419,6 +20344,8 @@ func init() {
 	utilCloseGuardCmd.AddCommand(utilCloseGuardOpenCmd)
 	utilCloseGuardWarnIfOpenCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilCloseGuardCmd.AddCommand(utilCloseGuardWarnIfOpenCmd)
+	utilCloseGuardToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilCloseGuardCmd.AddCommand(utilCloseGuardToStringCmd)
 	utilCmd.AddCommand(utilCloseGuardCmd)
 	utilRangeNewRangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilRangeNewRangeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18431,10 +20358,12 @@ func init() {
 	utilRangeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilRangeCmd.AddCommand(utilRangeToStringCmd)
 	utilCmd.AddCommand(utilRangeCmd)
+	utilJsonTokenCmd.AddCommand(utilJsonTokenToStringCmd)
 	utilJsonTokenCmd.AddCommand(utilJsonTokenValuesCmd)
 	utilJsonTokenValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilJsonTokenCmd.AddCommand(utilJsonTokenValueOfCmd)
 	utilCmd.AddCommand(utilJsonTokenCmd)
+	utilBase64Cmd.AddCommand(utilBase64ToStringCmd)
 	utilBase64Decode2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilBase64Decode2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	utilBase64Cmd.AddCommand(utilBase64Decode2Cmd)
@@ -18463,10 +20392,17 @@ func init() {
 	utilBase64EncodeToString4_1Cmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	utilBase64Cmd.AddCommand(utilBase64EncodeToString4_1Cmd)
 	utilCmd.AddCommand(utilBase64Cmd)
+	utilMutableFloatNewMutableFloatCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
+	utilMutableFloatCmd.AddCommand(utilMutableFloatNewMutableFloatCmd)
+	utilMutableFloatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableFloatCmd.AddCommand(utilMutableFloatToStringCmd)
+	utilCmd.AddCommand(utilMutableFloatCmd)
 	utilFloatPropertySetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilFloatPropertySetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	utilFloatPropertyCmd.AddCommand(utilFloatPropertySetCmd)
+	utilFloatPropertyCmd.AddCommand(utilFloatPropertyToStringCmd)
 	utilCmd.AddCommand(utilFloatPropertyCmd)
+	utilTimeUtilsCmd.AddCommand(utilTimeUtilsToStringCmd)
 	utilTimeUtilsGetTimeZoneCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilTimeUtilsGetTimeZoneCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	utilTimeUtilsGetTimeZoneCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -18626,12 +20562,21 @@ func init() {
 	utilLogPrinterPrintlnCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilLogPrinterPrintlnCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilLogPrinterCmd.AddCommand(utilLogPrinterPrintlnCmd)
+	utilLogPrinterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilLogPrinterCmd.AddCommand(utilLogPrinterToStringCmd)
 	utilCmd.AddCommand(utilLogPrinterCmd)
+	utilMutableBooleanNewMutableBooleanCmd.Flags().Bool("arg0", false, "arg0 (bool)")
+	utilMutableBooleanCmd.AddCommand(utilMutableBooleanNewMutableBooleanCmd)
+	utilMutableBooleanToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableBooleanCmd.AddCommand(utilMutableBooleanToStringCmd)
+	utilCmd.AddCommand(utilMutableBooleanCmd)
 	utilPrintWriterPrinterNewPrintWriterPrinterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilPrintWriterPrinterCmd.AddCommand(utilPrintWriterPrinterNewPrintWriterPrinterCmd)
 	utilPrintWriterPrinterPrintlnCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilPrintWriterPrinterPrintlnCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilPrintWriterPrinterCmd.AddCommand(utilPrintWriterPrinterPrintlnCmd)
+	utilPrintWriterPrinterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilPrintWriterPrinterCmd.AddCommand(utilPrintWriterPrinterToStringCmd)
 	utilCmd.AddCommand(utilPrintWriterPrinterCmd)
 	utilTimingLoggerNewTimingLoggerCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilTimingLoggerNewTimingLoggerCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -18647,7 +20592,14 @@ func init() {
 	utilTimingLoggerReset2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	utilTimingLoggerReset2_1Cmd.Flags().String("arg1", "", "arg1 (string)")
 	utilTimingLoggerCmd.AddCommand(utilTimingLoggerReset2_1Cmd)
+	utilTimingLoggerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilTimingLoggerCmd.AddCommand(utilTimingLoggerToStringCmd)
 	utilCmd.AddCommand(utilTimingLoggerCmd)
+	utilMutableIntNewMutableIntCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	utilMutableIntCmd.AddCommand(utilMutableIntNewMutableIntCmd)
+	utilMutableIntToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableIntCmd.AddCommand(utilMutableIntToStringCmd)
+	utilCmd.AddCommand(utilMutableIntCmd)
 	utilJsonReaderNewJsonReaderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilJsonReaderCmd.AddCommand(utilJsonReaderNewJsonReaderCmd)
 	utilJsonReaderBeginArrayCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -18690,7 +20642,14 @@ func init() {
 	utilCmd.AddCommand(utilJsonReaderCmd)
 	utilPrinterPrintlnCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilPrinterCmd.AddCommand(utilPrinterPrintlnCmd)
+	utilPrinterCmd.AddCommand(utilPrinterToStringCmd)
 	utilCmd.AddCommand(utilPrinterCmd)
+	utilMutableDoubleNewMutableDoubleCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
+	utilMutableDoubleCmd.AddCommand(utilMutableDoubleNewMutableDoubleCmd)
+	utilMutableDoubleToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableDoubleCmd.AddCommand(utilMutableDoubleToStringCmd)
+	utilCmd.AddCommand(utilMutableDoubleCmd)
+	utilEventLogCmd.AddCommand(utilEventLogToStringCmd)
 	utilEventLogGetTagCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilEventLogCmd.AddCommand(utilEventLogGetTagCodeCmd)
 	utilEventLogGetTagNameCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -18718,7 +20677,13 @@ func init() {
 	utilEventLogEventCmd.AddCommand(utilEventLogEventGetThreadIdCmd)
 	utilEventLogEventCmd.AddCommand(utilEventLogEventGetTimeNanosCmd)
 	utilEventLogEventCmd.AddCommand(utilEventLogEventHashCodeCmd)
+	utilEventLogEventCmd.AddCommand(utilEventLogEventToStringCmd)
 	utilCmd.AddCommand(utilEventLogEventCmd)
+	utilMutableLongNewMutableLongCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	utilMutableLongCmd.AddCommand(utilMutableLongNewMutableLongCmd)
+	utilMutableLongToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableLongCmd.AddCommand(utilMutableLongToStringCmd)
+	utilCmd.AddCommand(utilMutableLongCmd)
 	utilSparseLongArrayCmd.AddCommand(utilSparseLongArrayNewSparseLongArrayCmd)
 	utilSparseLongArrayAppendCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilSparseLongArrayAppendCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -18771,7 +20736,17 @@ func init() {
 	utilEventLogTagsGet1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilEventLogTagsGet1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	utilEventLogTagsCmd.AddCommand(utilEventLogTagsGet1_1Cmd)
+	utilEventLogTagsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilEventLogTagsCmd.AddCommand(utilEventLogTagsToStringCmd)
 	utilCmd.AddCommand(utilEventLogTagsCmd)
+	utilEventLogTagsDescriptionCmd.AddCommand(utilEventLogTagsDescriptionToStringCmd)
+	utilCmd.AddCommand(utilEventLogTagsDescriptionCmd)
+	utilAndroidRuntimeExceptionCmd.AddCommand(utilAndroidRuntimeExceptionNewAndroidRuntimeExceptionCmd)
+	utilAndroidRuntimeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilAndroidRuntimeExceptionCmd.AddCommand(utilAndroidRuntimeExceptionToStringCmd)
+	utilCmd.AddCommand(utilAndroidRuntimeExceptionCmd)
+	utilFloatMathCmd.AddCommand(utilFloatMathToStringCmd)
+	utilCmd.AddCommand(utilFloatMathCmd)
 	utilAttributeSetGetAttributeBooleanValue2Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilAttributeSetGetAttributeBooleanValue2Cmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	utilAttributeSetCmd.AddCommand(utilAttributeSetGetAttributeBooleanValue2Cmd)
@@ -18832,7 +20807,9 @@ func init() {
 	utilAttributeSetCmd.AddCommand(utilAttributeSetGetIdAttributeResourceValueCmd)
 	utilAttributeSetCmd.AddCommand(utilAttributeSetGetPositionDescriptionCmd)
 	utilAttributeSetCmd.AddCommand(utilAttributeSetGetStyleAttributeCmd)
+	utilAttributeSetCmd.AddCommand(utilAttributeSetToStringCmd)
 	utilCmd.AddCommand(utilAttributeSetCmd)
+	utilStateSetCmd.AddCommand(utilStateSetToStringCmd)
 	utilStateSetDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilStateSetCmd.AddCommand(utilStateSetDumpCmd)
 	utilStateSetIsWildCardCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -18850,11 +20827,13 @@ func init() {
 	utilDumpableDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilDumpableDumpCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	utilDumpableCmd.AddCommand(utilDumpableDumpCmd)
+	utilDumpableCmd.AddCommand(utilDumpableToStringCmd)
 	utilCmd.AddCommand(utilDumpableCmd)
 	utilDumpableContainerAddDumpableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilDumpableContainerCmd.AddCommand(utilDumpableContainerAddDumpableCmd)
 	utilDumpableContainerRemoveDumpableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilDumpableContainerCmd.AddCommand(utilDumpableContainerRemoveDumpableCmd)
+	utilDumpableContainerCmd.AddCommand(utilDumpableContainerToStringCmd)
 	utilCmd.AddCommand(utilDumpableContainerCmd)
 	utilSizeFNewSizeFCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	utilSizeFNewSizeFCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -18916,6 +20895,7 @@ func init() {
 	utilSparseArrayClone0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilSparseArrayCmd.AddCommand(utilSparseArrayClone0_1Cmd)
 	utilCmd.AddCommand(utilSparseArrayCmd)
+	utilPatternsCmd.AddCommand(utilPatternsToStringCmd)
 	utilPatternsConcatGroupsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilPatternsCmd.AddCommand(utilPatternsConcatGroupsCmd)
 	utilPatternsDigitsAndPlusOnlyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -18952,6 +20932,7 @@ func init() {
 	utilArraySetToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilArraySetCmd.AddCommand(utilArraySetToStringCmd)
 	utilCmd.AddCommand(utilArraySetCmd)
+	utilStatsLogCmd.AddCommand(utilStatsLogToStringCmd)
 	utilStatsLogLogBinaryPushStateChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilStatsLogLogBinaryPushStateChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	utilStatsLogLogBinaryPushStateChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -19019,6 +21000,8 @@ func init() {
 	utilPrintStreamPrinterPrintlnCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilPrintStreamPrinterPrintlnCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilPrintStreamPrinterCmd.AddCommand(utilPrintStreamPrinterPrintlnCmd)
+	utilPrintStreamPrinterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilPrintStreamPrinterCmd.AddCommand(utilPrintStreamPrinterToStringCmd)
 	utilCmd.AddCommand(utilPrintStreamPrinterCmd)
 	utilMonthDisplayHelperNewMonthDisplayHelperCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilMonthDisplayHelperNewMonthDisplayHelperCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -19056,7 +21039,10 @@ func init() {
 	utilMonthDisplayHelperCmd.AddCommand(utilMonthDisplayHelperNextMonthCmd)
 	utilMonthDisplayHelperPreviousMonthCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilMonthDisplayHelperCmd.AddCommand(utilMonthDisplayHelperPreviousMonthCmd)
+	utilMonthDisplayHelperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMonthDisplayHelperCmd.AddCommand(utilMonthDisplayHelperToStringCmd)
 	utilCmd.AddCommand(utilMonthDisplayHelperCmd)
+	utilXmlCmd.AddCommand(utilXmlToStringCmd)
 	utilXmlAsAttributeSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilXmlCmd.AddCommand(utilXmlAsAttributeSetCmd)
 	utilXmlFindEncodingByNameCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -19064,6 +21050,7 @@ func init() {
 	utilXmlCmd.AddCommand(utilXmlNewPullParserCmd)
 	utilXmlCmd.AddCommand(utilXmlNewSerializerCmd)
 	utilCmd.AddCommand(utilXmlCmd)
+	utilXmlEncodingCmd.AddCommand(utilXmlEncodingToStringCmd)
 	utilXmlEncodingCmd.AddCommand(utilXmlEncodingValuesCmd)
 	utilXmlEncodingValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilXmlEncodingCmd.AddCommand(utilXmlEncodingValueOfCmd)
@@ -19113,6 +21100,7 @@ func init() {
 	utilIntPropertySetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilIntPropertySetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	utilIntPropertyCmd.AddCommand(utilIntPropertySetCmd)
+	utilIntPropertyCmd.AddCommand(utilIntPropertyToStringCmd)
 	utilCmd.AddCommand(utilIntPropertyCmd)
 	utilJsonWriterNewJsonWriterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilJsonWriterCmd.AddCommand(utilJsonWriterNewJsonWriterCmd)
@@ -19156,6 +21144,8 @@ func init() {
 	utilJsonWriterValue1_4Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilJsonWriterValue1_4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilJsonWriterCmd.AddCommand(utilJsonWriterValue1_4Cmd)
+	utilJsonWriterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilJsonWriterCmd.AddCommand(utilJsonWriterToStringCmd)
 	utilCmd.AddCommand(utilJsonWriterCmd)
 	utilBase64OutputStreamNewBase64OutputStreamCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilBase64OutputStreamNewBase64OutputStreamCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -19170,7 +21160,19 @@ func init() {
 	utilBase64OutputStreamWrite1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilBase64OutputStreamWrite1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilBase64OutputStreamCmd.AddCommand(utilBase64OutputStreamWrite1_1Cmd)
+	utilBase64OutputStreamToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilBase64OutputStreamCmd.AddCommand(utilBase64OutputStreamToStringCmd)
 	utilCmd.AddCommand(utilBase64OutputStreamCmd)
+	utilMutableByteNewMutableByteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	utilMutableByteCmd.AddCommand(utilMutableByteNewMutableByteCmd)
+	utilMutableByteToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableByteCmd.AddCommand(utilMutableByteToStringCmd)
+	utilCmd.AddCommand(utilMutableByteCmd)
+	utilMutableCharNewMutableCharCmd.Flags().Uint32("arg0", 0, "arg0 (uint32)")
+	utilMutableCharCmd.AddCommand(utilMutableCharNewMutableCharCmd)
+	utilMutableCharToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMutableCharCmd.AddCommand(utilMutableCharToStringCmd)
+	utilCmd.AddCommand(utilMutableCharCmd)
 	utilSizeNewSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilSizeNewSizeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	utilSizeCmd.AddCommand(utilSizeNewSizeCmd)
@@ -19223,6 +21225,15 @@ func init() {
 	utilArrayMapValuesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilArrayMapCmd.AddCommand(utilArrayMapValuesCmd)
 	utilCmd.AddCommand(utilArrayMapCmd)
+	utilBase64DataExceptionNewBase64DataExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	utilBase64DataExceptionCmd.AddCommand(utilBase64DataExceptionNewBase64DataExceptionCmd)
+	utilBase64DataExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilBase64DataExceptionCmd.AddCommand(utilBase64DataExceptionToStringCmd)
+	utilCmd.AddCommand(utilBase64DataExceptionCmd)
+	utilAndroidExceptionCmd.AddCommand(utilAndroidExceptionNewAndroidExceptionCmd)
+	utilAndroidExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilAndroidExceptionCmd.AddCommand(utilAndroidExceptionToStringCmd)
+	utilCmd.AddCommand(utilAndroidExceptionCmd)
 	utilLongSparseArrayCmd.AddCommand(utilLongSparseArrayNewLongSparseArrayCmd)
 	utilLongSparseArrayClearCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilLongSparseArrayCmd.AddCommand(utilLongSparseArrayClearCmd)
@@ -19253,6 +21264,7 @@ func init() {
 	utilPropertyCmd.AddCommand(utilPropertyGetNameCmd)
 	utilPropertyCmd.AddCommand(utilPropertyGetTypeCmd)
 	utilPropertyCmd.AddCommand(utilPropertyIsReadOnlyCmd)
+	utilPropertyCmd.AddCommand(utilPropertyToStringCmd)
 	utilCmd.AddCommand(utilPropertyCmd)
 	utilBase64InputStreamNewBase64InputStreamCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilBase64InputStreamNewBase64InputStreamCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -19278,13 +21290,20 @@ func init() {
 	utilBase64InputStreamSkipCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilBase64InputStreamSkipCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilBase64InputStreamCmd.AddCommand(utilBase64InputStreamSkipCmd)
+	utilBase64InputStreamToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilBase64InputStreamCmd.AddCommand(utilBase64InputStreamToStringCmd)
 	utilCmd.AddCommand(utilBase64InputStreamCmd)
 	utilStringBuilderPrinterNewStringBuilderPrinterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilStringBuilderPrinterCmd.AddCommand(utilStringBuilderPrinterNewStringBuilderPrinterCmd)
 	utilStringBuilderPrinterPrintlnCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilStringBuilderPrinterPrintlnCmd.Flags().String("arg0", "", "arg0 (string)")
 	utilStringBuilderPrinterCmd.AddCommand(utilStringBuilderPrinterPrintlnCmd)
+	utilStringBuilderPrinterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilStringBuilderPrinterCmd.AddCommand(utilStringBuilderPrinterToStringCmd)
 	utilCmd.AddCommand(utilStringBuilderPrinterCmd)
+	utilTimeFormatExceptionCmd.AddCommand(utilTimeFormatExceptionToStringCmd)
+	utilCmd.AddCommand(utilTimeFormatExceptionCmd)
+	utilLogCmd.AddCommand(utilLogToStringCmd)
 	utilLogD2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	utilLogD2Cmd.Flags().String("arg1", "", "arg1 (string)")
 	utilLogCmd.AddCommand(utilLogD2Cmd)
@@ -19353,10 +21372,22 @@ func init() {
 	utilLruCacheTrimToSizeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilLruCacheTrimToSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	utilLruCacheCmd.AddCommand(utilLruCacheTrimToSizeCmd)
+	utilLruCacheToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilLruCacheCmd.AddCommand(utilLruCacheToStringCmd)
 	utilCmd.AddCommand(utilLruCacheCmd)
+	utilDebugUtilsCmd.AddCommand(utilDebugUtilsToStringCmd)
 	utilDebugUtilsIsObjectSelectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilDebugUtilsCmd.AddCommand(utilDebugUtilsIsObjectSelectedCmd)
 	utilCmd.AddCommand(utilDebugUtilsCmd)
+	utilLayoutDirectionCmd.AddCommand(utilLayoutDirectionToStringCmd)
+	utilCmd.AddCommand(utilLayoutDirectionCmd)
+	utilConfigCmd.AddCommand(utilConfigToStringCmd)
+	utilCmd.AddCommand(utilConfigCmd)
+	utilNoSuchPropertyExceptionNewNoSuchPropertyExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	utilNoSuchPropertyExceptionCmd.AddCommand(utilNoSuchPropertyExceptionNewNoSuchPropertyExceptionCmd)
+	utilNoSuchPropertyExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilNoSuchPropertyExceptionCmd.AddCommand(utilNoSuchPropertyExceptionToStringCmd)
+	utilCmd.AddCommand(utilNoSuchPropertyExceptionCmd)
 	utilPairNewPairCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	utilPairNewPairCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	utilPairCmd.AddCommand(utilPairNewPairCmd)
@@ -19368,5 +21399,10 @@ func init() {
 	utilPairToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	utilPairCmd.AddCommand(utilPairToStringCmd)
 	utilCmd.AddCommand(utilPairCmd)
+	utilMalformedJsonExceptionNewMalformedJsonExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	utilMalformedJsonExceptionCmd.AddCommand(utilMalformedJsonExceptionNewMalformedJsonExceptionCmd)
+	utilMalformedJsonExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	utilMalformedJsonExceptionCmd.AddCommand(utilMalformedJsonExceptionToStringCmd)
+	utilCmd.AddCommand(utilMalformedJsonExceptionCmd)
 	rootCmd.AddCommand(utilCmd)
 }

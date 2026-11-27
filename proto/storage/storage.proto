@@ -14,6 +14,13 @@ message OnObbStateChangeRequest {
 message OnObbStateChangeResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CreateAccessIntentRequest {
   string arg0 = 1;
 }
@@ -120,13 +127,6 @@ message IsRemovableRequest {
 
 message IsRemovableResponse {
   bool result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -353,6 +353,7 @@ message OnStateChangedResponse {
 
 service OnObbStateChangeListenerService {
   rpc OnObbStateChange (OnObbStateChangeRequest) returns (OnObbStateChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VolumeService {
@@ -402,8 +403,10 @@ service ManagerService {
   rpc SetCacheBehaviorTombstone (SetCacheBehaviorTombstoneRequest) returns (SetCacheBehaviorTombstoneResponse);
   rpc UnmountObb (UnmountObbRequest) returns (UnmountObbResponse);
   rpc UnregisterStorageVolumeCallback (UnregisterStorageVolumeCallbackRequest) returns (UnregisterStorageVolumeCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerStorageVolumeCallbackService {
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -269,6 +269,15 @@ func (c *PropertiesBuilderClient) SetPowerUsage(ctx context.Context, arg0 int32)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PropertiesBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BlockedNumberContractClient wraps the gRPC BlockedNumberContractService client.
 type BlockedNumberContractClient struct {
 	svc pb.BlockedNumberContractServiceClient
@@ -279,6 +288,15 @@ func NewBlockedNumberContractClient(cc grpc.ClientConnInterface) *BlockedNumberC
 	return &BlockedNumberContractClient{
 		svc: pb.NewBlockedNumberContractServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BlockedNumberContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CanCurrentUserBlockNumbers calls the CanCurrentUserBlockNumbers RPC.
@@ -316,6 +334,48 @@ func (c *BlockedNumberContractClient) Unblock(ctx context.Context, arg0 int64, a
 	return resp.GetResult(), nil
 }
 
+// BlockedNumberContractBlockedNumbersClient wraps the gRPC BlockedNumberContractBlockedNumbersService client.
+type BlockedNumberContractBlockedNumbersClient struct {
+	svc pb.BlockedNumberContractBlockedNumbersServiceClient
+}
+
+// NewBlockedNumberContractBlockedNumbersClient creates a new BlockedNumberContractBlockedNumbers client.
+func NewBlockedNumberContractBlockedNumbersClient(cc grpc.ClientConnInterface) *BlockedNumberContractBlockedNumbersClient {
+	return &BlockedNumberContractBlockedNumbersClient{
+		svc: pb.NewBlockedNumberContractBlockedNumbersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BlockedNumberContractBlockedNumbersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsClient wraps the gRPC ContactsService client.
+type ContactsClient struct {
+	svc pb.ContactsServiceClient
+}
+
+// NewContactsClient creates a new Contacts client.
+func NewContactsClient(cc grpc.ClientConnInterface) *ContactsClient {
+	return &ContactsClient{
+		svc: pb.NewContactsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContactsContactMethodsClient wraps the gRPC ContactsContactMethodsService client.
 type ContactsContactMethodsClient struct {
 	svc pb.ContactsContactMethodsServiceClient
@@ -337,6 +397,15 @@ func (c *ContactsContactMethodsClient) AddPostalLocation(ctx context.Context, ar
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsContactMethodsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DecodeImProtocol calls the DecodeImProtocol RPC.
@@ -386,6 +455,174 @@ func (c *ContactsContactMethodsClient) GetDisplayLabel(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ContactsContactMethodsColumnsClient wraps the gRPC ContactsContactMethodsColumnsService client.
+type ContactsContactMethodsColumnsClient struct {
+	svc pb.ContactsContactMethodsColumnsServiceClient
+}
+
+// NewContactsContactMethodsColumnsClient creates a new ContactsContactMethodsColumns client.
+func NewContactsContactMethodsColumnsClient(cc grpc.ClientConnInterface) *ContactsContactMethodsColumnsClient {
+	return &ContactsContactMethodsColumnsClient{
+		svc: pb.NewContactsContactMethodsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsContactMethodsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsExtensionsClient wraps the gRPC ContactsExtensionsService client.
+type ContactsExtensionsClient struct {
+	svc pb.ContactsExtensionsServiceClient
+}
+
+// NewContactsExtensionsClient creates a new ContactsExtensions client.
+func NewContactsExtensionsClient(cc grpc.ClientConnInterface) *ContactsExtensionsClient {
+	return &ContactsExtensionsClient{
+		svc: pb.NewContactsExtensionsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsExtensionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsExtensionsColumnsClient wraps the gRPC ContactsExtensionsColumnsService client.
+type ContactsExtensionsColumnsClient struct {
+	svc pb.ContactsExtensionsColumnsServiceClient
+}
+
+// NewContactsExtensionsColumnsClient creates a new ContactsExtensionsColumns client.
+func NewContactsExtensionsColumnsClient(cc grpc.ClientConnInterface) *ContactsExtensionsColumnsClient {
+	return &ContactsExtensionsColumnsClient{
+		svc: pb.NewContactsExtensionsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsExtensionsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsGroupMembershipClient wraps the gRPC ContactsGroupMembershipService client.
+type ContactsGroupMembershipClient struct {
+	svc pb.ContactsGroupMembershipServiceClient
+}
+
+// NewContactsGroupMembershipClient creates a new ContactsGroupMembership client.
+func NewContactsGroupMembershipClient(cc grpc.ClientConnInterface) *ContactsGroupMembershipClient {
+	return &ContactsGroupMembershipClient{
+		svc: pb.NewContactsGroupMembershipServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsGroupMembershipClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsGroupsClient wraps the gRPC ContactsGroupsService client.
+type ContactsGroupsClient struct {
+	svc pb.ContactsGroupsServiceClient
+}
+
+// NewContactsGroupsClient creates a new ContactsGroups client.
+func NewContactsGroupsClient(cc grpc.ClientConnInterface) *ContactsGroupsClient {
+	return &ContactsGroupsClient{
+		svc: pb.NewContactsGroupsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsGroupsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsGroupsColumnsClient wraps the gRPC ContactsGroupsColumnsService client.
+type ContactsGroupsColumnsClient struct {
+	svc pb.ContactsGroupsColumnsServiceClient
+}
+
+// NewContactsGroupsColumnsClient creates a new ContactsGroupsColumns client.
+func NewContactsGroupsColumnsClient(cc grpc.ClientConnInterface) *ContactsGroupsColumnsClient {
+	return &ContactsGroupsColumnsClient{
+		svc: pb.NewContactsGroupsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsGroupsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsIntentsClient wraps the gRPC ContactsIntentsService client.
+type ContactsIntentsClient struct {
+	svc pb.ContactsIntentsServiceClient
+}
+
+// NewContactsIntentsClient creates a new ContactsIntents client.
+func NewContactsIntentsClient(cc grpc.ClientConnInterface) *ContactsIntentsClient {
+	return &ContactsIntentsClient{
+		svc: pb.NewContactsIntentsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsIntentsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsOrganizationColumnsClient wraps the gRPC ContactsOrganizationColumnsService client.
+type ContactsOrganizationColumnsClient struct {
+	svc pb.ContactsOrganizationColumnsServiceClient
+}
+
+// NewContactsOrganizationColumnsClient creates a new ContactsOrganizationColumns client.
+func NewContactsOrganizationColumnsClient(cc grpc.ClientConnInterface) *ContactsOrganizationColumnsClient {
+	return &ContactsOrganizationColumnsClient{
+		svc: pb.NewContactsOrganizationColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsOrganizationColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContactsOrganizationsClient wraps the gRPC ContactsOrganizationsService client.
 type ContactsOrganizationsClient struct {
 	svc pb.ContactsOrganizationsServiceClient
@@ -396,6 +633,15 @@ func NewContactsOrganizationsClient(cc grpc.ClientConnInterface) *ContactsOrgani
 	return &ContactsOrganizationsClient{
 		svc: pb.NewContactsOrganizationsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsOrganizationsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetDisplayLabel calls the GetDisplayLabel RPC.
@@ -421,6 +667,15 @@ func NewContactsPeopleClient(cc grpc.ClientConnInterface) *ContactsPeopleClient 
 	return &ContactsPeopleClient{
 		svc: pb.NewContactsPeopleServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPeopleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AddToGroup3 calls the AddToGroup3 RPC.
@@ -530,6 +785,27 @@ func (c *ContactsPeopleClient) SetPhotoData(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ContactsPeopleColumnsClient wraps the gRPC ContactsPeopleColumnsService client.
+type ContactsPeopleColumnsClient struct {
+	svc pb.ContactsPeopleColumnsServiceClient
+}
+
+// NewContactsPeopleColumnsClient creates a new ContactsPeopleColumns client.
+func NewContactsPeopleColumnsClient(cc grpc.ClientConnInterface) *ContactsPeopleColumnsClient {
+	return &ContactsPeopleColumnsClient{
+		svc: pb.NewContactsPeopleColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPeopleColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContactsPhonesClient wraps the gRPC ContactsPhonesService client.
 type ContactsPhonesClient struct {
 	svc pb.ContactsPhonesServiceClient
@@ -540,6 +816,15 @@ func NewContactsPhonesClient(cc grpc.ClientConnInterface) *ContactsPhonesClient 
 	return &ContactsPhonesClient{
 		svc: pb.NewContactsPhonesServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPhonesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetDisplayLabel3 calls the GetDisplayLabel3 RPC.
@@ -569,6 +854,90 @@ func (c *ContactsPhonesClient) GetDisplayLabel4_1(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ContactsPhonesColumnsClient wraps the gRPC ContactsPhonesColumnsService client.
+type ContactsPhonesColumnsClient struct {
+	svc pb.ContactsPhonesColumnsServiceClient
+}
+
+// NewContactsPhonesColumnsClient creates a new ContactsPhonesColumns client.
+func NewContactsPhonesColumnsClient(cc grpc.ClientConnInterface) *ContactsPhonesColumnsClient {
+	return &ContactsPhonesColumnsClient{
+		svc: pb.NewContactsPhonesColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPhonesColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsPhotosClient wraps the gRPC ContactsPhotosService client.
+type ContactsPhotosClient struct {
+	svc pb.ContactsPhotosServiceClient
+}
+
+// NewContactsPhotosClient creates a new ContactsPhotos client.
+func NewContactsPhotosClient(cc grpc.ClientConnInterface) *ContactsPhotosClient {
+	return &ContactsPhotosClient{
+		svc: pb.NewContactsPhotosServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPhotosClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsPhotosColumnsClient wraps the gRPC ContactsPhotosColumnsService client.
+type ContactsPhotosColumnsClient struct {
+	svc pb.ContactsPhotosColumnsServiceClient
+}
+
+// NewContactsPhotosColumnsClient creates a new ContactsPhotosColumns client.
+func NewContactsPhotosColumnsClient(cc grpc.ClientConnInterface) *ContactsPhotosColumnsClient {
+	return &ContactsPhotosColumnsClient{
+		svc: pb.NewContactsPhotosColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPhotosColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContactsPresenceColumnsClient wraps the gRPC ContactsPresenceColumnsService client.
+type ContactsPresenceColumnsClient struct {
+	svc pb.ContactsPresenceColumnsServiceClient
+}
+
+// NewContactsPresenceColumnsClient creates a new ContactsPresenceColumns client.
+func NewContactsPresenceColumnsClient(cc grpc.ClientConnInterface) *ContactsPresenceColumnsClient {
+	return &ContactsPresenceColumnsClient{
+		svc: pb.NewContactsPresenceColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsPresenceColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContactsSettingsClient wraps the gRPC ContactsSettingsService client.
 type ContactsSettingsClient struct {
 	svc pb.ContactsSettingsServiceClient
@@ -579,6 +948,15 @@ func NewContactsSettingsClient(cc grpc.ClientConnInterface) *ContactsSettingsCli
 	return &ContactsSettingsClient{
 		svc: pb.NewContactsSettingsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetSetting calls the GetSetting RPC.
@@ -605,6 +983,50 @@ func (c *ContactsSettingsClient) SetSetting(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ContactsSettingsColumnsClient wraps the gRPC ContactsSettingsColumnsService client.
+type ContactsSettingsColumnsClient struct {
+	svc pb.ContactsSettingsColumnsServiceClient
+}
+
+// NewContactsSettingsColumnsClient creates a new ContactsSettingsColumns client.
+func NewContactsSettingsColumnsClient(cc grpc.ClientConnInterface) *ContactsSettingsColumnsClient {
+	return &ContactsSettingsColumnsClient{
+		svc: pb.NewContactsSettingsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContactsSettingsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CallLogClient wraps the gRPC CallLogService client.
+type CallLogClient struct {
+	svc pb.CallLogServiceClient
+}
+
+// NewCallLogClient creates a new CallLog client.
+func NewCallLogClient(cc grpc.ClientConnInterface) *CallLogClient {
+	return &CallLogClient{
+		svc: pb.NewCallLogServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CallLogClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CallLogToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CallLogCallsClient wraps the gRPC CallLogCallsService client.
 type CallLogCallsClient struct {
 	svc pb.CallLogCallsServiceClient
@@ -617,11 +1039,106 @@ func NewCallLogCallsClient(cc grpc.ClientConnInterface) *CallLogCallsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *CallLogCallsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetLastOutgoingCall calls the GetLastOutgoingCall RPC.
 func (c *CallLogCallsClient) GetLastOutgoingCall(ctx context.Context, arg0 int64) (string, error) {
 	resp, err := c.svc.GetLastOutgoingCall(ctx, &pb.GetLastOutgoingCallRequest{
 		Arg0: arg0,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CallLogLocationsClient wraps the gRPC CallLogLocationsService client.
+type CallLogLocationsClient struct {
+	svc pb.CallLogLocationsServiceClient
+}
+
+// NewCallLogLocationsClient creates a new CallLogLocations client.
+func NewCallLogLocationsClient(cc grpc.ClientConnInterface) *CallLogLocationsClient {
+	return &CallLogLocationsClient{
+		svc: pb.NewCallLogLocationsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CallLogLocationsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SyncStateContractClient wraps the gRPC SyncStateContractService client.
+type SyncStateContractClient struct {
+	svc pb.SyncStateContractServiceClient
+}
+
+// NewSyncStateContractClient creates a new SyncStateContract client.
+func NewSyncStateContractClient(cc grpc.ClientConnInterface) *SyncStateContractClient {
+	return &SyncStateContractClient{
+		svc: pb.NewSyncStateContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncStateContractClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SyncStateContractToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SyncStateContractColumnsClient wraps the gRPC SyncStateContractColumnsService client.
+type SyncStateContractColumnsClient struct {
+	svc pb.SyncStateContractColumnsServiceClient
+}
+
+// NewSyncStateContractColumnsClient creates a new SyncStateContractColumns client.
+func NewSyncStateContractColumnsClient(cc grpc.ClientConnInterface) *SyncStateContractColumnsClient {
+	return &SyncStateContractColumnsClient{
+		svc: pb.NewSyncStateContractColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncStateContractColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SyncStateContractConstantsClient wraps the gRPC SyncStateContractConstantsService client.
+type SyncStateContractConstantsClient struct {
+	svc pb.SyncStateContractConstantsServiceClient
+}
+
+// NewSyncStateContractConstantsClient creates a new SyncStateContractConstants client.
+func NewSyncStateContractConstantsClient(cc grpc.ClientConnInterface) *SyncStateContractConstantsClient {
+	return &SyncStateContractConstantsClient{
+		svc: pb.NewSyncStateContractConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncStateContractConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -638,6 +1155,15 @@ func NewSyncStateContractHelpersClient(cc grpc.ClientConnInterface) *SyncStateCo
 	return &SyncStateContractHelpersClient{
 		svc: pb.NewSyncStateContractHelpersServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncStateContractHelpersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Get calls the Get RPC.
@@ -1076,6 +1602,15 @@ func (c *CloudMediaProviderClient) Update(ctx context.Context, arg0 int64, arg1 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CloudMediaProviderCloudMediaSurfaceControllerClient wraps the gRPC CloudMediaProviderCloudMediaSurfaceControllerService client.
 type CloudMediaProviderCloudMediaSurfaceControllerClient struct {
 	svc pb.CloudMediaProviderCloudMediaSurfaceControllerServiceClient
@@ -1168,6 +1703,15 @@ func (c *CloudMediaProviderCloudMediaSurfaceControllerClient) OnSurfaceDestroyed
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderCloudMediaSurfaceControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CloudMediaProviderCloudMediaSurfaceStateChangedCallbackClient wraps the gRPC CloudMediaProviderCloudMediaSurfaceStateChangedCallbackService client.
 type CloudMediaProviderCloudMediaSurfaceStateChangedCallbackClient struct {
 	svc pb.CloudMediaProviderCloudMediaSurfaceStateChangedCallbackServiceClient
@@ -1190,6 +1734,78 @@ func (c *CloudMediaProviderCloudMediaSurfaceStateChangedCallbackClient) SetPlayb
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderCloudMediaSurfaceStateChangedCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyClient wraps the gRPC TelephonyService client.
+type TelephonyClient struct {
+	svc pb.TelephonyServiceClient
+}
+
+// NewTelephonyClient creates a new Telephony client.
+func NewTelephonyClient(cc grpc.ClientConnInterface) *TelephonyClient {
+	return &TelephonyClient{
+		svc: pb.NewTelephonyServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyBaseMmsColumnsClient wraps the gRPC TelephonyBaseMmsColumnsService client.
+type TelephonyBaseMmsColumnsClient struct {
+	svc pb.TelephonyBaseMmsColumnsServiceClient
+}
+
+// NewTelephonyBaseMmsColumnsClient creates a new TelephonyBaseMmsColumns client.
+func NewTelephonyBaseMmsColumnsClient(cc grpc.ClientConnInterface) *TelephonyBaseMmsColumnsClient {
+	return &TelephonyBaseMmsColumnsClient{
+		svc: pb.NewTelephonyBaseMmsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyBaseMmsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyCanonicalAddressesColumnsClient wraps the gRPC TelephonyCanonicalAddressesColumnsService client.
+type TelephonyCanonicalAddressesColumnsClient struct {
+	svc pb.TelephonyCanonicalAddressesColumnsServiceClient
+}
+
+// NewTelephonyCanonicalAddressesColumnsClient creates a new TelephonyCanonicalAddressesColumns client.
+func NewTelephonyCanonicalAddressesColumnsClient(cc grpc.ClientConnInterface) *TelephonyCanonicalAddressesColumnsClient {
+	return &TelephonyCanonicalAddressesColumnsClient{
+		svc: pb.NewTelephonyCanonicalAddressesColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyCanonicalAddressesColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TelephonyCarrierIdClient wraps the gRPC TelephonyCarrierIdService client.
 type TelephonyCarrierIdClient struct {
 	svc pb.TelephonyCarrierIdServiceClient
@@ -1200,6 +1816,15 @@ func NewTelephonyCarrierIdClient(cc grpc.ClientConnInterface) *TelephonyCarrierI
 	return &TelephonyCarrierIdClient{
 		svc: pb.NewTelephonyCarrierIdServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyCarrierIdClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetSpecificCarrierIdUriForSubscriptionId calls the GetSpecificCarrierIdUriForSubscriptionId RPC.
@@ -1224,6 +1849,69 @@ func (c *TelephonyCarrierIdClient) GetUriForSubscriptionId(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// TelephonyCarriersClient wraps the gRPC TelephonyCarriersService client.
+type TelephonyCarriersClient struct {
+	svc pb.TelephonyCarriersServiceClient
+}
+
+// NewTelephonyCarriersClient creates a new TelephonyCarriers client.
+func NewTelephonyCarriersClient(cc grpc.ClientConnInterface) *TelephonyCarriersClient {
+	return &TelephonyCarriersClient{
+		svc: pb.NewTelephonyCarriersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyCarriersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyMmsClient wraps the gRPC TelephonyMmsService client.
+type TelephonyMmsClient struct {
+	svc pb.TelephonyMmsServiceClient
+}
+
+// NewTelephonyMmsClient creates a new TelephonyMms client.
+func NewTelephonyMmsClient(cc grpc.ClientConnInterface) *TelephonyMmsClient {
+	return &TelephonyMmsClient{
+		svc: pb.NewTelephonyMmsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyMmsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyMmsSmsClient wraps the gRPC TelephonyMmsSmsService client.
+type TelephonyMmsSmsClient struct {
+	svc pb.TelephonyMmsSmsServiceClient
+}
+
+// NewTelephonyMmsSmsClient creates a new TelephonyMmsSms client.
+func NewTelephonyMmsSmsClient(cc grpc.ClientConnInterface) *TelephonyMmsSmsClient {
+	return &TelephonyMmsSmsClient{
+		svc: pb.NewTelephonyMmsSmsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyMmsSmsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TelephonyServiceStateTableClient wraps the gRPC TelephonyServiceStateTableService client.
 type TelephonyServiceStateTableClient struct {
 	svc pb.TelephonyServiceStateTableServiceClient
@@ -1234,6 +1922,15 @@ func NewTelephonyServiceStateTableClient(cc grpc.ClientConnInterface) *Telephony
 	return &TelephonyServiceStateTableClient{
 		svc: pb.NewTelephonyServiceStateTableServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyServiceStateTableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetUriForSubscriptionId calls the GetUriForSubscriptionId RPC.
@@ -1271,11 +1968,41 @@ func NewTelephonySmsClient(cc grpc.ClientConnInterface) *TelephonySmsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *TelephonySmsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultSmsPackage calls the GetDefaultSmsPackage RPC.
 func (c *TelephonySmsClient) GetDefaultSmsPackage(ctx context.Context, arg0 int64) (string, error) {
 	resp, err := c.svc.GetDefaultSmsPackage(ctx, &pb.GetDefaultSmsPackageRequest{
 		Arg0: arg0,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyTextBasedSmsColumnsClient wraps the gRPC TelephonyTextBasedSmsColumnsService client.
+type TelephonyTextBasedSmsColumnsClient struct {
+	svc pb.TelephonyTextBasedSmsColumnsServiceClient
+}
+
+// NewTelephonyTextBasedSmsColumnsClient creates a new TelephonyTextBasedSmsColumns client.
+func NewTelephonyTextBasedSmsColumnsClient(cc grpc.ClientConnInterface) *TelephonyTextBasedSmsColumnsClient {
+	return &TelephonyTextBasedSmsColumnsClient{
+		svc: pb.NewTelephonyTextBasedSmsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyTextBasedSmsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1294,6 +2021,15 @@ func NewTelephonyThreadsClient(cc grpc.ClientConnInterface) *TelephonyThreadsCli
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *TelephonyThreadsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetOrCreateThreadId calls the GetOrCreateThreadId RPC.
 func (c *TelephonyThreadsClient) GetOrCreateThreadId(ctx context.Context, arg0 int64, arg1 string) (int64, error) {
 	resp, err := c.svc.GetOrCreateThreadId(ctx, &pb.GetOrCreateThreadIdRequest{
@@ -1302,6 +2038,50 @@ func (c *TelephonyThreadsClient) GetOrCreateThreadId(ctx context.Context, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// TelephonyThreadsColumnsClient wraps the gRPC TelephonyThreadsColumnsService client.
+type TelephonyThreadsColumnsClient struct {
+	svc pb.TelephonyThreadsColumnsServiceClient
+}
+
+// NewTelephonyThreadsColumnsClient creates a new TelephonyThreadsColumns client.
+func NewTelephonyThreadsColumnsClient(cc grpc.ClientConnInterface) *TelephonyThreadsColumnsClient {
+	return &TelephonyThreadsColumnsClient{
+		svc: pb.NewTelephonyThreadsColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TelephonyThreadsColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UserDictionaryClient wraps the gRPC UserDictionaryService client.
+type UserDictionaryClient struct {
+	svc pb.UserDictionaryServiceClient
+}
+
+// NewUserDictionaryClient creates a new UserDictionary client.
+func NewUserDictionaryClient(cc grpc.ClientConnInterface) *UserDictionaryClient {
+	return &UserDictionaryClient{
+		svc: pb.NewUserDictionaryServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UserDictionaryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UserDictionaryToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1316,6 +2096,15 @@ func NewUserDictionaryWordsClient(cc grpc.ClientConnInterface) *UserDictionaryWo
 	return &UserDictionaryWordsClient{
 		svc: pb.NewUserDictionaryWordsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UserDictionaryWordsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AddWord4 calls the AddWord4 RPC.
@@ -1341,6 +2130,27 @@ func (c *UserDictionaryWordsClient) AddWord5_1(ctx context.Context, arg0 int64, 
 	return err
 }
 
+// SimPhonebookContractClient wraps the gRPC SimPhonebookContractService client.
+type SimPhonebookContractClient struct {
+	svc pb.SimPhonebookContractServiceClient
+}
+
+// NewSimPhonebookContractClient creates a new SimPhonebookContract client.
+func NewSimPhonebookContractClient(cc grpc.ClientConnInterface) *SimPhonebookContractClient {
+	return &SimPhonebookContractClient{
+		svc: pb.NewSimPhonebookContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SimPhonebookContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SimPhonebookContractElementaryFilesClient wraps the gRPC SimPhonebookContractElementaryFilesService client.
 type SimPhonebookContractElementaryFilesClient struct {
 	svc pb.SimPhonebookContractElementaryFilesServiceClient
@@ -1351,6 +2161,15 @@ func NewSimPhonebookContractElementaryFilesClient(cc grpc.ClientConnInterface) *
 	return &SimPhonebookContractElementaryFilesClient{
 		svc: pb.NewSimPhonebookContractElementaryFilesServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SimPhonebookContractElementaryFilesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetItemUri calls the GetItemUri RPC.
@@ -1375,6 +2194,15 @@ func NewSimPhonebookContractSimRecordsClient(cc grpc.ClientConnInterface) *SimPh
 	return &SimPhonebookContractSimRecordsClient{
 		svc: pb.NewSimPhonebookContractSimRecordsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SimPhonebookContractSimRecordsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetContentUri calls the GetContentUri RPC.
@@ -1414,6 +2242,27 @@ func (c *SimPhonebookContractSimRecordsClient) GetItemUri(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// OpenableColumnsClient wraps the gRPC OpenableColumnsService client.
+type OpenableColumnsClient struct {
+	svc pb.OpenableColumnsServiceClient
+}
+
+// NewOpenableColumnsClient creates a new OpenableColumns client.
+func NewOpenableColumnsClient(cc grpc.ClientConnInterface) *OpenableColumnsClient {
+	return &OpenableColumnsClient{
+		svc: pb.NewOpenableColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OpenableColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SearchRecentSuggestionsClient wraps the gRPC SearchRecentSuggestionsService client.
 type SearchRecentSuggestionsClient struct {
 	svc pb.SearchRecentSuggestionsServiceClient
@@ -1442,6 +2291,38 @@ func (c *SearchRecentSuggestionsClient) SaveRecentQuery(ctx context.Context, han
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SearchRecentSuggestionsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SearchRecentSuggestionsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// LiveFoldersClient wraps the gRPC LiveFoldersService client.
+type LiveFoldersClient struct {
+	svc pb.LiveFoldersServiceClient
+}
+
+// NewLiveFoldersClient creates a new LiveFolders client.
+func NewLiveFoldersClient(cc grpc.ClientConnInterface) *LiveFoldersClient {
+	return &LiveFoldersClient{
+		svc: pb.NewLiveFoldersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LiveFoldersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DocumentsProviderClient wraps the gRPC DocumentsProviderService client.
@@ -1978,6 +2859,38 @@ func (c *DocumentsProviderClient) Update(ctx context.Context, arg0 int64, arg1 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DocumentsProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AlarmClockClient wraps the gRPC AlarmClockService client.
+type AlarmClockClient struct {
+	svc pb.AlarmClockServiceClient
+}
+
+// NewAlarmClockClient creates a new AlarmClock client.
+func NewAlarmClockClient(cc grpc.ClientConnInterface) *AlarmClockClient {
+	return &AlarmClockClient{
+		svc: pb.NewAlarmClockServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AlarmClockClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AlarmClockToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BrowserClient wraps the gRPC BrowserService client.
 type BrowserClient struct {
 	svc pb.BrowserServiceClient
@@ -1990,6 +2903,17 @@ func NewBrowserClient(cc grpc.ClientConnInterface) *BrowserClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *BrowserClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BrowserToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SendString calls the SendString RPC.
 func (c *BrowserClient) SendString(ctx context.Context, handle int64, arg0 int64, arg1 string) error {
 	_, err := c.svc.SendString(ctx, &pb.SendStringRequest{
@@ -1998,6 +2922,48 @@ func (c *BrowserClient) SendString(ctx context.Context, handle int64, arg0 int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// CloudMediaProviderContractClient wraps the gRPC CloudMediaProviderContractService client.
+type CloudMediaProviderContractClient struct {
+	svc pb.CloudMediaProviderContractServiceClient
+}
+
+// NewCloudMediaProviderContractClient creates a new CloudMediaProviderContract client.
+func NewCloudMediaProviderContractClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractClient {
+	return &CloudMediaProviderContractClient{
+		svc: pb.NewCloudMediaProviderContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CloudMediaProviderContractAlbumColumnsClient wraps the gRPC CloudMediaProviderContractAlbumColumnsService client.
+type CloudMediaProviderContractAlbumColumnsClient struct {
+	svc pb.CloudMediaProviderContractAlbumColumnsServiceClient
+}
+
+// NewCloudMediaProviderContractAlbumColumnsClient creates a new CloudMediaProviderContractAlbumColumns client.
+func NewCloudMediaProviderContractAlbumColumnsClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractAlbumColumnsClient {
+	return &CloudMediaProviderContractAlbumColumnsClient{
+		svc: pb.NewCloudMediaProviderContractAlbumColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractAlbumColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CloudMediaProviderContractCapabilitiesClient wraps the gRPC CloudMediaProviderContractCapabilitiesService client.
@@ -2055,6 +3021,111 @@ func (c *CloudMediaProviderContractCapabilitiesClient) WriteToParcel(ctx context
 		Arg1: arg1,
 	})
 	return err
+}
+
+// CloudMediaProviderContractMediaCategoryColumnsClient wraps the gRPC CloudMediaProviderContractMediaCategoryColumnsService client.
+type CloudMediaProviderContractMediaCategoryColumnsClient struct {
+	svc pb.CloudMediaProviderContractMediaCategoryColumnsServiceClient
+}
+
+// NewCloudMediaProviderContractMediaCategoryColumnsClient creates a new CloudMediaProviderContractMediaCategoryColumns client.
+func NewCloudMediaProviderContractMediaCategoryColumnsClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractMediaCategoryColumnsClient {
+	return &CloudMediaProviderContractMediaCategoryColumnsClient{
+		svc: pb.NewCloudMediaProviderContractMediaCategoryColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractMediaCategoryColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CloudMediaProviderContractMediaCollectionInfoClient wraps the gRPC CloudMediaProviderContractMediaCollectionInfoService client.
+type CloudMediaProviderContractMediaCollectionInfoClient struct {
+	svc pb.CloudMediaProviderContractMediaCollectionInfoServiceClient
+}
+
+// NewCloudMediaProviderContractMediaCollectionInfoClient creates a new CloudMediaProviderContractMediaCollectionInfo client.
+func NewCloudMediaProviderContractMediaCollectionInfoClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractMediaCollectionInfoClient {
+	return &CloudMediaProviderContractMediaCollectionInfoClient{
+		svc: pb.NewCloudMediaProviderContractMediaCollectionInfoServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractMediaCollectionInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CloudMediaProviderContractMediaColumnsClient wraps the gRPC CloudMediaProviderContractMediaColumnsService client.
+type CloudMediaProviderContractMediaColumnsClient struct {
+	svc pb.CloudMediaProviderContractMediaColumnsServiceClient
+}
+
+// NewCloudMediaProviderContractMediaColumnsClient creates a new CloudMediaProviderContractMediaColumns client.
+func NewCloudMediaProviderContractMediaColumnsClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractMediaColumnsClient {
+	return &CloudMediaProviderContractMediaColumnsClient{
+		svc: pb.NewCloudMediaProviderContractMediaColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractMediaColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CloudMediaProviderContractMediaSetColumnsClient wraps the gRPC CloudMediaProviderContractMediaSetColumnsService client.
+type CloudMediaProviderContractMediaSetColumnsClient struct {
+	svc pb.CloudMediaProviderContractMediaSetColumnsServiceClient
+}
+
+// NewCloudMediaProviderContractMediaSetColumnsClient creates a new CloudMediaProviderContractMediaSetColumns client.
+func NewCloudMediaProviderContractMediaSetColumnsClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractMediaSetColumnsClient {
+	return &CloudMediaProviderContractMediaSetColumnsClient{
+		svc: pb.NewCloudMediaProviderContractMediaSetColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractMediaSetColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CloudMediaProviderContractSearchSuggestionColumnsClient wraps the gRPC CloudMediaProviderContractSearchSuggestionColumnsService client.
+type CloudMediaProviderContractSearchSuggestionColumnsClient struct {
+	svc pb.CloudMediaProviderContractSearchSuggestionColumnsServiceClient
+}
+
+// NewCloudMediaProviderContractSearchSuggestionColumnsClient creates a new CloudMediaProviderContractSearchSuggestionColumns client.
+func NewCloudMediaProviderContractSearchSuggestionColumnsClient(cc grpc.ClientConnInterface) *CloudMediaProviderContractSearchSuggestionColumnsClient {
+	return &CloudMediaProviderContractSearchSuggestionColumnsClient{
+		svc: pb.NewCloudMediaProviderContractSearchSuggestionColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CloudMediaProviderContractSearchSuggestionColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // E2eeContactKeysManagerClient wraps the gRPC E2EeContactKeysManagerService client.
@@ -2224,6 +3295,15 @@ func (c *E2eeContactKeysManagerClient) UpdateOrInsertE2EeSelfKey(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *E2eeContactKeysManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetMaxKeySizeBytes calls the GetMaxKeySizeBytes RPC.
 func (c *E2eeContactKeysManagerClient) GetMaxKeySizeBytes(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetMaxKeySizeBytes(ctx, &pb.GetMaxKeySizeBytesRequest{})
@@ -2373,6 +3453,15 @@ func (c *E2eeContactKeysManagerE2eeContactKeyClient) WriteToParcel(ctx context.C
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *E2eeContactKeysManagerE2eeContactKeyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // E2eeContactKeysManagerE2eeSelfKeyClient wraps the gRPC E2EeContactKeysManagerE2EeSelfKeyService client.
 type E2eeContactKeysManagerE2eeSelfKeyClient struct {
 	svc pb.E2EeContactKeysManagerE2EeSelfKeyServiceClient
@@ -2477,6 +3566,36 @@ func (c *E2eeContactKeysManagerE2eeSelfKeyClient) WriteToParcel(ctx context.Cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *E2eeContactKeysManagerE2eeSelfKeyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// VoicemailContractClient wraps the gRPC VoicemailContractService client.
+type VoicemailContractClient struct {
+	svc pb.VoicemailContractServiceClient
+}
+
+// NewVoicemailContractClient creates a new VoicemailContract client.
+func NewVoicemailContractClient(cc grpc.ClientConnInterface) *VoicemailContractClient {
+	return &VoicemailContractClient{
+		svc: pb.NewVoicemailContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VoicemailContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VoicemailContractStatusClient wraps the gRPC VoicemailContractStatusService client.
 type VoicemailContractStatusClient struct {
 	svc pb.VoicemailContractStatusServiceClient
@@ -2487,6 +3606,15 @@ func NewVoicemailContractStatusClient(cc grpc.ClientConnInterface) *VoicemailCon
 	return &VoicemailContractStatusClient{
 		svc: pb.NewVoicemailContractStatusServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VoicemailContractStatusClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BuildSourceUri calls the BuildSourceUri RPC.
@@ -2512,6 +3640,15 @@ func NewVoicemailContractVoicemailsClient(cc grpc.ClientConnInterface) *Voicemai
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *VoicemailContractVoicemailsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BuildSourceUri calls the BuildSourceUri RPC.
 func (c *VoicemailContractVoicemailsClient) BuildSourceUri(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.BuildSourceUri(ctx, &pb.BuildSourceUriRequest{
@@ -2519,6 +3656,48 @@ func (c *VoicemailContractVoicemailsClient) BuildSourceUri(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// BaseColumnsClient wraps the gRPC BaseColumnsService client.
+type BaseColumnsClient struct {
+	svc pb.BaseColumnsServiceClient
+}
+
+// NewBaseColumnsClient creates a new BaseColumns client.
+func NewBaseColumnsClient(cc grpc.ClientConnInterface) *BaseColumnsClient {
+	return &BaseColumnsClient{
+		svc: pb.NewBaseColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BaseColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SettingsSlicesContractClient wraps the gRPC SettingsSlicesContractService client.
+type SettingsSlicesContractClient struct {
+	svc pb.SettingsSlicesContractServiceClient
+}
+
+// NewSettingsSlicesContractClient creates a new SettingsSlicesContract client.
+func NewSettingsSlicesContractClient(cc grpc.ClientConnInterface) *SettingsSlicesContractClient {
+	return &SettingsSlicesContractClient{
+		svc: pb.NewSettingsSlicesContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SettingsSlicesContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2602,6 +3781,15 @@ func NewFontsContractClient(cc grpc.ClientConnInterface) *FontsContractClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *FontsContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BuildTypeface calls the BuildTypeface RPC.
 func (c *FontsContractClient) BuildTypeface(ctx context.Context, arg0 int64, arg1 int64, arg2 int64) (int64, error) {
 	resp, err := c.svc.BuildTypeface(ctx, &pb.BuildTypefaceRequest{
@@ -2624,6 +3812,27 @@ func (c *FontsContractClient) FetchFonts(ctx context.Context, arg0 int64, arg1 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// FontsContractColumnsClient wraps the gRPC FontsContractColumnsService client.
+type FontsContractColumnsClient struct {
+	svc pb.FontsContractColumnsServiceClient
+}
+
+// NewFontsContractColumnsClient creates a new FontsContractColumns client.
+func NewFontsContractColumnsClient(cc grpc.ClientConnInterface) *FontsContractColumnsClient {
+	return &FontsContractColumnsClient{
+		svc: pb.NewFontsContractColumnsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FontsContractColumnsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2654,6 +3863,15 @@ func (c *FontsContractFontFamilyResultClient) GetStatusCode(ctx context.Context)
 	resp, err := c.svc.GetStatusCode(ctx, &pb.GetStatusCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FontsContractFontFamilyResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2724,6 +3942,15 @@ func (c *FontsContractFontInfoClient) IsItalic(ctx context.Context) (bool, error
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FontsContractFontInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FontsContractFontRequestCallbackClient wraps the gRPC FontsContractFontRequestCallbackService client.
 type FontsContractFontRequestCallbackClient struct {
 	svc pb.FontsContractFontRequestCallbackServiceClient
@@ -2750,4 +3977,13 @@ func (c *FontsContractFontRequestCallbackClient) OnTypefaceRetrieved(ctx context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *FontsContractFontRequestCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

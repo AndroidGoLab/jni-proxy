@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/actions"
@@ -67,6 +66,20 @@ func (s *BooleanActionServer) GetNewState(ctx context.Context, req *pb.GetNewSta
 	return &pb.GetNewStateResponse{Result: result}, nil
 }
 
+func (s *BooleanActionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BooleanAction{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FloatActionServer implements pb.FloatActionServiceServer.
 type FloatActionServer struct {
 	pb.UnimplementedFloatActionServiceServer
@@ -117,6 +130,20 @@ func (s *FloatActionServer) GetNewValue(ctx context.Context, req *pb.GetNewValue
 	return &pb.GetNewValueResponse{Result: result}, nil
 }
 
+func (s *FloatActionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FloatAction{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CommandActionServer implements pb.CommandActionServiceServer.
 type CommandActionServer struct {
 	pb.UnimplementedCommandActionServiceServer
@@ -151,6 +178,20 @@ func (s *CommandActionServer) GetActionType(ctx context.Context, req *pb.GetActi
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActionTypeResponse{Result: result}, nil
+}
+
+func (s *CommandActionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CommandAction{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ModeActionServer implements pb.ModeActionServiceServer.
@@ -201,4 +242,18 @@ func (s *ModeActionServer) GetNewMode(ctx context.Context, req *pb.GetNewModeReq
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNewModeResponse{Result: result}, nil
+}
+
+func (s *ModeActionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ModeAction{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

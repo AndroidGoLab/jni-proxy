@@ -64,6 +64,13 @@ message IsOperationSupportedResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetDevicePropCodeRequest {
 }
 
@@ -715,12 +722,8 @@ message SendObjectInfoResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
+message DeviceToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message NewConstantsRequest {
@@ -728,6 +731,10 @@ message NewConstantsRequest {
 
 message NewConstantsResponse {
   int64 result = 1;
+}
+
+message ConstantsToStringRequest {
+  int64 handle = 1;
 }
 
 message IsAbstractObjectRequest {
@@ -748,6 +755,7 @@ service DeviceInfoService {
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc IsEventSupported (IsEventSupportedRequest) returns (IsEventSupportedResponse);
   rpc IsOperationSupported (IsOperationSupportedRequest) returns (IsOperationSupportedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventService {
@@ -761,6 +769,7 @@ service EventService {
   rpc GetParameter3 (GetParameter3Request) returns (GetParameter3Response);
   rpc GetStorageId (GetStorageIdRequest) returns (GetStorageIdResponse);
   rpc GetTransactionId (GetTransactionIdRequest) returns (GetTransactionIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ObjectInfoService {
@@ -792,6 +801,7 @@ service ObjectInfoService {
   rpc GetThumbPixHeightLong (GetThumbPixHeightLongRequest) returns (GetThumbPixHeightLongResponse);
   rpc GetThumbPixWidth (GetThumbPixWidthRequest) returns (GetThumbPixWidthResponse);
   rpc GetThumbPixWidthLong (GetThumbPixWidthLongRequest) returns (GetThumbPixWidthLongResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ObjectInfoBuilderService {
@@ -816,6 +826,7 @@ service ObjectInfoBuilderService {
   rpc SetThumbFormat (SetThumbFormatRequest) returns (SetThumbFormatResponse);
   rpc SetThumbPixHeight (SetThumbPixHeightRequest) returns (SetThumbPixHeightResponse);
   rpc SetThumbPixWidth (SetThumbPixWidthRequest) returns (SetThumbPixWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StorageInfoService {
@@ -824,6 +835,7 @@ service StorageInfoService {
   rpc GetMaxCapacity (GetMaxCapacityRequest) returns (GetMaxCapacityResponse);
   rpc GetStorageId (GetStorageIdRequest) returns (GetStorageIdResponse);
   rpc GetVolumeIdentifier (GetVolumeIdentifierRequest) returns (GetVolumeIdentifierResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceService {
@@ -849,10 +861,11 @@ service DeviceService {
   rpc ReadEvent (ReadEventRequest) returns (ReadEventResponse);
   rpc SendObject (SendObjectRequest) returns (SendObjectResponse);
   rpc SendObjectInfo (SendObjectInfoRequest) returns (SendObjectInfoResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DeviceToStringRequest) returns (ToStringResponse);
 }
 
 service ConstantsService {
   rpc NewConstants (NewConstantsRequest) returns (NewConstantsResponse);
+  rpc ToString (ConstantsToStringRequest) returns (ToStringResponse);
   rpc IsAbstractObject (IsAbstractObjectRequest) returns (IsAbstractObjectResponse);
 }

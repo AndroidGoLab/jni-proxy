@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/telecom"
@@ -78,6 +77,20 @@ func (s *QueryLocationExceptionServer) WriteToParcel(ctx context.Context, req *p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *QueryLocationExceptionServer) ToString(ctx context.Context, req *pb.QueryLocationExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.QueryLocationException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // VideoProfileServer implements pb.VideoProfileServiceServer.
@@ -566,6 +579,20 @@ func (s *StatusHintsServer) WriteToParcel(ctx context.Context, req *pb.StatusHin
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *StatusHintsServer) ToString(ctx context.Context, req *pb.StatusHintsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StatusHints{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PhoneAccountSuggestionServer implements pb.PhoneAccountSuggestionServiceServer.
 type PhoneAccountSuggestionServer struct {
 	pb.UnimplementedPhoneAccountSuggestionServiceServer
@@ -694,6 +721,20 @@ func (s *PhoneAccountSuggestionServer) WriteToParcel(ctx context.Context, req *p
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *PhoneAccountSuggestionServer) ToString(ctx context.Context, req *pb.PhoneAccountSuggestionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PhoneAccountSuggestion{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CallEndpointExceptionServer implements pb.CallEndpointExceptionServiceServer.
 type CallEndpointExceptionServer struct {
 	pb.UnimplementedCallEndpointExceptionServiceServer
@@ -755,6 +796,20 @@ func (s *CallEndpointExceptionServer) WriteToParcel(ctx context.Context, req *pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *CallEndpointExceptionServer) ToString(ctx context.Context, req *pb.CallEndpointExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CallEndpointException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ConnectionRequestServer implements pb.ConnectionRequestServiceServer.
@@ -1217,6 +1272,20 @@ func (s *CallExceptionServer) WriteToParcel(ctx context.Context, req *pb.CallExc
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *CallExceptionServer) ToString(ctx context.Context, req *pb.CallExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CallException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CallEndpointServer implements pb.CallEndpointServiceServer.
@@ -1969,6 +2038,20 @@ func (s *ManagerServer) UnregisterPhoneAccount(ctx context.Context, req *pb.Unre
 	return &pb.UnregisterPhoneAccountResponse{}, nil
 }
 
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // GatewayInfoServer implements pb.GatewayInfoServiceServer.
 type GatewayInfoServer struct {
 	pb.UnimplementedGatewayInfoServiceServer
@@ -2090,6 +2173,20 @@ func (s *GatewayInfoServer) WriteToParcel(ctx context.Context, req *pb.GatewayIn
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *GatewayInfoServer) ToString(ctx context.Context, req *pb.GatewayInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GatewayInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CallAudioStateServer implements pb.CallAudioStateServiceServer.

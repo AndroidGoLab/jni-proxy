@@ -89,6 +89,15 @@ func (c *ResponderRangingConfigBuilderClient) SetRawRangingDevice(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ResponderRangingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InitiatorRangingConfigClient wraps the gRPC InitiatorRangingConfigService client.
 type InitiatorRangingConfigClient struct {
 	svc pb.InitiatorRangingConfigServiceClient
@@ -165,6 +174,15 @@ func (c *InitiatorRangingConfigBuilderClient) Build(ctx context.Context) (int64,
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InitiatorRangingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -325,6 +343,15 @@ func (c *RangingDeviceBuilderClient) SetUwbRangingParams(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RangingDeviceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

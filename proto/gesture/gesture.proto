@@ -6,6 +6,13 @@ package gesture;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/gesture";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ComputeOrientedBoundingBoxRequest {
   int64 arg0 = 1;
 }
@@ -137,13 +144,6 @@ message SetSequenceTypeRequest {
 message SetSequenceTypeResponse {
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message NewPointRequest {
   float arg0 = 1;
   float arg1 = 2;
@@ -160,6 +160,10 @@ message CloneRequest {
 
 message CloneResponse {
   int64 result = 1;
+}
+
+message PointToStringRequest {
+  int64 handle = 1;
 }
 
 message NewStrokeRequest {
@@ -198,6 +202,10 @@ message ToPathRequest {
 
 message ToPathResponse {
   int64 result = 1;
+}
+
+message StrokeToStringRequest {
+  int64 handle = 1;
 }
 
 message FromFile1Request {
@@ -599,6 +607,10 @@ message SetUncertainGestureColorRequest {
 message SetUncertainGestureColorResponse {
 }
 
+message OverlayViewToStringRequest {
+  int64 handle = 1;
+}
+
 message OnGestureRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -751,6 +763,10 @@ message StoreSetSequenceTypeRequest {
   int32 arg0 = 2;
 }
 
+message StoreToStringRequest {
+  int64 handle = 1;
+}
+
 message NewGestureRequest {
 }
 
@@ -890,7 +906,12 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message GestureToStringRequest {
+  int64 handle = 1;
+}
+
 service UtilsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ComputeOrientedBoundingBox (ComputeOrientedBoundingBoxRequest) returns (ComputeOrientedBoundingBoxResponse);
   rpc SpatialSampling2 (SpatialSampling2Request) returns (SpatialSampling2Response);
   rpc SpatialSampling3_1 (SpatialSampling3_1Request) returns (SpatialSampling3_1Response);
@@ -911,6 +932,7 @@ service LibraryService {
   rpc Save (SaveRequest) returns (SaveResponse);
   rpc SetOrientationStyle (SetOrientationStyleRequest) returns (SetOrientationStyleResponse);
   rpc SetSequenceType (SetSequenceTypeRequest) returns (SetSequenceTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PredictionService {
@@ -920,6 +942,7 @@ service PredictionService {
 service PointService {
   rpc NewPoint (NewPointRequest) returns (NewPointResponse);
   rpc Clone (CloneRequest) returns (CloneResponse);
+  rpc ToString (PointToStringRequest) returns (ToStringResponse);
 }
 
 service StrokeService {
@@ -929,9 +952,11 @@ service StrokeService {
   rpc ComputeOrientedBoundingBox (StrokeComputeOrientedBoundingBoxRequest) returns (ComputeOrientedBoundingBoxResponse);
   rpc GetPath (GetPathRequest) returns (GetPathResponse);
   rpc ToPath (ToPathRequest) returns (ToPathResponse);
+  rpc ToString (StrokeToStringRequest) returns (ToStringResponse);
 }
 
 service LibrariesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FromFile1 (FromFile1Request) returns (FromFile1Response);
   rpc FromFile1_1 (FromFile1_1Request) returns (FromFile1_1Response);
   rpc FromFileDescriptor (FromFileDescriptorRequest) returns (FromFileDescriptorResponse);
@@ -985,6 +1010,7 @@ service OverlayViewService {
   rpc SetGestureVisible (SetGestureVisibleRequest) returns (SetGestureVisibleResponse);
   rpc SetOrientation (SetOrientationRequest) returns (SetOrientationResponse);
   rpc SetUncertainGestureColor (SetUncertainGestureColorRequest) returns (SetUncertainGestureColorResponse);
+  rpc ToString (OverlayViewToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayViewOnGestureListenerService {
@@ -992,15 +1018,18 @@ service OverlayViewOnGestureListenerService {
   rpc OnGestureCancelled (OnGestureCancelledRequest) returns (OnGestureCancelledResponse);
   rpc OnGestureEnded (OnGestureEndedRequest) returns (OnGestureEndedResponse);
   rpc OnGestureStarted (OnGestureStartedRequest) returns (OnGestureStartedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayViewOnGesturePerformedListenerService {
   rpc OnGesturePerformed (OnGesturePerformedRequest) returns (OnGesturePerformedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OverlayViewOnGesturingListenerService {
   rpc OnGesturingEnded (OnGesturingEndedRequest) returns (OnGesturingEndedResponse);
   rpc OnGesturingStarted (OnGesturingStartedRequest) returns (OnGesturingStartedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StoreService {
@@ -1020,6 +1049,11 @@ service StoreService {
   rpc Save2_1 (Save2_1Request) returns (Save2_1Response);
   rpc SetOrientationStyle (StoreSetOrientationStyleRequest) returns (SetOrientationStyleResponse);
   rpc SetSequenceType (StoreSetSequenceTypeRequest) returns (SetSequenceTypeResponse);
+  rpc ToString (StoreToStringRequest) returns (ToStringResponse);
+}
+
+service OrientedBoundingBoxService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GestureService {
@@ -1039,4 +1073,5 @@ service GestureService {
   rpc ToPath5_2 (ToPath5_2Request) returns (ToPath5_2Response);
   rpc ToPath4_3 (ToPath4_3Request) returns (ToPath4_3Response);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (GestureToStringRequest) returns (ToStringResponse);
 }

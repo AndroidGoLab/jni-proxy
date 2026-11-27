@@ -33,6 +33,25 @@ var environmentEnvironmentNewEnvironmentCmd = &cobra.Command{
 	},
 }
 
+var environmentEnvironmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnvironmentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var environmentEnvironmentGetDataDirectoryCmd = &cobra.Command{
 	Use:   "get-data-directory",
 	Short: "GetDataDirectory RPC",
@@ -379,6 +398,8 @@ var environmentEnvironmentIsExternalStorageRemovable1_1Cmd = &cobra.Command{
 
 func init() {
 	environmentEnvironmentCmd.AddCommand(environmentEnvironmentNewEnvironmentCmd)
+	environmentEnvironmentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	environmentEnvironmentCmd.AddCommand(environmentEnvironmentToStringCmd)
 	environmentEnvironmentGetDataDirectoryCmd.Flags().Int64("handle", 0, "handle (int64)")
 	environmentEnvironmentCmd.AddCommand(environmentEnvironmentGetDataDirectoryCmd)
 	environmentEnvironmentGetDownloadCacheDirectoryCmd.Flags().Int64("handle", 0, "handle (int64)")

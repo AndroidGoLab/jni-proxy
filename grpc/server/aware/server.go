@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/aware"
@@ -165,6 +164,20 @@ func (s *WifiAwareManagerServer) SetOpportunisticModeEnabled(ctx context.Context
 	return &pb.SetOpportunisticModeEnabledResponse{}, nil
 }
 
+func (s *WifiAwareManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewWifiAwareManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // IdentityChangedListenerServer implements pb.IdentityChangedListenerServiceServer.
 type IdentityChangedListenerServer struct {
 	pb.UnimplementedIdentityChangedListenerServiceServer
@@ -211,6 +224,20 @@ func (s *IdentityChangedListenerServer) OnIdentityChanged(ctx context.Context, r
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnIdentityChangedResponse{}, nil
+}
+
+func (s *IdentityChangedListenerServer) ToString(ctx context.Context, req *pb.IdentityChangedListenerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IdentityChangedListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ParcelablePeerHandleServer implements pb.ParcelablePeerHandleServiceServer.
@@ -260,6 +287,20 @@ func (s *ParcelablePeerHandleServer) WriteToParcel(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ParcelablePeerHandleServer) ToString(ctx context.Context, req *pb.ParcelablePeerHandleToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ParcelablePeerHandle{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ResourcesServer implements pb.ResourcesServiceServer.
@@ -351,6 +392,20 @@ func (s *ResourcesServer) WriteToParcel(ctx context.Context, req *pb.ResourcesWr
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ResourcesServer) ToString(ctx context.Context, req *pb.ResourcesToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Resources{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DiscoverySessionCallbackServer implements pb.DiscoverySessionCallbackServiceServer.
@@ -609,6 +664,20 @@ func (s *DiscoverySessionCallbackServer) OnSubscribeStarted(ctx context.Context,
 	return &pb.OnSubscribeStartedResponse{}, nil
 }
 
+func (s *DiscoverySessionCallbackServer) ToString(ctx context.Context, req *pb.DiscoverySessionCallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AttachCallbackServer implements pb.AttachCallbackServiceServer.
 type AttachCallbackServer struct {
 	pb.UnimplementedAttachCallbackServiceServer
@@ -668,4 +737,18 @@ func (s *AttachCallbackServer) OnAwareSessionTerminated(ctx context.Context, req
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAwareSessionTerminatedResponse{}, nil
+}
+
+func (s *AttachCallbackServer) ToString(ctx context.Context, req *pb.AttachCallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AttachCallback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

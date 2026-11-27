@@ -812,6 +812,15 @@ func NewRegionOpClient(cc grpc.ClientConnInterface) *RegionOpClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *RegionOpClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RegionOpToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *RegionOpClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -828,6 +837,29 @@ func (c *RegionOpClient) ValueOf(ctx context.Context, arg0 string) (int64, error
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// DrawFilterClient wraps the gRPC DrawFilterService client.
+type DrawFilterClient struct {
+	svc pb.DrawFilterServiceClient
+}
+
+// NewDrawFilterClient creates a new DrawFilter client.
+func NewDrawFilterClient(cc grpc.ClientConnInterface) *DrawFilterClient {
+	return &DrawFilterClient{
+		svc: pb.NewDrawFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DrawFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -946,6 +978,17 @@ func (c *SurfaceTextureClient) UpdateTexImage(ctx context.Context, handle int64)
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceTextureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceTextureOnFrameAvailableListenerClient wraps the gRPC SurfaceTextureOnFrameAvailableListenerService client.
 type SurfaceTextureOnFrameAvailableListenerClient struct {
 	svc pb.SurfaceTextureOnFrameAvailableListenerServiceClient
@@ -964,6 +1007,59 @@ func (c *SurfaceTextureOnFrameAvailableListenerClient) OnFrameAvailable(ctx cont
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceTextureOnFrameAvailableListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SurfaceTextureOnFrameAvailableListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SurfaceTextureOutOfResourcesExceptionClient wraps the gRPC SurfaceTextureOutOfResourcesExceptionService client.
+type SurfaceTextureOutOfResourcesExceptionClient struct {
+	svc pb.SurfaceTextureOutOfResourcesExceptionServiceClient
+}
+
+// NewSurfaceTextureOutOfResourcesExceptionClient creates a new SurfaceTextureOutOfResourcesException client.
+func NewSurfaceTextureOutOfResourcesExceptionClient(cc grpc.ClientConnInterface) *SurfaceTextureOutOfResourcesExceptionClient {
+	return &SurfaceTextureOutOfResourcesExceptionClient{
+		svc: pb.NewSurfaceTextureOutOfResourcesExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceTextureOutOfResourcesExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SurfaceTextureOutOfResourcesExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ColorFilterClient wraps the gRPC ColorFilterService client.
+type ColorFilterClient struct {
+	svc pb.ColorFilterServiceClient
+}
+
+// NewColorFilterClient creates a new ColorFilter client.
+func NewColorFilterClient(cc grpc.ClientConnInterface) *ColorFilterClient {
+	return &ColorFilterClient{
+		svc: pb.NewColorFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ColorMatrixClient wraps the gRPC ColorMatrixService client.
@@ -1100,6 +1196,17 @@ func (c *ColorMatrixClient) SetYUV2RGB(ctx context.Context, handle int64) error 
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorMatrixClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RecordingCanvasClient wraps the gRPC RecordingCanvasService client.
@@ -1811,6 +1918,15 @@ func (c *RecordingCanvasClient) SetDensity(ctx context.Context, arg0 int32) erro
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RecordingCanvasClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RecordingCanvasToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RectFClient wraps the gRPC RectFService client.
@@ -2800,6 +2916,15 @@ func NewMatrixScaleToFitClient(cc grpc.ClientConnInterface) *MatrixScaleToFitCli
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *MatrixScaleToFitClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MatrixScaleToFitToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *MatrixScaleToFitClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -2816,6 +2941,29 @@ func (c *MatrixScaleToFitClient) ValueOf(ctx context.Context, arg0 string) (int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// PathEffectClient wraps the gRPC PathEffectService client.
+type PathEffectClient struct {
+	svc pb.PathEffectServiceClient
+}
+
+// NewPathEffectClient creates a new PathEffect client.
+func NewPathEffectClient(cc grpc.ClientConnInterface) *PathEffectClient {
+	return &PathEffectClient{
+		svc: pb.NewPathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2952,6 +3100,17 @@ func (c *HardwareRendererClient) Stop(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HardwareRendererClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsDrawingEnabled calls the IsDrawingEnabled RPC.
 func (c *HardwareRendererClient) IsDrawingEnabled(ctx context.Context, handle int64) (bool, error) {
 	resp, err := c.svc.IsDrawingEnabled(ctx, &pb.IsDrawingEnabledRequest{
@@ -3023,6 +3182,38 @@ func (c *HardwareRendererFrameRenderRequestClient) SyncAndDraw(ctx context.Conte
 	resp, err := c.svc.SyncAndDraw(ctx, &pb.SyncAndDrawRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HardwareRendererFrameRenderRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HardwareRendererFrameRenderRequestToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MaskFilterClient wraps the gRPC MaskFilterService client.
+type MaskFilterClient struct {
+	svc pb.MaskFilterServiceClient
+}
+
+// NewMaskFilterClient creates a new MaskFilter client.
+func NewMaskFilterClient(cc grpc.ClientConnInterface) *MaskFilterClient {
+	return &MaskFilterClient{
+		svc: pb.NewMaskFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MaskFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3209,6 +3400,17 @@ func (c *RuntimeColorFilterClient) SetIntUniform2_4(ctx context.Context, handle 
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RuntimeColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PointFClient wraps the gRPC PointFService client.
@@ -3965,6 +4167,17 @@ func (c *PathClient) Transform2_1(ctx context.Context, handle int64, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PathClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PathDirectionClient wraps the gRPC PathDirectionService client.
 type PathDirectionClient struct {
 	svc pb.PathDirectionServiceClient
@@ -3975,6 +4188,15 @@ func NewPathDirectionClient(cc grpc.ClientConnInterface) *PathDirectionClient {
 	return &PathDirectionClient{
 		svc: pb.NewPathDirectionServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PathDirectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathDirectionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4009,6 +4231,15 @@ func NewPathFillTypeClient(cc grpc.ClientConnInterface) *PathFillTypeClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *PathFillTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathFillTypeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *PathFillTypeClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -4039,6 +4270,15 @@ func NewPathOpClient(cc grpc.ClientConnInterface) *PathOpClient {
 	return &PathOpClient{
 		svc: pb.NewPathOpServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PathOpClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathOpToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4159,6 +4399,40 @@ func (c *PathMeasureClient) SetPath(ctx context.Context, handle int64, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PathMeasureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PorterDuffXfermodeClient wraps the gRPC PorterDuffXfermodeService client.
+type PorterDuffXfermodeClient struct {
+	svc pb.PorterDuffXfermodeServiceClient
+}
+
+// NewPorterDuffXfermodeClient creates a new PorterDuffXfermode client.
+func NewPorterDuffXfermodeClient(cc grpc.ClientConnInterface) *PorterDuffXfermodeClient {
+	return &PorterDuffXfermodeClient{
+		svc: pb.NewPorterDuffXfermodeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PorterDuffXfermodeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PorterDuffColorFilterClient wraps the gRPC PorterDuffColorFilterService client.
 type PorterDuffColorFilterClient struct {
 	svc pb.PorterDuffColorFilterServiceClient
@@ -4194,6 +4468,40 @@ func (c *PorterDuffColorFilterClient) HashCode(ctx context.Context, handle int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PorterDuffColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PorterDuffClient wraps the gRPC PorterDuffService client.
+type PorterDuffClient struct {
+	svc pb.PorterDuffServiceClient
+}
+
+// NewPorterDuffClient creates a new PorterDuff client.
+func NewPorterDuffClient(cc grpc.ClientConnInterface) *PorterDuffClient {
+	return &PorterDuffClient{
+		svc: pb.NewPorterDuffServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PorterDuffClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PorterDuffModeClient wraps the gRPC PorterDuffModeService client.
 type PorterDuffModeClient struct {
 	svc pb.PorterDuffModeServiceClient
@@ -4204,6 +4512,15 @@ func NewPorterDuffModeClient(cc grpc.ClientConnInterface) *PorterDuffModeClient 
 	return &PorterDuffModeClient{
 		svc: pb.NewPorterDuffModeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PorterDuffModeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PorterDuffModeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4236,6 +4553,15 @@ func NewBlendModeClient(cc grpc.ClientConnInterface) *BlendModeClient {
 	return &BlendModeClient{
 		svc: pb.NewBlendModeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BlendModeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BlendModeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4281,6 +4607,15 @@ func (c *PostProcessorClient) OnPostProcess(ctx context.Context, arg0 int64) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PostProcessorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PostProcessorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ColorMatrixColorFilterClient wraps the gRPC ColorMatrixColorFilterService client.
 type ColorMatrixColorFilterClient struct {
 	svc pb.ColorMatrixColorFilterServiceClient
@@ -4300,6 +4635,17 @@ func (c *ColorMatrixColorFilterClient) GetColorMatrix(ctx context.Context, handl
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorMatrixColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ColorClient wraps the gRPC ColorService client.
@@ -5153,6 +5499,52 @@ func (c *PointClient) WriteToParcel(ctx context.Context, handle int64, arg0 int6
 	return err
 }
 
+// PaintFlagsDrawFilterClient wraps the gRPC PaintFlagsDrawFilterService client.
+type PaintFlagsDrawFilterClient struct {
+	svc pb.PaintFlagsDrawFilterServiceClient
+}
+
+// NewPaintFlagsDrawFilterClient creates a new PaintFlagsDrawFilter client.
+func NewPaintFlagsDrawFilterClient(cc grpc.ClientConnInterface) *PaintFlagsDrawFilterClient {
+	return &PaintFlagsDrawFilterClient{
+		svc: pb.NewPaintFlagsDrawFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PaintFlagsDrawFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CornerPathEffectClient wraps the gRPC CornerPathEffectService client.
+type CornerPathEffectClient struct {
+	svc pb.CornerPathEffectServiceClient
+}
+
+// NewCornerPathEffectClient creates a new CornerPathEffect client.
+func NewCornerPathEffectClient(cc grpc.ClientConnInterface) *CornerPathEffectClient {
+	return &CornerPathEffectClient{
+		svc: pb.NewCornerPathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CornerPathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MeshSpecificationClient wraps the gRPC MeshSpecificationService client.
 type MeshSpecificationClient struct {
 	svc pb.MeshSpecificationServiceClient
@@ -5163,6 +5555,15 @@ func NewMeshSpecificationClient(cc grpc.ClientConnInterface) *MeshSpecificationC
 	return &MeshSpecificationClient{
 		svc: pb.NewMeshSpecificationServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MeshSpecificationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MeshSpecificationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Make5 calls the Make5 RPC.
@@ -5380,6 +5781,15 @@ func (c *MovieClient) Width(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MovieClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MovieToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DecodeByteArray calls the DecodeByteArray RPC.
 func (c *MovieClient) DecodeByteArray(ctx context.Context, arg0 int64, arg1 int32, arg2 int32) (int64, error) {
 	resp, err := c.svc.DecodeByteArray(ctx, &pb.DecodeByteArrayRequest{
@@ -5488,6 +5898,17 @@ func (c *HardwareBufferRendererClient) SetLightSourceGeometry(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HardwareBufferRendererClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HardwareBufferRendererRenderRequestClient wraps the gRPC HardwareBufferRendererRenderRequestService client.
 type HardwareBufferRendererRenderRequestClient struct {
 	svc pb.HardwareBufferRendererRenderRequestServiceClient
@@ -5522,6 +5943,15 @@ func (c *HardwareBufferRendererRenderRequestClient) SetColorSpace(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HardwareBufferRendererRenderRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HardwareBufferRendererRenderRequestToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HardwareBufferRendererRenderResultClient wraps the gRPC HardwareBufferRendererRenderResultService client.
 type HardwareBufferRendererRenderResultClient struct {
 	svc pb.HardwareBufferRendererRenderResultServiceClient
@@ -5548,6 +5978,15 @@ func (c *HardwareBufferRendererRenderResultClient) GetStatus(ctx context.Context
 	resp, err := c.svc.GetStatus(ctx, &pb.GetStatusRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HardwareBufferRendererRenderResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.HardwareBufferRendererRenderResultToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5744,6 +6183,15 @@ func (c *PathIteratorClient) Next0_2(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PathIteratorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathIteratorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PathIteratorSegmentClient wraps the gRPC PathIteratorSegmentService client.
 type PathIteratorSegmentClient struct {
 	svc pb.PathIteratorSegmentServiceClient
@@ -5779,6 +6227,61 @@ func (c *PathIteratorSegmentClient) GetVerb(ctx context.Context) (int32, error) 
 	resp, err := c.svc.GetVerb(ctx, &pb.GetVerbRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PathIteratorSegmentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathIteratorSegmentToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// EmbossMaskFilterClient wraps the gRPC EmbossMaskFilterService client.
+type EmbossMaskFilterClient struct {
+	svc pb.EmbossMaskFilterServiceClient
+}
+
+// NewEmbossMaskFilterClient creates a new EmbossMaskFilter client.
+func NewEmbossMaskFilterClient(cc grpc.ClientConnInterface) *EmbossMaskFilterClient {
+	return &EmbossMaskFilterClient{
+		svc: pb.NewEmbossMaskFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EmbossMaskFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SumPathEffectClient wraps the gRPC SumPathEffectService client.
+type SumPathEffectClient struct {
+	svc pb.SumPathEffectServiceClient
+}
+
+// NewSumPathEffectClient creates a new SumPathEffect client.
+func NewSumPathEffectClient(cc grpc.ClientConnInterface) *SumPathEffectClient {
+	return &SumPathEffectClient{
+		svc: pb.NewSumPathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SumPathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5936,6 +6439,17 @@ func (c *CameraClient) Translate(ctx context.Context, handle int64, arg0 float32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ParcelableColorSpaceClient wraps the gRPC ParcelableColorSpaceService client.
 type ParcelableColorSpaceClient struct {
 	svc pb.ParcelableColorSpaceServiceClient
@@ -6001,6 +6515,17 @@ func (c *ParcelableColorSpaceClient) WriteToParcel(ctx context.Context, handle i
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ParcelableColorSpaceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IsParcelable calls the IsParcelable RPC.
@@ -6167,6 +6692,63 @@ func (c *MeshClient) SetIntUniform2_4(ctx context.Context, handle int64, arg0 st
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MeshClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// XfermodeClient wraps the gRPC XfermodeService client.
+type XfermodeClient struct {
+	svc pb.XfermodeServiceClient
+}
+
+// NewXfermodeClient creates a new Xfermode client.
+func NewXfermodeClient(cc grpc.ClientConnInterface) *XfermodeClient {
+	return &XfermodeClient{
+		svc: pb.NewXfermodeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *XfermodeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// RadialGradientClient wraps the gRPC RadialGradientService client.
+type RadialGradientClient struct {
+	svc pb.RadialGradientServiceClient
+}
+
+// NewRadialGradientClient creates a new RadialGradient client.
+func NewRadialGradientClient(cc grpc.ClientConnInterface) *RadialGradientClient {
+	return &RadialGradientClient{
+		svc: pb.NewRadialGradientServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RadialGradientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ImageDecoderClient wraps the gRPC ImageDecoderService client.
@@ -6348,6 +6930,15 @@ func (c *ImageDecoderClient) SetUnpremultipliedRequired(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ImageDecoderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateSource2 calls the CreateSource2 RPC.
 func (c *ImageDecoderClient) CreateSource2(ctx context.Context, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.CreateSource2(ctx, &pb.CreateSource2Request{
@@ -6506,6 +7097,15 @@ func (c *ImageDecoderDecodeExceptionClient) GetSource(ctx context.Context) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ImageDecoderDecodeExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderDecodeExceptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ImageDecoderImageInfoClient wraps the gRPC ImageDecoderImageInfoService client.
 type ImageDecoderImageInfoClient struct {
 	svc pb.ImageDecoderImageInfoServiceClient
@@ -6554,6 +7154,15 @@ func (c *ImageDecoderImageInfoClient) IsAnimated(ctx context.Context) (bool, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ImageDecoderImageInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderImageInfoToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ImageDecoderOnHeaderDecodedListenerClient wraps the gRPC ImageDecoderOnHeaderDecodedListenerService client.
 type ImageDecoderOnHeaderDecodedListenerClient struct {
 	svc pb.ImageDecoderOnHeaderDecodedListenerServiceClient
@@ -6576,6 +7185,15 @@ func (c *ImageDecoderOnHeaderDecodedListenerClient) OnHeaderDecoded(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ImageDecoderOnHeaderDecodedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderOnHeaderDecodedListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ImageDecoderOnPartialImageListenerClient wraps the gRPC ImageDecoderOnPartialImageListenerService client.
 type ImageDecoderOnPartialImageListenerClient struct {
 	svc pb.ImageDecoderOnPartialImageListenerServiceClient
@@ -6595,6 +7213,36 @@ func (c *ImageDecoderOnPartialImageListenerClient) OnPartialImage(ctx context.Co
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ImageDecoderOnPartialImageListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderOnPartialImageListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ImageDecoderSourceClient wraps the gRPC ImageDecoderSourceService client.
+type ImageDecoderSourceClient struct {
+	svc pb.ImageDecoderSourceServiceClient
+}
+
+// NewImageDecoderSourceClient creates a new ImageDecoderSource client.
+func NewImageDecoderSourceClient(cc grpc.ClientConnInterface) *ImageDecoderSourceClient {
+	return &ImageDecoderSourceClient{
+		svc: pb.NewImageDecoderSourceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ImageDecoderSourceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ImageDecoderSourceToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6701,6 +7349,17 @@ func (c *YuvImageClient) GetYuvFormat(ctx context.Context, handle int64) (int32,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *YuvImageClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6887,6 +7546,17 @@ func (c *RuntimeXfermodeClient) SetIntUniform2_4(ctx context.Context, handle int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RuntimeXfermodeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // RuntimeShaderClient wraps the gRPC RuntimeShaderService client.
@@ -7083,6 +7753,17 @@ func (c *RuntimeShaderClient) SetIntUniform2_4(ctx context.Context, handle int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RuntimeShaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ImageFormatClient wraps the gRPC ImageFormatService client.
 type ImageFormatClient struct {
 	svc pb.ImageFormatServiceClient
@@ -7093,6 +7774,17 @@ func NewImageFormatClient(cc grpc.ClientConnInterface) *ImageFormatClient {
 	return &ImageFormatClient{
 		svc: pb.NewImageFormatServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ImageFormatClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetBitsPerPixel calls the GetBitsPerPixel RPC.
@@ -7137,6 +7829,17 @@ func (c *LightingColorFilterClient) GetColorMultiply(ctx context.Context, handle
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LightingColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7196,6 +7899,15 @@ func (c *BitmapRegionDecoderClient) IsRecycled(ctx context.Context) (bool, error
 func (c *BitmapRegionDecoderClient) Recycle(ctx context.Context) error {
 	_, err := c.svc.Recycle(ctx, &pb.RecycleRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BitmapRegionDecoderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BitmapRegionDecoderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // NewInstance1 calls the NewInstance1 RPC.
@@ -7611,6 +8323,15 @@ func NewColorSpaceAdaptationClient(cc grpc.ClientConnInterface) *ColorSpaceAdapt
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ColorSpaceAdaptationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceAdaptationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *ColorSpaceAdaptationClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -7694,6 +8415,15 @@ func (c *ColorSpaceConnectorClient) Transform1_1(ctx context.Context, arg0 int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ColorSpaceConnectorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceConnectorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ColorSpaceModelClient wraps the gRPC ColorSpaceModelService client.
 type ColorSpaceModelClient struct {
 	svc pb.ColorSpaceModelServiceClient
@@ -7711,6 +8441,15 @@ func (c *ColorSpaceModelClient) GetComponentCount(ctx context.Context) (int32, e
 	resp, err := c.svc.GetComponentCount(ctx, &pb.ColorSpaceModelGetComponentCountRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorSpaceModelClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceModelToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7747,6 +8486,15 @@ func NewColorSpaceNamedClient(cc grpc.ClientConnInterface) *ColorSpaceNamedClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ColorSpaceNamedClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceNamedToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *ColorSpaceNamedClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -7777,6 +8525,15 @@ func NewColorSpaceRenderIntentClient(cc grpc.ClientConnInterface) *ColorSpaceRen
 	return &ColorSpaceRenderIntentClient{
 		svc: pb.NewColorSpaceRenderIntentServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorSpaceRenderIntentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceRenderIntentToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -8048,6 +8805,15 @@ func (c *ColorSpaceRgbClient) ToXyz(ctx context.Context, arg0 int64) (int64, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ColorSpaceRgbClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ColorSpaceRgbToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PictureClient wraps the gRPC PictureService client.
 type PictureClient struct {
 	svc pb.PictureServiceClient
@@ -8119,6 +8885,17 @@ func (c *PictureClient) RequiresHardwareAcceleration(ctx context.Context, handle
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PictureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8366,6 +9143,17 @@ func (c *GainmapClient) WriteToParcel(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GainmapClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RenderEffectClient wraps the gRPC RenderEffectService client.
 type RenderEffectClient struct {
 	svc pb.RenderEffectServiceClient
@@ -8376,6 +9164,15 @@ func NewRenderEffectClient(cc grpc.ClientConnInterface) *RenderEffectClient {
 	return &RenderEffectClient{
 		svc: pb.NewRenderEffectServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderEffectClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RenderEffectToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateBitmapEffect1 calls the CreateBitmapEffect1 RPC.
@@ -8521,6 +9318,29 @@ func (c *RenderEffectClient) CreateShaderEffect(ctx context.Context, arg0 int64)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// LinearGradientClient wraps the gRPC LinearGradientService client.
+type LinearGradientClient struct {
+	svc pb.LinearGradientServiceClient
+}
+
+// NewLinearGradientClient creates a new LinearGradient client.
+func NewLinearGradientClient(cc grpc.ClientConnInterface) *LinearGradientClient {
+	return &LinearGradientClient{
+		svc: pb.NewLinearGradientServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LinearGradientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8712,6 +9532,109 @@ func (c *OutlineClient) SetRoundRect5_1(ctx context.Context, handle int64, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OutlineClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ComposePathEffectClient wraps the gRPC ComposePathEffectService client.
+type ComposePathEffectClient struct {
+	svc pb.ComposePathEffectServiceClient
+}
+
+// NewComposePathEffectClient creates a new ComposePathEffect client.
+func NewComposePathEffectClient(cc grpc.ClientConnInterface) *ComposePathEffectClient {
+	return &ComposePathEffectClient{
+		svc: pb.NewComposePathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ComposePathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SweepGradientClient wraps the gRPC SweepGradientService client.
+type SweepGradientClient struct {
+	svc pb.SweepGradientServiceClient
+}
+
+// NewSweepGradientClient creates a new SweepGradient client.
+func NewSweepGradientClient(cc grpc.ClientConnInterface) *SweepGradientClient {
+	return &SweepGradientClient{
+		svc: pb.NewSweepGradientServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SweepGradientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DashPathEffectClient wraps the gRPC DashPathEffectService client.
+type DashPathEffectClient struct {
+	svc pb.DashPathEffectServiceClient
+}
+
+// NewDashPathEffectClient creates a new DashPathEffect client.
+func NewDashPathEffectClient(cc grpc.ClientConnInterface) *DashPathEffectClient {
+	return &DashPathEffectClient{
+		svc: pb.NewDashPathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DashPathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BlurMaskFilterClient wraps the gRPC BlurMaskFilterService client.
+type BlurMaskFilterClient struct {
+	svc pb.BlurMaskFilterServiceClient
+}
+
+// NewBlurMaskFilterClient creates a new BlurMaskFilter client.
+func NewBlurMaskFilterClient(cc grpc.ClientConnInterface) *BlurMaskFilterClient {
+	return &BlurMaskFilterClient{
+		svc: pb.NewBlurMaskFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BlurMaskFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BlurMaskFilterBlurClient wraps the gRPC BlurMaskFilterBlurService client.
 type BlurMaskFilterBlurClient struct {
 	svc pb.BlurMaskFilterBlurServiceClient
@@ -8722,6 +9645,15 @@ func NewBlurMaskFilterBlurClient(cc grpc.ClientConnInterface) *BlurMaskFilterBlu
 	return &BlurMaskFilterBlurClient{
 		svc: pb.NewBlurMaskFilterBlurServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BlurMaskFilterBlurClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BlurMaskFilterBlurToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -8756,6 +9688,17 @@ func NewPixelFormatClient(cc grpc.ClientConnInterface) *PixelFormatClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *PixelFormatClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FormatHasAlpha calls the FormatHasAlpha RPC.
 func (c *PixelFormatClient) FormatHasAlpha(ctx context.Context, handle int64, arg0 int32) (bool, error) {
 	resp, err := c.svc.FormatHasAlpha(ctx, &pb.FormatHasAlphaRequest{
@@ -8788,6 +9731,17 @@ func NewBitmapFactoryClient(cc grpc.ClientConnInterface) *BitmapFactoryClient {
 	return &BitmapFactoryClient{
 		svc: pb.NewBitmapFactoryServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BitmapFactoryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DecodeByteArray3 calls the DecodeByteArray3 RPC.
@@ -8957,6 +9911,38 @@ func (c *BitmapFactoryOptionsClient) RequestCancelDecode(ctx context.Context) er
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BitmapFactoryOptionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BitmapFactoryOptionsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PathDashPathEffectClient wraps the gRPC PathDashPathEffectService client.
+type PathDashPathEffectClient struct {
+	svc pb.PathDashPathEffectServiceClient
+}
+
+// NewPathDashPathEffectClient creates a new PathDashPathEffect client.
+func NewPathDashPathEffectClient(cc grpc.ClientConnInterface) *PathDashPathEffectClient {
+	return &PathDashPathEffectClient{
+		svc: pb.NewPathDashPathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PathDashPathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PathDashPathEffectStyleClient wraps the gRPC PathDashPathEffectStyleService client.
 type PathDashPathEffectStyleClient struct {
 	svc pb.PathDashPathEffectStyleServiceClient
@@ -8967,6 +9953,15 @@ func NewPathDashPathEffectStyleClient(cc grpc.ClientConnInterface) *PathDashPath
 	return &PathDashPathEffectStyleClient{
 		svc: pb.NewPathDashPathEffectStyleServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PathDashPathEffectStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PathDashPathEffectStyleToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -9130,6 +10125,17 @@ func (c *NinePatchClient) SetPaint(ctx context.Context, handle int64, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *NinePatchClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsNinePatchChunk calls the IsNinePatchChunk RPC.
 func (c *NinePatchClient) IsNinePatchChunk(ctx context.Context, handle int64, arg0 int64) (bool, error) {
 	resp, err := c.svc.IsNinePatchChunk(ctx, &pb.IsNinePatchChunkRequest{
@@ -9162,6 +10168,40 @@ func (c *RegionIteratorClient) Next(ctx context.Context, handle int64, arg0 int6
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RegionIteratorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DiscretePathEffectClient wraps the gRPC DiscretePathEffectService client.
+type DiscretePathEffectClient struct {
+	svc pb.DiscretePathEffectServiceClient
+}
+
+// NewDiscretePathEffectClient creates a new DiscretePathEffect client.
+func NewDiscretePathEffectClient(cc grpc.ClientConnInterface) *DiscretePathEffectClient {
+	return &DiscretePathEffectClient{
+		svc: pb.NewDiscretePathEffectServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DiscretePathEffectClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9951,6 +10991,17 @@ func (c *RenderNodeClient) SetUseCompositingLayer(ctx context.Context, handle in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RenderNodeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BitmapShaderClient wraps the gRPC BitmapShaderService client.
 type BitmapShaderClient struct {
 	svc pb.BitmapShaderServiceClient
@@ -10012,6 +11063,17 @@ func (c *BitmapShaderClient) SetOverrideGainmap(ctx context.Context, handle int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BitmapShaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ShaderClient wraps the gRPC ShaderService client.
 type ShaderClient struct {
 	svc pb.ShaderServiceClient
@@ -10045,6 +11107,17 @@ func (c *ShaderClient) SetLocalMatrix(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ShaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ShaderTileModeClient wraps the gRPC ShaderTileModeService client.
 type ShaderTileModeClient struct {
 	svc pb.ShaderTileModeServiceClient
@@ -10055,6 +11128,15 @@ func NewShaderTileModeClient(cc grpc.ClientConnInterface) *ShaderTileModeClient 
 	return &ShaderTileModeClient{
 		svc: pb.NewShaderTileModeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ShaderTileModeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ShaderTileModeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -10335,6 +11417,17 @@ func (c *BlendModeColorFilterClient) HashCode(ctx context.Context, handle int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BlendModeColorFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InterpolatorClient wraps the gRPC InterpolatorService client.
 type InterpolatorClient struct {
 	svc pb.InterpolatorServiceClient
@@ -10446,6 +11539,17 @@ func (c *InterpolatorClient) TimeToValues2_1(ctx context.Context, handle int64, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InterpolatorResultClient wraps the gRPC InterpolatorResultService client.
 type InterpolatorResultClient struct {
 	svc pb.InterpolatorResultServiceClient
@@ -10456,6 +11560,15 @@ func NewInterpolatorResultClient(cc grpc.ClientConnInterface) *InterpolatorResul
 	return &InterpolatorResultClient{
 		svc: pb.NewInterpolatorResultServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InterpolatorResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InterpolatorResultToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -10474,6 +11587,29 @@ func (c *InterpolatorResultClient) ValueOf(ctx context.Context, arg0 string) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ComposeShaderClient wraps the gRPC ComposeShaderService client.
+type ComposeShaderClient struct {
+	svc pb.ComposeShaderServiceClient
+}
+
+// NewComposeShaderClient creates a new ComposeShader client.
+func NewComposeShaderClient(cc grpc.ClientConnInterface) *ComposeShaderClient {
+	return &ComposeShaderClient{
+		svc: pb.NewComposeShaderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ComposeShaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

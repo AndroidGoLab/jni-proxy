@@ -235,6 +235,22 @@ var voiceInteractionSessionServiceOnTrimMemoryCmd = &cobra.Command{
 	},
 }
 
+var voiceInteractionSessionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var voiceInteractionServiceCmd = &cobra.Command{
 	Use:   "interaction-service",
 	Short: "InteractionServiceService operations",
@@ -463,6 +479,25 @@ var voiceInteractionServiceShowSessionCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.ShowSession(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionServiceServiceClient(grpcConn)
+		req := &pb.InteractionServiceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1678,6 +1713,25 @@ var voiceInteractionSessionUnregisterVisibleActivityCallbackCmd = &cobra.Command
 	},
 }
 
+var voiceInteractionSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionServiceClient(grpcConn)
+		req := &pb.InteractionSessionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var voiceInteractionSessionAbortVoiceRequestCmd = &cobra.Command{
 	Use:   "interaction-session-abort-voice-request",
 	Short: "InteractionSessionAbortVoiceRequestService operations",
@@ -1734,6 +1788,22 @@ var voiceInteractionSessionAbortVoiceRequestSendAbortResultCmd = &cobra.Command{
 	},
 }
 
+var voiceInteractionSessionAbortVoiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionAbortVoiceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var voiceInteractionSessionActivityIdCmd = &cobra.Command{
 	Use:   "interaction-session-activity-id",
 	Short: "InteractionSessionActivityIdService operations",
@@ -1767,6 +1837,22 @@ var voiceInteractionSessionActivityIdHashCodeCmd = &cobra.Command{
 		client := pb.NewInteractionSessionActivityIdServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionSessionActivityIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionActivityIdServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1891,6 +1977,22 @@ var voiceInteractionSessionAssistStateIsFocusedCmd = &cobra.Command{
 	},
 }
 
+var voiceInteractionSessionAssistStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionAssistStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var voiceInteractionSessionCommandRequestCmd = &cobra.Command{
 	Use:   "interaction-session-command-request",
 	Short: "InteractionSessionCommandRequestService operations",
@@ -1943,6 +2045,22 @@ var voiceInteractionSessionCommandRequestSendResultCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SendResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionSessionCommandRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionCommandRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2006,6 +2124,22 @@ var voiceInteractionSessionCompleteVoiceRequestSendCompleteResultCmd = &cobra.Co
 	},
 }
 
+var voiceInteractionSessionCompleteVoiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionCompleteVoiceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var voiceInteractionSessionConfirmationRequestCmd = &cobra.Command{
 	Use:   "interaction-session-confirmation-request",
 	Short: "InteractionSessionConfirmationRequestService operations",
@@ -2058,6 +2192,43 @@ var voiceInteractionSessionConfirmationRequestSendConfirmationResultCmd = &cobra
 			req.Arg1 = v
 		}
 		resp, err := client.SendConfirmationResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionSessionConfirmationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionConfirmationRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionSessionInsetsCmd = &cobra.Command{
+	Use:   "interaction-session-insets",
+	Short: "InteractionSessionInsetsService operations",
+}
+
+var voiceInteractionSessionInsetsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionInsetsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2155,6 +2326,22 @@ var voiceInteractionSessionPickOptionRequestSendPickOptionResultCmd = &cobra.Com
 			req.Arg1 = v
 		}
 		resp, err := client.SendPickOptionResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var voiceInteractionSessionPickOptionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionPickOptionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2263,6 +2450,27 @@ var voiceInteractionSessionRequestToStringCmd = &cobra.Command{
 	},
 }
 
+var voiceInteractionSessionVisibleActivityCallbackCmd = &cobra.Command{
+	Use:   "interaction-session-visible-activity-callback",
+	Short: "InteractionSessionVisibleActivityCallbackService operations",
+}
+
+var voiceInteractionSessionVisibleActivityCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInteractionSessionVisibleActivityCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	voiceVisibleActivityInfoCmd.AddCommand(voiceVisibleActivityInfoDescribeContentsCmd)
 	voiceVisibleActivityInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2284,6 +2492,7 @@ func init() {
 	voiceInteractionSessionServiceCmd.AddCommand(voiceInteractionSessionServiceOnNewSessionCmd)
 	voiceInteractionSessionServiceOnTrimMemoryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	voiceInteractionSessionServiceCmd.AddCommand(voiceInteractionSessionServiceOnTrimMemoryCmd)
+	voiceInteractionSessionServiceCmd.AddCommand(voiceInteractionSessionServiceToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionServiceCmd)
 	voiceInteractionServiceCmd.AddCommand(voiceInteractionServiceNewInteractionServiceCmd)
 	voiceInteractionServiceGetDisabledShowContextCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -2314,6 +2523,8 @@ func init() {
 	voiceInteractionServiceShowSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionServiceShowSessionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	voiceInteractionServiceCmd.AddCommand(voiceInteractionServiceShowSessionCmd)
+	voiceInteractionServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	voiceInteractionServiceCmd.AddCommand(voiceInteractionServiceToStringCmd)
 	voiceInteractionServiceIsActiveServiceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	voiceInteractionServiceIsActiveServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionServiceIsActiveServiceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2482,15 +2693,19 @@ func init() {
 	voiceInteractionSessionUnregisterVisibleActivityCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	voiceInteractionSessionUnregisterVisibleActivityCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionCmd.AddCommand(voiceInteractionSessionUnregisterVisibleActivityCallbackCmd)
+	voiceInteractionSessionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	voiceInteractionSessionCmd.AddCommand(voiceInteractionSessionToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionCmd)
 	voiceInteractionSessionAbortVoiceRequestCmd.AddCommand(voiceInteractionSessionAbortVoiceRequestGetMessageCmd)
 	voiceInteractionSessionAbortVoiceRequestCmd.AddCommand(voiceInteractionSessionAbortVoiceRequestGetVoicePromptCmd)
 	voiceInteractionSessionAbortVoiceRequestSendAbortResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionAbortVoiceRequestCmd.AddCommand(voiceInteractionSessionAbortVoiceRequestSendAbortResultCmd)
+	voiceInteractionSessionAbortVoiceRequestCmd.AddCommand(voiceInteractionSessionAbortVoiceRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionAbortVoiceRequestCmd)
 	voiceInteractionSessionActivityIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionActivityIdCmd.AddCommand(voiceInteractionSessionActivityIdEqualsCmd)
 	voiceInteractionSessionActivityIdCmd.AddCommand(voiceInteractionSessionActivityIdHashCodeCmd)
+	voiceInteractionSessionActivityIdCmd.AddCommand(voiceInteractionSessionActivityIdToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionActivityIdCmd)
 	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateGetActivityIdCmd)
 	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateGetAssistContentCmd)
@@ -2499,24 +2714,30 @@ func init() {
 	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateGetCountCmd)
 	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateGetIndexCmd)
 	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateIsFocusedCmd)
+	voiceInteractionSessionAssistStateCmd.AddCommand(voiceInteractionSessionAssistStateToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionAssistStateCmd)
 	voiceInteractionSessionCommandRequestCmd.AddCommand(voiceInteractionSessionCommandRequestGetCommandCmd)
 	voiceInteractionSessionCommandRequestSendIntermediateResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionCommandRequestCmd.AddCommand(voiceInteractionSessionCommandRequestSendIntermediateResultCmd)
 	voiceInteractionSessionCommandRequestSendResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionCommandRequestCmd.AddCommand(voiceInteractionSessionCommandRequestSendResultCmd)
+	voiceInteractionSessionCommandRequestCmd.AddCommand(voiceInteractionSessionCommandRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionCommandRequestCmd)
 	voiceInteractionSessionCompleteVoiceRequestCmd.AddCommand(voiceInteractionSessionCompleteVoiceRequestGetMessageCmd)
 	voiceInteractionSessionCompleteVoiceRequestCmd.AddCommand(voiceInteractionSessionCompleteVoiceRequestGetVoicePromptCmd)
 	voiceInteractionSessionCompleteVoiceRequestSendCompleteResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionCompleteVoiceRequestCmd.AddCommand(voiceInteractionSessionCompleteVoiceRequestSendCompleteResultCmd)
+	voiceInteractionSessionCompleteVoiceRequestCmd.AddCommand(voiceInteractionSessionCompleteVoiceRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionCompleteVoiceRequestCmd)
 	voiceInteractionSessionConfirmationRequestCmd.AddCommand(voiceInteractionSessionConfirmationRequestGetPromptCmd)
 	voiceInteractionSessionConfirmationRequestCmd.AddCommand(voiceInteractionSessionConfirmationRequestGetVoicePromptCmd)
 	voiceInteractionSessionConfirmationRequestSendConfirmationResultCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	voiceInteractionSessionConfirmationRequestSendConfirmationResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	voiceInteractionSessionConfirmationRequestCmd.AddCommand(voiceInteractionSessionConfirmationRequestSendConfirmationResultCmd)
+	voiceInteractionSessionConfirmationRequestCmd.AddCommand(voiceInteractionSessionConfirmationRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionConfirmationRequestCmd)
+	voiceInteractionSessionInsetsCmd.AddCommand(voiceInteractionSessionInsetsToStringCmd)
+	voiceCmd.AddCommand(voiceInteractionSessionInsetsCmd)
 	voiceInteractionSessionPickOptionRequestCmd.AddCommand(voiceInteractionSessionPickOptionRequestGetOptionsCmd)
 	voiceInteractionSessionPickOptionRequestCmd.AddCommand(voiceInteractionSessionPickOptionRequestGetPromptCmd)
 	voiceInteractionSessionPickOptionRequestCmd.AddCommand(voiceInteractionSessionPickOptionRequestGetVoicePromptCmd)
@@ -2526,6 +2747,7 @@ func init() {
 	voiceInteractionSessionPickOptionRequestSendPickOptionResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	voiceInteractionSessionPickOptionRequestSendPickOptionResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	voiceInteractionSessionPickOptionRequestCmd.AddCommand(voiceInteractionSessionPickOptionRequestSendPickOptionResultCmd)
+	voiceInteractionSessionPickOptionRequestCmd.AddCommand(voiceInteractionSessionPickOptionRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionPickOptionRequestCmd)
 	voiceInteractionSessionRequestCmd.AddCommand(voiceInteractionSessionRequestCancelCmd)
 	voiceInteractionSessionRequestCmd.AddCommand(voiceInteractionSessionRequestGetCallingPackageCmd)
@@ -2534,5 +2756,7 @@ func init() {
 	voiceInteractionSessionRequestCmd.AddCommand(voiceInteractionSessionRequestIsActiveCmd)
 	voiceInteractionSessionRequestCmd.AddCommand(voiceInteractionSessionRequestToStringCmd)
 	voiceCmd.AddCommand(voiceInteractionSessionRequestCmd)
+	voiceInteractionSessionVisibleActivityCallbackCmd.AddCommand(voiceInteractionSessionVisibleActivityCallbackToStringCmd)
+	voiceCmd.AddCommand(voiceInteractionSessionVisibleActivityCallbackCmd)
 	rootCmd.AddCommand(voiceCmd)
 }

@@ -161,6 +161,17 @@ func (c *OutputStreamClient) WriteTag(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OutputStreamClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CheckFieldId calls the CheckFieldId RPC.
 func (c *OutputStreamClient) CheckFieldId(ctx context.Context, handle int64, arg0 int64, arg1 int64) (int32, error) {
 	resp, err := c.svc.CheckFieldId(ctx, &pb.CheckFieldIdRequest{

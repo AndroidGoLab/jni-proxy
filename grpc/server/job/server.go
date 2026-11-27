@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/job"
@@ -268,6 +267,20 @@ func (s *PendingJobReasonsInfoServer) WriteToParcel(ctx context.Context, req *pb
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *PendingJobReasonsInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PendingJobReasonsInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SchedulerServer implements pb.SchedulerServiceServer.
 type SchedulerServer struct {
 	pb.UnimplementedSchedulerServiceServer
@@ -497,4 +510,18 @@ func (s *SchedulerServer) Schedule(ctx context.Context, req *pb.ScheduleRequest)
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScheduleResponse{Result: result}, nil
+}
+
+func (s *SchedulerServer) ToString(ctx context.Context, req *pb.SchedulerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewScheduler(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

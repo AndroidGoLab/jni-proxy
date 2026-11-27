@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/gsm"
@@ -402,6 +401,20 @@ func (s *SmsMessageServer) IsStatusReportMessage(ctx context.Context, req *pb.Is
 	return &pb.IsStatusReportMessageResponse{Result: result}, nil
 }
 
+func (s *SmsMessageServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SmsMessage{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *SmsMessageServer) CalculateLength2(ctx context.Context, req *pb.CalculateLength2Request) (*pb.CalculateLength2Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -662,7 +675,7 @@ func (s *CellLocationServer) SetStateInvalid(ctx context.Context, req *pb.SetSta
 	return &pb.SetStateInvalidResponse{}, nil
 }
 
-func (s *CellLocationServer) ToString(ctx context.Context, req *pb.CellLocationToStringRequest) (*pb.ToStringResponse, error) {
+func (s *CellLocationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

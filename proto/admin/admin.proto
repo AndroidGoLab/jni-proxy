@@ -22,6 +22,14 @@ message OnBindResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewFreezePeriodRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -47,14 +55,6 @@ message GetStartResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message GetDrawableAsIcon3Request {
   string arg0 = 1;
   string arg1 = 2;
@@ -74,6 +74,9 @@ message GetDrawableAsIcon4_1Request {
 
 message GetDrawableAsIcon4_1Response {
   int64 result = 1;
+}
+
+message DevicePolicyResourcesManagerToStringRequest {
 }
 
 message NewPackagePolicyRequest {
@@ -249,6 +252,9 @@ message SetShouldBlockNonMatchingNetworksResponse {
   int64 result = 1;
 }
 
+message PreferentialNetworkServiceConfigBuilderToStringRequest {
+}
+
 message DnsEventDescribeContentsRequest {
 }
 
@@ -344,6 +350,9 @@ message SetFactoryResetProtectionEnabledRequest {
 
 message SetFactoryResetProtectionEnabledResponse {
   int64 result = 1;
+}
+
+message FactoryResetProtectionPolicyBuilderToStringRequest {
 }
 
 message AcknowledgeDeviceCompliantRequest {
@@ -2607,6 +2616,9 @@ message WipeDeviceRequest {
 message WipeDeviceResponse {
 }
 
+message DevicePolicyManagerToStringRequest {
+}
+
 message IsMtePolicyEnforcedRequest {
 }
 
@@ -2622,12 +2634,25 @@ message OnInstallUpdateErrorRequest {
 message OnInstallUpdateErrorResponse {
 }
 
+message DevicePolicyManagerInstallSystemUpdateCallbackToStringRequest {
+}
+
 message OnApplicationUserDataClearedRequest {
   string arg0 = 1;
   bool arg1 = 2;
 }
 
 message OnApplicationUserDataClearedResponse {
+}
+
+message DevicePolicyManagerOnClearApplicationUserDataListenerToStringRequest {
+}
+
+message NewSecurityLogRequest {
+}
+
+message NewSecurityLogResponse {
+  int64 result = 1;
 }
 
 message SecurityLogSecurityEventDescribeContentsRequest {
@@ -2680,6 +2705,9 @@ message SecurityLogSecurityEventWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SecurityLogSecurityEventToStringRequest {
+}
+
 message NewManagedSubscriptionsPolicyRequest {
   int32 arg0 = 1;
 }
@@ -2716,6 +2744,9 @@ message OnReceiveRequest {
 }
 
 message OnReceiveResponse {
+}
+
+message PolicyUpdateReceiverToStringRequest {
 }
 
 message NewPolicyUpdateResultRequest {
@@ -3087,6 +3118,9 @@ message UnsafeStateExceptionWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message UnsafeStateExceptionToStringRequest {
+}
+
 message NewDelegatedAdminReceiverRequest {
 }
 
@@ -3107,6 +3141,9 @@ message TargetUserEqualsRequest {
 message TargetUserHashCodeRequest {
 }
 
+message TargetUserToStringRequest {
+}
+
 message NewWifiSsidPolicyRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -3124,12 +3161,18 @@ message GetSsidsResponse {
   int64 result = 1;
 }
 
+message DevicePolicyIdentifiersToStringRequest {
+}
+
 message GetIdentifierForUserRestrictionRequest {
   string arg0 = 1;
 }
 
 message GetIdentifierForUserRestrictionResponse {
   string result = 1;
+}
+
+message DevicePolicyResourcesToStringRequest {
 }
 
 message ConnectEventDescribeContentsRequest {
@@ -3294,6 +3337,9 @@ message NetworkEventWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message NetworkEventToStringRequest {
+}
+
 message SystemUpdatePolicyDescribeContentsRequest {
 }
 
@@ -3367,9 +3413,13 @@ message SystemUpdatePolicyValidationFailedExceptionWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SystemUpdatePolicyValidationFailedExceptionToStringRequest {
+}
+
 service DeviceAdminServiceService {
   rpc NewDeviceAdminService (NewDeviceAdminServiceRequest) returns (NewDeviceAdminServiceResponse);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FreezePeriodService {
@@ -3382,6 +3432,7 @@ service FreezePeriodService {
 service DevicePolicyResourcesManagerService {
   rpc GetDrawableAsIcon3 (GetDrawableAsIcon3Request) returns (GetDrawableAsIcon3Response);
   rpc GetDrawableAsIcon4_1 (GetDrawableAsIcon4_1Request) returns (GetDrawableAsIcon4_1Response);
+  rpc ToString (DevicePolicyResourcesManagerToStringRequest) returns (ToStringResponse);
 }
 
 service PackagePolicyService {
@@ -3392,6 +3443,7 @@ service PackagePolicyService {
   rpc GetPolicyType (GetPolicyTypeRequest) returns (GetPolicyTypeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PreferentialNetworkServiceConfigService {
@@ -3416,6 +3468,7 @@ service PreferentialNetworkServiceConfigBuilderService {
   rpc SetIncludedUids (SetIncludedUidsRequest) returns (SetIncludedUidsResponse);
   rpc SetNetworkId (SetNetworkIdRequest) returns (SetNetworkIdResponse);
   rpc SetShouldBlockNonMatchingNetworks (SetShouldBlockNonMatchingNetworksRequest) returns (SetShouldBlockNonMatchingNetworksResponse);
+  rpc ToString (PreferentialNetworkServiceConfigBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service DnsEventService {
@@ -3448,6 +3501,7 @@ service FactoryResetProtectionPolicyService {
 service FactoryResetProtectionPolicyBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFactoryResetProtectionEnabled (SetFactoryResetProtectionEnabledRequest) returns (SetFactoryResetProtectionEnabledResponse);
+  rpc ToString (FactoryResetProtectionPolicyBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service DevicePolicyManagerService {
@@ -3732,15 +3786,23 @@ service DevicePolicyManagerService {
   rpc WipeData1 (WipeData1Request) returns (WipeData1Response);
   rpc WipeData2_1 (WipeData2_1Request) returns (WipeData2_1Response);
   rpc WipeDevice (WipeDeviceRequest) returns (WipeDeviceResponse);
+  rpc ToString (DevicePolicyManagerToStringRequest) returns (ToStringResponse);
   rpc IsMtePolicyEnforced (IsMtePolicyEnforcedRequest) returns (IsMtePolicyEnforcedResponse);
 }
 
 service DevicePolicyManagerInstallSystemUpdateCallbackService {
   rpc OnInstallUpdateError (OnInstallUpdateErrorRequest) returns (OnInstallUpdateErrorResponse);
+  rpc ToString (DevicePolicyManagerInstallSystemUpdateCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service DevicePolicyManagerOnClearApplicationUserDataListenerService {
   rpc OnApplicationUserDataCleared (OnApplicationUserDataClearedRequest) returns (OnApplicationUserDataClearedResponse);
+  rpc ToString (DevicePolicyManagerOnClearApplicationUserDataListenerToStringRequest) returns (ToStringResponse);
+}
+
+service SecurityLogService {
+  rpc NewSecurityLog (NewSecurityLogRequest) returns (NewSecurityLogResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SecurityLogSecurityEventService {
@@ -3753,6 +3815,7 @@ service SecurityLogSecurityEventService {
   rpc GetTimeNanos (GetTimeNanosRequest) returns (GetTimeNanosResponse);
   rpc HashCode (SecurityLogSecurityEventHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (SecurityLogSecurityEventWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SecurityLogSecurityEventToStringRequest) returns (ToStringResponse);
 }
 
 service ManagedSubscriptionsPolicyService {
@@ -3769,11 +3832,13 @@ service PolicyUpdateReceiverService {
   rpc OnPolicyChanged (OnPolicyChangedRequest) returns (OnPolicyChangedResponse);
   rpc OnPolicySetResult (OnPolicySetResultRequest) returns (OnPolicySetResultResponse);
   rpc OnReceive (OnReceiveRequest) returns (OnReceiveResponse);
+  rpc ToString (PolicyUpdateReceiverToStringRequest) returns (ToStringResponse);
 }
 
 service PolicyUpdateResultService {
   rpc NewPolicyUpdateResult (NewPolicyUpdateResultRequest) returns (NewPolicyUpdateResultResponse);
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceAdminReceiverService {
@@ -3812,6 +3877,7 @@ service DeviceAdminReceiverService {
   rpc OnUserStarted (OnUserStartedRequest) returns (OnUserStartedResponse);
   rpc OnUserStopped (OnUserStoppedRequest) returns (OnUserStoppedResponse);
   rpc OnUserSwitched (OnUserSwitchedRequest) returns (OnUserSwitchedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UnsafeStateExceptionService {
@@ -3819,6 +3885,7 @@ service UnsafeStateExceptionService {
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
   rpc GetReasons (GetReasonsRequest) returns (GetReasonsResponse);
   rpc WriteToParcel (UnsafeStateExceptionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (UnsafeStateExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service DelegatedAdminReceiverService {
@@ -3827,11 +3894,13 @@ service DelegatedAdminReceiverService {
   rpc OnNetworkLogsAvailable (OnNetworkLogsAvailableRequest) returns (OnNetworkLogsAvailableResponse);
   rpc OnReceive (DelegatedAdminReceiverOnReceiveRequest) returns (OnReceiveResponse);
   rpc OnSecurityLogsAvailable (OnSecurityLogsAvailableRequest) returns (OnSecurityLogsAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TargetUserService {
   rpc Equals (TargetUserEqualsRequest) returns (EqualsResponse);
   rpc HashCode (TargetUserHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (TargetUserToStringRequest) returns (ToStringResponse);
 }
 
 service WifiSsidPolicyService {
@@ -3842,10 +3911,16 @@ service WifiSsidPolicyService {
   rpc GetSsids (GetSsidsRequest) returns (GetSsidsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DevicePolicyIdentifiersService {
+  rpc ToString (DevicePolicyIdentifiersToStringRequest) returns (ToStringResponse);
   rpc GetIdentifierForUserRestriction (GetIdentifierForUserRestrictionRequest) returns (GetIdentifierForUserRestrictionResponse);
+}
+
+service DevicePolicyResourcesService {
+  rpc ToString (DevicePolicyResourcesToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectEventService {
@@ -3882,6 +3957,7 @@ service NetworkEventService {
   rpc GetPackageName (NetworkEventGetPackageNameRequest) returns (GetPackageNameResponse);
   rpc GetTimestamp (GetTimestampRequest) returns (GetTimestampResponse);
   rpc WriteToParcel (NetworkEventWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (NetworkEventToStringRequest) returns (ToStringResponse);
 }
 
 service SystemUpdatePolicyService {
@@ -3901,4 +3977,5 @@ service SystemUpdatePolicyValidationFailedExceptionService {
   rpc DescribeContents (SystemUpdatePolicyValidationFailedExceptionDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
   rpc WriteToParcel (SystemUpdatePolicyValidationFailedExceptionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SystemUpdatePolicyValidationFailedExceptionToStringRequest) returns (ToStringResponse);
 }

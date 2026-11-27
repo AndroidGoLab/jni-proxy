@@ -99,6 +99,25 @@ var quickaccesswalletSelectWalletCardRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var quickaccesswalletSelectWalletCardRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectWalletCardRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var quickaccesswalletQuickAccessWalletServiceCmd = &cobra.Command{
 	Use:   "quick-access-wallet-service",
 	Short: "QuickAccessWalletServiceService operations",
@@ -231,6 +250,22 @@ var quickaccesswalletQuickAccessWalletServiceSendWalletServiceEventCmd = &cobra.
 	},
 }
 
+var quickaccesswalletQuickAccessWalletServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQuickAccessWalletServiceServiceClient(grpcConn)
+		req := &pb.QuickAccessWalletServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var quickaccesswalletGetWalletCardsCallbackCmd = &cobra.Command{
 	Use:   "get-wallet-cards-callback",
 	Short: "GetWalletCardsCallbackService operations",
@@ -267,6 +302,22 @@ var quickaccesswalletGetWalletCardsCallbackOnSuccessCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSuccess(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var quickaccesswalletGetWalletCardsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetWalletCardsCallbackServiceClient(grpcConn)
+		req := &pb.GetWalletCardsCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -376,6 +427,25 @@ var quickaccesswalletGetWalletCardsErrorWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var quickaccesswalletGetWalletCardsErrorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetWalletCardsErrorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -570,6 +640,22 @@ var quickaccesswalletWalletCardWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var quickaccesswalletWalletCardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWalletCardServiceClient(grpcConn)
+		req := &pb.WalletCardToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var quickaccesswalletWalletCardBuilderCmd = &cobra.Command{
 	Use:   "wallet-card-builder",
 	Short: "WalletCardBuilderService operations",
@@ -641,6 +727,22 @@ var quickaccesswalletWalletCardBuilderSetNonPaymentCardSecondaryImageCmd = &cobr
 			req.Arg0 = v
 		}
 		resp, err := client.SetNonPaymentCardSecondaryImage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var quickaccesswalletWalletCardBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWalletCardBuilderServiceClient(grpcConn)
+		req := &pb.WalletCardBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -728,6 +830,25 @@ var quickaccesswalletWalletServiceEventWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var quickaccesswalletWalletServiceEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWalletServiceEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -888,6 +1009,25 @@ var quickaccesswalletGetWalletCardsRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var quickaccesswalletGetWalletCardsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetWalletCardsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var quickaccesswalletGetWalletCardsResponseCmd = &cobra.Command{
 	Use:   "get-wallet-cards-response",
 	Short: "GetWalletCardsResponseService operations",
@@ -997,6 +1137,25 @@ var quickaccesswalletGetWalletCardsResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var quickaccesswalletGetWalletCardsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetWalletCardsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	quickaccesswalletSelectWalletCardRequestNewSelectWalletCardRequestCmd.Flags().String("arg0", "", "arg0 (string)")
 	quickaccesswalletSelectWalletCardRequestCmd.AddCommand(quickaccesswalletSelectWalletCardRequestNewSelectWalletCardRequestCmd)
@@ -1008,6 +1167,8 @@ func init() {
 	quickaccesswalletSelectWalletCardRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletSelectWalletCardRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletSelectWalletCardRequestCmd.AddCommand(quickaccesswalletSelectWalletCardRequestWriteToParcelCmd)
+	quickaccesswalletSelectWalletCardRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quickaccesswalletSelectWalletCardRequestCmd.AddCommand(quickaccesswalletSelectWalletCardRequestToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletSelectWalletCardRequestCmd)
 	quickaccesswalletQuickAccessWalletServiceCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceGetGestureTargetActivityPendingIntentCmd)
 	quickaccesswalletQuickAccessWalletServiceCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceGetTargetActivityPendingIntentCmd)
@@ -1021,11 +1182,13 @@ func init() {
 	quickaccesswalletQuickAccessWalletServiceCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceOnWalletDismissedCmd)
 	quickaccesswalletQuickAccessWalletServiceSendWalletServiceEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletQuickAccessWalletServiceCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceSendWalletServiceEventCmd)
+	quickaccesswalletQuickAccessWalletServiceCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletQuickAccessWalletServiceCmd)
 	quickaccesswalletGetWalletCardsCallbackOnFailureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsCallbackCmd.AddCommand(quickaccesswalletGetWalletCardsCallbackOnFailureCmd)
 	quickaccesswalletGetWalletCardsCallbackOnSuccessCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsCallbackCmd.AddCommand(quickaccesswalletGetWalletCardsCallbackOnSuccessCmd)
+	quickaccesswalletGetWalletCardsCallbackCmd.AddCommand(quickaccesswalletGetWalletCardsCallbackToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletGetWalletCardsCallbackCmd)
 	quickaccesswalletGetWalletCardsErrorNewGetWalletCardsErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsErrorNewGetWalletCardsErrorCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1040,6 +1203,8 @@ func init() {
 	quickaccesswalletGetWalletCardsErrorWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsErrorWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletGetWalletCardsErrorCmd.AddCommand(quickaccesswalletGetWalletCardsErrorWriteToParcelCmd)
+	quickaccesswalletGetWalletCardsErrorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quickaccesswalletGetWalletCardsErrorCmd.AddCommand(quickaccesswalletGetWalletCardsErrorToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletGetWalletCardsErrorCmd)
 	quickaccesswalletWalletCardCmd.AddCommand(quickaccesswalletWalletCardDescribeContentsCmd)
 	quickaccesswalletWalletCardCmd.AddCommand(quickaccesswalletWalletCardGetCardIconCmd)
@@ -1054,6 +1219,7 @@ func init() {
 	quickaccesswalletWalletCardWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletWalletCardWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletWalletCardCmd.AddCommand(quickaccesswalletWalletCardWriteToParcelCmd)
+	quickaccesswalletWalletCardCmd.AddCommand(quickaccesswalletWalletCardToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletWalletCardCmd)
 	quickaccesswalletWalletCardBuilderCmd.AddCommand(quickaccesswalletWalletCardBuilderBuildCmd)
 	quickaccesswalletWalletCardBuilderSetCardIconCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1062,6 +1228,7 @@ func init() {
 	quickaccesswalletWalletCardBuilderCmd.AddCommand(quickaccesswalletWalletCardBuilderSetCardLabelCmd)
 	quickaccesswalletWalletCardBuilderSetNonPaymentCardSecondaryImageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletWalletCardBuilderCmd.AddCommand(quickaccesswalletWalletCardBuilderSetNonPaymentCardSecondaryImageCmd)
+	quickaccesswalletWalletCardBuilderCmd.AddCommand(quickaccesswalletWalletCardBuilderToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletWalletCardBuilderCmd)
 	quickaccesswalletWalletServiceEventNewWalletServiceEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	quickaccesswalletWalletServiceEventCmd.AddCommand(quickaccesswalletWalletServiceEventNewWalletServiceEventCmd)
@@ -1073,6 +1240,8 @@ func init() {
 	quickaccesswalletWalletServiceEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletWalletServiceEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletWalletServiceEventCmd.AddCommand(quickaccesswalletWalletServiceEventWriteToParcelCmd)
+	quickaccesswalletWalletServiceEventToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quickaccesswalletWalletServiceEventCmd.AddCommand(quickaccesswalletWalletServiceEventToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletWalletServiceEventCmd)
 	quickaccesswalletGetWalletCardsRequestNewGetWalletCardsRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	quickaccesswalletGetWalletCardsRequestNewGetWalletCardsRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1093,6 +1262,8 @@ func init() {
 	quickaccesswalletGetWalletCardsRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletGetWalletCardsRequestCmd.AddCommand(quickaccesswalletGetWalletCardsRequestWriteToParcelCmd)
+	quickaccesswalletGetWalletCardsRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quickaccesswalletGetWalletCardsRequestCmd.AddCommand(quickaccesswalletGetWalletCardsRequestToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletGetWalletCardsRequestCmd)
 	quickaccesswalletGetWalletCardsResponseNewGetWalletCardsResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsResponseNewGetWalletCardsResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1107,6 +1278,8 @@ func init() {
 	quickaccesswalletGetWalletCardsResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quickaccesswalletGetWalletCardsResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quickaccesswalletGetWalletCardsResponseCmd.AddCommand(quickaccesswalletGetWalletCardsResponseWriteToParcelCmd)
+	quickaccesswalletGetWalletCardsResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quickaccesswalletGetWalletCardsResponseCmd.AddCommand(quickaccesswalletGetWalletCardsResponseToStringCmd)
 	quickaccesswalletCmd.AddCommand(quickaccesswalletGetWalletCardsResponseCmd)
 	rootCmd.AddCommand(quickaccesswalletCmd)
 }

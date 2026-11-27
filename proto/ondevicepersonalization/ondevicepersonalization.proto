@@ -84,6 +84,13 @@ message OnRequestResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -177,6 +184,10 @@ message AppInfoWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message AppInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message RenderingConfigEqualsRequest {
@@ -313,6 +324,10 @@ message GetErrorCodeResponse {
   int32 result = 1;
 }
 
+message IsolatedServiceExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewRenderInputRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -345,6 +360,10 @@ message GetWidthRequest {
 
 message GetWidthResponse {
   int32 result = 1;
+}
+
+message RenderInputToStringRequest {
+  int64 handle = 1;
 }
 
 message ExecuteOutputEqualsRequest {
@@ -508,6 +527,10 @@ message GetTaskNameResponse {
   string result = 1;
 }
 
+message TrainingExamplesInputToStringRequest {
+  int64 handle = 1;
+}
+
 message RequestLogRecordEqualsRequest {
   int64 arg0 = 1;
 }
@@ -609,6 +632,10 @@ message GetDestinationUrlResponse {
   int64 result = 1;
 }
 
+message WebTriggerInputToStringRequest {
+  int64 handle = 1;
+}
+
 message EventOutputEqualsRequest {
   int64 arg0 = 1;
 }
@@ -645,6 +672,10 @@ message GetDownloadedContentsRequest {
 
 message GetDownloadedContentsResponse {
   int64 result = 1;
+}
+
+message DownloadCompletedInputToStringRequest {
+  int64 handle = 1;
 }
 
 message InferenceInputEqualsRequest {
@@ -821,6 +852,10 @@ message GetAppParamsResponse {
   int64 result = 1;
 }
 
+message ExecuteInputToStringRequest {
+  int64 handle = 1;
+}
+
 message OnDevicePersonalizationExceptionGetErrorCodeRequest {
 }
 
@@ -975,6 +1010,10 @@ message ExecuteInIsolatedServiceResponseGetSurfacePackageTokenRequest {
   int64 handle = 1;
 }
 
+message ExecuteInIsolatedServiceResponseToStringRequest {
+  int64 handle = 1;
+}
+
 message UserDataEqualsRequest {
   int64 arg0 = 1;
 }
@@ -1052,6 +1091,10 @@ message EventInputGetRequestLogRecordRequest {
   int64 handle = 1;
 }
 
+message EventInputToStringRequest {
+  int64 handle = 1;
+}
+
 message CancelRequest {
   int64 arg0 = 1;
 }
@@ -1085,6 +1128,7 @@ service IsolatedServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnCreate (OnCreateRequest) returns (OnCreateResponse);
   rpc OnRequest (OnRequestRequest) returns (OnRequestResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingExampleRecordService {
@@ -1092,12 +1136,14 @@ service TrainingExampleRecordService {
   rpc GetResumptionToken (GetResumptionTokenRequest) returns (GetResumptionTokenResponse);
   rpc GetTrainingExample (GetTrainingExampleRequest) returns (GetTrainingExampleResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingExampleRecordBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetResumptionToken (SetResumptionTokenRequest) returns (SetResumptionTokenResponse);
   rpc SetTrainingExample (SetTrainingExampleRequest) returns (SetTrainingExampleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppInfoService {
@@ -1107,6 +1153,7 @@ service AppInfoService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsInstalled (IsInstalledRequest) returns (IsInstalledResponse);
   rpc WriteToParcel (AppInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (AppInfoToStringRequest) returns (ToStringResponse);
 }
 
 service RenderingConfigService {
@@ -1115,22 +1162,26 @@ service RenderingConfigService {
   rpc GetKeys (GetKeysRequest) returns (GetKeysResponse);
   rpc HashCode (RenderingConfigHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderingConfigBuilderService {
   rpc AddKey (AddKeyRequest) returns (AddKeyResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadCompletedOutputService {
   rpc Equals (DownloadCompletedOutputEqualsRequest) returns (EqualsResponse);
   rpc GetRetainedKeys (GetRetainedKeysRequest) returns (GetRetainedKeysResponse);
   rpc HashCode (DownloadCompletedOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadCompletedOutputBuilderService {
   rpc AddRetainedKey (AddRetainedKeyRequest) returns (AddRetainedKeyResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderOutputService {
@@ -1139,6 +1190,7 @@ service RenderOutputService {
   rpc GetTemplateId (GetTemplateIdRequest) returns (GetTemplateIdResponse);
   rpc GetTemplateParams (GetTemplateParamsRequest) returns (GetTemplateParamsResponse);
   rpc HashCode (RenderOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderOutputBuilderService {
@@ -1146,22 +1198,26 @@ service RenderOutputBuilderService {
   rpc SetContent (SetContentRequest) returns (SetContentResponse);
   rpc SetTemplateId (SetTemplateIdRequest) returns (SetTemplateIdResponse);
   rpc SetTemplateParams (SetTemplateParamsRequest) returns (SetTemplateParamsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingExamplesOutputService {
   rpc Equals (TrainingExamplesOutputEqualsRequest) returns (EqualsResponse);
   rpc GetTrainingExampleRecords (GetTrainingExampleRecordsRequest) returns (GetTrainingExampleRecordsResponse);
   rpc HashCode (TrainingExamplesOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingExamplesOutputBuilderService {
   rpc AddTrainingExampleRecord (AddTrainingExampleRecordRequest) returns (AddTrainingExampleRecordResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IsolatedServiceExceptionService {
   rpc NewIsolatedServiceException (NewIsolatedServiceExceptionRequest) returns (NewIsolatedServiceExceptionResponse);
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
+  rpc ToString (IsolatedServiceExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service RenderInputService {
@@ -1171,6 +1227,7 @@ service RenderInputService {
   rpc GetRenderingConfig (GetRenderingConfigRequest) returns (GetRenderingConfigResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (RenderInputToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteOutputService {
@@ -1181,6 +1238,7 @@ service ExecuteOutputService {
   rpc GetRenderingConfig (ExecuteOutputGetRenderingConfigRequest) returns (GetRenderingConfigResponse);
   rpc GetRequestLogRecord (GetRequestLogRecordRequest) returns (GetRequestLogRecordResponse);
   rpc HashCode (ExecuteOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteOutputBuilderService {
@@ -1190,6 +1248,7 @@ service ExecuteOutputBuilderService {
   rpc SetOutputData (SetOutputDataRequest) returns (SetOutputDataResponse);
   rpc SetRenderingConfig (SetRenderingConfigRequest) returns (SetRenderingConfigResponse);
   rpc SetRequestLogRecord (SetRequestLogRecordRequest) returns (SetRequestLogRecordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerOutputService {
@@ -1197,12 +1256,18 @@ service WebTriggerOutputService {
   rpc GetEventLogRecords (GetEventLogRecordsRequest) returns (GetEventLogRecordsResponse);
   rpc GetRequestLogRecord (GetRequestLogRecordRequest) returns (GetRequestLogRecordResponse);
   rpc HashCode (WebTriggerOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerOutputBuilderService {
   rpc AddEventLogRecord (AddEventLogRecordRequest) returns (AddEventLogRecordResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRequestLogRecord (SetRequestLogRecordRequest) returns (SetRequestLogRecordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ModelManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingIntervalService {
@@ -1210,12 +1275,14 @@ service TrainingIntervalService {
   rpc GetMinimumInterval (GetMinimumIntervalRequest) returns (GetMinimumIntervalResponse);
   rpc GetSchedulingMode (GetSchedulingModeRequest) returns (GetSchedulingModeResponse);
   rpc HashCode (TrainingIntervalHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingIntervalBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetMinimumInterval (SetMinimumIntervalRequest) returns (SetMinimumIntervalResponse);
   rpc SetSchedulingMode (SetSchedulingModeRequest) returns (SetSchedulingModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrainingExamplesInputService {
@@ -1226,6 +1293,7 @@ service TrainingExamplesInputService {
   rpc GetResumptionToken (TrainingExamplesInputGetResumptionTokenRequest) returns (GetResumptionTokenResponse);
   rpc GetTaskName (GetTaskNameRequest) returns (GetTaskNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (TrainingExamplesInputToStringRequest) returns (ToStringResponse);
 }
 
 service RequestLogRecordService {
@@ -1235,31 +1303,49 @@ service RequestLogRecordService {
   rpc GetTime (GetTimeRequest) returns (GetTimeResponse);
   rpc HashCode (RequestLogRecordHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RequestLogRecordBuilderService {
   rpc AddRow (AddRowRequest) returns (AddRowResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SurfacePackageTokenService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InferenceOutputService {
   rpc Equals (InferenceOutputEqualsRequest) returns (EqualsResponse);
   rpc HashCode (InferenceOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InferenceOutputBuilderService {
   rpc AddDataOutput (AddDataOutputRequest) returns (AddDataOutputResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RequestTokenService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyValueStoreService {
   rpc Get (GetRequest) returns (GetResponse);
   rpc KeySet (KeySetRequest) returns (KeySetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service OnDevicePersonalizationManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OnDevicePersonalizationManagerExecuteResultService {
   rpc GetOutputData (GetOutputDataRequest) returns (GetOutputDataResponse);
   rpc GetSurfacePackageToken (GetSurfacePackageTokenRequest) returns (GetSurfacePackageTokenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerInputService {
@@ -1269,17 +1355,20 @@ service WebTriggerInputService {
   rpc GetData (GetDataRequest) returns (GetDataResponse);
   rpc GetDestinationUrl (GetDestinationUrlRequest) returns (GetDestinationUrlResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (WebTriggerInputToStringRequest) returns (ToStringResponse);
 }
 
 service EventOutputService {
   rpc Equals (EventOutputEqualsRequest) returns (EqualsResponse);
   rpc GetEventLogRecord (GetEventLogRecordRequest) returns (GetEventLogRecordResponse);
   rpc HashCode (EventOutputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventOutputBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetEventLogRecord (SetEventLogRecordRequest) returns (SetEventLogRecordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadCompletedInputService {
@@ -1287,6 +1376,7 @@ service DownloadCompletedInputService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetDownloadedContents (GetDownloadedContentsRequest) returns (GetDownloadedContentsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (DownloadCompletedInputToStringRequest) returns (ToStringResponse);
 }
 
 service InferenceInputService {
@@ -1296,6 +1386,7 @@ service InferenceInputService {
   rpc GetInputData (GetInputDataRequest) returns (GetInputDataResponse);
   rpc GetParams (GetParamsRequest) returns (GetParamsResponse);
   rpc HashCode (InferenceInputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InferenceInputBuilderService {
@@ -1304,6 +1395,7 @@ service InferenceInputBuilderService {
   rpc SetExpectedOutputStructure (SetExpectedOutputStructureRequest) returns (SetExpectedOutputStructureResponse);
   rpc SetInputData (SetInputDataRequest) returns (SetInputDataResponse);
   rpc SetParams (SetParamsRequest) returns (SetParamsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InferenceInputParamsService {
@@ -1314,6 +1406,7 @@ service InferenceInputParamsService {
   rpc GetModelType (GetModelTypeRequest) returns (GetModelTypeResponse);
   rpc GetRecommendedNumThreads (GetRecommendedNumThreadsRequest) returns (GetRecommendedNumThreadsResponse);
   rpc HashCode (InferenceInputParamsHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventLogRecordService {
@@ -1326,6 +1419,7 @@ service EventLogRecordService {
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc HashCode (EventLogRecordHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventLogRecordBuilderService {
@@ -1334,42 +1428,54 @@ service EventLogRecordBuilderService {
   rpc SetRequestLogRecord (SetRequestLogRecordRequest) returns (SetRequestLogRecordResponse);
   rpc SetRowIndex (SetRowIndexRequest) returns (SetRowIndexResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteInputService {
   rpc NewExecuteInput (NewExecuteInputRequest) returns (NewExecuteInputResponse);
   rpc GetAppPackageName (GetAppPackageNameRequest) returns (GetAppPackageNameResponse);
   rpc GetAppParams (GetAppParamsRequest) returns (GetAppParamsResponse);
+  rpc ToString (ExecuteInputToStringRequest) returns (ToStringResponse);
 }
 
 service OnDevicePersonalizationExceptionService {
   rpc GetErrorCode (OnDevicePersonalizationExceptionGetErrorCodeRequest) returns (GetErrorCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service IsolatedWorkerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MutableKeyValueStoreService {
   rpc Put (PutRequest) returns (PutResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FederatedComputeInputService {
   rpc Equals (FederatedComputeInputEqualsRequest) returns (EqualsResponse);
   rpc GetPopulationName (FederatedComputeInputGetPopulationNameRequest) returns (GetPopulationNameResponse);
   rpc HashCode (FederatedComputeInputHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FederatedComputeInputBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetPopulationName (SetPopulationNameRequest) returns (SetPopulationNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventUrlProviderService {
   rpc CreateEventTrackingUrlWithRedirect (CreateEventTrackingUrlWithRedirectRequest) returns (CreateEventTrackingUrlWithRedirectResponse);
   rpc CreateEventTrackingUrlWithResponse (CreateEventTrackingUrlWithResponseRequest) returns (CreateEventTrackingUrlWithResponseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LogReaderService {
   rpc GetJoinedEvents (GetJoinedEventsRequest) returns (GetJoinedEventsResponse);
   rpc GetRequests (GetRequestsRequest) returns (GetRequestsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteInIsolatedServiceRequestService {
@@ -1378,17 +1484,20 @@ service ExecuteInIsolatedServiceRequestService {
   rpc GetOutputSpec (GetOutputSpecRequest) returns (GetOutputSpecResponse);
   rpc GetService (GetServiceRequest) returns (GetServiceResponse);
   rpc HashCode (ExecuteInIsolatedServiceRequestHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteInIsolatedServiceRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAppParams (SetAppParamsRequest) returns (SetAppParamsResponse);
   rpc SetOutputSpec (SetOutputSpecRequest) returns (SetOutputSpecResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExecuteInIsolatedServiceRequestOutputSpecService {
   rpc GetMaxIntValue (GetMaxIntValueRequest) returns (GetMaxIntValueResponse);
   rpc GetOutputType (GetOutputTypeRequest) returns (GetOutputTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BuildBestValueSpec (BuildBestValueSpecRequest) returns (BuildBestValueSpecResponse);
 }
 
@@ -1396,6 +1505,7 @@ service ExecuteInIsolatedServiceResponseService {
   rpc NewExecuteInIsolatedServiceResponse (NewExecuteInIsolatedServiceResponseRequest) returns (NewExecuteInIsolatedServiceResponseResponse);
   rpc GetBestValue (ExecuteInIsolatedServiceResponseGetBestValueRequest) returns (GetBestValueResponse);
   rpc GetSurfacePackageToken (ExecuteInIsolatedServiceResponseGetSurfacePackageTokenRequest) returns (GetSurfacePackageTokenResponse);
+  rpc ToString (ExecuteInIsolatedServiceResponseToStringRequest) returns (ToStringResponse);
 }
 
 service UserDataService {
@@ -1410,6 +1520,7 @@ service UserDataService {
   rpc GetTimezoneUtcOffset (GetTimezoneUtcOffsetRequest) returns (GetTimezoneUtcOffsetResponse);
   rpc HashCode (UserDataHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EventInputService {
@@ -1418,13 +1529,16 @@ service EventInputService {
   rpc GetParameters (GetParametersRequest) returns (GetParametersResponse);
   rpc GetRequestLogRecord (EventInputGetRequestLogRecordRequest) returns (GetRequestLogRecordResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (EventInputToStringRequest) returns (ToStringResponse);
 }
 
 service FederatedComputeSchedulerService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc Schedule (ScheduleRequest) returns (ScheduleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FederatedComputeSchedulerParamsService {
   rpc GetTrainingInterval (GetTrainingIntervalRequest) returns (GetTrainingIntervalResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

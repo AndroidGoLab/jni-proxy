@@ -75,6 +75,17 @@ func (c *TvAdServiceInfoClient) WriteToParcel(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvAdServiceInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvAdViewClient wraps the gRPC TvAdViewService client.
 type TvAdViewClient struct {
 	svc pb.TvAdViewServiceClient
@@ -347,6 +358,17 @@ func (c *TvAdViewClient) StopAdService(ctx context.Context, handle int64) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvAdViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvAdViewOnUnhandledInputEventListenerClient wraps the gRPC TvAdViewOnUnhandledInputEventListenerService client.
 type TvAdViewOnUnhandledInputEventListenerClient struct {
 	svc pb.TvAdViewOnUnhandledInputEventListenerServiceClient
@@ -366,6 +388,15 @@ func (c *TvAdViewOnUnhandledInputEventListenerClient) OnUnhandledInputEvent(ctx 
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TvAdViewOnUnhandledInputEventListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdViewOnUnhandledInputEventListenerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -436,6 +467,15 @@ func (c *TvAdViewTvAdCallbackClient) OnStateChanged(ctx context.Context, arg0 st
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvAdViewTvAdCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdViewTvAdCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvAdManagerClient wraps the gRPC TvAdManagerService client.
 type TvAdManagerClient struct {
 	svc pb.TvAdManagerServiceClient
@@ -483,6 +523,15 @@ func (c *TvAdManagerClient) UnregisterCallback(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TvAdManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TvAdManagerTvAdServiceCallbackClient wraps the gRPC TvAdManagerTvAdServiceCallbackService client.
 type TvAdManagerTvAdServiceCallbackClient struct {
 	svc pb.TvAdManagerTvAdServiceCallbackServiceClient
@@ -517,6 +566,15 @@ func (c *TvAdManagerTvAdServiceCallbackClient) OnAdServiceUpdated(ctx context.Co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TvAdManagerTvAdServiceCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdManagerTvAdServiceCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TvAdServiceClient wraps the gRPC TvAdServiceService client.
@@ -558,6 +616,15 @@ func (c *TvAdServiceClient) OnCreateSession(ctx context.Context, arg0 string, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TvAdServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdServiceToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -858,4 +925,13 @@ func (c *TvAdServiceSessionClient) SetMediaViewEnabled(ctx context.Context, arg0
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TvAdServiceSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TvAdServiceSessionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

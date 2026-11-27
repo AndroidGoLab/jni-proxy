@@ -56,6 +56,13 @@ message IsItalicResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message Create2Request {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -248,6 +255,10 @@ message WriteToRequest {
 }
 
 message WriteToResponse {
+}
+
+message DocumentToStringRequest {
+  int64 handle = 1;
 }
 
 message GetCanvasRequest {
@@ -1491,6 +1502,10 @@ message TranslateRequest {
 message TranslateResponse {
 }
 
+message CanvasToStringRequest {
+  int64 handle = 1;
+}
+
 message ValuesRequest {
 }
 
@@ -1554,6 +1569,10 @@ message WriteRequest {
 }
 
 message WriteResponse {
+}
+
+message RendererPreVToStringRequest {
+  int64 handle = 1;
 }
 
 message ApplyEditRequest {
@@ -2279,6 +2298,10 @@ message ShouldScaleForPrintingResponse {
   bool result = 1;
 }
 
+message RendererToStringRequest {
+  int64 handle = 1;
+}
+
 message RendererPageCloseRequest {
 }
 
@@ -2383,12 +2406,8 @@ message GetStatSizeResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
+message ParcelFileDescriptorToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message ParcelFileDescriptorWriteToParcelRequest {
@@ -3765,7 +3784,8 @@ message SetXfermodeResponse {
   int64 result = 1;
 }
 
-message PaintFontMetricsToStringRequest {
+message PaintToStringRequest {
+  int64 handle = 1;
 }
 
 message Set1Request {
@@ -3780,9 +3800,6 @@ message Set1_1Request {
 }
 
 message Set1_1Response {
-}
-
-message PaintFontMetricsIntToStringRequest {
 }
 
 message NewPrintedPdfDocumentRequest {
@@ -3815,6 +3832,10 @@ message PrintedPdfDocumentStartPageRequest {
   int32 arg0 = 2;
 }
 
+message PrintedPdfDocumentToStringRequest {
+  int64 handle = 1;
+}
+
 service TypefaceService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetStyle (GetStyleRequest) returns (GetStyleResponse);
@@ -3823,6 +3844,7 @@ service TypefaceService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsBold (IsBoldRequest) returns (IsBoldResponse);
   rpc IsItalic (IsItalicRequest) returns (IsItalicResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create2 (Create2Request) returns (Create2Response);
   rpc Create3_1 (Create3_1Request) returns (Create3_1Response);
   rpc Create2_2 (Create2_2Request) returns (Create2_2Response);
@@ -3840,6 +3862,7 @@ service TypefaceBuilderService {
   rpc SetItalic (SetItalicRequest) returns (SetItalicResponse);
   rpc SetTtcIndex (SetTtcIndexRequest) returns (SetTtcIndexResponse);
   rpc SetWeight (SetWeightRequest) returns (SetWeightResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TypefaceCustomFallbackBuilderService {
@@ -3847,6 +3870,7 @@ service TypefaceCustomFallbackBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetStyle (SetStyleRequest) returns (SetStyleResponse);
   rpc SetSystemFallback (SetSystemFallbackRequest) returns (SetSystemFallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaxCustomFallbackCount (GetMaxCustomFallbackCountRequest) returns (GetMaxCustomFallbackCountResponse);
 }
 
@@ -3857,11 +3881,13 @@ service DocumentService {
   rpc GetPages (GetPagesRequest) returns (GetPagesResponse);
   rpc StartPage (StartPageRequest) returns (StartPageResponse);
   rpc WriteTo (WriteToRequest) returns (WriteToResponse);
+  rpc ToString (DocumentToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentPageService {
   rpc GetCanvas (GetCanvasRequest) returns (GetCanvasResponse);
   rpc GetInfo (GetInfoRequest) returns (GetInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentPageInfoService {
@@ -3869,6 +3895,7 @@ service DocumentPageInfoService {
   rpc GetPageHeight (GetPageHeightRequest) returns (GetPageHeightResponse);
   rpc GetPageNumber (GetPageNumberRequest) returns (GetPageNumberResponse);
   rpc GetPageWidth (GetPageWidthRequest) returns (GetPageWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CanvasService {
@@ -3988,14 +4015,17 @@ service CanvasService {
   rpc SetMatrix (SetMatrixRequest) returns (SetMatrixResponse);
   rpc Skew (SkewRequest) returns (SkewResponse);
   rpc Translate (TranslateRequest) returns (TranslateResponse);
+  rpc ToString (CanvasToStringRequest) returns (ToStringResponse);
 }
 
 service CanvasEdgeTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service CanvasVertexModeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -4008,6 +4038,7 @@ service RendererPreVService {
   rpc GetPdfFormType (GetPdfFormTypeRequest) returns (GetPdfFormTypeResponse);
   rpc OpenPage (OpenPageRequest) returns (OpenPageResponse);
   rpc Write (WriteRequest) returns (WriteResponse);
+  rpc ToString (RendererPreVToStringRequest) returns (ToStringResponse);
 }
 
 service RendererPreVPageService {
@@ -4027,6 +4058,7 @@ service RendererPreVPageService {
   rpc Render (RenderRequest) returns (RenderResponse);
   rpc SearchText (SearchTextRequest) returns (SearchTextResponse);
   rpc SelectContent (SelectContentRequest) returns (SelectContentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BitmapService {
@@ -4083,6 +4115,7 @@ service BitmapService {
   rpc SetPremultiplied (SetPremultipliedRequest) returns (SetPremultipliedResponse);
   rpc SetWidth (SetWidthRequest) returns (SetWidthResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateBitmap1 (CreateBitmap1Request) returns (CreateBitmap1Response);
   rpc CreateBitmap5_1 (CreateBitmap5_1Request) returns (CreateBitmap5_1Response);
   rpc CreateBitmap7_2 (CreateBitmap7_2Request) returns (CreateBitmap7_2Response);
@@ -4103,22 +4136,26 @@ service BitmapService {
 }
 
 service BitmapCompressFormatService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service BitmapConfigService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service LoadParamsService {
   rpc GetPassword (GetPasswordRequest) returns (GetPasswordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LoadParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetPassword (SetPasswordRequest) returns (SetPasswordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RendererService {
@@ -4130,6 +4167,7 @@ service RendererService {
   rpc OpenPage (OpenPageRequest) returns (OpenPageResponse);
   rpc ShouldScaleForPrinting (ShouldScaleForPrintingRequest) returns (ShouldScaleForPrintingResponse);
   rpc Write (WriteRequest) returns (WriteResponse);
+  rpc ToString (RendererToStringRequest) returns (ToStringResponse);
 }
 
 service RendererPageService {
@@ -4150,6 +4188,7 @@ service RendererPageService {
   rpc Render4_1 (Render4_1Request) returns (Render4_1Response);
   rpc SearchText (SearchTextRequest) returns (SearchTextResponse);
   rpc SelectContent (SelectContentRequest) returns (SelectContentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelFileDescriptorService {
@@ -4164,7 +4203,7 @@ service ParcelFileDescriptorService {
   rpc GetFd (GetFdRequest) returns (GetFdResponse);
   rpc GetFileDescriptor (GetFileDescriptorRequest) returns (GetFileDescriptorResponse);
   rpc GetStatSize (GetStatSizeRequest) returns (GetStatSizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ParcelFileDescriptorToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ParcelFileDescriptorWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc AdoptFd (AdoptFdRequest) returns (AdoptFdResponse);
   rpc CreatePipe (CreatePipeRequest) returns (CreatePipeResponse);
@@ -4184,25 +4223,34 @@ service ParcelFileDescriptorAutoCloseInputStreamService {
   rpc Read0 (Read0Request) returns (Read0Response);
   rpc Read1_1 (Read1_1Request) returns (Read1_1Response);
   rpc Read3_2 (Read3_2Request) returns (Read3_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelFileDescriptorAutoCloseOutputStreamService {
   rpc Close (ParcelFileDescriptorAutoCloseOutputStreamCloseRequest) returns (CloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ParcelFileDescriptorFileDescriptorDetachedExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelFileDescriptorOnCloseListenerService {
   rpc OnClose (OnCloseRequest) returns (OnCloseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderParamsService {
   rpc GetRenderFlags (GetRenderFlagsRequest) returns (GetRenderFlagsResponse);
   rpc GetRenderMode (GetRenderModeRequest) returns (GetRenderModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRenderFlags1 (SetRenderFlags1Request) returns (SetRenderFlags1Response);
   rpc SetRenderFlags2_1 (SetRenderFlags2_1Request) returns (SetRenderFlags2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PaintService {
@@ -4337,14 +4385,17 @@ service PaintService {
   rpc SetUnderlineText (SetUnderlineTextRequest) returns (SetUnderlineTextResponse);
   rpc SetWordSpacing (SetWordSpacingRequest) returns (SetWordSpacingResponse);
   rpc SetXfermode (SetXfermodeRequest) returns (SetXfermodeResponse);
+  rpc ToString (PaintToStringRequest) returns (ToStringResponse);
 }
 
 service PaintAlignService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PaintCapService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -4352,7 +4403,7 @@ service PaintCapService {
 service PaintFontMetricsService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (PaintFontMetricsToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PaintFontMetricsIntService {
@@ -4360,15 +4411,17 @@ service PaintFontMetricsIntService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc Set1 (Set1Request) returns (Set1Response);
   rpc Set1_1 (Set1_1Request) returns (Set1_1Response);
-  rpc ToString (PaintFontMetricsIntToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PaintJoinService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PaintStyleService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -4379,4 +4432,5 @@ service PrintedPdfDocumentService {
   rpc GetPageHeight (PrintedPdfDocumentGetPageHeightRequest) returns (GetPageHeightResponse);
   rpc GetPageWidth (PrintedPdfDocumentGetPageWidthRequest) returns (GetPageWidthResponse);
   rpc StartPage (PrintedPdfDocumentStartPageRequest) returns (StartPageResponse);
+  rpc ToString (PrintedPdfDocumentToStringRequest) returns (ToStringResponse);
 }

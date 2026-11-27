@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// UidHealthStatsClient wraps the gRPC UidHealthStatsService client.
+type UidHealthStatsClient struct {
+	svc pb.UidHealthStatsServiceClient
+}
+
+// NewUidHealthStatsClient creates a new UidHealthStats client.
+func NewUidHealthStatsClient(cc grpc.ClientConnInterface) *UidHealthStatsClient {
+	return &UidHealthStatsClient{
+		svc: pb.NewUidHealthStatsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UidHealthStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TimerStatClient wraps the gRPC TimerStatService client.
 type TimerStatClient struct {
 	svc pb.TimerStatServiceClient
@@ -80,6 +101,80 @@ func (c *TimerStatClient) WriteToParcel(ctx context.Context, handle int64, arg0 
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TimerStatClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TimerStatToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PackageHealthStatsClient wraps the gRPC PackageHealthStatsService client.
+type PackageHealthStatsClient struct {
+	svc pb.PackageHealthStatsServiceClient
+}
+
+// NewPackageHealthStatsClient creates a new PackageHealthStats client.
+func NewPackageHealthStatsClient(cc grpc.ClientConnInterface) *PackageHealthStatsClient {
+	return &PackageHealthStatsClient{
+		svc: pb.NewPackageHealthStatsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PackageHealthStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PidHealthStatsClient wraps the gRPC PidHealthStatsService client.
+type PidHealthStatsClient struct {
+	svc pb.PidHealthStatsServiceClient
+}
+
+// NewPidHealthStatsClient creates a new PidHealthStats client.
+func NewPidHealthStatsClient(cc grpc.ClientConnInterface) *PidHealthStatsClient {
+	return &PidHealthStatsClient{
+		svc: pb.NewPidHealthStatsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PidHealthStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ServiceHealthStatsClient wraps the gRPC ServiceHealthStatsService client.
+type ServiceHealthStatsClient struct {
+	svc pb.ServiceHealthStatsServiceClient
+}
+
+// NewServiceHealthStatsClient creates a new ServiceHealthStats client.
+func NewServiceHealthStatsClient(cc grpc.ClientConnInterface) *ServiceHealthStatsClient {
+	return &ServiceHealthStatsClient{
+		svc: pb.NewServiceHealthStatsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceHealthStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StatsClient wraps the gRPC StatsService client.
@@ -302,6 +397,15 @@ func (c *StatsClient) HasTimers(ctx context.Context, arg0 int32) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SystemHealthManagerClient wraps the gRPC SystemHealthManagerService client.
 type SystemHealthManagerClient struct {
 	svc pb.SystemHealthManagerServiceClient
@@ -390,6 +494,36 @@ func (c *SystemHealthManagerClient) TakeUidSnapshots(ctx context.Context, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SystemHealthManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ProcessHealthStatsClient wraps the gRPC ProcessHealthStatsService client.
+type ProcessHealthStatsClient struct {
+	svc pb.ProcessHealthStatsServiceClient
+}
+
+// NewProcessHealthStatsClient creates a new ProcessHealthStats client.
+func NewProcessHealthStatsClient(cc grpc.ClientConnInterface) *ProcessHealthStatsClient {
+	return &ProcessHealthStatsClient{
+		svc: pb.NewProcessHealthStatsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ProcessHealthStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

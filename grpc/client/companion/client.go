@@ -320,6 +320,15 @@ func (c *AssociationRequestBuilderClient) SetSingleDevice(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AssociationRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BluetoothDeviceFilterClient wraps the gRPC BluetoothDeviceFilterService client.
 type BluetoothDeviceFilterClient struct {
 	svc pb.BluetoothDeviceFilterServiceClient
@@ -430,6 +439,36 @@ func (c *BluetoothDeviceFilterBuilderClient) SetNamePattern(ctx context.Context,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BluetoothDeviceFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DeviceNotAssociatedExceptionClient wraps the gRPC DeviceNotAssociatedExceptionService client.
+type DeviceNotAssociatedExceptionClient struct {
+	svc pb.DeviceNotAssociatedExceptionServiceClient
+}
+
+// NewDeviceNotAssociatedExceptionClient creates a new DeviceNotAssociatedException client.
+func NewDeviceNotAssociatedExceptionClient(cc grpc.ClientConnInterface) *DeviceNotAssociatedExceptionClient {
+	return &DeviceNotAssociatedExceptionClient{
+		svc: pb.NewDeviceNotAssociatedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceNotAssociatedExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -654,6 +693,15 @@ func (c *ObservingDevicePresenceRequestBuilderClient) SetUuid(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ObservingDevicePresenceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceManagerClient wraps the gRPC DeviceManagerService client.
 type DeviceManagerClient struct {
 	svc pb.DeviceManagerServiceClient
@@ -848,6 +896,15 @@ func (c *DeviceManagerClient) StopObservingDevicePresence1_1(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceManagerCallbackClient wraps the gRPC DeviceManagerCallbackService client.
 type DeviceManagerCallbackClient struct {
 	svc pb.DeviceManagerCallbackServiceClient
@@ -899,6 +956,57 @@ func (c *DeviceManagerCallbackClient) OnFailure1_1(ctx context.Context, arg0 str
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceManagerCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExceptionClient wraps the gRPC ExceptionService client.
+type ExceptionClient struct {
+	svc pb.ExceptionServiceClient
+}
+
+// NewExceptionClient creates a new Exception client.
+func NewExceptionClient(cc grpc.ClientConnInterface) *ExceptionClient {
+	return &ExceptionClient{
+		svc: pb.NewExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DeviceFilterClient wraps the gRPC DeviceFilterService client.
+type DeviceFilterClient struct {
+	svc pb.DeviceFilterServiceClient
+}
+
+// NewDeviceFilterClient creates a new DeviceFilter client.
+func NewDeviceFilterClient(cc grpc.ClientConnInterface) *DeviceFilterClient {
+	return &DeviceFilterClient{
+		svc: pb.NewDeviceFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DeviceIdClient wraps the gRPC DeviceIdService client.
@@ -1021,6 +1129,15 @@ func (c *DeviceIdBuilderClient) SetMacAddress(ctx context.Context, arg0 int64) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceIdBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceServiceClient wraps the gRPC DeviceServiceService client.
 type DeviceServiceClient struct {
 	svc pb.DeviceServiceServiceClient
@@ -1102,6 +1219,15 @@ func (c *DeviceServiceClient) OnDevicePresenceEvent(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiDeviceFilterClient wraps the gRPC WifiDeviceFilterService client.
 type WifiDeviceFilterClient struct {
 	svc pb.WifiDeviceFilterServiceClient
@@ -1150,6 +1276,15 @@ func (c *WifiDeviceFilterClient) WriteToParcel(ctx context.Context, arg0 int64, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiDeviceFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WifiDeviceFilterBuilderClient wraps the gRPC WifiDeviceFilterBuilderService client.
@@ -1202,6 +1337,15 @@ func (c *WifiDeviceFilterBuilderClient) SetNamePattern(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiDeviceFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1440,6 +1584,15 @@ func (c *BluetoothLeDeviceFilterBuilderClient) SetScanFilter(ctx context.Context
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BluetoothLeDeviceFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

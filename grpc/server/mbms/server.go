@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/mbms"
@@ -65,6 +64,20 @@ func (s *StreamingSessionCallbackServer) OnMiddlewareReady(ctx context.Context, 
 	return &pb.OnMiddlewareReadyResponse{}, nil
 }
 
+func (s *StreamingSessionCallbackServer) ToString(ctx context.Context, req *pb.StreamingSessionCallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StreamingSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DownloadProgressListenerServer implements pb.DownloadProgressListenerServiceServer.
 type DownloadProgressListenerServer struct {
 	pb.UnimplementedDownloadProgressListenerServiceServer
@@ -100,6 +113,20 @@ func (s *DownloadProgressListenerServer) OnProgressUpdated(ctx context.Context, 
 	return &pb.OnProgressUpdatedResponse{}, nil
 }
 
+func (s *DownloadProgressListenerServer) ToString(ctx context.Context, req *pb.DownloadProgressListenerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DownloadProgressListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DownloadReceiverServer implements pb.DownloadReceiverServiceServer.
 type DownloadReceiverServer struct {
 	pb.UnimplementedDownloadReceiverServiceServer
@@ -133,6 +160,20 @@ func (s *DownloadReceiverServer) OnReceive(ctx context.Context, req *pb.OnReceiv
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
+}
+
+func (s *DownloadReceiverServer) ToString(ctx context.Context, req *pb.DownloadReceiverToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DownloadReceiver{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DownloadSessionCallbackServer implements pb.DownloadSessionCallbackServiceServer.
@@ -183,6 +224,20 @@ func (s *DownloadSessionCallbackServer) OnMiddlewareReady(ctx context.Context, r
 	return &pb.OnMiddlewareReadyResponse{}, nil
 }
 
+func (s *DownloadSessionCallbackServer) ToString(ctx context.Context, req *pb.DownloadSessionCallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DownloadSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DownloadStatusListenerServer implements pb.DownloadStatusListenerServiceServer.
 type DownloadStatusListenerServer struct {
 	pb.UnimplementedDownloadStatusListenerServiceServer
@@ -216,6 +271,20 @@ func (s *DownloadStatusListenerServer) OnStatusUpdated(ctx context.Context, req 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStatusUpdatedResponse{}, nil
+}
+
+func (s *DownloadStatusListenerServer) ToString(ctx context.Context, req *pb.DownloadStatusListenerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DownloadStatusListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StreamingServiceCallbackServer implements pb.StreamingServiceCallbackServiceServer.
@@ -303,4 +372,18 @@ func (s *StreamingServiceCallbackServer) OnStreamStateUpdated(ctx context.Contex
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStreamStateUpdatedResponse{}, nil
+}
+
+func (s *StreamingServiceCallbackServer) ToString(ctx context.Context, req *pb.StreamingServiceCallbackToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

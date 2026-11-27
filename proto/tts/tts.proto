@@ -67,6 +67,13 @@ message StartResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewVoiceRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -153,12 +160,8 @@ message IsNetworkConnectionRequiredResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message VoiceToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -257,6 +260,10 @@ message GetVoiceNameRequest {
 
 message GetVoiceNameResponse {
   string result = 1;
+}
+
+message SynthesisRequestToStringRequest {
+  int64 handle = 1;
 }
 
 message OnAudioAvailableRequest {
@@ -386,6 +393,7 @@ service SynthesisCallbackService {
   rpc HasFinished (HasFinishedRequest) returns (HasFinishedResponse);
   rpc HasStarted (HasStartedRequest) returns (HasStartedResponse);
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceService {
@@ -399,7 +407,7 @@ service VoiceService {
   rpc GetQuality (GetQualityRequest) returns (GetQualityResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsNetworkConnectionRequired (IsNetworkConnectionRequiredRequest) returns (IsNetworkConnectionRequiredResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (VoiceToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -415,6 +423,7 @@ service SynthesisRequestService {
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc GetVariant (GetVariantRequest) returns (GetVariantResponse);
   rpc GetVoiceName (GetVoiceNameRequest) returns (GetVoiceNameResponse);
+  rpc ToString (SynthesisRequestToStringRequest) returns (ToStringResponse);
 }
 
 service UtteranceProgressListenerService {
@@ -426,6 +435,7 @@ service UtteranceProgressListenerService {
   rpc OnRangeStart (OnRangeStartRequest) returns (OnRangeStartResponse);
   rpc OnStart (OnStartRequest) returns (OnStartResponse);
   rpc OnStop (OnStopRequest) returns (OnStopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextToSpeechServiceService {
@@ -436,4 +446,5 @@ service TextToSpeechServiceService {
   rpc OnGetVoices (OnGetVoicesRequest) returns (OnGetVoicesResponse);
   rpc OnIsValidVoiceName (OnIsValidVoiceNameRequest) returns (OnIsValidVoiceNameResponse);
   rpc OnLoadVoice (OnLoadVoiceRequest) returns (OnLoadVoiceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

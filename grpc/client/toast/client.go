@@ -189,6 +189,17 @@ func (c *ToastClient) Show(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ToastClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MakeText3 calls the MakeText3 RPC.
 func (c *ToastClient) MakeText3(ctx context.Context, handle int64, arg0 int64, arg1 int32, arg2 int32) (int64, error) {
 	resp, err := c.svc.MakeText3(ctx, &pb.MakeText3Request{
@@ -239,4 +250,13 @@ func (c *CallbackClient) OnToastHidden(ctx context.Context) error {
 func (c *CallbackClient) OnToastShown(ctx context.Context) error {
 	_, err := c.svc.OnToastShown(ctx, &pb.OnToastShownRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

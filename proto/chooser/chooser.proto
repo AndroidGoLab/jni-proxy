@@ -6,6 +6,13 @@ package chooser;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/chooser";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewTargetRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -66,12 +73,8 @@ message GetTitleResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
+message TargetToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -101,9 +104,6 @@ message GetLabelRequest {
 
 message GetLabelResponse {
   int64 result = 1;
-}
-
-message ActionToStringRequest {
 }
 
 message ActionWriteToParcelRequest {
@@ -179,6 +179,22 @@ message ResultWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+service AdditionalContentContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AdditionalContentContractColumnsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AdditionalContentContractCursorExtraKeysService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AdditionalContentContractMethodNamesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TargetService {
   rpc NewTarget (NewTargetRequest) returns (NewTargetResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -187,7 +203,7 @@ service TargetService {
   rpc GetIntentExtras (GetIntentExtrasRequest) returns (GetIntentExtrasResponse);
   rpc GetScore (GetScoreRequest) returns (GetScoreResponse);
   rpc GetTitle (GetTitleRequest) returns (GetTitleResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (TargetToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -196,17 +212,19 @@ service ActionService {
   rpc GetAction (GetActionRequest) returns (GetActionResponse);
   rpc GetIcon (ActionGetIconRequest) returns (GetIconResponse);
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
-  rpc ToString (ActionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ActionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service ActionBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TargetServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnGetChooserTargets (OnGetChooserTargetsRequest) returns (OnGetChooserTargetsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResultService {
@@ -217,4 +235,5 @@ service ResultService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsShortcut (IsShortcutRequest) returns (IsShortcutResponse);
   rpc WriteToParcel (ResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

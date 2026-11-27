@@ -131,6 +131,15 @@ func (c *SurfaceHolderClient) UnlockCanvasAndPost(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceHolderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DisplayClient wraps the gRPC DisplayService client.
 type DisplayClient struct {
 	svc pb.DisplayServiceClient
@@ -594,6 +603,15 @@ func (c *WindowManagerClient) RemoveViewImmediate(ctx context.Context, arg0 int6
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewClient wraps the gRPC ViewService client.
@@ -7602,6 +7620,15 @@ func (c *ViewGroupClient) GetOverlay0_1(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewGroupClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetChildMeasureSpec calls the GetChildMeasureSpec RPC.
 func (c *ViewGroupClient) GetChildMeasureSpec(ctx context.Context, arg0 int32, arg1 int32, arg2 int32) (int32, error) {
 	resp, err := c.svc.GetChildMeasureSpec(ctx, &pb.GetChildMeasureSpecRequest{
@@ -7810,6 +7837,15 @@ func (c *SurfaceViewClient) SetZOrderOnTop(ctx context.Context, arg0 bool) error
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DeviceProductInfoClient wraps the gRPC DeviceProductInfoService client.
@@ -8151,6 +8187,15 @@ func (c *ManagerClient) UnregisterDisplayListener(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerDisplayListenerClient wraps the gRPC ManagerDisplayListenerService client.
 type ManagerDisplayListenerClient struct {
 	svc pb.ManagerDisplayListenerServiceClient
@@ -8185,6 +8230,15 @@ func (c *ManagerDisplayListenerClient) OnDisplayRemoved(ctx context.Context, arg
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerDisplayListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerDisplayListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // VirtualDisplayConfigClient wraps the gRPC VirtualDisplayConfigService client.
@@ -8356,6 +8410,15 @@ func (c *VirtualDisplayConfigBrightnessListenerClient) OnBrightnessChanged(ctx c
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VirtualDisplayConfigBrightnessListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VirtualDisplayConfigBrightnessListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VirtualDisplayConfigBuilderClient wraps the gRPC VirtualDisplayConfigBuilderService client.
 type VirtualDisplayConfigBuilderClient struct {
 	svc pb.VirtualDisplayConfigBuilderServiceClient
@@ -8451,6 +8514,15 @@ func (c *VirtualDisplayConfigBuilderClient) SetSurface(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *VirtualDisplayConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VirtualDisplayConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8780,6 +8852,15 @@ func (c *ViewAccessibilityDelegateClient) SendAccessibilityEventUnchecked(ctx co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewAccessibilityDelegateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewBaseSavedStateClient wraps the gRPC ViewBaseSavedStateService client.
 type ViewBaseSavedStateClient struct {
 	svc pb.ViewBaseSavedStateServiceClient
@@ -8799,6 +8880,15 @@ func (c *ViewBaseSavedStateClient) WriteToParcel(ctx context.Context, arg0 int64
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewBaseSavedStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewDragShadowBuilderClient wraps the gRPC ViewDragShadowBuilderService client.
@@ -8837,6 +8927,15 @@ func (c *ViewDragShadowBuilderClient) OnProvideShadowMetrics(ctx context.Context
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewDragShadowBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewMeasureSpecClient wraps the gRPC ViewMeasureSpecService client.
@@ -8920,6 +9019,15 @@ func (c *ViewOnApplyWindowInsetsListenerClient) OnApplyWindowInsets(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnApplyWindowInsetsListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnAttachStateChangeListenerClient wraps the gRPC ViewOnAttachStateChangeListenerService client.
 type ViewOnAttachStateChangeListenerClient struct {
 	svc pb.ViewOnAttachStateChangeListenerServiceClient
@@ -8948,6 +9056,15 @@ func (c *ViewOnAttachStateChangeListenerClient) OnViewDetachedFromWindow(ctx con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnAttachStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnCapturedPointerListenerClient wraps the gRPC ViewOnCapturedPointerListenerService client.
 type ViewOnCapturedPointerListenerClient struct {
 	svc pb.ViewOnCapturedPointerListenerServiceClient
@@ -8972,6 +9089,15 @@ func (c *ViewOnCapturedPointerListenerClient) OnCapturedPointer(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnCapturedPointerListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnClickListenerClient wraps the gRPC ViewOnClickListenerService client.
 type ViewOnClickListenerClient struct {
 	svc pb.ViewOnClickListenerServiceClient
@@ -8990,6 +9116,15 @@ func (c *ViewOnClickListenerClient) OnClick(ctx context.Context, arg0 int64) err
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewOnContextClickListenerClient wraps the gRPC ViewOnContextClickListenerService client.
@@ -9011,6 +9146,15 @@ func (c *ViewOnContextClickListenerClient) OnContextClick(ctx context.Context, a
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnContextClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9037,6 +9181,15 @@ func (c *ViewOnCreateContextMenuListenerClient) OnCreateContextMenu(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnCreateContextMenuListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnDragListenerClient wraps the gRPC ViewOnDragListenerService client.
 type ViewOnDragListenerClient struct {
 	svc pb.ViewOnDragListenerServiceClient
@@ -9057,6 +9210,15 @@ func (c *ViewOnDragListenerClient) OnDrag(ctx context.Context, arg0 int64, arg1 
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnDragListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9082,6 +9244,15 @@ func (c *ViewOnFocusChangeListenerClient) OnFocusChange(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnFocusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnGenericMotionListenerClient wraps the gRPC ViewOnGenericMotionListenerService client.
 type ViewOnGenericMotionListenerClient struct {
 	svc pb.ViewOnGenericMotionListenerServiceClient
@@ -9102,6 +9273,15 @@ func (c *ViewOnGenericMotionListenerClient) OnGenericMotion(ctx context.Context,
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnGenericMotionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9130,6 +9310,15 @@ func (c *ViewOnHoverListenerClient) OnHover(ctx context.Context, arg0 int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnHoverListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnKeyListenerClient wraps the gRPC ViewOnKeyListenerService client.
 type ViewOnKeyListenerClient struct {
 	svc pb.ViewOnKeyListenerServiceClient
@@ -9151,6 +9340,15 @@ func (c *ViewOnKeyListenerClient) OnKey(ctx context.Context, arg0 int64, arg1 in
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnKeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9183,6 +9381,15 @@ func (c *ViewOnLayoutChangeListenerClient) OnLayoutChange(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnLayoutChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnLongClickListenerClient wraps the gRPC ViewOnLongClickListenerService client.
 type ViewOnLongClickListenerClient struct {
 	svc pb.ViewOnLongClickListenerServiceClient
@@ -9202,6 +9409,15 @@ func (c *ViewOnLongClickListenerClient) OnLongClick(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnLongClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9230,6 +9446,15 @@ func (c *ViewOnScrollChangeListenerClient) OnScrollChange(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnScrollChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnSystemUiVisibilityChangeListenerClient wraps the gRPC ViewOnSystemUiVisibilityChangeListenerService client.
 type ViewOnSystemUiVisibilityChangeListenerClient struct {
 	svc pb.ViewOnSystemUiVisibilityChangeListenerServiceClient
@@ -9248,6 +9473,15 @@ func (c *ViewOnSystemUiVisibilityChangeListenerClient) OnSystemUiVisibilityChang
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnSystemUiVisibilityChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewOnTouchListenerClient wraps the gRPC ViewOnTouchListenerService client.
@@ -9274,6 +9508,15 @@ func (c *ViewOnTouchListenerClient) OnTouch(ctx context.Context, arg0 int64, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewOnTouchListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewOnUnhandledKeyEventListenerClient wraps the gRPC ViewOnUnhandledKeyEventListenerService client.
 type ViewOnUnhandledKeyEventListenerClient struct {
 	svc pb.ViewOnUnhandledKeyEventListenerServiceClient
@@ -9294,6 +9537,57 @@ func (c *ViewOnUnhandledKeyEventListenerClient) OnUnhandledKeyEvent(ctx context.
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewOnUnhandledKeyEventListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SurfaceOutOfResourcesExceptionClient wraps the gRPC SurfaceOutOfResourcesExceptionService client.
+type SurfaceOutOfResourcesExceptionClient struct {
+	svc pb.SurfaceOutOfResourcesExceptionServiceClient
+}
+
+// NewSurfaceOutOfResourcesExceptionClient creates a new SurfaceOutOfResourcesException client.
+func NewSurfaceOutOfResourcesExceptionClient(cc grpc.ClientConnInterface) *SurfaceOutOfResourcesExceptionClient {
+	return &SurfaceOutOfResourcesExceptionClient{
+		svc: pb.NewSurfaceOutOfResourcesExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceOutOfResourcesExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SurfaceHolderBadSurfaceTypeExceptionClient wraps the gRPC SurfaceHolderBadSurfaceTypeExceptionService client.
+type SurfaceHolderBadSurfaceTypeExceptionClient struct {
+	svc pb.SurfaceHolderBadSurfaceTypeExceptionServiceClient
+}
+
+// NewSurfaceHolderBadSurfaceTypeExceptionClient creates a new SurfaceHolderBadSurfaceTypeException client.
+func NewSurfaceHolderBadSurfaceTypeExceptionClient(cc grpc.ClientConnInterface) *SurfaceHolderBadSurfaceTypeExceptionClient {
+	return &SurfaceHolderBadSurfaceTypeExceptionClient{
+		svc: pb.NewSurfaceHolderBadSurfaceTypeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceHolderBadSurfaceTypeExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -9337,6 +9631,15 @@ func (c *SurfaceHolderCallbackClient) SurfaceDestroyed(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceHolderCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceHolderCallback2Client wraps the gRPC SurfaceHolderCallback2Service client.
 type SurfaceHolderCallback2Client struct {
 	svc pb.SurfaceHolderCallback2ServiceClient
@@ -9357,6 +9660,15 @@ func (c *SurfaceHolderCallback2Client) SurfaceRedrawNeeded(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceHolderCallback2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewGroupLayoutParamsClient wraps the gRPC ViewGroupLayoutParamsService client.
 type ViewGroupLayoutParamsClient struct {
 	svc pb.ViewGroupLayoutParamsServiceClient
@@ -9375,6 +9687,15 @@ func (c *ViewGroupLayoutParamsClient) ResolveLayoutDirection(ctx context.Context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewGroupLayoutParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ViewGroupMarginLayoutParamsClient wraps the gRPC ViewGroupMarginLayoutParamsService client.
@@ -9468,6 +9789,15 @@ func (c *ViewGroupMarginLayoutParamsClient) SetMargins(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewGroupMarginLayoutParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewGroupOnHierarchyChangeListenerClient wraps the gRPC ViewGroupOnHierarchyChangeListenerService client.
 type ViewGroupOnHierarchyChangeListenerClient struct {
 	svc pb.ViewGroupOnHierarchyChangeListenerServiceClient
@@ -9496,6 +9826,57 @@ func (c *ViewGroupOnHierarchyChangeListenerClient) OnChildViewRemoved(ctx contex
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewGroupOnHierarchyChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WindowManagerBadTokenExceptionClient wraps the gRPC WindowManagerBadTokenExceptionService client.
+type WindowManagerBadTokenExceptionClient struct {
+	svc pb.WindowManagerBadTokenExceptionServiceClient
+}
+
+// NewWindowManagerBadTokenExceptionClient creates a new WindowManagerBadTokenException client.
+func NewWindowManagerBadTokenExceptionClient(cc grpc.ClientConnInterface) *WindowManagerBadTokenExceptionClient {
+	return &WindowManagerBadTokenExceptionClient{
+		svc: pb.NewWindowManagerBadTokenExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowManagerBadTokenExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WindowManagerInvalidDisplayExceptionClient wraps the gRPC WindowManagerInvalidDisplayExceptionService client.
+type WindowManagerInvalidDisplayExceptionClient struct {
+	svc pb.WindowManagerInvalidDisplayExceptionServiceClient
+}
+
+// NewWindowManagerInvalidDisplayExceptionClient creates a new WindowManagerInvalidDisplayException client.
+func NewWindowManagerInvalidDisplayExceptionClient(cc grpc.ClientConnInterface) *WindowManagerInvalidDisplayExceptionClient {
+	return &WindowManagerInvalidDisplayExceptionClient{
+		svc: pb.NewWindowManagerInvalidDisplayExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowManagerInvalidDisplayExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowManagerLayoutParamsClient wraps the gRPC WindowManagerLayoutParamsService client.

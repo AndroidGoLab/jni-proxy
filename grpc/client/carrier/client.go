@@ -72,6 +72,15 @@ func (c *ServiceClient) OnLoadConfig2_1(ctx context.Context, arg0 int32, arg1 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MessagingServiceClient wraps the gRPC MessagingServiceService client.
 type MessagingServiceClient struct {
 	svc pb.MessagingServiceServiceClient
@@ -91,6 +100,36 @@ func (c *MessagingServiceClient) OnBind(ctx context.Context, arg0 int64) (int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagingServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MessagingServiceResultCallbackClient wraps the gRPC MessagingServiceResultCallbackService client.
+type MessagingServiceResultCallbackClient struct {
+	svc pb.MessagingServiceResultCallbackServiceClient
+}
+
+// NewMessagingServiceResultCallbackClient creates a new MessagingServiceResultCallback client.
+func NewMessagingServiceResultCallbackClient(cc grpc.ClientConnInterface) *MessagingServiceResultCallbackClient {
+	return &MessagingServiceResultCallbackClient{
+		svc: pb.NewMessagingServiceResultCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagingServiceResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -125,6 +164,15 @@ func (c *MessagingServiceSendMmsResultClient) GetSendStatus(ctx context.Context)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MessagingServiceSendMmsResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MessagingServiceSendMultipartSmsResultClient wraps the gRPC MessagingServiceSendMultipartSmsResultService client.
 type MessagingServiceSendMultipartSmsResultClient struct {
 	svc pb.MessagingServiceSendMultipartSmsResultServiceClient
@@ -155,6 +203,15 @@ func (c *MessagingServiceSendMultipartSmsResultClient) GetSendStatus(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MessagingServiceSendMultipartSmsResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MessagingServiceSendSmsResultClient wraps the gRPC MessagingServiceSendSmsResultService client.
 type MessagingServiceSendSmsResultClient struct {
 	svc pb.MessagingServiceSendSmsResultServiceClient
@@ -181,6 +238,15 @@ func (c *MessagingServiceSendSmsResultClient) GetSendStatus(ctx context.Context)
 	resp, err := c.svc.GetSendStatus(ctx, &pb.GetSendStatusRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagingServiceSendSmsResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -321,7 +387,7 @@ func (c *IdentifierClient) HashCode(ctx context.Context, handle int64) (int32, e
 
 // ToString calls the ToString RPC.
 func (c *IdentifierClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.IdentifierToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -360,6 +426,17 @@ func (c *MessagingClientServiceClient) OnBind(ctx context.Context, handle int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagingClientServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MessagingClientServiceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -406,4 +483,15 @@ func (c *MessagePduClient) WriteToParcel(ctx context.Context, handle int64, arg0
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MessagePduClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MessagePduToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

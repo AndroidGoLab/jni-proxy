@@ -21,6 +21,13 @@ message UnregisterUiTranslationStateCallbackRequest {
 message UnregisterUiTranslationStateCallbackResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -63,13 +70,6 @@ message HashCodeRequest {
 
 message HashCodeResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -412,6 +412,7 @@ message SpecWriteToParcelRequest {
 service UiTranslationManagerService {
   rpc RegisterUiTranslationStateCallback (RegisterUiTranslationStateCallbackRequest) returns (RegisterUiTranslationStateCallbackResponse);
   rpc UnregisterUiTranslationStateCallback (UnregisterUiTranslationStateCallbackRequest) returns (UnregisterUiTranslationStateCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewTranslationResponseService {
@@ -428,6 +429,7 @@ service ViewTranslationResponseService {
 service ViewTranslationResponseBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RequestValueService {
@@ -444,6 +446,7 @@ service ViewTranslationCallbackService {
   rpc OnClearTranslation (OnClearTranslationRequest) returns (OnClearTranslationResponse);
   rpc OnHideTranslation (OnHideTranslationRequest) returns (OnHideTranslationResponse);
   rpc OnShowTranslation (OnShowTranslationRequest) returns (OnShowTranslationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilityService {
@@ -460,6 +463,7 @@ service CapabilityService {
 service UiTranslationStateCallbackService {
   rpc OnFinished (OnFinishedRequest) returns (OnFinishedResponse);
   rpc OnPaused (OnPausedRequest) returns (OnPausedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContextService {
@@ -474,16 +478,19 @@ service ContextService {
 service ContextBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetTranslationFlags (SetTranslationFlagsRequest) returns (SetTranslationFlagsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
   rpc GetOnDeviceTranslationCapabilities (GetOnDeviceTranslationCapabilitiesRequest) returns (GetOnDeviceTranslationCapabilitiesResponse);
   rpc GetOnDeviceTranslationSettingsActivityIntent (GetOnDeviceTranslationSettingsActivityIntentRequest) returns (GetOnDeviceTranslationSettingsActivityIntentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TranslatorService {
   rpc Destroy (DestroyRequest) returns (DestroyResponse);
   rpc IsDestroyed (IsDestroyedRequest) returns (IsDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewTranslationRequestService {
@@ -500,6 +507,7 @@ service ViewTranslationRequestService {
 service ViewTranslationRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResponseService {
@@ -517,6 +525,7 @@ service ResponseBuilderService {
   rpc SetFinalResponse (SetFinalResponseRequest) returns (SetFinalResponseResponse);
   rpc SetTranslationResponseValue (SetTranslationResponseValueRequest) returns (SetTranslationResponseValueResponse);
   rpc SetViewTranslationResponse (SetViewTranslationResponseRequest) returns (SetViewTranslationResponseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RequestService {
@@ -531,6 +540,7 @@ service RequestService {
 service RequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResponseValueService {
@@ -551,6 +561,7 @@ service ResponseValueBuilderService {
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetText (SetTextRequest) returns (SetTextResponse);
   rpc SetTransliteration (SetTransliterationRequest) returns (SetTransliterationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpecService {

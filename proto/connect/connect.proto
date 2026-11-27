@@ -20,6 +20,13 @@ message GetRecordsResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message EqualsRequest {
   int64 arg0 = 1;
 }
@@ -130,12 +137,8 @@ message MedicalResourceIdHashCodeRequest {
   int64 handle = 1;
 }
 
-message ToStringRequest {
+message MedicalResourceIdToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -162,9 +165,6 @@ message GetPageTokenRequest {
 
 message GetPageTokenResponse {
   string result = 1;
-}
-
-message ReadMedicalResourcesPageRequestToStringRequest {
 }
 
 message SetPageSizeRequest {
@@ -274,9 +274,6 @@ message GetMedicalResourceTypesResponse {
   int64 result = 1;
 }
 
-message DeleteMedicalResourcesRequestToStringRequest {
-}
-
 message DeleteMedicalResourcesRequestWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -336,9 +333,6 @@ message GetFhirVersionResponse {
   int64 result = 1;
 }
 
-message CreateMedicalDataSourceRequestToStringRequest {
-}
-
 message CreateMedicalDataSourceRequestWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -378,9 +372,6 @@ message GetPackageNamesResponse {
   int64 result = 1;
 }
 
-message GetMedicalDataSourcesRequestToStringRequest {
-}
-
 message GetMedicalDataSourcesRequestWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -412,9 +403,6 @@ message GetDataResponse {
 }
 
 message UpsertMedicalResourceRequestGetDataSourceIdRequest {
-}
-
-message UpsertMedicalResourceRequestToStringRequest {
 }
 
 message UpsertMedicalResourceRequestWriteToParcelRequest {
@@ -465,9 +453,6 @@ message GetMedicalResourceTypeRequest {
 
 message GetMedicalResourceTypeResponse {
   int32 result = 1;
-}
-
-message ReadMedicalResourcesInitialRequestToStringRequest {
 }
 
 message SetMedicalResourceTypeRequest {
@@ -521,6 +506,10 @@ message ReadMedicalResourcesResponseHashCodeRequest {
   int64 handle = 1;
 }
 
+message ReadMedicalResourcesResponseToStringRequest {
+  int64 handle = 1;
+}
+
 message GetRecordIdFiltersRequest {
 }
 
@@ -561,6 +550,11 @@ message GetIdResponse {
 service ReadRecordsResponseService {
   rpc GetNextPageToken (GetNextPageTokenRequest) returns (GetNextPageTokenResponse);
   rpc GetRecords (GetRecordsRequest) returns (GetRecordsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service HealthPermissionsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LocalTimeRangeFilterService {
@@ -569,12 +563,14 @@ service LocalTimeRangeFilterService {
   rpc GetStartTime (GetStartTimeRequest) returns (GetStartTimeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsBounded (IsBoundedRequest) returns (IsBoundedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LocalTimeRangeFilterBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetEndTime (SetEndTimeRequest) returns (SetEndTimeResponse);
   rpc SetStartTime (SetStartTimeRequest) returns (SetStartTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MedicalResourceIdService {
@@ -585,7 +581,7 @@ service MedicalResourceIdService {
   rpc GetFhirResourceId (GetFhirResourceIdRequest) returns (GetFhirResourceIdResponse);
   rpc GetFhirResourceType (GetFhirResourceTypeRequest) returns (GetFhirResourceTypeResponse);
   rpc HashCode (MedicalResourceIdHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (MedicalResourceIdToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc FromFhirReference (FromFhirReferenceRequest) returns (FromFhirReferenceResponse);
 }
@@ -594,17 +590,23 @@ service ReadMedicalResourcesPageRequestService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetPageToken (GetPageTokenRequest) returns (GetPageTokenResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ReadMedicalResourcesPageRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadMedicalResourcesPageRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetPageSize (SetPageSizeRequest) returns (SetPageSizeResponse);
   rpc SetPageToken (SetPageTokenRequest) returns (SetPageTokenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TimeRangeFilterService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadRecordsRequestService {
   rpc GetRecordType (GetRecordTypeRequest) returns (GetRecordTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadRecordsRequestUsingFiltersService {
@@ -613,6 +615,7 @@ service ReadRecordsRequestUsingFiltersService {
   rpc GetPageToken (GetPageTokenRequest) returns (ReadRecordsRequestUsingFiltersGetPageTokenResponse);
   rpc GetTimeRangeFilter (GetTimeRangeFilterRequest) returns (GetTimeRangeFilterResponse);
   rpc IsAscending (IsAscendingRequest) returns (IsAscendingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadRecordsRequestUsingFiltersBuilderService {
@@ -622,15 +625,22 @@ service ReadRecordsRequestUsingFiltersBuilderService {
   rpc SetPageSize (SetPageSizeRequest) returns (SetPageSizeResponse);
   rpc SetPageToken (ReadRecordsRequestUsingFiltersBuilderSetPageTokenRequest) returns (SetPageTokenResponse);
   rpc SetTimeRangeFilter (SetTimeRangeFilterRequest) returns (SetTimeRangeFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AggregateRecordsGroupedByDurationResponseService {
   rpc GetEndTime (GetEndTimeRequest) returns (GetEndTimeResponse);
   rpc GetStartTime (GetStartTimeRequest) returns (GetStartTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AggregateRecordsResponseService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HealthConnectExceptionService {
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeleteMedicalResourcesRequestService {
@@ -639,7 +649,7 @@ service DeleteMedicalResourcesRequestService {
   rpc GetDataSourceIds (GetDataSourceIdsRequest) returns (GetDataSourceIdsResponse);
   rpc GetMedicalResourceTypes (GetMedicalResourceTypesRequest) returns (GetMedicalResourceTypesResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (DeleteMedicalResourcesRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (DeleteMedicalResourcesRequestWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -649,6 +659,7 @@ service DeleteMedicalResourcesRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ClearDataSourceIds (ClearDataSourceIdsRequest) returns (ClearDataSourceIdsResponse);
   rpc ClearMedicalResourceTypes (ClearMedicalResourceTypesRequest) returns (ClearMedicalResourceTypesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CreateMedicalDataSourceRequestService {
@@ -658,7 +669,7 @@ service CreateMedicalDataSourceRequestService {
   rpc GetFhirBaseUri (GetFhirBaseUriRequest) returns (GetFhirBaseUriResponse);
   rpc GetFhirVersion (GetFhirVersionRequest) returns (GetFhirVersionResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (CreateMedicalDataSourceRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CreateMedicalDataSourceRequestWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -667,15 +678,18 @@ service CreateMedicalDataSourceRequestBuilderService {
   rpc SetDisplayName (SetDisplayNameRequest) returns (SetDisplayNameResponse);
   rpc SetFhirBaseUri (SetFhirBaseUriRequest) returns (SetFhirBaseUriResponse);
   rpc SetFhirVersion (SetFhirVersionRequest) returns (SetFhirVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AggregateRecordsGroupedByPeriodResponseService {
   rpc GetEndTime (GetEndTimeRequest) returns (GetEndTimeResponse);
   rpc GetStartTime (GetStartTimeRequest) returns (GetStartTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InsertRecordsResponseService {
   rpc GetRecords (GetRecordsRequest) returns (GetRecordsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetMedicalDataSourcesRequestService {
@@ -683,7 +697,7 @@ service GetMedicalDataSourcesRequestService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetPackageNames (GetPackageNamesRequest) returns (GetPackageNamesResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (GetMedicalDataSourcesRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (GetMedicalDataSourcesRequestWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -691,6 +705,7 @@ service GetMedicalDataSourcesRequestBuilderService {
   rpc AddPackageName (AddPackageNameRequest) returns (AddPackageNameResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ClearPackageNames (ClearPackageNamesRequest) returns (ClearPackageNamesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UpsertMedicalResourceRequestService {
@@ -700,7 +715,7 @@ service UpsertMedicalResourceRequestService {
   rpc GetDataSourceId (UpsertMedicalResourceRequestGetDataSourceIdRequest) returns (GetDataSourceIdResponse);
   rpc GetFhirVersion (GetFhirVersionRequest) returns (GetFhirVersionResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (UpsertMedicalResourceRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (UpsertMedicalResourceRequestWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -709,17 +724,20 @@ service UpsertMedicalResourceRequestBuilderService {
   rpc SetData (SetDataRequest) returns (SetDataResponse);
   rpc SetDataSourceId (SetDataSourceIdRequest) returns (SetDataSourceIdResponse);
   rpc SetFhirVersion (SetFhirVersionRequest) returns (SetFhirVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AggregateRecordsRequestService {
   rpc GetAggregationTypes (GetAggregationTypesRequest) returns (GetAggregationTypesResponse);
   rpc GetDataOriginsFilters (GetDataOriginsFiltersRequest) returns (GetDataOriginsFiltersResponse);
   rpc GetTimeRangeFilter (GetTimeRangeFilterRequest) returns (GetTimeRangeFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AggregateRecordsRequestBuilderService {
   rpc AddDataOriginsFilter (AddDataOriginsFilterRequest) returns (AddDataOriginsFilterResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimeInstantRangeFilterService {
@@ -728,16 +746,23 @@ service TimeInstantRangeFilterService {
   rpc GetStartTime (GetStartTimeRequest) returns (GetStartTimeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsBounded (IsBoundedRequest) returns (IsBoundedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimeInstantRangeFilterBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetEndTime (SetEndTimeRequest) returns (SetEndTimeResponse);
   rpc SetStartTime (SetStartTimeRequest) returns (SetStartTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service HealthConnectManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadMedicalResourcesRequestService {
   rpc GetPageSize (GetPageSizeRequest) returns (GetPageSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadMedicalResourcesInitialRequestService {
@@ -745,7 +770,7 @@ service ReadMedicalResourcesInitialRequestService {
   rpc GetDataSourceIds (GetDataSourceIdsRequest) returns (GetDataSourceIdsResponse);
   rpc GetMedicalResourceType (GetMedicalResourceTypeRequest) returns (GetMedicalResourceTypeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ReadMedicalResourcesInitialRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadMedicalResourcesInitialRequestBuilderService {
@@ -754,6 +779,7 @@ service ReadMedicalResourcesInitialRequestBuilderService {
   rpc ClearDataSourceIds (ClearDataSourceIdsRequest) returns (ClearDataSourceIdsResponse);
   rpc SetMedicalResourceType (SetMedicalResourceTypeRequest) returns (SetMedicalResourceTypeResponse);
   rpc SetPageSize (SetPageSizeRequest) returns (SetPageSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadMedicalResourcesResponseService {
@@ -764,21 +790,24 @@ service ReadMedicalResourcesResponseService {
   rpc GetNextPageToken (ReadMedicalResourcesResponseGetNextPageTokenRequest) returns (ReadMedicalResourcesResponseGetNextPageTokenResponse);
   rpc GetRemainingCount (GetRemainingCountRequest) returns (GetRemainingCountResponse);
   rpc HashCode (ReadMedicalResourcesResponseHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ReadMedicalResourcesResponseToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service ReadRecordsRequestUsingIdsService {
   rpc GetRecordIdFilters (GetRecordIdFiltersRequest) returns (GetRecordIdFiltersResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReadRecordsRequestUsingIdsBuilderService {
   rpc AddClientRecordId (AddClientRecordIdRequest) returns (AddClientRecordIdResponse);
   rpc AddId (AddIdRequest) returns (AddIdResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecordIdFilterService {
   rpc GetClientRecordId (GetClientRecordIdRequest) returns (GetClientRecordIdResponse);
   rpc GetId (GetIdRequest) returns (GetIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

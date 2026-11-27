@@ -55,6 +55,25 @@ var adminDeviceAdminServiceOnBindCmd = &cobra.Command{
 	},
 }
 
+var adminDeviceAdminServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceAdminServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminFreezePeriodCmd = &cobra.Command{
 	Use:   "freeze-period",
 	Short: "FreezePeriodService operations",
@@ -190,6 +209,22 @@ var adminDevicePolicyResourcesManagerGetDrawableAsIcon4_1Cmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.GetDrawableAsIcon4_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminDevicePolicyResourcesManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyResourcesManagerServiceClient(grpcConn)
+		req := &pb.DevicePolicyResourcesManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -337,6 +372,25 @@ var adminPackagePolicyWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminPackagePolicyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackagePolicyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -662,6 +716,22 @@ var adminPreferentialNetworkServiceConfigBuilderSetShouldBlockNonMatchingNetwork
 			req.Arg0 = v
 		}
 		resp, err := client.SetShouldBlockNonMatchingNetworks(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminPreferentialNetworkServiceConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPreferentialNetworkServiceConfigBuilderServiceClient(grpcConn)
+		req := &pb.PreferentialNetworkServiceConfigBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1026,6 +1096,22 @@ var adminFactoryResetProtectionPolicyBuilderSetFactoryResetProtectionEnabledCmd 
 			req.Arg0 = v
 		}
 		resp, err := client.SetFactoryResetProtectionEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminFactoryResetProtectionPolicyBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFactoryResetProtectionPolicyBuilderServiceClient(grpcConn)
+		req := &pb.FactoryResetProtectionPolicyBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6722,6 +6808,22 @@ var adminDevicePolicyManagerWipeDeviceCmd = &cobra.Command{
 	},
 }
 
+var adminDevicePolicyManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyManagerServiceClient(grpcConn)
+		req := &pb.DevicePolicyManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminDevicePolicyManagerIsMtePolicyEnforcedCmd = &cobra.Command{
 	Use:   "is-mte-policy-enforced",
 	Short: "IsMtePolicyEnforced RPC",
@@ -6765,6 +6867,22 @@ var adminDevicePolicyManagerInstallSystemUpdateCallbackOnInstallUpdateErrorCmd =
 	},
 }
 
+var adminDevicePolicyManagerInstallSystemUpdateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyManagerInstallSystemUpdateCallbackServiceClient(grpcConn)
+		req := &pb.DevicePolicyManagerInstallSystemUpdateCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminDevicePolicyManagerOnClearApplicationUserDataListenerCmd = &cobra.Command{
 	Use:   "device-policy-manager-on-clear-application-user-data-listener",
 	Short: "DevicePolicyManagerOnClearApplicationUserDataListenerService operations",
@@ -6785,6 +6903,62 @@ var adminDevicePolicyManagerOnClearApplicationUserDataListenerOnApplicationUserD
 			req.Arg1 = v
 		}
 		resp, err := client.OnApplicationUserDataCleared(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminDevicePolicyManagerOnClearApplicationUserDataListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyManagerOnClearApplicationUserDataListenerServiceClient(grpcConn)
+		req := &pb.DevicePolicyManagerOnClearApplicationUserDataListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminSecurityLogCmd = &cobra.Command{
+	Use:   "security-log",
+	Short: "SecurityLogService operations",
+}
+
+var adminSecurityLogNewSecurityLogCmd = &cobra.Command{
+	Use:   "new-security-log",
+	Short: "NewSecurityLog RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecurityLogServiceClient(grpcConn)
+		req := &pb.NewSecurityLogRequest{}
+		resp, err := client.NewSecurityLog(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminSecurityLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecurityLogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6943,6 +7117,22 @@ var adminSecurityLogSecurityEventWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminSecurityLogSecurityEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSecurityLogSecurityEventServiceClient(grpcConn)
+		req := &pb.SecurityLogSecurityEventToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7186,6 +7376,22 @@ var adminPolicyUpdateReceiverOnReceiveCmd = &cobra.Command{
 	},
 }
 
+var adminPolicyUpdateReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPolicyUpdateReceiverServiceClient(grpcConn)
+		req := &pb.PolicyUpdateReceiverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminPolicyUpdateResultCmd = &cobra.Command{
 	Use:   "policy-update-result",
 	Short: "PolicyUpdateResultService operations",
@@ -7222,6 +7428,25 @@ var adminPolicyUpdateResultGetResultCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetResultCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminPolicyUpdateResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPolicyUpdateResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8151,6 +8376,25 @@ var adminDeviceAdminReceiverOnUserSwitchedCmd = &cobra.Command{
 	},
 }
 
+var adminDeviceAdminReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceAdminReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminUnsafeStateExceptionCmd = &cobra.Command{
 	Use:   "unsafe-state-exception",
 	Short: "UnsafeStateExceptionService operations",
@@ -8219,6 +8463,22 @@ var adminUnsafeStateExceptionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminUnsafeStateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnsafeStateExceptionServiceClient(grpcConn)
+		req := &pb.UnsafeStateExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8362,6 +8622,25 @@ var adminDelegatedAdminReceiverOnSecurityLogsAvailableCmd = &cobra.Command{
 	},
 }
 
+var adminDelegatedAdminReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDelegatedAdminReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminTargetUserCmd = &cobra.Command{
 	Use:   "target-user",
 	Short: "TargetUserService operations",
@@ -8395,6 +8674,22 @@ var adminTargetUserHashCodeCmd = &cobra.Command{
 		client := pb.NewTargetUserServiceClient(grpcConn)
 		req := &pb.TargetUserHashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminTargetUserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTargetUserServiceClient(grpcConn)
+		req := &pb.TargetUserToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8552,9 +8847,44 @@ var adminWifiSsidPolicyWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adminWifiSsidPolicyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiSsidPolicyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminDevicePolicyIdentifiersCmd = &cobra.Command{
 	Use:   "device-policy-identifiers",
 	Short: "DevicePolicyIdentifiersService operations",
+}
+
+var adminDevicePolicyIdentifiersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyIdentifiersServiceClient(grpcConn)
+		req := &pb.DevicePolicyIdentifiersToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var adminDevicePolicyIdentifiersGetIdentifierForUserRestrictionCmd = &cobra.Command{
@@ -8569,6 +8899,27 @@ var adminDevicePolicyIdentifiersGetIdentifierForUserRestrictionCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.GetIdentifierForUserRestriction(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adminDevicePolicyResourcesCmd = &cobra.Command{
+	Use:   "device-policy-resources",
+	Short: "DevicePolicyResourcesService operations",
+}
+
+var adminDevicePolicyResourcesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDevicePolicyResourcesServiceClient(grpcConn)
+		req := &pb.DevicePolicyResourcesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9116,6 +9467,22 @@ var adminNetworkEventWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adminNetworkEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkEventServiceClient(grpcConn)
+		req := &pb.NetworkEventToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adminSystemUpdatePolicyCmd = &cobra.Command{
 	Use:   "system-update-policy",
 	Short: "SystemUpdatePolicyService operations",
@@ -9352,11 +9719,29 @@ var adminSystemUpdatePolicyValidationFailedExceptionWriteToParcelCmd = &cobra.Co
 	},
 }
 
+var adminSystemUpdatePolicyValidationFailedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemUpdatePolicyValidationFailedExceptionServiceClient(grpcConn)
+		req := &pb.SystemUpdatePolicyValidationFailedExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	adminDeviceAdminServiceCmd.AddCommand(adminDeviceAdminServiceNewDeviceAdminServiceCmd)
 	adminDeviceAdminServiceOnBindCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adminDeviceAdminServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminDeviceAdminServiceCmd.AddCommand(adminDeviceAdminServiceOnBindCmd)
+	adminDeviceAdminServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminDeviceAdminServiceCmd.AddCommand(adminDeviceAdminServiceToStringCmd)
 	adminCmd.AddCommand(adminDeviceAdminServiceCmd)
 	adminFreezePeriodNewFreezePeriodCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminFreezePeriodNewFreezePeriodCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9377,6 +9762,7 @@ func init() {
 	adminDevicePolicyResourcesManagerGetDrawableAsIcon4_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	adminDevicePolicyResourcesManagerGetDrawableAsIcon4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	adminDevicePolicyResourcesManagerCmd.AddCommand(adminDevicePolicyResourcesManagerGetDrawableAsIcon4_1Cmd)
+	adminDevicePolicyResourcesManagerCmd.AddCommand(adminDevicePolicyResourcesManagerToStringCmd)
 	adminCmd.AddCommand(adminDevicePolicyResourcesManagerCmd)
 	adminPackagePolicyNewPackagePolicyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminPackagePolicyCmd.AddCommand(adminPackagePolicyNewPackagePolicyCmd)
@@ -9395,6 +9781,8 @@ func init() {
 	adminPackagePolicyWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminPackagePolicyWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminPackagePolicyCmd.AddCommand(adminPackagePolicyWriteToParcelCmd)
+	adminPackagePolicyToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminPackagePolicyCmd.AddCommand(adminPackagePolicyToStringCmd)
 	adminCmd.AddCommand(adminPackagePolicyCmd)
 	adminPreferentialNetworkServiceConfigCmd.AddCommand(adminPreferentialNetworkServiceConfigDescribeContentsCmd)
 	adminPreferentialNetworkServiceConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -9424,6 +9812,7 @@ func init() {
 	adminPreferentialNetworkServiceConfigBuilderCmd.AddCommand(adminPreferentialNetworkServiceConfigBuilderSetNetworkIdCmd)
 	adminPreferentialNetworkServiceConfigBuilderSetShouldBlockNonMatchingNetworksCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	adminPreferentialNetworkServiceConfigBuilderCmd.AddCommand(adminPreferentialNetworkServiceConfigBuilderSetShouldBlockNonMatchingNetworksCmd)
+	adminPreferentialNetworkServiceConfigBuilderCmd.AddCommand(adminPreferentialNetworkServiceConfigBuilderToStringCmd)
 	adminCmd.AddCommand(adminPreferentialNetworkServiceConfigBuilderCmd)
 	adminDnsEventCmd.AddCommand(adminDnsEventDescribeContentsCmd)
 	adminDnsEventCmd.AddCommand(adminDnsEventGetHostnameCmd)
@@ -9456,6 +9845,7 @@ func init() {
 	adminFactoryResetProtectionPolicyBuilderCmd.AddCommand(adminFactoryResetProtectionPolicyBuilderBuildCmd)
 	adminFactoryResetProtectionPolicyBuilderSetFactoryResetProtectionEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	adminFactoryResetProtectionPolicyBuilderCmd.AddCommand(adminFactoryResetProtectionPolicyBuilderSetFactoryResetProtectionEnabledCmd)
+	adminFactoryResetProtectionPolicyBuilderCmd.AddCommand(adminFactoryResetProtectionPolicyBuilderToStringCmd)
 	adminCmd.AddCommand(adminFactoryResetProtectionPolicyBuilderCmd)
 	adminDevicePolicyManagerCmd.AddCommand(adminDevicePolicyManagerAcknowledgeDeviceCompliantCmd)
 	adminDevicePolicyManagerAddCrossProfileIntentFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10134,16 +10524,23 @@ func init() {
 	adminDevicePolicyManagerCmd.AddCommand(adminDevicePolicyManagerWipeData2_1Cmd)
 	adminDevicePolicyManagerWipeDeviceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminDevicePolicyManagerCmd.AddCommand(adminDevicePolicyManagerWipeDeviceCmd)
+	adminDevicePolicyManagerCmd.AddCommand(adminDevicePolicyManagerToStringCmd)
 	adminDevicePolicyManagerCmd.AddCommand(adminDevicePolicyManagerIsMtePolicyEnforcedCmd)
 	adminCmd.AddCommand(adminDevicePolicyManagerCmd)
 	adminDevicePolicyManagerInstallSystemUpdateCallbackOnInstallUpdateErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminDevicePolicyManagerInstallSystemUpdateCallbackOnInstallUpdateErrorCmd.Flags().String("arg1", "", "arg1 (string)")
 	adminDevicePolicyManagerInstallSystemUpdateCallbackCmd.AddCommand(adminDevicePolicyManagerInstallSystemUpdateCallbackOnInstallUpdateErrorCmd)
+	adminDevicePolicyManagerInstallSystemUpdateCallbackCmd.AddCommand(adminDevicePolicyManagerInstallSystemUpdateCallbackToStringCmd)
 	adminCmd.AddCommand(adminDevicePolicyManagerInstallSystemUpdateCallbackCmd)
 	adminDevicePolicyManagerOnClearApplicationUserDataListenerOnApplicationUserDataClearedCmd.Flags().String("arg0", "", "arg0 (string)")
 	adminDevicePolicyManagerOnClearApplicationUserDataListenerOnApplicationUserDataClearedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	adminDevicePolicyManagerOnClearApplicationUserDataListenerCmd.AddCommand(adminDevicePolicyManagerOnClearApplicationUserDataListenerOnApplicationUserDataClearedCmd)
+	adminDevicePolicyManagerOnClearApplicationUserDataListenerCmd.AddCommand(adminDevicePolicyManagerOnClearApplicationUserDataListenerToStringCmd)
 	adminCmd.AddCommand(adminDevicePolicyManagerOnClearApplicationUserDataListenerCmd)
+	adminSecurityLogCmd.AddCommand(adminSecurityLogNewSecurityLogCmd)
+	adminSecurityLogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminSecurityLogCmd.AddCommand(adminSecurityLogToStringCmd)
+	adminCmd.AddCommand(adminSecurityLogCmd)
 	adminSecurityLogSecurityEventCmd.AddCommand(adminSecurityLogSecurityEventDescribeContentsCmd)
 	adminSecurityLogSecurityEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminSecurityLogSecurityEventCmd.AddCommand(adminSecurityLogSecurityEventEqualsCmd)
@@ -10156,6 +10553,7 @@ func init() {
 	adminSecurityLogSecurityEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminSecurityLogSecurityEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminSecurityLogSecurityEventCmd.AddCommand(adminSecurityLogSecurityEventWriteToParcelCmd)
+	adminSecurityLogSecurityEventCmd.AddCommand(adminSecurityLogSecurityEventToStringCmd)
 	adminCmd.AddCommand(adminSecurityLogSecurityEventCmd)
 	adminManagedSubscriptionsPolicyNewManagedSubscriptionsPolicyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminManagedSubscriptionsPolicyCmd.AddCommand(adminManagedSubscriptionsPolicyNewManagedSubscriptionsPolicyCmd)
@@ -10190,11 +10588,14 @@ func init() {
 	adminPolicyUpdateReceiverOnReceiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminPolicyUpdateReceiverOnReceiveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	adminPolicyUpdateReceiverCmd.AddCommand(adminPolicyUpdateReceiverOnReceiveCmd)
+	adminPolicyUpdateReceiverCmd.AddCommand(adminPolicyUpdateReceiverToStringCmd)
 	adminCmd.AddCommand(adminPolicyUpdateReceiverCmd)
 	adminPolicyUpdateResultNewPolicyUpdateResultCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminPolicyUpdateResultCmd.AddCommand(adminPolicyUpdateResultNewPolicyUpdateResultCmd)
 	adminPolicyUpdateResultGetResultCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adminPolicyUpdateResultCmd.AddCommand(adminPolicyUpdateResultGetResultCodeCmd)
+	adminPolicyUpdateResultToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminPolicyUpdateResultCmd.AddCommand(adminPolicyUpdateResultToStringCmd)
 	adminCmd.AddCommand(adminPolicyUpdateResultCmd)
 	adminDeviceAdminReceiverCmd.AddCommand(adminDeviceAdminReceiverNewDeviceAdminReceiverCmd)
 	adminDeviceAdminReceiverGetManagerCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -10350,6 +10751,8 @@ func init() {
 	adminDeviceAdminReceiverOnUserSwitchedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	adminDeviceAdminReceiverOnUserSwitchedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	adminDeviceAdminReceiverCmd.AddCommand(adminDeviceAdminReceiverOnUserSwitchedCmd)
+	adminDeviceAdminReceiverToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminDeviceAdminReceiverCmd.AddCommand(adminDeviceAdminReceiverToStringCmd)
 	adminCmd.AddCommand(adminDeviceAdminReceiverCmd)
 	adminUnsafeStateExceptionCmd.AddCommand(adminUnsafeStateExceptionDescribeContentsCmd)
 	adminUnsafeStateExceptionCmd.AddCommand(adminUnsafeStateExceptionGetMessageCmd)
@@ -10357,6 +10760,7 @@ func init() {
 	adminUnsafeStateExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminUnsafeStateExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminUnsafeStateExceptionCmd.AddCommand(adminUnsafeStateExceptionWriteToParcelCmd)
+	adminUnsafeStateExceptionCmd.AddCommand(adminUnsafeStateExceptionToStringCmd)
 	adminCmd.AddCommand(adminUnsafeStateExceptionCmd)
 	adminDelegatedAdminReceiverCmd.AddCommand(adminDelegatedAdminReceiverNewDelegatedAdminReceiverCmd)
 	adminDelegatedAdminReceiverOnChoosePrivateKeyAliasCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -10380,10 +10784,13 @@ func init() {
 	adminDelegatedAdminReceiverOnSecurityLogsAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminDelegatedAdminReceiverOnSecurityLogsAvailableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	adminDelegatedAdminReceiverCmd.AddCommand(adminDelegatedAdminReceiverOnSecurityLogsAvailableCmd)
+	adminDelegatedAdminReceiverToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminDelegatedAdminReceiverCmd.AddCommand(adminDelegatedAdminReceiverToStringCmd)
 	adminCmd.AddCommand(adminDelegatedAdminReceiverCmd)
 	adminTargetUserEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminTargetUserCmd.AddCommand(adminTargetUserEqualsCmd)
 	adminTargetUserCmd.AddCommand(adminTargetUserHashCodeCmd)
+	adminTargetUserCmd.AddCommand(adminTargetUserToStringCmd)
 	adminCmd.AddCommand(adminTargetUserCmd)
 	adminWifiSsidPolicyNewWifiSsidPolicyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	adminWifiSsidPolicyNewWifiSsidPolicyCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -10403,10 +10810,15 @@ func init() {
 	adminWifiSsidPolicyWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminWifiSsidPolicyWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminWifiSsidPolicyCmd.AddCommand(adminWifiSsidPolicyWriteToParcelCmd)
+	adminWifiSsidPolicyToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adminWifiSsidPolicyCmd.AddCommand(adminWifiSsidPolicyToStringCmd)
 	adminCmd.AddCommand(adminWifiSsidPolicyCmd)
+	adminDevicePolicyIdentifiersCmd.AddCommand(adminDevicePolicyIdentifiersToStringCmd)
 	adminDevicePolicyIdentifiersGetIdentifierForUserRestrictionCmd.Flags().String("arg0", "", "arg0 (string)")
 	adminDevicePolicyIdentifiersCmd.AddCommand(adminDevicePolicyIdentifiersGetIdentifierForUserRestrictionCmd)
 	adminCmd.AddCommand(adminDevicePolicyIdentifiersCmd)
+	adminDevicePolicyResourcesCmd.AddCommand(adminDevicePolicyResourcesToStringCmd)
+	adminCmd.AddCommand(adminDevicePolicyResourcesCmd)
 	adminConnectEventCmd.AddCommand(adminConnectEventDescribeContentsCmd)
 	adminConnectEventCmd.AddCommand(adminConnectEventGetInetAddressCmd)
 	adminConnectEventCmd.AddCommand(adminConnectEventGetPortCmd)
@@ -10467,6 +10879,7 @@ func init() {
 	adminNetworkEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminNetworkEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminNetworkEventCmd.AddCommand(adminNetworkEventWriteToParcelCmd)
+	adminNetworkEventCmd.AddCommand(adminNetworkEventToStringCmd)
 	adminCmd.AddCommand(adminNetworkEventCmd)
 	adminSystemUpdatePolicyCmd.AddCommand(adminSystemUpdatePolicyDescribeContentsCmd)
 	adminSystemUpdatePolicyCmd.AddCommand(adminSystemUpdatePolicyGetFreezePeriodsCmd)
@@ -10488,6 +10901,7 @@ func init() {
 	adminSystemUpdatePolicyValidationFailedExceptionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adminSystemUpdatePolicyValidationFailedExceptionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adminSystemUpdatePolicyValidationFailedExceptionCmd.AddCommand(adminSystemUpdatePolicyValidationFailedExceptionWriteToParcelCmd)
+	adminSystemUpdatePolicyValidationFailedExceptionCmd.AddCommand(adminSystemUpdatePolicyValidationFailedExceptionToStringCmd)
 	adminCmd.AddCommand(adminSystemUpdatePolicyValidationFailedExceptionCmd)
 	rootCmd.AddCommand(adminCmd)
 }

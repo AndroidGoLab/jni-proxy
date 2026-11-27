@@ -39,6 +39,15 @@ func (c *StreamingServiceInfoClient) WriteToParcel(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StreamingServiceInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StreamingSessionCallbackClient wraps the gRPC StreamingSessionCallbackService client.
 type StreamingSessionCallbackClient struct {
 	svc pb.StreamingSessionCallbackServiceClient
@@ -69,6 +78,17 @@ func (c *StreamingSessionCallbackClient) OnMiddlewareReady(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StreamingSessionCallbackClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StreamingSessionCallbackToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DownloadProgressListenerClient wraps the gRPC DownloadProgressListenerService client.
 type DownloadProgressListenerClient struct {
 	svc pb.DownloadProgressListenerServiceClient
@@ -93,6 +113,17 @@ func (c *DownloadProgressListenerClient) OnProgressUpdated(ctx context.Context, 
 		Arg5:   arg5,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DownloadProgressListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DownloadProgressListenerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceInfoClient wraps the gRPC ServiceInfoService client.
@@ -192,6 +223,15 @@ func (c *ServiceInfoClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ServiceInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StreamingServiceClient wraps the gRPC StreamingServiceService client.
 type StreamingServiceClient struct {
 	svc pb.StreamingServiceServiceClient
@@ -228,6 +268,141 @@ func (c *StreamingServiceClient) GetPlaybackUri(ctx context.Context) (int64, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StreamingServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsClient wraps the gRPC ErrorsService client.
+type ErrorsClient struct {
+	svc pb.ErrorsServiceClient
+}
+
+// NewErrorsClient creates a new Errors client.
+func NewErrorsClient(cc grpc.ClientConnInterface) *ErrorsClient {
+	return &ErrorsClient{
+		svc: pb.NewErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsDownloadErrorsClient wraps the gRPC ErrorsDownloadErrorsService client.
+type ErrorsDownloadErrorsClient struct {
+	svc pb.ErrorsDownloadErrorsServiceClient
+}
+
+// NewErrorsDownloadErrorsClient creates a new ErrorsDownloadErrors client.
+func NewErrorsDownloadErrorsClient(cc grpc.ClientConnInterface) *ErrorsDownloadErrorsClient {
+	return &ErrorsDownloadErrorsClient{
+		svc: pb.NewErrorsDownloadErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsDownloadErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsGeneralErrorsClient wraps the gRPC ErrorsGeneralErrorsService client.
+type ErrorsGeneralErrorsClient struct {
+	svc pb.ErrorsGeneralErrorsServiceClient
+}
+
+// NewErrorsGeneralErrorsClient creates a new ErrorsGeneralErrors client.
+func NewErrorsGeneralErrorsClient(cc grpc.ClientConnInterface) *ErrorsGeneralErrorsClient {
+	return &ErrorsGeneralErrorsClient{
+		svc: pb.NewErrorsGeneralErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsGeneralErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsGroupCallErrorsClient wraps the gRPC ErrorsGroupCallErrorsService client.
+type ErrorsGroupCallErrorsClient struct {
+	svc pb.ErrorsGroupCallErrorsServiceClient
+}
+
+// NewErrorsGroupCallErrorsClient creates a new ErrorsGroupCallErrors client.
+func NewErrorsGroupCallErrorsClient(cc grpc.ClientConnInterface) *ErrorsGroupCallErrorsClient {
+	return &ErrorsGroupCallErrorsClient{
+		svc: pb.NewErrorsGroupCallErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsGroupCallErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsInitializationErrorsClient wraps the gRPC ErrorsInitializationErrorsService client.
+type ErrorsInitializationErrorsClient struct {
+	svc pb.ErrorsInitializationErrorsServiceClient
+}
+
+// NewErrorsInitializationErrorsClient creates a new ErrorsInitializationErrors client.
+func NewErrorsInitializationErrorsClient(cc grpc.ClientConnInterface) *ErrorsInitializationErrorsClient {
+	return &ErrorsInitializationErrorsClient{
+		svc: pb.NewErrorsInitializationErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsInitializationErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ErrorsStreamingErrorsClient wraps the gRPC ErrorsStreamingErrorsService client.
+type ErrorsStreamingErrorsClient struct {
+	svc pb.ErrorsStreamingErrorsServiceClient
+}
+
+// NewErrorsStreamingErrorsClient creates a new ErrorsStreamingErrors client.
+func NewErrorsStreamingErrorsClient(cc grpc.ClientConnInterface) *ErrorsStreamingErrorsClient {
+	return &ErrorsStreamingErrorsClient{
+		svc: pb.NewErrorsStreamingErrorsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ErrorsStreamingErrorsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DownloadReceiverClient wraps the gRPC DownloadReceiverService client.
 type DownloadReceiverClient struct {
 	svc pb.DownloadReceiverServiceClient
@@ -248,6 +423,17 @@ func (c *DownloadReceiverClient) OnReceive(ctx context.Context, handle int64, ar
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DownloadReceiverClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DownloadReceiverToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DownloadSessionCallbackClient wraps the gRPC DownloadSessionCallbackService client.
@@ -280,6 +466,38 @@ func (c *DownloadSessionCallbackClient) OnMiddlewareReady(ctx context.Context, h
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DownloadSessionCallbackClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DownloadSessionCallbackToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// GroupCallSessionCallbackClient wraps the gRPC GroupCallSessionCallbackService client.
+type GroupCallSessionCallbackClient struct {
+	svc pb.GroupCallSessionCallbackServiceClient
+}
+
+// NewGroupCallSessionCallbackClient creates a new GroupCallSessionCallback client.
+func NewGroupCallSessionCallbackClient(cc grpc.ClientConnInterface) *GroupCallSessionCallbackClient {
+	return &GroupCallSessionCallbackClient{
+		svc: pb.NewGroupCallSessionCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GroupCallSessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DownloadStatusListenerClient wraps the gRPC DownloadStatusListenerService client.
 type DownloadStatusListenerClient struct {
 	svc pb.DownloadStatusListenerServiceClient
@@ -301,6 +519,17 @@ func (c *DownloadStatusListenerClient) OnStatusUpdated(ctx context.Context, hand
 		Arg2:   arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DownloadStatusListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DownloadStatusListenerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StreamingServiceCallbackClient wraps the gRPC StreamingServiceCallbackService client.
@@ -361,6 +590,17 @@ func (c *StreamingServiceCallbackClient) OnStreamStateUpdated(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StreamingServiceCallbackClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StreamingServiceCallbackToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FileServiceInfoClient wraps the gRPC FileServiceInfoService client.
 type FileServiceInfoClient struct {
 	svc pb.FileServiceInfoServiceClient
@@ -398,6 +638,36 @@ func (c *FileServiceInfoClient) WriteToParcel(ctx context.Context, arg0 int64, a
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *FileServiceInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// GroupCallCallbackClient wraps the gRPC GroupCallCallbackService client.
+type GroupCallCallbackClient struct {
+	svc pb.GroupCallCallbackServiceClient
+}
+
+// NewGroupCallCallbackClient creates a new GroupCallCallback client.
+func NewGroupCallCallbackClient(cc grpc.ClientConnInterface) *GroupCallCallbackClient {
+	return &GroupCallCallbackClient{
+		svc: pb.NewGroupCallCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GroupCallCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FileInfoClient wraps the gRPC FileInfoService client.
@@ -466,6 +736,15 @@ func (c *FileInfoClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *FileInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DownloadRequestClient wraps the gRPC DownloadRequestService client.
@@ -563,6 +842,15 @@ func (c *DownloadRequestClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DownloadRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetMaxAppIntentSize calls the GetMaxAppIntentSize RPC.
 func (c *DownloadRequestClient) GetMaxAppIntentSize(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetMaxAppIntentSize(ctx, &pb.GetMaxAppIntentSizeRequest{})
@@ -635,6 +923,15 @@ func (c *DownloadRequestBuilderClient) SetSubscriptionId(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DownloadRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FromDownloadRequest calls the FromDownloadRequest RPC.
 func (c *DownloadRequestBuilderClient) FromDownloadRequest(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.FromDownloadRequest(ctx, &pb.FromDownloadRequestRequest{
@@ -680,6 +977,15 @@ func (c *GroupCallClient) GetTmgi(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetTmgi(ctx, &pb.GetTmgiRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GroupCallClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

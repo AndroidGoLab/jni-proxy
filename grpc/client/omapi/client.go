@@ -83,6 +83,15 @@ func (c *ChannelClient) Transmit(ctx context.Context, arg0 int64) (int64, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChannelClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionClient wraps the gRPC SessionService client.
 type SessionClient struct {
 	svc pb.SessionServiceClient
@@ -180,6 +189,15 @@ func (c *SessionClient) OpenLogicalChannel2_1(ctx context.Context, arg0 int64, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SEServiceClient wraps the gRPC SEServiceService client.
 type SEServiceClient struct {
 	svc pb.SEServiceServiceClient
@@ -245,6 +263,17 @@ func (c *SEServiceClient) Shutdown(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SEServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SEServiceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SEServiceOnConnectedListenerClient wraps the gRPC SEServiceOnConnectedListenerService client.
 type SEServiceOnConnectedListenerClient struct {
 	svc pb.SEServiceOnConnectedListenerServiceClient
@@ -261,6 +290,15 @@ func NewSEServiceOnConnectedListenerClient(cc grpc.ClientConnInterface) *SEServi
 func (c *SEServiceOnConnectedListenerClient) OnConnected(ctx context.Context) error {
 	_, err := c.svc.OnConnected(ctx, &pb.OnConnectedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SEServiceOnConnectedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ReaderClient wraps the gRPC ReaderService client.
@@ -313,6 +351,15 @@ func (c *ReaderClient) OpenSession(ctx context.Context) (int64, error) {
 	resp, err := c.svc.OpenSession(ctx, &pb.OpenSessionRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReaderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

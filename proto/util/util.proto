@@ -6,6 +6,13 @@ package util;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/util";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CreateQualifiedId3Request {
   string arg0 = 1;
   string arg1 = 2;
@@ -44,6 +51,10 @@ message GetCurrencyResponse {
   int64 result = 1;
 }
 
+message CurrencyAmountToStringRequest {
+  int64 handle = 1;
+}
+
 message NewIndianCalendarRequest {
 }
 
@@ -64,14 +75,6 @@ message NewOutputRequest {
 
 message NewOutputResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message NewIllformedLocaleExceptionRequest {
@@ -765,6 +768,9 @@ message GetAvailableTypesResponse {
   int64 result = 1;
 }
 
+message MeasureUnitComplexityToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -792,6 +798,9 @@ message GetPowerRequest {
 
 message GetPowerResponse {
   int32 result = 1;
+}
+
+message MeasureUnitMeasurePrefixToStringRequest {
 }
 
 message NewCopticCalendarRequest {
@@ -850,6 +859,9 @@ message RollResponse {
 message ChineseCalendarSetTemporalMonthCodeRequest {
   int64 handle = 1;
   string arg0 = 2;
+}
+
+message UniversalTimeScaleToStringRequest {
 }
 
 message BigDecimalFrom2Request {
@@ -958,6 +970,9 @@ message SetNoSubstituteRequest {
 message SetNoSubstituteResponse {
 }
 
+message LocaleDataToStringRequest {
+}
+
 message GetCLDRVersionRequest {
 }
 
@@ -981,6 +996,9 @@ message GetPaperSizeResponse {
   int64 result = 1;
 }
 
+message LocaleDataMeasurementSystemToStringRequest {
+}
+
 message GetHeightRequest {
 }
 
@@ -993,6 +1011,9 @@ message GetWidthRequest {
 
 message GetWidthResponse {
   int32 result = 1;
+}
+
+message LocaleDataPaperSizeToStringRequest {
 }
 
 message NewHebrewCalendarRequest {
@@ -1227,6 +1248,9 @@ message CloneAsThawed0_1Response {
   int64 result = 1;
 }
 
+message TimeZoneToStringRequest {
+}
+
 message CountEquivalentIDsRequest {
   string arg0 = 1;
 }
@@ -1364,6 +1388,19 @@ message GetWindowsIDRequest {
 
 message GetWindowsIDResponse {
   string result = 1;
+}
+
+message TimeZoneSystemTimeZoneTypeToStringRequest {
+}
+
+message NewICUUncheckedIOExceptionRequest {
+}
+
+message NewICUUncheckedIOExceptionResponse {
+  int64 result = 1;
+}
+
+message FreezableToStringRequest {
 }
 
 message GetCurrencyCodeRequest {
@@ -1551,6 +1588,9 @@ message IsAvailableResponse {
   bool result = 1;
 }
 
+message CurrencyCurrencyUsageToStringRequest {
+}
+
 message NextRequest {
   int64 arg0 = 1;
 }
@@ -1571,6 +1611,12 @@ message SetRangeRequest {
 }
 
 message SetRangeResponse {
+}
+
+message ValueIteratorToStringRequest {
+}
+
+message ValueIteratorElementToStringRequest {
 }
 
 message NewIslamicCalendarRequest {
@@ -1598,6 +1644,9 @@ message SetCalculationTypeRequest {
 }
 
 message SetCalculationTypeResponse {
+}
+
+message IslamicCalendarCalculationTypeToStringRequest {
 }
 
 message NewMeasureRequest {
@@ -2514,6 +2563,9 @@ message ToUnicodeLocaleTypeResponse {
   string result = 1;
 }
 
+message ULocaleAvailableTypeToStringRequest {
+}
+
 message AddUnicodeLocaleAttributeRequest {
   string arg0 = 1;
 }
@@ -2617,6 +2669,12 @@ message SetVariantResponse {
   int64 result = 1;
 }
 
+message ULocaleBuilderToStringRequest {
+}
+
+message ULocaleCategoryToStringRequest {
+}
+
 message NewDateIntervalRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -2658,11 +2716,24 @@ message NewTaiwanCalendarResponse {
   int64 result = 1;
 }
 
+message RangeValueIteratorToStringRequest {
+}
+
+message RangeValueIteratorElementToStringRequest {
+}
+
+message TimeUnitToStringRequest {
+}
+
 message NewLinkifyRequest {
 }
 
 message NewLinkifyResponse {
   int64 result = 1;
+}
+
+message LinkifyToStringRequest {
+  int64 handle = 1;
 }
 
 message AddLinks2Request {
@@ -2768,6 +2839,9 @@ message AcceptMatchResponse {
   bool result = 1;
 }
 
+message LinkifyMatchFilterToStringRequest {
+}
+
 message TransformUrlRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -2775,6 +2849,9 @@ message TransformUrlRequest {
 
 message TransformUrlResponse {
   string result = 1;
+}
+
+message LinkifyTransformFilterToStringRequest {
 }
 
 message NewRfc822TokenRequest {
@@ -3044,6 +3121,10 @@ message SizeResponse {
   int32 result = 1;
 }
 
+message SparseBooleanArrayToStringRequest {
+  int64 handle = 1;
+}
+
 message ValueAtRequest {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -3299,6 +3380,14 @@ message DeriveDimensionResponse {
   float result = 1;
 }
 
+message NewMutableShortRequest {
+  int32 arg0 = 1;
+}
+
+message NewMutableShortResponse {
+  int64 result = 1;
+}
+
 message NewCloseGuardRequest {
 }
 
@@ -3335,6 +3424,12 @@ message NewRangeRequest {
 
 message NewRangeResponse {
   int64 result = 1;
+}
+
+message JsonTokenToStringRequest {
+}
+
+message Base64ToStringRequest {
 }
 
 message Decode2Request {
@@ -3406,12 +3501,26 @@ message EncodeToString4_1Response {
   string result = 1;
 }
 
+message NewMutableFloatRequest {
+  float arg0 = 1;
+}
+
+message NewMutableFloatResponse {
+  int64 result = 1;
+}
+
 message SetRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
 }
 
 message SetResponse {
+}
+
+message FloatPropertyToStringRequest {
+}
+
+message TimeUtilsToStringRequest {
 }
 
 message TimeUtilsGetTimeZoneRequest {
@@ -3876,6 +3985,14 @@ message PrintlnRequest {
 message PrintlnResponse {
 }
 
+message NewMutableBooleanRequest {
+  bool arg0 = 1;
+}
+
+message NewMutableBooleanResponse {
+  int64 result = 1;
+}
+
 message NewPrintWriterPrinterRequest {
   int64 arg0 = 1;
 }
@@ -3922,6 +4039,14 @@ message Reset2_1Request {
 }
 
 message Reset2_1Response {
+}
+
+message NewMutableIntRequest {
+  int32 arg0 = 1;
+}
+
+message NewMutableIntResponse {
+  int64 result = 1;
 }
 
 message NewJsonReaderRequest {
@@ -4051,6 +4176,20 @@ message PrinterPrintlnRequest {
   string arg0 = 1;
 }
 
+message PrinterToStringRequest {
+}
+
+message NewMutableDoubleRequest {
+  double arg0 = 1;
+}
+
+message NewMutableDoubleResponse {
+  int64 result = 1;
+}
+
+message EventLogToStringRequest {
+}
+
 message GetTagCodeRequest {
   string arg0 = 1;
 }
@@ -4147,6 +4286,17 @@ message GetTimeNanosResponse {
 message EventLogEventHashCodeRequest {
 }
 
+message EventLogEventToStringRequest {
+}
+
+message NewMutableLongRequest {
+  int64 arg0 = 1;
+}
+
+message NewMutableLongResponse {
+  int64 result = 1;
+}
+
 message NewSparseLongArrayRequest {
 }
 
@@ -4207,6 +4357,19 @@ message Get1_1Request {
 
 message Get1_1Response {
   int64 result = 1;
+}
+
+message EventLogTagsDescriptionToStringRequest {
+}
+
+message NewAndroidRuntimeExceptionRequest {
+}
+
+message NewAndroidRuntimeExceptionResponse {
+  int64 result = 1;
+}
+
+message FloatMathToStringRequest {
 }
 
 message GetAttributeBooleanValue2Request {
@@ -4401,6 +4564,12 @@ message GetStyleAttributeResponse {
   int32 result = 1;
 }
 
+message AttributeSetToStringRequest {
+}
+
+message StateSetToStringRequest {
+}
+
 message DumpRequest {
   int64 arg0 = 1;
 }
@@ -4452,6 +4621,9 @@ message DumpableDumpRequest {
 message DumpableDumpResponse {
 }
 
+message DumpableToStringRequest {
+}
+
 message AddDumpableRequest {
   int64 arg0 = 1;
 }
@@ -4466,6 +4638,9 @@ message RemoveDumpableRequest {
 
 message RemoveDumpableResponse {
   bool result = 1;
+}
+
+message DumpableContainerToStringRequest {
 }
 
 message NewSizeFRequest {
@@ -4560,6 +4735,9 @@ message RemoveAtRangeRequest {
 message RemoveAtRangeResponse {
 }
 
+message PatternsToStringRequest {
+}
+
 message ConcatGroupsRequest {
   int64 arg0 = 1;
 }
@@ -4636,6 +4814,9 @@ message ToArrayRequest {
 
 message ToArrayResponse {
   int64 result = 1;
+}
+
+message StatsLogToStringRequest {
 }
 
 message LogBinaryPushStateChangedRequest {
@@ -4848,6 +5029,9 @@ message PreviousMonthRequest {
 message PreviousMonthResponse {
 }
 
+message XmlToStringRequest {
+}
+
 message AsAttributeSetRequest {
   int64 arg0 = 1;
 }
@@ -4876,6 +5060,9 @@ message NewSerializerRequest {
 
 message NewSerializerResponse {
   int64 result = 1;
+}
+
+message XmlEncodingToStringRequest {
 }
 
 message NewRationalRequest {
@@ -4938,6 +5125,9 @@ message ParseRationalRequest {
 
 message ParseRationalResponse {
   int64 result = 1;
+}
+
+message IntPropertyToStringRequest {
 }
 
 message NewJsonWriterRequest {
@@ -5068,6 +5258,22 @@ message Write1_1Request {
 message Write1_1Response {
 }
 
+message NewMutableByteRequest {
+  int64 arg0 = 1;
+}
+
+message NewMutableByteResponse {
+  int64 result = 1;
+}
+
+message NewMutableCharRequest {
+  uint32 arg0 = 1;
+}
+
+message NewMutableCharResponse {
+  int64 result = 1;
+}
+
 message NewSizeRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -5141,6 +5347,21 @@ message ArrayMapValuesRequest {
   int64 handle = 1;
 }
 
+message NewBase64DataExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewBase64DataExceptionResponse {
+  int64 result = 1;
+}
+
+message NewAndroidExceptionRequest {
+}
+
+message NewAndroidExceptionResponse {
+  int64 result = 1;
+}
+
 message NewLongSparseArrayRequest {
 }
 
@@ -5182,6 +5403,9 @@ message IsReadOnlyRequest {
 
 message IsReadOnlyResponse {
   bool result = 1;
+}
+
+message PropertyToStringRequest {
 }
 
 message NewBase64InputStreamRequest {
@@ -5255,6 +5479,12 @@ message NewStringBuilderPrinterRequest {
 
 message NewStringBuilderPrinterResponse {
   int64 result = 1;
+}
+
+message TimeFormatExceptionToStringRequest {
+}
+
+message LogToStringRequest {
 }
 
 message D2Request {
@@ -5447,12 +5677,29 @@ message TrimToSizeRequest {
 message TrimToSizeResponse {
 }
 
+message DebugUtilsToStringRequest {
+}
+
 message IsObjectSelectedRequest {
   int64 arg0 = 1;
 }
 
 message IsObjectSelectedResponse {
   bool result = 1;
+}
+
+message LayoutDirectionToStringRequest {
+}
+
+message ConfigToStringRequest {
+}
+
+message NewNoSuchPropertyExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewNoSuchPropertyExceptionResponse {
+  int64 result = 1;
 }
 
 message NewPairRequest {
@@ -5464,7 +5711,16 @@ message NewPairResponse {
   int64 result = 1;
 }
 
+message NewMalformedJsonExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewMalformedJsonExceptionResponse {
+  int64 result = 1;
+}
+
 service DocumentIdUtilService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateQualifiedId3 (CreateQualifiedId3Request) returns (CreateQualifiedId3Response);
   rpc CreateQualifiedId4_1 (CreateQualifiedId4_1Request) returns (CreateQualifiedId4_1Response);
 }
@@ -5472,21 +5728,24 @@ service DocumentIdUtilService {
 service CurrencyAmountService {
   rpc NewCurrencyAmount (NewCurrencyAmountRequest) returns (NewCurrencyAmountResponse);
   rpc GetCurrency (GetCurrencyRequest) returns (GetCurrencyResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service IndianCalendarService {
   rpc NewIndianCalendar (NewIndianCalendarRequest) returns (NewIndianCalendarResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service OutputService {
   rpc NewOutput (NewOutputRequest) returns (NewOutputResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service IllformedLocaleExceptionService {
   rpc NewIllformedLocaleException (NewIllformedLocaleExceptionRequest) returns (NewIllformedLocaleExceptionResponse);
   rpc GetErrorIndex (GetErrorIndexRequest) returns (GetErrorIndexResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service VersionInfoService {
@@ -5601,6 +5860,7 @@ service MeasureUnitService {
 }
 
 service MeasureUnitComplexityService {
+  rpc ToString (MeasureUnitComplexityToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5608,6 +5868,7 @@ service MeasureUnitComplexityService {
 service MeasureUnitMeasurePrefixService {
   rpc GetBase (GetBaseRequest) returns (GetBaseResponse);
   rpc GetPower (GetPowerRequest) returns (GetPowerResponse);
+  rpc ToString (MeasureUnitMeasurePrefixToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5617,11 +5878,13 @@ service CopticCalendarService {
   rpc GetTemporalMonthCode (CopticCalendarGetTemporalMonthCodeRequest) returns (GetTemporalMonthCodeResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc SetTemporalMonthCode (CopticCalendarSetTemporalMonthCodeRequest) returns (SetTemporalMonthCodeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service BuddhistCalendarService {
   rpc NewBuddhistCalendar (NewBuddhistCalendarRequest) returns (NewBuddhistCalendarResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service ChineseCalendarService {
@@ -5632,9 +5895,11 @@ service ChineseCalendarService {
   rpc InTemporalLeapYear (ChineseCalendarInTemporalLeapYearRequest) returns (InTemporalLeapYearResponse);
   rpc Roll (RollRequest) returns (RollResponse);
   rpc SetTemporalMonthCode (ChineseCalendarSetTemporalMonthCodeRequest) returns (SetTemporalMonthCodeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service UniversalTimeScaleService {
+  rpc ToString (UniversalTimeScaleToStringRequest) returns (ToStringResponse);
   rpc BigDecimalFrom2 (BigDecimalFrom2Request) returns (BigDecimalFrom2Response);
   rpc BigDecimalFrom2_1 (BigDecimalFrom2_1Request) returns (BigDecimalFrom2_1Response);
   rpc BigDecimalFrom2_2 (BigDecimalFrom2_2Request) returns (BigDecimalFrom2_2Response);
@@ -5649,12 +5914,14 @@ service JapaneseCalendarService {
   rpc NewJapaneseCalendar (NewJapaneseCalendarRequest) returns (NewJapaneseCalendarResponse);
   rpc GetActualMaximum (JapaneseCalendarGetActualMaximumRequest) returns (GetActualMaximumResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service LocaleDataService {
   rpc GetDelimiter (GetDelimiterRequest) returns (GetDelimiterResponse);
   rpc GetNoSubstitute (GetNoSubstituteRequest) returns (GetNoSubstituteResponse);
   rpc SetNoSubstitute (SetNoSubstituteRequest) returns (SetNoSubstituteResponse);
+  rpc ToString (LocaleDataToStringRequest) returns (ToStringResponse);
   rpc GetCLDRVersion (GetCLDRVersionRequest) returns (GetCLDRVersionResponse);
   rpc GetInstance0 (GetInstance0Request) returns (GetInstance0Response);
   rpc GetInstance1_1 (GetInstance1_1Request) returns (GetInstance1_1Response);
@@ -5662,9 +5929,14 @@ service LocaleDataService {
   rpc GetPaperSize (GetPaperSizeRequest) returns (GetPaperSizeResponse);
 }
 
+service LocaleDataMeasurementSystemService {
+  rpc ToString (LocaleDataMeasurementSystemToStringRequest) returns (ToStringResponse);
+}
+
 service LocaleDataPaperSizeService {
   rpc GetHeight (GetHeightRequest) returns (GetHeightResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
+  rpc ToString (LocaleDataPaperSizeToStringRequest) returns (ToStringResponse);
 }
 
 service HebrewCalendarService {
@@ -5675,6 +5947,7 @@ service HebrewCalendarService {
   rpc InTemporalLeapYear (HebrewCalendarInTemporalLeapYearRequest) returns (InTemporalLeapYearResponse);
   rpc Roll (RollRequest) returns (RollResponse);
   rpc SetTemporalMonthCode (HebrewCalendarSetTemporalMonthCodeRequest) returns (SetTemporalMonthCodeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service EthiopicCalendarService {
@@ -5684,6 +5957,7 @@ service EthiopicCalendarService {
   rpc IsAmeteAlemEra (IsAmeteAlemEraRequest) returns (IsAmeteAlemEraResponse);
   rpc SetAmeteAlemEra (SetAmeteAlemEraRequest) returns (SetAmeteAlemEraResponse);
   rpc SetTemporalMonthCode (EthiopicCalendarSetTemporalMonthCodeRequest) returns (SetTemporalMonthCodeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service TimeZoneService {
@@ -5713,6 +5987,7 @@ service TimeZoneService {
   rpc UseDaylightTime (UseDaylightTimeRequest) returns (UseDaylightTimeResponse);
   rpc Freeze0_1 (Freeze0_1Request) returns (Freeze0_1Response);
   rpc CloneAsThawed0_1 (CloneAsThawed0_1Request) returns (CloneAsThawed0_1Response);
+  rpc ToString (TimeZoneToStringRequest) returns (ToStringResponse);
   rpc CountEquivalentIDs (CountEquivalentIDsRequest) returns (CountEquivalentIDsResponse);
   rpc GetAvailableIDs0 (GetAvailableIDs0Request) returns (GetAvailableIDs0Response);
   rpc GetAvailableIDs3_1 (GetAvailableIDs3_1Request) returns (GetAvailableIDs3_1Response);
@@ -5733,12 +6008,19 @@ service TimeZoneService {
 }
 
 service TimeZoneSystemTimeZoneTypeService {
+  rpc ToString (TimeZoneSystemTimeZoneTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
+service ICUUncheckedIOExceptionService {
+  rpc NewICUUncheckedIOException (NewICUUncheckedIOExceptionRequest) returns (NewICUUncheckedIOExceptionResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
+}
+
 service FreezableService {
   rpc IsFrozen (IsFrozenRequest) returns (IsFrozenResponse);
+  rpc ToString (FreezableToStringRequest) returns (ToStringResponse);
 }
 
 service CurrencyService {
@@ -5773,6 +6055,7 @@ service CurrencyService {
 }
 
 service CurrencyCurrencyUsageService {
+  rpc ToString (CurrencyCurrencyUsageToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5781,6 +6064,11 @@ service ValueIteratorService {
   rpc Next (NextRequest) returns (NextResponse);
   rpc Reset (ResetRequest) returns (ResetResponse);
   rpc SetRange (SetRangeRequest) returns (SetRangeResponse);
+  rpc ToString (ValueIteratorToStringRequest) returns (ToStringResponse);
+}
+
+service ValueIteratorElementService {
+  rpc ToString (ValueIteratorElementToStringRequest) returns (ToStringResponse);
 }
 
 service IslamicCalendarService {
@@ -5789,9 +6077,11 @@ service IslamicCalendarService {
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc InTemporalLeapYear (IslamicCalendarInTemporalLeapYearRequest) returns (InTemporalLeapYearResponse);
   rpc SetCalculationType (SetCalculationTypeRequest) returns (SetCalculationTypeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service IslamicCalendarCalculationTypeService {
+  rpc ToString (IslamicCalendarCalculationTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5802,7 +6092,7 @@ service MeasureService {
   rpc GetNumber (GetNumberRequest) returns (GetNumberResponse);
   rpc GetUnit (GetUnitRequest) returns (GetUnitResponse);
   rpc HashCode (MeasureHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service GregorianCalendarService {
@@ -5816,6 +6106,7 @@ service GregorianCalendarService {
   rpc IsLeapYear (IsLeapYearRequest) returns (IsLeapYearResponse);
   rpc Roll (RollRequest) returns (RollResponse);
   rpc SetGregorianChange (SetGregorianChangeRequest) returns (SetGregorianChangeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service ULocaleService {
@@ -5862,7 +6153,7 @@ service ULocaleService {
   rpc SetKeywordValue2 (SetKeywordValue2Request) returns (SetKeywordValue2Response);
   rpc ToLanguageTag (ToLanguageTagRequest) returns (ToLanguageTagResponse);
   rpc ToLocale (ToLocaleRequest) returns (ToLocaleResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
   rpc CompareTo1_1 (ULocaleCompareTo1_1Request) returns (CompareTo1_1Response);
   rpc AcceptLanguage3 (AcceptLanguage3Request) returns (AcceptLanguage3Response);
   rpc AcceptLanguage2_1 (AcceptLanguage2_1Request) returns (AcceptLanguage2_1Response);
@@ -5919,6 +6210,7 @@ service ULocaleService {
 }
 
 service ULocaleAvailableTypeService {
+  rpc ToString (ULocaleAvailableTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5937,9 +6229,11 @@ service ULocaleBuilderService {
   rpc SetScript (SetScriptRequest) returns (SetScriptResponse);
   rpc SetUnicodeLocaleKeyword (SetUnicodeLocaleKeywordRequest) returns (SetUnicodeLocaleKeywordResponse);
   rpc SetVariant (SetVariantRequest) returns (SetVariantResponse);
+  rpc ToString (ULocaleBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ULocaleCategoryService {
+  rpc ToString (ULocaleCategoryToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5950,25 +6244,33 @@ service DateIntervalService {
   rpc GetFromDate (GetFromDateRequest) returns (GetFromDateResponse);
   rpc GetToDate (GetToDateRequest) returns (GetToDateResponse);
   rpc HashCode (DateIntervalHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service TaiwanCalendarService {
   rpc NewTaiwanCalendar (NewTaiwanCalendarRequest) returns (NewTaiwanCalendarResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (CurrencyAmountToStringRequest) returns (ToStringResponse);
 }
 
 service RangeValueIteratorService {
   rpc Next (NextRequest) returns (NextResponse);
   rpc Reset (ResetRequest) returns (ResetResponse);
+  rpc ToString (RangeValueIteratorToStringRequest) returns (ToStringResponse);
+}
+
+service RangeValueIteratorElementService {
+  rpc ToString (RangeValueIteratorElementToStringRequest) returns (ToStringResponse);
 }
 
 service TimeUnitService {
+  rpc ToString (TimeUnitToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
 }
 
 service LinkifyService {
   rpc NewLinkify (NewLinkifyRequest) returns (NewLinkifyResponse);
+  rpc ToString (LinkifyToStringRequest) returns (ToStringResponse);
   rpc AddLinks2 (AddLinks2Request) returns (AddLinks2Response);
   rpc AddLinks3_1 (AddLinks3_1Request) returns (AddLinks3_1Response);
   rpc AddLinks5_2 (AddLinks5_2Request) returns (AddLinks5_2Response);
@@ -5981,10 +6283,12 @@ service LinkifyService {
 
 service LinkifyMatchFilterService {
   rpc AcceptMatch (AcceptMatchRequest) returns (AcceptMatchResponse);
+  rpc ToString (LinkifyMatchFilterToStringRequest) returns (ToStringResponse);
 }
 
 service LinkifyTransformFilterService {
   rpc TransformUrl (TransformUrlRequest) returns (TransformUrlResponse);
+  rpc ToString (LinkifyTransformFilterToStringRequest) returns (ToStringResponse);
 }
 
 service Rfc822TokenService {
@@ -5997,7 +6301,7 @@ service Rfc822TokenService {
   rpc SetAddress (SetAddressRequest) returns (SetAddressResponse);
   rpc SetComment (SetCommentRequest) returns (SetCommentResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LinkifyToStringRequest) returns (ToStringResponse);
   rpc QuoteComment (QuoteCommentRequest) returns (QuoteCommentResponse);
   rpc QuoteName (QuoteNameRequest) returns (QuoteNameResponse);
   rpc QuoteNameIfNecessary (QuoteNameIfNecessaryRequest) returns (QuoteNameIfNecessaryResponse);
@@ -6008,6 +6312,7 @@ service Rfc822TokenizerService {
   rpc FindTokenEnd (FindTokenEndRequest) returns (FindTokenEndResponse);
   rpc FindTokenStart (FindTokenStartRequest) returns (FindTokenStartResponse);
   rpc TerminateToken (TerminateTokenRequest) returns (TerminateTokenResponse);
+  rpc ToString (LinkifyToStringRequest) returns (ToStringResponse);
   rpc Tokenize (TokenizeRequest) returns (TokenizeResponse);
 }
 
@@ -6028,7 +6333,7 @@ service SparseBooleanArrayService {
   rpc RemoveAt (RemoveAtRequest) returns (RemoveAtResponse);
   rpc SetValueAt (SetValueAtRequest) returns (SetValueAtResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc ValueAt (ValueAtRequest) returns (ValueAtResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
@@ -6043,7 +6348,7 @@ service AtomicFileService {
   rpc OpenRead (OpenReadRequest) returns (OpenReadResponse);
   rpc ReadFully (ReadFullyRequest) returns (ReadFullyResponse);
   rpc StartWrite (StartWriteRequest) returns (StartWriteResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service TypedValueService {
@@ -6055,7 +6360,7 @@ service TypedValueService {
   rpc GetFraction (GetFractionRequest) returns (GetFractionResponse);
   rpc IsColorType (IsColorTypeRequest) returns (IsColorTypeResponse);
   rpc SetTo (SetToRequest) returns (SetToResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc ApplyDimension (ApplyDimensionRequest) returns (ApplyDimensionResponse);
   rpc CoerceToString2_1 (CoerceToString2_1Request) returns (CoerceToString2_1Response);
   rpc ComplexToDimension (ComplexToDimensionRequest) returns (ComplexToDimensionResponse);
@@ -6068,26 +6373,34 @@ service TypedValueService {
   rpc DeriveDimension (DeriveDimensionRequest) returns (DeriveDimensionResponse);
 }
 
+service MutableShortService {
+  rpc NewMutableShort (NewMutableShortRequest) returns (NewMutableShortResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
 service CloseGuardService {
   rpc NewCloseGuard (NewCloseGuardRequest) returns (NewCloseGuardResponse);
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Open (OpenRequest) returns (OpenResponse);
   rpc WarnIfOpen (WarnIfOpenRequest) returns (WarnIfOpenResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service RangeService {
   rpc NewRange (NewRangeRequest) returns (NewRangeResponse);
   rpc Equals (SparseBooleanArrayEqualsRequest) returns (EqualsResponse);
   rpc HashCode (SparseBooleanArrayHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service JsonTokenService {
+  rpc ToString (JsonTokenToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service Base64Service {
+  rpc ToString (Base64ToStringRequest) returns (ToStringResponse);
   rpc Decode2 (Decode2Request) returns (Decode2Response);
   rpc Decode4_1 (Decode4_1Request) returns (Decode4_1Response);
   rpc Decode2_2 (Decode2_2Request) returns (Decode2_2Response);
@@ -6097,11 +6410,18 @@ service Base64Service {
   rpc EncodeToString4_1 (EncodeToString4_1Request) returns (EncodeToString4_1Response);
 }
 
+service MutableFloatService {
+  rpc NewMutableFloat (NewMutableFloatRequest) returns (NewMutableFloatResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
 service FloatPropertyService {
   rpc Set (SetRequest) returns (SetResponse);
+  rpc ToString (FloatPropertyToStringRequest) returns (ToStringResponse);
 }
 
 service TimeUtilsService {
+  rpc ToString (TimeUtilsToStringRequest) returns (ToStringResponse);
   rpc GetTimeZone (TimeUtilsGetTimeZoneRequest) returns (GetTimeZoneResponse);
   rpc GetTimeZoneDatabaseVersion (GetTimeZoneDatabaseVersionRequest) returns (GetTimeZoneDatabaseVersionResponse);
   rpc GetTimeZoneIdsForCountryCode (GetTimeZoneIdsForCountryCodeRequest) returns (GetTimeZoneIdsForCountryCodeResponse);
@@ -6161,11 +6481,18 @@ service HalfService {
 service LogPrinterService {
   rpc NewLogPrinter (NewLogPrinterRequest) returns (NewLogPrinterResponse);
   rpc Println (PrintlnRequest) returns (PrintlnResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service MutableBooleanService {
+  rpc NewMutableBoolean (NewMutableBooleanRequest) returns (NewMutableBooleanResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service PrintWriterPrinterService {
   rpc NewPrintWriterPrinter (NewPrintWriterPrinterRequest) returns (NewPrintWriterPrinterResponse);
   rpc Println (PrintlnRequest) returns (PrintlnResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service TimingLoggerService {
@@ -6174,6 +6501,12 @@ service TimingLoggerService {
   rpc DumpToLog (DumpToLogRequest) returns (DumpToLogResponse);
   rpc Reset0 (Reset0Request) returns (Reset0Response);
   rpc Reset2_1 (Reset2_1Request) returns (Reset2_1Response);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service MutableIntService {
+  rpc NewMutableInt (NewMutableIntRequest) returns (NewMutableIntResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service JsonReaderService {
@@ -6195,14 +6528,21 @@ service JsonReaderService {
   rpc Peek (PeekRequest) returns (PeekResponse);
   rpc SetLenient (JsonReaderSetLenientRequest) returns (SetLenientResponse);
   rpc SkipValue (SkipValueRequest) returns (SkipValueResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service PrinterService {
   rpc Println (PrinterPrintlnRequest) returns (PrintlnResponse);
+  rpc ToString (PrinterToStringRequest) returns (ToStringResponse);
+}
+
+service MutableDoubleService {
+  rpc NewMutableDouble (NewMutableDoubleRequest) returns (NewMutableDoubleResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service EventLogService {
+  rpc ToString (EventLogToStringRequest) returns (ToStringResponse);
   rpc GetTagCode (GetTagCodeRequest) returns (GetTagCodeResponse);
   rpc GetTagName (GetTagNameRequest) returns (GetTagNameResponse);
   rpc WriteEvent2 (WriteEvent2Request) returns (WriteEvent2Response);
@@ -6219,6 +6559,12 @@ service EventLogEventService {
   rpc GetThreadId (GetThreadIdRequest) returns (GetThreadIdResponse);
   rpc GetTimeNanos (GetTimeNanosRequest) returns (GetTimeNanosResponse);
   rpc HashCode (EventLogEventHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (EventLogEventToStringRequest) returns (ToStringResponse);
+}
+
+service MutableLongService {
+  rpc NewMutableLong (NewMutableLongRequest) returns (NewMutableLongResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service SparseLongArrayService {
@@ -6235,7 +6581,7 @@ service SparseLongArrayService {
   rpc Put (SparseLongArrayPutRequest) returns (PutResponse);
   rpc RemoveAt (RemoveAtRequest) returns (RemoveAtResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc ValueAt (ValueAtRequest) returns (SparseLongArrayValueAtResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
@@ -6244,6 +6590,20 @@ service EventLogTagsService {
   rpc NewEventLogTags (NewEventLogTagsRequest) returns (NewEventLogTagsResponse);
   rpc Get1 (Get1Request) returns (EventLogTagsGet1Response);
   rpc Get1_1 (Get1_1Request) returns (Get1_1Response);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service EventLogTagsDescriptionService {
+  rpc ToString (EventLogTagsDescriptionToStringRequest) returns (ToStringResponse);
+}
+
+service AndroidRuntimeExceptionService {
+  rpc NewAndroidRuntimeException (NewAndroidRuntimeExceptionRequest) returns (NewAndroidRuntimeExceptionResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service FloatMathService {
+  rpc ToString (FloatMathToStringRequest) returns (ToStringResponse);
 }
 
 service AttributeSetService {
@@ -6269,9 +6629,11 @@ service AttributeSetService {
   rpc GetIdAttributeResourceValue (GetIdAttributeResourceValueRequest) returns (GetIdAttributeResourceValueResponse);
   rpc GetPositionDescription (GetPositionDescriptionRequest) returns (GetPositionDescriptionResponse);
   rpc GetStyleAttribute (GetStyleAttributeRequest) returns (GetStyleAttributeResponse);
+  rpc ToString (AttributeSetToStringRequest) returns (ToStringResponse);
 }
 
 service StateSetService {
+  rpc ToString (StateSetToStringRequest) returns (ToStringResponse);
   rpc Dump (DumpRequest) returns (DumpResponse);
   rpc IsWildCard (IsWildCardRequest) returns (IsWildCardResponse);
   rpc StateSetMatches2 (StateSetMatches2Request) returns (StateSetMatches2Response);
@@ -6281,11 +6643,13 @@ service StateSetService {
 
 service DumpableService {
   rpc Dump (DumpableDumpRequest) returns (DumpableDumpResponse);
+  rpc ToString (DumpableToStringRequest) returns (ToStringResponse);
 }
 
 service DumpableContainerService {
   rpc AddDumpable (AddDumpableRequest) returns (AddDumpableResponse);
   rpc RemoveDumpable (RemoveDumpableRequest) returns (RemoveDumpableResponse);
+  rpc ToString (DumpableContainerToStringRequest) returns (ToStringResponse);
 }
 
 service SizeFService {
@@ -6295,7 +6659,7 @@ service SizeFService {
   rpc GetHeight (SizeFGetHeightRequest) returns (SizeFGetHeightResponse);
   rpc GetWidth (SizeFGetWidthRequest) returns (SizeFGetWidthResponse);
   rpc HashCode (SparseBooleanArrayHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc ParseSizeF (ParseSizeFRequest) returns (ParseSizeFResponse);
 }
@@ -6313,11 +6677,12 @@ service SparseArrayService {
   rpc RemoveAt (RemoveAtRequest) returns (RemoveAtResponse);
   rpc RemoveAtRange (RemoveAtRangeRequest) returns (RemoveAtRangeResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
 
 service PatternsService {
+  rpc ToString (PatternsToStringRequest) returns (ToStringResponse);
   rpc ConcatGroups (ConcatGroupsRequest) returns (ConcatGroupsResponse);
   rpc DigitsAndPlusOnly (DigitsAndPlusOnlyRequest) returns (DigitsAndPlusOnlyResponse);
 }
@@ -6335,10 +6700,11 @@ service ArraySetService {
   rpc Remove (ArraySetRemoveRequest) returns (ArraySetRemoveResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
   rpc ToArray (ToArrayRequest) returns (ToArrayResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service StatsLogService {
+  rpc ToString (StatsLogToStringRequest) returns (ToStringResponse);
   rpc LogBinaryPushStateChanged (LogBinaryPushStateChangedRequest) returns (LogBinaryPushStateChangedResponse);
   rpc LogEvent (LogEventRequest) returns (LogEventResponse);
   rpc LogStart (LogStartRequest) returns (LogStartResponse);
@@ -6360,7 +6726,7 @@ service SparseIntArrayService {
   rpc RemoveAt (RemoveAtRequest) returns (RemoveAtResponse);
   rpc SetValueAt (SparseIntArraySetValueAtRequest) returns (SetValueAtResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc ValueAt (ValueAtRequest) returns (SparseIntArrayValueAtResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
@@ -6368,6 +6734,7 @@ service SparseIntArrayService {
 service PrintStreamPrinterService {
   rpc NewPrintStreamPrinter (NewPrintStreamPrinterRequest) returns (NewPrintStreamPrinterResponse);
   rpc Println (PrintlnRequest) returns (PrintlnResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service MonthDisplayHelperService {
@@ -6385,9 +6752,11 @@ service MonthDisplayHelperService {
   rpc IsWithinCurrentMonth (IsWithinCurrentMonthRequest) returns (IsWithinCurrentMonthResponse);
   rpc NextMonth (NextMonthRequest) returns (NextMonthResponse);
   rpc PreviousMonth (PreviousMonthRequest) returns (PreviousMonthResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service XmlService {
+  rpc ToString (XmlToStringRequest) returns (ToStringResponse);
   rpc AsAttributeSet (AsAttributeSetRequest) returns (AsAttributeSetResponse);
   rpc FindEncodingByName (FindEncodingByNameRequest) returns (FindEncodingByNameResponse);
   rpc NewPullParser (NewPullParserRequest) returns (NewPullParserResponse);
@@ -6395,6 +6764,7 @@ service XmlService {
 }
 
 service XmlEncodingService {
+  rpc ToString (XmlEncodingToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -6415,13 +6785,14 @@ service RationalService {
   rpc IsZero (IsZeroRequest) returns (IsZeroResponse);
   rpc LongValue (LongValueRequest) returns (LongValueResponse);
   rpc ShortValue (ShortValueRequest) returns (ShortValueResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc CompareTo1_1 (HalfCompareTo1_1Request) returns (CompareTo1_1Response);
   rpc ParseRational (ParseRationalRequest) returns (ParseRationalResponse);
 }
 
 service IntPropertyService {
   rpc Set (SetRequest) returns (SetResponse);
+  rpc ToString (IntPropertyToStringRequest) returns (ToStringResponse);
 }
 
 service JsonWriterService {
@@ -6442,6 +6813,7 @@ service JsonWriterService {
   rpc Value1_2 (Value1_2Request) returns (Value1_2Response);
   rpc Value1_3 (Value1_3Request) returns (Value1_3Response);
   rpc Value1_4 (Value1_4Request) returns (Value1_4Response);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service Base64OutputStreamService {
@@ -6449,6 +6821,17 @@ service Base64OutputStreamService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Write3 (Write3Request) returns (Write3Response);
   rpc Write1_1 (Write1_1Request) returns (Write1_1Response);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service MutableByteService {
+  rpc NewMutableByte (NewMutableByteRequest) returns (NewMutableByteResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service MutableCharService {
+  rpc NewMutableChar (NewMutableCharRequest) returns (NewMutableCharResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service SizeService {
@@ -6457,7 +6840,7 @@ service SizeService {
   rpc GetHeight (SizeFGetHeightRequest) returns (SizeGetHeightResponse);
   rpc GetWidth (SizeFGetWidthRequest) returns (SizeGetWidthResponse);
   rpc HashCode (SparseBooleanArrayHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc ParseSize (ParseSizeRequest) returns (ParseSizeResponse);
 }
 
@@ -6474,8 +6857,18 @@ service ArrayMapService {
   rpc IsEmpty (IsEmptyRequest) returns (IsEmptyResponse);
   rpc KeySet (KeySetRequest) returns (KeySetResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc Values (ArrayMapValuesRequest) returns (ValuesResponse);
+}
+
+service Base64DataExceptionService {
+  rpc NewBase64DataException (NewBase64DataExceptionRequest) returns (NewBase64DataExceptionResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service AndroidExceptionService {
+  rpc NewAndroidException (NewAndroidExceptionRequest) returns (NewAndroidExceptionResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service LongSparseArrayService {
@@ -6488,7 +6881,7 @@ service LongSparseArrayService {
   rpc Remove (LongSparseArrayRemoveRequest) returns (RemoveResponse);
   rpc RemoveAt (RemoveAtRequest) returns (RemoveAtResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
 
@@ -6496,6 +6889,7 @@ service PropertyService {
   rpc GetName (PropertyGetNameRequest) returns (GetNameResponse);
   rpc GetType (PropertyGetTypeRequest) returns (PropertyGetTypeResponse);
   rpc IsReadOnly (IsReadOnlyRequest) returns (IsReadOnlyResponse);
+  rpc ToString (PropertyToStringRequest) returns (ToStringResponse);
 }
 
 service Base64InputStreamService {
@@ -6508,14 +6902,21 @@ service Base64InputStreamService {
   rpc Read3_1 (Read3_1Request) returns (Read3_1Response);
   rpc Reset (Base64InputStreamResetRequest) returns (ResetResponse);
   rpc Skip (SkipRequest) returns (SkipResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service StringBuilderPrinterService {
   rpc NewStringBuilderPrinter (NewStringBuilderPrinterRequest) returns (NewStringBuilderPrinterResponse);
   rpc Println (PrintlnRequest) returns (PrintlnResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service TimeFormatExceptionService {
+  rpc ToString (TimeFormatExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service LogService {
+  rpc ToString (LogToStringRequest) returns (ToStringResponse);
   rpc D2 (D2Request) returns (D2Response);
   rpc D3_1 (D3_1Request) returns (D3_1Response);
   rpc E2 (E2Request) returns (E2Response);
@@ -6540,15 +6941,35 @@ service LruCacheService {
   rpc EvictAll (EvictAllRequest) returns (EvictAllResponse);
   rpc Resize (ResizeRequest) returns (ResizeResponse);
   rpc TrimToSize (TrimToSizeRequest) returns (TrimToSizeResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service DebugUtilsService {
+  rpc ToString (DebugUtilsToStringRequest) returns (ToStringResponse);
   rpc IsObjectSelected (IsObjectSelectedRequest) returns (IsObjectSelectedResponse);
+}
+
+service LayoutDirectionService {
+  rpc ToString (LayoutDirectionToStringRequest) returns (ToStringResponse);
+}
+
+service ConfigService {
+  rpc ToString (ConfigToStringRequest) returns (ToStringResponse);
+}
+
+service NoSuchPropertyExceptionService {
+  rpc NewNoSuchPropertyException (NewNoSuchPropertyExceptionRequest) returns (NewNoSuchPropertyExceptionResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }
 
 service PairService {
   rpc NewPair (NewPairRequest) returns (NewPairResponse);
   rpc Equals (SparseBooleanArrayEqualsRequest) returns (EqualsResponse);
   rpc HashCode (SparseBooleanArrayHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
+}
+
+service MalformedJsonExceptionService {
+  rpc NewMalformedJsonException (NewMalformedJsonExceptionRequest) returns (NewMalformedJsonExceptionResponse);
+  rpc ToString (SparseBooleanArrayToStringRequest) returns (ToStringResponse);
 }

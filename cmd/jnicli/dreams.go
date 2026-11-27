@@ -980,6 +980,25 @@ var dreamsDreamServiceWakeUpCmd = &cobra.Command{
 	},
 }
 
+var dreamsDreamServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDreamServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	dreamsDreamServiceCmd.AddCommand(dreamsDreamServiceNewDreamServiceCmd)
 	dreamsDreamServiceAddContentViewCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1107,6 +1126,8 @@ func init() {
 	dreamsDreamServiceCmd.AddCommand(dreamsDreamServiceSetScreenBrightCmd)
 	dreamsDreamServiceWakeUpCmd.Flags().Int64("handle", 0, "handle (int64)")
 	dreamsDreamServiceCmd.AddCommand(dreamsDreamServiceWakeUpCmd)
+	dreamsDreamServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	dreamsDreamServiceCmd.AddCommand(dreamsDreamServiceToStringCmd)
 	dreamsCmd.AddCommand(dreamsDreamServiceCmd)
 	rootCmd.AddCommand(dreamsCmd)
 }

@@ -89,6 +89,25 @@ var methodQwertyKeyListenerOnKeyDownCmd = &cobra.Command{
 	},
 }
 
+var methodQwertyKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQwertyKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodQwertyKeyListenerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -481,6 +500,25 @@ var methodBaseMovementMethodPreviousParagraphCmd = &cobra.Command{
 	},
 }
 
+var methodBaseMovementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseMovementMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodSingleLineTransformationMethodCmd = &cobra.Command{
 	Use:   "single-line-transformation-method",
 	Short: "SingleLineTransformationMethodService operations",
@@ -495,6 +533,25 @@ var methodSingleLineTransformationMethodNewSingleLineTransformationMethodCmd = &
 		client := pb.NewSingleLineTransformationMethodServiceClient(grpcConn)
 		req := &pb.NewSingleLineTransformationMethodRequest{}
 		resp, err := client.NewSingleLineTransformationMethod(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodSingleLineTransformationMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSingleLineTransformationMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -572,6 +629,22 @@ var methodReplacementTransformationMethodOnFocusChangedCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.OnFocusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodReplacementTransformationMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReplacementTransformationMethodServiceClient(grpcConn)
+		req := &pb.ReplacementTransformationMethodToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -693,6 +766,22 @@ var methodBaseKeyListenerOnKeyOtherCmd = &cobra.Command{
 	},
 }
 
+var methodBaseKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseKeyListenerServiceClient(grpcConn)
+		req := &pb.BaseKeyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodTransformationMethodCmd = &cobra.Command{
 	Use:   "transformation-method",
 	Short: "TransformationMethodService operations",
@@ -744,6 +833,22 @@ var methodTransformationMethodOnFocusChangedCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.OnFocusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodTransformationMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransformationMethodServiceClient(grpcConn)
+		req := &pb.TransformationMethodToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -852,6 +957,22 @@ var methodMetaKeyKeyListenerOnKeyUpCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnKeyUp(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodMetaKeyKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetaKeyKeyListenerServiceClient(grpcConn)
+		req := &pb.MetaKeyKeyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1344,6 +1465,25 @@ var methodPasswordTransformationMethodOnTextChangedCmd = &cobra.Command{
 	},
 }
 
+var methodPasswordTransformationMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPasswordTransformationMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodPasswordTransformationMethodGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -1534,6 +1674,25 @@ var methodArrowKeyMovementMethodPreviousParagraphCmd = &cobra.Command{
 	},
 }
 
+var methodArrowKeyMovementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArrowKeyMovementMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodArrowKeyMovementMethodGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -1586,6 +1745,25 @@ var methodDateTimeKeyListenerGetInputTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetInputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodDateTimeKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateTimeKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1711,6 +1889,25 @@ var methodScrollingMovementMethodOnTouchEventCmd = &cobra.Command{
 	},
 }
 
+var methodScrollingMovementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScrollingMovementMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodScrollingMovementMethodGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -1763,6 +1960,25 @@ var methodTimeKeyListenerGetInputTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetInputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodTimeKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1871,6 +2087,22 @@ var methodNumberKeyListenerOnKeyDownCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnKeyDown(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodNumberKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNumberKeyListenerServiceClient(grpcConn)
+		req := &pb.NumberKeyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2102,6 +2334,22 @@ var methodMovementMethodOnTrackballEventCmd = &cobra.Command{
 	},
 }
 
+var methodMovementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMovementMethodServiceClient(grpcConn)
+		req := &pb.MovementMethodToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodKeyListenerCmd = &cobra.Command{
 	Use:   "key-listener",
 	Short: "KeyListenerService operations",
@@ -2229,6 +2477,22 @@ var methodKeyListenerOnKeyUpCmd = &cobra.Command{
 	},
 }
 
+var methodKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyListenerServiceClient(grpcConn)
+		req := &pb.KeyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodCharacterPickerDialogCmd = &cobra.Command{
 	Use:   "character-picker-dialog",
 	Short: "CharacterPickerDialogService operations",
@@ -2311,6 +2575,25 @@ var methodCharacterPickerDialogOnItemClickCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnItemClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodCharacterPickerDialogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharacterPickerDialogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2572,6 +2855,25 @@ var methodTextKeyListenerReleaseCmd = &cobra.Command{
 	},
 }
 
+var methodTextKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodTextKeyListenerClearCmd = &cobra.Command{
 	Use:   "clear",
 	Short: "Clear RPC",
@@ -2671,6 +2973,22 @@ var methodTextKeyListenerCapitalizeCmd = &cobra.Command{
 	Short: "TextKeyListenerCapitalizeService operations",
 }
 
+var methodTextKeyListenerCapitalizeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextKeyListenerCapitalizeServiceClient(grpcConn)
+		req := &pb.TextKeyListenerCapitalizeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodTextKeyListenerCapitalizeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -2739,6 +3057,25 @@ var methodDateKeyListenerGetInputTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetInputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodDateKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2820,6 +3157,25 @@ var methodDialerKeyListenerGetInputTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetInputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodDialerKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialerKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3022,6 +3378,25 @@ var methodMultiTapKeyListenerOnSpanRemovedCmd = &cobra.Command{
 	},
 }
 
+var methodMultiTapKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMultiTapKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodMultiTapKeyListenerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -3050,6 +3425,22 @@ var methodMultiTapKeyListenerGetInstanceCmd = &cobra.Command{
 var methodTouchCmd = &cobra.Command{
 	Use:   "touch",
 	Short: "TouchService operations",
+}
+
+var methodTouchToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTouchServiceClient(grpcConn)
+		req := &pb.TouchToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var methodTouchGetInitialScrollXCmd = &cobra.Command{
@@ -3219,6 +3610,25 @@ var methodDigitsKeyListenerGetInputTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetInputType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var methodDigitsKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDigitsKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3463,6 +3873,25 @@ var methodLinkMovementMethodOnTouchEventCmd = &cobra.Command{
 	},
 }
 
+var methodLinkMovementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinkMovementMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodLinkMovementMethodGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -3503,6 +3932,25 @@ var methodHideReturnsTransformationMethodNewHideReturnsTransformationMethodCmd =
 	},
 }
 
+var methodHideReturnsTransformationMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHideReturnsTransformationMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var methodHideReturnsTransformationMethodGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -3534,6 +3982,8 @@ func init() {
 	methodQwertyKeyListenerOnKeyDownCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodQwertyKeyListenerOnKeyDownCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	methodQwertyKeyListenerCmd.AddCommand(methodQwertyKeyListenerOnKeyDownCmd)
+	methodQwertyKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodQwertyKeyListenerCmd.AddCommand(methodQwertyKeyListenerToStringCmd)
 	methodQwertyKeyListenerGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodQwertyKeyListenerGetInstanceCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	methodQwertyKeyListenerGetInstanceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3599,8 +4049,12 @@ func init() {
 	methodBaseMovementMethodPreviousParagraphCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodBaseMovementMethodPreviousParagraphCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodBaseMovementMethodCmd.AddCommand(methodBaseMovementMethodPreviousParagraphCmd)
+	methodBaseMovementMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodBaseMovementMethodCmd.AddCommand(methodBaseMovementMethodToStringCmd)
 	methodCmd.AddCommand(methodBaseMovementMethodCmd)
 	methodSingleLineTransformationMethodCmd.AddCommand(methodSingleLineTransformationMethodNewSingleLineTransformationMethodCmd)
+	methodSingleLineTransformationMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodSingleLineTransformationMethodCmd.AddCommand(methodSingleLineTransformationMethodToStringCmd)
 	methodSingleLineTransformationMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodSingleLineTransformationMethodCmd.AddCommand(methodSingleLineTransformationMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodSingleLineTransformationMethodCmd)
@@ -3613,6 +4067,7 @@ func init() {
 	methodReplacementTransformationMethodOnFocusChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	methodReplacementTransformationMethodOnFocusChangedCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	methodReplacementTransformationMethodCmd.AddCommand(methodReplacementTransformationMethodOnFocusChangedCmd)
+	methodReplacementTransformationMethodCmd.AddCommand(methodReplacementTransformationMethodToStringCmd)
 	methodCmd.AddCommand(methodReplacementTransformationMethodCmd)
 	methodBaseKeyListenerBackspaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodBaseKeyListenerBackspaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3633,6 +4088,7 @@ func init() {
 	methodBaseKeyListenerOnKeyOtherCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodBaseKeyListenerOnKeyOtherCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	methodBaseKeyListenerCmd.AddCommand(methodBaseKeyListenerOnKeyOtherCmd)
+	methodBaseKeyListenerCmd.AddCommand(methodBaseKeyListenerToStringCmd)
 	methodCmd.AddCommand(methodBaseKeyListenerCmd)
 	methodTransformationMethodGetTransformationCmd.Flags().String("arg0", "", "arg0 (string)")
 	methodTransformationMethodGetTransformationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3643,6 +4099,7 @@ func init() {
 	methodTransformationMethodOnFocusChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	methodTransformationMethodOnFocusChangedCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	methodTransformationMethodCmd.AddCommand(methodTransformationMethodOnFocusChangedCmd)
+	methodTransformationMethodCmd.AddCommand(methodTransformationMethodToStringCmd)
 	methodCmd.AddCommand(methodTransformationMethodCmd)
 	methodMetaKeyKeyListenerClearMetaKeyState3_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodMetaKeyKeyListenerClearMetaKeyState3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3661,6 +4118,7 @@ func init() {
 	methodMetaKeyKeyListenerOnKeyUpCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodMetaKeyKeyListenerOnKeyUpCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	methodMetaKeyKeyListenerCmd.AddCommand(methodMetaKeyKeyListenerOnKeyUpCmd)
+	methodMetaKeyKeyListenerCmd.AddCommand(methodMetaKeyKeyListenerToStringCmd)
 	methodMetaKeyKeyListenerAdjustMetaAfterKeypress1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodMetaKeyKeyListenerCmd.AddCommand(methodMetaKeyKeyListenerAdjustMetaAfterKeypress1Cmd)
 	methodMetaKeyKeyListenerAdjustMetaAfterKeypress1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3731,6 +4189,8 @@ func init() {
 	methodPasswordTransformationMethodOnTextChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodPasswordTransformationMethodOnTextChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	methodPasswordTransformationMethodCmd.AddCommand(methodPasswordTransformationMethodOnTextChangedCmd)
+	methodPasswordTransformationMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodPasswordTransformationMethodCmd.AddCommand(methodPasswordTransformationMethodToStringCmd)
 	methodPasswordTransformationMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodPasswordTransformationMethodCmd.AddCommand(methodPasswordTransformationMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodPasswordTransformationMethodCmd)
@@ -3759,12 +4219,16 @@ func init() {
 	methodArrowKeyMovementMethodPreviousParagraphCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodArrowKeyMovementMethodPreviousParagraphCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodArrowKeyMovementMethodCmd.AddCommand(methodArrowKeyMovementMethodPreviousParagraphCmd)
+	methodArrowKeyMovementMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodArrowKeyMovementMethodCmd.AddCommand(methodArrowKeyMovementMethodToStringCmd)
 	methodArrowKeyMovementMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodArrowKeyMovementMethodCmd.AddCommand(methodArrowKeyMovementMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodArrowKeyMovementMethodCmd)
 	methodDateTimeKeyListenerCmd.AddCommand(methodDateTimeKeyListenerNewDateTimeKeyListenerCmd)
 	methodDateTimeKeyListenerGetInputTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDateTimeKeyListenerCmd.AddCommand(methodDateTimeKeyListenerGetInputTypeCmd)
+	methodDateTimeKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodDateTimeKeyListenerCmd.AddCommand(methodDateTimeKeyListenerToStringCmd)
 	methodDateTimeKeyListenerGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDateTimeKeyListenerCmd.AddCommand(methodDateTimeKeyListenerGetInstance0Cmd)
 	methodDateTimeKeyListenerGetInstance1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3782,12 +4246,16 @@ func init() {
 	methodScrollingMovementMethodOnTouchEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodScrollingMovementMethodOnTouchEventCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	methodScrollingMovementMethodCmd.AddCommand(methodScrollingMovementMethodOnTouchEventCmd)
+	methodScrollingMovementMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodScrollingMovementMethodCmd.AddCommand(methodScrollingMovementMethodToStringCmd)
 	methodScrollingMovementMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodScrollingMovementMethodCmd.AddCommand(methodScrollingMovementMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodScrollingMovementMethodCmd)
 	methodTimeKeyListenerCmd.AddCommand(methodTimeKeyListenerNewTimeKeyListenerCmd)
 	methodTimeKeyListenerGetInputTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodTimeKeyListenerCmd.AddCommand(methodTimeKeyListenerGetInputTypeCmd)
+	methodTimeKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodTimeKeyListenerCmd.AddCommand(methodTimeKeyListenerToStringCmd)
 	methodTimeKeyListenerGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodTimeKeyListenerCmd.AddCommand(methodTimeKeyListenerGetInstance0Cmd)
 	methodTimeKeyListenerGetInstance1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3806,6 +4274,7 @@ func init() {
 	methodNumberKeyListenerOnKeyDownCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodNumberKeyListenerOnKeyDownCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	methodNumberKeyListenerCmd.AddCommand(methodNumberKeyListenerOnKeyDownCmd)
+	methodNumberKeyListenerCmd.AddCommand(methodNumberKeyListenerToStringCmd)
 	methodCmd.AddCommand(methodNumberKeyListenerCmd)
 	methodMovementMethodCmd.AddCommand(methodMovementMethodCanSelectArbitrarilyCmd)
 	methodMovementMethodInitializeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3841,6 +4310,7 @@ func init() {
 	methodMovementMethodOnTrackballEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodMovementMethodOnTrackballEventCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	methodMovementMethodCmd.AddCommand(methodMovementMethodOnTrackballEventCmd)
+	methodMovementMethodCmd.AddCommand(methodMovementMethodToStringCmd)
 	methodCmd.AddCommand(methodMovementMethodCmd)
 	methodKeyListenerClearMetaKeyStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodKeyListenerClearMetaKeyStateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3861,6 +4331,7 @@ func init() {
 	methodKeyListenerOnKeyUpCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodKeyListenerOnKeyUpCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	methodKeyListenerCmd.AddCommand(methodKeyListenerOnKeyUpCmd)
+	methodKeyListenerCmd.AddCommand(methodKeyListenerToStringCmd)
 	methodCmd.AddCommand(methodKeyListenerCmd)
 	methodCharacterPickerDialogNewCharacterPickerDialogCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodCharacterPickerDialogNewCharacterPickerDialogCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3877,6 +4348,8 @@ func init() {
 	methodCharacterPickerDialogOnItemClickCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodCharacterPickerDialogOnItemClickCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	methodCharacterPickerDialogCmd.AddCommand(methodCharacterPickerDialogOnItemClickCmd)
+	methodCharacterPickerDialogToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodCharacterPickerDialogCmd.AddCommand(methodCharacterPickerDialogToStringCmd)
 	methodCmd.AddCommand(methodCharacterPickerDialogCmd)
 	methodTextKeyListenerNewTextKeyListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodTextKeyListenerNewTextKeyListenerCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -3922,6 +4395,8 @@ func init() {
 	methodTextKeyListenerCmd.AddCommand(methodTextKeyListenerOnSpanRemovedCmd)
 	methodTextKeyListenerReleaseCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodTextKeyListenerCmd.AddCommand(methodTextKeyListenerReleaseCmd)
+	methodTextKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodTextKeyListenerCmd.AddCommand(methodTextKeyListenerToStringCmd)
 	methodTextKeyListenerClearCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodTextKeyListenerClearCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodTextKeyListenerCmd.AddCommand(methodTextKeyListenerClearCmd)
@@ -3937,6 +4412,7 @@ func init() {
 	methodTextKeyListenerShouldCapCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodTextKeyListenerCmd.AddCommand(methodTextKeyListenerShouldCapCmd)
 	methodCmd.AddCommand(methodTextKeyListenerCmd)
+	methodTextKeyListenerCapitalizeCmd.AddCommand(methodTextKeyListenerCapitalizeToStringCmd)
 	methodTextKeyListenerCapitalizeCmd.AddCommand(methodTextKeyListenerCapitalizeValuesCmd)
 	methodTextKeyListenerCapitalizeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	methodTextKeyListenerCapitalizeCmd.AddCommand(methodTextKeyListenerCapitalizeValueOfCmd)
@@ -3944,6 +4420,8 @@ func init() {
 	methodDateKeyListenerCmd.AddCommand(methodDateKeyListenerNewDateKeyListenerCmd)
 	methodDateKeyListenerGetInputTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDateKeyListenerCmd.AddCommand(methodDateKeyListenerGetInputTypeCmd)
+	methodDateKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodDateKeyListenerCmd.AddCommand(methodDateKeyListenerToStringCmd)
 	methodDateKeyListenerGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDateKeyListenerCmd.AddCommand(methodDateKeyListenerGetInstance0Cmd)
 	methodDateKeyListenerGetInstance1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3953,6 +4431,8 @@ func init() {
 	methodDialerKeyListenerCmd.AddCommand(methodDialerKeyListenerNewDialerKeyListenerCmd)
 	methodDialerKeyListenerGetInputTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDialerKeyListenerCmd.AddCommand(methodDialerKeyListenerGetInputTypeCmd)
+	methodDialerKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodDialerKeyListenerCmd.AddCommand(methodDialerKeyListenerToStringCmd)
 	methodDialerKeyListenerGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDialerKeyListenerCmd.AddCommand(methodDialerKeyListenerGetInstanceCmd)
 	methodCmd.AddCommand(methodDialerKeyListenerCmd)
@@ -3987,11 +4467,14 @@ func init() {
 	methodMultiTapKeyListenerOnSpanRemovedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	methodMultiTapKeyListenerOnSpanRemovedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	methodMultiTapKeyListenerCmd.AddCommand(methodMultiTapKeyListenerOnSpanRemovedCmd)
+	methodMultiTapKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodMultiTapKeyListenerCmd.AddCommand(methodMultiTapKeyListenerToStringCmd)
 	methodMultiTapKeyListenerGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodMultiTapKeyListenerGetInstanceCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	methodMultiTapKeyListenerGetInstanceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodMultiTapKeyListenerCmd.AddCommand(methodMultiTapKeyListenerGetInstanceCmd)
 	methodCmd.AddCommand(methodMultiTapKeyListenerCmd)
+	methodTouchCmd.AddCommand(methodTouchToStringCmd)
 	methodTouchGetInitialScrollXCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	methodTouchGetInitialScrollXCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodTouchCmd.AddCommand(methodTouchGetInitialScrollXCmd)
@@ -4019,6 +4502,8 @@ func init() {
 	methodDigitsKeyListenerCmd.AddCommand(methodDigitsKeyListenerFilterCmd)
 	methodDigitsKeyListenerGetInputTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDigitsKeyListenerCmd.AddCommand(methodDigitsKeyListenerGetInputTypeCmd)
+	methodDigitsKeyListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodDigitsKeyListenerCmd.AddCommand(methodDigitsKeyListenerToStringCmd)
 	methodDigitsKeyListenerGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodDigitsKeyListenerCmd.AddCommand(methodDigitsKeyListenerGetInstance0Cmd)
 	methodDigitsKeyListenerGetInstance2_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4054,10 +4539,14 @@ func init() {
 	methodLinkMovementMethodOnTouchEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	methodLinkMovementMethodOnTouchEventCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	methodLinkMovementMethodCmd.AddCommand(methodLinkMovementMethodOnTouchEventCmd)
+	methodLinkMovementMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodLinkMovementMethodCmd.AddCommand(methodLinkMovementMethodToStringCmd)
 	methodLinkMovementMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodLinkMovementMethodCmd.AddCommand(methodLinkMovementMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodLinkMovementMethodCmd)
 	methodHideReturnsTransformationMethodCmd.AddCommand(methodHideReturnsTransformationMethodNewHideReturnsTransformationMethodCmd)
+	methodHideReturnsTransformationMethodToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	methodHideReturnsTransformationMethodCmd.AddCommand(methodHideReturnsTransformationMethodToStringCmd)
 	methodHideReturnsTransformationMethodGetInstanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	methodHideReturnsTransformationMethodCmd.AddCommand(methodHideReturnsTransformationMethodGetInstanceCmd)
 	methodCmd.AddCommand(methodHideReturnsTransformationMethodCmd)

@@ -40,6 +40,15 @@ func (c *ListenerServiceClient) OnCurrentVrActivityChanged(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ListenerServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsVrModePackageEnabled calls the IsVrModePackageEnabled RPC.
 func (c *ListenerServiceClient) IsVrModePackageEnabled(ctx context.Context, arg0 int64, arg1 int64) (bool, error) {
 	resp, err := c.svc.IsVrModePackageEnabled(ctx, &pb.IsVrModePackageEnabledRequest{

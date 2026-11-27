@@ -84,6 +84,22 @@ var metricsRecordingSessionHashCodeCmd = &cobra.Command{
 	},
 }
 
+var metricsRecordingSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordingSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsEditingEndedEventCmd = &cobra.Command{
 	Use:   "editing-ended-event",
 	Short: "EditingEndedEventService operations",
@@ -530,6 +546,22 @@ var metricsEditingEndedEventBuilderSetTimeSinceCreatedMillisCmd = &cobra.Command
 	},
 }
 
+var metricsEditingEndedEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditingEndedEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsPlaybackStateEventCmd = &cobra.Command{
 	Use:   "playback-state-event",
 	Short: "PlaybackStateEventService operations",
@@ -656,6 +688,22 @@ var metricsPlaybackStateEventWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var metricsPlaybackStateEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackStateEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsPlaybackStateEventBuilderCmd = &cobra.Command{
 	Use:   "playback-state-event-builder",
 	Short: "PlaybackStateEventBuilderService operations",
@@ -727,6 +775,22 @@ var metricsPlaybackStateEventBuilderSetTimeSinceCreatedMillisCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.SetTimeSinceCreatedMillis(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var metricsPlaybackStateEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackStateEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -831,6 +895,22 @@ var metricsMediaMetricsManagerReleaseSessionIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ReleaseSessionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var metricsMediaMetricsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaMetricsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1487,6 +1567,22 @@ var metricsTrackChangeEventBuilderSetWidthCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var metricsTrackChangeEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrackChangeEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2204,6 +2300,22 @@ var metricsPlaybackMetricsBuilderSetVideoFramesPlayedCmd = &cobra.Command{
 	},
 }
 
+var metricsPlaybackMetricsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackMetricsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsPlaybackErrorEventCmd = &cobra.Command{
 	Use:   "playback-error-event",
 	Short: "PlaybackErrorEventService operations",
@@ -2478,6 +2590,22 @@ var metricsPlaybackErrorEventBuilderSetTimeSinceCreatedMillisCmd = &cobra.Comman
 	},
 }
 
+var metricsPlaybackErrorEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackErrorEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsNetworkEventCmd = &cobra.Command{
 	Use:   "network-event",
 	Short: "NetworkEventService operations",
@@ -2698,6 +2826,22 @@ var metricsNetworkEventBuilderSetTimeSinceCreatedMillisCmd = &cobra.Command{
 	},
 }
 
+var metricsNetworkEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsTranscodingSessionCmd = &cobra.Command{
 	Use:   "transcoding-session",
 	Short: "TranscodingSessionService operations",
@@ -2763,6 +2907,22 @@ var metricsTranscodingSessionHashCodeCmd = &cobra.Command{
 		client := pb.NewTranscodingSessionServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var metricsTranscodingSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTranscodingSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3447,6 +3607,22 @@ var metricsMediaItemInfoBuilderSetVideoSizeCmd = &cobra.Command{
 	},
 }
 
+var metricsMediaItemInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaItemInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsBundleSessionCmd = &cobra.Command{
 	Use:   "bundle-session",
 	Short: "BundleSessionService operations",
@@ -3531,6 +3707,22 @@ var metricsBundleSessionReportBundleMetricsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ReportBundleMetrics(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var metricsBundleSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBundleSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3705,6 +3897,22 @@ var metricsPlaybackSessionReportTrackChangeEventCmd = &cobra.Command{
 	},
 }
 
+var metricsPlaybackSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsEditingSessionCmd = &cobra.Command{
 	Use:   "editing-session",
 	Short: "EditingSessionService operations",
@@ -3796,6 +4004,22 @@ var metricsEditingSessionReportEditingEndedEventCmd = &cobra.Command{
 	},
 }
 
+var metricsEditingSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditingSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var metricsEventCmd = &cobra.Command{
 	Use:   "event",
 	Short: "EventService operations",
@@ -3833,12 +4057,29 @@ var metricsEventGetTimeSinceCreatedMillisCmd = &cobra.Command{
 	},
 }
 
+var metricsEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	metricsRecordingSessionCmd.AddCommand(metricsRecordingSessionCloseCmd)
 	metricsRecordingSessionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsRecordingSessionCmd.AddCommand(metricsRecordingSessionEqualsCmd)
 	metricsRecordingSessionCmd.AddCommand(metricsRecordingSessionGetSessionIdCmd)
 	metricsRecordingSessionCmd.AddCommand(metricsRecordingSessionHashCodeCmd)
+	metricsRecordingSessionCmd.AddCommand(metricsRecordingSessionToStringCmd)
 	metricsCmd.AddCommand(metricsRecordingSessionCmd)
 	metricsEditingEndedEventCmd.AddCommand(metricsEditingEndedEventDescribeContentsCmd)
 	metricsEditingEndedEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3878,6 +4119,7 @@ func init() {
 	metricsEditingEndedEventBuilderCmd.AddCommand(metricsEditingEndedEventBuilderSetOutputMediaItemInfoCmd)
 	metricsEditingEndedEventBuilderSetTimeSinceCreatedMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsEditingEndedEventBuilderCmd.AddCommand(metricsEditingEndedEventBuilderSetTimeSinceCreatedMillisCmd)
+	metricsEditingEndedEventBuilderCmd.AddCommand(metricsEditingEndedEventBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsEditingEndedEventBuilderCmd)
 	metricsPlaybackStateEventCmd.AddCommand(metricsPlaybackStateEventDescribeContentsCmd)
 	metricsPlaybackStateEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3889,6 +4131,7 @@ func init() {
 	metricsPlaybackStateEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsPlaybackStateEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	metricsPlaybackStateEventCmd.AddCommand(metricsPlaybackStateEventWriteToParcelCmd)
+	metricsPlaybackStateEventCmd.AddCommand(metricsPlaybackStateEventToStringCmd)
 	metricsCmd.AddCommand(metricsPlaybackStateEventCmd)
 	metricsPlaybackStateEventBuilderCmd.AddCommand(metricsPlaybackStateEventBuilderBuildCmd)
 	metricsPlaybackStateEventBuilderSetMetricsBundleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3897,6 +4140,7 @@ func init() {
 	metricsPlaybackStateEventBuilderCmd.AddCommand(metricsPlaybackStateEventBuilderSetStateCmd)
 	metricsPlaybackStateEventBuilderSetTimeSinceCreatedMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsPlaybackStateEventBuilderCmd.AddCommand(metricsPlaybackStateEventBuilderSetTimeSinceCreatedMillisCmd)
+	metricsPlaybackStateEventBuilderCmd.AddCommand(metricsPlaybackStateEventBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsPlaybackStateEventBuilderCmd)
 	metricsMediaMetricsManagerCmd.AddCommand(metricsMediaMetricsManagerCreateBundleSessionCmd)
 	metricsMediaMetricsManagerCmd.AddCommand(metricsMediaMetricsManagerCreateEditingSessionCmd)
@@ -3905,6 +4149,7 @@ func init() {
 	metricsMediaMetricsManagerCmd.AddCommand(metricsMediaMetricsManagerCreateTranscodingSessionCmd)
 	metricsMediaMetricsManagerReleaseSessionIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	metricsMediaMetricsManagerCmd.AddCommand(metricsMediaMetricsManagerReleaseSessionIdCmd)
+	metricsMediaMetricsManagerCmd.AddCommand(metricsMediaMetricsManagerToStringCmd)
 	metricsCmd.AddCommand(metricsMediaMetricsManagerCmd)
 	metricsTrackChangeEventCmd.AddCommand(metricsTrackChangeEventDescribeContentsCmd)
 	metricsTrackChangeEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3962,6 +4207,7 @@ func init() {
 	metricsTrackChangeEventBuilderCmd.AddCommand(metricsTrackChangeEventBuilderSetVideoFrameRateCmd)
 	metricsTrackChangeEventBuilderSetWidthCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	metricsTrackChangeEventBuilderCmd.AddCommand(metricsTrackChangeEventBuilderSetWidthCmd)
+	metricsTrackChangeEventBuilderCmd.AddCommand(metricsTrackChangeEventBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsTrackChangeEventBuilderCmd)
 	metricsPlaybackMetricsCmd.AddCommand(metricsPlaybackMetricsDescribeContentsCmd)
 	metricsPlaybackMetricsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4024,6 +4270,7 @@ func init() {
 	metricsPlaybackMetricsBuilderCmd.AddCommand(metricsPlaybackMetricsBuilderSetVideoFramesDroppedCmd)
 	metricsPlaybackMetricsBuilderSetVideoFramesPlayedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	metricsPlaybackMetricsBuilderCmd.AddCommand(metricsPlaybackMetricsBuilderSetVideoFramesPlayedCmd)
+	metricsPlaybackMetricsBuilderCmd.AddCommand(metricsPlaybackMetricsBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsPlaybackMetricsBuilderCmd)
 	metricsPlaybackErrorEventCmd.AddCommand(metricsPlaybackErrorEventDescribeContentsCmd)
 	metricsPlaybackErrorEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4049,6 +4296,7 @@ func init() {
 	metricsPlaybackErrorEventBuilderCmd.AddCommand(metricsPlaybackErrorEventBuilderSetSubErrorCodeCmd)
 	metricsPlaybackErrorEventBuilderSetTimeSinceCreatedMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsPlaybackErrorEventBuilderCmd.AddCommand(metricsPlaybackErrorEventBuilderSetTimeSinceCreatedMillisCmd)
+	metricsPlaybackErrorEventBuilderCmd.AddCommand(metricsPlaybackErrorEventBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsPlaybackErrorEventBuilderCmd)
 	metricsNetworkEventCmd.AddCommand(metricsNetworkEventDescribeContentsCmd)
 	metricsNetworkEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4069,12 +4317,14 @@ func init() {
 	metricsNetworkEventBuilderCmd.AddCommand(metricsNetworkEventBuilderSetNetworkTypeCmd)
 	metricsNetworkEventBuilderSetTimeSinceCreatedMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsNetworkEventBuilderCmd.AddCommand(metricsNetworkEventBuilderSetTimeSinceCreatedMillisCmd)
+	metricsNetworkEventBuilderCmd.AddCommand(metricsNetworkEventBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsNetworkEventBuilderCmd)
 	metricsTranscodingSessionCmd.AddCommand(metricsTranscodingSessionCloseCmd)
 	metricsTranscodingSessionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsTranscodingSessionCmd.AddCommand(metricsTranscodingSessionEqualsCmd)
 	metricsTranscodingSessionCmd.AddCommand(metricsTranscodingSessionGetSessionIdCmd)
 	metricsTranscodingSessionCmd.AddCommand(metricsTranscodingSessionHashCodeCmd)
+	metricsTranscodingSessionCmd.AddCommand(metricsTranscodingSessionToStringCmd)
 	metricsCmd.AddCommand(metricsTranscodingSessionCmd)
 	metricsLogSessionIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsLogSessionIdCmd.AddCommand(metricsLogSessionIdEqualsCmd)
@@ -4134,6 +4384,7 @@ func init() {
 	metricsMediaItemInfoBuilderCmd.AddCommand(metricsMediaItemInfoBuilderSetVideoSampleCountCmd)
 	metricsMediaItemInfoBuilderSetVideoSizeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsMediaItemInfoBuilderCmd.AddCommand(metricsMediaItemInfoBuilderSetVideoSizeCmd)
+	metricsMediaItemInfoBuilderCmd.AddCommand(metricsMediaItemInfoBuilderToStringCmd)
 	metricsCmd.AddCommand(metricsMediaItemInfoBuilderCmd)
 	metricsBundleSessionCmd.AddCommand(metricsBundleSessionCloseCmd)
 	metricsBundleSessionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4142,6 +4393,7 @@ func init() {
 	metricsBundleSessionCmd.AddCommand(metricsBundleSessionHashCodeCmd)
 	metricsBundleSessionReportBundleMetricsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsBundleSessionCmd.AddCommand(metricsBundleSessionReportBundleMetricsCmd)
+	metricsBundleSessionCmd.AddCommand(metricsBundleSessionToStringCmd)
 	metricsCmd.AddCommand(metricsBundleSessionCmd)
 	metricsPlaybackSessionCmd.AddCommand(metricsPlaybackSessionCloseCmd)
 	metricsPlaybackSessionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4158,6 +4410,7 @@ func init() {
 	metricsPlaybackSessionCmd.AddCommand(metricsPlaybackSessionReportPlaybackStateEventCmd)
 	metricsPlaybackSessionReportTrackChangeEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsPlaybackSessionCmd.AddCommand(metricsPlaybackSessionReportTrackChangeEventCmd)
+	metricsPlaybackSessionCmd.AddCommand(metricsPlaybackSessionToStringCmd)
 	metricsCmd.AddCommand(metricsPlaybackSessionCmd)
 	metricsEditingSessionCmd.AddCommand(metricsEditingSessionCloseCmd)
 	metricsEditingSessionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4166,9 +4419,11 @@ func init() {
 	metricsEditingSessionCmd.AddCommand(metricsEditingSessionHashCodeCmd)
 	metricsEditingSessionReportEditingEndedEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	metricsEditingSessionCmd.AddCommand(metricsEditingSessionReportEditingEndedEventCmd)
+	metricsEditingSessionCmd.AddCommand(metricsEditingSessionToStringCmd)
 	metricsCmd.AddCommand(metricsEditingSessionCmd)
 	metricsEventCmd.AddCommand(metricsEventGetMetricsBundleCmd)
 	metricsEventCmd.AddCommand(metricsEventGetTimeSinceCreatedMillisCmd)
+	metricsEventCmd.AddCommand(metricsEventToStringCmd)
 	metricsCmd.AddCommand(metricsEventCmd)
 	rootCmd.AddCommand(metricsCmd)
 }

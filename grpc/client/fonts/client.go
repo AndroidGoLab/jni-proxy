@@ -41,6 +41,15 @@ func (c *FontFamilyClient) GetSize(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FontFamilyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FontFamilyBuilderClient wraps the gRPC FontFamilyBuilderService client.
 type FontFamilyBuilderClient struct {
 	svc pb.FontFamilyBuilderServiceClient
@@ -78,6 +87,15 @@ func (c *FontFamilyBuilderClient) BuildVariableFamily(ctx context.Context) (int6
 	resp, err := c.svc.BuildVariableFamily(ctx, &pb.BuildVariableFamilyRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FontFamilyBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -141,7 +159,7 @@ func (c *FontStyleClient) HashCode(ctx context.Context, handle int64) (int32, er
 
 // ToString calls the ToString RPC.
 func (c *FontStyleClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.FontStyleToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -209,7 +227,7 @@ func (c *FontVariationAxisClient) HashCode(ctx context.Context, handle int64) (i
 
 // ToString calls the ToString RPC.
 func (c *FontVariationAxisClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.FontVariationAxisToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -361,7 +379,7 @@ func (c *FontClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *FontClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.FontToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -444,6 +462,15 @@ func (c *FontBuilderClient) SetWeight(ctx context.Context, arg0 int32) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FontBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SystemFontsClient wraps the gRPC SystemFontsService client.
 type SystemFontsClient struct {
 	svc pb.SystemFontsServiceClient
@@ -454,6 +481,15 @@ func NewSystemFontsClient(cc grpc.ClientConnInterface) *SystemFontsClient {
 	return &SystemFontsClient{
 		svc: pb.NewSystemFontsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SystemFontsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetAvailableFonts calls the GetAvailableFonts RPC.

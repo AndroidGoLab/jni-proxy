@@ -50,6 +50,13 @@ message ShareDataRequest {
 message ShareDataResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CloseRequest {
 }
 
@@ -170,13 +177,6 @@ message SetContentCaptureContextRequest {
 }
 
 message SetContentCaptureContextResponse {
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message DescribeContentsRequest {
@@ -397,6 +397,7 @@ service ContentCaptureManagerService {
   rpc RemoveData (RemoveDataRequest) returns (RemoveDataResponse);
   rpc SetContentCaptureEnabled (SetContentCaptureEnabledRequest) returns (SetContentCaptureEnabledResponse);
   rpc ShareData (ShareDataRequest) returns (ShareDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentCaptureSessionService {
@@ -442,6 +443,7 @@ service ContentCaptureConditionService {
 service DataShareWriteAdapterService {
   rpc OnRejected (OnRejectedRequest) returns (OnRejectedResponse);
   rpc OnWrite (OnWriteRequest) returns (OnWriteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentCaptureContextService {
@@ -456,6 +458,7 @@ service ContentCaptureContextService {
 service ContentCaptureContextBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataRemovalRequestService {
@@ -464,17 +467,20 @@ service DataRemovalRequestService {
   rpc GetPackageName (GetPackageNameRequest) returns (GetPackageNameResponse);
   rpc IsForEverything (IsForEverythingRequest) returns (IsForEverythingResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataRemovalRequestBuilderService {
   rpc AddLocusId (AddLocusIdRequest) returns (AddLocusIdResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ForEverything (ForEverythingRequest) returns (ForEverythingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataRemovalRequestLocusIdRequestService {
   rpc GetFlags (DataRemovalRequestLocusIdRequestGetFlagsRequest) returns (GetFlagsResponse);
   rpc GetLocusId (DataRemovalRequestLocusIdRequestGetLocusIdRequest) returns (GetLocusIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DataShareRequestService {

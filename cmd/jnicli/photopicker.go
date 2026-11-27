@@ -54,6 +54,22 @@ var photopickerEmbeddedPhotoPickerProviderOpenSessionCmd = &cobra.Command{
 	},
 }
 
+var photopickerEmbeddedPhotoPickerProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddedPhotoPickerProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var photopickerEmbeddedPhotoPickerFeatureInfoCmd = &cobra.Command{
 	Use:   "embedded-photo-picker-feature-info",
 	Short: "EmbeddedPhotoPickerFeatureInfoService operations",
@@ -306,6 +322,22 @@ var photopickerEmbeddedPhotoPickerFeatureInfoBuilderSetThemeNightModeCmd = &cobr
 	},
 }
 
+var photopickerEmbeddedPhotoPickerFeatureInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddedPhotoPickerFeatureInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var photopickerEmbeddedPhotoPickerSessionCmd = &cobra.Command{
 	Use:   "embedded-photo-picker-session",
 	Short: "EmbeddedPhotoPickerSessionService operations",
@@ -422,9 +454,41 @@ var photopickerEmbeddedPhotoPickerSessionNotifyVisibilityChangedCmd = &cobra.Com
 	},
 }
 
+var photopickerEmbeddedPhotoPickerSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddedPhotoPickerSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var photopickerEmbeddedPhotoPickerProviderFactoryCmd = &cobra.Command{
 	Use:   "embedded-photo-picker-provider-factory",
 	Short: "EmbeddedPhotoPickerProviderFactoryService operations",
+}
+
+var photopickerEmbeddedPhotoPickerProviderFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddedPhotoPickerProviderFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var photopickerEmbeddedPhotoPickerProviderFactoryCreateCmd = &cobra.Command{
@@ -505,6 +569,22 @@ var photopickerEmbeddedPhotoPickerClientOnSessionOpenedCmd = &cobra.Command{
 	},
 }
 
+var photopickerEmbeddedPhotoPickerClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmbeddedPhotoPickerClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	photopickerEmbeddedPhotoPickerProviderOpenSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	photopickerEmbeddedPhotoPickerProviderOpenSessionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -514,6 +594,7 @@ func init() {
 	photopickerEmbeddedPhotoPickerProviderOpenSessionCmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	photopickerEmbeddedPhotoPickerProviderOpenSessionCmd.Flags().Int64("arg6", 0, "arg6 (int64)")
 	photopickerEmbeddedPhotoPickerProviderCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderOpenSessionCmd)
+	photopickerEmbeddedPhotoPickerProviderCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderToStringCmd)
 	photopickerCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderCmd)
 	photopickerEmbeddedPhotoPickerFeatureInfoCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoDescribeContentsCmd)
 	photopickerEmbeddedPhotoPickerFeatureInfoCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoGetAccentColorCmd)
@@ -536,6 +617,7 @@ func init() {
 	photopickerEmbeddedPhotoPickerFeatureInfoBuilderCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoBuilderSetOrderedSelectionCmd)
 	photopickerEmbeddedPhotoPickerFeatureInfoBuilderSetThemeNightModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	photopickerEmbeddedPhotoPickerFeatureInfoBuilderCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoBuilderSetThemeNightModeCmd)
+	photopickerEmbeddedPhotoPickerFeatureInfoBuilderCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoBuilderToStringCmd)
 	photopickerCmd.AddCommand(photopickerEmbeddedPhotoPickerFeatureInfoBuilderCmd)
 	photopickerEmbeddedPhotoPickerSessionCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionCloseCmd)
 	photopickerEmbeddedPhotoPickerSessionCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionGetSurfacePackageCmd)
@@ -548,7 +630,9 @@ func init() {
 	photopickerEmbeddedPhotoPickerSessionCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionNotifyResizedCmd)
 	photopickerEmbeddedPhotoPickerSessionNotifyVisibilityChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	photopickerEmbeddedPhotoPickerSessionCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionNotifyVisibilityChangedCmd)
+	photopickerEmbeddedPhotoPickerSessionCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionToStringCmd)
 	photopickerCmd.AddCommand(photopickerEmbeddedPhotoPickerSessionCmd)
+	photopickerEmbeddedPhotoPickerProviderFactoryCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderFactoryToStringCmd)
 	photopickerEmbeddedPhotoPickerProviderFactoryCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	photopickerEmbeddedPhotoPickerProviderFactoryCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderFactoryCreateCmd)
 	photopickerCmd.AddCommand(photopickerEmbeddedPhotoPickerProviderFactoryCmd)
@@ -557,6 +641,7 @@ func init() {
 	photopickerEmbeddedPhotoPickerClientCmd.AddCommand(photopickerEmbeddedPhotoPickerClientOnSessionErrorCmd)
 	photopickerEmbeddedPhotoPickerClientOnSessionOpenedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	photopickerEmbeddedPhotoPickerClientCmd.AddCommand(photopickerEmbeddedPhotoPickerClientOnSessionOpenedCmd)
+	photopickerEmbeddedPhotoPickerClientCmd.AddCommand(photopickerEmbeddedPhotoPickerClientToStringCmd)
 	photopickerCmd.AddCommand(photopickerEmbeddedPhotoPickerClientCmd)
 	rootCmd.AddCommand(photopickerCmd)
 }

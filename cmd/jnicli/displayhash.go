@@ -286,6 +286,22 @@ var displayhashDisplayHashResultCallbackOnDisplayHashResultCmd = &cobra.Command{
 	},
 }
 
+var displayhashDisplayHashResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayHashResultCallbackServiceClient(grpcConn)
+		req := &pb.DisplayHashResultCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var displayhashDisplayHashManagerCmd = &cobra.Command{
 	Use:   "display-hash-manager",
 	Short: "DisplayHashManagerService operations",
@@ -326,6 +342,22 @@ var displayhashDisplayHashManagerVerifyDisplayHashCmd = &cobra.Command{
 	},
 }
 
+var displayhashDisplayHashManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayHashManagerServiceClient(grpcConn)
+		req := &pb.DisplayHashManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	displayhashVerifiedDisplayHashNewVerifiedDisplayHashCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	displayhashVerifiedDisplayHashNewVerifiedDisplayHashCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -359,10 +391,12 @@ func init() {
 	displayhashDisplayHashResultCallbackCmd.AddCommand(displayhashDisplayHashResultCallbackOnDisplayHashErrorCmd)
 	displayhashDisplayHashResultCallbackOnDisplayHashResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	displayhashDisplayHashResultCallbackCmd.AddCommand(displayhashDisplayHashResultCallbackOnDisplayHashResultCmd)
+	displayhashDisplayHashResultCallbackCmd.AddCommand(displayhashDisplayHashResultCallbackToStringCmd)
 	displayhashCmd.AddCommand(displayhashDisplayHashResultCallbackCmd)
 	displayhashDisplayHashManagerCmd.AddCommand(displayhashDisplayHashManagerGetSupportedHashAlgorithmsCmd)
 	displayhashDisplayHashManagerVerifyDisplayHashCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	displayhashDisplayHashManagerCmd.AddCommand(displayhashDisplayHashManagerVerifyDisplayHashCmd)
+	displayhashDisplayHashManagerCmd.AddCommand(displayhashDisplayHashManagerToStringCmd)
 	displayhashCmd.AddCommand(displayhashDisplayHashManagerCmd)
 	rootCmd.AddCommand(displayhashCmd)
 }

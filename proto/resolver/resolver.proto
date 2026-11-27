@@ -308,6 +308,13 @@ message UnregisterDataSetObserverRequest {
 message UnregisterDataSetObserverResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AcquireContentProviderClient1Request {
   int64 arg0 = 1;
 }
@@ -1143,13 +1150,6 @@ message NormalizeSchemeResponse {
   int64 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message CompareTo1_1Request {
   int64 arg0 = 1;
 }
@@ -1395,6 +1395,7 @@ service CursorService {
   rpc SetNotificationUri (SetNotificationUriRequest) returns (SetNotificationUriResponse);
   rpc UnregisterContentObserver (UnregisterContentObserverRequest) returns (UnregisterContentObserverResponse);
   rpc UnregisterDataSetObserver (UnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentResolverService {
@@ -1444,6 +1445,7 @@ service ContentResolverService {
   rpc UnregisterContentObserver (UnregisterContentObserverRequest) returns (UnregisterContentObserverResponse);
   rpc Update3 (Update3Request) returns (Update3Response);
   rpc Update4_1 (Update4_1Request) returns (Update4_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AddPeriodicSync (AddPeriodicSyncRequest) returns (AddPeriodicSyncResponse);
   rpc AddStatusChangeListener (AddStatusChangeListenerRequest) returns (AddStatusChangeListenerResponse);
   rpc CancelSync2 (CancelSync2Request) returns (CancelSync2Response);
@@ -1473,6 +1475,7 @@ service ContentResolverMimeTypeInfoService {
   rpc GetContentDescription (GetContentDescriptionRequest) returns (GetContentDescriptionResponse);
   rpc GetIcon (GetIconRequest) returns (GetIconResponse);
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UriService {

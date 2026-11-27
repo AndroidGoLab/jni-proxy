@@ -200,6 +200,25 @@ var vpnServiceSetUnderlyingNetworksCmd = &cobra.Command{
 	},
 }
 
+var vpnServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vpnServicePrepareCmd = &cobra.Command{
 	Use:   "prepare",
 	Short: "Prepare RPC",
@@ -632,6 +651,22 @@ var vpnServiceBuilderSetUnderlyingNetworksCmd = &cobra.Command{
 	},
 }
 
+var vpnServiceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceBuilderServiceClient(grpcConn)
+		req := &pb.ServiceBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	vpnServiceCmd.AddCommand(vpnServiceNewServiceCmd)
 	vpnServiceIsAlwaysOnCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -655,6 +690,8 @@ func init() {
 	vpnServiceSetUnderlyingNetworksCmd.Flags().Int64("handle", 0, "handle (int64)")
 	vpnServiceSetUnderlyingNetworksCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vpnServiceCmd.AddCommand(vpnServiceSetUnderlyingNetworksCmd)
+	vpnServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	vpnServiceCmd.AddCommand(vpnServiceToStringCmd)
 	vpnServicePrepareCmd.Flags().Int64("handle", 0, "handle (int64)")
 	vpnServicePrepareCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vpnServiceCmd.AddCommand(vpnServicePrepareCmd)
@@ -703,6 +740,7 @@ func init() {
 	vpnServiceBuilderCmd.AddCommand(vpnServiceBuilderSetSessionCmd)
 	vpnServiceBuilderSetUnderlyingNetworksCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vpnServiceBuilderCmd.AddCommand(vpnServiceBuilderSetUnderlyingNetworksCmd)
+	vpnServiceBuilderCmd.AddCommand(vpnServiceBuilderToStringCmd)
 	vpnCmd.AddCommand(vpnServiceBuilderCmd)
 	rootCmd.AddCommand(vpnCmd)
 }

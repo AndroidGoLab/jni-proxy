@@ -71,6 +71,22 @@ var changelogChangeLogTokenResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var changelogChangeLogTokenResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogTokenResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var changelogChangeLogsResponseCmd = &cobra.Command{
 	Use:   "change-logs-response",
 	Short: "ChangeLogsResponseService operations",
@@ -178,6 +194,22 @@ var changelogChangeLogsResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var changelogChangeLogsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var changelogChangeLogsResponseDeletedLogCmd = &cobra.Command{
 	Use:   "change-logs-response-deleted-log",
 	Short: "ChangeLogsResponseDeletedLogService operations",
@@ -208,6 +240,22 @@ var changelogChangeLogsResponseDeletedLogGetDeletedTimeCmd = &cobra.Command{
 		client := pb.NewChangeLogsResponseDeletedLogServiceClient(grpcConn)
 		req := &pb.GetDeletedTimeRequest{}
 		resp, err := client.GetDeletedTime(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var changelogChangeLogsResponseDeletedLogToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogsResponseDeletedLogServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -290,6 +338,22 @@ var changelogChangeLogsRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var changelogChangeLogsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var changelogChangeLogsRequestBuilderCmd = &cobra.Command{
 	Use:   "change-logs-request-builder",
 	Short: "ChangeLogsRequestBuilderService operations",
@@ -323,6 +387,22 @@ var changelogChangeLogsRequestBuilderSetPageSizeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPageSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var changelogChangeLogsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogsRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -389,6 +469,22 @@ var changelogChangeLogTokenRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var changelogChangeLogTokenRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogTokenRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var changelogChangeLogTokenRequestBuilderCmd = &cobra.Command{
 	Use:   "change-log-token-request-builder",
 	Short: "ChangeLogTokenRequestBuilderService operations",
@@ -429,12 +525,29 @@ var changelogChangeLogTokenRequestBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var changelogChangeLogTokenRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangeLogTokenRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	changelogChangeLogTokenResponseCmd.AddCommand(changelogChangeLogTokenResponseDescribeContentsCmd)
 	changelogChangeLogTokenResponseCmd.AddCommand(changelogChangeLogTokenResponseGetTokenCmd)
 	changelogChangeLogTokenResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	changelogChangeLogTokenResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	changelogChangeLogTokenResponseCmd.AddCommand(changelogChangeLogTokenResponseWriteToParcelCmd)
+	changelogChangeLogTokenResponseCmd.AddCommand(changelogChangeLogTokenResponseToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogTokenResponseCmd)
 	changelogChangeLogsResponseCmd.AddCommand(changelogChangeLogsResponseDescribeContentsCmd)
 	changelogChangeLogsResponseCmd.AddCommand(changelogChangeLogsResponseGetDeletedLogsCmd)
@@ -444,9 +557,11 @@ func init() {
 	changelogChangeLogsResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	changelogChangeLogsResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	changelogChangeLogsResponseCmd.AddCommand(changelogChangeLogsResponseWriteToParcelCmd)
+	changelogChangeLogsResponseCmd.AddCommand(changelogChangeLogsResponseToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogsResponseCmd)
 	changelogChangeLogsResponseDeletedLogCmd.AddCommand(changelogChangeLogsResponseDeletedLogGetDeletedRecordIdCmd)
 	changelogChangeLogsResponseDeletedLogCmd.AddCommand(changelogChangeLogsResponseDeletedLogGetDeletedTimeCmd)
+	changelogChangeLogsResponseDeletedLogCmd.AddCommand(changelogChangeLogsResponseDeletedLogToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogsResponseDeletedLogCmd)
 	changelogChangeLogsRequestCmd.AddCommand(changelogChangeLogsRequestDescribeContentsCmd)
 	changelogChangeLogsRequestCmd.AddCommand(changelogChangeLogsRequestGetPageSizeCmd)
@@ -454,20 +569,24 @@ func init() {
 	changelogChangeLogsRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	changelogChangeLogsRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	changelogChangeLogsRequestCmd.AddCommand(changelogChangeLogsRequestWriteToParcelCmd)
+	changelogChangeLogsRequestCmd.AddCommand(changelogChangeLogsRequestToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogsRequestCmd)
 	changelogChangeLogsRequestBuilderCmd.AddCommand(changelogChangeLogsRequestBuilderBuildCmd)
 	changelogChangeLogsRequestBuilderSetPageSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	changelogChangeLogsRequestBuilderCmd.AddCommand(changelogChangeLogsRequestBuilderSetPageSizeCmd)
+	changelogChangeLogsRequestBuilderCmd.AddCommand(changelogChangeLogsRequestBuilderToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogsRequestBuilderCmd)
 	changelogChangeLogTokenRequestCmd.AddCommand(changelogChangeLogTokenRequestDescribeContentsCmd)
 	changelogChangeLogTokenRequestCmd.AddCommand(changelogChangeLogTokenRequestGetDataOriginFiltersCmd)
 	changelogChangeLogTokenRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	changelogChangeLogTokenRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	changelogChangeLogTokenRequestCmd.AddCommand(changelogChangeLogTokenRequestWriteToParcelCmd)
+	changelogChangeLogTokenRequestCmd.AddCommand(changelogChangeLogTokenRequestToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogTokenRequestCmd)
 	changelogChangeLogTokenRequestBuilderAddDataOriginFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	changelogChangeLogTokenRequestBuilderCmd.AddCommand(changelogChangeLogTokenRequestBuilderAddDataOriginFilterCmd)
 	changelogChangeLogTokenRequestBuilderCmd.AddCommand(changelogChangeLogTokenRequestBuilderBuildCmd)
+	changelogChangeLogTokenRequestBuilderCmd.AddCommand(changelogChangeLogTokenRequestBuilderToStringCmd)
 	changelogCmd.AddCommand(changelogChangeLogTokenRequestBuilderCmd)
 	rootCmd.AddCommand(changelogCmd)
 }

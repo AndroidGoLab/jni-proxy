@@ -172,6 +172,15 @@ func (c *ManagerClient) SetWindow6_1(ctx context.Context, arg0 int32, arg1 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAlarmClockInfoClient wraps the gRPC ManagerAlarmClockInfoService client.
 type ManagerAlarmClockInfoClient struct {
 	svc pb.ManagerAlarmClockInfoServiceClient
@@ -220,6 +229,15 @@ func (c *ManagerAlarmClockInfoClient) WriteToParcel(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAlarmClockInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnAlarmListenerClient wraps the gRPC ManagerOnAlarmListenerService client.
 type ManagerOnAlarmListenerClient struct {
 	svc pb.ManagerOnAlarmListenerServiceClient
@@ -236,4 +254,13 @@ func NewManagerOnAlarmListenerClient(cc grpc.ClientConnInterface) *ManagerOnAlar
 func (c *ManagerOnAlarmListenerClient) OnAlarm(ctx context.Context) error {
 	_, err := c.svc.OnAlarm(ctx, &pb.OnAlarmRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnAlarmListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

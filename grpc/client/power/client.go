@@ -263,6 +263,36 @@ func (c *ManagerClient) RemoveThermalStatusListener(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ManagerOnThermalHeadroomChangedListenerClient wraps the gRPC ManagerOnThermalHeadroomChangedListenerService client.
+type ManagerOnThermalHeadroomChangedListenerClient struct {
+	svc pb.ManagerOnThermalHeadroomChangedListenerServiceClient
+}
+
+// NewManagerOnThermalHeadroomChangedListenerClient creates a new ManagerOnThermalHeadroomChangedListener client.
+func NewManagerOnThermalHeadroomChangedListenerClient(cc grpc.ClientConnInterface) *ManagerOnThermalHeadroomChangedListenerClient {
+	return &ManagerOnThermalHeadroomChangedListenerClient{
+		svc: pb.NewManagerOnThermalHeadroomChangedListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnThermalHeadroomChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnThermalStatusChangedListenerClient wraps the gRPC ManagerOnThermalStatusChangedListenerService client.
 type ManagerOnThermalStatusChangedListenerClient struct {
 	svc pb.ManagerOnThermalStatusChangedListenerServiceClient
@@ -281,6 +311,15 @@ func (c *ManagerOnThermalStatusChangedListenerClient) OnThermalStatusChanged(ctx
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnThermalStatusChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerWakeLockClient wraps the gRPC ManagerWakeLockService client.
@@ -384,4 +423,13 @@ func (c *ManagerWakeLockStateListenerClient) OnStateChanged(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerWakeLockStateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

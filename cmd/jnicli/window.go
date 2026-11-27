@@ -33,6 +33,43 @@ var windowOnBackInvokedCallbackOnBackInvokedCmd = &cobra.Command{
 	},
 }
 
+var windowOnBackInvokedCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnBackInvokedCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var windowOnBackAnimationCallbackCmd = &cobra.Command{
+	Use:   "on-back-animation-callback",
+	Short: "OnBackAnimationCallbackService operations",
+}
+
+var windowOnBackAnimationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnBackAnimationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var windowBackEventCmd = &cobra.Command{
 	Use:   "back-event",
 	Short: "BackEventService operations",
@@ -190,7 +227,7 @@ var windowBackEventToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewBackEventServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.BackEventToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -241,6 +278,22 @@ var windowOnBackInvokedDispatcherUnregisterOnBackInvokedCallbackCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterOnBackInvokedCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var windowOnBackInvokedDispatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnBackInvokedDispatcherServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -307,6 +360,22 @@ var windowSplashScreenSetSplashScreenThemeCmd = &cobra.Command{
 	},
 }
 
+var windowSplashScreenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSplashScreenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var windowSplashScreenOnExitAnimationListenerCmd = &cobra.Command{
 	Use:   "splash-screen-on-exit-animation-listener",
 	Short: "SplashScreenOnExitAnimationListenerService operations",
@@ -324,6 +393,22 @@ var windowSplashScreenOnExitAnimationListenerOnSplashScreenExitCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.OnSplashScreenExit(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var windowSplashScreenOnExitAnimationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSplashScreenOnExitAnimationListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -402,6 +487,22 @@ var windowInputTransferTokenWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var windowInputTransferTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputTransferTokenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -563,7 +664,7 @@ var windowTrustedPresentationThresholdsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTrustedPresentationThresholdsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.TrustedPresentationThresholdsToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -715,6 +816,25 @@ var windowSurfaceSyncGroupMarkSyncReadyCmd = &cobra.Command{
 	},
 }
 
+var windowSurfaceSyncGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceSyncGroupServiceClient(grpcConn)
+		req := &pb.SurfaceSyncGroupToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var windowSplashScreenViewCmd = &cobra.Command{
 	Use:   "splash-screen-view",
 	Short: "SplashScreenViewService operations",
@@ -803,9 +923,41 @@ var windowSplashScreenViewSetAlphaCmd = &cobra.Command{
 	},
 }
 
+var windowSplashScreenViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSplashScreenViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var windowSystemOnBackInvokedCallbacksCmd = &cobra.Command{
 	Use:   "system-on-back-invoked-callbacks",
 	Short: "SystemOnBackInvokedCallbacksService operations",
+}
+
+var windowSystemOnBackInvokedCallbacksToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemOnBackInvokedCallbacksServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var windowSystemOnBackInvokedCallbacksFinishAndRemoveTaskCallbackCmd = &cobra.Command{
@@ -848,7 +1000,10 @@ var windowSystemOnBackInvokedCallbacksMoveTaskToBackCallbackCmd = &cobra.Command
 
 func init() {
 	windowOnBackInvokedCallbackCmd.AddCommand(windowOnBackInvokedCallbackOnBackInvokedCmd)
+	windowOnBackInvokedCallbackCmd.AddCommand(windowOnBackInvokedCallbackToStringCmd)
 	windowCmd.AddCommand(windowOnBackInvokedCallbackCmd)
+	windowOnBackAnimationCallbackCmd.AddCommand(windowOnBackAnimationCallbackToStringCmd)
+	windowCmd.AddCommand(windowOnBackAnimationCallbackCmd)
 	windowBackEventNewBackEventCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	windowBackEventNewBackEventCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	windowBackEventNewBackEventCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
@@ -875,15 +1030,18 @@ func init() {
 	windowOnBackInvokedDispatcherCmd.AddCommand(windowOnBackInvokedDispatcherRegisterOnBackInvokedCallbackCmd)
 	windowOnBackInvokedDispatcherUnregisterOnBackInvokedCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	windowOnBackInvokedDispatcherCmd.AddCommand(windowOnBackInvokedDispatcherUnregisterOnBackInvokedCallbackCmd)
+	windowOnBackInvokedDispatcherCmd.AddCommand(windowOnBackInvokedDispatcherToStringCmd)
 	windowCmd.AddCommand(windowOnBackInvokedDispatcherCmd)
 	windowSplashScreenCmd.AddCommand(windowSplashScreenClearOnExitAnimationListenerCmd)
 	windowSplashScreenSetOnExitAnimationListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	windowSplashScreenCmd.AddCommand(windowSplashScreenSetOnExitAnimationListenerCmd)
 	windowSplashScreenSetSplashScreenThemeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	windowSplashScreenCmd.AddCommand(windowSplashScreenSetSplashScreenThemeCmd)
+	windowSplashScreenCmd.AddCommand(windowSplashScreenToStringCmd)
 	windowCmd.AddCommand(windowSplashScreenCmd)
 	windowSplashScreenOnExitAnimationListenerOnSplashScreenExitCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	windowSplashScreenOnExitAnimationListenerCmd.AddCommand(windowSplashScreenOnExitAnimationListenerOnSplashScreenExitCmd)
+	windowSplashScreenOnExitAnimationListenerCmd.AddCommand(windowSplashScreenOnExitAnimationListenerToStringCmd)
 	windowCmd.AddCommand(windowSplashScreenOnExitAnimationListenerCmd)
 	windowInputTransferTokenCmd.AddCommand(windowInputTransferTokenDescribeContentsCmd)
 	windowInputTransferTokenEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -892,6 +1050,7 @@ func init() {
 	windowInputTransferTokenWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	windowInputTransferTokenWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	windowInputTransferTokenCmd.AddCommand(windowInputTransferTokenWriteToParcelCmd)
+	windowInputTransferTokenCmd.AddCommand(windowInputTransferTokenToStringCmd)
 	windowCmd.AddCommand(windowInputTransferTokenCmd)
 	windowTrustedPresentationThresholdsNewTrustedPresentationThresholdsCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	windowTrustedPresentationThresholdsNewTrustedPresentationThresholdsCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -932,6 +1091,8 @@ func init() {
 	windowSurfaceSyncGroupCmd.AddCommand(windowSurfaceSyncGroupAddTransactionCmd)
 	windowSurfaceSyncGroupMarkSyncReadyCmd.Flags().Int64("handle", 0, "handle (int64)")
 	windowSurfaceSyncGroupCmd.AddCommand(windowSurfaceSyncGroupMarkSyncReadyCmd)
+	windowSurfaceSyncGroupToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	windowSurfaceSyncGroupCmd.AddCommand(windowSurfaceSyncGroupToStringCmd)
 	windowCmd.AddCommand(windowSurfaceSyncGroupCmd)
 	windowSplashScreenViewCmd.AddCommand(windowSplashScreenViewGetIconAnimationDurationCmd)
 	windowSplashScreenViewCmd.AddCommand(windowSplashScreenViewGetIconAnimationStartCmd)
@@ -939,7 +1100,9 @@ func init() {
 	windowSplashScreenViewCmd.AddCommand(windowSplashScreenViewRemoveCmd)
 	windowSplashScreenViewSetAlphaCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	windowSplashScreenViewCmd.AddCommand(windowSplashScreenViewSetAlphaCmd)
+	windowSplashScreenViewCmd.AddCommand(windowSplashScreenViewToStringCmd)
 	windowCmd.AddCommand(windowSplashScreenViewCmd)
+	windowSystemOnBackInvokedCallbacksCmd.AddCommand(windowSystemOnBackInvokedCallbacksToStringCmd)
 	windowSystemOnBackInvokedCallbacksFinishAndRemoveTaskCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	windowSystemOnBackInvokedCallbacksCmd.AddCommand(windowSystemOnBackInvokedCallbacksFinishAndRemoveTaskCallbackCmd)
 	windowSystemOnBackInvokedCallbacksMoveTaskToBackCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

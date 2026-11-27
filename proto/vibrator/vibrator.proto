@@ -291,6 +291,7 @@ service FrequencyProfileService {
   rpc GetMaxOutputAccelerationGs (GetMaxOutputAccelerationGsRequest) returns (GetMaxOutputAccelerationGsResponse);
   rpc GetMinFrequencyHz (GetMinFrequencyHzRequest) returns (GetMinFrequencyHzResponse);
   rpc GetOutputAccelerationGs (GetOutputAccelerationGsRequest) returns (GetOutputAccelerationGsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VibratorService {
@@ -315,4 +316,5 @@ service VibratorService {
   rpc Vibrate2_4 (Vibrate2_4Request) returns (Vibrate2_4Response);
   rpc Vibrate2_5 (Vibrate2_5Request) returns (Vibrate2_5Response);
   rpc Vibrate3_6 (Vibrate3_6Request) returns (Vibrate3_6Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

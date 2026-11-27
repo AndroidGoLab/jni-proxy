@@ -606,6 +606,7 @@ service TimeService {
 
 service TerService {
   rpc NewTer (NewTerRequest) returns (NewTerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FormatFileSize (FormatFileSizeRequest) returns (FormatFileSizeResponse);
   rpc FormatIpAddress (FormatIpAddressRequest) returns (FormatIpAddressResponse);
   rpc FormatShortFileSize (FormatShortFileSizeRequest) returns (FormatShortFileSizeResponse);
@@ -613,6 +614,7 @@ service TerService {
 
 service DateFormatService {
   rpc NewDateFormat (NewDateFormatRequest) returns (NewDateFormatResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Format2 (Format2Request) returns (Format2Response);
   rpc Format2_1 (Format2_1Request) returns (Format2_1Response);
   rpc Format2_2 (Format2_2Request) returns (Format2_2Response);
@@ -627,6 +629,7 @@ service DateFormatService {
 
 service DateUtilsService {
   rpc NewDateUtils (NewDateUtilsRequest) returns (NewDateUtilsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FormatDateRange5 (FormatDateRange5Request) returns (FormatDateRange5Response);
   rpc FormatDateRange6_1 (FormatDateRange6_1Request) returns (FormatDateRange6_1Response);
   rpc FormatDateRange4_2 (FormatDateRange4_2Request) returns (FormatDateRange4_2Response);

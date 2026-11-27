@@ -395,6 +395,22 @@ var healthconnectHealthConnectManagerUpsertMedicalResourcesCmd = &cobra.Command{
 	},
 }
 
+var healthconnectHealthConnectManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthConnectManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	healthconnectHealthConnectManagerCreateMedicalDataSourceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	healthconnectHealthConnectManagerCreateMedicalDataSourceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -457,6 +473,7 @@ func init() {
 	healthconnectHealthConnectManagerUpsertMedicalResourcesCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	healthconnectHealthConnectManagerUpsertMedicalResourcesCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	healthconnectHealthConnectManagerCmd.AddCommand(healthconnectHealthConnectManagerUpsertMedicalResourcesCmd)
+	healthconnectHealthConnectManagerCmd.AddCommand(healthconnectHealthConnectManagerToStringCmd)
 	healthconnectCmd.AddCommand(healthconnectHealthConnectManagerCmd)
 	rootCmd.AddCommand(healthconnectCmd)
 }

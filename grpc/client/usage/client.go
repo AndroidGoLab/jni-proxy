@@ -86,6 +86,15 @@ func (c *StorageStatsClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StorageStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StatsClient wraps the gRPC StatsService client.
 type StatsClient struct {
 	svc pb.StatsServiceClient
@@ -227,6 +236,17 @@ func (c *StatsClient) WriteToParcel(ctx context.Context, handle int64, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StatsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StatsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NetworkStatsManagerClient wraps the gRPC NetworkStatsManagerService client.
 type NetworkStatsManagerClient struct {
 	svc pb.NetworkStatsManagerServiceClient
@@ -362,6 +382,15 @@ func (c *NetworkStatsManagerClient) UnregisterUsageCallback(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *NetworkStatsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NetworkStatsManagerUsageCallbackClient wraps the gRPC NetworkStatsManagerUsageCallbackService client.
 type NetworkStatsManagerUsageCallbackClient struct {
 	svc pb.NetworkStatsManagerUsageCallbackServiceClient
@@ -381,6 +410,15 @@ func (c *NetworkStatsManagerUsageCallbackClient) OnThresholdReached(ctx context.
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *NetworkStatsManagerUsageCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // NetworkStatsClient wraps the gRPC NetworkStatsService client.
@@ -417,6 +455,15 @@ func (c *NetworkStatsClient) HasNextBucket(ctx context.Context) (bool, error) {
 	resp, err := c.svc.HasNextBucket(ctx, &pb.HasNextBucketRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NetworkStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -541,6 +588,15 @@ func (c *NetworkStatsBucketClient) GetUid(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NetworkStatsBucketClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventStatsClient wraps the gRPC EventStatsService client.
 type EventStatsClient struct {
 	svc pb.EventStatsServiceClient
@@ -649,6 +705,17 @@ func (c *EventStatsClient) WriteToParcel(ctx context.Context, handle int64, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EventStatsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EventStatsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StorageStatsManagerClient wraps the gRPC StorageStatsManagerService client.
 type StorageStatsManagerClient struct {
 	svc pb.StorageStatsManagerServiceClient
@@ -732,6 +799,15 @@ func (c *StorageStatsManagerClient) QueryStatsForUser(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StorageStatsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventsClient wraps the gRPC EventsService client.
 type EventsClient struct {
 	svc pb.EventsServiceClient
@@ -780,6 +856,15 @@ func (c *EventsClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EventsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EventsEventClient wraps the gRPC EventsEventService client.
@@ -862,6 +947,15 @@ func (c *EventsEventClient) GetTimeStamp(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetTimeStamp(ctx, &pb.GetTimeStampRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EventsEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -963,6 +1057,17 @@ func (c *ConfigurationStatsClient) WriteToParcel(ctx context.Context, handle int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfigurationStatsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConfigurationStatsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StatsManagerClient wraps the gRPC StatsManagerService client.
@@ -1071,6 +1176,15 @@ func (c *StatsManagerClient) QueryUsageStats(ctx context.Context, arg0 int32, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StatsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExternalStorageStatsClient wraps the gRPC ExternalStorageStatsService client.
 type ExternalStorageStatsClient struct {
 	svc pb.ExternalStorageStatsServiceClient
@@ -1146,6 +1260,15 @@ func (c *ExternalStorageStatsClient) WriteToParcel(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ExternalStorageStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventsQueryClient wraps the gRPC EventsQueryService client.
 type EventsQueryClient struct {
 	svc pb.EventsQueryServiceClient
@@ -1212,6 +1335,15 @@ func (c *EventsQueryClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EventsQueryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventsQueryBuilderClient wraps the gRPC EventsQueryBuilderService client.
 type EventsQueryBuilderClient struct {
 	svc pb.EventsQueryBuilderServiceClient
@@ -1251,6 +1383,15 @@ func (c *EventsQueryBuilderClient) SetPackageNames(ctx context.Context, arg0 int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EventsQueryBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

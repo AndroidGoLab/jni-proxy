@@ -5,3 +5,14 @@ syntax = "proto3";
 package stub;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/stub";
+
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
+service ImsRegistrationImplBaseService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}

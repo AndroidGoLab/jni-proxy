@@ -12,6 +12,13 @@ message OnBackInvokedRequest {
 message OnBackInvokedResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewBackEventRequest {
   float arg0 = 1;
   float arg1 = 2;
@@ -72,12 +79,8 @@ message GetTouchYResponse {
   float result = 1;
 }
 
-message ToStringRequest {
+message BackEventToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message RegisterOnBackInvokedCallbackRequest {
@@ -190,6 +193,10 @@ message TrustedPresentationThresholdsHashCodeRequest {
   int64 handle = 1;
 }
 
+message TrustedPresentationThresholdsToStringRequest {
+  int64 handle = 1;
+}
+
 message TrustedPresentationThresholdsWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -237,6 +244,10 @@ message MarkSyncReadyRequest {
 }
 
 message MarkSyncReadyResponse {
+}
+
+message SurfaceSyncGroupToStringRequest {
+  int64 handle = 1;
 }
 
 message GetIconAnimationDurationRequest {
@@ -291,6 +302,11 @@ message MoveTaskToBackCallbackResponse {
 
 service OnBackInvokedCallbackService {
   rpc OnBackInvoked (OnBackInvokedRequest) returns (OnBackInvokedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service OnBackAnimationCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BackEventService {
@@ -301,22 +317,25 @@ service BackEventService {
   rpc GetSwipeEdge (GetSwipeEdgeRequest) returns (GetSwipeEdgeResponse);
   rpc GetTouchX (GetTouchXRequest) returns (GetTouchXResponse);
   rpc GetTouchY (GetTouchYRequest) returns (GetTouchYResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (BackEventToStringRequest) returns (ToStringResponse);
 }
 
 service OnBackInvokedDispatcherService {
   rpc RegisterOnBackInvokedCallback (RegisterOnBackInvokedCallbackRequest) returns (RegisterOnBackInvokedCallbackResponse);
   rpc UnregisterOnBackInvokedCallback (UnregisterOnBackInvokedCallbackRequest) returns (UnregisterOnBackInvokedCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SplashScreenService {
   rpc ClearOnExitAnimationListener (ClearOnExitAnimationListenerRequest) returns (ClearOnExitAnimationListenerResponse);
   rpc SetOnExitAnimationListener (SetOnExitAnimationListenerRequest) returns (SetOnExitAnimationListenerResponse);
   rpc SetSplashScreenTheme (SetSplashScreenThemeRequest) returns (SetSplashScreenThemeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SplashScreenOnExitAnimationListenerService {
   rpc OnSplashScreenExit (OnSplashScreenExitRequest) returns (OnSplashScreenExitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputTransferTokenService {
@@ -324,6 +343,7 @@ service InputTransferTokenService {
   rpc Equals (InputTransferTokenEqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TrustedPresentationThresholdsService {
@@ -334,7 +354,7 @@ service TrustedPresentationThresholdsService {
   rpc GetMinFractionRendered (GetMinFractionRenderedRequest) returns (GetMinFractionRenderedResponse);
   rpc GetStabilityRequirementMillis (GetStabilityRequirementMillisRequest) returns (GetStabilityRequirementMillisResponse);
   rpc HashCode (TrustedPresentationThresholdsHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (TrustedPresentationThresholdsToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (TrustedPresentationThresholdsWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -344,6 +364,7 @@ service SurfaceSyncGroupService {
   rpc Add2_1 (Add2_1Request) returns (Add2_1Response);
   rpc AddTransaction (AddTransactionRequest) returns (AddTransactionResponse);
   rpc MarkSyncReady (MarkSyncReadyRequest) returns (MarkSyncReadyResponse);
+  rpc ToString (SurfaceSyncGroupToStringRequest) returns (ToStringResponse);
 }
 
 service SplashScreenViewService {
@@ -352,9 +373,11 @@ service SplashScreenViewService {
   rpc GetIconView (GetIconViewRequest) returns (GetIconViewResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
   rpc SetAlpha (SetAlphaRequest) returns (SetAlphaResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SystemOnBackInvokedCallbacksService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FinishAndRemoveTaskCallback (FinishAndRemoveTaskCallbackRequest) returns (FinishAndRemoveTaskCallbackResponse);
   rpc MoveTaskToBackCallback (MoveTaskToBackCallbackRequest) returns (MoveTaskToBackCallbackResponse);
 }

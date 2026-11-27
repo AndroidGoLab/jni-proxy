@@ -63,6 +63,9 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ActivityInfoWindowLayoutToStringRequest {
+}
+
 message NewProviderInfoRequest {
 }
 
@@ -402,6 +405,9 @@ message Compare2_1Response {
   int32 result = 1;
 }
 
+message ResolveInfoDisplayNameComparatorToStringRequest {
+}
+
 message NewPackageStatsRequest {
   int64 arg0 = 1;
 }
@@ -533,6 +539,9 @@ message CapabilityParamsWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message CapabilityParamsToStringRequest {
+}
+
 message AddAliasRequest {
   string arg0 = 1;
 }
@@ -546,6 +555,9 @@ message BuildRequest {
 
 message BuildResponse {
   int64 result = 1;
+}
+
+message CapabilityParamsBuilderToStringRequest {
 }
 
 message LauncherUserInfoDescribeContentsRequest {
@@ -575,6 +587,9 @@ message GetUserTypeResponse {
 message LauncherUserInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message LauncherUserInfoToStringRequest {
 }
 
 message CreateShortcutResultIntentRequest {
@@ -678,6 +693,9 @@ message RequestPinShortcutResponse {
   bool result = 1;
 }
 
+message ShortcutManagerToStringRequest {
+}
+
 message CanInteractAcrossProfilesRequest {
 }
 
@@ -773,6 +791,9 @@ message StartMainActivity4_1Request {
 }
 
 message StartMainActivity4_1Response {
+}
+
+message CrossProfileAppsToStringRequest {
 }
 
 message NewInstrumentationInfoRequest {
@@ -878,6 +899,9 @@ message GetCategoryTitleRequest {
 
 message GetCategoryTitleResponse {
   int64 result = 1;
+}
+
+message ApplicationInfoDisplayNameComparatorToStringRequest {
 }
 
 message NewChecksumRequest {
@@ -1039,6 +1063,9 @@ message InstallSourceInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message InstallSourceInfoToStringRequest {
+}
+
 message GetActivityInfoRequest {
 }
 
@@ -1102,6 +1129,9 @@ message GetUserRequest {
 
 message GetUserResponse {
   int64 result = 1;
+}
+
+message LauncherActivityInfoToStringRequest {
 }
 
 message ModuleInfoDescribeContentsRequest {
@@ -2463,6 +2493,9 @@ message VerifyPendingInstallRequest {
 message VerifyPendingInstallResponse {
 }
 
+message PackageManagerToStringRequest {
+}
+
 message GetVerifiedSigningInfoRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -2474,6 +2507,9 @@ message GetVerifiedSigningInfoResponse {
 
 message PackageManagerApplicationInfoFlagsGetValueResponse {
   int64 result = 1;
+}
+
+message PackageManagerApplicationInfoFlagsToStringRequest {
 }
 
 message OfRequest {
@@ -2506,12 +2542,27 @@ message PackageManagerComponentEnabledSettingWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PackageManagerComponentEnabledSettingToStringRequest {
+}
+
 message PackageManagerComponentInfoFlagsGetValueResponse {
   int64 result = 1;
 }
 
+message PackageManagerComponentInfoFlagsToStringRequest {
+}
+
+message PackageManagerNameNotFoundExceptionToStringRequest {
+}
+
+message PackageManagerOnChecksumsReadyListenerToStringRequest {
+}
+
 message PackageManagerPackageInfoFlagsGetValueResponse {
   int64 result = 1;
+}
+
+message PackageManagerPackageInfoFlagsToStringRequest {
 }
 
 message PackageManagerPropertyDescribeContentsRequest {
@@ -2609,8 +2660,14 @@ message PackageManagerPropertyWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PackageManagerPropertyToStringRequest {
+}
+
 message PackageManagerResolveInfoFlagsGetValueResponse {
   int64 result = 1;
+}
+
+message PackageManagerResolveInfoFlagsToStringRequest {
 }
 
 message NewFeatureGroupInfoRequest {
@@ -2637,6 +2694,9 @@ message GetTagResponse {
 message AttributionWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message AttributionToStringRequest {
 }
 
 message NewPermissionInfoRequest {
@@ -2677,11 +2737,20 @@ message CapabilityWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message CapabilityToStringRequest {
+}
+
+message CapabilityBuilderToStringRequest {
+}
+
 message GetCodeRequest {
 }
 
 message GetCodeResponse {
   int32 result = 1;
+}
+
+message SigningInfoExceptionToStringRequest {
 }
 
 message GetActivityListRequest {
@@ -2941,6 +3010,9 @@ message UnregisterPackageInstallerSessionCallbackRequest {
 message UnregisterPackageInstallerSessionCallbackResponse {
 }
 
+message LauncherAppsToStringRequest {
+}
+
 message SetEnableIconOverlayRequest {
   bool arg0 = 1;
 }
@@ -2953,6 +3025,9 @@ message SetEnableUnarchivalConfirmationRequest {
 }
 
 message SetEnableUnarchivalConfirmationResponse {
+}
+
+message LauncherAppsArchiveCompatibilityParamsToStringRequest {
 }
 
 message OnPackageAddedRequest {
@@ -3038,6 +3113,9 @@ message OnUserConfigChangedRequest {
 message OnUserConfigChangedResponse {
 }
 
+message LauncherAppsCallbackToStringRequest {
+}
+
 message Accept0Request {
 }
 
@@ -3097,6 +3175,9 @@ message LauncherAppsPinItemRequestWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LauncherAppsPinItemRequestToStringRequest {
+}
+
 message SetActivityRequest {
   int64 arg0 = 1;
 }
@@ -3127,6 +3208,9 @@ message SetQueryFlagsRequest {
 
 message SetQueryFlagsResponse {
   int64 result = 1;
+}
+
+message LauncherAppsShortcutQueryToStringRequest {
 }
 
 message NewPackageItemInfoRequest {
@@ -3171,6 +3255,9 @@ message LoadXmlMetaDataRequest {
 
 message LoadXmlMetaDataResponse {
   int64 result = 1;
+}
+
+message PackageItemInfoDisplayNameComparatorToStringRequest {
 }
 
 message NewConfigurationInfoRequest {
@@ -3534,6 +3621,9 @@ message SetStartingThemeResponse {
   int64 result = 1;
 }
 
+message ShortcutInfoBuilderToStringRequest {
+}
+
 message NewServiceInfoRequest {
 }
 
@@ -3739,6 +3829,9 @@ message UpdateSessionAppLabelRequest {
 message UpdateSessionAppLabelResponse {
 }
 
+message PackageInstallerToStringRequest {
+}
+
 message PackageInstallerInstallConstraintsDescribeContentsRequest {
 }
 
@@ -3789,6 +3882,9 @@ message PackageInstallerInstallConstraintsWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PackageInstallerInstallConstraintsToStringRequest {
+}
+
 message AreAllConstraintsSatisfiedRequest {
 }
 
@@ -3802,6 +3898,9 @@ message PackageInstallerInstallConstraintsResultDescribeContentsRequest {
 message PackageInstallerInstallConstraintsResultWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message PackageInstallerInstallConstraintsResultToStringRequest {
 }
 
 message PackageInstallerPreapprovalDetailsDescribeContentsRequest {
@@ -3978,6 +4077,9 @@ message TransferRequest {
 message TransferResponse {
 }
 
+message PackageInstallerSessionToStringRequest {
+}
+
 message OnActiveChangedRequest {
   int32 arg0 = 1;
   bool arg1 = 2;
@@ -4014,6 +4116,9 @@ message OnProgressChangedRequest {
 }
 
 message OnProgressChangedResponse {
+}
+
+message PackageInstallerSessionCallbackToStringRequest {
 }
 
 message CreateDetailsIntentRequest {
@@ -4248,6 +4353,9 @@ message PackageInstallerSessionInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PackageInstallerSessionInfoToStringRequest {
+}
+
 message PackageInstallerSessionParamsDescribeContentsRequest {
 }
 
@@ -4400,6 +4508,12 @@ message PackageInstallerSessionParamsWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PackageInstallerSessionParamsToStringRequest {
+}
+
+message PackageInstallerUnarchivalStateToStringRequest {
+}
+
 message CreateGenericErrorStateRequest {
   int32 arg0 = 1;
 }
@@ -4521,6 +4635,10 @@ service ActivityInfoService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service ActivityInfoWindowLayoutService {
+  rpc ToString (ActivityInfoWindowLayoutToStringRequest) returns (ToStringResponse);
+}
+
 service ProviderInfoService {
   rpc NewProviderInfo (NewProviderInfoRequest) returns (NewProviderInfoResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -4561,6 +4679,7 @@ service ArchivedPackageInfoService {
   rpc SetUserDataFragile (SetUserDataFragileRequest) returns (SetUserDataFragileResponse);
   rpc SetVersionCode (SetVersionCodeRequest) returns (SetVersionCodeResponse);
   rpc SetVersionCodeMajor (SetVersionCodeMajorRequest) returns (SetVersionCodeMajorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SignatureService {
@@ -4573,6 +4692,7 @@ service SignatureService {
   rpc ToChars2_1 (ToChars2_1Request) returns (ToChars2_1Response);
   rpc ToCharsString (ToCharsStringRequest) returns (ToCharsStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResolveInfoService {
@@ -4590,6 +4710,7 @@ service ResolveInfoService {
 service ResolveInfoDisplayNameComparatorService {
   rpc Compare2 (Compare2Request) returns (Compare2Response);
   rpc Compare2_1 (Compare2_1Request) returns (Compare2_1Response);
+  rpc ToString (ResolveInfoDisplayNameComparatorToStringRequest) returns (ToStringResponse);
 }
 
 service PackageStatsService {
@@ -4608,6 +4729,7 @@ service ComponentInfoService {
   rpc GetLogoResource (GetLogoResourceRequest) returns (GetLogoResourceResponse);
   rpc IsEnabled (IsEnabledRequest) returns (IsEnabledResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInfoService {
@@ -4626,6 +4748,7 @@ service PathPermissionService {
   rpc GetReadPermission (GetReadPermissionRequest) returns (GetReadPermissionResponse);
   rpc GetWritePermission (GetWritePermissionRequest) returns (GetWritePermissionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilityParamsService {
@@ -4636,11 +4759,13 @@ service CapabilityParamsService {
   rpc GetValue (GetValueRequest) returns (GetValueResponse);
   rpc HashCode (CapabilityParamsHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (CapabilityParamsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CapabilityParamsToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilityParamsBuilderService {
   rpc AddAlias (AddAliasRequest) returns (AddAliasResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (CapabilityParamsBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherUserInfoService {
@@ -4649,6 +4774,7 @@ service LauncherUserInfoService {
   rpc GetUserSerialNumber (GetUserSerialNumberRequest) returns (GetUserSerialNumberResponse);
   rpc GetUserType (GetUserTypeRequest) returns (GetUserTypeResponse);
   rpc WriteToParcel (LauncherUserInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LauncherUserInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ShortcutManagerService {
@@ -4666,6 +4792,7 @@ service ShortcutManagerService {
   rpc RemoveAllDynamicShortcuts (RemoveAllDynamicShortcutsRequest) returns (RemoveAllDynamicShortcutsResponse);
   rpc ReportShortcutUsed (ReportShortcutUsedRequest) returns (ReportShortcutUsedResponse);
   rpc RequestPinShortcut (RequestPinShortcutRequest) returns (RequestPinShortcutResponse);
+  rpc ToString (ShortcutManagerToStringRequest) returns (ToStringResponse);
 }
 
 service CrossProfileAppsService {
@@ -4681,6 +4808,7 @@ service CrossProfileAppsService {
   rpc StartActivity4_1 (StartActivity4_1Request) returns (StartActivity4_1Response);
   rpc StartMainActivity2 (StartMainActivity2Request) returns (StartMainActivity2Response);
   rpc StartMainActivity4_1 (StartMainActivity4_1Request) returns (StartMainActivity4_1Response);
+  rpc ToString (CrossProfileAppsToStringRequest) returns (ToStringResponse);
 }
 
 service InstrumentationInfoService {
@@ -4713,6 +4841,7 @@ service ApplicationInfoService {
 service ApplicationInfoDisplayNameComparatorService {
   rpc Compare2 (Compare2Request) returns (Compare2Response);
   rpc Compare2_1 (Compare2_1Request) returns (Compare2_1Response);
+  rpc ToString (ApplicationInfoDisplayNameComparatorToStringRequest) returns (ToStringResponse);
 }
 
 service ChecksumService {
@@ -4721,6 +4850,7 @@ service ChecksumService {
   rpc GetType (ChecksumGetTypeRequest) returns (GetTypeResponse);
   rpc GetValue (ChecksumGetValueRequest) returns (ChecksumGetValueResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VersionedPackageService {
@@ -4745,6 +4875,7 @@ service LabeledIntentService {
   rpc LoadLabel (LoadLabelRequest) returns (LoadLabelResponse);
   rpc ReadFromParcel (ReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ApkChecksumService {
@@ -4767,6 +4898,7 @@ service InstallSourceInfoService {
   rpc GetPackageSource (GetPackageSourceRequest) returns (GetPackageSourceResponse);
   rpc GetUpdateOwnerPackageName (GetUpdateOwnerPackageNameRequest) returns (GetUpdateOwnerPackageNameResponse);
   rpc WriteToParcel (InstallSourceInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (InstallSourceInfoToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherActivityInfoService {
@@ -4780,6 +4912,7 @@ service LauncherActivityInfoService {
   rpc GetLoadingProgress (GetLoadingProgressRequest) returns (GetLoadingProgressResponse);
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetUser (GetUserRequest) returns (GetUserResponse);
+  rpc ToString (LauncherActivityInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ModuleInfoService {
@@ -4804,6 +4937,7 @@ service SigningInfoService {
   rpc HasPastSigningCertificates (HasPastSigningCertificatesRequest) returns (HasPastSigningCertificatesResponse);
   rpc SignersMatchExactly (SignersMatchExactlyRequest) returns (SignersMatchExactlyResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PackageManagerService {
@@ -4958,11 +5092,13 @@ service PackageManagerService {
   rpc SetInstallerPackageName (SetInstallerPackageNameRequest) returns (SetInstallerPackageNameResponse);
   rpc UpdateInstantAppCookie (UpdateInstantAppCookieRequest) returns (UpdateInstantAppCookieResponse);
   rpc VerifyPendingInstall (VerifyPendingInstallRequest) returns (VerifyPendingInstallResponse);
+  rpc ToString (PackageManagerToStringRequest) returns (ToStringResponse);
   rpc GetVerifiedSigningInfo (GetVerifiedSigningInfoRequest) returns (GetVerifiedSigningInfoResponse);
 }
 
 service PackageManagerApplicationInfoFlagsService {
   rpc GetValue (GetValueRequest) returns (PackageManagerApplicationInfoFlagsGetValueResponse);
+  rpc ToString (PackageManagerApplicationInfoFlagsToStringRequest) returns (ToStringResponse);
   rpc Of (OfRequest) returns (OfResponse);
 }
 
@@ -4972,15 +5108,26 @@ service PackageManagerComponentEnabledSettingService {
   rpc GetEnabledFlags (GetEnabledFlagsRequest) returns (GetEnabledFlagsResponse);
   rpc GetEnabledState (GetEnabledStateRequest) returns (GetEnabledStateResponse);
   rpc WriteToParcel (PackageManagerComponentEnabledSettingWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageManagerComponentEnabledSettingToStringRequest) returns (ToStringResponse);
 }
 
 service PackageManagerComponentInfoFlagsService {
   rpc GetValue (GetValueRequest) returns (PackageManagerComponentInfoFlagsGetValueResponse);
+  rpc ToString (PackageManagerComponentInfoFlagsToStringRequest) returns (ToStringResponse);
   rpc Of (OfRequest) returns (OfResponse);
+}
+
+service PackageManagerNameNotFoundExceptionService {
+  rpc ToString (PackageManagerNameNotFoundExceptionToStringRequest) returns (ToStringResponse);
+}
+
+service PackageManagerOnChecksumsReadyListenerService {
+  rpc ToString (PackageManagerOnChecksumsReadyListenerToStringRequest) returns (ToStringResponse);
 }
 
 service PackageManagerPackageInfoFlagsService {
   rpc GetValue (GetValueRequest) returns (PackageManagerPackageInfoFlagsGetValueResponse);
+  rpc ToString (PackageManagerPackageInfoFlagsToStringRequest) returns (ToStringResponse);
   rpc Of (OfRequest) returns (OfResponse);
 }
 
@@ -5002,10 +5149,12 @@ service PackageManagerPropertyService {
   rpc IsResourceId (IsResourceIdRequest) returns (IsResourceIdResponse);
   rpc IsString (IsStringRequest) returns (IsStringResponse);
   rpc WriteToParcel (PackageManagerPropertyWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageManagerPropertyToStringRequest) returns (ToStringResponse);
 }
 
 service PackageManagerResolveInfoFlagsService {
   rpc GetValue (GetValueRequest) returns (PackageManagerResolveInfoFlagsGetValueResponse);
+  rpc ToString (PackageManagerResolveInfoFlagsToStringRequest) returns (ToStringResponse);
   rpc Of (OfRequest) returns (OfResponse);
 }
 
@@ -5013,6 +5162,7 @@ service FeatureGroupInfoService {
   rpc NewFeatureGroupInfo (NewFeatureGroupInfoRequest) returns (NewFeatureGroupInfoResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttributionService {
@@ -5020,6 +5170,7 @@ service AttributionService {
   rpc GetLabel (GetLabelRequest) returns (AttributionGetLabelResponse);
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc WriteToParcel (AttributionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (AttributionToStringRequest) returns (ToStringResponse);
 }
 
 service PermissionInfoService {
@@ -5038,14 +5189,17 @@ service CapabilityService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc HashCode (CapabilityHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (CapabilityWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CapabilityToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilityBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (CapabilityBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service SigningInfoExceptionService {
   rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
+  rpc ToString (SigningInfoExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherAppsService {
@@ -5080,11 +5234,13 @@ service LauncherAppsService {
   rpc StartShortcut5_1 (StartShortcut5_1Request) returns (StartShortcut5_1Response);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
   rpc UnregisterPackageInstallerSessionCallback (UnregisterPackageInstallerSessionCallbackRequest) returns (UnregisterPackageInstallerSessionCallbackResponse);
+  rpc ToString (LauncherAppsToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherAppsArchiveCompatibilityParamsService {
   rpc SetEnableIconOverlay (SetEnableIconOverlayRequest) returns (SetEnableIconOverlayResponse);
   rpc SetEnableUnarchivalConfirmation (SetEnableUnarchivalConfirmationRequest) returns (SetEnableUnarchivalConfirmationResponse);
+  rpc ToString (LauncherAppsArchiveCompatibilityParamsToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherAppsCallbackService {
@@ -5098,6 +5254,7 @@ service LauncherAppsCallbackService {
   rpc OnPackagesUnavailable (OnPackagesUnavailableRequest) returns (OnPackagesUnavailableResponse);
   rpc OnPackagesUnsuspended (OnPackagesUnsuspendedRequest) returns (OnPackagesUnsuspendedResponse);
   rpc OnUserConfigChanged (OnUserConfigChangedRequest) returns (OnUserConfigChangedResponse);
+  rpc ToString (LauncherAppsCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherAppsPinItemRequestService {
@@ -5110,6 +5267,7 @@ service LauncherAppsPinItemRequestService {
   rpc GetShortcutInfo (GetShortcutInfoRequest) returns (GetShortcutInfoResponse);
   rpc IsValid (IsValidRequest) returns (IsValidResponse);
   rpc WriteToParcel (LauncherAppsPinItemRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LauncherAppsPinItemRequestToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherAppsShortcutQueryService {
@@ -5117,6 +5275,7 @@ service LauncherAppsShortcutQueryService {
   rpc SetChangedSince (SetChangedSinceRequest) returns (SetChangedSinceResponse);
   rpc SetPackage (SetPackageRequest) returns (SetPackageResponse);
   rpc SetQueryFlags (SetQueryFlagsRequest) returns (SetQueryFlagsResponse);
+  rpc ToString (LauncherAppsShortcutQueryToStringRequest) returns (ToStringResponse);
 }
 
 service PackageItemInfoService {
@@ -5128,11 +5287,13 @@ service PackageItemInfoService {
   rpc LoadUnbadgedIcon (LoadUnbadgedIconRequest) returns (LoadUnbadgedIconResponse);
   rpc LoadXmlMetaData (LoadXmlMetaDataRequest) returns (LoadXmlMetaDataResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PackageItemInfoDisplayNameComparatorService {
   rpc Compare2 (Compare2Request) returns (Compare2Response);
   rpc Compare2_1 (Compare2_1Request) returns (Compare2_1Response);
+  rpc ToString (PackageItemInfoDisplayNameComparatorToStringRequest) returns (ToStringResponse);
 }
 
 service ConfigurationInfoService {
@@ -5149,6 +5310,7 @@ service ChangedPackagesService {
   rpc GetPackageNames (GetPackageNamesRequest) returns (GetPackageNamesResponse);
   rpc GetSequenceNumber (GetSequenceNumberRequest) returns (GetSequenceNumberResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FeatureInfoService {
@@ -5210,6 +5372,7 @@ service ShortcutInfoBuilderService {
   rpc SetRank (SetRankRequest) returns (SetRankResponse);
   rpc SetShortLabel (SetShortLabelRequest) returns (SetShortLabelResponse);
   rpc SetStartingTheme (SetStartingThemeRequest) returns (SetStartingThemeResponse);
+  rpc ToString (ShortcutInfoBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceInfoService {
@@ -5246,6 +5409,7 @@ service PackageInstallerService {
   rpc UnregisterSessionCallback (UnregisterSessionCallbackRequest) returns (UnregisterSessionCallbackResponse);
   rpc UpdateSessionAppIcon (UpdateSessionAppIconRequest) returns (UpdateSessionAppIconResponse);
   rpc UpdateSessionAppLabel (UpdateSessionAppLabelRequest) returns (UpdateSessionAppLabelResponse);
+  rpc ToString (PackageInstallerToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerInstallConstraintsService {
@@ -5258,12 +5422,14 @@ service PackageInstallerInstallConstraintsService {
   rpc IsDeviceIdleRequired (IsDeviceIdleRequiredRequest) returns (IsDeviceIdleRequiredResponse);
   rpc IsNotInCallRequired (IsNotInCallRequiredRequest) returns (IsNotInCallRequiredResponse);
   rpc WriteToParcel (PackageInstallerInstallConstraintsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageInstallerInstallConstraintsToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerInstallConstraintsResultService {
   rpc AreAllConstraintsSatisfied (AreAllConstraintsSatisfiedRequest) returns (AreAllConstraintsSatisfiedResponse);
   rpc DescribeContents (PackageInstallerInstallConstraintsResultDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (PackageInstallerInstallConstraintsResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageInstallerInstallConstraintsResultToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerPreapprovalDetailsService {
@@ -5298,6 +5464,7 @@ service PackageInstallerSessionService {
   rpc SetAppMetadata (SetAppMetadataRequest) returns (SetAppMetadataResponse);
   rpc SetStagingProgress (SetStagingProgressRequest) returns (SetStagingProgressResponse);
   rpc Transfer (TransferRequest) returns (TransferResponse);
+  rpc ToString (PackageInstallerSessionToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerSessionCallbackService {
@@ -5306,6 +5473,7 @@ service PackageInstallerSessionCallbackService {
   rpc OnCreated (OnCreatedRequest) returns (OnCreatedResponse);
   rpc OnFinished (OnFinishedRequest) returns (OnFinishedResponse);
   rpc OnProgressChanged (OnProgressChangedRequest) returns (OnProgressChangedResponse);
+  rpc ToString (PackageInstallerSessionCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerSessionInfoService {
@@ -5352,6 +5520,7 @@ service PackageInstallerSessionInfoService {
   rpc IsStagedSessionReady (IsStagedSessionReadyRequest) returns (IsStagedSessionReadyResponse);
   rpc IsUnarchival (IsUnarchivalRequest) returns (IsUnarchivalResponse);
   rpc WriteToParcel (PackageInstallerSessionInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageInstallerSessionInfoToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerSessionParamsService {
@@ -5378,9 +5547,11 @@ service PackageInstallerSessionParamsService {
   rpc SetSize (SetSizeRequest) returns (SetSizeResponse);
   rpc SetUnarchiveId (SetUnarchiveIdRequest) returns (SetUnarchiveIdResponse);
   rpc WriteToParcel (PackageInstallerSessionParamsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PackageInstallerSessionParamsToStringRequest) returns (ToStringResponse);
 }
 
 service PackageInstallerUnarchivalStateService {
+  rpc ToString (PackageInstallerUnarchivalStateToStringRequest) returns (ToStringResponse);
   rpc CreateGenericErrorState (CreateGenericErrorStateRequest) returns (CreateGenericErrorStateResponse);
   rpc CreateInsufficientStorageState (CreateInsufficientStorageStateRequest) returns (CreateInsufficientStorageStateResponse);
   rpc CreateNoConnectivityState (CreateNoConnectivityStateRequest) returns (CreateNoConnectivityStateResponse);
@@ -5406,4 +5577,5 @@ service ArchivedActivityInfoService {
   rpc SetIcon (ArchivedActivityInfoSetIconRequest) returns (SetIconResponse);
   rpc SetLabel (SetLabelRequest) returns (SetLabelResponse);
   rpc SetMonochromeIcon (SetMonochromeIconRequest) returns (SetMonochromeIconResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

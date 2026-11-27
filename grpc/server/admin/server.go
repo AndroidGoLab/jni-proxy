@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/admin"
@@ -60,6 +59,20 @@ func (s *DeviceAdminServiceServer) OnBind(ctx context.Context, req *pb.OnBindReq
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
+}
+
+func (s *DeviceAdminServiceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DeviceAdminService{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // FreezePeriodServer implements pb.FreezePeriodServiceServer.
@@ -256,6 +269,20 @@ func (s *PackagePolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteTo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *PackagePolicyServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PackagePolicy{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DevicePolicyManagerServer implements pb.DevicePolicyManagerServiceServer.
@@ -4556,6 +4583,20 @@ func (s *DevicePolicyManagerServer) WipeDevice(ctx context.Context, req *pb.Wipe
 	return &pb.WipeDeviceResponse{}, nil
 }
 
+func (s *DevicePolicyManagerServer) ToString(ctx context.Context, req *pb.DevicePolicyManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *DevicePolicyManagerServer) IsMtePolicyEnforced(ctx context.Context, req *pb.IsMtePolicyEnforcedRequest) (*pb.IsMtePolicyEnforcedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
@@ -4568,6 +4609,42 @@ func (s *DevicePolicyManagerServer) IsMtePolicyEnforced(ctx context.Context, req
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMtePolicyEnforcedResponse{Result: result}, nil
+}
+
+// SecurityLogServer implements pb.SecurityLogServiceServer.
+type SecurityLogServer struct {
+	pb.UnimplementedSecurityLogServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SecurityLogServer) NewSecurityLog(ctx context.Context, req *pb.NewSecurityLogRequest) (*pb.NewSecurityLogResponse, error) {
+	obj, err := jnipkg.NewSecurityLog(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSecurityLogResponse{Result: handle}, nil
+}
+
+func (s *SecurityLogServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SecurityLog{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ManagedSubscriptionsPolicyServer implements pb.ManagedSubscriptionsPolicyServiceServer.
@@ -4709,6 +4786,20 @@ func (s *PolicyUpdateResultServer) GetResultCode(ctx context.Context, req *pb.Ge
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResultCodeResponse{Result: result}, nil
+}
+
+func (s *PolicyUpdateResultServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PolicyUpdateResult{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DeviceAdminReceiverServer implements pb.DeviceAdminReceiverServiceServer.
@@ -5206,6 +5297,20 @@ func (s *DeviceAdminReceiverServer) OnUserSwitched(ctx context.Context, req *pb.
 	return &pb.OnUserSwitchedResponse{}, nil
 }
 
+func (s *DeviceAdminReceiverServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DelegatedAdminReceiverServer implements pb.DelegatedAdminReceiverServiceServer.
 type DelegatedAdminReceiverServer struct {
 	pb.UnimplementedDelegatedAdminReceiverServiceServer
@@ -5279,6 +5384,20 @@ func (s *DelegatedAdminReceiverServer) OnSecurityLogsAvailable(ctx context.Conte
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSecurityLogsAvailableResponse{}, nil
+}
+
+func (s *DelegatedAdminReceiverServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // WifiSsidPolicyServer implements pb.WifiSsidPolicyServiceServer.
@@ -5393,6 +5512,20 @@ func (s *WifiSsidPolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteT
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *WifiSsidPolicyServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WifiSsidPolicy{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DeviceAdminInfoServer implements pb.DeviceAdminInfoServiceServer.

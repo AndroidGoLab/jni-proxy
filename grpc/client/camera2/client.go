@@ -32,6 +32,15 @@ func (c *CameraConstrainedHighSpeedCaptureSessionClient) CreateHighSpeedRequestL
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraConstrainedHighSpeedCaptureSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptureResultClient wraps the gRPC CaptureResultService client.
 type CaptureResultClient struct {
 	svc pb.CaptureResultServiceClient
@@ -85,6 +94,15 @@ func (c *CaptureResultClient) GetSequenceId(ctx context.Context) (int32, error) 
 	resp, err := c.svc.GetSequenceId(ctx, &pb.GetSequenceIdRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CaptureResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -156,6 +174,15 @@ func (c *CameraMetadataClient) GetKeys(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetKeys(ctx, &pb.GetKeysRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraMetadataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -270,6 +297,15 @@ func (c *CameraCaptureSessionClient) UpdateOutputConfiguration(ctx context.Conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraCaptureSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraCaptureSessionCaptureCallbackClient wraps the gRPC CameraCaptureSessionCaptureCallbackService client.
 type CameraCaptureSessionCaptureCallbackClient struct {
 	svc pb.CameraCaptureSessionCaptureCallbackServiceClient
@@ -364,6 +400,15 @@ func (c *CameraCaptureSessionCaptureCallbackClient) OnReadoutStarted(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraCaptureSessionCaptureCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraCaptureSessionStateCallbackClient wraps the gRPC CameraCaptureSessionStateCallbackService client.
 type CameraCaptureSessionStateCallbackClient struct {
 	svc pb.CameraCaptureSessionStateCallbackServiceClient
@@ -433,6 +478,15 @@ func (c *CameraCaptureSessionStateCallbackClient) OnSurfacePrepared(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraCaptureSessionStateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptureFailureClient wraps the gRPC CaptureFailureService client.
 type CaptureFailureClient struct {
 	svc pb.CaptureFailureServiceClient
@@ -499,6 +553,15 @@ func (c *CaptureFailureClient) WasImageCaptured(ctx context.Context) (bool, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CaptureFailureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TotalCaptureResultClient wraps the gRPC TotalCaptureResultService client.
 type TotalCaptureResultClient struct {
 	svc pb.TotalCaptureResultServiceClient
@@ -516,6 +579,15 @@ func (c *TotalCaptureResultClient) GetPartialResults(ctx context.Context) (int64
 	resp, err := c.svc.GetPartialResults(ctx, &pb.GetPartialResultsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TotalCaptureResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -613,6 +685,15 @@ func (c *CameraDeviceClient) SetCameraAudioRestriction(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraDeviceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraDeviceCameraDeviceSetupClient wraps the gRPC CameraDeviceCameraDeviceSetupService client.
 type CameraDeviceCameraDeviceSetupClient struct {
 	svc pb.CameraDeviceCameraDeviceSetupServiceClient
@@ -676,6 +757,15 @@ func (c *CameraDeviceCameraDeviceSetupClient) OpenCamera(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraDeviceCameraDeviceSetupClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraDeviceStateCallbackClient wraps the gRPC CameraDeviceStateCallbackService client.
 type CameraDeviceStateCallbackClient struct {
 	svc pb.CameraDeviceStateCallbackServiceClient
@@ -721,6 +811,15 @@ func (c *CameraDeviceStateCallbackClient) OnOpened(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraDeviceStateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraAccessExceptionClient wraps the gRPC CameraAccessExceptionService client.
 type CameraAccessExceptionClient struct {
 	svc pb.CameraAccessExceptionServiceClient
@@ -744,6 +843,17 @@ func (c *CameraAccessExceptionClient) GetReason(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraAccessExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CameraAccessExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraOfflineSessionClient wraps the gRPC CameraOfflineSessionService client.
 type CameraOfflineSessionClient struct {
 	svc pb.CameraOfflineSessionServiceClient
@@ -760,6 +870,15 @@ func NewCameraOfflineSessionClient(cc grpc.ClientConnInterface) *CameraOfflineSe
 func (c *CameraOfflineSessionClient) Close(ctx context.Context) error {
 	_, err := c.svc.Close(ctx, &pb.CloseRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraOfflineSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CameraOfflineSessionCameraOfflineSessionCallbackClient wraps the gRPC CameraOfflineSessionCameraOfflineSessionCallbackService client.
@@ -813,6 +932,15 @@ func (c *CameraOfflineSessionCameraOfflineSessionCallbackClient) OnSwitchFailed(
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraOfflineSessionCameraOfflineSessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CameraCharacteristicsClient wraps the gRPC CameraCharacteristicsService client.
@@ -906,6 +1034,15 @@ func (c *CameraCharacteristicsClient) GetRecommendedStreamConfigurationMap(ctx c
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraCharacteristicsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1062,6 +1199,17 @@ func (c *DngCreatorClient) WriteInputStream(ctx context.Context, handle int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DngCreatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DngCreatorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptureRequestClient wraps the gRPC CaptureRequestService client.
 type CaptureRequestClient struct {
 	svc pb.CaptureRequestServiceClient
@@ -1139,6 +1287,15 @@ func (c *CaptureRequestClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CaptureRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptureRequestBuilderClient wraps the gRPC CaptureRequestBuilderService client.
 type CaptureRequestBuilderClient struct {
 	svc pb.CaptureRequestBuilderServiceClient
@@ -1182,6 +1339,15 @@ func (c *CaptureRequestBuilderClient) SetTag(ctx context.Context, arg0 int64) er
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CaptureRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CaptureRequestKeyClient wraps the gRPC CaptureRequestKeyService client.
@@ -1295,6 +1461,17 @@ func (c *MultiResolutionImageReaderClient) SetOnImageAvailableListener(ctx conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MultiResolutionImageReaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MultiResolutionImageReaderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraExtensionSessionClient wraps the gRPC CameraExtensionSessionService client.
 type CameraExtensionSessionClient struct {
 	svc pb.CameraExtensionSessionServiceClient
@@ -1361,6 +1538,15 @@ func (c *CameraExtensionSessionClient) SetRepeatingRequest(ctx context.Context, 
 func (c *CameraExtensionSessionClient) StopRepeating(ctx context.Context) error {
 	_, err := c.svc.StopRepeating(ctx, &pb.StopRepeatingRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraExtensionSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CameraExtensionSessionExtensionCaptureCallbackClient wraps the gRPC CameraExtensionSessionExtensionCaptureCallbackService client.
@@ -1451,6 +1637,15 @@ func (c *CameraExtensionSessionExtensionCaptureCallbackClient) OnCaptureStarted(
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CameraExtensionSessionExtensionCaptureCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CameraExtensionSessionStateCallbackClient wraps the gRPC CameraExtensionSessionStateCallbackService client.
 type CameraExtensionSessionStateCallbackClient struct {
 	svc pb.CameraExtensionSessionStateCallbackServiceClient
@@ -1485,6 +1680,15 @@ func (c *CameraExtensionSessionStateCallbackClient) OnConfigured(ctx context.Con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraExtensionSessionStateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CameraExtensionSessionStillCaptureLatencyClient wraps the gRPC CameraExtensionSessionStillCaptureLatencyService client.
@@ -1656,6 +1860,15 @@ func (c *CameraExtensionCharacteristicsClient) IsPostviewAvailable(ctx context.C
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CameraExtensionCharacteristicsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

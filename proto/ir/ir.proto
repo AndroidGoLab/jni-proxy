@@ -28,6 +28,13 @@ message TransmitRequest {
 message TransmitResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetMaxFrequencyRequest {
 }
 
@@ -46,9 +53,11 @@ service ConsumerIrManagerService {
   rpc GetCarrierFrequencies (GetCarrierFrequenciesRequest) returns (GetCarrierFrequenciesResponse);
   rpc HasIrEmitter (HasIrEmitterRequest) returns (HasIrEmitterResponse);
   rpc Transmit (TransmitRequest) returns (TransmitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConsumerIrManagerCarrierFrequencyRangeService {
   rpc GetMaxFrequency (GetMaxFrequencyRequest) returns (GetMaxFrequencyResponse);
   rpc GetMinFrequency (GetMinFrequencyRequest) returns (GetMinFrequencyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

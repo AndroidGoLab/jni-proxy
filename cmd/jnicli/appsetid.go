@@ -17,6 +17,22 @@ var appsetidAppSetIdManagerCmd = &cobra.Command{
 	Short: "AppSetIdManagerService operations",
 }
 
+var appsetidAppSetIdManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSetIdManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appsetidAppSetIdManagerGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -142,7 +158,27 @@ var appsetidAppSetIdHashCodeCmd = &cobra.Command{
 	},
 }
 
+var appsetidAppSetIdToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSetIdServiceClient(grpcConn)
+		req := &pb.AppSetIdToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	appsetidAppSetIdManagerCmd.AddCommand(appsetidAppSetIdManagerToStringCmd)
 	appsetidAppSetIdManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appsetidAppSetIdManagerCmd.AddCommand(appsetidAppSetIdManagerGetCmd)
 	appsetidCmd.AddCommand(appsetidAppSetIdManagerCmd)
@@ -158,6 +194,8 @@ func init() {
 	appsetidAppSetIdCmd.AddCommand(appsetidAppSetIdGetScopeCmd)
 	appsetidAppSetIdHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appsetidAppSetIdCmd.AddCommand(appsetidAppSetIdHashCodeCmd)
+	appsetidAppSetIdToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appsetidAppSetIdCmd.AddCommand(appsetidAppSetIdToStringCmd)
 	appsetidCmd.AddCommand(appsetidAppSetIdCmd)
 	rootCmd.AddCommand(appsetidCmd)
 }

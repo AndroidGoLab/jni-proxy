@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appsearch"
@@ -16,6 +15,26 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// AppSearchManagerServer implements pb.AppSearchManagerServiceServer.
+type AppSearchManagerServer struct {
+	pb.UnimplementedAppSearchManagerServiceServer
+	Ctx *app.Context
+}
+
+func (s *AppSearchManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewAppSearchManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // CommitBlobResponseServer implements pb.CommitBlobResponseServiceServer.
 type CommitBlobResponseServer struct {
@@ -66,6 +85,20 @@ func (s *CommitBlobResponseServer) WriteToParcel(ctx context.Context, req *pb.Wr
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *CommitBlobResponseServer) ToString(ctx context.Context, req *pb.CommitBlobResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CommitBlobResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RemoveBlobResponseServer implements pb.RemoveBlobResponseServiceServer.
 type RemoveBlobResponseServer struct {
 	pb.UnimplementedRemoveBlobResponseServiceServer
@@ -113,6 +146,20 @@ func (s *RemoveBlobResponseServer) WriteToParcel(ctx context.Context, req *pb.Wr
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *RemoveBlobResponseServer) ToString(ctx context.Context, req *pb.RemoveBlobResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoveBlobResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PackageIdentifierServer implements pb.PackageIdentifierServiceServer.
@@ -200,6 +247,20 @@ func (s *PackageIdentifierServer) HashCode(ctx context.Context, req *pb.PackageI
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *PackageIdentifierServer) ToString(ctx context.Context, req *pb.PackageIdentifierToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PackageIdentifier{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // EmbeddingVectorServer implements pb.EmbeddingVectorServiceServer.
@@ -316,6 +377,20 @@ func (s *EmbeddingVectorServer) WriteToParcel(ctx context.Context, req *pb.Write
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *EmbeddingVectorServer) ToString(ctx context.Context, req *pb.EmbeddingVectorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EmbeddingVector{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // OpenBlobForWriteResponseServer implements pb.OpenBlobForWriteResponseServiceServer.
 type OpenBlobForWriteResponseServer struct {
 	pb.UnimplementedOpenBlobForWriteResponseServiceServer
@@ -378,6 +453,20 @@ func (s *OpenBlobForWriteResponseServer) WriteToParcel(ctx context.Context, req 
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *OpenBlobForWriteResponseServer) ToString(ctx context.Context, req *pb.OpenBlobForWriteResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OpenBlobForWriteResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // OpenBlobForReadResponseServer implements pb.OpenBlobForReadResponseServiceServer.
 type OpenBlobForReadResponseServer struct {
 	pb.UnimplementedOpenBlobForReadResponseServiceServer
@@ -438,6 +527,20 @@ func (s *OpenBlobForReadResponseServer) WriteToParcel(ctx context.Context, req *
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *OpenBlobForReadResponseServer) ToString(ctx context.Context, req *pb.OpenBlobForReadResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OpenBlobForReadResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PropertyPathServer implements pb.PropertyPathServiceServer.

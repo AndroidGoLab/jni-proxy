@@ -44,6 +44,15 @@ func (c *WebStorageClient) SetQuotaForOrigin(ctx context.Context, arg0 string, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebStorageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *WebStorageClient) GetInstance(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{})
@@ -92,6 +101,15 @@ func (c *WebStorageOriginClient) GetUsage(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebStorageOriginClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebStorageQuotaUpdaterClient wraps the gRPC WebStorageQuotaUpdaterService client.
 type WebStorageQuotaUpdaterClient struct {
 	svc pb.WebStorageQuotaUpdaterServiceClient
@@ -110,6 +128,15 @@ func (c *WebStorageQuotaUpdaterClient) UpdateQuota(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WebStorageQuotaUpdaterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SslErrorHandlerClient wraps the gRPC SslErrorHandlerService client.
@@ -134,6 +161,15 @@ func (c *SslErrorHandlerClient) Cancel(ctx context.Context) error {
 func (c *SslErrorHandlerClient) Proceed(ctx context.Context) error {
 	_, err := c.svc.Proceed(ctx, &pb.ProceedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SslErrorHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // HttpAuthHandlerClient wraps the gRPC HttpAuthHandlerService client.
@@ -168,6 +204,15 @@ func (c *HttpAuthHandlerClient) UseHttpAuthUsernamePassword(ctx context.Context)
 	resp, err := c.svc.UseHttpAuthUsernamePassword(ctx, &pb.UseHttpAuthUsernamePasswordRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HttpAuthHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -998,6 +1043,15 @@ func (c *WebSettingsClient) SupportZoom(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultUserAgent calls the GetDefaultUserAgent RPC.
 func (c *WebSettingsClient) GetDefaultUserAgent(ctx context.Context, arg0 int64) (string, error) {
 	resp, err := c.svc.GetDefaultUserAgent(ctx, &pb.GetDefaultUserAgentRequest{
@@ -1019,6 +1073,15 @@ func NewWebSettingsLayoutAlgorithmClient(cc grpc.ClientConnInterface) *WebSettin
 	return &WebSettingsLayoutAlgorithmClient{
 		svc: pb.NewWebSettingsLayoutAlgorithmServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WebSettingsLayoutAlgorithmClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1053,6 +1116,15 @@ func NewWebSettingsPluginStateClient(cc grpc.ClientConnInterface) *WebSettingsPl
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *WebSettingsPluginStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *WebSettingsPluginStateClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1083,6 +1155,15 @@ func NewWebSettingsRenderPriorityClient(cc grpc.ClientConnInterface) *WebSetting
 	return &WebSettingsRenderPriorityClient{
 		svc: pb.NewWebSettingsRenderPriorityServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WebSettingsRenderPriorityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1117,6 +1198,15 @@ func NewWebSettingsTextSizeClient(cc grpc.ClientConnInterface) *WebSettingsTextS
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *WebSettingsTextSizeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *WebSettingsTextSizeClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1147,6 +1237,15 @@ func NewWebSettingsZoomDensityClient(cc grpc.ClientConnInterface) *WebSettingsZo
 	return &WebSettingsZoomDensityClient{
 		svc: pb.NewWebSettingsZoomDensityServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WebSettingsZoomDensityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -2496,6 +2595,17 @@ func (c *WebViewClient) ZoomOut(ctx context.Context, handle int64) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebViewToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ClearClientCertPreferences calls the ClearClientCertPreferences RPC.
 func (c *WebViewClient) ClearClientCertPreferences(ctx context.Context, handle int64, arg0 int64) error {
 	_, err := c.svc.ClearClientCertPreferences(ctx, &pb.ClearClientCertPreferencesRequest{
@@ -2606,6 +2716,15 @@ func (c *WebViewFindListenerClient) OnFindResultReceived(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewFindListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebViewHitTestResultClient wraps the gRPC WebViewHitTestResultService client.
 type WebViewHitTestResultClient struct {
 	svc pb.WebViewHitTestResultServiceClient
@@ -2636,6 +2755,15 @@ func (c *WebViewHitTestResultClient) GetType(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewHitTestResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebViewPictureListenerClient wraps the gRPC WebViewPictureListenerService client.
 type WebViewPictureListenerClient struct {
 	svc pb.WebViewPictureListenerServiceClient
@@ -2657,6 +2785,15 @@ func (c *WebViewPictureListenerClient) OnNewPicture(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewPictureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebViewVisualStateCallbackClient wraps the gRPC WebViewVisualStateCallbackService client.
 type WebViewVisualStateCallbackClient struct {
 	svc pb.WebViewVisualStateCallbackServiceClient
@@ -2675,6 +2812,36 @@ func (c *WebViewVisualStateCallbackClient) OnComplete(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WebViewVisualStateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WebViewWebViewTransportClient wraps the gRPC WebViewWebViewTransportService client.
+type WebViewWebViewTransportClient struct {
+	svc pb.WebViewWebViewTransportServiceClient
+}
+
+// NewWebViewWebViewTransportClient creates a new WebViewWebViewTransport client.
+func NewWebViewWebViewTransportClient(cc grpc.ClientConnInterface) *WebViewWebViewTransportClient {
+	return &WebViewWebViewTransportClient{
+		svc: pb.NewWebViewWebViewTransportServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WebViewWebViewTransportClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceWorkerControllerClient wraps the gRPC ServiceWorkerControllerService client.
@@ -2704,6 +2871,15 @@ func (c *ServiceWorkerControllerClient) SetServiceWorkerClient(ctx context.Conte
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceWorkerControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetInstance calls the GetInstance RPC.
@@ -2968,6 +3144,17 @@ func (c *WebViewClientClient) ShouldOverrideUrlLoading2_1(ctx context.Context, h
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewClientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebViewClientToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CookieSyncManagerClient wraps the gRPC CookieSyncManagerService client.
 type CookieSyncManagerClient struct {
 	svc pb.CookieSyncManagerServiceClient
@@ -3008,6 +3195,15 @@ func (c *CookieSyncManagerClient) StopSync(ctx context.Context) error {
 func (c *CookieSyncManagerClient) Sync(ctx context.Context) error {
 	_, err := c.svc.Sync(ctx, &pb.SyncRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CookieSyncManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateInstance calls the CreateInstance RPC.
@@ -3064,6 +3260,15 @@ func (c *GeolocationPermissionsClient) ClearAll(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GeolocationPermissionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *GeolocationPermissionsClient) GetInstance(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{})
@@ -3095,6 +3300,15 @@ func (c *GeolocationPermissionsCallbackClient) Invoke(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GeolocationPermissionsCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebViewRenderProcessClientClient wraps the gRPC WebViewRenderProcessClientService client.
 type WebViewRenderProcessClientClient struct {
 	svc pb.WebViewRenderProcessClientServiceClient
@@ -3123,6 +3337,15 @@ func (c *WebViewRenderProcessClientClient) OnRenderProcessUnresponsive(ctx conte
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WebViewRenderProcessClientClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CookieManagerClient wraps the gRPC CookieManagerService client.
@@ -3227,6 +3450,15 @@ func (c *CookieManagerClient) SetCookie(ctx context.Context, arg0 string, arg1 s
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CookieManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AllowFileSchemeCookies calls the AllowFileSchemeCookies RPC.
 func (c *CookieManagerClient) AllowFileSchemeCookies(ctx context.Context) (bool, error) {
 	resp, err := c.svc.AllowFileSchemeCookies(ctx, &pb.AllowFileSchemeCookiesRequest{})
@@ -3263,6 +3495,17 @@ func NewURLUtilClient(cc grpc.ClientConnInterface) *URLUtilClient {
 	return &URLUtilClient{
 		svc: pb.NewURLUtilServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *URLUtilClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.URLUtilToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ComposeSearchUrl calls the ComposeSearchUrl RPC.
@@ -3530,6 +3773,15 @@ func (c *ClientCertRequestClient) Proceed(ctx context.Context, arg0 int64, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ClientCertRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TracingConfigClient wraps the gRPC TracingConfigService client.
 type TracingConfigClient struct {
 	svc pb.TracingConfigServiceClient
@@ -3565,6 +3817,15 @@ func (c *TracingConfigClient) GetTracingMode(ctx context.Context) (int32, error)
 	resp, err := c.svc.GetTracingMode(ctx, &pb.GetTracingModeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TracingConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3619,6 +3880,15 @@ func (c *TracingConfigBuilderClient) SetTracingMode(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TracingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3905,6 +4175,17 @@ func (c *WebChromeClientClient) OnShowCustomView3_1(ctx context.Context, handle 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebChromeClientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebChromeClientToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebChromeClientCustomViewCallbackClient wraps the gRPC WebChromeClientCustomViewCallbackService client.
 type WebChromeClientCustomViewCallbackClient struct {
 	svc pb.WebChromeClientCustomViewCallbackServiceClient
@@ -3921,6 +4202,15 @@ func NewWebChromeClientCustomViewCallbackClient(cc grpc.ClientConnInterface) *We
 func (c *WebChromeClientCustomViewCallbackClient) OnCustomViewHidden(ctx context.Context) error {
 	_, err := c.svc.OnCustomViewHidden(ctx, &pb.OnCustomViewHiddenRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WebChromeClientCustomViewCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WebChromeClientFileChooserParamsClient wraps the gRPC WebChromeClientFileChooserParamsService client.
@@ -3985,6 +4275,15 @@ func (c *WebChromeClientFileChooserParamsClient) IsCaptureEnabled(ctx context.Co
 	resp, err := c.svc.IsCaptureEnabled(ctx, &pb.IsCaptureEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebChromeClientFileChooserParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4081,6 +4380,15 @@ func (c *ServiceWorkerWebSettingsClient) SetCacheMode(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ServiceWorkerWebSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RenderProcessGoneDetailClient wraps the gRPC RenderProcessGoneDetailService client.
 type RenderProcessGoneDetailClient struct {
 	svc pb.RenderProcessGoneDetailServiceClient
@@ -4107,6 +4415,15 @@ func (c *RenderProcessGoneDetailClient) RendererPriorityAtExit(ctx context.Conte
 	resp, err := c.svc.RendererPriorityAtExit(ctx, &pb.RendererPriorityAtExitRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RenderProcessGoneDetailClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4159,6 +4476,17 @@ func (c *DateSorterClient) GetLabel(ctx context.Context, handle int64, arg0 int3
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DateSorterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DateSorterToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PluginStubClient wraps the gRPC PluginStubService client.
 type PluginStubClient struct {
 	svc pb.PluginStubServiceClient
@@ -4195,6 +4523,36 @@ func (c *PluginStubClient) GetFullScreenView(ctx context.Context, arg0 int32, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PluginStubClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ValueCallbackClient wraps the gRPC ValueCallbackService client.
+type ValueCallbackClient struct {
+	svc pb.ValueCallbackServiceClient
+}
+
+// NewValueCallbackClient creates a new ValueCallback client.
+func NewValueCallbackClient(cc grpc.ClientConnInterface) *ValueCallbackClient {
+	return &ValueCallbackClient{
+		svc: pb.NewValueCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ValueCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebViewRenderProcessClient wraps the gRPC WebViewRenderProcessService client.
 type WebViewRenderProcessClient struct {
 	svc pb.WebViewRenderProcessServiceClient
@@ -4212,6 +4570,15 @@ func (c *WebViewRenderProcessClient) Terminate(ctx context.Context) (bool, error
 	resp, err := c.svc.Terminate(ctx, &pb.TerminateRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebViewRenderProcessClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4320,6 +4687,17 @@ func (c *WebResourceResponseClient) SetStatusCodeAndReasonPhrase(ctx context.Con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebResourceResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebResourceResponseToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConsoleMessageClient wraps the gRPC ConsoleMessageService client.
 type ConsoleMessageClient struct {
 	svc pb.ConsoleMessageServiceClient
@@ -4376,6 +4754,17 @@ func (c *ConsoleMessageClient) SourceId(ctx context.Context, handle int64) (stri
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ConsoleMessageClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConsoleMessageToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConsoleMessageMessageLevelClient wraps the gRPC ConsoleMessageMessageLevelService client.
 type ConsoleMessageMessageLevelClient struct {
 	svc pb.ConsoleMessageMessageLevelServiceClient
@@ -4386,6 +4775,15 @@ func NewConsoleMessageMessageLevelClient(cc grpc.ClientConnInterface) *ConsoleMe
 	return &ConsoleMessageMessageLevelClient{
 		svc: pb.NewConsoleMessageMessageLevelServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ConsoleMessageMessageLevelClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -4428,6 +4826,15 @@ func (c *JsPromptResultClient) Confirm(ctx context.Context, arg0 string) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *JsPromptResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JsResultClient wraps the gRPC JsResultService client.
 type JsResultClient struct {
 	svc pb.JsResultServiceClient
@@ -4450,6 +4857,15 @@ func (c *JsResultClient) Cancel(ctx context.Context) error {
 func (c *JsResultClient) Confirm(ctx context.Context) error {
 	_, err := c.svc.Confirm(ctx, &pb.JsResultConfirmRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *JsResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WebMessagePortClient wraps the gRPC WebMessagePortService client.
@@ -4486,6 +4902,15 @@ func (c *WebMessagePortClient) SetWebMessageCallback(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebMessagePortClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebMessagePortWebMessageCallbackClient wraps the gRPC WebMessagePortWebMessageCallbackService client.
 type WebMessagePortWebMessageCallbackClient struct {
 	svc pb.WebMessagePortWebMessageCallbackServiceClient
@@ -4505,6 +4930,15 @@ func (c *WebMessagePortWebMessageCallbackClient) OnMessage(ctx context.Context, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WebMessagePortWebMessageCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MimeTypeMapClient wraps the gRPC MimeTypeMapService client.
@@ -4563,6 +4997,15 @@ func (c *MimeTypeMapClient) HasMimeType(ctx context.Context, arg0 string) (bool,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MimeTypeMapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetFileExtensionFromUrl calls the GetFileExtensionFromUrl RPC.
 func (c *MimeTypeMapClient) GetFileExtensionFromUrl(ctx context.Context, arg0 string) (string, error) {
 	resp, err := c.svc.GetFileExtensionFromUrl(ctx, &pb.GetFileExtensionFromUrlRequest{
@@ -4613,6 +5056,15 @@ func (c *WebResourceErrorClient) GetErrorCode(ctx context.Context) (int32, error
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebResourceErrorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SafeBrowsingResponseClient wraps the gRPC SafeBrowsingResponseService client.
 type SafeBrowsingResponseClient struct {
 	svc pb.SafeBrowsingResponseServiceClient
@@ -4647,6 +5099,15 @@ func (c *SafeBrowsingResponseClient) ShowInterstitial(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SafeBrowsingResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WebHistoryItemClient wraps the gRPC WebHistoryItemService client.
@@ -4697,6 +5158,15 @@ func (c *WebHistoryItemClient) GetUrl(ctx context.Context) (string, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebHistoryItemClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebMessageClient wraps the gRPC WebMessageService client.
 type WebMessageClient struct {
 	svc pb.WebMessageServiceClient
@@ -4727,6 +5197,17 @@ func (c *WebMessageClient) GetPorts(ctx context.Context, handle int64) (int64, e
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebMessageClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebMessageToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4800,6 +5281,17 @@ func (c *WebViewFragmentClient) OnResume(ctx context.Context, handle int64) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewFragmentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WebViewFragmentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PermissionRequestClient wraps the gRPC PermissionRequestService client.
 type PermissionRequestClient struct {
 	svc pb.PermissionRequestServiceClient
@@ -4842,6 +5334,15 @@ func (c *PermissionRequestClient) Grant(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PermissionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WebIconDatabaseClient wraps the gRPC WebIconDatabaseService client.
@@ -4901,6 +5402,15 @@ func (c *WebIconDatabaseClient) RetainIconForPageUrl(ctx context.Context, arg0 s
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebIconDatabaseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *WebIconDatabaseClient) GetInstance(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{})
@@ -4931,6 +5441,15 @@ func (c *WebIconDatabaseIconListenerClient) OnReceivedIcon(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebIconDatabaseIconListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DownloadListenerClient wraps the gRPC DownloadListenerService client.
 type DownloadListenerClient struct {
 	svc pb.DownloadListenerServiceClient
@@ -4953,6 +5472,36 @@ func (c *DownloadListenerClient) OnDownloadStart(ctx context.Context, arg0 strin
 		Arg4: arg4,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DownloadListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// JavascriptInterfaceClient wraps the gRPC JavascriptInterfaceService client.
+type JavascriptInterfaceClient struct {
+	svc pb.JavascriptInterfaceServiceClient
+}
+
+// NewJavascriptInterfaceClient creates a new JavascriptInterface client.
+func NewJavascriptInterfaceClient(cc grpc.ClientConnInterface) *JavascriptInterfaceClient {
+	return &JavascriptInterfaceClient{
+		svc: pb.NewJavascriptInterfaceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *JavascriptInterfaceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WebBackForwardListClient wraps the gRPC WebBackForwardListService client.
@@ -5001,6 +5550,15 @@ func (c *WebBackForwardListClient) GetSize(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetSize(ctx, &pb.GetSizeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebBackForwardListClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5062,6 +5620,15 @@ func (c *WebResourceRequestClient) IsRedirect(ctx context.Context) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebResourceRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ServiceWorkerClientClient wraps the gRPC ServiceWorkerClientService client.
 type ServiceWorkerClientClient struct {
 	svc pb.ServiceWorkerClientServiceClient
@@ -5082,6 +5649,17 @@ func (c *ServiceWorkerClientClient) ShouldInterceptRequest(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceWorkerClientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ServiceWorkerClientToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5166,6 +5744,15 @@ func (c *WebViewDatabaseClient) SetHttpAuthUsernamePassword(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebViewDatabaseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *WebViewDatabaseClient) GetInstance(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.WebViewDatabaseGetInstanceRequest{
@@ -5214,6 +5801,15 @@ func (c *TracingControllerClient) Stop(ctx context.Context, arg0 int64, arg1 int
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TracingControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

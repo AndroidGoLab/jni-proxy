@@ -13,14 +13,23 @@ message ValueResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message SuppressLintValueResponse {
   int64 result = 1;
 }
 
 service TargetApiService {
   rpc Value (ValueRequest) returns (ValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SuppressLintService {
   rpc Value (ValueRequest) returns (SuppressLintValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

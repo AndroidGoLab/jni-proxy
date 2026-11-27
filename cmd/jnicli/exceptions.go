@@ -12,6 +12,49 @@ var exceptionsCmd = &cobra.Command{
 	Short: "exceptions service operations",
 }
 
+var exceptionsAdServicesExceptionCmd = &cobra.Command{
+	Use:   "ad-services-exception",
+	Short: "AdServicesExceptionService operations",
+}
+
+var exceptionsAdServicesExceptionNewAdServicesExceptionCmd = &cobra.Command{
+	Use:   "new-ad-services-exception",
+	Short: "NewAdServicesException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdServicesExceptionServiceClient(grpcConn)
+		req := &pb.NewAdServicesExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewAdServicesException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsAdServicesExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdServicesExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var exceptionsAppSearchExceptionCmd = &cobra.Command{
 	Use:   "app-search-exception",
 	Short: "AppSearchExceptionService operations",
@@ -55,6 +98,25 @@ var exceptionsAppSearchExceptionGetResultCodeCmd = &cobra.Command{
 	},
 }
 
+var exceptionsAppSearchExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppSearchExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var exceptionsIkeProtocolExceptionCmd = &cobra.Command{
 	Use:   "ike-protocol-exception",
 	Short: "IkeProtocolExceptionService operations",
@@ -69,6 +131,22 @@ var exceptionsIkeProtocolExceptionGetErrorTypeCmd = &cobra.Command{
 		client := pb.NewIkeProtocolExceptionServiceClient(grpcConn)
 		req := &pb.GetErrorTypeRequest{}
 		resp, err := client.GetErrorType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeProtocolExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeProtocolExceptionServiceClient(grpcConn)
+		req := &pb.IkeProtocolExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -141,6 +219,25 @@ var exceptionsInvalidSelectorsExceptionGetIpSecSpiCmd = &cobra.Command{
 	},
 }
 
+var exceptionsInvalidSelectorsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidSelectorsExceptionServiceClient(grpcConn)
+		req := &pb.InvalidSelectorsExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var exceptionsInvalidKeExceptionCmd = &cobra.Command{
 	Use:   "invalid-ke-exception",
 	Short: "InvalidKeExceptionService operations",
@@ -177,6 +274,25 @@ var exceptionsInvalidKeExceptionGetDhGroupCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetDhGroup(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsInvalidKeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidKeExceptionServiceClient(grpcConn)
+		req := &pb.InvalidKeExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -227,6 +343,46 @@ var exceptionsIkeNetworkLostExceptionGetNetworkCmd = &cobra.Command{
 	},
 }
 
+var exceptionsIkeNetworkLostExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeNetworkLostExceptionServiceClient(grpcConn)
+		req := &pb.IkeNetworkLostExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeExceptionCmd = &cobra.Command{
+	Use:   "ike-exception",
+	Short: "IkeExceptionService operations",
+}
+
+var exceptionsIkeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeExceptionServiceClient(grpcConn)
+		req := &pb.IkeProtocolExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var exceptionsInvalidMajorVersionExceptionCmd = &cobra.Command{
 	Use:   "invalid-major-version-exception",
 	Short: "InvalidMajorVersionExceptionService operations",
@@ -263,6 +419,71 @@ var exceptionsInvalidMajorVersionExceptionGetMajorVersionCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetMajorVersion(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsInvalidMajorVersionExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInvalidMajorVersionExceptionServiceClient(grpcConn)
+		req := &pb.InvalidMajorVersionExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeInternalExceptionCmd = &cobra.Command{
+	Use:   "ike-internal-exception",
+	Short: "IkeInternalExceptionService operations",
+}
+
+var exceptionsIkeInternalExceptionNewIkeInternalExceptionCmd = &cobra.Command{
+	Use:   "new-ike-internal-exception",
+	Short: "NewIkeInternalException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeInternalExceptionServiceClient(grpcConn)
+		req := &pb.NewIkeInternalExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewIkeInternalException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeInternalExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeInternalExceptionServiceClient(grpcConn)
+		req := &pb.IkeInternalExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -332,13 +553,104 @@ var exceptionsIkeIOExceptionGetCause0_1Cmd = &cobra.Command{
 	},
 }
 
+var exceptionsIkeIOExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeIOExceptionServiceClient(grpcConn)
+		req := &pb.IkeIOExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeNonProtocolExceptionCmd = &cobra.Command{
+	Use:   "ike-non-protocol-exception",
+	Short: "IkeNonProtocolExceptionService operations",
+}
+
+var exceptionsIkeNonProtocolExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeNonProtocolExceptionServiceClient(grpcConn)
+		req := &pb.IkeProtocolExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeTimeoutExceptionCmd = &cobra.Command{
+	Use:   "ike-timeout-exception",
+	Short: "IkeTimeoutExceptionService operations",
+}
+
+var exceptionsIkeTimeoutExceptionNewIkeTimeoutExceptionCmd = &cobra.Command{
+	Use:   "new-ike-timeout-exception",
+	Short: "NewIkeTimeoutException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeTimeoutExceptionServiceClient(grpcConn)
+		req := &pb.NewIkeTimeoutExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewIkeTimeoutException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var exceptionsIkeTimeoutExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkeTimeoutExceptionServiceClient(grpcConn)
+		req := &pb.IkeTimeoutExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	exceptionsAdServicesExceptionNewAdServicesExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	exceptionsAdServicesExceptionCmd.AddCommand(exceptionsAdServicesExceptionNewAdServicesExceptionCmd)
+	exceptionsAdServicesExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsAdServicesExceptionCmd.AddCommand(exceptionsAdServicesExceptionToStringCmd)
+	exceptionsCmd.AddCommand(exceptionsAdServicesExceptionCmd)
 	exceptionsAppSearchExceptionNewAppSearchExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	exceptionsAppSearchExceptionCmd.AddCommand(exceptionsAppSearchExceptionNewAppSearchExceptionCmd)
 	exceptionsAppSearchExceptionGetResultCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsAppSearchExceptionCmd.AddCommand(exceptionsAppSearchExceptionGetResultCodeCmd)
+	exceptionsAppSearchExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsAppSearchExceptionCmd.AddCommand(exceptionsAppSearchExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsAppSearchExceptionCmd)
 	exceptionsIkeProtocolExceptionCmd.AddCommand(exceptionsIkeProtocolExceptionGetErrorTypeCmd)
+	exceptionsIkeProtocolExceptionCmd.AddCommand(exceptionsIkeProtocolExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsIkeProtocolExceptionCmd)
 	exceptionsInvalidSelectorsExceptionNewInvalidSelectorsExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	exceptionsInvalidSelectorsExceptionNewInvalidSelectorsExceptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -347,28 +659,53 @@ func init() {
 	exceptionsInvalidSelectorsExceptionCmd.AddCommand(exceptionsInvalidSelectorsExceptionGetIpSecPacketInfoCmd)
 	exceptionsInvalidSelectorsExceptionGetIpSecSpiCmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsInvalidSelectorsExceptionCmd.AddCommand(exceptionsInvalidSelectorsExceptionGetIpSecSpiCmd)
+	exceptionsInvalidSelectorsExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsInvalidSelectorsExceptionCmd.AddCommand(exceptionsInvalidSelectorsExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsInvalidSelectorsExceptionCmd)
 	exceptionsInvalidKeExceptionNewInvalidKeExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	exceptionsInvalidKeExceptionCmd.AddCommand(exceptionsInvalidKeExceptionNewInvalidKeExceptionCmd)
 	exceptionsInvalidKeExceptionGetDhGroupCmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsInvalidKeExceptionCmd.AddCommand(exceptionsInvalidKeExceptionGetDhGroupCmd)
+	exceptionsInvalidKeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsInvalidKeExceptionCmd.AddCommand(exceptionsInvalidKeExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsInvalidKeExceptionCmd)
 	exceptionsIkeNetworkLostExceptionNewIkeNetworkLostExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	exceptionsIkeNetworkLostExceptionCmd.AddCommand(exceptionsIkeNetworkLostExceptionNewIkeNetworkLostExceptionCmd)
 	exceptionsIkeNetworkLostExceptionGetNetworkCmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsIkeNetworkLostExceptionCmd.AddCommand(exceptionsIkeNetworkLostExceptionGetNetworkCmd)
+	exceptionsIkeNetworkLostExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsIkeNetworkLostExceptionCmd.AddCommand(exceptionsIkeNetworkLostExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsIkeNetworkLostExceptionCmd)
+	exceptionsIkeExceptionCmd.AddCommand(exceptionsIkeExceptionToStringCmd)
+	exceptionsCmd.AddCommand(exceptionsIkeExceptionCmd)
 	exceptionsInvalidMajorVersionExceptionNewInvalidMajorVersionExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	exceptionsInvalidMajorVersionExceptionCmd.AddCommand(exceptionsInvalidMajorVersionExceptionNewInvalidMajorVersionExceptionCmd)
 	exceptionsInvalidMajorVersionExceptionGetMajorVersionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsInvalidMajorVersionExceptionCmd.AddCommand(exceptionsInvalidMajorVersionExceptionGetMajorVersionCmd)
+	exceptionsInvalidMajorVersionExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsInvalidMajorVersionExceptionCmd.AddCommand(exceptionsInvalidMajorVersionExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsInvalidMajorVersionExceptionCmd)
+	exceptionsIkeInternalExceptionNewIkeInternalExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	exceptionsIkeInternalExceptionNewIkeInternalExceptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	exceptionsIkeInternalExceptionCmd.AddCommand(exceptionsIkeInternalExceptionNewIkeInternalExceptionCmd)
+	exceptionsIkeInternalExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsIkeInternalExceptionCmd.AddCommand(exceptionsIkeInternalExceptionToStringCmd)
+	exceptionsCmd.AddCommand(exceptionsIkeInternalExceptionCmd)
 	exceptionsIkeIOExceptionNewIkeIOExceptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	exceptionsIkeIOExceptionCmd.AddCommand(exceptionsIkeIOExceptionNewIkeIOExceptionCmd)
 	exceptionsIkeIOExceptionGetCause0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsIkeIOExceptionCmd.AddCommand(exceptionsIkeIOExceptionGetCause0Cmd)
 	exceptionsIkeIOExceptionGetCause0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	exceptionsIkeIOExceptionCmd.AddCommand(exceptionsIkeIOExceptionGetCause0_1Cmd)
+	exceptionsIkeIOExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsIkeIOExceptionCmd.AddCommand(exceptionsIkeIOExceptionToStringCmd)
 	exceptionsCmd.AddCommand(exceptionsIkeIOExceptionCmd)
+	exceptionsIkeNonProtocolExceptionCmd.AddCommand(exceptionsIkeNonProtocolExceptionToStringCmd)
+	exceptionsCmd.AddCommand(exceptionsIkeNonProtocolExceptionCmd)
+	exceptionsIkeTimeoutExceptionNewIkeTimeoutExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	exceptionsIkeTimeoutExceptionCmd.AddCommand(exceptionsIkeTimeoutExceptionNewIkeTimeoutExceptionCmd)
+	exceptionsIkeTimeoutExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	exceptionsIkeTimeoutExceptionCmd.AddCommand(exceptionsIkeTimeoutExceptionToStringCmd)
+	exceptionsCmd.AddCommand(exceptionsIkeTimeoutExceptionCmd)
 	rootCmd.AddCommand(exceptionsCmd)
 }

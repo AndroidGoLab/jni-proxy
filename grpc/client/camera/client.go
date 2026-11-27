@@ -156,6 +156,15 @@ func (c *ManagerClient) UnregisterTorchCallback(ctx context.Context, arg0 int64)
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAvailabilityCallbackClient wraps the gRPC ManagerAvailabilityCallbackService client.
 type ManagerAvailabilityCallbackClient struct {
 	svc pb.ManagerAvailabilityCallbackServiceClient
@@ -208,6 +217,15 @@ func (c *ManagerAvailabilityCallbackClient) OnPhysicalCameraUnavailable(ctx cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAvailabilityCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerTorchCallbackClient wraps the gRPC ManagerTorchCallbackService client.
 type ManagerTorchCallbackClient struct {
 	svc pb.ManagerTorchCallbackServiceClient
@@ -244,4 +262,13 @@ func (c *ManagerTorchCallbackClient) OnTorchStrengthLevelChanged(ctx context.Con
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerTorchCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

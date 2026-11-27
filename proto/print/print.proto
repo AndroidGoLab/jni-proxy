@@ -39,6 +39,13 @@ message OnWriteRequest {
 message OnWriteResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnLayoutCancelledRequest {
 }
 
@@ -130,12 +137,8 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
+message PageRangeToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -162,9 +165,6 @@ message GetLocalIdResponse {
 }
 
 message ErIdHashCodeRequest {
-}
-
-message ErIdToStringRequest {
 }
 
 message ErIdWriteToParcelRequest {
@@ -325,9 +325,6 @@ message GetPageCountResponse {
 message DocumentInfoHashCodeRequest {
 }
 
-message DocumentInfoToStringRequest {
-}
-
 message DocumentInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -406,9 +403,6 @@ message GetResolutionsResponse {
 }
 
 message ErCapabilitiesInfoHashCodeRequest {
-}
-
-message ErCapabilitiesInfoToStringRequest {
 }
 
 message ErCapabilitiesInfoWriteToParcelRequest {
@@ -498,9 +492,6 @@ message GetResolutionResponse {
 message AttributesHashCodeRequest {
 }
 
-message AttributesToStringRequest {
-}
-
 message AttributesWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -573,9 +564,6 @@ message GetTopMilsResponse {
 message AttributesMarginsHashCodeRequest {
 }
 
-message AttributesMarginsToStringRequest {
-}
-
 message AsLandscapeRequest {
 }
 
@@ -630,9 +618,6 @@ message IsPortraitResponse {
   bool result = 1;
 }
 
-message AttributesMediaSizeToStringRequest {
-}
-
 message AttributesResolutionEqualsRequest {
   int64 arg0 = 1;
 }
@@ -659,9 +644,6 @@ message GetVerticalDpiResponse {
 }
 
 message AttributesResolutionHashCodeRequest {
-}
-
-message AttributesResolutionToStringRequest {
 }
 
 message JobInfoDescribeContentsRequest {
@@ -734,9 +716,6 @@ message HasAdvancedOptionRequest {
 
 message HasAdvancedOptionResponse {
   bool result = 1;
-}
-
-message JobInfoToStringRequest {
 }
 
 message JobInfoWriteToParcelRequest {
@@ -812,9 +791,6 @@ message GetStatusResponse {
 message ErInfoHashCodeRequest {
 }
 
-message ErInfoToStringRequest {
-}
-
 message ErInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -881,18 +857,21 @@ service DocumentAdapterService {
   rpc OnLayout (OnLayoutRequest) returns (OnLayoutResponse);
   rpc OnStart (OnStartRequest) returns (OnStartResponse);
   rpc OnWrite (OnWriteRequest) returns (OnWriteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentAdapterLayoutResultCallbackService {
   rpc OnLayoutCancelled (OnLayoutCancelledRequest) returns (OnLayoutCancelledResponse);
   rpc OnLayoutFailed (OnLayoutFailedRequest) returns (OnLayoutFailedResponse);
   rpc OnLayoutFinished (OnLayoutFinishedRequest) returns (OnLayoutFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentAdapterWriteResultCallbackService {
   rpc OnWriteCancelled (OnWriteCancelledRequest) returns (OnWriteCancelledResponse);
   rpc OnWriteFailed (OnWriteFailedRequest) returns (OnWriteFailedResponse);
   rpc OnWriteFinished (OnWriteFinishedRequest) returns (OnWriteFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PageRangeService {
@@ -902,7 +881,7 @@ service PageRangeService {
   rpc GetEnd (GetEndRequest) returns (GetEndResponse);
   rpc GetStart (GetStartRequest) returns (GetStartResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (PageRangeToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -911,7 +890,7 @@ service ErIdService {
   rpc Equals (ErIdEqualsRequest) returns (EqualsResponse);
   rpc GetLocalId (GetLocalIdRequest) returns (GetLocalIdResponse);
   rpc HashCode (ErIdHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ErIdToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ErIdWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -919,6 +898,7 @@ service ManagerService {
   rpc GetPrintJobs (GetPrintJobsRequest) returns (GetPrintJobsResponse);
   rpc IsPrintServiceEnabled (IsPrintServiceEnabledRequest) returns (IsPrintServiceEnabledResponse);
   rpc Print (PrintRequest) returns (PrintResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JobIdService {
@@ -926,6 +906,7 @@ service JobIdService {
   rpc Equals (JobIdEqualsRequest) returns (EqualsResponse);
   rpc HashCode (JobIdHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (JobIdWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JobService {
@@ -941,6 +922,7 @@ service JobService {
   rpc IsQueued (IsQueuedRequest) returns (IsQueuedResponse);
   rpc IsStarted (IsStartedRequest) returns (IsStartedResponse);
   rpc Restart (RestartRequest) returns (RestartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DocumentInfoService {
@@ -951,7 +933,7 @@ service DocumentInfoService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetPageCount (GetPageCountRequest) returns (GetPageCountResponse);
   rpc HashCode (DocumentInfoHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (DocumentInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (DocumentInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -959,6 +941,7 @@ service DocumentInfoBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetContentType (SetContentTypeRequest) returns (SetContentTypeResponse);
   rpc SetPageCount (SetPageCountRequest) returns (SetPageCountResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ErCapabilitiesInfoService {
@@ -971,7 +954,7 @@ service ErCapabilitiesInfoService {
   rpc GetMinMargins (GetMinMarginsRequest) returns (GetMinMarginsResponse);
   rpc GetResolutions (GetResolutionsRequest) returns (GetResolutionsResponse);
   rpc HashCode (ErCapabilitiesInfoHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ErCapabilitiesInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ErCapabilitiesInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -982,6 +965,7 @@ service ErCapabilitiesInfoBuilderService {
   rpc SetColorModes (SetColorModesRequest) returns (SetColorModesResponse);
   rpc SetDuplexModes (SetDuplexModesRequest) returns (SetDuplexModesResponse);
   rpc SetMinMargins (SetMinMarginsRequest) returns (SetMinMarginsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttributesService {
@@ -993,7 +977,7 @@ service AttributesService {
   rpc GetMinMargins (GetMinMarginsRequest) returns (GetMinMarginsResponse);
   rpc GetResolution (GetResolutionRequest) returns (GetResolutionResponse);
   rpc HashCode (AttributesHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (AttributesToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (AttributesWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1004,6 +988,7 @@ service AttributesBuilderService {
   rpc SetMediaSize (SetMediaSizeRequest) returns (SetMediaSizeResponse);
   rpc SetMinMargins (SetMinMarginsRequest) returns (SetMinMarginsResponse);
   rpc SetResolution (SetResolutionRequest) returns (SetResolutionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttributesMarginsService {
@@ -1013,7 +998,7 @@ service AttributesMarginsService {
   rpc GetRightMils (GetRightMilsRequest) returns (GetRightMilsResponse);
   rpc GetTopMils (GetTopMilsRequest) returns (GetTopMilsResponse);
   rpc HashCode (AttributesMarginsHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (AttributesMarginsToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttributesMediaSizeService {
@@ -1026,7 +1011,7 @@ service AttributesMediaSizeService {
   rpc GetWidthMils (GetWidthMilsRequest) returns (GetWidthMilsResponse);
   rpc HashCode (AttributesMediaSizeHashCodeRequest) returns (HashCodeResponse);
   rpc IsPortrait (IsPortraitRequest) returns (IsPortraitResponse);
-  rpc ToString (AttributesMediaSizeToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AttributesResolutionService {
@@ -1036,7 +1021,7 @@ service AttributesResolutionService {
   rpc GetLabel (AttributesResolutionGetLabelRequest) returns (GetLabelResponse);
   rpc GetVerticalDpi (GetVerticalDpiRequest) returns (GetVerticalDpiResponse);
   rpc HashCode (AttributesResolutionHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (AttributesResolutionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JobInfoService {
@@ -1052,7 +1037,7 @@ service JobInfoService {
   rpc GetPrinterId (GetPrinterIdRequest) returns (GetPrinterIdResponse);
   rpc GetState (GetStateRequest) returns (GetStateResponse);
   rpc HasAdvancedOption (HasAdvancedOptionRequest) returns (HasAdvancedOptionResponse);
-  rpc ToString (JobInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (JobInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1063,6 +1048,7 @@ service JobInfoBuilderService {
   rpc SetAttributes (SetAttributesRequest) returns (SetAttributesResponse);
   rpc SetCopies (SetCopiesRequest) returns (SetCopiesResponse);
   rpc SetPages (SetPagesRequest) returns (SetPagesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ErInfoService {
@@ -1074,7 +1060,7 @@ service ErInfoService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
   rpc HashCode (ErInfoHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ErInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ErInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1087,4 +1073,5 @@ service ErInfoBuilderService {
   rpc SetInfoIntent (SetInfoIntentRequest) returns (SetInfoIntentResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc SetStatus (SetStatusRequest) returns (SetStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

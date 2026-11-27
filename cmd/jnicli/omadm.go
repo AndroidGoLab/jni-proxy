@@ -17,6 +17,22 @@ var omadmPpsMoParserCmd = &cobra.Command{
 	Short: "PpsMoParserService operations",
 }
 
+var omadmPpsMoParserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPpsMoParserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var omadmPpsMoParserParseMoTextCmd = &cobra.Command{
 	Use:   "parse-mo-text",
 	Short: "ParseMoText RPC",
@@ -37,6 +53,7 @@ var omadmPpsMoParserParseMoTextCmd = &cobra.Command{
 }
 
 func init() {
+	omadmPpsMoParserCmd.AddCommand(omadmPpsMoParserToStringCmd)
 	omadmPpsMoParserParseMoTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	omadmPpsMoParserCmd.AddCommand(omadmPpsMoParserParseMoTextCmd)
 	omadmCmd.AddCommand(omadmPpsMoParserCmd)

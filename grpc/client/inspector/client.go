@@ -29,6 +29,36 @@ func (c *InspectionCompanionClient) MapProperties(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InspectionCompanionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InspectionCompanionUninitializedPropertyMapExceptionClient wraps the gRPC InspectionCompanionUninitializedPropertyMapExceptionService client.
+type InspectionCompanionUninitializedPropertyMapExceptionClient struct {
+	svc pb.InspectionCompanionUninitializedPropertyMapExceptionServiceClient
+}
+
+// NewInspectionCompanionUninitializedPropertyMapExceptionClient creates a new InspectionCompanionUninitializedPropertyMapException client.
+func NewInspectionCompanionUninitializedPropertyMapExceptionClient(cc grpc.ClientConnInterface) *InspectionCompanionUninitializedPropertyMapExceptionClient {
+	return &InspectionCompanionUninitializedPropertyMapExceptionClient{
+		svc: pb.NewInspectionCompanionUninitializedPropertyMapExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InspectionCompanionUninitializedPropertyMapExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IntFlagMappingClient wraps the gRPC IntFlagMappingService client.
 type IntFlagMappingClient struct {
 	svc pb.IntFlagMappingServiceClient
@@ -60,6 +90,17 @@ func (c *IntFlagMappingClient) Get(ctx context.Context, handle int64, arg0 int32
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IntFlagMappingClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IntFlagMappingToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -220,6 +261,57 @@ func (c *PropertyMapperClient) MapShort(ctx context.Context, arg0 string, arg1 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PropertyMapperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PropertyMapperPropertyConflictExceptionClient wraps the gRPC PropertyMapperPropertyConflictExceptionService client.
+type PropertyMapperPropertyConflictExceptionClient struct {
+	svc pb.PropertyMapperPropertyConflictExceptionServiceClient
+}
+
+// NewPropertyMapperPropertyConflictExceptionClient creates a new PropertyMapperPropertyConflictException client.
+func NewPropertyMapperPropertyConflictExceptionClient(cc grpc.ClientConnInterface) *PropertyMapperPropertyConflictExceptionClient {
+	return &PropertyMapperPropertyConflictExceptionClient{
+		svc: pb.NewPropertyMapperPropertyConflictExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PropertyMapperPropertyConflictExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InspectionCompanionProviderClient wraps the gRPC InspectionCompanionProviderService client.
+type InspectionCompanionProviderClient struct {
+	svc pb.InspectionCompanionProviderServiceClient
+}
+
+// NewInspectionCompanionProviderClient creates a new InspectionCompanionProvider client.
+func NewInspectionCompanionProviderClient(cc grpc.ClientConnInterface) *InspectionCompanionProviderClient {
+	return &InspectionCompanionProviderClient{
+		svc: pb.NewInspectionCompanionProviderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InspectionCompanionProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowInspectorClient wraps the gRPC WindowInspectorService client.
 type WindowInspectorClient struct {
 	svc pb.WindowInspectorServiceClient
@@ -232,11 +324,43 @@ func NewWindowInspectorClient(cc grpc.ClientConnInterface) *WindowInspectorClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowInspectorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetGlobalWindowViews calls the GetGlobalWindowViews RPC.
 func (c *WindowInspectorClient) GetGlobalWindowViews(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetGlobalWindowViews(ctx, &pb.GetGlobalWindowViewsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// StaticInspectionCompanionProviderClient wraps the gRPC StaticInspectionCompanionProviderService client.
+type StaticInspectionCompanionProviderClient struct {
+	svc pb.StaticInspectionCompanionProviderServiceClient
+}
+
+// NewStaticInspectionCompanionProviderClient creates a new StaticInspectionCompanionProvider client.
+func NewStaticInspectionCompanionProviderClient(cc grpc.ClientConnInterface) *StaticInspectionCompanionProviderClient {
+	return &StaticInspectionCompanionProviderClient{
+		svc: pb.NewStaticInspectionCompanionProviderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StaticInspectionCompanionProviderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StaticInspectionCompanionProviderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -395,4 +519,34 @@ func (c *PropertyReaderClient) ReadShort(ctx context.Context, arg0 int32, arg1 i
 		Arg1: int32(arg1),
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PropertyReaderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PropertyReaderPropertyTypeMismatchExceptionClient wraps the gRPC PropertyReaderPropertyTypeMismatchExceptionService client.
+type PropertyReaderPropertyTypeMismatchExceptionClient struct {
+	svc pb.PropertyReaderPropertyTypeMismatchExceptionServiceClient
+}
+
+// NewPropertyReaderPropertyTypeMismatchExceptionClient creates a new PropertyReaderPropertyTypeMismatchException client.
+func NewPropertyReaderPropertyTypeMismatchExceptionClient(cc grpc.ClientConnInterface) *PropertyReaderPropertyTypeMismatchExceptionClient {
+	return &PropertyReaderPropertyTypeMismatchExceptionClient{
+		svc: pb.NewPropertyReaderPropertyTypeMismatchExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PropertyReaderPropertyTypeMismatchExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

@@ -6,6 +6,13 @@ package adid;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/adid";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -56,15 +63,12 @@ message IsLimitAdTrackingEnabledResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message AdIdToStringRequest {
   int64 handle = 1;
 }
 
-message ToStringResponse {
-  string result = 1;
-}
-
 service AdIdManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -74,5 +78,5 @@ service AdIdService {
   rpc GetAdId (GetAdIdRequest) returns (GetAdIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsLimitAdTrackingEnabled (IsLimitAdTrackingEnabledRequest) returns (IsLimitAdTrackingEnabledResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (AdIdToStringRequest) returns (ToStringResponse);
 }

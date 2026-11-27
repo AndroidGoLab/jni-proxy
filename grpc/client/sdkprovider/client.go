@@ -29,6 +29,15 @@ func (c *SdkSandboxActivityHandlerClient) OnActivityCreated(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SdkSandboxActivityHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SdkSandboxControllerClient wraps the gRPC SdkSandboxControllerService client.
 type SdkSandboxControllerClient struct {
 	svc pb.SdkSandboxControllerServiceClient
@@ -94,6 +103,15 @@ func (c *SdkSandboxControllerClient) UnregisterSdkSandboxClientImportanceListene
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SdkSandboxControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SdkSandboxClientImportanceListenerClient wraps the gRPC SdkSandboxClientImportanceListenerService client.
 type SdkSandboxClientImportanceListenerClient struct {
 	svc pb.SdkSandboxClientImportanceListenerServiceClient
@@ -112,4 +130,13 @@ func (c *SdkSandboxClientImportanceListenerClient) OnForegroundImportanceChanged
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SdkSandboxClientImportanceListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

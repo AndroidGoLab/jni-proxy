@@ -81,6 +81,14 @@ message SetUnderlyingNetworksResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message PrepareRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -260,6 +268,9 @@ message ServiceBuilderSetUnderlyingNetworksResponse {
   int64 result = 1;
 }
 
+message ServiceBuilderToStringRequest {
+}
+
 service ServiceService {
   rpc NewService (NewServiceRequest) returns (NewServiceResponse);
   rpc IsAlwaysOn (IsAlwaysOnRequest) returns (IsAlwaysOnResponse);
@@ -270,6 +281,7 @@ service ServiceService {
   rpc Protect1_1 (Protect1_1Request) returns (Protect1_1Response);
   rpc Protect1_2 (Protect1_2Request) returns (Protect1_2Response);
   rpc SetUnderlyingNetworks (SetUnderlyingNetworksRequest) returns (SetUnderlyingNetworksResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Prepare (PrepareRequest) returns (PrepareResponse);
 }
 
@@ -295,4 +307,5 @@ service ServiceBuilderService {
   rpc SetMtu (SetMtuRequest) returns (SetMtuResponse);
   rpc SetSession (SetSessionRequest) returns (SetSessionResponse);
   rpc SetUnderlyingNetworks (ServiceBuilderSetUnderlyingNetworksRequest) returns (ServiceBuilderSetUnderlyingNetworksResponse);
+  rpc ToString (ServiceBuilderToStringRequest) returns (ToStringResponse);
 }

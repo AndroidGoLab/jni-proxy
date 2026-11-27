@@ -57,6 +57,14 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message MandatoryStreamCombinationEqualsRequest {
   int64 arg0 = 1;
 }
@@ -83,6 +91,9 @@ message IsReprocessableRequest {
 
 message IsReprocessableResponse {
   bool result = 1;
+}
+
+message MandatoryStreamCombinationToStringRequest {
 }
 
 message MandatoryStreamCombinationMandatoryStreamInformationEqualsRequest {
@@ -148,6 +159,9 @@ message IsUltraHighResolutionResponse {
   bool result = 1;
 }
 
+message MandatoryStreamCombinationMandatoryStreamInformationToStringRequest {
+}
+
 message NewInputConfigurationRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -168,14 +182,6 @@ message IsMultiResolutionRequest {
 
 message IsMultiResolutionResponse {
   bool result = 1;
-}
-
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message NewMeteringRectangleRequest {
@@ -419,6 +425,9 @@ message GetSensorOrientationResponse {
 message DeviceStateSensorOrientationMapHashCodeRequest {
 }
 
+message DeviceStateSensorOrientationMapToStringRequest {
+}
+
 message AddOrientationForStateRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -433,6 +442,9 @@ message BuildRequest {
 
 message BuildResponse {
   int64 result = 1;
+}
+
+message DeviceStateSensorOrientationMapBuilderToStringRequest {
 }
 
 message NewOisSampleRequest {
@@ -898,6 +910,9 @@ message SetScoreResponse {
   int64 result = 1;
 }
 
+message FaceBuilderToStringRequest {
+}
+
 message NewTonemapCurveRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1179,6 +1194,9 @@ message GetRecommendedUseCaseResponse {
   int32 result = 1;
 }
 
+message RecommendedStreamConfigurationMapToStringRequest {
+}
+
 message NewBlackLevelPatternRequest {
   int64 arg0 = 1;
 }
@@ -1262,6 +1280,7 @@ service MultiResolutionStreamInfoService {
   rpc GetPhysicalCameraId (GetPhysicalCameraIdRequest) returns (GetPhysicalCameraIdResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MandatoryStreamCombinationService {
@@ -1270,6 +1289,7 @@ service MandatoryStreamCombinationService {
   rpc GetStreamsInformation (GetStreamsInformationRequest) returns (GetStreamsInformationResponse);
   rpc HashCode (MandatoryStreamCombinationHashCodeRequest) returns (HashCodeResponse);
   rpc IsReprocessable (IsReprocessableRequest) returns (IsReprocessableResponse);
+  rpc ToString (MandatoryStreamCombinationToStringRequest) returns (ToStringResponse);
 }
 
 service MandatoryStreamCombinationMandatoryStreamInformationService {
@@ -1283,6 +1303,7 @@ service MandatoryStreamCombinationMandatoryStreamInformationService {
   rpc IsInput (IsInputRequest) returns (IsInputResponse);
   rpc IsMaximumSize (IsMaximumSizeRequest) returns (IsMaximumSizeResponse);
   rpc IsUltraHighResolution (IsUltraHighResolutionRequest) returns (IsUltraHighResolutionResponse);
+  rpc ToString (MandatoryStreamCombinationMandatoryStreamInformationToStringRequest) returns (ToStringResponse);
 }
 
 service InputConfigurationService {
@@ -1317,6 +1338,7 @@ service DynamicRangeProfilesService {
   rpc GetProfileCaptureRequestConstraints (GetProfileCaptureRequestConstraintsRequest) returns (GetProfileCaptureRequestConstraintsResponse);
   rpc GetSupportedProfiles (GetSupportedProfilesRequest) returns (GetSupportedProfilesResponse);
   rpc IsExtraLatencyPresent (IsExtraLatencyPresentRequest) returns (IsExtraLatencyPresentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CapabilityService {
@@ -1340,17 +1362,20 @@ service ExtensionSessionConfigurationService {
   rpc GetStateCallback (GetStateCallbackRequest) returns (GetStateCallbackResponse);
   rpc SetColorSpace (SetColorSpaceRequest) returns (SetColorSpaceResponse);
   rpc SetPostviewOutputConfiguration (SetPostviewOutputConfigurationRequest) returns (SetPostviewOutputConfigurationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceStateSensorOrientationMapService {
   rpc Equals (DeviceStateSensorOrientationMapEqualsRequest) returns (EqualsResponse);
   rpc GetSensorOrientation (GetSensorOrientationRequest) returns (GetSensorOrientationResponse);
   rpc HashCode (DeviceStateSensorOrientationMapHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (DeviceStateSensorOrientationMapToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceStateSensorOrientationMapBuilderService {
   rpc AddOrientationForState (AddOrientationForStateRequest) returns (AddOrientationForStateResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (DeviceStateSensorOrientationMapBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service OisSampleService {
@@ -1378,6 +1403,7 @@ service ColorSpaceProfilesService {
   rpc GetSupportedColorSpacesForDynamicRange (GetSupportedColorSpacesForDynamicRangeRequest) returns (GetSupportedColorSpacesForDynamicRangeResponse);
   rpc GetSupportedDynamicRangeProfiles (GetSupportedDynamicRangeProfilesRequest) returns (GetSupportedDynamicRangeProfilesResponse);
   rpc GetSupportedImageFormatsForColorSpace (GetSupportedImageFormatsForColorSpaceRequest) returns (GetSupportedImageFormatsForColorSpaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OutputConfigurationService {
@@ -1408,6 +1434,7 @@ service OutputConfigurationService {
   rpc SetStreamUseCase (SetStreamUseCaseRequest) returns (SetStreamUseCaseResponse);
   rpc SetTimestampBase (SetTimestampBaseRequest) returns (SetTimestampBaseResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateInstancesForMultiResolutionOutput (CreateInstancesForMultiResolutionOutputRequest) returns (CreateInstancesForMultiResolutionOutputResponse);
 }
 
@@ -1429,6 +1456,7 @@ service SessionConfigurationService {
   rpc SetSessionParameters (SetSessionParametersRequest) returns (SetSessionParametersResponse);
   rpc SetStateCallback (SetStateCallbackRequest) returns (SetStateCallbackResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FaceService {
@@ -1449,6 +1477,7 @@ service FaceBuilderService {
   rpc SetMouthPosition (SetMouthPositionRequest) returns (SetMouthPositionResponse);
   rpc SetRightEyePosition (SetRightEyePositionRequest) returns (SetRightEyePositionResponse);
   rpc SetScore (SetScoreRequest) returns (SetScoreResponse);
+  rpc ToString (FaceBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TonemapCurveService {
@@ -1528,6 +1557,7 @@ service RecommendedStreamConfigurationMapService {
   rpc GetValidOutputFormatsForInput (GetValidOutputFormatsForInputRequest) returns (GetValidOutputFormatsForInputResponse);
   rpc IsOutputSupportedFor1 (IsOutputSupportedFor1Request) returns (IsOutputSupportedFor1Response);
   rpc IsOutputSupportedFor1_1 (IsOutputSupportedFor1_1Request) returns (IsOutputSupportedFor1_1Response);
+  rpc ToString (RecommendedStreamConfigurationMapToStringRequest) returns (ToStringResponse);
 }
 
 service BlackLevelPatternService {

@@ -77,6 +77,27 @@ func (c *TextClassificationSessionIdClient) WriteToParcel(ctx context.Context, a
 	return err
 }
 
+// TextClassifierClient wraps the gRPC TextClassifierService client.
+type TextClassifierClient struct {
+	svc pb.TextClassifierServiceClient
+}
+
+// NewTextClassifierClient creates a new TextClassifier client.
+func NewTextClassifierClient(cc grpc.ClientConnInterface) *TextClassifierClient {
+	return &TextClassifierClient{
+		svc: pb.NewTextClassifierServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextClassifierEntityConfigClient wraps the gRPC TextClassifierEntityConfigService client.
 type TextClassifierEntityConfigClient struct {
 	svc pb.TextClassifierEntityConfigServiceClient
@@ -123,6 +144,15 @@ func (c *TextClassifierEntityConfigClient) WriteToParcel(ctx context.Context, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEntityConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ConversationActionClient wraps the gRPC ConversationActionService client.
@@ -200,6 +230,15 @@ func (c *ConversationActionClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ConversationActionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConversationActionBuilderClient wraps the gRPC ConversationActionBuilderService client.
 type ConversationActionBuilderClient struct {
 	svc pb.ConversationActionBuilderServiceClient
@@ -265,6 +304,15 @@ func (c *ConversationActionBuilderClient) SetTextReply(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ConversationActionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextClassificationSessionFactoryClient wraps the gRPC TextClassificationSessionFactoryService client.
 type TextClassificationSessionFactoryClient struct {
 	svc pb.TextClassificationSessionFactoryServiceClient
@@ -284,6 +332,15 @@ func (c *TextClassificationSessionFactoryClient) CreateTextClassificationSession
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassificationSessionFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -382,6 +439,15 @@ func (c *TextClassificationContextBuilderClient) SetWidgetVersion(ctx context.Co
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassificationContextBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -493,6 +559,15 @@ func (c *TextLinksBuilderClient) SetExtras(ctx context.Context, arg0 int64) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextLinksBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextLinksRequestClient wraps the gRPC TextLinksRequestService client.
 type TextLinksRequestClient struct {
 	svc pb.TextLinksRequestServiceClient
@@ -575,6 +650,15 @@ func (c *TextLinksRequestClient) WriteToParcel(ctx context.Context, arg0 int64, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextLinksRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextLinksTextLinkClient wraps the gRPC TextLinksTextLinkService client.
@@ -701,6 +785,15 @@ func (c *TextLinksTextLinkSpanClient) OnClick(ctx context.Context, arg0 int64) e
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextLinksTextLinkSpanClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextClassifierEventClient wraps the gRPC TextClassifierEventService client.
@@ -841,6 +934,90 @@ func (c *TextClassifierEventClient) WriteToParcel(ctx context.Context, arg0 int6
 	return err
 }
 
+// TextClassifierEventBuilderClient wraps the gRPC TextClassifierEventBuilderService client.
+type TextClassifierEventBuilderClient struct {
+	svc pb.TextClassifierEventBuilderServiceClient
+}
+
+// NewTextClassifierEventBuilderClient creates a new TextClassifierEventBuilder client.
+func NewTextClassifierEventBuilderClient(cc grpc.ClientConnInterface) *TextClassifierEventBuilderClient {
+	return &TextClassifierEventBuilderClient{
+		svc: pb.NewTextClassifierEventBuilderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TextClassifierEventConversationActionsEventClient wraps the gRPC TextClassifierEventConversationActionsEventService client.
+type TextClassifierEventConversationActionsEventClient struct {
+	svc pb.TextClassifierEventConversationActionsEventServiceClient
+}
+
+// NewTextClassifierEventConversationActionsEventClient creates a new TextClassifierEventConversationActionsEvent client.
+func NewTextClassifierEventConversationActionsEventClient(cc grpc.ClientConnInterface) *TextClassifierEventConversationActionsEventClient {
+	return &TextClassifierEventConversationActionsEventClient{
+		svc: pb.NewTextClassifierEventConversationActionsEventServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEventConversationActionsEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TextClassifierEventLanguageDetectionEventClient wraps the gRPC TextClassifierEventLanguageDetectionEventService client.
+type TextClassifierEventLanguageDetectionEventClient struct {
+	svc pb.TextClassifierEventLanguageDetectionEventServiceClient
+}
+
+// NewTextClassifierEventLanguageDetectionEventClient creates a new TextClassifierEventLanguageDetectionEvent client.
+func NewTextClassifierEventLanguageDetectionEventClient(cc grpc.ClientConnInterface) *TextClassifierEventLanguageDetectionEventClient {
+	return &TextClassifierEventLanguageDetectionEventClient{
+		svc: pb.NewTextClassifierEventLanguageDetectionEventServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEventLanguageDetectionEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TextClassifierEventTextLinkifyEventClient wraps the gRPC TextClassifierEventTextLinkifyEventService client.
+type TextClassifierEventTextLinkifyEventClient struct {
+	svc pb.TextClassifierEventTextLinkifyEventServiceClient
+}
+
+// NewTextClassifierEventTextLinkifyEventClient creates a new TextClassifierEventTextLinkifyEvent client.
+func NewTextClassifierEventTextLinkifyEventClient(cc grpc.ClientConnInterface) *TextClassifierEventTextLinkifyEventClient {
+	return &TextClassifierEventTextLinkifyEventClient{
+		svc: pb.NewTextClassifierEventTextLinkifyEventServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEventTextLinkifyEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextClassifierEventTextSelectionEventClient wraps the gRPC TextClassifierEventTextSelectionEventService client.
 type TextClassifierEventTextSelectionEventClient struct {
 	svc pb.TextClassifierEventTextSelectionEventServiceClient
@@ -896,6 +1073,15 @@ func (c *TextClassifierEventTextSelectionEventClient) WriteToParcel(ctx context.
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassifierEventTextSelectionEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextLanguageClient wraps the gRPC TextLanguageService client.
@@ -1041,6 +1227,15 @@ func (c *TextLanguageBuilderClient) SetId(ctx context.Context, arg0 string) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextLanguageBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextLanguageRequestClient wraps the gRPC TextLanguageRequestService client.
 type TextLanguageRequestClient struct {
 	svc pb.TextLanguageRequestServiceClient
@@ -1096,6 +1291,15 @@ func (c *TextLanguageRequestClient) WriteToParcel(ctx context.Context, arg0 int6
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextLanguageRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextClassificationClient wraps the gRPC TextClassificationService client.
@@ -1361,6 +1565,15 @@ func (c *TextClassificationBuilderClient) SetText(ctx context.Context, arg0 stri
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextClassificationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextClassificationRequestClient wraps the gRPC TextClassificationRequestService client.
 type TextClassificationRequestClient struct {
 	svc pb.TextClassificationRequestServiceClient
@@ -1454,6 +1667,15 @@ func (c *TextClassificationRequestClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextClassificationRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextClassificationManagerClient wraps the gRPC TextClassificationManagerService client.
 type TextClassificationManagerClient struct {
 	svc pb.TextClassificationManagerServiceClient
@@ -1500,6 +1722,15 @@ func (c *TextClassificationManagerClient) SetTextClassifier(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextClassificationManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ConversationActionsClient wraps the gRPC ConversationActionsService client.
@@ -1555,6 +1786,17 @@ func (c *ConversationActionsClient) WriteToParcel(ctx context.Context, handle in
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConversationActionsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConversationActionsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ConversationActionsMessageClient wraps the gRPC ConversationActionsMessageService client.
@@ -1621,6 +1863,15 @@ func (c *ConversationActionsMessageClient) WriteToParcel(ctx context.Context, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConversationActionsMessageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ConversationActionsRequestClient wraps the gRPC ConversationActionsRequestService client.
@@ -1705,6 +1956,15 @@ func (c *ConversationActionsRequestClient) WriteToParcel(ctx context.Context, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConversationActionsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextSelectionClient wraps the gRPC TextSelectionService client.
@@ -1888,6 +2148,15 @@ func (c *TextSelectionBuilderClient) SetTextClassification(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextSelectionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextSelectionRequestClient wraps the gRPC TextSelectionRequestService client.
 type TextSelectionRequestClient struct {
 	svc pb.TextSelectionRequestServiceClient
@@ -1979,6 +2248,15 @@ func (c *TextSelectionRequestClient) WriteToParcel(ctx context.Context, arg0 int
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextSelectionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SelectionEventClient wraps the gRPC SelectionEventService client.

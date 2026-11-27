@@ -170,6 +170,22 @@ var csBleCsRangingParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var csBleCsRangingParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBleCsRangingParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var csBleCsRangingParamsBuilderCmd = &cobra.Command{
 	Use:   "ble-cs-ranging-params-builder",
 	Short: "BleCsRangingParamsBuilderService operations",
@@ -267,6 +283,22 @@ var csBleCsRangingParamsBuilderSetSightTypeCmd = &cobra.Command{
 	},
 }
 
+var csBleCsRangingParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBleCsRangingParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var csBleCsRangingCapabilitiesCmd = &cobra.Command{
 	Use:   "ble-cs-ranging-capabilities",
 	Short: "BleCsRangingCapabilitiesService operations",
@@ -355,6 +387,7 @@ func init() {
 	csBleCsRangingParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	csBleCsRangingParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	csBleCsRangingParamsCmd.AddCommand(csBleCsRangingParamsWriteToParcelCmd)
+	csBleCsRangingParamsCmd.AddCommand(csBleCsRangingParamsToStringCmd)
 	csCmd.AddCommand(csBleCsRangingParamsCmd)
 	csBleCsRangingParamsBuilderCmd.AddCommand(csBleCsRangingParamsBuilderBuildCmd)
 	csBleCsRangingParamsBuilderSetLocationTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -365,6 +398,7 @@ func init() {
 	csBleCsRangingParamsBuilderCmd.AddCommand(csBleCsRangingParamsBuilderSetSecurityLevelCmd)
 	csBleCsRangingParamsBuilderSetSightTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	csBleCsRangingParamsBuilderCmd.AddCommand(csBleCsRangingParamsBuilderSetSightTypeCmd)
+	csBleCsRangingParamsBuilderCmd.AddCommand(csBleCsRangingParamsBuilderToStringCmd)
 	csCmd.AddCommand(csBleCsRangingParamsBuilderCmd)
 	csBleCsRangingCapabilitiesCmd.AddCommand(csBleCsRangingCapabilitiesDescribeContentsCmd)
 	csBleCsRangingCapabilitiesCmd.AddCommand(csBleCsRangingCapabilitiesGetSupportedSecurityLevelsCmd)

@@ -53,6 +53,17 @@ func (c *SelectWalletCardRequestClient) WriteToParcel(ctx context.Context, handl
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SelectWalletCardRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // QuickAccessWalletServiceClient wraps the gRPC QuickAccessWalletServiceService client.
 type QuickAccessWalletServiceClient struct {
 	svc pb.QuickAccessWalletServiceServiceClient
@@ -125,6 +136,15 @@ func (c *QuickAccessWalletServiceClient) SendWalletServiceEvent(ctx context.Cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *QuickAccessWalletServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.QuickAccessWalletServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetWalletCardsCallbackClient wraps the gRPC GetWalletCardsCallbackService client.
 type GetWalletCardsCallbackClient struct {
 	svc pb.GetWalletCardsCallbackServiceClient
@@ -151,6 +171,15 @@ func (c *GetWalletCardsCallbackClient) OnSuccess(ctx context.Context, arg0 int64
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GetWalletCardsCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GetWalletCardsCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetWalletCardsErrorClient wraps the gRPC GetWalletCardsErrorService client.
@@ -206,6 +235,17 @@ func (c *GetWalletCardsErrorClient) WriteToParcel(ctx context.Context, handle in
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GetWalletCardsErrorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WalletCardClient wraps the gRPC WalletCardService client.
@@ -319,6 +359,15 @@ func (c *WalletCardClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WalletCardClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WalletCardToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WalletCardBuilderClient wraps the gRPC WalletCardBuilderService client.
 type WalletCardBuilderClient struct {
 	svc pb.WalletCardBuilderServiceClient
@@ -373,6 +422,15 @@ func (c *WalletCardBuilderClient) SetNonPaymentCardSecondaryImage(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WalletCardBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WalletCardBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WalletServiceEventClient wraps the gRPC WalletServiceEventService client.
 type WalletServiceEventClient struct {
 	svc pb.WalletServiceEventServiceClient
@@ -415,6 +473,17 @@ func (c *WalletServiceEventClient) WriteToParcel(ctx context.Context, handle int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WalletServiceEventClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetWalletCardsRequestClient wraps the gRPC GetWalletCardsRequestService client.
@@ -494,6 +563,17 @@ func (c *GetWalletCardsRequestClient) WriteToParcel(ctx context.Context, handle 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GetWalletCardsRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetWalletCardsResponseClient wraps the gRPC GetWalletCardsResponseService client.
 type GetWalletCardsResponseClient struct {
 	svc pb.GetWalletCardsResponseServiceClient
@@ -547,4 +627,15 @@ func (c *GetWalletCardsResponseClient) WriteToParcel(ctx context.Context, handle
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GetWalletCardsResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

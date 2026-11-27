@@ -454,12 +454,29 @@ message UnregisterAudioRecordingCallbackRequest {
 message UnregisterAudioRecordingCallbackResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetAudioSourceMaxRequest {
   int64 handle = 1;
 }
 
 message GetAudioSourceMaxResponse {
   int32 result = 1;
+}
+
+message MediaRecorderAudioEncoderToStringRequest {
+}
+
+message MediaRecorderAudioSourceToStringRequest {
+}
+
+message MediaRecorderMetricsConstantsToStringRequest {
 }
 
 message OnErrorRequest {
@@ -471,6 +488,9 @@ message OnErrorRequest {
 message OnErrorResponse {
 }
 
+message MediaRecorderOnErrorListenerToStringRequest {
+}
+
 message OnInfoRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -478,6 +498,18 @@ message OnInfoRequest {
 }
 
 message OnInfoResponse {
+}
+
+message MediaRecorderOnInfoListenerToStringRequest {
+}
+
+message MediaRecorderOutputFormatToStringRequest {
+}
+
+message MediaRecorderVideoEncoderToStringRequest {
+}
+
+message MediaRecorderVideoSourceToStringRequest {
 }
 
 service MediaRecorderService {
@@ -537,13 +569,40 @@ service MediaRecorderService {
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
   rpc UnregisterAudioRecordingCallback (UnregisterAudioRecordingCallbackRequest) returns (UnregisterAudioRecordingCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetAudioSourceMax (GetAudioSourceMaxRequest) returns (GetAudioSourceMaxResponse);
+}
+
+service MediaRecorderAudioEncoderService {
+  rpc ToString (MediaRecorderAudioEncoderToStringRequest) returns (ToStringResponse);
+}
+
+service MediaRecorderAudioSourceService {
+  rpc ToString (MediaRecorderAudioSourceToStringRequest) returns (ToStringResponse);
+}
+
+service MediaRecorderMetricsConstantsService {
+  rpc ToString (MediaRecorderMetricsConstantsToStringRequest) returns (ToStringResponse);
 }
 
 service MediaRecorderOnErrorListenerService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (MediaRecorderOnErrorListenerToStringRequest) returns (ToStringResponse);
 }
 
 service MediaRecorderOnInfoListenerService {
   rpc OnInfo (OnInfoRequest) returns (OnInfoResponse);
+  rpc ToString (MediaRecorderOnInfoListenerToStringRequest) returns (ToStringResponse);
+}
+
+service MediaRecorderOutputFormatService {
+  rpc ToString (MediaRecorderOutputFormatToStringRequest) returns (ToStringResponse);
+}
+
+service MediaRecorderVideoEncoderService {
+  rpc ToString (MediaRecorderVideoEncoderToStringRequest) returns (ToStringResponse);
+}
+
+service MediaRecorderVideoSourceService {
+  rpc ToString (MediaRecorderVideoSourceToStringRequest) returns (ToStringResponse);
 }

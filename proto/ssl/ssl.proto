@@ -6,6 +6,13 @@ package ssl;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/ssl";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ExportKeyingMaterialRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -42,12 +49,14 @@ message IsSupportedSocketResponse {
 }
 
 service SSLEnginesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ExportKeyingMaterial (ExportKeyingMaterialRequest) returns (ExportKeyingMaterialResponse);
   rpc IsSupportedEngine (IsSupportedEngineRequest) returns (IsSupportedEngineResponse);
   rpc SetUseSessionTickets (SetUseSessionTicketsRequest) returns (SetUseSessionTicketsResponse);
 }
 
 service SSLSocketsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ExportKeyingMaterial (ExportKeyingMaterialRequest) returns (ExportKeyingMaterialResponse);
   rpc IsSupportedSocket (IsSupportedSocketRequest) returns (IsSupportedSocketResponse);
   rpc SetUseSessionTickets (SetUseSessionTicketsRequest) returns (SetUseSessionTicketsResponse);

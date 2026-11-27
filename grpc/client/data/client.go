@@ -684,6 +684,15 @@ func (c *ApnSettingBuilderClient) SetUser(ctx context.Context, arg0 string) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ApnSettingBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RouteSelectionDescriptorClient wraps the gRPC RouteSelectionDescriptorService client.
 type RouteSelectionDescriptorClient struct {
 	svc pb.RouteSelectionDescriptorServiceClient
@@ -908,6 +917,15 @@ func (c *TrafficDescriptorBuilderClient) SetOsAppId(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TrafficDescriptorBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NetworkSliceInfoClient wraps the gRPC NetworkSliceInfoService client.
 type NetworkSliceInfoClient struct {
 	svc pb.NetworkSliceInfoServiceClient
@@ -1084,6 +1102,15 @@ func (c *NetworkSliceInfoBuilderClient) SetStatus(ctx context.Context, arg0 int3
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NetworkSliceInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

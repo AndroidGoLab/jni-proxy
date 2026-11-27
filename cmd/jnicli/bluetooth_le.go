@@ -143,6 +143,22 @@ var bluetoothleBluetoothLeScannerStopScan1_1Cmd = &cobra.Command{
 	},
 }
 
+var bluetoothleBluetoothLeScannerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothLeScannerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothleScanResultCmd = &cobra.Command{
 	Use:   "scan-result",
 	Short: "ScanResultService operations",
@@ -599,6 +615,22 @@ var bluetoothleBluetoothLeAdvertiserStopAdvertisingSetCmd = &cobra.Command{
 	},
 }
 
+var bluetoothleBluetoothLeAdvertiserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothLeAdvertiserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	bluetoothleBluetoothLeScannerFlushPendingScanResultsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothleBluetoothLeScannerCmd.AddCommand(bluetoothleBluetoothLeScannerFlushPendingScanResultsCmd)
@@ -616,6 +648,7 @@ func init() {
 	bluetoothleBluetoothLeScannerCmd.AddCommand(bluetoothleBluetoothLeScannerStopScan1Cmd)
 	bluetoothleBluetoothLeScannerStopScan1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothleBluetoothLeScannerCmd.AddCommand(bluetoothleBluetoothLeScannerStopScan1_1Cmd)
+	bluetoothleBluetoothLeScannerCmd.AddCommand(bluetoothleBluetoothLeScannerToStringCmd)
 	bluetoothleCmd.AddCommand(bluetoothleBluetoothLeScannerCmd)
 	bluetoothleScanResultCmd.AddCommand(bluetoothleScanResultDescribeContentsCmd)
 	bluetoothleScanResultEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -667,6 +700,7 @@ func init() {
 	bluetoothleBluetoothLeAdvertiserCmd.AddCommand(bluetoothleBluetoothLeAdvertiserStopAdvertisingCmd)
 	bluetoothleBluetoothLeAdvertiserStopAdvertisingSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothleBluetoothLeAdvertiserCmd.AddCommand(bluetoothleBluetoothLeAdvertiserStopAdvertisingSetCmd)
+	bluetoothleBluetoothLeAdvertiserCmd.AddCommand(bluetoothleBluetoothLeAdvertiserToStringCmd)
 	bluetoothleCmd.AddCommand(bluetoothleBluetoothLeAdvertiserCmd)
 	rootCmd.AddCommand(bluetoothleCmd)
 }

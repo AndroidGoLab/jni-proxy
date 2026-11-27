@@ -21,6 +21,15 @@ func NewAdServicesStateClient(cc grpc.ClientConnInterface) *AdServicesStateClien
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AdServicesStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsAdServicesStateEnabled calls the IsAdServicesStateEnabled RPC.
 func (c *AdServicesStateClient) IsAdServicesStateEnabled(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsAdServicesStateEnabled(ctx, &pb.IsAdServicesStateEnabledRequest{})

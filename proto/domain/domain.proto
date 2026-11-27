@@ -85,4 +85,5 @@ service VerificationUserStateService {
 
 service VerificationManagerService {
   rpc GetDomainVerificationUserState (GetDomainVerificationUserStateRequest) returns (GetDomainVerificationUserStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

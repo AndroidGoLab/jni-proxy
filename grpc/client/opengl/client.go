@@ -21,6 +21,15 @@ func NewGLUtilsClient(cc grpc.ClientConnInterface) *GLUtilsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *GLUtilsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetEGLErrorString calls the GetEGLErrorString RPC.
 func (c *GLUtilsClient) GetEGLErrorString(ctx context.Context, arg0 int32) (string, error) {
 	resp, err := c.svc.GetEGLErrorString(ctx, &pb.GetEGLErrorStringRequest{
@@ -139,6 +148,15 @@ func (c *EGLImageClient) Equals(ctx context.Context, arg0 int64) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLImageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EGLSyncClient wraps the gRPC EGLSyncService client.
 type EGLSyncClient struct {
 	svc pb.EGLSyncServiceClient
@@ -162,6 +180,15 @@ func (c *EGLSyncClient) Equals(ctx context.Context, arg0 int64) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLSyncClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ETC1Client wraps the gRPC ETC1Service client.
 type ETC1Client struct {
 	svc pb.ETC1ServiceClient
@@ -172,6 +199,17 @@ func NewETC1Client(cc grpc.ClientConnInterface) *ETC1Client {
 	return &ETC1Client{
 		svc: pb.NewETC1ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ETC1Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ETC1ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DecodeBlock calls the DecodeBlock RPC.
@@ -295,6 +333,17 @@ func NewVisibilityClient(cc grpc.ClientConnInterface) *VisibilityClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *VisibilityClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VisibilityToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ComputeBoundingSphere calls the ComputeBoundingSphere RPC.
 func (c *VisibilityClient) ComputeBoundingSphere(ctx context.Context, handle int64, arg0 int64, arg1 int32, arg2 int32, arg3 int64, arg4 int32) error {
 	_, err := c.svc.ComputeBoundingSphere(ctx, &pb.ComputeBoundingSphereRequest{
@@ -368,6 +417,38 @@ func (c *EGLConfigClient) Equals(ctx context.Context, arg0 int64) (bool, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// GLExceptionClient wraps the gRPC GLExceptionService client.
+type GLExceptionClient struct {
+	svc pb.GLExceptionServiceClient
+}
+
+// NewGLExceptionClient creates a new GLException client.
+func NewGLExceptionClient(cc grpc.ClientConnInterface) *GLExceptionClient {
+	return &GLExceptionClient{
+		svc: pb.NewGLExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLES11Client wraps the gRPC GLES11Service client.
 type GLES11Client struct {
 	svc pb.GLES11ServiceClient
@@ -378,6 +459,17 @@ func NewGLES11Client(cc grpc.ClientConnInterface) *GLES11Client {
 	return &GLES11Client{
 		svc: pb.NewGLES11ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES11Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES11ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlBindBuffer calls the GlBindBuffer RPC.
@@ -1162,6 +1254,15 @@ func NewGLES32Client(cc grpc.ClientConnInterface) *GLES32Client {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *GLES32Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GlBlendBarrier calls the GlBlendBarrier RPC.
 func (c *GLES32Client) GlBlendBarrier(ctx context.Context) error {
 	_, err := c.svc.GlBlendBarrier(ctx, &pb.GlBlendBarrierRequest{})
@@ -1866,6 +1967,15 @@ func (c *GLES32DebugProcClient) OnMessage(ctx context.Context, arg0 int32, arg1 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLES32DebugProcClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EGL14Client wraps the gRPC EGL14Service client.
 type EGL14Client struct {
 	svc pb.EGL14ServiceClient
@@ -1876,6 +1986,17 @@ func NewEGL14Client(cc grpc.ClientConnInterface) *EGL14Client {
 	return &EGL14Client{
 		svc: pb.NewEGL14ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EGL14Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EGL14ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EglBindAPI calls the EglBindAPI RPC.
@@ -2342,6 +2463,17 @@ func NewGLES10Client(cc grpc.ClientConnInterface) *GLES10Client {
 	return &GLES10Client{
 		svc: pb.NewGLES10ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES10Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES10ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlActiveTexture calls the GlActiveTexture RPC.
@@ -3688,6 +3820,17 @@ func NewGLDebugHelperClient(cc grpc.ClientConnInterface) *GLDebugHelperClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *GLDebugHelperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLDebugHelperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Wrap3 calls the Wrap3 RPC.
 func (c *GLDebugHelperClient) Wrap3(ctx context.Context, handle int64, arg0 int64, arg1 int32, arg2 int64) (int64, error) {
 	resp, err := c.svc.Wrap3(ctx, &pb.Wrap3Request{
@@ -3726,6 +3869,15 @@ func NewGLES31Client(cc grpc.ClientConnInterface) *GLES31Client {
 	return &GLES31Client{
 		svc: pb.NewGLES31ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES31Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlActiveShaderProgram calls the GlActiveShaderProgram RPC.
@@ -4862,6 +5014,17 @@ func NewEGLExtClient(cc grpc.ClientConnInterface) *EGLExtClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLExtClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EGLExtToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EglDupNativeFenceFDANDROID calls the EglDupNativeFenceFDANDROID RPC.
 func (c *EGLExtClient) EglDupNativeFenceFDANDROID(ctx context.Context, handle int64, arg0 int64, arg1 int64) (int64, error) {
 	resp, err := c.svc.EglDupNativeFenceFDANDROID(ctx, &pb.EglDupNativeFenceFDANDROIDRequest{
@@ -4912,6 +5075,15 @@ func (c *EGLSurfaceClient) Equals(ctx context.Context, arg0 int64) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLSurfaceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ETC1UtilClient wraps the gRPC ETC1UtilService client.
 type ETC1UtilClient struct {
 	svc pb.ETC1UtilServiceClient
@@ -4922,6 +5094,17 @@ func NewETC1UtilClient(cc grpc.ClientConnInterface) *ETC1UtilClient {
 	return &ETC1UtilClient{
 		svc: pb.NewETC1UtilServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ETC1UtilClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ETC1UtilToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CompressTexture calls the CompressTexture RPC.
@@ -5040,6 +5223,15 @@ func (c *ETC1UtilETC1TextureClient) GetWidth(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ETC1UtilETC1TextureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MatrixClient wraps the gRPC MatrixService client.
 type MatrixClient struct {
 	svc pb.MatrixServiceClient
@@ -5050,6 +5242,17 @@ func NewMatrixClient(cc grpc.ClientConnInterface) *MatrixClient {
 	return &MatrixClient{
 		svc: pb.NewMatrixServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MatrixClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MatrixToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FrustumM calls the FrustumM RPC.
@@ -5345,6 +5548,15 @@ func (c *EGLDisplayClient) Equals(ctx context.Context, arg0 int64) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLDisplayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLES20Client wraps the gRPC GLES20Service client.
 type GLES20Client struct {
 	svc pb.GLES20ServiceClient
@@ -5355,6 +5567,17 @@ func NewGLES20Client(cc grpc.ClientConnInterface) *GLES20Client {
 	return &GLES20Client{
 		svc: pb.NewGLES20ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES20Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES20ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlActiveTexture calls the GlActiveTexture RPC.
@@ -7542,6 +7765,17 @@ func NewGLES10ExtClient(cc grpc.ClientConnInterface) *GLES10ExtClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *GLES10ExtClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES10ExtToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GlQueryMatrixxOES4 calls the GlQueryMatrixxOES4 RPC.
 func (c *GLES10ExtClient) GlQueryMatrixxOES4(ctx context.Context, handle int64, arg0 int64, arg1 int32, arg2 int64, arg3 int32) (int32, error) {
 	resp, err := c.svc.GlQueryMatrixxOES4(ctx, &pb.GlQueryMatrixxOES4Request{
@@ -7801,6 +8035,17 @@ func (c *GLSurfaceViewClient) SurfaceRedrawNeededAsync(ctx context.Context, hand
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLSurfaceViewToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLSurfaceViewEGLConfigChooserClient wraps the gRPC GLSurfaceViewEGLConfigChooserService client.
 type GLSurfaceViewEGLConfigChooserClient struct {
 	svc pb.GLSurfaceViewEGLConfigChooserServiceClient
@@ -7821,6 +8066,15 @@ func (c *GLSurfaceViewEGLConfigChooserClient) ChooseConfig(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewEGLConfigChooserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7860,6 +8114,15 @@ func (c *GLSurfaceViewEGLContextFactoryClient) DestroyContext(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewEGLContextFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLSurfaceViewEGLWindowSurfaceFactoryClient wraps the gRPC GLSurfaceViewEGLWindowSurfaceFactoryService client.
 type GLSurfaceViewEGLWindowSurfaceFactoryClient struct {
 	svc pb.GLSurfaceViewEGLWindowSurfaceFactoryServiceClient
@@ -7896,6 +8159,15 @@ func (c *GLSurfaceViewEGLWindowSurfaceFactoryClient) DestroySurface(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewEGLWindowSurfaceFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLSurfaceViewGLWrapperClient wraps the gRPC GLSurfaceViewGLWrapperService client.
 type GLSurfaceViewGLWrapperClient struct {
 	svc pb.GLSurfaceViewGLWrapperServiceClient
@@ -7915,6 +8187,15 @@ func (c *GLSurfaceViewGLWrapperClient) Wrap(ctx context.Context, arg0 int64) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewGLWrapperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7958,6 +8239,15 @@ func (c *GLSurfaceViewRendererClient) OnSurfaceCreated(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLSurfaceViewRendererClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLUClient wraps the gRPC GLUService client.
 type GLUClient struct {
 	svc pb.GLUServiceClient
@@ -7968,6 +8258,17 @@ func NewGLUClient(cc grpc.ClientConnInterface) *GLUClient {
 	return &GLUClient{
 		svc: pb.NewGLUServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLUClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLUToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GluErrorString calls the GluErrorString RPC.
@@ -8080,6 +8381,17 @@ func NewGLES11ExtClient(cc grpc.ClientConnInterface) *GLES11ExtClient {
 	return &GLES11ExtClient{
 		svc: pb.NewGLES11ExtServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES11ExtClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES11ExtToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlAlphaFuncxOES calls the GlAlphaFuncxOES RPC.
@@ -9434,6 +9746,15 @@ func (c *EGLObjectHandleClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLObjectHandleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GLES30Client wraps the gRPC GLES30Service client.
 type GLES30Client struct {
 	svc pb.GLES30ServiceClient
@@ -9444,6 +9765,17 @@ func NewGLES30Client(cc grpc.ClientConnInterface) *GLES30Client {
 	return &GLES30Client{
 		svc: pb.NewGLES30ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GLES30Client) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GLES30ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GlBeginQuery calls the GlBeginQuery RPC.
@@ -11442,6 +11774,15 @@ func NewGLES31ExtClient(cc grpc.ClientConnInterface) *GLES31ExtClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *GLES31ExtClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GlBlendBarrierKHR calls the GlBlendBarrierKHR RPC.
 func (c *GLES31ExtClient) GlBlendBarrierKHR(ctx context.Context) error {
 	_, err := c.svc.GlBlendBarrierKHR(ctx, &pb.GlBlendBarrierKHRRequest{})
@@ -11998,6 +12339,15 @@ func (c *GLES31ExtDebugProcKHRClient) OnMessage(ctx context.Context, arg0 int32,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GLES31ExtDebugProcKHRClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EGLContextClient wraps the gRPC EGLContextService client.
 type EGLContextClient struct {
 	svc pb.EGLContextServiceClient
@@ -12021,6 +12371,15 @@ func (c *EGLContextClient) Equals(ctx context.Context, arg0 int64) (bool, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EGLContextClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EGL15Client wraps the gRPC EGL15Service client.
 type EGL15Client struct {
 	svc pb.EGL15ServiceClient
@@ -12031,6 +12390,15 @@ func NewEGL15Client(cc grpc.ClientConnInterface) *EGL15Client {
 	return &EGL15Client{
 		svc: pb.NewEGL15ServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EGL15Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EglClientWaitSync calls the EglClientWaitSync RPC.

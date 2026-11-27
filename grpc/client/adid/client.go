@@ -21,6 +21,15 @@ func NewAdIdManagerClient(cc grpc.ClientConnInterface) *AdIdManagerClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AdIdManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Get calls the Get RPC.
 func (c *AdIdManagerClient) Get(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Get(ctx, &pb.GetRequest{
@@ -91,7 +100,7 @@ func (c *AdIdClient) IsLimitAdTrackingEnabled(ctx context.Context, handle int64)
 
 // ToString calls the ToString RPC.
 func (c *AdIdClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.AdIdToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {

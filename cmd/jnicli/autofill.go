@@ -12,6 +12,27 @@ var autofillCmd = &cobra.Command{
 	Short: "autofill service operations",
 }
 
+var autofillSanitizerCmd = &cobra.Command{
+	Use:   "sanitizer",
+	Short: "SanitizerService operations",
+}
+
+var autofillSanitizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSanitizerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillLuhnChecksumValidatorCmd = &cobra.Command{
 	Use:   "luhn-checksum-validator",
 	Short: "LuhnChecksumValidatorService operations",
@@ -62,7 +83,7 @@ var autofillLuhnChecksumValidatorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLuhnChecksumValidatorServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LuhnChecksumValidatorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -127,7 +148,7 @@ var autofillBatchUpdatesToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewBatchUpdatesServiceClient(grpcConn)
-		req := &pb.BatchUpdatesToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -220,6 +241,22 @@ var autofillBatchUpdatesBuilderUpdateTemplateCmd = &cobra.Command{
 	},
 }
 
+var autofillBatchUpdatesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBatchUpdatesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillSavedDatasetsInfoCallbackCmd = &cobra.Command{
 	Use:   "saved-datasets-info-callback",
 	Short: "SavedDatasetsInfoCallbackService operations",
@@ -237,6 +274,22 @@ var autofillSavedDatasetsInfoCallbackOnErrorCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillSavedDatasetsInfoCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSavedDatasetsInfoCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -272,7 +325,7 @@ var autofillSaveInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSaveInfoServiceClient(grpcConn)
-		req := &pb.SaveInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -501,6 +554,22 @@ var autofillSaveInfoBuilderSetValidatorCmd = &cobra.Command{
 	},
 }
 
+var autofillSaveInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSaveInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillSaveRequestCmd = &cobra.Command{
 	Use:   "save-request",
 	Short: "SaveRequestService operations",
@@ -592,6 +661,22 @@ var autofillSaveRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var autofillSaveRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSaveRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillFillCallbackCmd = &cobra.Command{
 	Use:   "fill-callback",
 	Short: "FillCallbackService operations",
@@ -628,6 +713,22 @@ var autofillFillCallbackOnSuccessCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSuccess(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillFillCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFillCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -688,7 +789,7 @@ var autofillDateTransformationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDateTransformationServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DateTransformationToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -753,7 +854,7 @@ var autofillImageTransformationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewImageTransformationServiceClient(grpcConn)
-		req := &pb.ImageTransformationToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -845,6 +946,43 @@ var autofillImageTransformationBuilderBuildCmd = &cobra.Command{
 		client := pb.NewImageTransformationBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillImageTransformationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageTransformationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillTransformationCmd = &cobra.Command{
+	Use:   "transformation",
+	Short: "TransformationService operations",
+}
+
+var autofillTransformationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransformationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1025,6 +1163,22 @@ var autofillServiceOnSessionDestroyedCmd = &cobra.Command{
 	},
 }
 
+var autofillServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillCharSequenceTransformationCmd = &cobra.Command{
 	Use:   "char-sequence-transformation",
 	Short: "CharSequenceTransformationService operations",
@@ -1053,7 +1207,7 @@ var autofillCharSequenceTransformationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCharSequenceTransformationServiceClient(grpcConn)
-		req := &pb.CharSequenceTransformationToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1123,6 +1277,22 @@ var autofillCharSequenceTransformationBuilderBuildCmd = &cobra.Command{
 		client := pb.NewCharSequenceTransformationBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillCharSequenceTransformationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharSequenceTransformationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1243,7 +1413,7 @@ var autofillSavedDatasetsInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSavedDatasetsInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SavedDatasetsInfoToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -1283,7 +1453,7 @@ var autofillFillResponseToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFillResponseServiceClient(grpcConn)
-		req := &pb.FillResponseToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1767,6 +1937,22 @@ var autofillFillResponseBuilderSetUserDataCmd = &cobra.Command{
 	},
 }
 
+var autofillFillResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFillResponseBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillFillContextCmd = &cobra.Command{
 	Use:   "fill-context",
 	Short: "FillContextService operations",
@@ -1843,7 +2029,7 @@ var autofillFillContextToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFillContextServiceClient(grpcConn)
-		req := &pb.FillContextToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1926,6 +2112,22 @@ var autofillSaveCallbackOnSuccess1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSuccess1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillSaveCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSaveCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2087,7 +2289,7 @@ var autofillInlinePresentationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewInlinePresentationServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.InlinePresentationToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2199,7 +2401,7 @@ var autofillDateValueSanitizerToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDateValueSanitizerServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DateValueSanitizerToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2376,7 +2578,7 @@ var autofillFillRequestToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFillRequestServiceClient(grpcConn)
-		req := &pb.FillRequestToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2435,7 +2637,7 @@ var autofillDatasetToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDatasetServiceClient(grpcConn)
-		req := &pb.DatasetToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2853,6 +3055,22 @@ var autofillDatasetBuilderSetValue6_7Cmd = &cobra.Command{
 	},
 }
 
+var autofillDatasetBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDatasetBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillFillEventHistoryCmd = &cobra.Command{
 	Use:   "fill-event-history",
 	Short: "FillEventHistoryService operations",
@@ -2929,7 +3147,7 @@ var autofillFillEventHistoryToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFillEventHistoryServiceClient(grpcConn)
-		req := &pb.FillEventHistoryToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3116,7 +3334,7 @@ var autofillFillEventHistoryEventToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFillEventHistoryEventServiceClient(grpcConn)
-		req := &pb.FillEventHistoryEventToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3153,7 +3371,7 @@ var autofillVisibilitySetterActionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewVisibilitySetterActionServiceClient(grpcConn)
-		req := &pb.VisibilitySetterActionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3227,9 +3445,41 @@ var autofillVisibilitySetterActionBuilderSetVisibilityCmd = &cobra.Command{
 	},
 }
 
+var autofillVisibilitySetterActionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisibilitySetterActionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillValidatorsCmd = &cobra.Command{
 	Use:   "validators",
 	Short: "ValidatorsService operations",
+}
+
+var autofillValidatorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValidatorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var autofillValidatorsAndCmd = &cobra.Command{
@@ -3358,6 +3608,22 @@ var autofillPresentationsGetMenuPresentationCmd = &cobra.Command{
 	},
 }
 
+var autofillPresentationsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresentationsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillPresentationsBuilderCmd = &cobra.Command{
 	Use:   "presentations-builder",
 	Short: "PresentationsBuilderService operations",
@@ -3455,6 +3721,22 @@ var autofillPresentationsBuilderSetMenuPresentationCmd = &cobra.Command{
 	},
 }
 
+var autofillPresentationsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresentationsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillFieldCmd = &cobra.Command{
 	Use:   "field",
 	Short: "FieldService operations",
@@ -3501,6 +3783,22 @@ var autofillFieldGetValueCmd = &cobra.Command{
 		client := pb.NewFieldServiceClient(grpcConn)
 		req := &pb.GetValueRequest{}
 		resp, err := client.GetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillFieldToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFieldServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3586,6 +3884,22 @@ var autofillFieldBuilderSetValueCmd = &cobra.Command{
 	},
 }
 
+var autofillFieldBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFieldBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillTextValueSanitizerCmd = &cobra.Command{
 	Use:   "text-value-sanitizer",
 	Short: "TextValueSanitizerService operations",
@@ -3639,7 +3953,7 @@ var autofillTextValueSanitizerToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTextValueSanitizerServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.TextValueSanitizerToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -3704,7 +4018,7 @@ var autofillCustomDescriptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCustomDescriptionServiceClient(grpcConn)
-		req := &pb.CustomDescriptionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3822,6 +4136,43 @@ var autofillCustomDescriptionBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var autofillCustomDescriptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCustomDescriptionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillOnClickActionCmd = &cobra.Command{
+	Use:   "on-click-action",
+	Short: "OnClickActionService operations",
+}
+
+var autofillOnClickActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnClickActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillFieldClassificationCmd = &cobra.Command{
 	Use:   "field-classification",
 	Short: "FieldClassificationService operations",
@@ -3850,7 +4201,7 @@ var autofillFieldClassificationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFieldClassificationServiceClient(grpcConn)
-		req := &pb.FieldClassificationToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3903,7 +4254,7 @@ var autofillFieldClassificationMatchToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFieldClassificationMatchServiceClient(grpcConn)
-		req := &pb.FieldClassificationMatchToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3965,7 +4316,7 @@ var autofillRegexValidatorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRegexValidatorServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.RegexValidatorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -4081,7 +4432,7 @@ var autofillUserDataToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUserDataServiceClient(grpcConn)
-		req := &pb.UserDataToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -4275,6 +4626,43 @@ var autofillUserDataBuilderSetFieldClassificationAlgorithmForCategoryCmd = &cobr
 			req.Arg2 = v
 		}
 		resp, err := client.SetFieldClassificationAlgorithmForCategory(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillUserDataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUserDataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillValidatorCmd = &cobra.Command{
+	Use:   "validator",
+	Short: "ValidatorService operations",
+}
+
+var autofillValidatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValidatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4854,6 +5242,22 @@ var autofillManagerUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var autofillManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillManagerAutofillCallbackCmd = &cobra.Command{
 	Use:   "manager-autofill-callback",
 	Short: "ManagerAutofillCallbackService operations",
@@ -4906,6 +5310,22 @@ var autofillManagerAutofillCallbackOnAutofillEvent3_1Cmd = &cobra.Command{
 	},
 }
 
+var autofillManagerAutofillCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAutofillCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var autofillVirtualViewFillInfoCmd = &cobra.Command{
 	Use:   "virtual-view-fill-info",
 	Short: "VirtualViewFillInfoService operations",
@@ -4920,6 +5340,22 @@ var autofillVirtualViewFillInfoGetAutofillHintsCmd = &cobra.Command{
 		client := pb.NewVirtualViewFillInfoServiceClient(grpcConn)
 		req := &pb.GetAutofillHintsRequest{}
 		resp, err := client.GetAutofillHints(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillVirtualViewFillInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVirtualViewFillInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4960,6 +5396,22 @@ var autofillVirtualViewFillInfoBuilderSetAutofillHintsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetAutofillHints(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var autofillVirtualViewFillInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVirtualViewFillInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5110,7 +5562,7 @@ var autofillIdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIdServiceClient(grpcConn)
-		req := &pb.IdToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -5354,7 +5806,7 @@ var autofillValueToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewValueServiceClient(grpcConn)
-		req := &pb.IdToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -5462,6 +5914,8 @@ var autofillValueForToggleCmd = &cobra.Command{
 }
 
 func init() {
+	autofillSanitizerCmd.AddCommand(autofillSanitizerToStringCmd)
+	autofillCmd.AddCommand(autofillSanitizerCmd)
 	autofillLuhnChecksumValidatorNewLuhnChecksumValidatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillLuhnChecksumValidatorCmd.AddCommand(autofillLuhnChecksumValidatorNewLuhnChecksumValidatorCmd)
 	autofillLuhnChecksumValidatorDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -5485,9 +5939,11 @@ func init() {
 	autofillBatchUpdatesBuilderCmd.AddCommand(autofillBatchUpdatesBuilderTransformChildCmd)
 	autofillBatchUpdatesBuilderUpdateTemplateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillBatchUpdatesBuilderCmd.AddCommand(autofillBatchUpdatesBuilderUpdateTemplateCmd)
+	autofillBatchUpdatesBuilderCmd.AddCommand(autofillBatchUpdatesBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillBatchUpdatesBuilderCmd)
 	autofillSavedDatasetsInfoCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	autofillSavedDatasetsInfoCallbackCmd.AddCommand(autofillSavedDatasetsInfoCallbackOnErrorCmd)
+	autofillSavedDatasetsInfoCallbackCmd.AddCommand(autofillSavedDatasetsInfoCallbackToStringCmd)
 	autofillCmd.AddCommand(autofillSavedDatasetsInfoCallbackCmd)
 	autofillSaveInfoCmd.AddCommand(autofillSaveInfoDescribeContentsCmd)
 	autofillSaveInfoCmd.AddCommand(autofillSaveInfoToStringCmd)
@@ -5516,6 +5972,7 @@ func init() {
 	autofillSaveInfoBuilderCmd.AddCommand(autofillSaveInfoBuilderSetTriggerIdCmd)
 	autofillSaveInfoBuilderSetValidatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillSaveInfoBuilderCmd.AddCommand(autofillSaveInfoBuilderSetValidatorCmd)
+	autofillSaveInfoBuilderCmd.AddCommand(autofillSaveInfoBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillSaveInfoBuilderCmd)
 	autofillSaveRequestCmd.AddCommand(autofillSaveRequestDescribeContentsCmd)
 	autofillSaveRequestCmd.AddCommand(autofillSaveRequestGetClientStateCmd)
@@ -5524,11 +5981,13 @@ func init() {
 	autofillSaveRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillSaveRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	autofillSaveRequestCmd.AddCommand(autofillSaveRequestWriteToParcelCmd)
+	autofillSaveRequestCmd.AddCommand(autofillSaveRequestToStringCmd)
 	autofillCmd.AddCommand(autofillSaveRequestCmd)
 	autofillFillCallbackOnFailureCmd.Flags().String("arg0", "", "arg0 (string)")
 	autofillFillCallbackCmd.AddCommand(autofillFillCallbackOnFailureCmd)
 	autofillFillCallbackOnSuccessCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillFillCallbackCmd.AddCommand(autofillFillCallbackOnSuccessCmd)
+	autofillFillCallbackCmd.AddCommand(autofillFillCallbackToStringCmd)
 	autofillCmd.AddCommand(autofillFillCallbackCmd)
 	autofillDateTransformationNewDateTransformationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillDateTransformationNewDateTransformationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5556,7 +6015,10 @@ func init() {
 	autofillImageTransformationBuilderAddOption3_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	autofillImageTransformationBuilderCmd.AddCommand(autofillImageTransformationBuilderAddOption3_1Cmd)
 	autofillImageTransformationBuilderCmd.AddCommand(autofillImageTransformationBuilderBuildCmd)
+	autofillImageTransformationBuilderCmd.AddCommand(autofillImageTransformationBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillImageTransformationBuilderCmd)
+	autofillTransformationCmd.AddCommand(autofillTransformationToStringCmd)
+	autofillCmd.AddCommand(autofillTransformationCmd)
 	autofillServiceCmd.AddCommand(autofillServiceGetFillEventHistoryCmd)
 	autofillServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillServiceCmd.AddCommand(autofillServiceOnBindCmd)
@@ -5574,6 +6036,7 @@ func init() {
 	autofillServiceCmd.AddCommand(autofillServiceOnSavedDatasetsInfoRequestCmd)
 	autofillServiceOnSessionDestroyedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillServiceCmd.AddCommand(autofillServiceOnSessionDestroyedCmd)
+	autofillServiceCmd.AddCommand(autofillServiceToStringCmd)
 	autofillCmd.AddCommand(autofillServiceCmd)
 	autofillCharSequenceTransformationCmd.AddCommand(autofillCharSequenceTransformationDescribeContentsCmd)
 	autofillCharSequenceTransformationCmd.AddCommand(autofillCharSequenceTransformationToStringCmd)
@@ -5586,6 +6049,7 @@ func init() {
 	autofillCharSequenceTransformationBuilderAddFieldCmd.Flags().String("arg2", "", "arg2 (string)")
 	autofillCharSequenceTransformationBuilderCmd.AddCommand(autofillCharSequenceTransformationBuilderAddFieldCmd)
 	autofillCharSequenceTransformationBuilderCmd.AddCommand(autofillCharSequenceTransformationBuilderBuildCmd)
+	autofillCharSequenceTransformationBuilderCmd.AddCommand(autofillCharSequenceTransformationBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillCharSequenceTransformationBuilderCmd)
 	autofillSavedDatasetsInfoNewSavedDatasetsInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	autofillSavedDatasetsInfoNewSavedDatasetsInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -5662,6 +6126,7 @@ func init() {
 	autofillFillResponseBuilderCmd.AddCommand(autofillFillResponseBuilderSetShowSaveDialogIconCmd)
 	autofillFillResponseBuilderSetUserDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillFillResponseBuilderCmd.AddCommand(autofillFillResponseBuilderSetUserDataCmd)
+	autofillFillResponseBuilderCmd.AddCommand(autofillFillResponseBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillFillResponseBuilderCmd)
 	autofillFillContextCmd.AddCommand(autofillFillContextDescribeContentsCmd)
 	autofillFillContextCmd.AddCommand(autofillFillContextGetFocusedIdCmd)
@@ -5677,6 +6142,7 @@ func init() {
 	autofillSaveCallbackCmd.AddCommand(autofillSaveCallbackOnSuccess0Cmd)
 	autofillSaveCallbackOnSuccess1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillSaveCallbackCmd.AddCommand(autofillSaveCallbackOnSuccess1_1Cmd)
+	autofillSaveCallbackCmd.AddCommand(autofillSaveCallbackToStringCmd)
 	autofillCmd.AddCommand(autofillSaveCallbackCmd)
 	autofillInlinePresentationNewInlinePresentationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillInlinePresentationNewInlinePresentationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -5794,6 +6260,7 @@ func init() {
 	autofillDatasetBuilderSetValue6_7Cmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	autofillDatasetBuilderSetValue6_7Cmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	autofillDatasetBuilderCmd.AddCommand(autofillDatasetBuilderSetValue6_7Cmd)
+	autofillDatasetBuilderCmd.AddCommand(autofillDatasetBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillDatasetBuilderCmd)
 	autofillFillEventHistoryCmd.AddCommand(autofillFillEventHistoryDescribeContentsCmd)
 	autofillFillEventHistoryCmd.AddCommand(autofillFillEventHistoryGetClientStateCmd)
@@ -5825,7 +6292,9 @@ func init() {
 	autofillVisibilitySetterActionBuilderSetVisibilityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	autofillVisibilitySetterActionBuilderSetVisibilityCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	autofillVisibilitySetterActionBuilderCmd.AddCommand(autofillVisibilitySetterActionBuilderSetVisibilityCmd)
+	autofillVisibilitySetterActionBuilderCmd.AddCommand(autofillVisibilitySetterActionBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillVisibilitySetterActionBuilderCmd)
+	autofillValidatorsCmd.AddCommand(autofillValidatorsToStringCmd)
 	autofillValidatorsAndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillValidatorsCmd.AddCommand(autofillValidatorsAndCmd)
 	autofillValidatorsNotCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5837,6 +6306,7 @@ func init() {
 	autofillPresentationsCmd.AddCommand(autofillPresentationsGetInlinePresentationCmd)
 	autofillPresentationsCmd.AddCommand(autofillPresentationsGetInlineTooltipPresentationCmd)
 	autofillPresentationsCmd.AddCommand(autofillPresentationsGetMenuPresentationCmd)
+	autofillPresentationsCmd.AddCommand(autofillPresentationsToStringCmd)
 	autofillCmd.AddCommand(autofillPresentationsCmd)
 	autofillPresentationsBuilderCmd.AddCommand(autofillPresentationsBuilderBuildCmd)
 	autofillPresentationsBuilderSetDialogPresentationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5847,10 +6317,12 @@ func init() {
 	autofillPresentationsBuilderCmd.AddCommand(autofillPresentationsBuilderSetInlineTooltipPresentationCmd)
 	autofillPresentationsBuilderSetMenuPresentationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillPresentationsBuilderCmd.AddCommand(autofillPresentationsBuilderSetMenuPresentationCmd)
+	autofillPresentationsBuilderCmd.AddCommand(autofillPresentationsBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillPresentationsBuilderCmd)
 	autofillFieldCmd.AddCommand(autofillFieldGetFilterCmd)
 	autofillFieldCmd.AddCommand(autofillFieldGetPresentationsCmd)
 	autofillFieldCmd.AddCommand(autofillFieldGetValueCmd)
+	autofillFieldCmd.AddCommand(autofillFieldToStringCmd)
 	autofillCmd.AddCommand(autofillFieldCmd)
 	autofillFieldBuilderCmd.AddCommand(autofillFieldBuilderBuildCmd)
 	autofillFieldBuilderSetFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5859,6 +6331,7 @@ func init() {
 	autofillFieldBuilderCmd.AddCommand(autofillFieldBuilderSetPresentationsCmd)
 	autofillFieldBuilderSetValueCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillFieldBuilderCmd.AddCommand(autofillFieldBuilderSetValueCmd)
+	autofillFieldBuilderCmd.AddCommand(autofillFieldBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillFieldBuilderCmd)
 	autofillTextValueSanitizerNewTextValueSanitizerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillTextValueSanitizerNewTextValueSanitizerCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -5888,7 +6361,10 @@ func init() {
 	autofillCustomDescriptionBuilderBatchUpdateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	autofillCustomDescriptionBuilderCmd.AddCommand(autofillCustomDescriptionBuilderBatchUpdateCmd)
 	autofillCustomDescriptionBuilderCmd.AddCommand(autofillCustomDescriptionBuilderBuildCmd)
+	autofillCustomDescriptionBuilderCmd.AddCommand(autofillCustomDescriptionBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillCustomDescriptionBuilderCmd)
+	autofillOnClickActionCmd.AddCommand(autofillOnClickActionToStringCmd)
+	autofillCmd.AddCommand(autofillOnClickActionCmd)
 	autofillFieldClassificationCmd.AddCommand(autofillFieldClassificationGetMatchesCmd)
 	autofillFieldClassificationCmd.AddCommand(autofillFieldClassificationToStringCmd)
 	autofillCmd.AddCommand(autofillFieldClassificationCmd)
@@ -5934,7 +6410,10 @@ func init() {
 	autofillUserDataBuilderSetFieldClassificationAlgorithmForCategoryCmd.Flags().String("arg1", "", "arg1 (string)")
 	autofillUserDataBuilderSetFieldClassificationAlgorithmForCategoryCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	autofillUserDataBuilderCmd.AddCommand(autofillUserDataBuilderSetFieldClassificationAlgorithmForCategoryCmd)
+	autofillUserDataBuilderCmd.AddCommand(autofillUserDataBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillUserDataBuilderCmd)
+	autofillValidatorCmd.AddCommand(autofillValidatorToStringCmd)
+	autofillCmd.AddCommand(autofillValidatorCmd)
 	autofillManagerCmd.AddCommand(autofillManagerCancelCmd)
 	autofillManagerCmd.AddCommand(autofillManagerCommitCmd)
 	autofillManagerCmd.AddCommand(autofillManagerDisableAutofillServicesCmd)
@@ -5994,6 +6473,7 @@ func init() {
 	autofillManagerCmd.AddCommand(autofillManagerShowAutofillDialog2_1Cmd)
 	autofillManagerUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillManagerCmd.AddCommand(autofillManagerUnregisterCallbackCmd)
+	autofillManagerCmd.AddCommand(autofillManagerToStringCmd)
 	autofillCmd.AddCommand(autofillManagerCmd)
 	autofillManagerAutofillCallbackOnAutofillEvent2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillManagerAutofillCallbackOnAutofillEvent2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -6002,12 +6482,15 @@ func init() {
 	autofillManagerAutofillCallbackOnAutofillEvent3_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	autofillManagerAutofillCallbackOnAutofillEvent3_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	autofillManagerAutofillCallbackCmd.AddCommand(autofillManagerAutofillCallbackOnAutofillEvent3_1Cmd)
+	autofillManagerAutofillCallbackCmd.AddCommand(autofillManagerAutofillCallbackToStringCmd)
 	autofillCmd.AddCommand(autofillManagerAutofillCallbackCmd)
 	autofillVirtualViewFillInfoCmd.AddCommand(autofillVirtualViewFillInfoGetAutofillHintsCmd)
+	autofillVirtualViewFillInfoCmd.AddCommand(autofillVirtualViewFillInfoToStringCmd)
 	autofillCmd.AddCommand(autofillVirtualViewFillInfoCmd)
 	autofillVirtualViewFillInfoBuilderCmd.AddCommand(autofillVirtualViewFillInfoBuilderBuildCmd)
 	autofillVirtualViewFillInfoBuilderSetAutofillHintsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	autofillVirtualViewFillInfoBuilderCmd.AddCommand(autofillVirtualViewFillInfoBuilderSetAutofillHintsCmd)
+	autofillVirtualViewFillInfoBuilderCmd.AddCommand(autofillVirtualViewFillInfoBuilderToStringCmd)
 	autofillCmd.AddCommand(autofillVirtualViewFillInfoBuilderCmd)
 	autofillIdCmd.AddCommand(autofillIdDescribeContentsCmd)
 	autofillIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

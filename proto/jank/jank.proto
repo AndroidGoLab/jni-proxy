@@ -85,6 +85,14 @@ message GetWidgetStateResponse {
   string result = 1;
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewRelativeFrameTimeHistogramRequest {
 }
 
@@ -126,6 +134,7 @@ service AppJankStatsService {
   rpc GetWidgetCategory (GetWidgetCategoryRequest) returns (GetWidgetCategoryResponse);
   rpc GetWidgetId (GetWidgetIdRequest) returns (GetWidgetIdResponse);
   rpc GetWidgetState (GetWidgetStateRequest) returns (GetWidgetStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RelativeFrameTimeHistogramService {
@@ -133,4 +142,5 @@ service RelativeFrameTimeHistogramService {
   rpc AddRelativeFrameTimeMillis (AddRelativeFrameTimeMillisRequest) returns (AddRelativeFrameTimeMillisResponse);
   rpc GetBucketCounters (GetBucketCountersRequest) returns (GetBucketCountersResponse);
   rpc GetBucketEndpointsMillis (GetBucketEndpointsMillisRequest) returns (GetBucketEndpointsMillisResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

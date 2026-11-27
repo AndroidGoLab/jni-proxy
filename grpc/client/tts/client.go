@@ -97,6 +97,15 @@ func (c *SynthesisCallbackClient) Start(ctx context.Context, arg0 int32, arg1 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SynthesisCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VoiceClient wraps the gRPC VoiceService client.
 type VoiceClient struct {
 	svc pb.VoiceServiceClient
@@ -211,7 +220,7 @@ func (c *VoiceClient) IsNetworkConnectionRequired(ctx context.Context, handle in
 
 // ToString calls the ToString RPC.
 func (c *VoiceClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.VoiceToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -352,6 +361,17 @@ func (c *SynthesisRequestClient) GetVoiceName(ctx context.Context, handle int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SynthesisRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SynthesisRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UtteranceProgressListenerClient wraps the gRPC UtteranceProgressListenerService client.
 type UtteranceProgressListenerClient struct {
 	svc pb.UtteranceProgressListenerServiceClient
@@ -437,6 +457,15 @@ func (c *UtteranceProgressListenerClient) OnStop(ctx context.Context, arg0 strin
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UtteranceProgressListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextToSpeechServiceClient wraps the gRPC TextToSpeechServiceService client.
 type TextToSpeechServiceClient struct {
 	svc pb.TextToSpeechServiceServiceClient
@@ -512,6 +541,15 @@ func (c *TextToSpeechServiceClient) OnLoadVoice(ctx context.Context, arg0 string
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextToSpeechServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

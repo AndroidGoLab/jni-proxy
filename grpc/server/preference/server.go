@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/preference"
@@ -135,6 +134,56 @@ func (s *SwitchPreferenceServer) SetSwitchTextOn1_1(ctx context.Context, req *pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSwitchTextOn1_1Response{}, nil
+}
+
+func (s *SwitchPreferenceServer) ToString(ctx context.Context, req *pb.SwitchPreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SwitchPreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// CheckBoxPreferenceServer implements pb.CheckBoxPreferenceServiceServer.
+type CheckBoxPreferenceServer struct {
+	pb.UnimplementedCheckBoxPreferenceServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CheckBoxPreferenceServer) NewCheckBoxPreference(ctx context.Context, req *pb.NewCheckBoxPreferenceRequest) (*pb.NewCheckBoxPreferenceResponse, error) {
+	obj, err := jnipkg.NewCheckBoxPreference(s.Ctx.VM, s.Ctx.Obj)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCheckBoxPreferenceResponse{Result: handle}, nil
+}
+
+func (s *CheckBoxPreferenceServer) ToString(ctx context.Context, req *pb.CheckBoxPreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CheckBoxPreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PreferenceServer implements pb.PreferenceServiceServer.
@@ -1133,7 +1182,7 @@ func (s *PreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PreferenceServer) ToString(ctx context.Context, req *pb.PreferenceToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1276,6 +1325,20 @@ func (s *RingtonePreferenceServer) SetShowSilent(ctx context.Context, req *pb.Se
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShowSilentResponse{}, nil
+}
+
+func (s *RingtonePreferenceServer) ToString(ctx context.Context, req *pb.RingtonePreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RingtonePreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MultiSelectListPreferenceServer implements pb.MultiSelectListPreferenceServiceServer.
@@ -1435,6 +1498,20 @@ func (s *MultiSelectListPreferenceServer) SetEntryValues1_1(ctx context.Context,
 	return &pb.SetEntryValues1_1Response{}, nil
 }
 
+func (s *MultiSelectListPreferenceServer) ToString(ctx context.Context, req *pb.MultiSelectListPreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EditTextPreferenceServer implements pb.EditTextPreferenceServiceServer.
 type EditTextPreferenceServer struct {
 	pb.UnimplementedEditTextPreferenceServiceServer
@@ -1519,6 +1596,20 @@ func (s *EditTextPreferenceServer) ShouldDisableDependents(ctx context.Context, 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
+}
+
+func (s *EditTextPreferenceServer) ToString(ctx context.Context, req *pb.EditTextPreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EditTextPreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ListPreferenceServer implements pb.ListPreferenceServiceServer.
@@ -1754,6 +1845,20 @@ func (s *ListPreferenceServer) SetValueIndex(ctx context.Context, req *pb.SetVal
 	return &pb.SetValueIndexResponse{}, nil
 }
 
+func (s *ListPreferenceServer) ToString(ctx context.Context, req *pb.ListPreferenceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CategoryServer implements pb.CategoryServiceServer.
 type CategoryServer struct {
 	pb.UnimplementedCategoryServiceServer
@@ -1802,4 +1907,18 @@ func (s *CategoryServer) ShouldDisableDependents(ctx context.Context, req *pb.Sh
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
+}
+
+func (s *CategoryServer) ToString(ctx context.Context, req *pb.CategoryToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Category{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -27,6 +27,13 @@ message SetQuotaForOriginRequest {
 message SetQuotaForOriginResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetInstanceRequest {
 }
 
@@ -1852,6 +1859,10 @@ message ZoomOutResponse {
   bool result = 1;
 }
 
+message WebViewToStringRequest {
+  int64 handle = 1;
+}
+
 message ClearClientCertPreferencesRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -2190,6 +2201,10 @@ message ShouldOverrideUrlLoading2_1Response {
   bool result = 1;
 }
 
+message WebViewClientToStringRequest {
+  int64 handle = 1;
+}
+
 message ResetSyncRequest {
 }
 
@@ -2369,6 +2384,10 @@ message NewURLUtilRequest {
 
 message NewURLUtilResponse {
   int64 result = 1;
+}
+
+message URLUtilToStringRequest {
+  int64 handle = 1;
 }
 
 message ComposeSearchUrlRequest {
@@ -2845,6 +2864,10 @@ message OnShowCustomView3_1Request {
 message OnShowCustomView3_1Response {
 }
 
+message WebChromeClientToStringRequest {
+  int64 handle = 1;
+}
+
 message OnCustomViewHiddenRequest {
 }
 
@@ -2949,6 +2972,10 @@ message GetLabelRequest {
 
 message GetLabelResponse {
   string result = 1;
+}
+
+message DateSorterToStringRequest {
+  int64 handle = 1;
 }
 
 message GetEmbeddedViewRequest {
@@ -3062,6 +3089,10 @@ message SetStatusCodeAndReasonPhraseRequest {
 message SetStatusCodeAndReasonPhraseResponse {
 }
 
+message WebResourceResponseToStringRequest {
+  int64 handle = 1;
+}
+
 message NewConsoleMessageRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -3103,6 +3134,10 @@ message SourceIdRequest {
 
 message SourceIdResponse {
   string result = 1;
+}
+
+message ConsoleMessageToStringRequest {
+  int64 handle = 1;
 }
 
 message ConfirmRequest {
@@ -3254,6 +3289,10 @@ message GetPortsResponse {
   int64 result = 1;
 }
 
+message WebMessageToStringRequest {
+  int64 handle = 1;
+}
+
 message NewWebViewFragmentRequest {
 }
 
@@ -3292,6 +3331,10 @@ message OnDestroyViewRequest {
 }
 
 message OnDestroyViewResponse {
+}
+
+message WebViewFragmentToStringRequest {
+  int64 handle = 1;
 }
 
 message DenyRequest {
@@ -3449,6 +3492,10 @@ message ShouldInterceptRequestResponse {
   int64 result = 1;
 }
 
+message ServiceWorkerClientToStringRequest {
+  int64 handle = 1;
+}
+
 message WebViewDatabaseClearFormDataRequest {
 }
 
@@ -3528,6 +3575,7 @@ service WebStorageService {
   rpc DeleteAllData (DeleteAllDataRequest) returns (DeleteAllDataResponse);
   rpc DeleteOrigin (DeleteOriginRequest) returns (DeleteOriginResponse);
   rpc SetQuotaForOrigin (SetQuotaForOriginRequest) returns (SetQuotaForOriginResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -3535,21 +3583,25 @@ service WebStorageOriginService {
   rpc GetOrigin (GetOriginRequest) returns (GetOriginResponse);
   rpc GetQuota (GetQuotaRequest) returns (GetQuotaResponse);
   rpc GetUsage (GetUsageRequest) returns (GetUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebStorageQuotaUpdaterService {
   rpc UpdateQuota (UpdateQuotaRequest) returns (UpdateQuotaResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SslErrorHandlerService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc Proceed (ProceedRequest) returns (ProceedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HttpAuthHandlerService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc Proceed (HttpAuthHandlerProceedRequest) returns (ProceedResponse);
   rpc UseHttpAuthUsernamePassword (UseHttpAuthUsernamePasswordRequest) returns (UseHttpAuthUsernamePasswordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebSettingsService {
@@ -3649,30 +3701,36 @@ service WebSettingsService {
   rpc SetUserAgentString (SetUserAgentStringRequest) returns (SetUserAgentStringResponse);
   rpc SupportMultipleWindows (SupportMultipleWindowsRequest) returns (SupportMultipleWindowsResponse);
   rpc SupportZoom (SupportZoomRequest) returns (SupportZoomResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultUserAgent (GetDefaultUserAgentRequest) returns (GetDefaultUserAgentResponse);
 }
 
 service WebSettingsLayoutAlgorithmService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service WebSettingsPluginStateService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service WebSettingsRenderPriorityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service WebSettingsTextSizeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service WebSettingsZoomDensityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -3807,6 +3865,7 @@ service WebViewService {
   rpc ZoomBy (ZoomByRequest) returns (ZoomByResponse);
   rpc ZoomIn (ZoomInRequest) returns (ZoomInResponse);
   rpc ZoomOut (ZoomOutRequest) returns (ZoomOutResponse);
+  rpc ToString (WebViewToStringRequest) returns (ToStringResponse);
   rpc ClearClientCertPreferences (ClearClientCertPreferencesRequest) returns (ClearClientCertPreferencesResponse);
   rpc DisableWebView (DisableWebViewRequest) returns (DisableWebViewResponse);
   rpc EnableSlowWholeDocumentDraw (EnableSlowWholeDocumentDrawRequest) returns (EnableSlowWholeDocumentDrawResponse);
@@ -3820,24 +3879,33 @@ service WebViewService {
 
 service WebViewFindListenerService {
   rpc OnFindResultReceived (OnFindResultReceivedRequest) returns (OnFindResultReceivedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewHitTestResultService {
   rpc GetExtra (GetExtraRequest) returns (GetExtraResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewPictureListenerService {
   rpc OnNewPicture (OnNewPictureRequest) returns (OnNewPictureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewVisualStateCallbackService {
   rpc OnComplete (OnCompleteRequest) returns (OnCompleteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service WebViewWebViewTransportService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceWorkerControllerService {
   rpc GetServiceWorkerWebSettings (GetServiceWorkerWebSettingsRequest) returns (GetServiceWorkerWebSettingsResponse);
   rpc SetServiceWorkerClient (SetServiceWorkerClientRequest) returns (SetServiceWorkerClientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -3864,6 +3932,7 @@ service WebViewClientService {
   rpc ShouldOverrideKeyEvent (ShouldOverrideKeyEventRequest) returns (ShouldOverrideKeyEventResponse);
   rpc ShouldOverrideUrlLoading2 (ShouldOverrideUrlLoading2Request) returns (ShouldOverrideUrlLoading2Response);
   rpc ShouldOverrideUrlLoading2_1 (ShouldOverrideUrlLoading2_1Request) returns (ShouldOverrideUrlLoading2_1Response);
+  rpc ToString (WebViewClientToStringRequest) returns (ToStringResponse);
 }
 
 service CookieSyncManagerService {
@@ -3872,6 +3941,7 @@ service CookieSyncManagerService {
   rpc StartSync (StartSyncRequest) returns (StartSyncResponse);
   rpc StopSync (StopSyncRequest) returns (StopSyncResponse);
   rpc Sync (SyncRequest) returns (SyncResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateInstance (CreateInstanceRequest) returns (CreateInstanceResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
@@ -3880,16 +3950,19 @@ service GeolocationPermissionsService {
   rpc Allow (AllowRequest) returns (AllowResponse);
   rpc Clear (ClearRequest) returns (ClearResponse);
   rpc ClearAll (ClearAllRequest) returns (ClearAllResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service GeolocationPermissionsCallbackService {
   rpc Invoke (InvokeRequest) returns (InvokeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewRenderProcessClientService {
   rpc OnRenderProcessResponsive (OnRenderProcessResponsiveRequest) returns (OnRenderProcessResponsiveResponse);
   rpc OnRenderProcessUnresponsive (OnRenderProcessUnresponsiveRequest) returns (OnRenderProcessUnresponsiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CookieManagerService {
@@ -3904,6 +3977,7 @@ service CookieManagerService {
   rpc SetAcceptCookie (SetAcceptCookieRequest) returns (SetAcceptCookieResponse);
   rpc SetAcceptThirdPartyCookies (SetAcceptThirdPartyCookiesRequest) returns (SetAcceptThirdPartyCookiesResponse);
   rpc SetCookie (SetCookieRequest) returns (SetCookieResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AllowFileSchemeCookies (AllowFileSchemeCookiesRequest) returns (AllowFileSchemeCookiesResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
   rpc SetAcceptFileSchemeCookies (SetAcceptFileSchemeCookiesRequest) returns (SetAcceptFileSchemeCookiesResponse);
@@ -3911,6 +3985,7 @@ service CookieManagerService {
 
 service URLUtilService {
   rpc NewURLUtil (NewURLUtilRequest) returns (NewURLUtilResponse);
+  rpc ToString (URLUtilToStringRequest) returns (ToStringResponse);
   rpc ComposeSearchUrl (ComposeSearchUrlRequest) returns (ComposeSearchUrlResponse);
   rpc Decode (DecodeRequest) returns (DecodeResponse);
   rpc GuessFileName (GuessFileNameRequest) returns (GuessFileNameResponse);
@@ -3937,12 +4012,14 @@ service ClientCertRequestService {
   rpc GetPrincipals (GetPrincipalsRequest) returns (GetPrincipalsResponse);
   rpc Ignore (IgnoreRequest) returns (IgnoreResponse);
   rpc Proceed (ClientCertRequestProceedRequest) returns (ProceedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TracingConfigService {
   rpc GetCustomIncludedCategories (GetCustomIncludedCategoriesRequest) returns (GetCustomIncludedCategoriesResponse);
   rpc GetPredefinedCategories (GetPredefinedCategoriesRequest) returns (GetPredefinedCategoriesResponse);
   rpc GetTracingMode (GetTracingModeRequest) returns (GetTracingModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TracingConfigBuilderService {
@@ -3950,6 +4027,7 @@ service TracingConfigBuilderService {
   rpc AddCategories1_1 (AddCategories1_1Request) returns (AddCategories1_1Response);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetTracingMode (SetTracingModeRequest) returns (SetTracingModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebChromeClientService {
@@ -3978,10 +4056,12 @@ service WebChromeClientService {
   rpc OnRequestFocus (OnRequestFocusRequest) returns (OnRequestFocusResponse);
   rpc OnShowCustomView2 (OnShowCustomView2Request) returns (OnShowCustomView2Response);
   rpc OnShowCustomView3_1 (OnShowCustomView3_1Request) returns (OnShowCustomView3_1Response);
+  rpc ToString (WebChromeClientToStringRequest) returns (ToStringResponse);
 }
 
 service WebChromeClientCustomViewCallbackService {
   rpc OnCustomViewHidden (OnCustomViewHiddenRequest) returns (OnCustomViewHiddenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebChromeClientFileChooserParamsService {
@@ -3991,6 +4071,7 @@ service WebChromeClientFileChooserParamsService {
   rpc GetMode (GetModeRequest) returns (GetModeResponse);
   rpc GetTitle (WebChromeClientFileChooserParamsGetTitleRequest) returns (WebChromeClientFileChooserParamsGetTitleResponse);
   rpc IsCaptureEnabled (IsCaptureEnabledRequest) returns (IsCaptureEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ParseResult (ParseResultRequest) returns (ParseResultResponse);
 }
 
@@ -4003,11 +4084,13 @@ service ServiceWorkerWebSettingsService {
   rpc SetAllowFileAccess (SetAllowFileAccessRequest) returns (SetAllowFileAccessResponse);
   rpc SetBlockNetworkLoads (SetBlockNetworkLoadsRequest) returns (SetBlockNetworkLoadsResponse);
   rpc SetCacheMode (SetCacheModeRequest) returns (SetCacheModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderProcessGoneDetailService {
   rpc DidCrash (DidCrashRequest) returns (DidCrashResponse);
   rpc RendererPriorityAtExit (RendererPriorityAtExitRequest) returns (RendererPriorityAtExitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DateSorterService {
@@ -4015,15 +4098,22 @@ service DateSorterService {
   rpc GetBoundary (GetBoundaryRequest) returns (GetBoundaryResponse);
   rpc GetIndex (GetIndexRequest) returns (GetIndexResponse);
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
+  rpc ToString (DateSorterToStringRequest) returns (ToStringResponse);
 }
 
 service PluginStubService {
   rpc GetEmbeddedView (GetEmbeddedViewRequest) returns (GetEmbeddedViewResponse);
   rpc GetFullScreenView (GetFullScreenViewRequest) returns (GetFullScreenViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ValueCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewRenderProcessService {
   rpc Terminate (TerminateRequest) returns (TerminateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebResourceResponseService {
@@ -4037,6 +4127,7 @@ service WebResourceResponseService {
   rpc SetEncoding (SetEncodingRequest) returns (SetEncodingResponse);
   rpc SetMimeType (SetMimeTypeRequest) returns (SetMimeTypeResponse);
   rpc SetStatusCodeAndReasonPhrase (SetStatusCodeAndReasonPhraseRequest) returns (SetStatusCodeAndReasonPhraseResponse);
+  rpc ToString (WebResourceResponseToStringRequest) returns (ToStringResponse);
 }
 
 service ConsoleMessageService {
@@ -4045,30 +4136,36 @@ service ConsoleMessageService {
   rpc Message (MessageRequest) returns (MessageResponse);
   rpc MessageLevel (MessageLevelRequest) returns (MessageLevelResponse);
   rpc SourceId (SourceIdRequest) returns (SourceIdResponse);
+  rpc ToString (ConsoleMessageToStringRequest) returns (ToStringResponse);
 }
 
 service ConsoleMessageMessageLevelService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service JsPromptResultService {
   rpc Confirm (ConfirmRequest) returns (ConfirmResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JsResultService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc Confirm (JsResultConfirmRequest) returns (ConfirmResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebMessagePortService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc PostMessage (PostMessageRequest) returns (PostMessageResponse);
   rpc SetWebMessageCallback (SetWebMessageCallbackRequest) returns (SetWebMessageCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebMessagePortWebMessageCallbackService {
   rpc OnMessage (OnMessageRequest) returns (OnMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MimeTypeMapService {
@@ -4076,6 +4173,7 @@ service MimeTypeMapService {
   rpc GetMimeTypeFromExtension (GetMimeTypeFromExtensionRequest) returns (GetMimeTypeFromExtensionResponse);
   rpc HasExtension (HasExtensionRequest) returns (HasExtensionResponse);
   rpc HasMimeType (HasMimeTypeRequest) returns (HasMimeTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetFileExtensionFromUrl (GetFileExtensionFromUrlRequest) returns (GetFileExtensionFromUrlResponse);
   rpc GetSingleton (GetSingletonRequest) returns (GetSingletonResponse);
 }
@@ -4083,12 +4181,14 @@ service MimeTypeMapService {
 service WebResourceErrorService {
   rpc GetDescription (GetDescriptionRequest) returns (GetDescriptionResponse);
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SafeBrowsingResponseService {
   rpc BackToSafety (BackToSafetyRequest) returns (BackToSafetyResponse);
   rpc Proceed (SafeBrowsingResponseProceedRequest) returns (ProceedResponse);
   rpc ShowInterstitial (ShowInterstitialRequest) returns (ShowInterstitialResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebHistoryItemService {
@@ -4096,12 +4196,14 @@ service WebHistoryItemService {
   rpc GetOriginalUrl (WebHistoryItemGetOriginalUrlRequest) returns (GetOriginalUrlResponse);
   rpc GetTitle (WebHistoryItemGetTitleRequest) returns (GetTitleResponse);
   rpc GetUrl (WebHistoryItemGetUrlRequest) returns (GetUrlResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebMessageService {
   rpc NewWebMessage (NewWebMessageRequest) returns (NewWebMessageResponse);
   rpc GetData (GetDataRequest) returns (WebMessageGetDataResponse);
   rpc GetPorts (GetPortsRequest) returns (GetPortsResponse);
+  rpc ToString (WebMessageToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewFragmentService {
@@ -4112,6 +4214,7 @@ service WebViewFragmentService {
   rpc OnDestroyView (OnDestroyViewRequest) returns (OnDestroyViewResponse);
   rpc OnPause (OnPauseRequest) returns (OnPauseResponse);
   rpc OnResume (OnResumeRequest) returns (OnResumeResponse);
+  rpc ToString (WebViewFragmentToStringRequest) returns (ToStringResponse);
 }
 
 service PermissionRequestService {
@@ -4119,6 +4222,7 @@ service PermissionRequestService {
   rpc GetOrigin (GetOriginRequest) returns (PermissionRequestGetOriginResponse);
   rpc GetResources (GetResourcesRequest) returns (GetResourcesResponse);
   rpc Grant (GrantRequest) returns (GrantResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebIconDatabaseService {
@@ -4128,15 +4232,22 @@ service WebIconDatabaseService {
   rpc RemoveAllIcons (RemoveAllIconsRequest) returns (RemoveAllIconsResponse);
   rpc RequestIconForPageUrl (RequestIconForPageUrlRequest) returns (RequestIconForPageUrlResponse);
   rpc RetainIconForPageUrl (RetainIconForPageUrlRequest) returns (RetainIconForPageUrlResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service WebIconDatabaseIconListenerService {
   rpc OnReceivedIcon (WebIconDatabaseIconListenerOnReceivedIconRequest) returns (OnReceivedIconResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadListenerService {
   rpc OnDownloadStart (OnDownloadStartRequest) returns (OnDownloadStartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service JavascriptInterfaceService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebBackForwardListService {
@@ -4144,6 +4255,7 @@ service WebBackForwardListService {
   rpc GetCurrentItem (GetCurrentItemRequest) returns (GetCurrentItemResponse);
   rpc GetItemAtIndex (GetItemAtIndexRequest) returns (GetItemAtIndexResponse);
   rpc GetSize (GetSizeRequest) returns (GetSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebResourceRequestService {
@@ -4152,11 +4264,13 @@ service WebResourceRequestService {
   rpc HasGesture (HasGestureRequest) returns (HasGestureResponse);
   rpc IsForMainFrame (IsForMainFrameRequest) returns (IsForMainFrameResponse);
   rpc IsRedirect (IsRedirectRequest) returns (IsRedirectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceWorkerClientService {
   rpc NewServiceWorkerClient (NewServiceWorkerClientRequest) returns (NewServiceWorkerClientResponse);
   rpc ShouldInterceptRequest (ShouldInterceptRequestRequest) returns (ShouldInterceptRequestResponse);
+  rpc ToString (ServiceWorkerClientToStringRequest) returns (ToStringResponse);
 }
 
 service WebViewDatabaseService {
@@ -4168,6 +4282,7 @@ service WebViewDatabaseService {
   rpc HasHttpAuthUsernamePassword (HasHttpAuthUsernamePasswordRequest) returns (HasHttpAuthUsernamePasswordResponse);
   rpc HasUsernamePassword (HasUsernamePasswordRequest) returns (HasUsernamePasswordResponse);
   rpc SetHttpAuthUsernamePassword (WebViewDatabaseSetHttpAuthUsernamePasswordRequest) returns (SetHttpAuthUsernamePasswordResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (WebViewDatabaseGetInstanceRequest) returns (GetInstanceResponse);
 }
 
@@ -4175,5 +4290,6 @@ service TracingControllerService {
   rpc IsTracing (IsTracingRequest) returns (IsTracingResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }

@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// ExceptionClient wraps the gRPC ExceptionService client.
+type ExceptionClient struct {
+	svc pb.ExceptionServiceClient
+}
+
+// NewExceptionClient creates a new Exception client.
+func NewExceptionClient(cc grpc.ClientConnInterface) *ExceptionClient {
+	return &ExceptionClient{
+		svc: pb.NewExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProfileClient wraps the gRPC ProfileService client.
 type ProfileClient struct {
 	svc pb.ProfileServiceClient
@@ -155,6 +178,15 @@ func (c *ProfileClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int3
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ProfileToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProfileBuilderClient wraps the gRPC ProfileBuilderService client.
 type ProfileBuilderClient struct {
 	svc pb.ProfileBuilderServiceClient
@@ -275,6 +307,15 @@ func (c *ProfileBuilderClient) SetSendKeepAlive(ctx context.Context, arg0 bool) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProfileBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ProfileBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RegistrationListenerClient wraps the gRPC RegistrationListenerService client.
 type RegistrationListenerClient struct {
 	svc pb.RegistrationListenerServiceClient
@@ -312,6 +353,15 @@ func (c *RegistrationListenerClient) OnRegistrationFailed(ctx context.Context, a
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RegistrationListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RegistrationListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AudioCallClient wraps the gRPC AudioCallService client.
@@ -519,6 +569,17 @@ func (c *AudioCallClient) ToggleMute(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioCallClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioCallListenerClient wraps the gRPC AudioCallListenerService client.
 type AudioCallListenerClient struct {
 	svc pb.AudioCallListenerServiceClient
@@ -612,6 +673,15 @@ func (c *AudioCallListenerClient) OnRingingBack(ctx context.Context, arg0 int64)
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioCallListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioCallListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SessionClient wraps the gRPC SessionService client.
@@ -736,6 +806,15 @@ func (c *SessionClient) Unregister(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SessionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionListenerClient wraps the gRPC SessionListenerService client.
 type SessionListenerClient struct {
 	svc pb.SessionListenerServiceClient
@@ -854,6 +933,15 @@ func (c *SessionListenerClient) OnRingingBack(ctx context.Context, arg0 int64) e
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SessionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionStateClient wraps the gRPC SessionStateService client.
 type SessionStateClient struct {
 	svc pb.SessionStateServiceClient
@@ -868,7 +956,7 @@ func NewSessionStateClient(cc grpc.ClientConnInterface) *SessionStateClient {
 
 // ToString calls the ToString RPC.
 func (c *SessionStateClient) ToString(ctx context.Context, arg0 int32) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SessionStateToStringRequest{
 		Arg0: arg0,
 	})
 	if err != nil {
@@ -891,7 +979,7 @@ func NewErrorCodeClient(cc grpc.ClientConnInterface) *ErrorCodeClient {
 
 // ToString calls the ToString RPC.
 func (c *ErrorCodeClient) ToString(ctx context.Context, arg0 int32) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ErrorCodeToStringRequest{
 		Arg0: arg0,
 	})
 	if err != nil {
@@ -1049,6 +1137,15 @@ func (c *ManagerClient) Unregister(ctx context.Context, arg0 int64, arg1 int64) 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetCallId calls the GetCallId RPC.

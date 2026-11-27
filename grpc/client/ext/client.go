@@ -21,6 +21,15 @@ func NewSdkExtensionsClient(cc grpc.ClientConnInterface) *SdkExtensionsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *SdkExtensionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetExtensionVersion calls the GetExtensionVersion RPC.
 func (c *SdkExtensionsClient) GetExtensionVersion(ctx context.Context, arg0 int32) (int32, error) {
 	resp, err := c.svc.GetExtensionVersion(ctx, &pb.GetExtensionVersionRequest{

@@ -209,6 +209,25 @@ var jankAppJankStatsGetWidgetStateCmd = &cobra.Command{
 	},
 }
 
+var jankAppJankStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppJankStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var jankRelativeFrameTimeHistogramCmd = &cobra.Command{
 	Use:   "relative-frame-time-histogram",
 	Short: "RelativeFrameTimeHistogramService operations",
@@ -290,6 +309,25 @@ var jankRelativeFrameTimeHistogramGetBucketEndpointsMillisCmd = &cobra.Command{
 	},
 }
 
+var jankRelativeFrameTimeHistogramToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeFrameTimeHistogramServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	jankAppJankStatsNewAppJankStatsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	jankAppJankStatsNewAppJankStatsCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -316,6 +354,8 @@ func init() {
 	jankAppJankStatsCmd.AddCommand(jankAppJankStatsGetWidgetIdCmd)
 	jankAppJankStatsGetWidgetStateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	jankAppJankStatsCmd.AddCommand(jankAppJankStatsGetWidgetStateCmd)
+	jankAppJankStatsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	jankAppJankStatsCmd.AddCommand(jankAppJankStatsToStringCmd)
 	jankCmd.AddCommand(jankAppJankStatsCmd)
 	jankRelativeFrameTimeHistogramCmd.AddCommand(jankRelativeFrameTimeHistogramNewRelativeFrameTimeHistogramCmd)
 	jankRelativeFrameTimeHistogramAddRelativeFrameTimeMillisCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -325,6 +365,8 @@ func init() {
 	jankRelativeFrameTimeHistogramCmd.AddCommand(jankRelativeFrameTimeHistogramGetBucketCountersCmd)
 	jankRelativeFrameTimeHistogramGetBucketEndpointsMillisCmd.Flags().Int64("handle", 0, "handle (int64)")
 	jankRelativeFrameTimeHistogramCmd.AddCommand(jankRelativeFrameTimeHistogramGetBucketEndpointsMillisCmd)
+	jankRelativeFrameTimeHistogramToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	jankRelativeFrameTimeHistogramCmd.AddCommand(jankRelativeFrameTimeHistogramToStringCmd)
 	jankCmd.AddCommand(jankRelativeFrameTimeHistogramCmd)
 	rootCmd.AddCommand(jankCmd)
 }

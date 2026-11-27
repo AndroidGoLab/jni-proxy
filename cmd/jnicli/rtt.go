@@ -323,6 +323,22 @@ var rttRangingParamsBuilderSetRangingUpdateRateCmd = &cobra.Command{
 	},
 }
 
+var rttRangingParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	rttRangingCapabilitiesCmd.AddCommand(rttRangingCapabilitiesDescribeContentsCmd)
 	rttRangingCapabilitiesCmd.AddCommand(rttRangingCapabilitiesHasPeriodicRangingHardwareFeatureCmd)
@@ -351,6 +367,7 @@ func init() {
 	rttRangingParamsBuilderCmd.AddCommand(rttRangingParamsBuilderSetPeriodicRangingHwFeatureEnabledCmd)
 	rttRangingParamsBuilderSetRangingUpdateRateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rttRangingParamsBuilderCmd.AddCommand(rttRangingParamsBuilderSetRangingUpdateRateCmd)
+	rttRangingParamsBuilderCmd.AddCommand(rttRangingParamsBuilderToStringCmd)
 	rttCmd.AddCommand(rttRangingParamsBuilderCmd)
 	rootCmd.AddCommand(rttCmd)
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/backup"
@@ -76,6 +75,20 @@ func (s *AgentHelperServer) OnRestore(ctx context.Context, req *pb.OnRestoreRequ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreResponse{}, nil
+}
+
+func (s *AgentHelperServer) ToString(ctx context.Context, req *pb.AgentHelperToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AgentHelper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -148,6 +161,20 @@ func (s *ManagerServer) RequestRestore(ctx context.Context, req *pb.RequestResto
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestRestoreResponse{Result: result}, nil
+}
+
+func (s *ManagerServer) ToString(ctx context.Context, req *pb.ManagerToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ManagerServer) DataChanged1_1(ctx context.Context, req *pb.DataChanged1_1Request) (*pb.DataChanged1_1Response, error) {
@@ -224,6 +251,20 @@ func (s *SharedPreferencesBackupHelperServer) WriteNewStateDescription(ctx conte
 	return &pb.WriteNewStateDescriptionResponse{}, nil
 }
 
+func (s *SharedPreferencesBackupHelperServer) ToString(ctx context.Context, req *pb.SharedPreferencesBackupHelperToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SharedPreferencesBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FileBackupHelperServer implements pb.FileBackupHelperServiceServer.
 type FileBackupHelperServer struct {
 	pb.UnimplementedFileBackupHelperServiceServer
@@ -283,4 +324,18 @@ func (s *FileBackupHelperServer) WriteNewStateDescription(ctx context.Context, r
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteNewStateDescriptionResponse{}, nil
+}
+
+func (s *FileBackupHelperServer) ToString(ctx context.Context, req *pb.FileBackupHelperToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FileBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -13,6 +13,13 @@ message GetEapMethodTypeResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetReauthIdRequest {
 }
 
@@ -229,15 +236,18 @@ message GetServerCaCertResponse {
 
 service InfoService {
   rpc GetEapMethodType (GetEapMethodTypeRequest) returns (GetEapMethodTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AkaInfoService {
   rpc GetReauthId (GetReauthIdRequest) returns (GetReauthIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AkaInfoBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetReauthId (SetReauthIdRequest) returns (SetReauthIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigService {
@@ -249,6 +259,7 @@ service SessionConfigService {
   rpc GetEapSimConfig (GetEapSimConfigRequest) returns (GetEapSimConfigResponse);
   rpc GetEapTtlsConfig (GetEapTtlsConfigRequest) returns (GetEapTtlsConfigResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigBuilderService {
@@ -260,6 +271,7 @@ service SessionConfigBuilderService {
   rpc SetEapMsChapV2Config (SetEapMsChapV2ConfigRequest) returns (SetEapMsChapV2ConfigResponse);
   rpc SetEapSimConfig (SetEapSimConfigRequest) returns (SetEapSimConfigResponse);
   rpc SetEapTtlsConfig (SetEapTtlsConfigRequest) returns (SetEapTtlsConfigResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapAkaConfigService {
@@ -268,12 +280,14 @@ service SessionConfigEapAkaConfigService {
   rpc GetEapAkaOption (GetEapAkaOptionRequest) returns (GetEapAkaOptionResponse);
   rpc GetSubId (GetSubIdRequest) returns (GetSubIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapAkaOptionService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetReauthId (GetReauthIdRequest) returns (GetReauthIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapAkaPrimeConfigService {
@@ -281,12 +295,14 @@ service SessionConfigEapAkaPrimeConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetNetworkName (GetNetworkNameRequest) returns (GetNetworkNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapMethodConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetMethodType (GetMethodTypeRequest) returns (GetMethodTypeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapMsChapV2ConfigService {
@@ -294,6 +310,7 @@ service SessionConfigEapMsChapV2ConfigService {
   rpc GetPassword (GetPasswordRequest) returns (GetPasswordResponse);
   rpc GetUsername (GetUsernameRequest) returns (GetUsernameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapSimConfigService {
@@ -301,6 +318,7 @@ service SessionConfigEapSimConfigService {
   rpc GetAppType (GetAppTypeRequest) returns (GetAppTypeResponse);
   rpc GetSubId (GetSubIdRequest) returns (GetSubIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionConfigEapTtlsConfigService {
@@ -308,4 +326,5 @@ service SessionConfigEapTtlsConfigService {
   rpc GetInnerEapSessionConfig (GetInnerEapSessionConfigRequest) returns (GetInnerEapSessionConfigResponse);
   rpc GetServerCaCert (GetServerCaCertRequest) returns (GetServerCaCertResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

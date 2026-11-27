@@ -21,6 +21,13 @@ message OnBindResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetBundleRequest {
 }
 
@@ -143,6 +150,10 @@ message WriteToParcelRequest {
 }
 
 message WriteToParcelResponse {
+}
+
+message TextInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message NewSpellCheckerSubtypeRequest {
@@ -323,6 +334,9 @@ message IsSessionDisconnectedResponse {
   bool result = 1;
 }
 
+message SpellCheckerSessionToStringRequest {
+}
+
 message OnGetSentenceSuggestionsRequest {
   int64 arg0 = 1;
 }
@@ -335,6 +349,9 @@ message SpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsRequest {
 }
 
 message SpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsResponse {
+}
+
+message SpellCheckerSessionSpellCheckerSessionListenerToStringRequest {
 }
 
 message GetExtrasRequest {
@@ -356,6 +373,9 @@ message ShouldReferToSpellCheckerLanguageSettingsRequest {
 
 message ShouldReferToSpellCheckerLanguageSettingsResponse {
   bool result = 1;
+}
+
+message SpellCheckerSessionSpellCheckerSessionParamsToStringRequest {
 }
 
 message GetCurrentSpellCheckerInfoRequest {
@@ -398,6 +418,9 @@ message NewSpellCheckerSession3_1Request {
 
 message NewSpellCheckerSession3_1Response {
   int64 result = 1;
+}
+
+message TextServicesManagerToStringRequest {
 }
 
 message NewSuggestionsInfoRequest {
@@ -508,9 +531,13 @@ message SpellCheckerInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SpellCheckerInfoToStringRequest {
+}
+
 service SpellCheckerServiceService {
   rpc CreateSession (CreateSessionRequest) returns (CreateSessionResponse);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerServiceSessionService {
@@ -523,6 +550,7 @@ service SpellCheckerServiceSessionService {
   rpc OnGetSentenceSuggestionsMultiple (OnGetSentenceSuggestionsMultipleRequest) returns (OnGetSentenceSuggestionsMultipleResponse);
   rpc OnGetSuggestions (OnGetSuggestionsRequest) returns (OnGetSuggestionsResponse);
   rpc OnGetSuggestionsMultiple (OnGetSuggestionsMultipleRequest) returns (OnGetSuggestionsMultipleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextInfoService {
@@ -533,6 +561,7 @@ service TextInfoService {
   rpc GetSequence (GetSequenceRequest) returns (GetSequenceResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TextInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerSubtypeService {
@@ -548,6 +577,7 @@ service SpellCheckerSubtypeService {
   rpc GetNameResId (GetNameResIdRequest) returns (GetNameResIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TextInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SentenceSuggestionsInfoService {
@@ -558,6 +588,7 @@ service SentenceSuggestionsInfoService {
   rpc GetSuggestionsCount (GetSuggestionsCountRequest) returns (GetSuggestionsCountResponse);
   rpc GetSuggestionsInfoAt (GetSuggestionsInfoAtRequest) returns (GetSuggestionsInfoAtResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TextInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerSessionService {
@@ -568,11 +599,13 @@ service SpellCheckerSessionService {
   rpc GetSuggestions2 (GetSuggestions2Request) returns (GetSuggestions2Response);
   rpc GetSuggestions3_1 (GetSuggestions3_1Request) returns (GetSuggestions3_1Response);
   rpc IsSessionDisconnected (IsSessionDisconnectedRequest) returns (IsSessionDisconnectedResponse);
+  rpc ToString (SpellCheckerSessionToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerSessionSpellCheckerSessionListenerService {
   rpc OnGetSentenceSuggestions (OnGetSentenceSuggestionsRequest) returns (OnGetSentenceSuggestionsResponse);
   rpc OnGetSuggestions (SpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsRequest) returns (SpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsResponse);
+  rpc ToString (SpellCheckerSessionSpellCheckerSessionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerSessionSpellCheckerSessionParamsService {
@@ -580,6 +613,7 @@ service SpellCheckerSessionSpellCheckerSessionParamsService {
   rpc GetLocale (SpellCheckerSessionSpellCheckerSessionParamsGetLocaleRequest) returns (SpellCheckerSessionSpellCheckerSessionParamsGetLocaleResponse);
   rpc GetSupportedAttributes (GetSupportedAttributesRequest) returns (GetSupportedAttributesResponse);
   rpc ShouldReferToSpellCheckerLanguageSettings (ShouldReferToSpellCheckerLanguageSettingsRequest) returns (ShouldReferToSpellCheckerLanguageSettingsResponse);
+  rpc ToString (SpellCheckerSessionSpellCheckerSessionParamsToStringRequest) returns (ToStringResponse);
 }
 
 service TextServicesManagerService {
@@ -588,6 +622,7 @@ service TextServicesManagerService {
   rpc IsSpellCheckerEnabled (IsSpellCheckerEnabledRequest) returns (IsSpellCheckerEnabledResponse);
   rpc NewSpellCheckerSession4 (NewSpellCheckerSession4Request) returns (NewSpellCheckerSession4Response);
   rpc NewSpellCheckerSession3_1 (NewSpellCheckerSession3_1Request) returns (NewSpellCheckerSession3_1Response);
+  rpc ToString (TextServicesManagerToStringRequest) returns (ToStringResponse);
 }
 
 service SuggestionsInfoService {
@@ -600,6 +635,7 @@ service SuggestionsInfoService {
   rpc GetSuggestionsCount (GetSuggestionsCountRequest) returns (GetSuggestionsCountResponse);
   rpc SetCookieAndSequence (SetCookieAndSequenceRequest) returns (SetCookieAndSequenceResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TextInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SpellCheckerInfoService {
@@ -614,4 +650,5 @@ service SpellCheckerInfoService {
   rpc LoadIcon (LoadIconRequest) returns (LoadIconResponse);
   rpc LoadLabel (LoadLabelRequest) returns (LoadLabelResponse);
   rpc WriteToParcel (SpellCheckerInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SpellCheckerInfoToStringRequest) returns (ToStringResponse);
 }

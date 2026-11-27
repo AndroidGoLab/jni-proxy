@@ -21,6 +21,13 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewStreamingSessionCallbackRequest {
 }
 
@@ -44,6 +51,10 @@ message OnMiddlewareReadyRequest {
 message OnMiddlewareReadyResponse {
 }
 
+message StreamingSessionCallbackToStringRequest {
+  int64 handle = 1;
+}
+
 message NewDownloadProgressListenerRequest {
 }
 
@@ -62,6 +73,10 @@ message OnProgressUpdatedRequest {
 }
 
 message OnProgressUpdatedResponse {
+}
+
+message DownloadProgressListenerToStringRequest {
+  int64 handle = 1;
 }
 
 message EqualsRequest {
@@ -165,11 +180,19 @@ message OnReceiveRequest {
 message OnReceiveResponse {
 }
 
+message DownloadReceiverToStringRequest {
+  int64 handle = 1;
+}
+
 message NewDownloadSessionCallbackRequest {
 }
 
 message NewDownloadSessionCallbackResponse {
   int64 result = 1;
+}
+
+message DownloadSessionCallbackToStringRequest {
+  int64 handle = 1;
 }
 
 message NewDownloadStatusListenerRequest {
@@ -187,6 +210,10 @@ message OnStatusUpdatedRequest {
 }
 
 message OnStatusUpdatedResponse {
+}
+
+message DownloadStatusListenerToStringRequest {
+  int64 handle = 1;
 }
 
 message NewStreamingServiceCallbackRequest {
@@ -226,6 +253,10 @@ message OnStreamStateUpdatedRequest {
 }
 
 message OnStreamStateUpdatedResponse {
+}
+
+message StreamingServiceCallbackToStringRequest {
+  int64 handle = 1;
 }
 
 message GetFilesRequest {
@@ -355,17 +386,20 @@ message GetTmgiResponse {
 service StreamingServiceInfoService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StreamingSessionCallbackService {
   rpc NewStreamingSessionCallback (NewStreamingSessionCallbackRequest) returns (NewStreamingSessionCallbackResponse);
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnMiddlewareReady (OnMiddlewareReadyRequest) returns (OnMiddlewareReadyResponse);
+  rpc ToString (StreamingSessionCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadProgressListenerService {
   rpc NewDownloadProgressListener (NewDownloadProgressListenerRequest) returns (NewDownloadProgressListenerResponse);
   rpc OnProgressUpdated (OnProgressUpdatedRequest) returns (OnProgressUpdatedResponse);
+  rpc ToString (DownloadProgressListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceInfoService {
@@ -378,28 +412,61 @@ service ServiceInfoService {
   rpc GetSessionEndTime (GetSessionEndTimeRequest) returns (GetSessionEndTimeResponse);
   rpc GetSessionStartTime (GetSessionStartTimeRequest) returns (GetSessionStartTimeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StreamingServiceService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetInfo (GetInfoRequest) returns (GetInfoResponse);
   rpc GetPlaybackUri (GetPlaybackUriRequest) returns (GetPlaybackUriResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsDownloadErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsGeneralErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsGroupCallErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsInitializationErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ErrorsStreamingErrorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadReceiverService {
   rpc NewDownloadReceiver (NewDownloadReceiverRequest) returns (NewDownloadReceiverResponse);
   rpc OnReceive (OnReceiveRequest) returns (OnReceiveResponse);
+  rpc ToString (DownloadReceiverToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadSessionCallbackService {
   rpc NewDownloadSessionCallback (NewDownloadSessionCallbackRequest) returns (NewDownloadSessionCallbackResponse);
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnMiddlewareReady (OnMiddlewareReadyRequest) returns (OnMiddlewareReadyResponse);
+  rpc ToString (DownloadSessionCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service GroupCallSessionCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadStatusListenerService {
   rpc NewDownloadStatusListener (NewDownloadStatusListenerRequest) returns (NewDownloadStatusListenerResponse);
   rpc OnStatusUpdated (OnStatusUpdatedRequest) returns (OnStatusUpdatedResponse);
+  rpc ToString (DownloadStatusListenerToStringRequest) returns (ToStringResponse);
 }
 
 service StreamingServiceCallbackService {
@@ -409,12 +476,18 @@ service StreamingServiceCallbackService {
   rpc OnMediaDescriptionUpdated (OnMediaDescriptionUpdatedRequest) returns (OnMediaDescriptionUpdatedResponse);
   rpc OnStreamMethodUpdated (OnStreamMethodUpdatedRequest) returns (OnStreamMethodUpdatedResponse);
   rpc OnStreamStateUpdated (OnStreamStateUpdatedRequest) returns (OnStreamStateUpdatedResponse);
+  rpc ToString (StreamingServiceCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service FileServiceInfoService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetFiles (GetFilesRequest) returns (GetFilesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service GroupCallCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FileInfoService {
@@ -424,6 +497,7 @@ service FileInfoService {
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DownloadRequestService {
@@ -436,6 +510,7 @@ service DownloadRequestService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc ToByteArray (ToByteArrayRequest) returns (ToByteArrayResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetMaxAppIntentSize (GetMaxAppIntentSizeRequest) returns (GetMaxAppIntentSizeResponse);
   rpc GetMaxDestinationUriSize (GetMaxDestinationUriSizeRequest) returns (GetMaxDestinationUriSizeResponse);
 }
@@ -445,6 +520,7 @@ service DownloadRequestBuilderService {
   rpc SetAppIntent (SetAppIntentRequest) returns (SetAppIntentResponse);
   rpc SetServiceInfo (SetServiceInfoRequest) returns (SetServiceInfoResponse);
   rpc SetSubscriptionId (SetSubscriptionIdRequest) returns (SetSubscriptionIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FromDownloadRequest (FromDownloadRequestRequest) returns (FromDownloadRequestResponse);
   rpc FromSerializedRequest (FromSerializedRequestRequest) returns (FromSerializedRequestResponse);
 }
@@ -452,4 +528,5 @@ service DownloadRequestBuilderService {
 service GroupCallService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetTmgi (GetTmgiRequest) returns (GetTmgiResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

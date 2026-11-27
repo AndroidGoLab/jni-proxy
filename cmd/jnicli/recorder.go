@@ -1207,6 +1207,25 @@ var recorderMediaRecorderUnregisterAudioRecordingCallbackCmd = &cobra.Command{
 	},
 }
 
+var recorderMediaRecorderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var recorderMediaRecorderGetAudioSourceMaxCmd = &cobra.Command{
 	Use:   "get-audio-source-max",
 	Short: "GetAudioSourceMax RPC",
@@ -1219,6 +1238,69 @@ var recorderMediaRecorderGetAudioSourceMaxCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetAudioSourceMax(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderAudioEncoderCmd = &cobra.Command{
+	Use:   "media-recorder-audio-encoder",
+	Short: "MediaRecorderAudioEncoderService operations",
+}
+
+var recorderMediaRecorderAudioEncoderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderAudioEncoderServiceClient(grpcConn)
+		req := &pb.MediaRecorderAudioEncoderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderAudioSourceCmd = &cobra.Command{
+	Use:   "media-recorder-audio-source",
+	Short: "MediaRecorderAudioSourceService operations",
+}
+
+var recorderMediaRecorderAudioSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderAudioSourceServiceClient(grpcConn)
+		req := &pb.MediaRecorderAudioSourceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderMetricsConstantsCmd = &cobra.Command{
+	Use:   "media-recorder-metrics-constants",
+	Short: "MediaRecorderMetricsConstantsService operations",
+}
+
+var recorderMediaRecorderMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderMetricsConstantsServiceClient(grpcConn)
+		req := &pb.MediaRecorderMetricsConstantsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1256,6 +1338,22 @@ var recorderMediaRecorderOnErrorListenerOnErrorCmd = &cobra.Command{
 	},
 }
 
+var recorderMediaRecorderOnErrorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderOnErrorListenerServiceClient(grpcConn)
+		req := &pb.MediaRecorderOnErrorListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var recorderMediaRecorderOnInfoListenerCmd = &cobra.Command{
 	Use:   "media-recorder-on-info-listener",
 	Short: "MediaRecorderOnInfoListenerService operations",
@@ -1279,6 +1377,85 @@ var recorderMediaRecorderOnInfoListenerOnInfoCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderOnInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderOnInfoListenerServiceClient(grpcConn)
+		req := &pb.MediaRecorderOnInfoListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderOutputFormatCmd = &cobra.Command{
+	Use:   "media-recorder-output-format",
+	Short: "MediaRecorderOutputFormatService operations",
+}
+
+var recorderMediaRecorderOutputFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderOutputFormatServiceClient(grpcConn)
+		req := &pb.MediaRecorderOutputFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderVideoEncoderCmd = &cobra.Command{
+	Use:   "media-recorder-video-encoder",
+	Short: "MediaRecorderVideoEncoderService operations",
+}
+
+var recorderMediaRecorderVideoEncoderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderVideoEncoderServiceClient(grpcConn)
+		req := &pb.MediaRecorderVideoEncoderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var recorderMediaRecorderVideoSourceCmd = &cobra.Command{
+	Use:   "media-recorder-video-source",
+	Short: "MediaRecorderVideoSourceService operations",
+}
+
+var recorderMediaRecorderVideoSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaRecorderVideoSourceServiceClient(grpcConn)
+		req := &pb.MediaRecorderVideoSourceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1441,18 +1618,34 @@ func init() {
 	recorderMediaRecorderUnregisterAudioRecordingCallbackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	recorderMediaRecorderUnregisterAudioRecordingCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	recorderMediaRecorderCmd.AddCommand(recorderMediaRecorderUnregisterAudioRecordingCallbackCmd)
+	recorderMediaRecorderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	recorderMediaRecorderCmd.AddCommand(recorderMediaRecorderToStringCmd)
 	recorderMediaRecorderGetAudioSourceMaxCmd.Flags().Int64("handle", 0, "handle (int64)")
 	recorderMediaRecorderCmd.AddCommand(recorderMediaRecorderGetAudioSourceMaxCmd)
 	recorderCmd.AddCommand(recorderMediaRecorderCmd)
+	recorderMediaRecorderAudioEncoderCmd.AddCommand(recorderMediaRecorderAudioEncoderToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderAudioEncoderCmd)
+	recorderMediaRecorderAudioSourceCmd.AddCommand(recorderMediaRecorderAudioSourceToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderAudioSourceCmd)
+	recorderMediaRecorderMetricsConstantsCmd.AddCommand(recorderMediaRecorderMetricsConstantsToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderMetricsConstantsCmd)
 	recorderMediaRecorderOnErrorListenerOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	recorderMediaRecorderOnErrorListenerOnErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	recorderMediaRecorderOnErrorListenerOnErrorCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	recorderMediaRecorderOnErrorListenerCmd.AddCommand(recorderMediaRecorderOnErrorListenerOnErrorCmd)
+	recorderMediaRecorderOnErrorListenerCmd.AddCommand(recorderMediaRecorderOnErrorListenerToStringCmd)
 	recorderCmd.AddCommand(recorderMediaRecorderOnErrorListenerCmd)
 	recorderMediaRecorderOnInfoListenerOnInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	recorderMediaRecorderOnInfoListenerOnInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	recorderMediaRecorderOnInfoListenerOnInfoCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	recorderMediaRecorderOnInfoListenerCmd.AddCommand(recorderMediaRecorderOnInfoListenerOnInfoCmd)
+	recorderMediaRecorderOnInfoListenerCmd.AddCommand(recorderMediaRecorderOnInfoListenerToStringCmd)
 	recorderCmd.AddCommand(recorderMediaRecorderOnInfoListenerCmd)
+	recorderMediaRecorderOutputFormatCmd.AddCommand(recorderMediaRecorderOutputFormatToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderOutputFormatCmd)
+	recorderMediaRecorderVideoEncoderCmd.AddCommand(recorderMediaRecorderVideoEncoderToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderVideoEncoderCmd)
+	recorderMediaRecorderVideoSourceCmd.AddCommand(recorderMediaRecorderVideoSourceToStringCmd)
+	recorderCmd.AddCommand(recorderMediaRecorderVideoSourceCmd)
 	rootCmd.AddCommand(recorderCmd)
 }

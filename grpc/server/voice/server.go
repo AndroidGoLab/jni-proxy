@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/voice"
@@ -178,6 +177,20 @@ func (s *InteractionServiceServer) ShowSession(ctx context.Context, req *pb.Show
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowSessionResponse{}, nil
+}
+
+func (s *InteractionServiceServer) ToString(ctx context.Context, req *pb.InteractionServiceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *InteractionServiceServer) IsActiveService(ctx context.Context, req *pb.IsActiveServiceRequest) (*pb.IsActiveServiceResponse, error) {
@@ -946,4 +959,18 @@ func (s *InteractionSessionServer) UnregisterVisibleActivityCallback(ctx context
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterVisibleActivityCallbackResponse{}, nil
+}
+
+func (s *InteractionSessionServer) ToString(ctx context.Context, req *pb.InteractionSessionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

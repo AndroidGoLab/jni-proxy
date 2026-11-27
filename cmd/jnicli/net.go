@@ -183,6 +183,25 @@ var netCredentialsGetUidCmd = &cobra.Command{
 	},
 }
 
+var netCredentialsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCredentialsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netWorkRequestCmd = &cobra.Command{
 	Use:   "work-request",
 	Short: "WorkRequestService operations",
@@ -568,6 +587,43 @@ var netWorkRequestBuilderSetNetworkSpecifier1_1Cmd = &cobra.Command{
 	},
 }
 
+var netWorkRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkRequestBuilderServiceClient(grpcConn)
+		req := &pb.WorkRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netWorkSpecifierCmd = &cobra.Command{
+	Use:   "work-specifier",
+	Short: "WorkSpecifierService operations",
+}
+
+var netWorkSpecifierToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkSpecifierServiceClient(grpcConn)
+		req := &pb.WorkSpecifierToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netIpSecTransformStateCmd = &cobra.Command{
 	Use:   "ip-sec-transform-state",
 	Short: "IpSecTransformStateService operations",
@@ -707,6 +763,22 @@ var netIpSecTransformStateWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var netIpSecTransformStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecTransformStateServiceClient(grpcConn)
+		req := &pb.IpSecTransformStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netIpSecTransformStateBuilderCmd = &cobra.Command{
 	Use:   "ip-sec-transform-state-builder",
 	Short: "IpSecTransformStateBuilderService operations",
@@ -835,6 +907,22 @@ var netIpSecTransformStateBuilderSetTxHighestSequenceNumberCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTxHighestSequenceNumber(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netIpSecTransformStateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecTransformStateBuilderServiceClient(grpcConn)
+		req := &pb.IpSecTransformStateBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1127,6 +1215,22 @@ var netIpSecTransformBuilderSetIpv4EncapsulationCmd = &cobra.Command{
 	},
 }
 
+var netIpSecTransformBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecTransformBuilderServiceClient(grpcConn)
+		req := &pb.IpSecTransformBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netTelephonyNetworkSpecifierCmd = &cobra.Command{
 	Use:   "telephony-network-specifier",
 	Short: "TelephonyNetworkSpecifierService operations",
@@ -1277,6 +1381,22 @@ var netTelephonyNetworkSpecifierBuilderSetSubscriptionIdCmd = &cobra.Command{
 	},
 }
 
+var netTelephonyNetworkSpecifierBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTelephonyNetworkSpecifierBuilderServiceClient(grpcConn)
+		req := &pb.TelephonyNetworkSpecifierBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netCaptivePortalCmd = &cobra.Command{
 	Use:   "captive-portal",
 	Short: "CaptivePortalService operations",
@@ -1345,6 +1465,22 @@ var netCaptivePortalWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netCaptivePortalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptivePortalServiceClient(grpcConn)
+		req := &pb.CaptivePortalToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2474,6 +2610,25 @@ var netUrlQuerySanitizerUnescapeCmd = &cobra.Command{
 	},
 }
 
+var netUrlQuerySanitizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlQuerySanitizerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netUrlQuerySanitizerGetAllButNulAndAngleBracketsLegalCmd = &cobra.Command{
 	Use:   "get-all-but-nul-and-angle-brackets-legal",
 	Short: "GetAllButNulAndAngleBracketsLegal RPC",
@@ -2669,6 +2824,43 @@ var netUrlQuerySanitizerIllegalCharacterValueSanitizerSanitizeCmd = &cobra.Comma
 	},
 }
 
+var netUrlQuerySanitizerIllegalCharacterValueSanitizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlQuerySanitizerIllegalCharacterValueSanitizerServiceClient(grpcConn)
+		req := &pb.UrlQuerySanitizerIllegalCharacterValueSanitizerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netUrlQuerySanitizerParameterValuePairCmd = &cobra.Command{
+	Use:   "url-query-sanitizer-parameter-value-pair",
+	Short: "UrlQuerySanitizerParameterValuePairService operations",
+}
+
+var netUrlQuerySanitizerParameterValuePairToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlQuerySanitizerParameterValuePairServiceClient(grpcConn)
+		req := &pb.UrlQuerySanitizerParameterValuePairToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netUrlQuerySanitizerValueSanitizerCmd = &cobra.Command{
 	Use:   "url-query-sanitizer-value-sanitizer",
 	Short: "UrlQuerySanitizerValueSanitizerService operations",
@@ -2686,6 +2878,22 @@ var netUrlQuerySanitizerValueSanitizerSanitizeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Sanitize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netUrlQuerySanitizerValueSanitizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlQuerySanitizerValueSanitizerServiceClient(grpcConn)
+		req := &pb.UrlQuerySanitizerValueSanitizerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2755,9 +2963,44 @@ var netLocalSocketAddressGetNamespaceCmd = &cobra.Command{
 	},
 }
 
+var netLocalSocketAddressToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalSocketAddressServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netLocalSocketAddressNamespaceCmd = &cobra.Command{
 	Use:   "local-socket-address-namespace",
 	Short: "LocalSocketAddressNamespaceService operations",
+}
+
+var netLocalSocketAddressNamespaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalSocketAddressNamespaceServiceClient(grpcConn)
+		req := &pb.LocalSocketAddressNamespaceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var netLocalSocketAddressNamespaceValuesCmd = &cobra.Command{
@@ -3400,6 +3643,22 @@ var netVpnManagerStopProvisionedVpnProfileCmd = &cobra.Command{
 	},
 }
 
+var netVpnManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVpnManagerServiceClient(grpcConn)
+		req := &pb.VpnManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netPlatformVpnProfileCmd = &cobra.Command{
 	Use:   "platform-vpn-profile",
 	Short: "PlatformVpnProfileService operations",
@@ -3469,9 +3728,41 @@ var netPlatformVpnProfileIsInternetValidationRequiredCmd = &cobra.Command{
 	},
 }
 
+var netPlatformVpnProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlatformVpnProfileServiceClient(grpcConn)
+		req := &pb.PlatformVpnProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netInetAddressesCmd = &cobra.Command{
 	Use:   "inet-addresses",
 	Short: "InetAddressesService operations",
+}
+
+var netInetAddressesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInetAddressesServiceClient(grpcConn)
+		req := &pb.InetAddressesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var netInetAddressesIsNumericAddressCmd = &cobra.Command{
@@ -4102,6 +4393,25 @@ var netTrafficStatsNewTrafficStatsCmd = &cobra.Command{
 		client := pb.NewTrafficStatsServiceClient(grpcConn)
 		req := &pb.NewTrafficStatsRequest{}
 		resp, err := client.NewTrafficStats(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTrafficStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrafficStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5310,6 +5620,22 @@ var netWorkInfoDetailedStateCmd = &cobra.Command{
 	Short: "WorkInfoDetailedStateService operations",
 }
 
+var netWorkInfoDetailedStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkInfoDetailedStateServiceClient(grpcConn)
+		req := &pb.WorkInfoDetailedStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netWorkInfoDetailedStateValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -5348,6 +5674,22 @@ var netWorkInfoDetailedStateValueOfCmd = &cobra.Command{
 var netWorkInfoStateCmd = &cobra.Command{
 	Use:   "work-info-state",
 	Short: "WorkInfoStateService operations",
+}
+
+var netWorkInfoStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWorkInfoStateServiceClient(grpcConn)
+		req := &pb.WorkInfoStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var netWorkInfoStateValuesCmd = &cobra.Command{
@@ -5434,6 +5776,22 @@ var netConnectivityDiagnosticsManagerUnregisterConnectivityDiagnosticsCallbackCm
 	},
 }
 
+var netConnectivityDiagnosticsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityDiagnosticsManagerServiceClient(grpcConn)
+		req := &pb.ConnectivityDiagnosticsManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackCmd = &cobra.Command{
 	Use:   "connectivity-diagnostics-manager-connectivity-diagnostics-callback",
 	Short: "ConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackService operations",
@@ -5492,6 +5850,22 @@ var netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnNetworkCon
 			req.Arg1 = v
 		}
 		resp, err := client.OnNetworkConnectivityReported(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackServiceClient(grpcConn)
+		req := &pb.ConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5650,6 +6024,22 @@ var netConnectivityDiagnosticsManagerConnectivityReportWriteToParcelCmd = &cobra
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netConnectivityDiagnosticsManagerConnectivityReportToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityDiagnosticsManagerConnectivityReportServiceClient(grpcConn)
+		req := &pb.ConnectivityDiagnosticsManagerConnectivityReportToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5831,6 +6221,22 @@ var netConnectivityDiagnosticsManagerDataStallReportWriteToParcelCmd = &cobra.Co
 	},
 }
 
+var netConnectivityDiagnosticsManagerDataStallReportToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityDiagnosticsManagerDataStallReportServiceClient(grpcConn)
+		req := &pb.ConnectivityDiagnosticsManagerDataStallReportToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netLinkAddressCmd = &cobra.Command{
 	Use:   "link-address",
 	Short: "LinkAddressService operations",
@@ -5994,6 +6400,22 @@ var netDnsResolverCmd = &cobra.Command{
 	Short: "DnsResolverService operations",
 }
 
+var netDnsResolverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsResolverServiceClient(grpcConn)
+		req := &pb.DnsResolverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netDnsResolverGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -6034,6 +6456,43 @@ var netDnsResolverCallbackOnErrorCmd = &cobra.Command{
 	},
 }
 
+var netDnsResolverCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsResolverCallbackServiceClient(grpcConn)
+		req := &pb.DnsResolverCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netDnsResolverDnsExceptionCmd = &cobra.Command{
+	Use:   "dns-resolver-dns-exception",
+	Short: "DnsResolverDnsExceptionService operations",
+}
+
+var netDnsResolverDnsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsResolverDnsExceptionServiceClient(grpcConn)
+		req := &pb.DnsResolverDnsExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netProxyCmd = &cobra.Command{
 	Use:   "proxy",
 	Short: "ProxyService operations",
@@ -6048,6 +6507,25 @@ var netProxyNewProxyCmd = &cobra.Command{
 		client := pb.NewProxyServiceClient(grpcConn)
 		req := &pb.NewProxyRequest{}
 		resp, err := client.NewProxy(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netProxyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProxyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7022,6 +7500,22 @@ var netConnectivityManagerUnregisterNetworkCallback1_1Cmd = &cobra.Command{
 	},
 }
 
+var netConnectivityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityManagerServiceClient(grpcConn)
+		req := &pb.ConnectivityManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netConnectivityManagerGetProcessDefaultNetworkCmd = &cobra.Command{
 	Use:   "get-process-default-network",
 	Short: "GetProcessDefaultNetwork RPC",
@@ -7242,6 +7736,22 @@ var netConnectivityManagerNetworkCallbackOnUnavailableCmd = &cobra.Command{
 	},
 }
 
+var netConnectivityManagerNetworkCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityManagerNetworkCallbackServiceClient(grpcConn)
+		req := &pb.ConnectivityManagerNetworkCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netConnectivityManagerOnNetworkActiveListenerCmd = &cobra.Command{
 	Use:   "connectivity-manager-on-network-active-listener",
 	Short: "ConnectivityManagerOnNetworkActiveListenerService operations",
@@ -7256,6 +7766,22 @@ var netConnectivityManagerOnNetworkActiveListenerOnNetworkActiveCmd = &cobra.Com
 		client := pb.NewConnectivityManagerOnNetworkActiveListenerServiceClient(grpcConn)
 		req := &pb.OnNetworkActiveRequest{}
 		resp, err := client.OnNetworkActive(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netConnectivityManagerOnNetworkActiveListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectivityManagerOnNetworkActiveListenerServiceClient(grpcConn)
+		req := &pb.ConnectivityManagerOnNetworkActiveListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7422,6 +7948,49 @@ var netIpSecAlgorithmGetSupportedAlgorithmsCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetSupportedAlgorithms(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netSSLSessionCacheCmd = &cobra.Command{
+	Use:   "ssl-session-cache",
+	Short: "SSLSessionCacheService operations",
+}
+
+var netSSLSessionCacheNewSSLSessionCacheCmd = &cobra.Command{
+	Use:   "new-ssl-session-cache",
+	Short: "NewSSLSessionCache RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSSLSessionCacheServiceClient(grpcConn)
+		req := &pb.NewSSLSessionCacheRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewSSLSessionCache(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netSSLSessionCacheToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSSLSessionCacheServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7607,6 +8176,22 @@ var netIpConfigurationBuilderSetStaticIpConfigurationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStaticIpConfiguration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netIpConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.IpConfigurationBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7897,6 +8482,22 @@ var netL2capNetworkSpecifierBuilderSetRoleCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRole(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netL2capNetworkSpecifierBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewL2CapNetworkSpecifierBuilderServiceClient(grpcConn)
+		req := &pb.L2CapNetworkSpecifierBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8628,6 +9229,25 @@ var netSSLCertificateSocketFactorySetUseSessionTicketsCmd = &cobra.Command{
 	},
 }
 
+var netSSLCertificateSocketFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSSLCertificateSocketFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netSSLCertificateSocketFactoryGetDefault1Cmd = &cobra.Command{
 	Use:   "get-default1",
 	Short: "GetDefault1 RPC",
@@ -8881,6 +9501,49 @@ var netTetheringInterfaceWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netParseExceptionCmd = &cobra.Command{
+	Use:   "parse-exception",
+	Short: "ParseExceptionService operations",
+}
+
+var netParseExceptionNewParseExceptionCmd = &cobra.Command{
+	Use:   "new-parse-exception",
+	Short: "NewParseException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParseExceptionServiceClient(grpcConn)
+		req := &pb.NewParseExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewParseException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netParseExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParseExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9157,6 +9820,22 @@ var netSocketKeepaliveStopCmd = &cobra.Command{
 	},
 }
 
+var netSocketKeepaliveToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSocketKeepaliveServiceClient(grpcConn)
+		req := &pb.SocketKeepaliveToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netSocketKeepaliveCallbackCmd = &cobra.Command{
 	Use:   "socket-keepalive-callback",
 	Short: "SocketKeepaliveCallbackService operations",
@@ -9222,6 +9901,22 @@ var netSocketKeepaliveCallbackOnStoppedCmd = &cobra.Command{
 		client := pb.NewSocketKeepaliveCallbackServiceClient(grpcConn)
 		req := &pb.OnStoppedRequest{}
 		resp, err := client.OnStopped(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netSocketKeepaliveCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSocketKeepaliveCallbackServiceClient(grpcConn)
+		req := &pb.SocketKeepaliveCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9783,6 +10478,43 @@ var netIkev2VpnProfileBuilderSetRequiresInternetValidationCmd = &cobra.Command{
 	},
 }
 
+var netIkev2VpnProfileBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIkev2VpnProfileBuilderServiceClient(grpcConn)
+		req := &pb.Ikev2VpnProfileBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTransportInfoCmd = &cobra.Command{
+	Use:   "transport-info",
+	Short: "TransportInfoService operations",
+}
+
+var netTransportInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportInfoServiceClient(grpcConn)
+		req := &pb.TransportInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netStaticIpConfigurationCmd = &cobra.Command{
 	Use:   "static-ip-configuration",
 	Short: "StaticIpConfigurationService operations",
@@ -10019,6 +10751,22 @@ var netStaticIpConfigurationBuilderSetIpAddressCmd = &cobra.Command{
 	},
 }
 
+var netStaticIpConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaticIpConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.StaticIpConfigurationBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netTetheringManagerCmd = &cobra.Command{
 	Use:   "tethering-manager",
 	Short: "TetheringManagerService operations",
@@ -10108,6 +10856,85 @@ var netTetheringManagerUnregisterTetheringEventCallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterTetheringEventCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTetheringManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTetheringManagerServiceClient(grpcConn)
+		req := &pb.TetheringManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTetheringManagerStartTetheringCallbackCmd = &cobra.Command{
+	Use:   "tethering-manager-start-tethering-callback",
+	Short: "TetheringManagerStartTetheringCallbackService operations",
+}
+
+var netTetheringManagerStartTetheringCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTetheringManagerStartTetheringCallbackServiceClient(grpcConn)
+		req := &pb.TetheringManagerStartTetheringCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTetheringManagerStopTetheringCallbackCmd = &cobra.Command{
+	Use:   "tethering-manager-stop-tethering-callback",
+	Short: "TetheringManagerStopTetheringCallbackService operations",
+}
+
+var netTetheringManagerStopTetheringCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTetheringManagerStopTetheringCallbackServiceClient(grpcConn)
+		req := &pb.TetheringManagerStopTetheringCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netTetheringManagerTetheringEventCallbackCmd = &cobra.Command{
+	Use:   "tethering-manager-tethering-event-callback",
+	Short: "TetheringManagerTetheringEventCallbackService operations",
+}
+
+var netTetheringManagerTetheringEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTetheringManagerTetheringEventCallbackServiceClient(grpcConn)
+		req := &pb.TetheringManagerTetheringEventCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10728,6 +11555,25 @@ var netLocalServerSocketGetLocalSocketAddressCmd = &cobra.Command{
 	},
 }
 
+var netLocalServerSocketToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocalServerSocketServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netIpSecManagerCmd = &cobra.Command{
 	Use:   "ip-sec-manager",
 	Short: "IpSecManagerService operations",
@@ -10941,6 +11787,43 @@ var netIpSecManagerRemoveTransportModeTransforms1_2Cmd = &cobra.Command{
 	},
 }
 
+var netIpSecManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecManagerServiceClient(grpcConn)
+		req := &pb.IpSecManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netIpSecManagerResourceUnavailableExceptionCmd = &cobra.Command{
+	Use:   "ip-sec-manager-resource-unavailable-exception",
+	Short: "IpSecManagerResourceUnavailableExceptionService operations",
+}
+
+var netIpSecManagerResourceUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecManagerResourceUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.IpSecManagerResourceUnavailableExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var netIpSecManagerSecurityParameterIndexCmd = &cobra.Command{
 	Use:   "ip-sec-manager-security-parameter-index",
 	Short: "IpSecManagerSecurityParameterIndexService operations",
@@ -11008,6 +11891,22 @@ var netIpSecManagerSpiUnavailableExceptionGetSpiCmd = &cobra.Command{
 		client := pb.NewIpSecManagerSpiUnavailableExceptionServiceClient(grpcConn)
 		req := &pb.GetSpiRequest{}
 		resp, err := client.GetSpi(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var netIpSecManagerSpiUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIpSecManagerSpiUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.IpSecManagerSpiUnavailableExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11105,6 +12004,8 @@ func init() {
 	netCredentialsCmd.AddCommand(netCredentialsGetPidCmd)
 	netCredentialsGetUidCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netCredentialsCmd.AddCommand(netCredentialsGetUidCmd)
+	netCredentialsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netCredentialsCmd.AddCommand(netCredentialsToStringCmd)
 	netCmd.AddCommand(netCredentialsCmd)
 	netWorkRequestCanBeSatisfiedByCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netWorkRequestCmd.AddCommand(netWorkRequestCanBeSatisfiedByCmd)
@@ -11141,7 +12042,10 @@ func init() {
 	netWorkRequestBuilderCmd.AddCommand(netWorkRequestBuilderSetNetworkSpecifier1Cmd)
 	netWorkRequestBuilderSetNetworkSpecifier1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	netWorkRequestBuilderCmd.AddCommand(netWorkRequestBuilderSetNetworkSpecifier1_1Cmd)
+	netWorkRequestBuilderCmd.AddCommand(netWorkRequestBuilderToStringCmd)
 	netCmd.AddCommand(netWorkRequestBuilderCmd)
+	netWorkSpecifierCmd.AddCommand(netWorkSpecifierToStringCmd)
+	netCmd.AddCommand(netWorkSpecifierCmd)
 	netIpSecTransformStateCmd.AddCommand(netIpSecTransformStateDescribeContentsCmd)
 	netIpSecTransformStateCmd.AddCommand(netIpSecTransformStateGetByteCountCmd)
 	netIpSecTransformStateCmd.AddCommand(netIpSecTransformStateGetPacketCountCmd)
@@ -11152,6 +12056,7 @@ func init() {
 	netIpSecTransformStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpSecTransformStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netIpSecTransformStateCmd.AddCommand(netIpSecTransformStateWriteToParcelCmd)
+	netIpSecTransformStateCmd.AddCommand(netIpSecTransformStateToStringCmd)
 	netCmd.AddCommand(netIpSecTransformStateCmd)
 	netIpSecTransformStateBuilderCmd.AddCommand(netIpSecTransformStateBuilderBuildCmd)
 	netIpSecTransformStateBuilderSetByteCountCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11166,6 +12071,7 @@ func init() {
 	netIpSecTransformStateBuilderCmd.AddCommand(netIpSecTransformStateBuilderSetTimestampMillisCmd)
 	netIpSecTransformStateBuilderSetTxHighestSequenceNumberCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpSecTransformStateBuilderCmd.AddCommand(netIpSecTransformStateBuilderSetTxHighestSequenceNumberCmd)
+	netIpSecTransformStateBuilderCmd.AddCommand(netIpSecTransformStateBuilderToStringCmd)
 	netCmd.AddCommand(netIpSecTransformStateBuilderCmd)
 	netMailToCmd.AddCommand(netMailToGetBodyCmd)
 	netMailToCmd.AddCommand(netMailToGetCcCmd)
@@ -11194,6 +12100,7 @@ func init() {
 	netIpSecTransformBuilderSetIpv4EncapsulationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpSecTransformBuilderSetIpv4EncapsulationCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netIpSecTransformBuilderCmd.AddCommand(netIpSecTransformBuilderSetIpv4EncapsulationCmd)
+	netIpSecTransformBuilderCmd.AddCommand(netIpSecTransformBuilderToStringCmd)
 	netCmd.AddCommand(netIpSecTransformBuilderCmd)
 	netTelephonyNetworkSpecifierCmd.AddCommand(netTelephonyNetworkSpecifierDescribeContentsCmd)
 	netTelephonyNetworkSpecifierEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11208,6 +12115,7 @@ func init() {
 	netTelephonyNetworkSpecifierBuilderCmd.AddCommand(netTelephonyNetworkSpecifierBuilderBuildCmd)
 	netTelephonyNetworkSpecifierBuilderSetSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netTelephonyNetworkSpecifierBuilderCmd.AddCommand(netTelephonyNetworkSpecifierBuilderSetSubscriptionIdCmd)
+	netTelephonyNetworkSpecifierBuilderCmd.AddCommand(netTelephonyNetworkSpecifierBuilderToStringCmd)
 	netCmd.AddCommand(netTelephonyNetworkSpecifierBuilderCmd)
 	netCaptivePortalCmd.AddCommand(netCaptivePortalDescribeContentsCmd)
 	netCaptivePortalCmd.AddCommand(netCaptivePortalIgnoreNetworkCmd)
@@ -11215,6 +12123,7 @@ func init() {
 	netCaptivePortalWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netCaptivePortalWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netCaptivePortalCmd.AddCommand(netCaptivePortalWriteToParcelCmd)
+	netCaptivePortalCmd.AddCommand(netCaptivePortalToStringCmd)
 	netCmd.AddCommand(netCaptivePortalCmd)
 	netLinkPropertiesCmd.AddCommand(netLinkPropertiesNewLinkPropertiesCmd)
 	netLinkPropertiesAddRouteCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11353,6 +12262,8 @@ func init() {
 	netUrlQuerySanitizerUnescapeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netUrlQuerySanitizerUnescapeCmd.Flags().String("arg0", "", "arg0 (string)")
 	netUrlQuerySanitizerCmd.AddCommand(netUrlQuerySanitizerUnescapeCmd)
+	netUrlQuerySanitizerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netUrlQuerySanitizerCmd.AddCommand(netUrlQuerySanitizerToStringCmd)
 	netUrlQuerySanitizerGetAllButNulAndAngleBracketsLegalCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netUrlQuerySanitizerCmd.AddCommand(netUrlQuerySanitizerGetAllButNulAndAngleBracketsLegalCmd)
 	netUrlQuerySanitizerGetAllButNulLegalCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11374,9 +12285,13 @@ func init() {
 	netCmd.AddCommand(netUrlQuerySanitizerCmd)
 	netUrlQuerySanitizerIllegalCharacterValueSanitizerSanitizeCmd.Flags().String("arg0", "", "arg0 (string)")
 	netUrlQuerySanitizerIllegalCharacterValueSanitizerCmd.AddCommand(netUrlQuerySanitizerIllegalCharacterValueSanitizerSanitizeCmd)
+	netUrlQuerySanitizerIllegalCharacterValueSanitizerCmd.AddCommand(netUrlQuerySanitizerIllegalCharacterValueSanitizerToStringCmd)
 	netCmd.AddCommand(netUrlQuerySanitizerIllegalCharacterValueSanitizerCmd)
+	netUrlQuerySanitizerParameterValuePairCmd.AddCommand(netUrlQuerySanitizerParameterValuePairToStringCmd)
+	netCmd.AddCommand(netUrlQuerySanitizerParameterValuePairCmd)
 	netUrlQuerySanitizerValueSanitizerSanitizeCmd.Flags().String("arg0", "", "arg0 (string)")
 	netUrlQuerySanitizerValueSanitizerCmd.AddCommand(netUrlQuerySanitizerValueSanitizerSanitizeCmd)
+	netUrlQuerySanitizerValueSanitizerCmd.AddCommand(netUrlQuerySanitizerValueSanitizerToStringCmd)
 	netCmd.AddCommand(netUrlQuerySanitizerValueSanitizerCmd)
 	netLocalSocketAddressNewLocalSocketAddressCmd.Flags().String("arg0", "", "arg0 (string)")
 	netLocalSocketAddressCmd.AddCommand(netLocalSocketAddressNewLocalSocketAddressCmd)
@@ -11384,7 +12299,10 @@ func init() {
 	netLocalSocketAddressCmd.AddCommand(netLocalSocketAddressGetNameCmd)
 	netLocalSocketAddressGetNamespaceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netLocalSocketAddressCmd.AddCommand(netLocalSocketAddressGetNamespaceCmd)
+	netLocalSocketAddressToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netLocalSocketAddressCmd.AddCommand(netLocalSocketAddressToStringCmd)
 	netCmd.AddCommand(netLocalSocketAddressCmd)
+	netLocalSocketAddressNamespaceCmd.AddCommand(netLocalSocketAddressNamespaceToStringCmd)
 	netLocalSocketAddressNamespaceCmd.AddCommand(netLocalSocketAddressNamespaceValuesCmd)
 	netLocalSocketAddressNamespaceValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	netLocalSocketAddressNamespaceCmd.AddCommand(netLocalSocketAddressNamespaceValueOfCmd)
@@ -11454,12 +12372,15 @@ func init() {
 	netVpnManagerCmd.AddCommand(netVpnManagerStartProvisionedVpnProfileCmd)
 	netVpnManagerCmd.AddCommand(netVpnManagerStartProvisionedVpnProfileSessionCmd)
 	netVpnManagerCmd.AddCommand(netVpnManagerStopProvisionedVpnProfileCmd)
+	netVpnManagerCmd.AddCommand(netVpnManagerToStringCmd)
 	netCmd.AddCommand(netVpnManagerCmd)
 	netPlatformVpnProfileCmd.AddCommand(netPlatformVpnProfileAreLocalRoutesExcludedCmd)
 	netPlatformVpnProfileCmd.AddCommand(netPlatformVpnProfileGetTypeCmd)
 	netPlatformVpnProfileCmd.AddCommand(netPlatformVpnProfileGetTypeStringCmd)
 	netPlatformVpnProfileCmd.AddCommand(netPlatformVpnProfileIsInternetValidationRequiredCmd)
+	netPlatformVpnProfileCmd.AddCommand(netPlatformVpnProfileToStringCmd)
 	netCmd.AddCommand(netPlatformVpnProfileCmd)
+	netInetAddressesCmd.AddCommand(netInetAddressesToStringCmd)
 	netInetAddressesIsNumericAddressCmd.Flags().String("arg0", "", "arg0 (string)")
 	netInetAddressesCmd.AddCommand(netInetAddressesIsNumericAddressCmd)
 	netInetAddressesParseNumericAddressCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -11531,6 +12452,8 @@ func init() {
 	netWorkCmd.AddCommand(netWorkFromNetworkHandleCmd)
 	netCmd.AddCommand(netWorkCmd)
 	netTrafficStatsCmd.AddCommand(netTrafficStatsNewTrafficStatsCmd)
+	netTrafficStatsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netTrafficStatsCmd.AddCommand(netTrafficStatsToStringCmd)
 	netTrafficStatsClearThreadStatsTagCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netTrafficStatsCmd.AddCommand(netTrafficStatsClearThreadStatsTagCmd)
 	netTrafficStatsClearThreadStatsUidCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11683,10 +12606,12 @@ func init() {
 	netWorkInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netWorkInfoCmd.AddCommand(netWorkInfoWriteToParcelCmd)
 	netCmd.AddCommand(netWorkInfoCmd)
+	netWorkInfoDetailedStateCmd.AddCommand(netWorkInfoDetailedStateToStringCmd)
 	netWorkInfoDetailedStateCmd.AddCommand(netWorkInfoDetailedStateValuesCmd)
 	netWorkInfoDetailedStateValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	netWorkInfoDetailedStateCmd.AddCommand(netWorkInfoDetailedStateValueOfCmd)
 	netCmd.AddCommand(netWorkInfoDetailedStateCmd)
+	netWorkInfoStateCmd.AddCommand(netWorkInfoStateToStringCmd)
 	netWorkInfoStateCmd.AddCommand(netWorkInfoStateValuesCmd)
 	netWorkInfoStateValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	netWorkInfoStateCmd.AddCommand(netWorkInfoStateValueOfCmd)
@@ -11697,6 +12622,7 @@ func init() {
 	netConnectivityDiagnosticsManagerCmd.AddCommand(netConnectivityDiagnosticsManagerRegisterConnectivityDiagnosticsCallbackCmd)
 	netConnectivityDiagnosticsManagerUnregisterConnectivityDiagnosticsCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityDiagnosticsManagerCmd.AddCommand(netConnectivityDiagnosticsManagerUnregisterConnectivityDiagnosticsCallbackCmd)
+	netConnectivityDiagnosticsManagerCmd.AddCommand(netConnectivityDiagnosticsManagerToStringCmd)
 	netCmd.AddCommand(netConnectivityDiagnosticsManagerCmd)
 	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnConnectivityReportAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnConnectivityReportAvailableCmd)
@@ -11705,6 +12631,7 @@ func init() {
 	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnNetworkConnectivityReportedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnNetworkConnectivityReportedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackOnNetworkConnectivityReportedCmd)
+	netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackToStringCmd)
 	netCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackCmd)
 	netConnectivityDiagnosticsManagerConnectivityReportCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityReportDescribeContentsCmd)
 	netConnectivityDiagnosticsManagerConnectivityReportEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11718,6 +12645,7 @@ func init() {
 	netConnectivityDiagnosticsManagerConnectivityReportWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityDiagnosticsManagerConnectivityReportWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netConnectivityDiagnosticsManagerConnectivityReportCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityReportWriteToParcelCmd)
+	netConnectivityDiagnosticsManagerConnectivityReportCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityReportToStringCmd)
 	netCmd.AddCommand(netConnectivityDiagnosticsManagerConnectivityReportCmd)
 	netConnectivityDiagnosticsManagerDataStallReportCmd.AddCommand(netConnectivityDiagnosticsManagerDataStallReportDescribeContentsCmd)
 	netConnectivityDiagnosticsManagerDataStallReportEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11732,6 +12660,7 @@ func init() {
 	netConnectivityDiagnosticsManagerDataStallReportWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityDiagnosticsManagerDataStallReportWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netConnectivityDiagnosticsManagerDataStallReportCmd.AddCommand(netConnectivityDiagnosticsManagerDataStallReportWriteToParcelCmd)
+	netConnectivityDiagnosticsManagerDataStallReportCmd.AddCommand(netConnectivityDiagnosticsManagerDataStallReportToStringCmd)
 	netCmd.AddCommand(netConnectivityDiagnosticsManagerDataStallReportCmd)
 	netLinkAddressCmd.AddCommand(netLinkAddressDescribeContentsCmd)
 	netLinkAddressEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11746,12 +12675,18 @@ func init() {
 	netLinkAddressWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netLinkAddressCmd.AddCommand(netLinkAddressWriteToParcelCmd)
 	netCmd.AddCommand(netLinkAddressCmd)
+	netDnsResolverCmd.AddCommand(netDnsResolverToStringCmd)
 	netDnsResolverCmd.AddCommand(netDnsResolverGetInstanceCmd)
 	netCmd.AddCommand(netDnsResolverCmd)
 	netDnsResolverCallbackOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netDnsResolverCallbackCmd.AddCommand(netDnsResolverCallbackOnErrorCmd)
+	netDnsResolverCallbackCmd.AddCommand(netDnsResolverCallbackToStringCmd)
 	netCmd.AddCommand(netDnsResolverCallbackCmd)
+	netDnsResolverDnsExceptionCmd.AddCommand(netDnsResolverDnsExceptionToStringCmd)
+	netCmd.AddCommand(netDnsResolverDnsExceptionCmd)
 	netProxyCmd.AddCommand(netProxyNewProxyCmd)
+	netProxyToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netProxyCmd.AddCommand(netProxyToStringCmd)
 	netProxyGetDefaultHostCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netProxyCmd.AddCommand(netProxyGetDefaultHostCmd)
 	netProxyGetDefaultPortCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -11852,6 +12787,7 @@ func init() {
 	netConnectivityManagerCmd.AddCommand(netConnectivityManagerUnregisterNetworkCallback1Cmd)
 	netConnectivityManagerUnregisterNetworkCallback1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityManagerCmd.AddCommand(netConnectivityManagerUnregisterNetworkCallback1_1Cmd)
+	netConnectivityManagerCmd.AddCommand(netConnectivityManagerToStringCmd)
 	netConnectivityManagerCmd.AddCommand(netConnectivityManagerGetProcessDefaultNetworkCmd)
 	netConnectivityManagerIsNetworkTypeValidCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netConnectivityManagerCmd.AddCommand(netConnectivityManagerIsNetworkTypeValidCmd)
@@ -11877,8 +12813,10 @@ func init() {
 	netConnectivityManagerNetworkCallbackOnReservedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netConnectivityManagerNetworkCallbackCmd.AddCommand(netConnectivityManagerNetworkCallbackOnReservedCmd)
 	netConnectivityManagerNetworkCallbackCmd.AddCommand(netConnectivityManagerNetworkCallbackOnUnavailableCmd)
+	netConnectivityManagerNetworkCallbackCmd.AddCommand(netConnectivityManagerNetworkCallbackToStringCmd)
 	netCmd.AddCommand(netConnectivityManagerNetworkCallbackCmd)
 	netConnectivityManagerOnNetworkActiveListenerCmd.AddCommand(netConnectivityManagerOnNetworkActiveListenerOnNetworkActiveCmd)
+	netConnectivityManagerOnNetworkActiveListenerCmd.AddCommand(netConnectivityManagerOnNetworkActiveListenerToStringCmd)
 	netCmd.AddCommand(netConnectivityManagerOnNetworkActiveListenerCmd)
 	netIpSecAlgorithmNewIpSecAlgorithmCmd.Flags().String("arg0", "", "arg0 (string)")
 	netIpSecAlgorithmNewIpSecAlgorithmCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -11900,6 +12838,11 @@ func init() {
 	netIpSecAlgorithmGetSupportedAlgorithmsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netIpSecAlgorithmCmd.AddCommand(netIpSecAlgorithmGetSupportedAlgorithmsCmd)
 	netCmd.AddCommand(netIpSecAlgorithmCmd)
+	netSSLSessionCacheNewSSLSessionCacheCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	netSSLSessionCacheCmd.AddCommand(netSSLSessionCacheNewSSLSessionCacheCmd)
+	netSSLSessionCacheToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netSSLSessionCacheCmd.AddCommand(netSSLSessionCacheToStringCmd)
+	netCmd.AddCommand(netSSLSessionCacheCmd)
 	netIpConfigurationCmd.AddCommand(netIpConfigurationDescribeContentsCmd)
 	netIpConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpConfigurationCmd.AddCommand(netIpConfigurationEqualsCmd)
@@ -11916,6 +12859,7 @@ func init() {
 	netIpConfigurationBuilderCmd.AddCommand(netIpConfigurationBuilderSetHttpProxyCmd)
 	netIpConfigurationBuilderSetStaticIpConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpConfigurationBuilderCmd.AddCommand(netIpConfigurationBuilderSetStaticIpConfigurationCmd)
+	netIpConfigurationBuilderCmd.AddCommand(netIpConfigurationBuilderToStringCmd)
 	netCmd.AddCommand(netIpConfigurationBuilderCmd)
 	netL2capNetworkSpecifierCanBeSatisfiedByCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netL2capNetworkSpecifierCmd.AddCommand(netL2capNetworkSpecifierCanBeSatisfiedByCmd)
@@ -11942,6 +12886,7 @@ func init() {
 	netL2capNetworkSpecifierBuilderCmd.AddCommand(netL2capNetworkSpecifierBuilderSetRemoteAddressCmd)
 	netL2capNetworkSpecifierBuilderSetRoleCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netL2capNetworkSpecifierBuilderCmd.AddCommand(netL2capNetworkSpecifierBuilderSetRoleCmd)
+	netL2capNetworkSpecifierBuilderCmd.AddCommand(netL2capNetworkSpecifierBuilderToStringCmd)
 	netCmd.AddCommand(netL2capNetworkSpecifierBuilderCmd)
 	netWorkCapabilitiesCmd.AddCommand(netWorkCapabilitiesNewWorkCapabilitiesCmd)
 	netWorkCapabilitiesDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -12039,6 +12984,8 @@ func init() {
 	netSSLCertificateSocketFactorySetUseSessionTicketsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netSSLCertificateSocketFactorySetUseSessionTicketsCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	netSSLCertificateSocketFactoryCmd.AddCommand(netSSLCertificateSocketFactorySetUseSessionTicketsCmd)
+	netSSLCertificateSocketFactoryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netSSLCertificateSocketFactoryCmd.AddCommand(netSSLCertificateSocketFactoryToStringCmd)
 	netSSLCertificateSocketFactoryGetDefault1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	netSSLCertificateSocketFactoryGetDefault1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netSSLCertificateSocketFactoryCmd.AddCommand(netSSLCertificateSocketFactoryGetDefault1Cmd)
@@ -12074,6 +13021,11 @@ func init() {
 	netTetheringInterfaceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	netTetheringInterfaceCmd.AddCommand(netTetheringInterfaceWriteToParcelCmd)
 	netCmd.AddCommand(netTetheringInterfaceCmd)
+	netParseExceptionNewParseExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	netParseExceptionCmd.AddCommand(netParseExceptionNewParseExceptionCmd)
+	netParseExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netParseExceptionCmd.AddCommand(netParseExceptionToStringCmd)
+	netCmd.AddCommand(netParseExceptionCmd)
 	netVpnProfileStateNewVpnProfileStateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netVpnProfileStateNewVpnProfileStateCmd.Flags().String("arg1", "", "arg1 (string)")
 	netVpnProfileStateNewVpnProfileStateCmd.Flags().Bool("arg2", false, "arg2 (bool)")
@@ -12105,12 +13057,14 @@ func init() {
 	netSocketKeepaliveStartCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netSocketKeepaliveCmd.AddCommand(netSocketKeepaliveStartCmd)
 	netSocketKeepaliveCmd.AddCommand(netSocketKeepaliveStopCmd)
+	netSocketKeepaliveCmd.AddCommand(netSocketKeepaliveToStringCmd)
 	netCmd.AddCommand(netSocketKeepaliveCmd)
 	netSocketKeepaliveCallbackCmd.AddCommand(netSocketKeepaliveCallbackOnDataReceivedCmd)
 	netSocketKeepaliveCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	netSocketKeepaliveCallbackCmd.AddCommand(netSocketKeepaliveCallbackOnErrorCmd)
 	netSocketKeepaliveCallbackCmd.AddCommand(netSocketKeepaliveCallbackOnStartedCmd)
 	netSocketKeepaliveCallbackCmd.AddCommand(netSocketKeepaliveCallbackOnStoppedCmd)
+	netSocketKeepaliveCallbackCmd.AddCommand(netSocketKeepaliveCallbackToStringCmd)
 	netCmd.AddCommand(netSocketKeepaliveCallbackCmd)
 	netIkev2VpnProfileEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIkev2VpnProfileCmd.AddCommand(netIkev2VpnProfileEqualsCmd)
@@ -12160,7 +13114,10 @@ func init() {
 	netIkev2VpnProfileBuilderCmd.AddCommand(netIkev2VpnProfileBuilderSetProxyCmd)
 	netIkev2VpnProfileBuilderSetRequiresInternetValidationCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	netIkev2VpnProfileBuilderCmd.AddCommand(netIkev2VpnProfileBuilderSetRequiresInternetValidationCmd)
+	netIkev2VpnProfileBuilderCmd.AddCommand(netIkev2VpnProfileBuilderToStringCmd)
 	netCmd.AddCommand(netIkev2VpnProfileBuilderCmd)
+	netTransportInfoCmd.AddCommand(netTransportInfoToStringCmd)
+	netCmd.AddCommand(netTransportInfoCmd)
 	netStaticIpConfigurationCmd.AddCommand(netStaticIpConfigurationDescribeContentsCmd)
 	netStaticIpConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netStaticIpConfigurationCmd.AddCommand(netStaticIpConfigurationEqualsCmd)
@@ -12181,6 +13138,7 @@ func init() {
 	netStaticIpConfigurationBuilderCmd.AddCommand(netStaticIpConfigurationBuilderSetGatewayCmd)
 	netStaticIpConfigurationBuilderSetIpAddressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netStaticIpConfigurationBuilderCmd.AddCommand(netStaticIpConfigurationBuilderSetIpAddressCmd)
+	netStaticIpConfigurationBuilderCmd.AddCommand(netStaticIpConfigurationBuilderToStringCmd)
 	netCmd.AddCommand(netStaticIpConfigurationBuilderCmd)
 	netTetheringManagerRegisterTetheringEventCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netTetheringManagerRegisterTetheringEventCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -12195,7 +13153,14 @@ func init() {
 	netTetheringManagerCmd.AddCommand(netTetheringManagerStopTetheringCmd)
 	netTetheringManagerUnregisterTetheringEventCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netTetheringManagerCmd.AddCommand(netTetheringManagerUnregisterTetheringEventCallbackCmd)
+	netTetheringManagerCmd.AddCommand(netTetheringManagerToStringCmd)
 	netCmd.AddCommand(netTetheringManagerCmd)
+	netTetheringManagerStartTetheringCallbackCmd.AddCommand(netTetheringManagerStartTetheringCallbackToStringCmd)
+	netCmd.AddCommand(netTetheringManagerStartTetheringCallbackCmd)
+	netTetheringManagerStopTetheringCallbackCmd.AddCommand(netTetheringManagerStopTetheringCallbackToStringCmd)
+	netCmd.AddCommand(netTetheringManagerStopTetheringCallbackCmd)
+	netTetheringManagerTetheringEventCallbackCmd.AddCommand(netTetheringManagerTetheringEventCallbackToStringCmd)
+	netCmd.AddCommand(netTetheringManagerTetheringEventCallbackCmd)
 	netTetheringManagerTetheringRequestCmd.AddCommand(netTetheringManagerTetheringRequestDescribeContentsCmd)
 	netTetheringManagerTetheringRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netTetheringManagerTetheringRequestCmd.AddCommand(netTetheringManagerTetheringRequestEqualsCmd)
@@ -12258,6 +13223,8 @@ func init() {
 	netLocalServerSocketCmd.AddCommand(netLocalServerSocketGetFileDescriptorCmd)
 	netLocalServerSocketGetLocalSocketAddressCmd.Flags().Int64("handle", 0, "handle (int64)")
 	netLocalServerSocketCmd.AddCommand(netLocalServerSocketGetLocalSocketAddressCmd)
+	netLocalServerSocketToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	netLocalServerSocketCmd.AddCommand(netLocalServerSocketToStringCmd)
 	netCmd.AddCommand(netLocalServerSocketCmd)
 	netIpSecManagerAllocateSecurityParameterIndex1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpSecManagerCmd.AddCommand(netIpSecManagerAllocateSecurityParameterIndex1Cmd)
@@ -12285,12 +13252,16 @@ func init() {
 	netIpSecManagerCmd.AddCommand(netIpSecManagerRemoveTransportModeTransforms1_1Cmd)
 	netIpSecManagerRemoveTransportModeTransforms1_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	netIpSecManagerCmd.AddCommand(netIpSecManagerRemoveTransportModeTransforms1_2Cmd)
+	netIpSecManagerCmd.AddCommand(netIpSecManagerToStringCmd)
 	netCmd.AddCommand(netIpSecManagerCmd)
+	netIpSecManagerResourceUnavailableExceptionCmd.AddCommand(netIpSecManagerResourceUnavailableExceptionToStringCmd)
+	netCmd.AddCommand(netIpSecManagerResourceUnavailableExceptionCmd)
 	netIpSecManagerSecurityParameterIndexCmd.AddCommand(netIpSecManagerSecurityParameterIndexCloseCmd)
 	netIpSecManagerSecurityParameterIndexCmd.AddCommand(netIpSecManagerSecurityParameterIndexGetSpiCmd)
 	netIpSecManagerSecurityParameterIndexCmd.AddCommand(netIpSecManagerSecurityParameterIndexToStringCmd)
 	netCmd.AddCommand(netIpSecManagerSecurityParameterIndexCmd)
 	netIpSecManagerSpiUnavailableExceptionCmd.AddCommand(netIpSecManagerSpiUnavailableExceptionGetSpiCmd)
+	netIpSecManagerSpiUnavailableExceptionCmd.AddCommand(netIpSecManagerSpiUnavailableExceptionToStringCmd)
 	netCmd.AddCommand(netIpSecManagerSpiUnavailableExceptionCmd)
 	netIpSecManagerUdpEncapsulationSocketCmd.AddCommand(netIpSecManagerUdpEncapsulationSocketCloseCmd)
 	netIpSecManagerUdpEncapsulationSocketCmd.AddCommand(netIpSecManagerUdpEncapsulationSocketGetFileDescriptorCmd)

@@ -6,6 +6,21 @@ package sip;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/sip";
 
+message NewExceptionRequest {
+}
+
+message NewExceptionResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -112,6 +127,9 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ProfileToStringRequest {
+}
+
 message BuildRequest {
 }
 
@@ -191,6 +209,9 @@ message SetSendKeepAliveResponse {
   int64 result = 1;
 }
 
+message ProfileBuilderToStringRequest {
+}
+
 message OnRegisteringRequest {
   string arg0 = 1;
 }
@@ -213,6 +234,9 @@ message OnRegistrationFailedRequest {
 }
 
 message OnRegistrationFailedResponse {
+}
+
+message RegistrationListenerToStringRequest {
 }
 
 message NewAudioCallRequest {
@@ -458,6 +482,9 @@ message OnRingingBackRequest {
 message OnRingingBackResponse {
 }
 
+message AudioCallListenerToStringRequest {
+}
+
 message SessionAnswerCallRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -526,6 +553,9 @@ message UnregisterRequest {
 message UnregisterResponse {
 }
 
+message SessionToStringRequest {
+}
+
 message OnCallChangeFailedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -568,12 +598,15 @@ message SessionListenerOnRingingRequest {
   string arg2 = 3;
 }
 
-message ToStringRequest {
+message SessionListenerToStringRequest {
+}
+
+message SessionStateToStringRequest {
   int32 arg0 = 1;
 }
 
-message ToStringResponse {
-  string result = 1;
+message ErrorCodeToStringRequest {
+  int32 arg0 = 1;
 }
 
 message ManagerCloseRequest {
@@ -679,6 +712,9 @@ message ManagerUnregisterRequest {
   int64 arg1 = 2;
 }
 
+message ManagerToStringRequest {
+}
+
 message ManagerGetCallIdRequest {
   int64 arg0 = 1;
 }
@@ -731,6 +767,11 @@ message NewInstanceResponse {
   int64 result = 1;
 }
 
+service ExceptionService {
+  rpc NewException (NewExceptionRequest) returns (NewExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ProfileService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetAuthUserName (GetAuthUserNameRequest) returns (GetAuthUserNameResponse);
@@ -747,6 +788,7 @@ service ProfileService {
   rpc GetUserName (GetUserNameRequest) returns (GetUserNameResponse);
   rpc SetCallingUid (SetCallingUidRequest) returns (SetCallingUidResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ProfileToStringRequest) returns (ToStringResponse);
 }
 
 service ProfileBuilderService {
@@ -760,12 +802,14 @@ service ProfileBuilderService {
   rpc SetProfileName (SetProfileNameRequest) returns (SetProfileNameResponse);
   rpc SetProtocol (SetProtocolRequest) returns (SetProtocolResponse);
   rpc SetSendKeepAlive (SetSendKeepAliveRequest) returns (SetSendKeepAliveResponse);
+  rpc ToString (ProfileBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service RegistrationListenerService {
   rpc OnRegistering (OnRegisteringRequest) returns (OnRegisteringResponse);
   rpc OnRegistrationDone (OnRegistrationDoneRequest) returns (OnRegistrationDoneResponse);
   rpc OnRegistrationFailed (OnRegistrationFailedRequest) returns (OnRegistrationFailedResponse);
+  rpc ToString (RegistrationListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AudioCallService {
@@ -790,6 +834,7 @@ service AudioCallService {
   rpc SetSpeakerMode (SetSpeakerModeRequest) returns (SetSpeakerModeResponse);
   rpc StartAudio (StartAudioRequest) returns (StartAudioResponse);
   rpc ToggleMute (ToggleMuteRequest) returns (ToggleMuteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioCallListenerService {
@@ -803,6 +848,7 @@ service AudioCallListenerService {
   rpc OnReadyToCall (OnReadyToCallRequest) returns (OnReadyToCallResponse);
   rpc OnRinging (OnRingingRequest) returns (OnRingingResponse);
   rpc OnRingingBack (OnRingingBackRequest) returns (OnRingingBackResponse);
+  rpc ToString (AudioCallListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SessionService {
@@ -819,6 +865,7 @@ service SessionService {
   rpc Register (RegisterRequest) returns (RegisterResponse);
   rpc SetListener (SetListenerRequest) returns (SetListenerResponse);
   rpc Unregister (UnregisterRequest) returns (UnregisterResponse);
+  rpc ToString (SessionToStringRequest) returns (ToStringResponse);
 }
 
 service SessionListenerService {
@@ -834,14 +881,15 @@ service SessionListenerService {
   rpc OnRegistrationTimeout (OnRegistrationTimeoutRequest) returns (OnRegistrationTimeoutResponse);
   rpc OnRinging (SessionListenerOnRingingRequest) returns (OnRingingResponse);
   rpc OnRingingBack (OnRingingBackRequest) returns (OnRingingBackResponse);
+  rpc ToString (SessionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SessionStateService {
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SessionStateToStringRequest) returns (ToStringResponse);
 }
 
 service ErrorCodeService {
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ErrorCodeToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -858,6 +906,7 @@ service ManagerService {
   rpc SetRegistrationListener (SetRegistrationListenerRequest) returns (SetRegistrationListenerResponse);
   rpc TakeAudioCall (TakeAudioCallRequest) returns (TakeAudioCallResponse);
   rpc Unregister (ManagerUnregisterRequest) returns (UnregisterResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
   rpc GetCallId (ManagerGetCallIdRequest) returns (GetCallIdResponse);
   rpc GetOfferSessionDescription (GetOfferSessionDescriptionRequest) returns (GetOfferSessionDescriptionResponse);
   rpc IsApiSupported (IsApiSupportedRequest) returns (IsApiSupportedResponse);

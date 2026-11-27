@@ -71,6 +71,22 @@ var irConsumerIrManagerTransmitCmd = &cobra.Command{
 	},
 }
 
+var irConsumerIrManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConsumerIrManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var irConsumerIrManagerCarrierFrequencyRangeCmd = &cobra.Command{
 	Use:   "consumer-ir-manager-carrier-frequency-range",
 	Short: "ConsumerIrManagerCarrierFrequencyRangeService operations",
@@ -108,15 +124,33 @@ var irConsumerIrManagerCarrierFrequencyRangeGetMinFrequencyCmd = &cobra.Command{
 	},
 }
 
+var irConsumerIrManagerCarrierFrequencyRangeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConsumerIrManagerCarrierFrequencyRangeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	irConsumerIrManagerCmd.AddCommand(irConsumerIrManagerGetCarrierFrequenciesCmd)
 	irConsumerIrManagerCmd.AddCommand(irConsumerIrManagerHasIrEmitterCmd)
 	irConsumerIrManagerTransmitCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	irConsumerIrManagerTransmitCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	irConsumerIrManagerCmd.AddCommand(irConsumerIrManagerTransmitCmd)
+	irConsumerIrManagerCmd.AddCommand(irConsumerIrManagerToStringCmd)
 	irCmd.AddCommand(irConsumerIrManagerCmd)
 	irConsumerIrManagerCarrierFrequencyRangeCmd.AddCommand(irConsumerIrManagerCarrierFrequencyRangeGetMaxFrequencyCmd)
 	irConsumerIrManagerCarrierFrequencyRangeCmd.AddCommand(irConsumerIrManagerCarrierFrequencyRangeGetMinFrequencyCmd)
+	irConsumerIrManagerCarrierFrequencyRangeCmd.AddCommand(irConsumerIrManagerCarrierFrequencyRangeToStringCmd)
 	irCmd.AddCommand(irConsumerIrManagerCarrierFrequencyRangeCmd)
 	rootCmd.AddCommand(irCmd)
 }

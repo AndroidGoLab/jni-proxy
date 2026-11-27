@@ -392,6 +392,25 @@ var toastToastShowCmd = &cobra.Command{
 	},
 }
 
+var toastToastToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewToastServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var toastToastMakeText3Cmd = &cobra.Command{
 	Use:   "make-text3",
 	Short: "MakeText3 RPC",
@@ -485,6 +504,22 @@ var toastCallbackOnToastShownCmd = &cobra.Command{
 	},
 }
 
+var toastCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackServiceClient(grpcConn)
+		req := &pb.CallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	toastToastNewToastCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	toastToastCmd.AddCommand(toastToastNewToastCmd)
@@ -533,6 +568,8 @@ func init() {
 	toastToastCmd.AddCommand(toastToastSetViewCmd)
 	toastToastShowCmd.Flags().Int64("handle", 0, "handle (int64)")
 	toastToastCmd.AddCommand(toastToastShowCmd)
+	toastToastToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	toastToastCmd.AddCommand(toastToastToStringCmd)
 	toastToastMakeText3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	toastToastMakeText3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	toastToastMakeText3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -546,6 +583,7 @@ func init() {
 	toastCmd.AddCommand(toastToastCmd)
 	toastCallbackCmd.AddCommand(toastCallbackOnToastHiddenCmd)
 	toastCallbackCmd.AddCommand(toastCallbackOnToastShownCmd)
+	toastCallbackCmd.AddCommand(toastCallbackToStringCmd)
 	toastCmd.AddCommand(toastCallbackCmd)
 	rootCmd.AddCommand(toastCmd)
 }

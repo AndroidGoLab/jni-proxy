@@ -132,6 +132,22 @@ var pdfTypefaceIsItalicCmd = &cobra.Command{
 	},
 }
 
+var pdfTypefaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypefaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfTypefaceCreate2Cmd = &cobra.Command{
 	Use:   "create2",
 	Short: "Create2 RPC",
@@ -415,6 +431,22 @@ var pdfTypefaceBuilderSetWeightCmd = &cobra.Command{
 	},
 }
 
+var pdfTypefaceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypefaceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfTypefaceCustomFallbackBuilderCmd = &cobra.Command{
 	Use:   "typeface-custom-fallback-builder",
 	Short: "TypefaceCustomFallbackBuilderService operations",
@@ -486,6 +518,22 @@ var pdfTypefaceCustomFallbackBuilderSetSystemFallbackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSystemFallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfTypefaceCustomFallbackBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypefaceCustomFallbackBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -634,6 +682,25 @@ var pdfDocumentWriteToCmd = &cobra.Command{
 	},
 }
 
+var pdfDocumentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentServiceClient(grpcConn)
+		req := &pb.DocumentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfDocumentPageCmd = &cobra.Command{
 	Use:   "document-page",
 	Short: "DocumentPageService operations",
@@ -664,6 +731,22 @@ var pdfDocumentPageGetInfoCmd = &cobra.Command{
 		client := pb.NewDocumentPageServiceClient(grpcConn)
 		req := &pb.GetInfoRequest{}
 		resp, err := client.GetInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfDocumentPageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentPageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -733,6 +816,22 @@ var pdfDocumentPageInfoGetPageWidthCmd = &cobra.Command{
 		client := pb.NewDocumentPageInfoServiceClient(grpcConn)
 		req := &pb.GetPageWidthRequest{}
 		resp, err := client.GetPageWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfDocumentPageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDocumentPageInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3984,9 +4083,44 @@ var pdfCanvasTranslateCmd = &cobra.Command{
 	},
 }
 
+var pdfCanvasToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCanvasServiceClient(grpcConn)
+		req := &pb.CanvasToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfCanvasEdgeTypeCmd = &cobra.Command{
 	Use:   "canvas-edge-type",
 	Short: "CanvasEdgeTypeService operations",
+}
+
+var pdfCanvasEdgeTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCanvasEdgeTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfCanvasEdgeTypeValuesCmd = &cobra.Command{
@@ -4027,6 +4161,22 @@ var pdfCanvasEdgeTypeValueOfCmd = &cobra.Command{
 var pdfCanvasVertexModeCmd = &cobra.Command{
 	Use:   "canvas-vertex-mode",
 	Short: "CanvasVertexModeService operations",
+}
+
+var pdfCanvasVertexModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCanvasVertexModeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfCanvasVertexModeValuesCmd = &cobra.Command{
@@ -4204,6 +4354,25 @@ var pdfRendererPreVWriteCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Write(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfRendererPreVToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRendererPreVServiceClient(grpcConn)
+		req := &pb.RendererPreVToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4501,6 +4670,22 @@ var pdfRendererPreVPageSelectContentCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SelectContent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfRendererPreVPageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRendererPreVPageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5520,6 +5705,22 @@ var pdfBitmapWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pdfBitmapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfBitmapCreateBitmap1Cmd = &cobra.Command{
 	Use:   "create-bitmap1",
 	Short: "CreateBitmap1 RPC",
@@ -6016,6 +6217,22 @@ var pdfBitmapCompressFormatCmd = &cobra.Command{
 	Short: "BitmapCompressFormatService operations",
 }
 
+var pdfBitmapCompressFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapCompressFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfBitmapCompressFormatValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -6054,6 +6271,22 @@ var pdfBitmapCompressFormatValueOfCmd = &cobra.Command{
 var pdfBitmapConfigCmd = &cobra.Command{
 	Use:   "bitmap-config",
 	Short: "BitmapConfigService operations",
+}
+
+var pdfBitmapConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBitmapConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfBitmapConfigValuesCmd = &cobra.Command{
@@ -6112,6 +6345,22 @@ var pdfLoadParamsGetPasswordCmd = &cobra.Command{
 	},
 }
 
+var pdfLoadParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoadParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfLoadParamsBuilderCmd = &cobra.Command{
 	Use:   "load-params-builder",
 	Short: "LoadParamsBuilderService operations",
@@ -6145,6 +6394,22 @@ var pdfLoadParamsBuilderSetPasswordCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPassword(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfLoadParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoadParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6311,6 +6576,25 @@ var pdfRendererWriteCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Write(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfRendererToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRendererServiceClient(grpcConn)
+		req := &pb.RendererToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6643,6 +6927,22 @@ var pdfRendererPageSelectContentCmd = &cobra.Command{
 	},
 }
 
+var pdfRendererPageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRendererPageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfParcelFileDescriptorCmd = &cobra.Command{
 	Use:   "parcel-file-descriptor",
 	Short: "ParcelFileDescriptorService operations",
@@ -6867,7 +7167,7 @@ var pdfParcelFileDescriptorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewParcelFileDescriptorServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ParcelFileDescriptorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7218,6 +7518,22 @@ var pdfParcelFileDescriptorAutoCloseInputStreamRead3_2Cmd = &cobra.Command{
 	},
 }
 
+var pdfParcelFileDescriptorAutoCloseInputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFileDescriptorAutoCloseInputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfParcelFileDescriptorAutoCloseOutputStreamCmd = &cobra.Command{
 	Use:   "parcel-file-descriptor-auto-close-output-stream",
 	Short: "ParcelFileDescriptorAutoCloseOutputStreamService operations",
@@ -7232,6 +7548,43 @@ var pdfParcelFileDescriptorAutoCloseOutputStreamCloseCmd = &cobra.Command{
 		client := pb.NewParcelFileDescriptorAutoCloseOutputStreamServiceClient(grpcConn)
 		req := &pb.ParcelFileDescriptorAutoCloseOutputStreamCloseRequest{}
 		resp, err := client.Close(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfParcelFileDescriptorAutoCloseOutputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFileDescriptorAutoCloseOutputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfParcelFileDescriptorFileDescriptorDetachedExceptionCmd = &cobra.Command{
+	Use:   "parcel-file-descriptor-file-descriptor-detached-exception",
+	Short: "ParcelFileDescriptorFileDescriptorDetachedExceptionService operations",
+}
+
+var pdfParcelFileDescriptorFileDescriptorDetachedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFileDescriptorFileDescriptorDetachedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7256,6 +7609,22 @@ var pdfParcelFileDescriptorOnCloseListenerOnCloseCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnClose(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfParcelFileDescriptorOnCloseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelFileDescriptorOnCloseListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7293,6 +7662,22 @@ var pdfRenderParamsGetRenderModeCmd = &cobra.Command{
 		client := pb.NewRenderParamsServiceClient(grpcConn)
 		req := &pb.GetRenderModeRequest{}
 		resp, err := client.GetRenderMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfRenderParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7355,6 +7740,22 @@ var pdfRenderParamsBuilderSetRenderFlags2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetRenderFlags2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pdfRenderParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRenderParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10459,9 +10860,44 @@ var pdfPaintSetXfermodeCmd = &cobra.Command{
 	},
 }
 
+var pdfPaintToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintServiceClient(grpcConn)
+		req := &pb.PaintToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pdfPaintAlignCmd = &cobra.Command{
 	Use:   "paint-align",
 	Short: "PaintAlignService operations",
+}
+
+var pdfPaintAlignToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintAlignServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfPaintAlignValuesCmd = &cobra.Command{
@@ -10502,6 +10938,22 @@ var pdfPaintAlignValueOfCmd = &cobra.Command{
 var pdfPaintCapCmd = &cobra.Command{
 	Use:   "paint-cap",
 	Short: "PaintCapService operations",
+}
+
+var pdfPaintCapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintCapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfPaintCapValuesCmd = &cobra.Command{
@@ -10586,7 +11038,7 @@ var pdfPaintFontMetricsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPaintFontMetricsServiceClient(grpcConn)
-		req := &pb.PaintFontMetricsToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -10680,7 +11132,7 @@ var pdfPaintFontMetricsIntToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPaintFontMetricsIntServiceClient(grpcConn)
-		req := &pb.PaintFontMetricsIntToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -10692,6 +11144,22 @@ var pdfPaintFontMetricsIntToStringCmd = &cobra.Command{
 var pdfPaintJoinCmd = &cobra.Command{
 	Use:   "paint-join",
 	Short: "PaintJoinService operations",
+}
+
+var pdfPaintJoinToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintJoinServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfPaintJoinValuesCmd = &cobra.Command{
@@ -10732,6 +11200,22 @@ var pdfPaintJoinValueOfCmd = &cobra.Command{
 var pdfPaintStyleCmd = &cobra.Command{
 	Use:   "paint-style",
 	Short: "PaintStyleService operations",
+}
+
+var pdfPaintStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pdfPaintStyleValuesCmd = &cobra.Command{
@@ -10875,6 +11359,25 @@ var pdfPrintedPdfDocumentStartPageCmd = &cobra.Command{
 	},
 }
 
+var pdfPrintedPdfDocumentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintedPdfDocumentServiceClient(grpcConn)
+		req := &pb.PrintedPdfDocumentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	pdfTypefaceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfTypefaceCmd.AddCommand(pdfTypefaceEqualsCmd)
@@ -10884,6 +11387,7 @@ func init() {
 	pdfTypefaceCmd.AddCommand(pdfTypefaceHashCodeCmd)
 	pdfTypefaceCmd.AddCommand(pdfTypefaceIsBoldCmd)
 	pdfTypefaceCmd.AddCommand(pdfTypefaceIsItalicCmd)
+	pdfTypefaceCmd.AddCommand(pdfTypefaceToStringCmd)
 	pdfTypefaceCreate2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfTypefaceCreate2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pdfTypefaceCmd.AddCommand(pdfTypefaceCreate2Cmd)
@@ -10917,6 +11421,7 @@ func init() {
 	pdfTypefaceBuilderCmd.AddCommand(pdfTypefaceBuilderSetTtcIndexCmd)
 	pdfTypefaceBuilderSetWeightCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pdfTypefaceBuilderCmd.AddCommand(pdfTypefaceBuilderSetWeightCmd)
+	pdfTypefaceBuilderCmd.AddCommand(pdfTypefaceBuilderToStringCmd)
 	pdfCmd.AddCommand(pdfTypefaceBuilderCmd)
 	pdfTypefaceCustomFallbackBuilderAddCustomFallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfTypefaceCustomFallbackBuilderCmd.AddCommand(pdfTypefaceCustomFallbackBuilderAddCustomFallbackCmd)
@@ -10925,6 +11430,7 @@ func init() {
 	pdfTypefaceCustomFallbackBuilderCmd.AddCommand(pdfTypefaceCustomFallbackBuilderSetStyleCmd)
 	pdfTypefaceCustomFallbackBuilderSetSystemFallbackCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfTypefaceCustomFallbackBuilderCmd.AddCommand(pdfTypefaceCustomFallbackBuilderSetSystemFallbackCmd)
+	pdfTypefaceCustomFallbackBuilderCmd.AddCommand(pdfTypefaceCustomFallbackBuilderToStringCmd)
 	pdfTypefaceCustomFallbackBuilderCmd.AddCommand(pdfTypefaceCustomFallbackBuilderGetMaxCustomFallbackCountCmd)
 	pdfCmd.AddCommand(pdfTypefaceCustomFallbackBuilderCmd)
 	pdfDocumentCmd.AddCommand(pdfDocumentNewDocumentCmd)
@@ -10941,14 +11447,18 @@ func init() {
 	pdfDocumentWriteToCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pdfDocumentWriteToCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfDocumentCmd.AddCommand(pdfDocumentWriteToCmd)
+	pdfDocumentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfDocumentCmd.AddCommand(pdfDocumentToStringCmd)
 	pdfCmd.AddCommand(pdfDocumentCmd)
 	pdfDocumentPageCmd.AddCommand(pdfDocumentPageGetCanvasCmd)
 	pdfDocumentPageCmd.AddCommand(pdfDocumentPageGetInfoCmd)
+	pdfDocumentPageCmd.AddCommand(pdfDocumentPageToStringCmd)
 	pdfCmd.AddCommand(pdfDocumentPageCmd)
 	pdfDocumentPageInfoCmd.AddCommand(pdfDocumentPageInfoGetContentRectCmd)
 	pdfDocumentPageInfoCmd.AddCommand(pdfDocumentPageInfoGetPageHeightCmd)
 	pdfDocumentPageInfoCmd.AddCommand(pdfDocumentPageInfoGetPageNumberCmd)
 	pdfDocumentPageInfoCmd.AddCommand(pdfDocumentPageInfoGetPageWidthCmd)
+	pdfDocumentPageInfoCmd.AddCommand(pdfDocumentPageInfoToStringCmd)
 	pdfCmd.AddCommand(pdfDocumentPageInfoCmd)
 	pdfCanvasNewCanvasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfCanvasCmd.AddCommand(pdfCanvasNewCanvasCmd)
@@ -11527,11 +12037,15 @@ func init() {
 	pdfCanvasTranslateCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	pdfCanvasTranslateCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	pdfCanvasCmd.AddCommand(pdfCanvasTranslateCmd)
+	pdfCanvasToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfCanvasCmd.AddCommand(pdfCanvasToStringCmd)
 	pdfCmd.AddCommand(pdfCanvasCmd)
+	pdfCanvasEdgeTypeCmd.AddCommand(pdfCanvasEdgeTypeToStringCmd)
 	pdfCanvasEdgeTypeCmd.AddCommand(pdfCanvasEdgeTypeValuesCmd)
 	pdfCanvasEdgeTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfCanvasEdgeTypeCmd.AddCommand(pdfCanvasEdgeTypeValueOfCmd)
 	pdfCmd.AddCommand(pdfCanvasEdgeTypeCmd)
+	pdfCanvasVertexModeCmd.AddCommand(pdfCanvasVertexModeToStringCmd)
 	pdfCanvasVertexModeCmd.AddCommand(pdfCanvasVertexModeValuesCmd)
 	pdfCanvasVertexModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfCanvasVertexModeCmd.AddCommand(pdfCanvasVertexModeValueOfCmd)
@@ -11553,6 +12067,8 @@ func init() {
 	pdfRendererPreVWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererPreVWriteCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	pdfRendererPreVCmd.AddCommand(pdfRendererPreVWriteCmd)
+	pdfRendererPreVToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfRendererPreVCmd.AddCommand(pdfRendererPreVToStringCmd)
 	pdfCmd.AddCommand(pdfRendererPreVCmd)
 	pdfRendererPreVPageApplyEditCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererPreVPageCmd.AddCommand(pdfRendererPreVPageApplyEditCmd)
@@ -11582,6 +12098,7 @@ func init() {
 	pdfRendererPreVPageSelectContentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererPreVPageSelectContentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pdfRendererPreVPageCmd.AddCommand(pdfRendererPreVPageSelectContentCmd)
+	pdfRendererPreVPageCmd.AddCommand(pdfRendererPreVPageToStringCmd)
 	pdfCmd.AddCommand(pdfRendererPreVPageCmd)
 	pdfBitmapCmd.AddCommand(pdfBitmapAsSharedCmd)
 	pdfBitmapCompressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11689,6 +12206,7 @@ func init() {
 	pdfBitmapWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfBitmapWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pdfBitmapCmd.AddCommand(pdfBitmapWriteToParcelCmd)
+	pdfBitmapCmd.AddCommand(pdfBitmapToStringCmd)
 	pdfBitmapCreateBitmap1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfBitmapCmd.AddCommand(pdfBitmapCreateBitmap1Cmd)
 	pdfBitmapCreateBitmap5_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11780,19 +12298,23 @@ func init() {
 	pdfBitmapWrapHardwareBufferCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pdfBitmapCmd.AddCommand(pdfBitmapWrapHardwareBufferCmd)
 	pdfCmd.AddCommand(pdfBitmapCmd)
+	pdfBitmapCompressFormatCmd.AddCommand(pdfBitmapCompressFormatToStringCmd)
 	pdfBitmapCompressFormatCmd.AddCommand(pdfBitmapCompressFormatValuesCmd)
 	pdfBitmapCompressFormatValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfBitmapCompressFormatCmd.AddCommand(pdfBitmapCompressFormatValueOfCmd)
 	pdfCmd.AddCommand(pdfBitmapCompressFormatCmd)
+	pdfBitmapConfigCmd.AddCommand(pdfBitmapConfigToStringCmd)
 	pdfBitmapConfigCmd.AddCommand(pdfBitmapConfigValuesCmd)
 	pdfBitmapConfigValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfBitmapConfigCmd.AddCommand(pdfBitmapConfigValueOfCmd)
 	pdfCmd.AddCommand(pdfBitmapConfigCmd)
 	pdfLoadParamsCmd.AddCommand(pdfLoadParamsGetPasswordCmd)
+	pdfLoadParamsCmd.AddCommand(pdfLoadParamsToStringCmd)
 	pdfCmd.AddCommand(pdfLoadParamsCmd)
 	pdfLoadParamsBuilderCmd.AddCommand(pdfLoadParamsBuilderBuildCmd)
 	pdfLoadParamsBuilderSetPasswordCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfLoadParamsBuilderCmd.AddCommand(pdfLoadParamsBuilderSetPasswordCmd)
+	pdfLoadParamsBuilderCmd.AddCommand(pdfLoadParamsBuilderToStringCmd)
 	pdfCmd.AddCommand(pdfLoadParamsBuilderCmd)
 	pdfRendererNewRendererCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererCmd.AddCommand(pdfRendererNewRendererCmd)
@@ -11813,6 +12335,8 @@ func init() {
 	pdfRendererWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererWriteCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	pdfRendererCmd.AddCommand(pdfRendererWriteCmd)
+	pdfRendererToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfRendererCmd.AddCommand(pdfRendererToStringCmd)
 	pdfCmd.AddCommand(pdfRendererCmd)
 	pdfRendererPageApplyEditCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererPageCmd.AddCommand(pdfRendererPageApplyEditCmd)
@@ -11847,6 +12371,7 @@ func init() {
 	pdfRendererPageSelectContentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfRendererPageSelectContentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pdfRendererPageCmd.AddCommand(pdfRendererPageSelectContentCmd)
+	pdfRendererPageCmd.AddCommand(pdfRendererPageToStringCmd)
 	pdfCmd.AddCommand(pdfRendererPageCmd)
 	pdfParcelFileDescriptorNewParcelFileDescriptorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfParcelFileDescriptorCmd.AddCommand(pdfParcelFileDescriptorNewParcelFileDescriptorCmd)
@@ -11916,14 +12441,20 @@ func init() {
 	pdfParcelFileDescriptorAutoCloseInputStreamRead3_2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pdfParcelFileDescriptorAutoCloseInputStreamRead3_2Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	pdfParcelFileDescriptorAutoCloseInputStreamCmd.AddCommand(pdfParcelFileDescriptorAutoCloseInputStreamRead3_2Cmd)
+	pdfParcelFileDescriptorAutoCloseInputStreamCmd.AddCommand(pdfParcelFileDescriptorAutoCloseInputStreamToStringCmd)
 	pdfCmd.AddCommand(pdfParcelFileDescriptorAutoCloseInputStreamCmd)
 	pdfParcelFileDescriptorAutoCloseOutputStreamCmd.AddCommand(pdfParcelFileDescriptorAutoCloseOutputStreamCloseCmd)
+	pdfParcelFileDescriptorAutoCloseOutputStreamCmd.AddCommand(pdfParcelFileDescriptorAutoCloseOutputStreamToStringCmd)
 	pdfCmd.AddCommand(pdfParcelFileDescriptorAutoCloseOutputStreamCmd)
+	pdfParcelFileDescriptorFileDescriptorDetachedExceptionCmd.AddCommand(pdfParcelFileDescriptorFileDescriptorDetachedExceptionToStringCmd)
+	pdfCmd.AddCommand(pdfParcelFileDescriptorFileDescriptorDetachedExceptionCmd)
 	pdfParcelFileDescriptorOnCloseListenerOnCloseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfParcelFileDescriptorOnCloseListenerCmd.AddCommand(pdfParcelFileDescriptorOnCloseListenerOnCloseCmd)
+	pdfParcelFileDescriptorOnCloseListenerCmd.AddCommand(pdfParcelFileDescriptorOnCloseListenerToStringCmd)
 	pdfCmd.AddCommand(pdfParcelFileDescriptorOnCloseListenerCmd)
 	pdfRenderParamsCmd.AddCommand(pdfRenderParamsGetRenderFlagsCmd)
 	pdfRenderParamsCmd.AddCommand(pdfRenderParamsGetRenderModeCmd)
+	pdfRenderParamsCmd.AddCommand(pdfRenderParamsToStringCmd)
 	pdfCmd.AddCommand(pdfRenderParamsCmd)
 	pdfRenderParamsBuilderCmd.AddCommand(pdfRenderParamsBuilderBuildCmd)
 	pdfRenderParamsBuilderSetRenderFlags1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -11931,6 +12462,7 @@ func init() {
 	pdfRenderParamsBuilderSetRenderFlags2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pdfRenderParamsBuilderSetRenderFlags2_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pdfRenderParamsBuilderCmd.AddCommand(pdfRenderParamsBuilderSetRenderFlags2_1Cmd)
+	pdfRenderParamsBuilderCmd.AddCommand(pdfRenderParamsBuilderToStringCmd)
 	pdfCmd.AddCommand(pdfRenderParamsBuilderCmd)
 	pdfPaintCmd.AddCommand(pdfPaintNewPaintCmd)
 	pdfPaintAscentCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -12395,11 +12927,15 @@ func init() {
 	pdfPaintSetXfermodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pdfPaintSetXfermodeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pdfPaintCmd.AddCommand(pdfPaintSetXfermodeCmd)
+	pdfPaintToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfPaintCmd.AddCommand(pdfPaintToStringCmd)
 	pdfCmd.AddCommand(pdfPaintCmd)
+	pdfPaintAlignCmd.AddCommand(pdfPaintAlignToStringCmd)
 	pdfPaintAlignCmd.AddCommand(pdfPaintAlignValuesCmd)
 	pdfPaintAlignValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfPaintAlignCmd.AddCommand(pdfPaintAlignValueOfCmd)
 	pdfCmd.AddCommand(pdfPaintAlignCmd)
+	pdfPaintCapCmd.AddCommand(pdfPaintCapToStringCmd)
 	pdfPaintCapCmd.AddCommand(pdfPaintCapValuesCmd)
 	pdfPaintCapValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfPaintCapCmd.AddCommand(pdfPaintCapValueOfCmd)
@@ -12418,10 +12954,12 @@ func init() {
 	pdfPaintFontMetricsIntCmd.AddCommand(pdfPaintFontMetricsIntSet1_1Cmd)
 	pdfPaintFontMetricsIntCmd.AddCommand(pdfPaintFontMetricsIntToStringCmd)
 	pdfCmd.AddCommand(pdfPaintFontMetricsIntCmd)
+	pdfPaintJoinCmd.AddCommand(pdfPaintJoinToStringCmd)
 	pdfPaintJoinCmd.AddCommand(pdfPaintJoinValuesCmd)
 	pdfPaintJoinValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfPaintJoinCmd.AddCommand(pdfPaintJoinValueOfCmd)
 	pdfCmd.AddCommand(pdfPaintJoinCmd)
+	pdfPaintStyleCmd.AddCommand(pdfPaintStyleToStringCmd)
 	pdfPaintStyleCmd.AddCommand(pdfPaintStyleValuesCmd)
 	pdfPaintStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	pdfPaintStyleCmd.AddCommand(pdfPaintStyleValueOfCmd)
@@ -12438,6 +12976,8 @@ func init() {
 	pdfPrintedPdfDocumentStartPageCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pdfPrintedPdfDocumentStartPageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pdfPrintedPdfDocumentCmd.AddCommand(pdfPrintedPdfDocumentStartPageCmd)
+	pdfPrintedPdfDocumentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pdfPrintedPdfDocumentCmd.AddCommand(pdfPrintedPdfDocumentToStringCmd)
 	pdfCmd.AddCommand(pdfPrintedPdfDocumentCmd)
 	rootCmd.AddCommand(pdfCmd)
 }

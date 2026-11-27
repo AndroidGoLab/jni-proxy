@@ -60,6 +60,15 @@ func (c *HostNfcFServiceClient) SendResponsePacket(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HostNfcFServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NfcFCardEmulationClient wraps the gRPC NfcFCardEmulationService client.
 type NfcFCardEmulationClient struct {
 	svc pb.NfcFCardEmulationServiceClient
@@ -152,6 +161,15 @@ func (c *NfcFCardEmulationClient) UnregisterSystemCodeForService(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NfcFCardEmulationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HostApduServiceClient wraps the gRPC HostApduServiceService client.
 type HostApduServiceClient struct {
 	svc pb.HostApduServiceServiceClient
@@ -207,6 +225,15 @@ func (c *HostApduServiceClient) SendResponseApdu(ctx context.Context, arg0 int64
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *HostApduServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CardEmulationClient wraps the gRPC CardEmulationService client.
@@ -470,6 +497,36 @@ func (c *CardEmulationClient) UnsetPreferredService(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CardEmulationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CardEmulationNfcEventCallbackClient wraps the gRPC CardEmulationNfcEventCallbackService client.
+type CardEmulationNfcEventCallbackClient struct {
+	svc pb.CardEmulationNfcEventCallbackServiceClient
+}
+
+// NewCardEmulationNfcEventCallbackClient creates a new CardEmulationNfcEventCallback client.
+func NewCardEmulationNfcEventCallbackClient(cc grpc.ClientConnInterface) *CardEmulationNfcEventCallbackClient {
+	return &CardEmulationNfcEventCallbackClient{
+		svc: pb.NewCardEmulationNfcEventCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CardEmulationNfcEventCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OffHostApduServiceClient wraps the gRPC OffHostApduServiceService client.
 type OffHostApduServiceClient struct {
 	svc pb.OffHostApduServiceServiceClient
@@ -489,6 +546,15 @@ func (c *OffHostApduServiceClient) OnBind(ctx context.Context, arg0 int64) (int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OffHostApduServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

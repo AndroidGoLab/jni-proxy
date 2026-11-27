@@ -12,6 +12,27 @@ var featureCmd = &cobra.Command{
 	Short: "feature service operations",
 }
 
+var featureMmTelFeatureCmd = &cobra.Command{
+	Use:   "mm-tel-feature",
+	Short: "MmTelFeatureService operations",
+}
+
+var featureMmTelFeatureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMmTelFeatureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var featureMmTelFeatureMmTelCapabilitiesCmd = &cobra.Command{
 	Use:   "mm-tel-feature-mm-tel-capabilities",
 	Short: "MmTelFeatureMmTelCapabilitiesService operations",
@@ -88,6 +109,8 @@ var featureMmTelFeatureMmTelCapabilitiesToStringCmd = &cobra.Command{
 }
 
 func init() {
+	featureMmTelFeatureCmd.AddCommand(featureMmTelFeatureToStringCmd)
+	featureCmd.AddCommand(featureMmTelFeatureCmd)
 	featureMmTelFeatureMmTelCapabilitiesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	featureMmTelFeatureMmTelCapabilitiesCmd.AddCommand(featureMmTelFeatureMmTelCapabilitiesEqualsCmd)
 	featureMmTelFeatureMmTelCapabilitiesCmd.AddCommand(featureMmTelFeatureMmTelCapabilitiesHashCodeCmd)

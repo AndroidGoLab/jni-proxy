@@ -6,6 +6,13 @@ package documents;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/documents";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BuildChildDocumentsUriRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -304,13 +311,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -320,6 +320,7 @@ message WriteToParcelResponse {
 }
 
 service ContractService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BuildChildDocumentsUri (BuildChildDocumentsUriRequest) returns (BuildChildDocumentsUriResponse);
   rpc BuildChildDocumentsUriUsingTree (BuildChildDocumentsUriUsingTreeRequest) returns (BuildChildDocumentsUriUsingTreeResponse);
   rpc BuildDocumentUri (BuildDocumentUriRequest) returns (BuildDocumentUriResponse);
@@ -351,6 +352,10 @@ service ContractService {
   rpc RenameDocument (RenameDocumentRequest) returns (RenameDocumentResponse);
 }
 
+service ContractDocumentService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ContractPathService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
@@ -359,4 +364,8 @@ service ContractPathService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service ContractRootService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

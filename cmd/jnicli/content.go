@@ -930,6 +930,64 @@ var contentProviderUpdate4_1Cmd = &cobra.Command{
 	},
 }
 
+var contentProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentProviderCallingIdentityCmd = &cobra.Command{
+	Use:   "provider-calling-identity",
+	Short: "ProviderCallingIdentityService operations",
+}
+
+var contentProviderCallingIdentityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderCallingIdentityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentProviderPipeDataWriterCmd = &cobra.Command{
+	Use:   "provider-pipe-data-writer",
+	Short: "ProviderPipeDataWriterService operations",
+}
+
+var contentProviderPipeDataWriterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderPipeDataWriterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentProviderResultCmd = &cobra.Command{
 	Use:   "provider-result",
 	Short: "ProviderResultService operations",
@@ -980,7 +1038,7 @@ var contentProviderResultToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewProviderResultServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ProviderResultToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -1422,6 +1480,25 @@ var contentCursorLoaderDeliverResult1_1Cmd = &cobra.Command{
 	},
 }
 
+var contentCursorLoaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorLoaderServiceClient(grpcConn)
+		req := &pb.CursorLoaderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentComponentNameCmd = &cobra.Command{
 	Use:   "component-name",
 	Short: "ComponentNameService operations",
@@ -1671,7 +1748,7 @@ var contentComponentNameToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewComponentNameServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ComponentNameToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2565,7 +2642,7 @@ var contentValuesToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewValuesServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ValuesToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2788,7 +2865,7 @@ var contentSyncAdapterTypeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSyncAdapterTypeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SyncAdapterTypeToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -3007,7 +3084,7 @@ var contentUriRelativeFilterToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUriRelativeFilterServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UriRelativeFilterToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -4157,6 +4234,25 @@ var contentIntentFilterWriteToXmlCmd = &cobra.Command{
 	},
 }
 
+var contentIntentFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentFilterServiceClient(grpcConn)
+		req := &pb.IntentFilterToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentIntentFilterCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -4250,6 +4346,64 @@ var contentIntentFilterAuthorityEntryMatchCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Match(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentIntentFilterAuthorityEntryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentFilterAuthorityEntryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentIntentFilterMalformedMimeTypeExceptionCmd = &cobra.Command{
+	Use:   "intent-filter-malformed-mime-type-exception",
+	Short: "IntentFilterMalformedMimeTypeExceptionService operations",
+}
+
+var contentIntentFilterMalformedMimeTypeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentFilterMalformedMimeTypeExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentQuickViewConstantsCmd = &cobra.Command{
+	Use:   "quick-view-constants",
+	Short: "QuickViewConstantsService operations",
+}
+
+var contentQuickViewConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQuickViewConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4392,6 +4546,22 @@ var contentRestrictionsManagerRequestPermissionCmd = &cobra.Command{
 	},
 }
 
+var contentRestrictionsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRestrictionsManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentSyncInfoCmd = &cobra.Command{
 	Use:   "sync-info",
 	Short: "SyncInfoService operations",
@@ -4428,6 +4598,22 @@ var contentSyncInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentSyncInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4709,7 +4895,7 @@ var contentClipDescriptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewClipDescriptionServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ClipDescriptionToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -4817,6 +5003,25 @@ var contentMutableContextWrapperSetBaseContextCmd = &cobra.Command{
 	},
 }
 
+var contentMutableContextWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMutableContextWrapperServiceClient(grpcConn)
+		req := &pb.MutableContextWrapperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentEntityCmd = &cobra.Command{
 	Use:   "entity",
 	Short: "EntityService operations",
@@ -4911,10 +5116,31 @@ var contentEntityToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewEntityServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.EntityToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentEntityNamedContentValuesCmd = &cobra.Command{
+	Use:   "entity-named-content-values",
+	Short: "EntityNamedContentValuesService operations",
+}
+
+var contentEntityNamedContentValuesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEntityNamedContentValuesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -5004,7 +5230,7 @@ var contentPeriodicSyncToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPeriodicSyncServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PeriodicSyncToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -5058,6 +5284,22 @@ var contentComponentCallbacks2OnTrimMemoryCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnTrimMemory(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentComponentCallbacks2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComponentCallbacks2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5431,7 +5673,7 @@ var contentLoaderToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLoaderServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LoaderToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -5476,6 +5718,64 @@ var contentLoaderForceLoadContentObserverOnChangeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentLoaderForceLoadContentObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoaderForceLoadContentObserverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentLoaderOnLoadCanceledListenerCmd = &cobra.Command{
+	Use:   "loader-on-load-canceled-listener",
+	Short: "LoaderOnLoadCanceledListenerService operations",
+}
+
+var contentLoaderOnLoadCanceledListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoaderOnLoadCanceledListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentLoaderOnLoadCompleteListenerCmd = &cobra.Command{
+	Use:   "loader-on-load-complete-listener",
+	Short: "LoaderOnLoadCompleteListenerService operations",
+}
+
+var contentLoaderOnLoadCompleteListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoaderOnLoadCompleteListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5593,7 +5893,7 @@ var contentLocusIdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLocusIdServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LocusIdToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -5791,7 +6091,7 @@ var contentSyncResultToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSyncResultServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SyncResultToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -5895,6 +6195,25 @@ var contentQueryMapSetKeepUpdatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetKeepUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentQueryMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQueryMapServiceClient(grpcConn)
+		req := &pb.QueryMapToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6066,7 +6385,7 @@ var contentIntentSenderToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIntentSenderServiceClient(grpcConn)
-		req := &pb.IntentSenderToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -6174,6 +6493,43 @@ var contentIntentSenderOnFinishedOnSendFinishedCmd = &cobra.Command{
 	},
 }
 
+var contentIntentSenderOnFinishedToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentSenderOnFinishedServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentIntentSenderSendIntentExceptionCmd = &cobra.Command{
+	Use:   "intent-sender-send-intent-exception",
+	Short: "IntentSenderSendIntentExceptionService operations",
+}
+
+var contentIntentSenderSendIntentExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntentSenderSendIntentExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentUriMatcherCmd = &cobra.Command{
 	Use:   "uri-matcher",
 	Short: "UriMatcherService operations",
@@ -6241,6 +6597,68 @@ var contentUriMatcherMatchCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Match(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentUriMatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUriMatcherServiceClient(grpcConn)
+		req := &pb.UriMatcherToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentReceiverCallNotAllowedExceptionCmd = &cobra.Command{
+	Use:   "receiver-call-not-allowed-exception",
+	Short: "ReceiverCallNotAllowedExceptionService operations",
+}
+
+var contentReceiverCallNotAllowedExceptionNewReceiverCallNotAllowedExceptionCmd = &cobra.Command{
+	Use:   "new-receiver-call-not-allowed-exception",
+	Short: "NewReceiverCallNotAllowedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReceiverCallNotAllowedExceptionServiceClient(grpcConn)
+		req := &pb.NewReceiverCallNotAllowedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewReceiverCallNotAllowedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentReceiverCallNotAllowedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReceiverCallNotAllowedExceptionServiceClient(grpcConn)
+		req := &pb.ReceiverCallNotAllowedExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6428,6 +6846,25 @@ var contentSearchRecentSuggestionsProviderUpdateCmd = &cobra.Command{
 	},
 }
 
+var contentSearchRecentSuggestionsProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchRecentSuggestionsProviderServiceClient(grpcConn)
+		req := &pb.SearchRecentSuggestionsProviderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentUrisCmd = &cobra.Command{
 	Use:   "uris",
 	Short: "UrisService operations",
@@ -6442,6 +6879,25 @@ var contentUrisNewUrisCmd = &cobra.Command{
 		client := pb.NewUrisServiceClient(grpcConn)
 		req := &pb.NewUrisRequest{}
 		resp, err := client.NewUris(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentUrisToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrisServiceClient(grpcConn)
+		req := &pb.UrisToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6580,6 +7036,22 @@ var contentDialogInterfaceDismissCmd = &cobra.Command{
 	},
 }
 
+var contentDialogInterfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentDialogInterfaceOnCancelListenerCmd = &cobra.Command{
 	Use:   "dialog-interface-on-cancel-listener",
 	Short: "DialogInterfaceOnCancelListenerService operations",
@@ -6597,6 +7069,22 @@ var contentDialogInterfaceOnCancelListenerOnCancelCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnCancel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentDialogInterfaceOnCancelListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnCancelListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6631,6 +7119,22 @@ var contentDialogInterfaceOnClickListenerOnClickCmd = &cobra.Command{
 	},
 }
 
+var contentDialogInterfaceOnClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnClickListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentDialogInterfaceOnDismissListenerCmd = &cobra.Command{
 	Use:   "dialog-interface-on-dismiss-listener",
 	Short: "DialogInterfaceOnDismissListenerService operations",
@@ -6648,6 +7152,22 @@ var contentDialogInterfaceOnDismissListenerOnDismissCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDismiss(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentDialogInterfaceOnDismissListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnDismissListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6685,6 +7205,22 @@ var contentDialogInterfaceOnKeyListenerOnKeyCmd = &cobra.Command{
 	},
 }
 
+var contentDialogInterfaceOnKeyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnKeyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentDialogInterfaceOnMultiChoiceClickListenerCmd = &cobra.Command{
 	Use:   "dialog-interface-on-multi-choice-click-listener",
 	Short: "DialogInterfaceOnMultiChoiceClickListenerService operations",
@@ -6715,6 +7251,22 @@ var contentDialogInterfaceOnMultiChoiceClickListenerOnClickCmd = &cobra.Command{
 	},
 }
 
+var contentDialogInterfaceOnMultiChoiceClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnMultiChoiceClickListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentDialogInterfaceOnShowListenerCmd = &cobra.Command{
 	Use:   "dialog-interface-on-show-listener",
 	Short: "DialogInterfaceOnShowListenerService operations",
@@ -6732,6 +7284,22 @@ var contentDialogInterfaceOnShowListenerOnShowCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnShow(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentDialogInterfaceOnShowListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogInterfaceOnShowListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6879,6 +7447,22 @@ var contentAbstractThreadedSyncAdapterOnUnsyncableAccountCmd = &cobra.Command{
 		client := pb.NewAbstractThreadedSyncAdapterServiceClient(grpcConn)
 		req := &pb.OnUnsyncableAccountRequest{}
 		resp, err := client.OnUnsyncableAccount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentAbstractThreadedSyncAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractThreadedSyncAdapterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7456,7 +8040,7 @@ var contentRestrictionEntryToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRestrictionEntryServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.RestrictionEntryToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7583,6 +8167,22 @@ var contentSyncContextOnFinishedCmd = &cobra.Command{
 	},
 }
 
+var contentSyncContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncContextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentUriPermissionCmd = &cobra.Command{
 	Use:   "uri-permission",
 	Short: "UriPermissionService operations",
@@ -7675,7 +8275,7 @@ var contentUriPermissionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUriPermissionServiceClient(grpcConn)
-		req := &pb.UriPermissionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -10660,6 +11260,25 @@ var contentContextWrapperUpdateServiceGroupCmd = &cobra.Command{
 	},
 }
 
+var contentContextWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextWrapperServiceClient(grpcConn)
+		req := &pb.ContextWrapperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentAttributionSourceCmd = &cobra.Command{
 	Use:   "attribution-source",
 	Short: "AttributionSourceService operations",
@@ -10870,7 +11489,7 @@ var contentAttributionSourceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAttributionSourceServiceClient(grpcConn)
-		req := &pb.AttributionSourceToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -11026,6 +11645,22 @@ var contentAttributionSourceBuilderSetPidCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPid(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentAttributionSourceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttributionSourceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11680,6 +12315,22 @@ var contentProviderClientUpdate4_1Cmd = &cobra.Command{
 	},
 }
 
+var contentProviderClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentOperationApplicationExceptionCmd = &cobra.Command{
 	Use:   "operation-application-exception",
 	Short: "OperationApplicationExceptionService operations",
@@ -11713,6 +12364,25 @@ var contentOperationApplicationExceptionGetNumSuccessfulYieldPointsCmd = &cobra.
 			req.Handle = v
 		}
 		resp, err := client.GetNumSuccessfulYieldPoints(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentOperationApplicationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOperationApplicationExceptionServiceClient(grpcConn)
+		req := &pb.OperationApplicationExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13007,6 +13677,25 @@ var contentResourcesUpdateConfigurationCmd = &cobra.Command{
 	},
 }
 
+var contentResourcesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourcesServiceClient(grpcConn)
+		req := &pb.ResourcesToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentResourcesGetAttributeSetSourceResIdCmd = &cobra.Command{
 	Use:   "get-attribute-set-source-res-id",
 	Short: "GetAttributeSetSourceResId RPC",
@@ -13066,6 +13755,27 @@ var contentResourcesRegisterResourcePathsCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.RegisterResourcePaths(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentResourcesNotFoundExceptionCmd = &cobra.Command{
+	Use:   "resources-not-found-exception",
+	Short: "ResourcesNotFoundExceptionService operations",
+}
+
+var contentResourcesNotFoundExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourcesNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13391,7 +14101,47 @@ var contentResourcesThemeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewResourcesThemeServiceClient(grpcConn)
-		req := &pb.ResourcesThemeToStringRequest{}
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentActivityNotFoundExceptionCmd = &cobra.Command{
+	Use:   "activity-not-found-exception",
+	Short: "ActivityNotFoundExceptionService operations",
+}
+
+var contentActivityNotFoundExceptionNewActivityNotFoundExceptionCmd = &cobra.Command{
+	Use:   "new-activity-not-found-exception",
+	Short: "NewActivityNotFoundException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.NewActivityNotFoundExceptionRequest{}
+		resp, err := client.NewActivityNotFoundException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentActivityNotFoundExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.ActivityNotFoundExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -13573,6 +14323,43 @@ var contentAsyncQueryHandlerStartUpdateCmd = &cobra.Command{
 	},
 }
 
+var contentAsyncQueryHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncQueryHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentAsyncQueryHandlerWorkerArgsCmd = &cobra.Command{
+	Use:   "async-query-handler-worker-args",
+	Short: "AsyncQueryHandlerWorkerArgsService operations",
+}
+
+var contentAsyncQueryHandlerWorkerArgsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncQueryHandlerWorkerArgsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentAsyncQueryHandlerWorkerHandlerCmd = &cobra.Command{
 	Use:   "async-query-handler-worker-handler",
 	Short: "AsyncQueryHandlerWorkerHandlerService operations",
@@ -13590,6 +14377,22 @@ var contentAsyncQueryHandlerWorkerHandlerHandleMessageCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.HandleMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentAsyncQueryHandlerWorkerHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncQueryHandlerWorkerHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13674,6 +14477,22 @@ var contentAsyncTaskLoaderSetUpdateThrottleCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetUpdateThrottle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentAsyncTaskLoaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncTaskLoaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13835,7 +14654,7 @@ var contentUriRelativeFilterGroupToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUriRelativeFilterGroupServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UriRelativeFilterGroupToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -13884,6 +14703,22 @@ var contentEntityIteratorResetCmd = &cobra.Command{
 	},
 }
 
+var contentEntityIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEntityIteratorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentSyncRequestCmd = &cobra.Command{
 	Use:   "sync-request",
 	Short: "SyncRequestService operations",
@@ -13920,6 +14755,22 @@ var contentSyncRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentSyncRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14172,6 +15023,22 @@ var contentSyncRequestBuilderSyncPeriodicCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SyncPeriodic(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentSyncRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14458,7 +15325,7 @@ var contentProviderOperationToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewProviderOperationServiceClient(grpcConn)
-		req := &pb.ProviderOperationToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -14932,6 +15799,22 @@ var contentProviderOperationBuilderWithYieldAllowedCmd = &cobra.Command{
 	},
 }
 
+var contentProviderOperationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderOperationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentComponentCallbacksCmd = &cobra.Command{
 	Use:   "component-callbacks",
 	Short: "ComponentCallbacksService operations",
@@ -14965,6 +15848,22 @@ var contentComponentCallbacksOnLowMemoryCmd = &cobra.Command{
 		client := pb.NewComponentCallbacksServiceClient(grpcConn)
 		req := &pb.OnLowMemoryRequest{}
 		resp, err := client.OnLowMemory(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentComponentCallbacksToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComponentCallbacksServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15038,7 +15937,7 @@ var contentSyncStatsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSyncStatsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SyncStatsToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -15439,6 +16338,22 @@ var contentBroadcastReceiverSetResultExtrasCmd = &cobra.Command{
 	},
 }
 
+var contentBroadcastReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBroadcastReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentBroadcastReceiverPendingResultCmd = &cobra.Command{
 	Use:   "broadcast-receiver-pending-result",
 	Short: "BroadcastReceiverPendingResultService operations",
@@ -15641,6 +16556,22 @@ var contentBroadcastReceiverPendingResultSetResultExtrasCmd = &cobra.Command{
 	},
 }
 
+var contentBroadcastReceiverPendingResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBroadcastReceiverPendingResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentSyncStatusObserverCmd = &cobra.Command{
 	Use:   "sync-status-observer",
 	Short: "SyncStatusObserverService operations",
@@ -15658,6 +16589,22 @@ var contentSyncStatusObserverOnStatusChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnStatusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentSyncStatusObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncStatusObserverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15711,6 +16658,22 @@ var contentServiceConnectionOnServiceDisconnectedCmd = &cobra.Command{
 	},
 }
 
+var contentServiceConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceConnectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentContextParamsCmd = &cobra.Command{
 	Use:   "context-params",
 	Short: "ContextParamsService operations",
@@ -15757,6 +16720,22 @@ var contentContextParamsShouldRegisterAttributionSourceCmd = &cobra.Command{
 		client := pb.NewContextParamsServiceClient(grpcConn)
 		req := &pb.ShouldRegisterAttributionSourceRequest{}
 		resp, err := client.ShouldRegisterAttributionSource(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentContextParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15835,6 +16814,22 @@ var contentContextParamsBuilderSetShouldRegisterAttributionSourceCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.SetShouldRegisterAttributionSource(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentContextParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15951,6 +16946,25 @@ var contentPdfPageLinkContentWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var contentPdfPageLinkContentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPdfPageLinkContentServiceClient(grpcConn)
+		req := &pb.PdfPageLinkContentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentPdfPageImageContentCmd = &cobra.Command{
 	Use:   "pdf-page-image-content",
 	Short: "PdfPageImageContentService operations",
@@ -16031,6 +17045,25 @@ var contentPdfPageImageContentWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentPdfPageImageContentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPdfPageImageContentServiceClient(grpcConn)
+		req := &pb.PdfPageLinkContentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16137,6 +17170,25 @@ var contentPdfPageTextContentWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentPdfPageTextContentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPdfPageTextContentServiceClient(grpcConn)
+		req := &pb.PdfPageLinkContentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16253,6 +17305,25 @@ var contentPdfPageGotoLinkContentWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var contentPdfPageGotoLinkContentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPdfPageGotoLinkContentServiceClient(grpcConn)
+		req := &pb.PdfPageLinkContentToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentPdfPageGotoLinkContentDestinationCmd = &cobra.Command{
 	Use:   "pdf-page-goto-link-content-destination",
 	Short: "PdfPageGotoLinkContentDestinationService operations",
@@ -16353,6 +17424,22 @@ var contentPdfPageGotoLinkContentDestinationWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentPdfPageGotoLinkContentDestinationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPdfPageGotoLinkContentDestinationServiceClient(grpcConn)
+		req := &pb.PdfPageGotoLinkContentDestinationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16479,7 +17566,12 @@ func init() {
 	contentProviderUpdate4_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	contentProviderUpdate4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	contentProviderCmd.AddCommand(contentProviderUpdate4_1Cmd)
+	contentProviderCmd.AddCommand(contentProviderToStringCmd)
 	contentCmd.AddCommand(contentProviderCmd)
+	contentProviderCallingIdentityCmd.AddCommand(contentProviderCallingIdentityToStringCmd)
+	contentCmd.AddCommand(contentProviderCallingIdentityCmd)
+	contentProviderPipeDataWriterCmd.AddCommand(contentProviderPipeDataWriterToStringCmd)
+	contentCmd.AddCommand(contentProviderPipeDataWriterCmd)
 	contentProviderResultNewProviderResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentProviderResultCmd.AddCommand(contentProviderResultNewProviderResultCmd)
 	contentProviderResultDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -16542,6 +17634,8 @@ func init() {
 	contentCursorLoaderDeliverResult1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentCursorLoaderDeliverResult1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentCursorLoaderCmd.AddCommand(contentCursorLoaderDeliverResult1_1Cmd)
+	contentCursorLoaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentCursorLoaderCmd.AddCommand(contentCursorLoaderToStringCmd)
 	contentCmd.AddCommand(contentCursorLoaderCmd)
 	contentComponentNameNewComponentNameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentComponentNameNewComponentNameCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -16900,6 +17994,8 @@ func init() {
 	contentIntentFilterWriteToXmlCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentIntentFilterWriteToXmlCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentIntentFilterCmd.AddCommand(contentIntentFilterWriteToXmlCmd)
+	contentIntentFilterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentIntentFilterCmd.AddCommand(contentIntentFilterToStringCmd)
 	contentIntentFilterCreateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentIntentFilterCreateCmd.Flags().String("arg0", "", "arg0 (string)")
 	contentIntentFilterCreateCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -16911,7 +18007,12 @@ func init() {
 	contentIntentFilterAuthorityEntryCmd.AddCommand(contentIntentFilterAuthorityEntryGetPortCmd)
 	contentIntentFilterAuthorityEntryMatchCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentIntentFilterAuthorityEntryCmd.AddCommand(contentIntentFilterAuthorityEntryMatchCmd)
+	contentIntentFilterAuthorityEntryCmd.AddCommand(contentIntentFilterAuthorityEntryToStringCmd)
 	contentCmd.AddCommand(contentIntentFilterAuthorityEntryCmd)
+	contentIntentFilterMalformedMimeTypeExceptionCmd.AddCommand(contentIntentFilterMalformedMimeTypeExceptionToStringCmd)
+	contentCmd.AddCommand(contentIntentFilterMalformedMimeTypeExceptionCmd)
+	contentQuickViewConstantsCmd.AddCommand(contentQuickViewConstantsToStringCmd)
+	contentCmd.AddCommand(contentQuickViewConstantsCmd)
 	contentRestrictionsManagerCmd.AddCommand(contentRestrictionsManagerCreateLocalApprovalIntentCmd)
 	contentRestrictionsManagerCmd.AddCommand(contentRestrictionsManagerGetApplicationRestrictionsCmd)
 	contentRestrictionsManagerCmd.AddCommand(contentRestrictionsManagerGetApplicationRestrictionsPerAdminCmd)
@@ -16925,11 +18026,13 @@ func init() {
 	contentRestrictionsManagerRequestPermissionCmd.Flags().String("arg1", "", "arg1 (string)")
 	contentRestrictionsManagerRequestPermissionCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	contentRestrictionsManagerCmd.AddCommand(contentRestrictionsManagerRequestPermissionCmd)
+	contentRestrictionsManagerCmd.AddCommand(contentRestrictionsManagerToStringCmd)
 	contentCmd.AddCommand(contentRestrictionsManagerCmd)
 	contentSyncInfoCmd.AddCommand(contentSyncInfoDescribeContentsCmd)
 	contentSyncInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentSyncInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentSyncInfoCmd.AddCommand(contentSyncInfoWriteToParcelCmd)
+	contentSyncInfoCmd.AddCommand(contentSyncInfoToStringCmd)
 	contentCmd.AddCommand(contentSyncInfoCmd)
 	contentClipDescriptionNewClipDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentClipDescriptionCmd.AddCommand(contentClipDescriptionNewClipDescriptionCmd)
@@ -16978,6 +18081,8 @@ func init() {
 	contentMutableContextWrapperSetBaseContextCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentMutableContextWrapperSetBaseContextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentMutableContextWrapperCmd.AddCommand(contentMutableContextWrapperSetBaseContextCmd)
+	contentMutableContextWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentMutableContextWrapperCmd.AddCommand(contentMutableContextWrapperToStringCmd)
 	contentCmd.AddCommand(contentMutableContextWrapperCmd)
 	contentEntityNewEntityCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentEntityCmd.AddCommand(contentEntityNewEntityCmd)
@@ -16992,6 +18097,8 @@ func init() {
 	contentEntityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentEntityCmd.AddCommand(contentEntityToStringCmd)
 	contentCmd.AddCommand(contentEntityCmd)
+	contentEntityNamedContentValuesCmd.AddCommand(contentEntityNamedContentValuesToStringCmd)
+	contentCmd.AddCommand(contentEntityNamedContentValuesCmd)
 	contentPeriodicSyncNewPeriodicSyncCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPeriodicSyncNewPeriodicSyncCmd.Flags().String("arg1", "", "arg1 (string)")
 	contentPeriodicSyncNewPeriodicSyncCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -17011,6 +18118,7 @@ func init() {
 	contentCmd.AddCommand(contentPeriodicSyncCmd)
 	contentComponentCallbacks2OnTrimMemoryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentComponentCallbacks2Cmd.AddCommand(contentComponentCallbacks2OnTrimMemoryCmd)
+	contentComponentCallbacks2Cmd.AddCommand(contentComponentCallbacks2ToStringCmd)
 	contentCmd.AddCommand(contentComponentCallbacks2Cmd)
 	contentLoaderNewLoaderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentLoaderCmd.AddCommand(contentLoaderNewLoaderCmd)
@@ -17058,7 +18166,12 @@ func init() {
 	contentLoaderForceLoadContentObserverCmd.AddCommand(contentLoaderForceLoadContentObserverDeliverSelfNotificationsCmd)
 	contentLoaderForceLoadContentObserverOnChangeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	contentLoaderForceLoadContentObserverCmd.AddCommand(contentLoaderForceLoadContentObserverOnChangeCmd)
+	contentLoaderForceLoadContentObserverCmd.AddCommand(contentLoaderForceLoadContentObserverToStringCmd)
 	contentCmd.AddCommand(contentLoaderForceLoadContentObserverCmd)
+	contentLoaderOnLoadCanceledListenerCmd.AddCommand(contentLoaderOnLoadCanceledListenerToStringCmd)
+	contentCmd.AddCommand(contentLoaderOnLoadCanceledListenerCmd)
+	contentLoaderOnLoadCompleteListenerCmd.AddCommand(contentLoaderOnLoadCompleteListenerToStringCmd)
+	contentCmd.AddCommand(contentLoaderOnLoadCompleteListenerCmd)
 	contentLocusIdNewLocusIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	contentLocusIdCmd.AddCommand(contentLocusIdNewLocusIdCmd)
 	contentLocusIdDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17109,6 +18222,8 @@ func init() {
 	contentQueryMapSetKeepUpdatedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentQueryMapSetKeepUpdatedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	contentQueryMapCmd.AddCommand(contentQueryMapSetKeepUpdatedCmd)
+	contentQueryMapToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentQueryMapCmd.AddCommand(contentQueryMapToStringCmd)
 	contentCmd.AddCommand(contentQueryMapCmd)
 	contentIntentSenderCmd.AddCommand(contentIntentSenderDescribeContentsCmd)
 	contentIntentSenderEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17142,7 +18257,10 @@ func init() {
 	contentIntentSenderOnFinishedOnSendFinishedCmd.Flags().String("arg3", "", "arg3 (string)")
 	contentIntentSenderOnFinishedOnSendFinishedCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	contentIntentSenderOnFinishedCmd.AddCommand(contentIntentSenderOnFinishedOnSendFinishedCmd)
+	contentIntentSenderOnFinishedCmd.AddCommand(contentIntentSenderOnFinishedToStringCmd)
 	contentCmd.AddCommand(contentIntentSenderOnFinishedCmd)
+	contentIntentSenderSendIntentExceptionCmd.AddCommand(contentIntentSenderSendIntentExceptionToStringCmd)
+	contentCmd.AddCommand(contentIntentSenderSendIntentExceptionCmd)
 	contentUriMatcherNewUriMatcherCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentUriMatcherCmd.AddCommand(contentUriMatcherNewUriMatcherCmd)
 	contentUriMatcherAddURICmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -17153,7 +18271,14 @@ func init() {
 	contentUriMatcherMatchCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentUriMatcherMatchCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentUriMatcherCmd.AddCommand(contentUriMatcherMatchCmd)
+	contentUriMatcherToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentUriMatcherCmd.AddCommand(contentUriMatcherToStringCmd)
 	contentCmd.AddCommand(contentUriMatcherCmd)
+	contentReceiverCallNotAllowedExceptionNewReceiverCallNotAllowedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	contentReceiverCallNotAllowedExceptionCmd.AddCommand(contentReceiverCallNotAllowedExceptionNewReceiverCallNotAllowedExceptionCmd)
+	contentReceiverCallNotAllowedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentReceiverCallNotAllowedExceptionCmd.AddCommand(contentReceiverCallNotAllowedExceptionToStringCmd)
+	contentCmd.AddCommand(contentReceiverCallNotAllowedExceptionCmd)
 	contentSearchRecentSuggestionsProviderCmd.AddCommand(contentSearchRecentSuggestionsProviderNewSearchRecentSuggestionsProviderCmd)
 	contentSearchRecentSuggestionsProviderDeleteCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentSearchRecentSuggestionsProviderDeleteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -17182,8 +18307,12 @@ func init() {
 	contentSearchRecentSuggestionsProviderUpdateCmd.Flags().String("arg2", "", "arg2 (string)")
 	contentSearchRecentSuggestionsProviderUpdateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	contentSearchRecentSuggestionsProviderCmd.AddCommand(contentSearchRecentSuggestionsProviderUpdateCmd)
+	contentSearchRecentSuggestionsProviderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentSearchRecentSuggestionsProviderCmd.AddCommand(contentSearchRecentSuggestionsProviderToStringCmd)
 	contentCmd.AddCommand(contentSearchRecentSuggestionsProviderCmd)
 	contentUrisCmd.AddCommand(contentUrisNewUrisCmd)
+	contentUrisToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentUrisCmd.AddCommand(contentUrisToStringCmd)
 	contentUrisAppendIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentUrisAppendIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentUrisAppendIdCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -17201,29 +18330,36 @@ func init() {
 	contentCmd.AddCommand(contentUrisCmd)
 	contentDialogInterfaceCmd.AddCommand(contentDialogInterfaceCancelCmd)
 	contentDialogInterfaceCmd.AddCommand(contentDialogInterfaceDismissCmd)
+	contentDialogInterfaceCmd.AddCommand(contentDialogInterfaceToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceCmd)
 	contentDialogInterfaceOnCancelListenerOnCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnCancelListenerCmd.AddCommand(contentDialogInterfaceOnCancelListenerOnCancelCmd)
+	contentDialogInterfaceOnCancelListenerCmd.AddCommand(contentDialogInterfaceOnCancelListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnCancelListenerCmd)
 	contentDialogInterfaceOnClickListenerOnClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnClickListenerOnClickCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentDialogInterfaceOnClickListenerCmd.AddCommand(contentDialogInterfaceOnClickListenerOnClickCmd)
+	contentDialogInterfaceOnClickListenerCmd.AddCommand(contentDialogInterfaceOnClickListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnClickListenerCmd)
 	contentDialogInterfaceOnDismissListenerOnDismissCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnDismissListenerCmd.AddCommand(contentDialogInterfaceOnDismissListenerOnDismissCmd)
+	contentDialogInterfaceOnDismissListenerCmd.AddCommand(contentDialogInterfaceOnDismissListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnDismissListenerCmd)
 	contentDialogInterfaceOnKeyListenerOnKeyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnKeyListenerOnKeyCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentDialogInterfaceOnKeyListenerOnKeyCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	contentDialogInterfaceOnKeyListenerCmd.AddCommand(contentDialogInterfaceOnKeyListenerOnKeyCmd)
+	contentDialogInterfaceOnKeyListenerCmd.AddCommand(contentDialogInterfaceOnKeyListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnKeyListenerCmd)
 	contentDialogInterfaceOnMultiChoiceClickListenerOnClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnMultiChoiceClickListenerOnClickCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentDialogInterfaceOnMultiChoiceClickListenerOnClickCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	contentDialogInterfaceOnMultiChoiceClickListenerCmd.AddCommand(contentDialogInterfaceOnMultiChoiceClickListenerOnClickCmd)
+	contentDialogInterfaceOnMultiChoiceClickListenerCmd.AddCommand(contentDialogInterfaceOnMultiChoiceClickListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnMultiChoiceClickListenerCmd)
 	contentDialogInterfaceOnShowListenerOnShowCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentDialogInterfaceOnShowListenerCmd.AddCommand(contentDialogInterfaceOnShowListenerOnShowCmd)
+	contentDialogInterfaceOnShowListenerCmd.AddCommand(contentDialogInterfaceOnShowListenerToStringCmd)
 	contentCmd.AddCommand(contentDialogInterfaceOnShowListenerCmd)
 	contentAbstractThreadedSyncAdapterCmd.AddCommand(contentAbstractThreadedSyncAdapterGetContextCmd)
 	contentAbstractThreadedSyncAdapterCmd.AddCommand(contentAbstractThreadedSyncAdapterGetSyncAdapterBinderCmd)
@@ -17242,6 +18378,7 @@ func init() {
 	contentAbstractThreadedSyncAdapterOnSyncCanceled1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentAbstractThreadedSyncAdapterCmd.AddCommand(contentAbstractThreadedSyncAdapterOnSyncCanceled1_1Cmd)
 	contentAbstractThreadedSyncAdapterCmd.AddCommand(contentAbstractThreadedSyncAdapterOnUnsyncableAccountCmd)
+	contentAbstractThreadedSyncAdapterCmd.AddCommand(contentAbstractThreadedSyncAdapterToStringCmd)
 	contentCmd.AddCommand(contentAbstractThreadedSyncAdapterCmd)
 	contentRestrictionEntryNewRestrictionEntryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentRestrictionEntryCmd.AddCommand(contentRestrictionEntryNewRestrictionEntryCmd)
@@ -17330,6 +18467,7 @@ func init() {
 	contentSyncContextCmd.AddCommand(contentSyncContextGetSyncContextBinderCmd)
 	contentSyncContextOnFinishedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentSyncContextCmd.AddCommand(contentSyncContextOnFinishedCmd)
+	contentSyncContextCmd.AddCommand(contentSyncContextToStringCmd)
 	contentCmd.AddCommand(contentSyncContextCmd)
 	contentUriPermissionCmd.AddCommand(contentUriPermissionDescribeContentsCmd)
 	contentUriPermissionCmd.AddCommand(contentUriPermissionGetPersistedTimeCmd)
@@ -17778,6 +18916,8 @@ func init() {
 	contentContextWrapperUpdateServiceGroupCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentContextWrapperUpdateServiceGroupCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	contentContextWrapperCmd.AddCommand(contentContextWrapperUpdateServiceGroupCmd)
+	contentContextWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentContextWrapperCmd.AddCommand(contentContextWrapperToStringCmd)
 	contentCmd.AddCommand(contentContextWrapperCmd)
 	contentAttributionSourceCmd.AddCommand(contentAttributionSourceCheckCallingUidCmd)
 	contentAttributionSourceCmd.AddCommand(contentAttributionSourceDescribeContentsCmd)
@@ -17810,6 +18950,7 @@ func init() {
 	contentAttributionSourceBuilderCmd.AddCommand(contentAttributionSourceBuilderSetPackageNameCmd)
 	contentAttributionSourceBuilderSetPidCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentAttributionSourceBuilderCmd.AddCommand(contentAttributionSourceBuilderSetPidCmd)
+	contentAttributionSourceBuilderCmd.AddCommand(contentAttributionSourceBuilderToStringCmd)
 	contentCmd.AddCommand(contentAttributionSourceBuilderCmd)
 	contentProviderClientBulkInsertCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentProviderClientBulkInsertCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -17908,10 +19049,13 @@ func init() {
 	contentProviderClientUpdate4_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	contentProviderClientUpdate4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	contentProviderClientCmd.AddCommand(contentProviderClientUpdate4_1Cmd)
+	contentProviderClientCmd.AddCommand(contentProviderClientToStringCmd)
 	contentCmd.AddCommand(contentProviderClientCmd)
 	contentOperationApplicationExceptionCmd.AddCommand(contentOperationApplicationExceptionNewOperationApplicationExceptionCmd)
 	contentOperationApplicationExceptionGetNumSuccessfulYieldPointsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentOperationApplicationExceptionCmd.AddCommand(contentOperationApplicationExceptionGetNumSuccessfulYieldPointsCmd)
+	contentOperationApplicationExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentOperationApplicationExceptionCmd.AddCommand(contentOperationApplicationExceptionToStringCmd)
 	contentCmd.AddCommand(contentOperationApplicationExceptionCmd)
 	contentResourcesNewResourcesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentResourcesNewResourcesCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18102,6 +19246,8 @@ func init() {
 	contentResourcesUpdateConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentResourcesUpdateConfigurationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contentResourcesCmd.AddCommand(contentResourcesUpdateConfigurationCmd)
+	contentResourcesToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentResourcesCmd.AddCommand(contentResourcesToStringCmd)
 	contentResourcesGetAttributeSetSourceResIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	contentResourcesGetAttributeSetSourceResIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentResourcesCmd.AddCommand(contentResourcesGetAttributeSetSourceResIdCmd)
@@ -18112,6 +19258,8 @@ func init() {
 	contentResourcesRegisterResourcePathsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contentResourcesCmd.AddCommand(contentResourcesRegisterResourcePathsCmd)
 	contentCmd.AddCommand(contentResourcesCmd)
+	contentResourcesNotFoundExceptionCmd.AddCommand(contentResourcesNotFoundExceptionToStringCmd)
+	contentCmd.AddCommand(contentResourcesNotFoundExceptionCmd)
 	contentResourcesThemeApplyStyleCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentResourcesThemeApplyStyleCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	contentResourcesThemeCmd.AddCommand(contentResourcesThemeApplyStyleCmd)
@@ -18151,6 +19299,10 @@ func init() {
 	contentResourcesThemeCmd.AddCommand(contentResourcesThemeSetToCmd)
 	contentResourcesThemeCmd.AddCommand(contentResourcesThemeToStringCmd)
 	contentCmd.AddCommand(contentResourcesThemeCmd)
+	contentActivityNotFoundExceptionCmd.AddCommand(contentActivityNotFoundExceptionNewActivityNotFoundExceptionCmd)
+	contentActivityNotFoundExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentActivityNotFoundExceptionCmd.AddCommand(contentActivityNotFoundExceptionToStringCmd)
+	contentCmd.AddCommand(contentActivityNotFoundExceptionCmd)
 	contentAsyncQueryHandlerCancelOperationCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentAsyncQueryHandlerCmd.AddCommand(contentAsyncQueryHandlerCancelOperationCmd)
 	contentAsyncQueryHandlerHandleMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -18181,9 +19333,13 @@ func init() {
 	contentAsyncQueryHandlerStartUpdateCmd.Flags().String("arg4", "", "arg4 (string)")
 	contentAsyncQueryHandlerStartUpdateCmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	contentAsyncQueryHandlerCmd.AddCommand(contentAsyncQueryHandlerStartUpdateCmd)
+	contentAsyncQueryHandlerCmd.AddCommand(contentAsyncQueryHandlerToStringCmd)
 	contentCmd.AddCommand(contentAsyncQueryHandlerCmd)
+	contentAsyncQueryHandlerWorkerArgsCmd.AddCommand(contentAsyncQueryHandlerWorkerArgsToStringCmd)
+	contentCmd.AddCommand(contentAsyncQueryHandlerWorkerArgsCmd)
 	contentAsyncQueryHandlerWorkerHandlerHandleMessageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentAsyncQueryHandlerWorkerHandlerCmd.AddCommand(contentAsyncQueryHandlerWorkerHandlerHandleMessageCmd)
+	contentAsyncQueryHandlerWorkerHandlerCmd.AddCommand(contentAsyncQueryHandlerWorkerHandlerToStringCmd)
 	contentCmd.AddCommand(contentAsyncQueryHandlerWorkerHandlerCmd)
 	contentAsyncTaskLoaderCmd.AddCommand(contentAsyncTaskLoaderCancelLoadInBackgroundCmd)
 	contentAsyncTaskLoaderDumpCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -18194,6 +19350,7 @@ func init() {
 	contentAsyncTaskLoaderCmd.AddCommand(contentAsyncTaskLoaderIsLoadInBackgroundCanceledCmd)
 	contentAsyncTaskLoaderSetUpdateThrottleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentAsyncTaskLoaderCmd.AddCommand(contentAsyncTaskLoaderSetUpdateThrottleCmd)
+	contentAsyncTaskLoaderCmd.AddCommand(contentAsyncTaskLoaderToStringCmd)
 	contentCmd.AddCommand(contentAsyncTaskLoaderCmd)
 	contentUriRelativeFilterGroupNewUriRelativeFilterGroupCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentUriRelativeFilterGroupCmd.AddCommand(contentUriRelativeFilterGroupNewUriRelativeFilterGroupCmd)
@@ -18217,11 +19374,13 @@ func init() {
 	contentCmd.AddCommand(contentUriRelativeFilterGroupCmd)
 	contentEntityIteratorCmd.AddCommand(contentEntityIteratorCloseCmd)
 	contentEntityIteratorCmd.AddCommand(contentEntityIteratorResetCmd)
+	contentEntityIteratorCmd.AddCommand(contentEntityIteratorToStringCmd)
 	contentCmd.AddCommand(contentEntityIteratorCmd)
 	contentSyncRequestCmd.AddCommand(contentSyncRequestDescribeContentsCmd)
 	contentSyncRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentSyncRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentSyncRequestCmd.AddCommand(contentSyncRequestWriteToParcelCmd)
+	contentSyncRequestCmd.AddCommand(contentSyncRequestToStringCmd)
 	contentCmd.AddCommand(contentSyncRequestCmd)
 	contentSyncRequestBuilderCmd.AddCommand(contentSyncRequestBuilderBuildCmd)
 	contentSyncRequestBuilderSetDisallowMeteredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -18249,6 +19408,7 @@ func init() {
 	contentSyncRequestBuilderSyncPeriodicCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentSyncRequestBuilderSyncPeriodicCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contentSyncRequestBuilderCmd.AddCommand(contentSyncRequestBuilderSyncPeriodicCmd)
+	contentSyncRequestBuilderCmd.AddCommand(contentSyncRequestBuilderToStringCmd)
 	contentCmd.AddCommand(contentSyncRequestBuilderCmd)
 	contentProviderOperationApplyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentProviderOperationApplyCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18334,10 +19494,12 @@ func init() {
 	contentProviderOperationBuilderCmd.AddCommand(contentProviderOperationBuilderWithValuesCmd)
 	contentProviderOperationBuilderWithYieldAllowedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	contentProviderOperationBuilderCmd.AddCommand(contentProviderOperationBuilderWithYieldAllowedCmd)
+	contentProviderOperationBuilderCmd.AddCommand(contentProviderOperationBuilderToStringCmd)
 	contentCmd.AddCommand(contentProviderOperationBuilderCmd)
 	contentComponentCallbacksOnConfigurationChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentComponentCallbacksCmd.AddCommand(contentComponentCallbacksOnConfigurationChangedCmd)
 	contentComponentCallbacksCmd.AddCommand(contentComponentCallbacksOnLowMemoryCmd)
+	contentComponentCallbacksCmd.AddCommand(contentComponentCallbacksToStringCmd)
 	contentCmd.AddCommand(contentComponentCallbacksCmd)
 	contentSyncStatsCmd.AddCommand(contentSyncStatsNewSyncStatsCmd)
 	contentSyncStatsClearCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -18384,6 +19546,7 @@ func init() {
 	contentBroadcastReceiverCmd.AddCommand(contentBroadcastReceiverSetResultDataCmd)
 	contentBroadcastReceiverSetResultExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentBroadcastReceiverCmd.AddCommand(contentBroadcastReceiverSetResultExtrasCmd)
+	contentBroadcastReceiverCmd.AddCommand(contentBroadcastReceiverToStringCmd)
 	contentCmd.AddCommand(contentBroadcastReceiverCmd)
 	contentBroadcastReceiverPendingResultCmd.AddCommand(contentBroadcastReceiverPendingResultAbortBroadcastCmd)
 	contentBroadcastReceiverPendingResultCmd.AddCommand(contentBroadcastReceiverPendingResultClearAbortBroadcastCmd)
@@ -18403,19 +19566,23 @@ func init() {
 	contentBroadcastReceiverPendingResultCmd.AddCommand(contentBroadcastReceiverPendingResultSetResultDataCmd)
 	contentBroadcastReceiverPendingResultSetResultExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentBroadcastReceiverPendingResultCmd.AddCommand(contentBroadcastReceiverPendingResultSetResultExtrasCmd)
+	contentBroadcastReceiverPendingResultCmd.AddCommand(contentBroadcastReceiverPendingResultToStringCmd)
 	contentCmd.AddCommand(contentBroadcastReceiverPendingResultCmd)
 	contentSyncStatusObserverOnStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	contentSyncStatusObserverCmd.AddCommand(contentSyncStatusObserverOnStatusChangedCmd)
+	contentSyncStatusObserverCmd.AddCommand(contentSyncStatusObserverToStringCmd)
 	contentCmd.AddCommand(contentSyncStatusObserverCmd)
 	contentServiceConnectionOnServiceConnectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentServiceConnectionOnServiceConnectedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contentServiceConnectionCmd.AddCommand(contentServiceConnectionOnServiceConnectedCmd)
 	contentServiceConnectionOnServiceDisconnectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentServiceConnectionCmd.AddCommand(contentServiceConnectionOnServiceDisconnectedCmd)
+	contentServiceConnectionCmd.AddCommand(contentServiceConnectionToStringCmd)
 	contentCmd.AddCommand(contentServiceConnectionCmd)
 	contentContextParamsCmd.AddCommand(contentContextParamsGetAttributionTagCmd)
 	contentContextParamsCmd.AddCommand(contentContextParamsGetNextAttributionSourceCmd)
 	contentContextParamsCmd.AddCommand(contentContextParamsShouldRegisterAttributionSourceCmd)
+	contentContextParamsCmd.AddCommand(contentContextParamsToStringCmd)
 	contentCmd.AddCommand(contentContextParamsCmd)
 	contentContextParamsBuilderCmd.AddCommand(contentContextParamsBuilderBuildCmd)
 	contentContextParamsBuilderSetAttributionTagCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -18424,6 +19591,7 @@ func init() {
 	contentContextParamsBuilderCmd.AddCommand(contentContextParamsBuilderSetNextAttributionSourceCmd)
 	contentContextParamsBuilderSetShouldRegisterAttributionSourceCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	contentContextParamsBuilderCmd.AddCommand(contentContextParamsBuilderSetShouldRegisterAttributionSourceCmd)
+	contentContextParamsBuilderCmd.AddCommand(contentContextParamsBuilderToStringCmd)
 	contentCmd.AddCommand(contentContextParamsBuilderCmd)
 	contentPdfPageLinkContentNewPdfPageLinkContentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageLinkContentNewPdfPageLinkContentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18438,6 +19606,8 @@ func init() {
 	contentPdfPageLinkContentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageLinkContentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentPdfPageLinkContentCmd.AddCommand(contentPdfPageLinkContentWriteToParcelCmd)
+	contentPdfPageLinkContentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentPdfPageLinkContentCmd.AddCommand(contentPdfPageLinkContentToStringCmd)
 	contentCmd.AddCommand(contentPdfPageLinkContentCmd)
 	contentPdfPageImageContentNewPdfPageImageContentCmd.Flags().String("arg0", "", "arg0 (string)")
 	contentPdfPageImageContentCmd.AddCommand(contentPdfPageImageContentNewPdfPageImageContentCmd)
@@ -18449,6 +19619,8 @@ func init() {
 	contentPdfPageImageContentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageImageContentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentPdfPageImageContentCmd.AddCommand(contentPdfPageImageContentWriteToParcelCmd)
+	contentPdfPageImageContentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentPdfPageImageContentCmd.AddCommand(contentPdfPageImageContentToStringCmd)
 	contentCmd.AddCommand(contentPdfPageImageContentCmd)
 	contentPdfPageTextContentNewPdfPageTextContentCmd.Flags().String("arg0", "", "arg0 (string)")
 	contentPdfPageTextContentCmd.AddCommand(contentPdfPageTextContentNewPdfPageTextContentCmd)
@@ -18462,6 +19634,8 @@ func init() {
 	contentPdfPageTextContentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageTextContentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentPdfPageTextContentCmd.AddCommand(contentPdfPageTextContentWriteToParcelCmd)
+	contentPdfPageTextContentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentPdfPageTextContentCmd.AddCommand(contentPdfPageTextContentToStringCmd)
 	contentCmd.AddCommand(contentPdfPageTextContentCmd)
 	contentPdfPageGotoLinkContentNewPdfPageGotoLinkContentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageGotoLinkContentNewPdfPageGotoLinkContentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -18476,6 +19650,8 @@ func init() {
 	contentPdfPageGotoLinkContentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageGotoLinkContentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentPdfPageGotoLinkContentCmd.AddCommand(contentPdfPageGotoLinkContentWriteToParcelCmd)
+	contentPdfPageGotoLinkContentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	contentPdfPageGotoLinkContentCmd.AddCommand(contentPdfPageGotoLinkContentToStringCmd)
 	contentCmd.AddCommand(contentPdfPageGotoLinkContentCmd)
 	contentPdfPageGotoLinkContentDestinationCmd.AddCommand(contentPdfPageGotoLinkContentDestinationDescribeContentsCmd)
 	contentPdfPageGotoLinkContentDestinationCmd.AddCommand(contentPdfPageGotoLinkContentDestinationGetPageNumberCmd)
@@ -18485,6 +19661,7 @@ func init() {
 	contentPdfPageGotoLinkContentDestinationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentPdfPageGotoLinkContentDestinationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentPdfPageGotoLinkContentDestinationCmd.AddCommand(contentPdfPageGotoLinkContentDestinationWriteToParcelCmd)
+	contentPdfPageGotoLinkContentDestinationCmd.AddCommand(contentPdfPageGotoLinkContentDestinationToStringCmd)
 	contentCmd.AddCommand(contentPdfPageGotoLinkContentDestinationCmd)
 	rootCmd.AddCommand(contentCmd)
 }

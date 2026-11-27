@@ -377,6 +377,15 @@ func (c *ScanFilterBuilderClient) SetServiceUuid2_1(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScanFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BluetoothLeScannerClient wraps the gRPC BluetoothLeScannerService client.
 type BluetoothLeScannerClient struct {
 	svc pb.BluetoothLeScannerServiceClient
@@ -421,6 +430,15 @@ func (c *BluetoothLeScannerClient) StopScan1_1(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BluetoothLeScannerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdvertiseCallbackClient wraps the gRPC AdvertiseCallbackService client.
 type AdvertiseCallbackClient struct {
 	svc pb.AdvertiseCallbackServiceClient
@@ -447,6 +465,15 @@ func (c *AdvertiseCallbackClient) OnStartSuccess(ctx context.Context, arg0 int64
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdvertiseCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TransportDiscoveryDataClient wraps the gRPC TransportDiscoveryDataService client.
@@ -762,6 +789,15 @@ func (c *AdvertisingSetCallbackClient) OnScanResponseDataSet(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdvertisingSetCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScanResultClient wraps the gRPC ScanResultService client.
 type ScanResultClient struct {
 	svc pb.ScanResultServiceClient
@@ -1038,6 +1074,15 @@ func (c *BluetoothLeAdvertiserClient) StopAdvertisingSet(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BluetoothLeAdvertiserClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdvertiseDataClient wraps the gRPC AdvertiseDataService client.
 type AdvertiseDataClient struct {
 	svc pb.AdvertiseDataServiceClient
@@ -1251,6 +1296,15 @@ func (c *AdvertiseDataBuilderClient) SetIncludeTxPowerLevel(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdvertiseDataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScanCallbackClient wraps the gRPC ScanCallbackService client.
 type ScanCallbackClient struct {
 	svc pb.ScanCallbackServiceClient
@@ -1278,6 +1332,15 @@ func (c *ScanCallbackClient) OnScanResult(ctx context.Context, arg0 int32, arg1 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScanCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PeriodicAdvertisingParametersClient wraps the gRPC PeriodicAdvertisingParametersService client.
@@ -1328,6 +1391,15 @@ func (c *PeriodicAdvertisingParametersClient) WriteToParcel(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PeriodicAdvertisingParametersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PeriodicAdvertisingParametersBuilderClient wraps the gRPC PeriodicAdvertisingParametersBuilderService client.
 type PeriodicAdvertisingParametersBuilderClient struct {
 	svc pb.PeriodicAdvertisingParametersBuilderServiceClient
@@ -1367,6 +1439,15 @@ func (c *PeriodicAdvertisingParametersBuilderClient) SetInterval(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PeriodicAdvertisingParametersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1493,6 +1574,17 @@ func (c *TransportBlockClient) WriteToParcel(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TransportBlockClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TransportBlockToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdvertisingSetClient wraps the gRPC AdvertisingSetService client.
 type AdvertisingSetClient struct {
 	svc pb.AdvertisingSetServiceClient
@@ -1561,6 +1653,15 @@ func (c *AdvertisingSetClient) SetScanResponseData(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AdvertisingSetClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AdvertiseSettingsClient wraps the gRPC AdvertiseSettingsService client.
@@ -1723,6 +1824,15 @@ func (c *AdvertiseSettingsBuilderClient) SetTxPowerLevel(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdvertiseSettingsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScanSettingsClient wraps the gRPC ScanSettingsService client.
 type ScanSettingsClient struct {
 	svc pb.ScanSettingsServiceClient
@@ -1805,6 +1915,15 @@ func (c *ScanSettingsClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScanSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScanSettingsBuilderClient wraps the gRPC ScanSettingsBuilderService client.
@@ -1901,6 +2020,15 @@ func (c *ScanSettingsBuilderClient) SetScanMode(ctx context.Context, arg0 int32)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ScanSettingsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2161,6 +2289,15 @@ func (c *AdvertisingSetParametersBuilderClient) SetTxPowerLevel(ctx context.Cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AdvertisingSetParametersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

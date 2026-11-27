@@ -68,6 +68,22 @@ var vcnWifiUnderlyingNetworkTemplateHashCodeCmd = &cobra.Command{
 	},
 }
 
+var vcnWifiUnderlyingNetworkTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiUnderlyingNetworkTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vcnWifiUnderlyingNetworkTemplateBuilderCmd = &cobra.Command{
 	Use:   "wifi-underlying-network-template-builder",
 	Short: "WifiUnderlyingNetworkTemplateBuilderService operations",
@@ -145,6 +161,22 @@ var vcnWifiUnderlyingNetworkTemplateBuilderSetMinUpstreamBandwidthKbpsCmd = &cob
 			req.Arg1 = v
 		}
 		resp, err := client.SetMinUpstreamBandwidthKbps(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var vcnWifiUnderlyingNetworkTemplateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiUnderlyingNetworkTemplateBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -345,6 +377,22 @@ var vcnCellUnderlyingNetworkTemplateHashCodeCmd = &cobra.Command{
 		client := pb.NewCellUnderlyingNetworkTemplateServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var vcnCellUnderlyingNetworkTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCellUnderlyingNetworkTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -588,6 +636,22 @@ var vcnCellUnderlyingNetworkTemplateBuilderSetRoamingCmd = &cobra.Command{
 	},
 }
 
+var vcnCellUnderlyingNetworkTemplateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCellUnderlyingNetworkTemplateBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vcnConfigCmd = &cobra.Command{
 	Use:   "config",
 	Short: "ConfigService operations",
@@ -698,6 +762,22 @@ var vcnConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var vcnConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vcnConfigBuilderCmd = &cobra.Command{
 	Use:   "config-builder",
 	Short: "ConfigBuilderService operations",
@@ -731,6 +811,22 @@ var vcnConfigBuilderBuildCmd = &cobra.Command{
 		client := pb.NewConfigBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var vcnConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -844,6 +940,22 @@ var vcnManagerUnregisterVcnStatusCallbackCmd = &cobra.Command{
 	},
 }
 
+var vcnManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vcnManagerVcnStatusCallbackCmd = &cobra.Command{
 	Use:   "manager-vcn-status-callback",
 	Short: "ManagerVcnStatusCallbackService operations",
@@ -886,6 +998,22 @@ var vcnManagerVcnStatusCallbackOnStatusChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnStatusChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var vcnManagerVcnStatusCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerVcnStatusCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1057,6 +1185,22 @@ var vcnGatewayConnectionConfigIsSafeModeEnabledCmd = &cobra.Command{
 		client := pb.NewGatewayConnectionConfigServiceClient(grpcConn)
 		req := &pb.IsSafeModeEnabledRequest{}
 		resp, err := client.IsSafeModeEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var vcnGatewayConnectionConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGatewayConnectionConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1237,6 +1381,22 @@ var vcnGatewayConnectionConfigBuilderSetSafeModeEnabledCmd = &cobra.Command{
 	},
 }
 
+var vcnGatewayConnectionConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGatewayConnectionConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vcnUnderlyingNetworkTemplateCmd = &cobra.Command{
 	Use:   "underlying-network-template",
 	Short: "UnderlyingNetworkTemplateService operations",
@@ -1357,11 +1517,28 @@ var vcnUnderlyingNetworkTemplateHashCodeCmd = &cobra.Command{
 	},
 }
 
+var vcnUnderlyingNetworkTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnderlyingNetworkTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	vcnWifiUnderlyingNetworkTemplateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnWifiUnderlyingNetworkTemplateCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateEqualsCmd)
 	vcnWifiUnderlyingNetworkTemplateCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateGetSsidsCmd)
 	vcnWifiUnderlyingNetworkTemplateCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateHashCodeCmd)
+	vcnWifiUnderlyingNetworkTemplateCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateToStringCmd)
 	vcnCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateCmd)
 	vcnWifiUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateBuilderBuildCmd)
 	vcnWifiUnderlyingNetworkTemplateBuilderSetMeteredCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1372,6 +1549,7 @@ func init() {
 	vcnWifiUnderlyingNetworkTemplateBuilderSetMinUpstreamBandwidthKbpsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	vcnWifiUnderlyingNetworkTemplateBuilderSetMinUpstreamBandwidthKbpsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	vcnWifiUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateBuilderSetMinUpstreamBandwidthKbpsCmd)
+	vcnWifiUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateBuilderToStringCmd)
 	vcnCmd.AddCommand(vcnWifiUnderlyingNetworkTemplateBuilderCmd)
 	vcnCellUnderlyingNetworkTemplateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnCellUnderlyingNetworkTemplateCmd.AddCommand(vcnCellUnderlyingNetworkTemplateEqualsCmd)
@@ -1386,6 +1564,7 @@ func init() {
 	vcnCellUnderlyingNetworkTemplateCmd.AddCommand(vcnCellUnderlyingNetworkTemplateGetRoamingCmd)
 	vcnCellUnderlyingNetworkTemplateCmd.AddCommand(vcnCellUnderlyingNetworkTemplateGetSimSpecificCarrierIdsCmd)
 	vcnCellUnderlyingNetworkTemplateCmd.AddCommand(vcnCellUnderlyingNetworkTemplateHashCodeCmd)
+	vcnCellUnderlyingNetworkTemplateCmd.AddCommand(vcnCellUnderlyingNetworkTemplateToStringCmd)
 	vcnCmd.AddCommand(vcnCellUnderlyingNetworkTemplateCmd)
 	vcnCellUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnCellUnderlyingNetworkTemplateBuilderBuildCmd)
 	vcnCellUnderlyingNetworkTemplateBuilderSetCbsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -1412,6 +1591,7 @@ func init() {
 	vcnCellUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnCellUnderlyingNetworkTemplateBuilderSetRcsCmd)
 	vcnCellUnderlyingNetworkTemplateBuilderSetRoamingCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	vcnCellUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnCellUnderlyingNetworkTemplateBuilderSetRoamingCmd)
+	vcnCellUnderlyingNetworkTemplateBuilderCmd.AddCommand(vcnCellUnderlyingNetworkTemplateBuilderToStringCmd)
 	vcnCmd.AddCommand(vcnCellUnderlyingNetworkTemplateBuilderCmd)
 	vcnConfigCmd.AddCommand(vcnConfigDescribeContentsCmd)
 	vcnConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1422,10 +1602,12 @@ func init() {
 	vcnConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	vcnConfigCmd.AddCommand(vcnConfigWriteToParcelCmd)
+	vcnConfigCmd.AddCommand(vcnConfigToStringCmd)
 	vcnCmd.AddCommand(vcnConfigCmd)
 	vcnConfigBuilderAddGatewayConnectionConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnConfigBuilderCmd.AddCommand(vcnConfigBuilderAddGatewayConnectionConfigCmd)
 	vcnConfigBuilderCmd.AddCommand(vcnConfigBuilderBuildCmd)
+	vcnConfigBuilderCmd.AddCommand(vcnConfigBuilderToStringCmd)
 	vcnCmd.AddCommand(vcnConfigBuilderCmd)
 	vcnManagerClearVcnConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnManagerCmd.AddCommand(vcnManagerClearVcnConfigCmd)
@@ -1439,6 +1621,7 @@ func init() {
 	vcnManagerCmd.AddCommand(vcnManagerSetVcnConfigCmd)
 	vcnManagerUnregisterVcnStatusCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnManagerCmd.AddCommand(vcnManagerUnregisterVcnStatusCallbackCmd)
+	vcnManagerCmd.AddCommand(vcnManagerToStringCmd)
 	vcnCmd.AddCommand(vcnManagerCmd)
 	vcnManagerVcnStatusCallbackOnGatewayConnectionErrorCmd.Flags().String("arg0", "", "arg0 (string)")
 	vcnManagerVcnStatusCallbackOnGatewayConnectionErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1446,6 +1629,7 @@ func init() {
 	vcnManagerVcnStatusCallbackCmd.AddCommand(vcnManagerVcnStatusCallbackOnGatewayConnectionErrorCmd)
 	vcnManagerVcnStatusCallbackOnStatusChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	vcnManagerVcnStatusCallbackCmd.AddCommand(vcnManagerVcnStatusCallbackOnStatusChangedCmd)
+	vcnManagerVcnStatusCallbackCmd.AddCommand(vcnManagerVcnStatusCallbackToStringCmd)
 	vcnCmd.AddCommand(vcnManagerVcnStatusCallbackCmd)
 	vcnGatewayConnectionConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnGatewayConnectionConfigCmd.AddCommand(vcnGatewayConnectionConfigEqualsCmd)
@@ -1459,6 +1643,7 @@ func init() {
 	vcnGatewayConnectionConfigCmd.AddCommand(vcnGatewayConnectionConfigHasGatewayOptionCmd)
 	vcnGatewayConnectionConfigCmd.AddCommand(vcnGatewayConnectionConfigHashCodeCmd)
 	vcnGatewayConnectionConfigCmd.AddCommand(vcnGatewayConnectionConfigIsSafeModeEnabledCmd)
+	vcnGatewayConnectionConfigCmd.AddCommand(vcnGatewayConnectionConfigToStringCmd)
 	vcnCmd.AddCommand(vcnGatewayConnectionConfigCmd)
 	vcnGatewayConnectionConfigBuilderAddExposedCapabilityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	vcnGatewayConnectionConfigBuilderCmd.AddCommand(vcnGatewayConnectionConfigBuilderAddExposedCapabilityCmd)
@@ -1477,6 +1662,7 @@ func init() {
 	vcnGatewayConnectionConfigBuilderCmd.AddCommand(vcnGatewayConnectionConfigBuilderSetRetryIntervalsMillisCmd)
 	vcnGatewayConnectionConfigBuilderSetSafeModeEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	vcnGatewayConnectionConfigBuilderCmd.AddCommand(vcnGatewayConnectionConfigBuilderSetSafeModeEnabledCmd)
+	vcnGatewayConnectionConfigBuilderCmd.AddCommand(vcnGatewayConnectionConfigBuilderToStringCmd)
 	vcnCmd.AddCommand(vcnGatewayConnectionConfigBuilderCmd)
 	vcnUnderlyingNetworkTemplateEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vcnUnderlyingNetworkTemplateCmd.AddCommand(vcnUnderlyingNetworkTemplateEqualsCmd)
@@ -1486,6 +1672,7 @@ func init() {
 	vcnUnderlyingNetworkTemplateCmd.AddCommand(vcnUnderlyingNetworkTemplateGetMinExitDownstreamBandwidthKbpsCmd)
 	vcnUnderlyingNetworkTemplateCmd.AddCommand(vcnUnderlyingNetworkTemplateGetMinExitUpstreamBandwidthKbpsCmd)
 	vcnUnderlyingNetworkTemplateCmd.AddCommand(vcnUnderlyingNetworkTemplateHashCodeCmd)
+	vcnUnderlyingNetworkTemplateCmd.AddCommand(vcnUnderlyingNetworkTemplateToStringCmd)
 	vcnCmd.AddCommand(vcnUnderlyingNetworkTemplateCmd)
 	rootCmd.AddCommand(vcnCmd)
 }

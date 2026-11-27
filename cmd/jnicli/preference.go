@@ -340,6 +340,22 @@ var preferenceFragmentSetPreferenceScreenCmd = &cobra.Command{
 	},
 }
 
+var preferenceFragmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceFragmentOnPreferenceStartFragmentCallbackCmd = &cobra.Command{
 	Use:   "fragment-on-preference-start-fragment-callback",
 	Short: "FragmentOnPreferenceStartFragmentCallbackService operations",
@@ -360,6 +376,22 @@ var preferenceFragmentOnPreferenceStartFragmentCallbackOnPreferenceStartFragment
 			req.Arg1 = v
 		}
 		resp, err := client.OnPreferenceStartFragment(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceFragmentOnPreferenceStartFragmentCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFragmentOnPreferenceStartFragmentCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -510,6 +542,68 @@ var preferenceSwitchPreferenceSetSwitchTextOn1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSwitchTextOn1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceSwitchPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSwitchPreferenceServiceClient(grpcConn)
+		req := &pb.SwitchPreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceCheckBoxPreferenceCmd = &cobra.Command{
+	Use:   "check-box-preference",
+	Short: "CheckBoxPreferenceService operations",
+}
+
+var preferenceCheckBoxPreferenceNewCheckBoxPreferenceCmd = &cobra.Command{
+	Use:   "new-check-box-preference",
+	Short: "NewCheckBoxPreference RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCheckBoxPreferenceServiceClient(grpcConn)
+		req := &pb.NewCheckBoxPreferenceRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCheckBoxPreference(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceCheckBoxPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCheckBoxPreferenceServiceClient(grpcConn)
+		req := &pb.CheckBoxPreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1828,7 +1922,7 @@ var preferencePreferenceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPreferenceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PreferenceToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -1855,6 +1949,27 @@ var preferencePreferenceCompareTo1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.CompareTo1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceBaseSavedStateCmd = &cobra.Command{
+	Use:   "base-saved-state",
+	Short: "BaseSavedStateService operations",
+}
+
+var preferenceBaseSavedStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseSavedStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1889,6 +2004,22 @@ var preferenceOnPreferenceChangeListenerOnPreferenceChangeCmd = &cobra.Command{
 	},
 }
 
+var preferenceOnPreferenceChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnPreferenceChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceOnPreferenceClickListenerCmd = &cobra.Command{
 	Use:   "on-preference-click-listener",
 	Short: "OnPreferenceClickListenerService operations",
@@ -1906,6 +2037,22 @@ var preferenceOnPreferenceClickListenerOnPreferenceClickCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnPreferenceClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceOnPreferenceClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnPreferenceClickListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2081,6 +2228,25 @@ var preferenceRingtonePreferenceSetShowSilentCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetShowSilent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceRingtonePreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRingtonePreferenceServiceClient(grpcConn)
+		req := &pb.RingtonePreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2708,6 +2874,22 @@ var preferenceActivitySwitchToHeader2_1Cmd = &cobra.Command{
 	},
 }
 
+var preferenceActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceActivityHeaderCmd = &cobra.Command{
 	Use:   "activity-header",
 	Short: "ActivityHeaderService operations",
@@ -2839,6 +3021,22 @@ var preferenceActivityHeaderWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceActivityHeaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityHeaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3045,6 +3243,43 @@ var preferenceTwoStatePreferenceShouldDisableDependentsCmd = &cobra.Command{
 	},
 }
 
+var preferenceTwoStatePreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTwoStatePreferenceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceDataStoreCmd = &cobra.Command{
+	Use:   "data-store",
+	Short: "DataStoreService operations",
+}
+
+var preferenceDataStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataStoreServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceMultiSelectListPreferenceCmd = &cobra.Command{
 	Use:   "multi-select-list-preference",
 	Short: "MultiSelectListPreferenceService operations",
@@ -3236,6 +3471,25 @@ var preferenceMultiSelectListPreferenceSetEntryValues1_1Cmd = &cobra.Command{
 	},
 }
 
+var preferenceMultiSelectListPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMultiSelectListPreferenceServiceClient(grpcConn)
+		req := &pb.MultiSelectListPreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceEditTextPreferenceCmd = &cobra.Command{
 	Use:   "edit-text-preference",
 	Short: "EditTextPreferenceService operations",
@@ -3332,6 +3586,25 @@ var preferenceEditTextPreferenceShouldDisableDependentsCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.ShouldDisableDependents(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceEditTextPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditTextPreferenceServiceClient(grpcConn)
+		req := &pb.EditTextPreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3567,6 +3840,22 @@ var preferenceManagerSetStorageDeviceProtectedCmd = &cobra.Command{
 	},
 }
 
+var preferenceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceManagerGetDefaultSharedPreferencesCmd = &cobra.Command{
 	Use:   "get-default-shared-preferences",
 	Short: "GetDefaultSharedPreferences RPC",
@@ -3682,6 +3971,22 @@ var preferenceManagerOnActivityDestroyListenerOnActivityDestroyCmd = &cobra.Comm
 	},
 }
 
+var preferenceManagerOnActivityDestroyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnActivityDestroyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceManagerOnActivityResultListenerCmd = &cobra.Command{
 	Use:   "manager-on-activity-result-listener",
 	Short: "ManagerOnActivityResultListenerService operations",
@@ -3712,6 +4017,22 @@ var preferenceManagerOnActivityResultListenerOnActivityResultCmd = &cobra.Comman
 	},
 }
 
+var preferenceManagerOnActivityResultListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnActivityResultListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceManagerOnActivityStopListenerCmd = &cobra.Command{
 	Use:   "manager-on-activity-stop-listener",
 	Short: "ManagerOnActivityStopListenerService operations",
@@ -3726,6 +4047,22 @@ var preferenceManagerOnActivityStopListenerOnActivityStopCmd = &cobra.Command{
 		client := pb.NewManagerOnActivityStopListenerServiceClient(grpcConn)
 		req := &pb.OnActivityStopRequest{}
 		resp, err := client.OnActivityStop(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceManagerOnActivityStopListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnActivityStopListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4028,6 +4365,25 @@ var preferenceListPreferenceSetValueIndexCmd = &cobra.Command{
 	},
 }
 
+var preferenceListPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListPreferenceServiceClient(grpcConn)
+		req := &pb.ListPreferenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceGroupCmd = &cobra.Command{
 	Use:   "group",
 	Short: "GroupService operations",
@@ -4214,6 +4570,22 @@ var preferenceGroupSetOrderingAsAddedCmd = &cobra.Command{
 	},
 }
 
+var preferenceGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGroupServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var preferenceCategoryCmd = &cobra.Command{
 	Use:   "category",
 	Short: "CategoryService operations",
@@ -4269,6 +4641,25 @@ var preferenceCategoryShouldDisableDependentsCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.ShouldDisableDependents(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCategoryServiceClient(grpcConn)
+		req := &pb.CategoryToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4372,6 +4763,22 @@ var preferenceScreenOnItemClickCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnItemClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var preferenceScreenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScreenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4762,6 +5169,22 @@ var preferenceDialogPreferenceSetPositiveButtonText1_1Cmd = &cobra.Command{
 	},
 }
 
+var preferenceDialogPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDialogPreferenceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	preferenceFragmentAddPreferencesFromIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceFragmentCmd.AddCommand(preferenceFragmentAddPreferencesFromIntentCmd)
@@ -4797,10 +5220,12 @@ func init() {
 	preferenceFragmentCmd.AddCommand(preferenceFragmentOnViewCreatedCmd)
 	preferenceFragmentSetPreferenceScreenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceFragmentCmd.AddCommand(preferenceFragmentSetPreferenceScreenCmd)
+	preferenceFragmentCmd.AddCommand(preferenceFragmentToStringCmd)
 	preferenceCmd.AddCommand(preferenceFragmentCmd)
 	preferenceFragmentOnPreferenceStartFragmentCallbackOnPreferenceStartFragmentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceFragmentOnPreferenceStartFragmentCallbackOnPreferenceStartFragmentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	preferenceFragmentOnPreferenceStartFragmentCallbackCmd.AddCommand(preferenceFragmentOnPreferenceStartFragmentCallbackOnPreferenceStartFragmentCmd)
+	preferenceFragmentOnPreferenceStartFragmentCallbackCmd.AddCommand(preferenceFragmentOnPreferenceStartFragmentCallbackToStringCmd)
 	preferenceCmd.AddCommand(preferenceFragmentOnPreferenceStartFragmentCallbackCmd)
 	preferenceSwitchPreferenceNewSwitchPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceSwitchPreferenceCmd.AddCommand(preferenceSwitchPreferenceNewSwitchPreferenceCmd)
@@ -4820,7 +5245,14 @@ func init() {
 	preferenceSwitchPreferenceSetSwitchTextOn1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceSwitchPreferenceSetSwitchTextOn1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	preferenceSwitchPreferenceCmd.AddCommand(preferenceSwitchPreferenceSetSwitchTextOn1_1Cmd)
+	preferenceSwitchPreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceSwitchPreferenceCmd.AddCommand(preferenceSwitchPreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceSwitchPreferenceCmd)
+	preferenceCheckBoxPreferenceNewCheckBoxPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	preferenceCheckBoxPreferenceCmd.AddCommand(preferenceCheckBoxPreferenceNewCheckBoxPreferenceCmd)
+	preferenceCheckBoxPreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceCheckBoxPreferenceCmd.AddCommand(preferenceCheckBoxPreferenceToStringCmd)
+	preferenceCmd.AddCommand(preferenceCheckBoxPreferenceCmd)
 	preferencePreferenceNewPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencePreferenceCmd.AddCommand(preferencePreferenceNewPreferenceCmd)
 	preferencePreferenceCompareTo1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4987,12 +5419,16 @@ func init() {
 	preferencePreferenceCompareTo1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferencePreferenceCmd.AddCommand(preferencePreferenceCompareTo1_1Cmd)
 	preferenceCmd.AddCommand(preferencePreferenceCmd)
+	preferenceBaseSavedStateCmd.AddCommand(preferenceBaseSavedStateToStringCmd)
+	preferenceCmd.AddCommand(preferenceBaseSavedStateCmd)
 	preferenceOnPreferenceChangeListenerOnPreferenceChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceOnPreferenceChangeListenerOnPreferenceChangeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	preferenceOnPreferenceChangeListenerCmd.AddCommand(preferenceOnPreferenceChangeListenerOnPreferenceChangeCmd)
+	preferenceOnPreferenceChangeListenerCmd.AddCommand(preferenceOnPreferenceChangeListenerToStringCmd)
 	preferenceCmd.AddCommand(preferenceOnPreferenceChangeListenerCmd)
 	preferenceOnPreferenceClickListenerOnPreferenceClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceOnPreferenceClickListenerCmd.AddCommand(preferenceOnPreferenceClickListenerOnPreferenceClickCmd)
+	preferenceOnPreferenceClickListenerCmd.AddCommand(preferenceOnPreferenceClickListenerToStringCmd)
 	preferenceCmd.AddCommand(preferenceOnPreferenceClickListenerCmd)
 	preferenceRingtonePreferenceNewRingtonePreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceRingtonePreferenceCmd.AddCommand(preferenceRingtonePreferenceNewRingtonePreferenceCmd)
@@ -5016,6 +5452,8 @@ func init() {
 	preferenceRingtonePreferenceSetShowSilentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceRingtonePreferenceSetShowSilentCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	preferenceRingtonePreferenceCmd.AddCommand(preferenceRingtonePreferenceSetShowSilentCmd)
+	preferenceRingtonePreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceRingtonePreferenceCmd.AddCommand(preferenceRingtonePreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceRingtonePreferenceCmd)
 	preferenceActivityAddPreferencesFromIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceActivityCmd.AddCommand(preferenceActivityAddPreferencesFromIntentCmd)
@@ -5092,6 +5530,7 @@ func init() {
 	preferenceActivitySwitchToHeader2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	preferenceActivitySwitchToHeader2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	preferenceActivityCmd.AddCommand(preferenceActivitySwitchToHeader2_1Cmd)
+	preferenceActivityCmd.AddCommand(preferenceActivityToStringCmd)
 	preferenceCmd.AddCommand(preferenceActivityCmd)
 	preferenceActivityHeaderCmd.AddCommand(preferenceActivityHeaderDescribeContentsCmd)
 	preferenceActivityHeaderGetBreadCrumbShortTitleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5107,6 +5546,7 @@ func init() {
 	preferenceActivityHeaderWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceActivityHeaderWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferenceActivityHeaderCmd.AddCommand(preferenceActivityHeaderWriteToParcelCmd)
+	preferenceActivityHeaderCmd.AddCommand(preferenceActivityHeaderToStringCmd)
 	preferenceCmd.AddCommand(preferenceActivityHeaderCmd)
 	preferenceTwoStatePreferenceCmd.AddCommand(preferenceTwoStatePreferenceGetDisableDependentsStateCmd)
 	preferenceTwoStatePreferenceCmd.AddCommand(preferenceTwoStatePreferenceGetSummaryOffCmd)
@@ -5125,7 +5565,10 @@ func init() {
 	preferenceTwoStatePreferenceSetSummaryOn1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	preferenceTwoStatePreferenceCmd.AddCommand(preferenceTwoStatePreferenceSetSummaryOn1_1Cmd)
 	preferenceTwoStatePreferenceCmd.AddCommand(preferenceTwoStatePreferenceShouldDisableDependentsCmd)
+	preferenceTwoStatePreferenceCmd.AddCommand(preferenceTwoStatePreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceTwoStatePreferenceCmd)
+	preferenceDataStoreCmd.AddCommand(preferenceDataStoreToStringCmd)
+	preferenceCmd.AddCommand(preferenceDataStoreCmd)
 	preferenceMultiSelectListPreferenceNewMultiSelectListPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceMultiSelectListPreferenceCmd.AddCommand(preferenceMultiSelectListPreferenceNewMultiSelectListPreferenceCmd)
 	preferenceMultiSelectListPreferenceFindIndexOfValueCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -5149,6 +5592,8 @@ func init() {
 	preferenceMultiSelectListPreferenceSetEntryValues1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceMultiSelectListPreferenceSetEntryValues1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceMultiSelectListPreferenceCmd.AddCommand(preferenceMultiSelectListPreferenceSetEntryValues1_1Cmd)
+	preferenceMultiSelectListPreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceMultiSelectListPreferenceCmd.AddCommand(preferenceMultiSelectListPreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceMultiSelectListPreferenceCmd)
 	preferenceEditTextPreferenceNewEditTextPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceEditTextPreferenceCmd.AddCommand(preferenceEditTextPreferenceNewEditTextPreferenceCmd)
@@ -5161,6 +5606,8 @@ func init() {
 	preferenceEditTextPreferenceCmd.AddCommand(preferenceEditTextPreferenceSetTextCmd)
 	preferenceEditTextPreferenceShouldDisableDependentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceEditTextPreferenceCmd.AddCommand(preferenceEditTextPreferenceShouldDisableDependentsCmd)
+	preferenceEditTextPreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceEditTextPreferenceCmd.AddCommand(preferenceEditTextPreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceEditTextPreferenceCmd)
 	preferenceManagerCreatePreferenceScreenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceManagerCmd.AddCommand(preferenceManagerCreatePreferenceScreenCmd)
@@ -5180,6 +5627,7 @@ func init() {
 	preferenceManagerCmd.AddCommand(preferenceManagerSetSharedPreferencesNameCmd)
 	preferenceManagerCmd.AddCommand(preferenceManagerSetStorageDefaultCmd)
 	preferenceManagerCmd.AddCommand(preferenceManagerSetStorageDeviceProtectedCmd)
+	preferenceManagerCmd.AddCommand(preferenceManagerToStringCmd)
 	preferenceManagerGetDefaultSharedPreferencesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceManagerCmd.AddCommand(preferenceManagerGetDefaultSharedPreferencesCmd)
 	preferenceManagerGetDefaultSharedPreferencesNameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -5196,13 +5644,16 @@ func init() {
 	preferenceManagerCmd.AddCommand(preferenceManagerSetDefaultValues5_1Cmd)
 	preferenceCmd.AddCommand(preferenceManagerCmd)
 	preferenceManagerOnActivityDestroyListenerCmd.AddCommand(preferenceManagerOnActivityDestroyListenerOnActivityDestroyCmd)
+	preferenceManagerOnActivityDestroyListenerCmd.AddCommand(preferenceManagerOnActivityDestroyListenerToStringCmd)
 	preferenceCmd.AddCommand(preferenceManagerOnActivityDestroyListenerCmd)
 	preferenceManagerOnActivityResultListenerOnActivityResultCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	preferenceManagerOnActivityResultListenerOnActivityResultCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	preferenceManagerOnActivityResultListenerOnActivityResultCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	preferenceManagerOnActivityResultListenerCmd.AddCommand(preferenceManagerOnActivityResultListenerOnActivityResultCmd)
+	preferenceManagerOnActivityResultListenerCmd.AddCommand(preferenceManagerOnActivityResultListenerToStringCmd)
 	preferenceCmd.AddCommand(preferenceManagerOnActivityResultListenerCmd)
 	preferenceManagerOnActivityStopListenerCmd.AddCommand(preferenceManagerOnActivityStopListenerOnActivityStopCmd)
+	preferenceManagerOnActivityStopListenerCmd.AddCommand(preferenceManagerOnActivityStopListenerToStringCmd)
 	preferenceCmd.AddCommand(preferenceManagerOnActivityStopListenerCmd)
 	preferenceListPreferenceNewListPreferenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceListPreferenceCmd.AddCommand(preferenceListPreferenceNewListPreferenceCmd)
@@ -5240,6 +5691,8 @@ func init() {
 	preferenceListPreferenceSetValueIndexCmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceListPreferenceSetValueIndexCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	preferenceListPreferenceCmd.AddCommand(preferenceListPreferenceSetValueIndexCmd)
+	preferenceListPreferenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceListPreferenceCmd.AddCommand(preferenceListPreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceListPreferenceCmd)
 	preferenceGroupAddItemFromInflaterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceGroupCmd.AddCommand(preferenceGroupAddItemFromInflaterCmd)
@@ -5258,6 +5711,7 @@ func init() {
 	preferenceGroupCmd.AddCommand(preferenceGroupRemovePreferenceCmd)
 	preferenceGroupSetOrderingAsAddedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	preferenceGroupCmd.AddCommand(preferenceGroupSetOrderingAsAddedCmd)
+	preferenceGroupCmd.AddCommand(preferenceGroupToStringCmd)
 	preferenceCmd.AddCommand(preferenceGroupCmd)
 	preferenceCategoryNewCategoryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceCategoryCmd.AddCommand(preferenceCategoryNewCategoryCmd)
@@ -5265,6 +5719,8 @@ func init() {
 	preferenceCategoryCmd.AddCommand(preferenceCategoryIsEnabledCmd)
 	preferenceCategoryShouldDisableDependentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	preferenceCategoryCmd.AddCommand(preferenceCategoryShouldDisableDependentsCmd)
+	preferenceCategoryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	preferenceCategoryCmd.AddCommand(preferenceCategoryToStringCmd)
 	preferenceCmd.AddCommand(preferenceCategoryCmd)
 	preferenceScreenBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	preferenceScreenCmd.AddCommand(preferenceScreenBindCmd)
@@ -5277,6 +5733,7 @@ func init() {
 	preferenceScreenOnItemClickCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	preferenceScreenOnItemClickCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	preferenceScreenCmd.AddCommand(preferenceScreenOnItemClickCmd)
+	preferenceScreenCmd.AddCommand(preferenceScreenToStringCmd)
 	preferenceCmd.AddCommand(preferenceScreenCmd)
 	preferenceDialogPreferenceCmd.AddCommand(preferenceDialogPreferenceGetDialogCmd)
 	preferenceDialogPreferenceCmd.AddCommand(preferenceDialogPreferenceGetDialogIconCmd)
@@ -5313,6 +5770,7 @@ func init() {
 	preferenceDialogPreferenceCmd.AddCommand(preferenceDialogPreferenceSetPositiveButtonText1Cmd)
 	preferenceDialogPreferenceSetPositiveButtonText1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	preferenceDialogPreferenceCmd.AddCommand(preferenceDialogPreferenceSetPositiveButtonText1_1Cmd)
+	preferenceDialogPreferenceCmd.AddCommand(preferenceDialogPreferenceToStringCmd)
 	preferenceCmd.AddCommand(preferenceDialogPreferenceCmd)
 	rootCmd.AddCommand(preferenceCmd)
 }

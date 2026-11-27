@@ -55,6 +55,22 @@ var resFontScaleConverterConvertSpToDpCmd = &cobra.Command{
 	},
 }
 
+var resFontScaleConverterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontScaleConverterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var resFontScaleConverterForScaleCmd = &cobra.Command{
 	Use:   "for-scale",
 	Short: "ForScale RPC",
@@ -96,6 +112,22 @@ var resFontScaleConverterIsNonLinearFontScalingActiveCmd = &cobra.Command{
 var resObbScannerCmd = &cobra.Command{
 	Use:   "obb-scanner",
 	Short: "ObbScannerService operations",
+}
+
+var resObbScannerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewObbScannerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var resObbScannerGetObbInfoCmd = &cobra.Command{
@@ -374,6 +406,22 @@ var resAssetManagerOpenXmlResourceParser1_1Cmd = &cobra.Command{
 	},
 }
 
+var resAssetManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssetManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var resAssetManagerAssetInputStreamCmd = &cobra.Command{
 	Use:   "asset-manager-asset-input-stream",
 	Short: "AssetManagerAssetInputStreamService operations",
@@ -534,6 +582,22 @@ var resAssetManagerAssetInputStreamSkipCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Skip(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var resAssetManagerAssetInputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssetManagerAssetInputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1143,6 +1207,22 @@ var resXmlResourceParserGetAttributeNamespaceCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetAttributeNamespace(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var resXmlResourceParserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXmlResourceParserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2566,6 +2646,22 @@ var resAssetFileDescriptorAutoCloseInputStreamSkipCmd = &cobra.Command{
 	},
 }
 
+var resAssetFileDescriptorAutoCloseInputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssetFileDescriptorAutoCloseInputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var resAssetFileDescriptorAutoCloseOutputStreamCmd = &cobra.Command{
 	Use:   "asset-file-descriptor-auto-close-output-stream",
 	Short: "AssetFileDescriptorAutoCloseOutputStreamService operations",
@@ -2634,16 +2730,34 @@ var resAssetFileDescriptorAutoCloseOutputStreamWrite1_2Cmd = &cobra.Command{
 	},
 }
 
+var resAssetFileDescriptorAutoCloseOutputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssetFileDescriptorAutoCloseOutputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	resFontScaleConverterConvertDpToSpCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	resFontScaleConverterCmd.AddCommand(resFontScaleConverterConvertDpToSpCmd)
 	resFontScaleConverterConvertSpToDpCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	resFontScaleConverterCmd.AddCommand(resFontScaleConverterConvertSpToDpCmd)
+	resFontScaleConverterCmd.AddCommand(resFontScaleConverterToStringCmd)
 	resFontScaleConverterForScaleCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	resFontScaleConverterCmd.AddCommand(resFontScaleConverterForScaleCmd)
 	resFontScaleConverterIsNonLinearFontScalingActiveCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	resFontScaleConverterCmd.AddCommand(resFontScaleConverterIsNonLinearFontScalingActiveCmd)
 	resCmd.AddCommand(resFontScaleConverterCmd)
+	resObbScannerCmd.AddCommand(resObbScannerToStringCmd)
 	resObbScannerGetObbInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	resObbScannerCmd.AddCommand(resObbScannerGetObbInfoCmd)
 	resCmd.AddCommand(resObbScannerCmd)
@@ -2674,6 +2788,7 @@ func init() {
 	resAssetManagerCmd.AddCommand(resAssetManagerOpenXmlResourceParser2Cmd)
 	resAssetManagerOpenXmlResourceParser1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	resAssetManagerCmd.AddCommand(resAssetManagerOpenXmlResourceParser1_1Cmd)
+	resAssetManagerCmd.AddCommand(resAssetManagerToStringCmd)
 	resCmd.AddCommand(resAssetManagerCmd)
 	resAssetManagerAssetInputStreamCmd.AddCommand(resAssetManagerAssetInputStreamAvailableCmd)
 	resAssetManagerAssetInputStreamCmd.AddCommand(resAssetManagerAssetInputStreamCloseCmd)
@@ -2690,6 +2805,7 @@ func init() {
 	resAssetManagerAssetInputStreamCmd.AddCommand(resAssetManagerAssetInputStreamResetCmd)
 	resAssetManagerAssetInputStreamSkipCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resAssetManagerAssetInputStreamCmd.AddCommand(resAssetManagerAssetInputStreamSkipCmd)
+	resAssetManagerAssetInputStreamCmd.AddCommand(resAssetManagerAssetInputStreamToStringCmd)
 	resCmd.AddCommand(resAssetManagerAssetInputStreamCmd)
 	resConfigurationCmd.AddCommand(resConfigurationNewConfigurationCmd)
 	resConfigurationCompareTo1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -2766,6 +2882,7 @@ func init() {
 	resXmlResourceParserCmd.AddCommand(resXmlResourceParserCloseCmd)
 	resXmlResourceParserGetAttributeNamespaceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	resXmlResourceParserCmd.AddCommand(resXmlResourceParserGetAttributeNamespaceCmd)
+	resXmlResourceParserCmd.AddCommand(resXmlResourceParserToStringCmd)
 	resCmd.AddCommand(resXmlResourceParserCmd)
 	resTypedArrayCmd.AddCommand(resTypedArrayCloseCmd)
 	resTypedArrayGetBooleanCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -2932,6 +3049,7 @@ func init() {
 	resAssetFileDescriptorAutoCloseInputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseInputStreamRead3_2Cmd)
 	resAssetFileDescriptorAutoCloseInputStreamSkipCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resAssetFileDescriptorAutoCloseInputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseInputStreamSkipCmd)
+	resAssetFileDescriptorAutoCloseInputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseInputStreamToStringCmd)
 	resCmd.AddCommand(resAssetFileDescriptorAutoCloseInputStreamCmd)
 	resAssetFileDescriptorAutoCloseOutputStreamWrite1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resAssetFileDescriptorAutoCloseOutputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseOutputStreamWrite1Cmd)
@@ -2941,6 +3059,7 @@ func init() {
 	resAssetFileDescriptorAutoCloseOutputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseOutputStreamWrite3_1Cmd)
 	resAssetFileDescriptorAutoCloseOutputStreamWrite1_2Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	resAssetFileDescriptorAutoCloseOutputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseOutputStreamWrite1_2Cmd)
+	resAssetFileDescriptorAutoCloseOutputStreamCmd.AddCommand(resAssetFileDescriptorAutoCloseOutputStreamToStringCmd)
 	resCmd.AddCommand(resAssetFileDescriptorAutoCloseOutputStreamCmd)
 	rootCmd.AddCommand(resCmd)
 }

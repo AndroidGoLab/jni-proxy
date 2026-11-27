@@ -524,6 +524,22 @@ var companionAssociationRequestBuilderSetSingleDeviceCmd = &cobra.Command{
 	},
 }
 
+var companionAssociationRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssociationRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var companionBluetoothDeviceFilterCmd = &cobra.Command{
 	Use:   "bluetooth-device-filter",
 	Short: "BluetoothDeviceFilterService operations",
@@ -692,6 +708,43 @@ var companionBluetoothDeviceFilterBuilderSetNamePatternCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNamePattern(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionBluetoothDeviceFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothDeviceFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionDeviceNotAssociatedExceptionCmd = &cobra.Command{
+	Use:   "device-not-associated-exception",
+	Short: "DeviceNotAssociatedExceptionService operations",
+}
+
+var companionDeviceNotAssociatedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceNotAssociatedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1068,6 +1121,22 @@ var companionObservingDevicePresenceRequestBuilderSetUuidCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetUuid(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionObservingDevicePresenceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewObservingDevicePresenceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1472,6 +1541,22 @@ var companionDeviceManagerStopObservingDevicePresence1_1Cmd = &cobra.Command{
 	},
 }
 
+var companionDeviceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var companionDeviceManagerCallbackCmd = &cobra.Command{
 	Use:   "device-manager-callback",
 	Short: "DeviceManagerCallbackService operations",
@@ -1568,6 +1653,64 @@ var companionDeviceManagerCallbackOnFailure1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnFailure1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionDeviceManagerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceManagerCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionExceptionCmd = &cobra.Command{
+	Use:   "exception",
+	Short: "ExceptionService operations",
+}
+
+var companionExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionDeviceFilterCmd = &cobra.Command{
+	Use:   "device-filter",
+	Short: "DeviceFilterService operations",
+}
+
+var companionDeviceFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1760,6 +1903,22 @@ var companionDeviceIdBuilderSetMacAddressCmd = &cobra.Command{
 	},
 }
 
+var companionDeviceIdBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceIdBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var companionDeviceServiceCmd = &cobra.Command{
 	Use:   "device-service",
 	Short: "DeviceServiceService operations",
@@ -1923,6 +2082,22 @@ var companionDeviceServiceOnDevicePresenceEventCmd = &cobra.Command{
 	},
 }
 
+var companionDeviceServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var companionWifiDeviceFilterCmd = &cobra.Command{
 	Use:   "wifi-device-filter",
 	Short: "WifiDeviceFilterService operations",
@@ -2001,6 +2176,22 @@ var companionWifiDeviceFilterWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var companionWifiDeviceFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiDeviceFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var companionWifiDeviceFilterBuilderCmd = &cobra.Command{
 	Use:   "wifi-device-filter-builder",
 	Short: "WifiDeviceFilterBuilderService operations",
@@ -2072,6 +2263,22 @@ var companionWifiDeviceFilterBuilderSetNamePatternCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNamePattern(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var companionWifiDeviceFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiDeviceFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2471,6 +2678,22 @@ var companionBluetoothLeDeviceFilterBuilderSetScanFilterCmd = &cobra.Command{
 	},
 }
 
+var companionBluetoothLeDeviceFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothLeDeviceFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	companionAssociationInfoCmd.AddCommand(companionAssociationInfoDescribeContentsCmd)
 	companionAssociationInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2514,6 +2737,7 @@ func init() {
 	companionAssociationRequestBuilderCmd.AddCommand(companionAssociationRequestBuilderSetSelfManagedCmd)
 	companionAssociationRequestBuilderSetSingleDeviceCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	companionAssociationRequestBuilderCmd.AddCommand(companionAssociationRequestBuilderSetSingleDeviceCmd)
+	companionAssociationRequestBuilderCmd.AddCommand(companionAssociationRequestBuilderToStringCmd)
 	companionCmd.AddCommand(companionAssociationRequestBuilderCmd)
 	companionBluetoothDeviceFilterCmd.AddCommand(companionBluetoothDeviceFilterDescribeContentsCmd)
 	companionBluetoothDeviceFilterEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2532,7 +2756,10 @@ func init() {
 	companionBluetoothDeviceFilterBuilderCmd.AddCommand(companionBluetoothDeviceFilterBuilderSetAddressCmd)
 	companionBluetoothDeviceFilterBuilderSetNamePatternCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionBluetoothDeviceFilterBuilderCmd.AddCommand(companionBluetoothDeviceFilterBuilderSetNamePatternCmd)
+	companionBluetoothDeviceFilterBuilderCmd.AddCommand(companionBluetoothDeviceFilterBuilderToStringCmd)
 	companionCmd.AddCommand(companionBluetoothDeviceFilterBuilderCmd)
+	companionDeviceNotAssociatedExceptionCmd.AddCommand(companionDeviceNotAssociatedExceptionToStringCmd)
+	companionCmd.AddCommand(companionDeviceNotAssociatedExceptionCmd)
 	companionDevicePresenceEventNewDevicePresenceEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	companionDevicePresenceEventNewDevicePresenceEventCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	companionDevicePresenceEventNewDevicePresenceEventCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -2573,6 +2800,7 @@ func init() {
 	companionObservingDevicePresenceRequestBuilderCmd.AddCommand(companionObservingDevicePresenceRequestBuilderSetAssociationIdCmd)
 	companionObservingDevicePresenceRequestBuilderSetUuidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionObservingDevicePresenceRequestBuilderCmd.AddCommand(companionObservingDevicePresenceRequestBuilderSetUuidCmd)
+	companionObservingDevicePresenceRequestBuilderCmd.AddCommand(companionObservingDevicePresenceRequestBuilderToStringCmd)
 	companionCmd.AddCommand(companionObservingDevicePresenceRequestBuilderCmd)
 	companionDeviceManagerAssociateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionDeviceManagerAssociateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2618,6 +2846,7 @@ func init() {
 	companionDeviceManagerCmd.AddCommand(companionDeviceManagerStopObservingDevicePresence1Cmd)
 	companionDeviceManagerStopObservingDevicePresence1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	companionDeviceManagerCmd.AddCommand(companionDeviceManagerStopObservingDevicePresence1_1Cmd)
+	companionDeviceManagerCmd.AddCommand(companionDeviceManagerToStringCmd)
 	companionCmd.AddCommand(companionDeviceManagerCmd)
 	companionDeviceManagerCallbackOnAssociationCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionDeviceManagerCallbackCmd.AddCommand(companionDeviceManagerCallbackOnAssociationCreatedCmd)
@@ -2630,7 +2859,12 @@ func init() {
 	companionDeviceManagerCallbackCmd.AddCommand(companionDeviceManagerCallbackOnFailure2Cmd)
 	companionDeviceManagerCallbackOnFailure1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	companionDeviceManagerCallbackCmd.AddCommand(companionDeviceManagerCallbackOnFailure1_1Cmd)
+	companionDeviceManagerCallbackCmd.AddCommand(companionDeviceManagerCallbackToStringCmd)
 	companionCmd.AddCommand(companionDeviceManagerCallbackCmd)
+	companionExceptionCmd.AddCommand(companionExceptionToStringCmd)
+	companionCmd.AddCommand(companionExceptionCmd)
+	companionDeviceFilterCmd.AddCommand(companionDeviceFilterToStringCmd)
+	companionCmd.AddCommand(companionDeviceFilterCmd)
 	companionDeviceIdCmd.AddCommand(companionDeviceIdDescribeContentsCmd)
 	companionDeviceIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionDeviceIdCmd.AddCommand(companionDeviceIdEqualsCmd)
@@ -2647,6 +2881,7 @@ func init() {
 	companionDeviceIdBuilderCmd.AddCommand(companionDeviceIdBuilderSetCustomIdCmd)
 	companionDeviceIdBuilderSetMacAddressCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionDeviceIdBuilderCmd.AddCommand(companionDeviceIdBuilderSetMacAddressCmd)
+	companionDeviceIdBuilderCmd.AddCommand(companionDeviceIdBuilderToStringCmd)
 	companionCmd.AddCommand(companionDeviceIdBuilderCmd)
 	companionDeviceServiceAttachSystemDataTransportCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	companionDeviceServiceAttachSystemDataTransportCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2666,6 +2901,7 @@ func init() {
 	companionDeviceServiceCmd.AddCommand(companionDeviceServiceOnDeviceDisappeared1_1Cmd)
 	companionDeviceServiceOnDevicePresenceEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionDeviceServiceCmd.AddCommand(companionDeviceServiceOnDevicePresenceEventCmd)
+	companionDeviceServiceCmd.AddCommand(companionDeviceServiceToStringCmd)
 	companionCmd.AddCommand(companionDeviceServiceCmd)
 	companionWifiDeviceFilterCmd.AddCommand(companionWifiDeviceFilterDescribeContentsCmd)
 	companionWifiDeviceFilterEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2674,6 +2910,7 @@ func init() {
 	companionWifiDeviceFilterWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionWifiDeviceFilterWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	companionWifiDeviceFilterCmd.AddCommand(companionWifiDeviceFilterWriteToParcelCmd)
+	companionWifiDeviceFilterCmd.AddCommand(companionWifiDeviceFilterToStringCmd)
 	companionCmd.AddCommand(companionWifiDeviceFilterCmd)
 	companionWifiDeviceFilterBuilderCmd.AddCommand(companionWifiDeviceFilterBuilderBuildCmd)
 	companionWifiDeviceFilterBuilderSetBssidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2682,6 +2919,7 @@ func init() {
 	companionWifiDeviceFilterBuilderCmd.AddCommand(companionWifiDeviceFilterBuilderSetBssidMaskCmd)
 	companionWifiDeviceFilterBuilderSetNamePatternCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionWifiDeviceFilterBuilderCmd.AddCommand(companionWifiDeviceFilterBuilderSetNamePatternCmd)
+	companionWifiDeviceFilterBuilderCmd.AddCommand(companionWifiDeviceFilterBuilderToStringCmd)
 	companionCmd.AddCommand(companionWifiDeviceFilterBuilderCmd)
 	companionAssociatedDeviceCmd.AddCommand(companionAssociatedDeviceDescribeContentsCmd)
 	companionAssociatedDeviceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2724,6 +2962,7 @@ func init() {
 	companionBluetoothLeDeviceFilterBuilderCmd.AddCommand(companionBluetoothLeDeviceFilterBuilderSetRenameFromNameCmd)
 	companionBluetoothLeDeviceFilterBuilderSetScanFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	companionBluetoothLeDeviceFilterBuilderCmd.AddCommand(companionBluetoothLeDeviceFilterBuilderSetScanFilterCmd)
+	companionBluetoothLeDeviceFilterBuilderCmd.AddCommand(companionBluetoothLeDeviceFilterBuilderToStringCmd)
 	companionCmd.AddCommand(companionBluetoothLeDeviceFilterBuilderCmd)
 	rootCmd.AddCommand(companionCmd)
 }

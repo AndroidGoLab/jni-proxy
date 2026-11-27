@@ -571,6 +571,9 @@ message UnionResponse {
   bool result = 1;
 }
 
+message RegionOpToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -583,6 +586,13 @@ message ValueOfRequest {
 }
 
 message ValueOfResponse {
+  int64 result = 1;
+}
+
+message NewDrawFilterRequest {
+}
+
+message NewDrawFilterResponse {
   int64 result = 1;
 }
 
@@ -684,6 +694,19 @@ message OnFrameAvailableRequest {
 }
 
 message OnFrameAvailableResponse {
+}
+
+message SurfaceTextureOnFrameAvailableListenerToStringRequest {
+}
+
+message SurfaceTextureOutOfResourcesExceptionToStringRequest {
+}
+
+message NewColorFilterRequest {
+}
+
+message NewColorFilterResponse {
+  int64 result = 1;
 }
 
 message NewColorMatrixRequest {
@@ -1409,6 +1432,9 @@ message SetDensityRequest {
 message SetDensityResponse {
 }
 
+message RecordingCanvasToStringRequest {
+}
+
 message NewRectFRequest {
 }
 
@@ -1956,6 +1982,16 @@ message SetValuesRequest {
 message SetValuesResponse {
 }
 
+message MatrixScaleToFitToStringRequest {
+}
+
+message NewPathEffectRequest {
+}
+
+message NewPathEffectResponse {
+  int64 result = 1;
+}
+
 message NewHardwareRendererRequest {
 }
 
@@ -2108,6 +2144,16 @@ message SyncAndDrawRequest {
 
 message SyncAndDrawResponse {
   int32 result = 1;
+}
+
+message HardwareRendererFrameRenderRequestToStringRequest {
+}
+
+message NewMaskFilterRequest {
+}
+
+message NewMaskFilterResponse {
+  int64 result = 1;
 }
 
 message NewRuntimeColorFilterRequest {
@@ -2814,6 +2860,15 @@ message Transform2_1Request {
 message Transform2_1Response {
 }
 
+message PathDirectionToStringRequest {
+}
+
+message PathFillTypeToStringRequest {
+}
+
+message PathOpToStringRequest {
+}
+
 message NewPathMeasureRequest {
 }
 
@@ -2888,6 +2943,14 @@ message PathMeasureSetPathRequest {
 message PathMeasureSetPathResponse {
 }
 
+message NewPorterDuffXfermodeRequest {
+  int64 arg0 = 1;
+}
+
+message NewPorterDuffXfermodeResponse {
+  int64 result = 1;
+}
+
 message NewPorterDuffColorFilterRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -2897,12 +2960,28 @@ message NewPorterDuffColorFilterResponse {
   int64 result = 1;
 }
 
+message NewPorterDuffRequest {
+}
+
+message NewPorterDuffResponse {
+  int64 result = 1;
+}
+
+message PorterDuffModeToStringRequest {
+}
+
+message BlendModeToStringRequest {
+}
+
 message OnPostProcessRequest {
   int64 arg0 = 1;
 }
 
 message OnPostProcessResponse {
   int32 result = 1;
+}
+
+message PostProcessorToStringRequest {
 }
 
 message NewColorMatrixColorFilterRequest {
@@ -3474,6 +3553,26 @@ message PointSetRequest {
   int32 arg1 = 3;
 }
 
+message NewPaintFlagsDrawFilterRequest {
+  int32 arg0 = 1;
+  int32 arg1 = 2;
+}
+
+message NewPaintFlagsDrawFilterResponse {
+  int64 result = 1;
+}
+
+message NewCornerPathEffectRequest {
+  float arg0 = 1;
+}
+
+message NewCornerPathEffectResponse {
+  int64 result = 1;
+}
+
+message MeshSpecificationToStringRequest {
+}
+
 message Make5Request {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -3580,6 +3679,9 @@ message SetTimeResponse {
 message MovieWidthRequest {
 }
 
+message MovieToStringRequest {
+}
+
 message DecodeByteArrayRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -3638,6 +3740,9 @@ message SetColorSpaceResponse {
   int64 result = 1;
 }
 
+message HardwareBufferRendererRenderRequestToStringRequest {
+}
+
 message GetFenceRequest {
 }
 
@@ -3650,6 +3755,9 @@ message GetStatusRequest {
 
 message GetStatusResponse {
   int32 result = 1;
+}
+
+message HardwareBufferRendererRenderResultToStringRequest {
 }
 
 message InsetsDescribeContentsRequest {
@@ -3762,6 +3870,9 @@ message Next0_2Response {
   int64 result = 1;
 }
 
+message PathIteratorToStringRequest {
+}
+
 message GetConicWeightRequest {
 }
 
@@ -3781,6 +3892,29 @@ message GetVerbRequest {
 
 message GetVerbResponse {
   int32 result = 1;
+}
+
+message PathIteratorSegmentToStringRequest {
+}
+
+message NewEmbossMaskFilterRequest {
+  int64 arg0 = 1;
+  float arg1 = 2;
+  float arg2 = 3;
+  float arg3 = 4;
+}
+
+message NewEmbossMaskFilterResponse {
+  int64 result = 1;
+}
+
+message NewSumPathEffectRequest {
+  int64 arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewSumPathEffectResponse {
+  int64 result = 1;
 }
 
 message NewCameraRequest {
@@ -3938,6 +4072,29 @@ message NewMeshResponse {
   int64 result = 1;
 }
 
+message NewXfermodeRequest {
+}
+
+message NewXfermodeResponse {
+  int64 result = 1;
+}
+
+message NewRadialGradientRequest {
+  float arg0 = 1;
+  float arg1 = 2;
+  float arg2 = 3;
+  float arg3 = 4;
+  float arg4 = 5;
+  float arg5 = 6;
+  int64 arg6 = 7;
+  int64 arg7 = 8;
+  int64 arg8 = 9;
+}
+
+message NewRadialGradientResponse {
+  int64 result = 1;
+}
+
 message ImageDecoderCloseRequest {
 }
 
@@ -4075,6 +4232,9 @@ message SetUnpremultipliedRequiredRequest {
 message SetUnpremultipliedRequiredResponse {
 }
 
+message ImageDecoderToStringRequest {
+}
+
 message CreateSource2Request {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -4184,6 +4344,9 @@ message GetSourceResponse {
   int64 result = 1;
 }
 
+message ImageDecoderDecodeExceptionToStringRequest {
+}
+
 message ImageDecoderImageInfoGetColorSpaceRequest {
 }
 
@@ -4208,6 +4371,9 @@ message IsAnimatedResponse {
   bool result = 1;
 }
 
+message ImageDecoderImageInfoToStringRequest {
+}
+
 message OnHeaderDecodedRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -4217,12 +4383,21 @@ message OnHeaderDecodedRequest {
 message OnHeaderDecodedResponse {
 }
 
+message ImageDecoderOnHeaderDecodedListenerToStringRequest {
+}
+
 message OnPartialImageRequest {
   int64 arg0 = 1;
 }
 
 message OnPartialImageResponse {
   bool result = 1;
+}
+
+message ImageDecoderOnPartialImageListenerToStringRequest {
+}
+
+message ImageDecoderSourceToStringRequest {
 }
 
 message NewYuvImageRequest {
@@ -4377,6 +4552,9 @@ message RecycleRequest {
 }
 
 message RecycleResponse {
+}
+
+message BitmapRegionDecoderToStringRequest {
 }
 
 message NewInstance1Request {
@@ -4641,6 +4819,9 @@ message MatchResponse {
   int64 result = 1;
 }
 
+message ColorSpaceAdaptationToStringRequest {
+}
+
 message GetDestinationRequest {
 }
 
@@ -4673,7 +4854,19 @@ message Transform1_1Response {
   int64 result = 1;
 }
 
+message ColorSpaceConnectorToStringRequest {
+}
+
 message ColorSpaceModelGetComponentCountRequest {
+}
+
+message ColorSpaceModelToStringRequest {
+}
+
+message ColorSpaceNamedToStringRequest {
+}
+
+message ColorSpaceRenderIntentToStringRequest {
 }
 
 message ColorSpaceRgbEqualsRequest {
@@ -4814,6 +5007,9 @@ message ToXyzRequest {
 
 message ToXyzResponse {
   int64 result = 1;
+}
+
+message ColorSpaceRgbToStringRequest {
 }
 
 message NewPictureRequest {
@@ -5042,6 +5238,9 @@ message SetRatioMinRequest {
 message SetRatioMinResponse {
 }
 
+message RenderEffectToStringRequest {
+}
+
 message CreateBitmapEffect1Request {
   int64 arg0 = 1;
 }
@@ -5150,6 +5349,20 @@ message CreateShaderEffectRequest {
 }
 
 message CreateShaderEffectResponse {
+  int64 result = 1;
+}
+
+message NewLinearGradientRequest {
+  float arg0 = 1;
+  float arg1 = 2;
+  float arg2 = 3;
+  float arg3 = 4;
+  int32 arg4 = 5;
+  int32 arg5 = 6;
+  int64 arg6 = 7;
+}
+
+message NewLinearGradientResponse {
   int64 result = 1;
 }
 
@@ -5274,6 +5487,47 @@ message SetRoundRect5_1Request {
 }
 
 message SetRoundRect5_1Response {
+}
+
+message NewComposePathEffectRequest {
+  int64 arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewComposePathEffectResponse {
+  int64 result = 1;
+}
+
+message NewSweepGradientRequest {
+  float arg0 = 1;
+  float arg1 = 2;
+  int32 arg2 = 3;
+  int32 arg3 = 4;
+}
+
+message NewSweepGradientResponse {
+  int64 result = 1;
+}
+
+message NewDashPathEffectRequest {
+  int64 arg0 = 1;
+  float arg1 = 2;
+}
+
+message NewDashPathEffectResponse {
+  int64 result = 1;
+}
+
+message NewBlurMaskFilterRequest {
+  float arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewBlurMaskFilterResponse {
+  int64 result = 1;
+}
+
+message BlurMaskFilterBlurToStringRequest {
 }
 
 message NewPixelFormatRequest {
@@ -5430,6 +5684,23 @@ message RequestCancelDecodeRequest {
 message RequestCancelDecodeResponse {
 }
 
+message BitmapFactoryOptionsToStringRequest {
+}
+
+message NewPathDashPathEffectRequest {
+  int64 arg0 = 1;
+  float arg1 = 2;
+  float arg2 = 3;
+  int64 arg3 = 4;
+}
+
+message NewPathDashPathEffectResponse {
+  int64 result = 1;
+}
+
+message PathDashPathEffectStyleToStringRequest {
+}
+
 message NewNinePatchRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -5552,6 +5823,15 @@ message NextRequest {
 
 message NextResponse {
   bool result = 1;
+}
+
+message NewDiscretePathEffectRequest {
+  float arg0 = 1;
+  float arg1 = 2;
+}
+
+message NewDiscretePathEffectResponse {
+  int64 result = 1;
 }
 
 message NewRenderNodeRequest {
@@ -6185,6 +6465,9 @@ message SetLocalMatrixRequest {
 message SetLocalMatrixResponse {
 }
 
+message ShaderTileModeToStringRequest {
+}
+
 message NewMatrix44Request {
 }
 
@@ -6388,6 +6671,19 @@ message TimeToValues2_1Response {
   int64 result = 1;
 }
 
+message InterpolatorResultToStringRequest {
+}
+
+message NewComposeShaderRequest {
+  int64 arg0 = 1;
+  int64 arg1 = 2;
+  int64 arg2 = 3;
+}
+
+message NewComposeShaderResponse {
+  int64 result = 1;
+}
+
 service RectService {
   rpc NewRect (NewRectRequest) returns (NewRectResponse);
   rpc CenterX (CenterXRequest) returns (CenterXResponse);
@@ -6463,8 +6759,14 @@ service RegionService {
 }
 
 service RegionOpService {
+  rpc ToString (RegionOpToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service DrawFilterService {
+  rpc NewDrawFilter (NewDrawFilterRequest) returns (NewDrawFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceTextureService {
@@ -6480,10 +6782,21 @@ service SurfaceTextureService {
   rpc SetDefaultBufferSize (SetDefaultBufferSizeRequest) returns (SetDefaultBufferSizeResponse);
   rpc SetOnFrameAvailableListener (SetOnFrameAvailableListenerRequest) returns (SetOnFrameAvailableListenerResponse);
   rpc UpdateTexImage (UpdateTexImageRequest) returns (UpdateTexImageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurfaceTextureOnFrameAvailableListenerService {
   rpc OnFrameAvailable (OnFrameAvailableRequest) returns (OnFrameAvailableResponse);
+  rpc ToString (SurfaceTextureOnFrameAvailableListenerToStringRequest) returns (ToStringResponse);
+}
+
+service SurfaceTextureOutOfResourcesExceptionService {
+  rpc ToString (SurfaceTextureOutOfResourcesExceptionToStringRequest) returns (ToStringResponse);
+}
+
+service ColorFilterService {
+  rpc NewColorFilter (NewColorFilterRequest) returns (NewColorFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ColorMatrixService {
@@ -6501,6 +6814,7 @@ service ColorMatrixService {
   rpc SetSaturation (SetSaturationRequest) returns (SetSaturationResponse);
   rpc SetScale (SetScaleRequest) returns (SetScaleResponse);
   rpc SetYUV2RGB (SetYUV2RGBRequest) returns (SetYUV2RGBResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RecordingCanvasService {
@@ -6568,6 +6882,7 @@ service RecordingCanvasService {
   rpc IsOpaque (IsOpaqueRequest) returns (IsOpaqueResponse);
   rpc SetBitmap (SetBitmapRequest) returns (SetBitmapResponse);
   rpc SetDensity (SetDensityRequest) returns (SetDensityResponse);
+  rpc ToString (RecordingCanvasToStringRequest) returns (ToStringResponse);
 }
 
 service RectFService {
@@ -6662,8 +6977,14 @@ service MatrixService {
 }
 
 service MatrixScaleToFitService {
+  rpc ToString (MatrixScaleToFitToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service PathEffectService {
+  rpc NewPathEffect (NewPathEffectRequest) returns (NewPathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HardwareRendererService {
@@ -6681,6 +7002,7 @@ service HardwareRendererService {
   rpc SetSurface (SetSurfaceRequest) returns (SetSurfaceResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsDrawingEnabled (IsDrawingEnabledRequest) returns (IsDrawingEnabledResponse);
   rpc SetDrawingEnabled (SetDrawingEnabledRequest) returns (SetDrawingEnabledResponse);
 }
@@ -6690,6 +7012,12 @@ service HardwareRendererFrameRenderRequestService {
   rpc SetVsyncTime (SetVsyncTimeRequest) returns (SetVsyncTimeResponse);
   rpc SetWaitForPresent (SetWaitForPresentRequest) returns (SetWaitForPresentResponse);
   rpc SyncAndDraw (SyncAndDrawRequest) returns (SyncAndDrawResponse);
+  rpc ToString (HardwareRendererFrameRenderRequestToStringRequest) returns (ToStringResponse);
+}
+
+service MaskFilterService {
+  rpc NewMaskFilter (NewMaskFilterRequest) returns (NewMaskFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RuntimeColorFilterService {
@@ -6710,6 +7038,7 @@ service RuntimeColorFilterService {
   rpc SetIntUniform4_2 (SetIntUniform4_2Request) returns (SetIntUniform4_2Response);
   rpc SetIntUniform5_3 (SetIntUniform5_3Request) returns (SetIntUniform5_3Response);
   rpc SetIntUniform2_4 (SetIntUniform2_4Request) returns (SetIntUniform2_4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PointFService {
@@ -6784,19 +7113,23 @@ service PathService {
   rpc ToggleInverseFillType (ToggleInverseFillTypeRequest) returns (ToggleInverseFillTypeResponse);
   rpc Transform1 (Transform1Request) returns (Transform1Response);
   rpc Transform2_1 (Transform2_1Request) returns (Transform2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PathDirectionService {
+  rpc ToString (PathDirectionToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PathFillTypeService {
+  rpc ToString (PathFillTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PathOpService {
+  rpc ToString (PathOpToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -6810,31 +7143,47 @@ service PathMeasureService {
   rpc IsClosed (IsClosedRequest) returns (IsClosedResponse);
   rpc NextContour (NextContourRequest) returns (NextContourResponse);
   rpc SetPath (PathMeasureSetPathRequest) returns (PathMeasureSetPathResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PorterDuffXfermodeService {
+  rpc NewPorterDuffXfermode (NewPorterDuffXfermodeRequest) returns (NewPorterDuffXfermodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PorterDuffColorFilterService {
   rpc NewPorterDuffColorFilter (NewPorterDuffColorFilterRequest) returns (NewPorterDuffColorFilterResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PorterDuffService {
+  rpc NewPorterDuff (NewPorterDuffRequest) returns (NewPorterDuffResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PorterDuffModeService {
+  rpc ToString (PorterDuffModeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service BlendModeService {
+  rpc ToString (BlendModeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PostProcessorService {
   rpc OnPostProcess (OnPostProcessRequest) returns (OnPostProcessResponse);
+  rpc ToString (PostProcessorToStringRequest) returns (ToStringResponse);
 }
 
 service ColorMatrixColorFilterService {
   rpc NewColorMatrixColorFilter (NewColorMatrixColorFilterRequest) returns (NewColorMatrixColorFilterResponse);
   rpc GetColorMatrix (GetColorMatrixRequest) returns (GetColorMatrixResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ColorService {
@@ -6913,7 +7262,18 @@ service PointService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service PaintFlagsDrawFilterService {
+  rpc NewPaintFlagsDrawFilter (NewPaintFlagsDrawFilterRequest) returns (NewPaintFlagsDrawFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CornerPathEffectService {
+  rpc NewCornerPathEffect (NewCornerPathEffectRequest) returns (NewCornerPathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service MeshSpecificationService {
+  rpc ToString (MeshSpecificationToStringRequest) returns (ToStringResponse);
   rpc Make5 (Make5Request) returns (Make5Response);
   rpc Make6_1 (Make6_1Request) returns (Make6_1Response);
   rpc Make7_2 (Make7_2Request) returns (Make7_2Response);
@@ -6940,6 +7300,7 @@ service MovieService {
   rpc IsOpaque (IsOpaqueRequest) returns (IsOpaqueResponse);
   rpc SetTime (SetTimeRequest) returns (SetTimeResponse);
   rpc Width (MovieWidthRequest) returns (WidthResponse);
+  rpc ToString (MovieToStringRequest) returns (ToStringResponse);
   rpc DecodeByteArray (DecodeByteArrayRequest) returns (DecodeByteArrayResponse);
   rpc DecodeFile (DecodeFileRequest) returns (DecodeFileResponse);
   rpc DecodeStream (DecodeStreamRequest) returns (DecodeStreamResponse);
@@ -6953,16 +7314,19 @@ service HardwareBufferRendererService {
   rpc SetContentRoot (SetContentRootRequest) returns (SetContentRootResponse);
   rpc SetLightSourceAlpha (SetLightSourceAlphaRequest) returns (SetLightSourceAlphaResponse);
   rpc SetLightSourceGeometry (SetLightSourceGeometryRequest) returns (SetLightSourceGeometryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HardwareBufferRendererRenderRequestService {
   rpc SetBufferTransform (SetBufferTransformRequest) returns (SetBufferTransformResponse);
   rpc SetColorSpace (SetColorSpaceRequest) returns (SetColorSpaceResponse);
+  rpc ToString (HardwareBufferRendererRenderRequestToStringRequest) returns (ToStringResponse);
 }
 
 service HardwareBufferRendererRenderResultService {
   rpc GetFence (GetFenceRequest) returns (GetFenceResponse);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+  rpc ToString (HardwareBufferRendererRenderResultToStringRequest) returns (ToStringResponse);
 }
 
 service InsetsService {
@@ -6985,12 +7349,24 @@ service PathIteratorService {
   rpc Next2_1 (Next2_1Request) returns (Next2_1Response);
   rpc Peek (PeekRequest) returns (PeekResponse);
   rpc Next0_2 (Next0_2Request) returns (Next0_2Response);
+  rpc ToString (PathIteratorToStringRequest) returns (ToStringResponse);
 }
 
 service PathIteratorSegmentService {
   rpc GetConicWeight (GetConicWeightRequest) returns (GetConicWeightResponse);
   rpc GetPoints (GetPointsRequest) returns (GetPointsResponse);
   rpc GetVerb (GetVerbRequest) returns (GetVerbResponse);
+  rpc ToString (PathIteratorSegmentToStringRequest) returns (ToStringResponse);
+}
+
+service EmbossMaskFilterService {
+  rpc NewEmbossMaskFilter (NewEmbossMaskFilterRequest) returns (NewEmbossMaskFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SumPathEffectService {
+  rpc NewSumPathEffect (NewSumPathEffectRequest) returns (NewSumPathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraService {
@@ -7009,6 +7385,7 @@ service CameraService {
   rpc Save (SaveRequest) returns (SaveResponse);
   rpc SetLocation (SetLocationRequest) returns (SetLocationResponse);
   rpc Translate (TranslateRequest) returns (TranslateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelableColorSpaceService {
@@ -7018,6 +7395,7 @@ service ParcelableColorSpaceService {
   rpc GetColorSpace (GetColorSpaceRequest) returns (GetColorSpaceResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsParcelable (IsParcelableRequest) returns (IsParcelableResponse);
 }
 
@@ -7036,6 +7414,17 @@ service MeshService {
   rpc SetIntUniform4_2 (SetIntUniform4_2Request) returns (SetIntUniform4_2Response);
   rpc SetIntUniform5_3 (SetIntUniform5_3Request) returns (SetIntUniform5_3Response);
   rpc SetIntUniform2_4 (SetIntUniform2_4Request) returns (SetIntUniform2_4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service XfermodeService {
+  rpc NewXfermode (NewXfermodeRequest) returns (NewXfermodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RadialGradientService {
+  rpc NewRadialGradient (NewRadialGradientRequest) returns (NewRadialGradientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageDecoderService {
@@ -7059,6 +7448,7 @@ service ImageDecoderService {
   rpc SetTargetSampleSize (SetTargetSampleSizeRequest) returns (SetTargetSampleSizeResponse);
   rpc SetTargetSize (SetTargetSizeRequest) returns (SetTargetSizeResponse);
   rpc SetUnpremultipliedRequired (SetUnpremultipliedRequiredRequest) returns (SetUnpremultipliedRequiredResponse);
+  rpc ToString (ImageDecoderToStringRequest) returns (ToStringResponse);
   rpc CreateSource2 (CreateSource2Request) returns (CreateSource2Response);
   rpc CreateSource2_1 (CreateSource2_1Request) returns (CreateSource2_1Response);
   rpc CreateSource2_2 (CreateSource2_2Request) returns (CreateSource2_2Response);
@@ -7075,6 +7465,7 @@ service ImageDecoderService {
 service ImageDecoderDecodeExceptionService {
   rpc GetError (GetErrorRequest) returns (GetErrorResponse);
   rpc GetSource (GetSourceRequest) returns (GetSourceResponse);
+  rpc ToString (ImageDecoderDecodeExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service ImageDecoderImageInfoService {
@@ -7082,14 +7473,21 @@ service ImageDecoderImageInfoService {
   rpc GetMimeType (GetMimeTypeRequest) returns (GetMimeTypeResponse);
   rpc GetSize (GetSizeRequest) returns (GetSizeResponse);
   rpc IsAnimated (IsAnimatedRequest) returns (IsAnimatedResponse);
+  rpc ToString (ImageDecoderImageInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ImageDecoderOnHeaderDecodedListenerService {
   rpc OnHeaderDecoded (OnHeaderDecodedRequest) returns (OnHeaderDecodedResponse);
+  rpc ToString (ImageDecoderOnHeaderDecodedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ImageDecoderOnPartialImageListenerService {
   rpc OnPartialImage (OnPartialImageRequest) returns (OnPartialImageResponse);
+  rpc ToString (ImageDecoderOnPartialImageListenerToStringRequest) returns (ToStringResponse);
+}
+
+service ImageDecoderSourceService {
+  rpc ToString (ImageDecoderSourceToStringRequest) returns (ToStringResponse);
 }
 
 service YuvImageService {
@@ -7102,6 +7500,7 @@ service YuvImageService {
   rpc GetWidth (YuvImageGetWidthRequest) returns (GetWidthResponse);
   rpc GetYuvData (GetYuvDataRequest) returns (GetYuvDataResponse);
   rpc GetYuvFormat (GetYuvFormatRequest) returns (GetYuvFormatResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RuntimeXfermodeService {
@@ -7122,6 +7521,7 @@ service RuntimeXfermodeService {
   rpc SetIntUniform4_2 (SetIntUniform4_2Request) returns (SetIntUniform4_2Response);
   rpc SetIntUniform5_3 (SetIntUniform5_3Request) returns (SetIntUniform5_3Response);
   rpc SetIntUniform2_4 (SetIntUniform2_4Request) returns (SetIntUniform2_4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RuntimeShaderService {
@@ -7143,10 +7543,12 @@ service RuntimeShaderService {
   rpc SetIntUniform4_2 (SetIntUniform4_2Request) returns (SetIntUniform4_2Response);
   rpc SetIntUniform5_3 (SetIntUniform5_3Request) returns (SetIntUniform5_3Response);
   rpc SetIntUniform2_4 (SetIntUniform2_4Request) returns (SetIntUniform2_4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageFormatService {
   rpc NewImageFormat (NewImageFormatRequest) returns (NewImageFormatResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetBitsPerPixel (GetBitsPerPixelRequest) returns (GetBitsPerPixelResponse);
 }
 
@@ -7154,6 +7556,7 @@ service LightingColorFilterService {
   rpc NewLightingColorFilter (NewLightingColorFilterRequest) returns (NewLightingColorFilterResponse);
   rpc GetColorAdd (GetColorAddRequest) returns (GetColorAddResponse);
   rpc GetColorMultiply (GetColorMultiplyRequest) returns (GetColorMultiplyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BitmapRegionDecoderService {
@@ -7162,6 +7565,7 @@ service BitmapRegionDecoderService {
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc IsRecycled (IsRecycledRequest) returns (IsRecycledResponse);
   rpc Recycle (RecycleRequest) returns (RecycleResponse);
+  rpc ToString (BitmapRegionDecoderToStringRequest) returns (ToStringResponse);
   rpc NewInstance1 (NewInstance1Request) returns (NewInstance1Response);
   rpc NewInstance3_1 (NewInstance3_1Request) returns (NewInstance3_1Response);
   rpc NewInstance4_2 (NewInstance4_2Request) returns (NewInstance4_2Response);
@@ -7203,6 +7607,7 @@ service ColorSpaceService {
 }
 
 service ColorSpaceAdaptationService {
+  rpc ToString (ColorSpaceAdaptationToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -7213,20 +7618,24 @@ service ColorSpaceConnectorService {
   rpc GetSource (GetSourceRequest) returns (GetSourceResponse);
   rpc Transform3 (Transform3Request) returns (Transform3Response);
   rpc Transform1_1 (Transform1_1Request) returns (Transform1_1Response);
+  rpc ToString (ColorSpaceConnectorToStringRequest) returns (ToStringResponse);
 }
 
 service ColorSpaceModelService {
   rpc GetComponentCount (ColorSpaceModelGetComponentCountRequest) returns (GetComponentCountResponse);
+  rpc ToString (ColorSpaceModelToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service ColorSpaceNamedService {
+  rpc ToString (ColorSpaceNamedToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service ColorSpaceRenderIntentService {
+  rpc ToString (ColorSpaceRenderIntentToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -7255,6 +7664,7 @@ service ColorSpaceRgbService {
   rpc ToLinear3 (ToLinear3Request) returns (ToLinear3Response);
   rpc ToLinear1_1 (ToLinear1_1Request) returns (ToLinear1_1Response);
   rpc ToXyz (ToXyzRequest) returns (ToXyzResponse);
+  rpc ToString (ColorSpaceRgbToStringRequest) returns (ToStringResponse);
 }
 
 service PictureService {
@@ -7265,6 +7675,7 @@ service PictureService {
   rpc GetHeight (PictureGetHeightRequest) returns (GetHeightResponse);
   rpc GetWidth (PictureGetWidthRequest) returns (GetWidthResponse);
   rpc RequiresHardwareAcceleration (RequiresHardwareAccelerationRequest) returns (RequiresHardwareAccelerationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GainmapService {
@@ -7291,9 +7702,11 @@ service GainmapService {
   rpc SetRatioMax (SetRatioMaxRequest) returns (SetRatioMaxResponse);
   rpc SetRatioMin (SetRatioMinRequest) returns (SetRatioMinResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderEffectService {
+  rpc ToString (RenderEffectToStringRequest) returns (ToStringResponse);
   rpc CreateBitmapEffect1 (CreateBitmapEffect1Request) returns (CreateBitmapEffect1Response);
   rpc CreateBitmapEffect3_1 (CreateBitmapEffect3_1Request) returns (CreateBitmapEffect3_1Response);
   rpc CreateBlendModeEffect (CreateBlendModeEffectRequest) returns (CreateBlendModeEffectResponse);
@@ -7306,6 +7719,11 @@ service RenderEffectService {
   rpc CreateOffsetEffect3_1 (CreateOffsetEffect3_1Request) returns (CreateOffsetEffect3_1Response);
   rpc CreateRuntimeShaderEffect (CreateRuntimeShaderEffectRequest) returns (CreateRuntimeShaderEffectResponse);
   rpc CreateShaderEffect (CreateShaderEffectRequest) returns (CreateShaderEffectResponse);
+}
+
+service LinearGradientService {
+  rpc NewLinearGradient (NewLinearGradientRequest) returns (NewLinearGradientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OutlineService {
@@ -7327,21 +7745,45 @@ service OutlineService {
   rpc SetRect4_1 (SetRect4_1Request) returns (SetRect4_1Response);
   rpc SetRoundRect2 (SetRoundRect2Request) returns (SetRoundRect2Response);
   rpc SetRoundRect5_1 (SetRoundRect5_1Request) returns (SetRoundRect5_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ComposePathEffectService {
+  rpc NewComposePathEffect (NewComposePathEffectRequest) returns (NewComposePathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SweepGradientService {
+  rpc NewSweepGradient (NewSweepGradientRequest) returns (NewSweepGradientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DashPathEffectService {
+  rpc NewDashPathEffect (NewDashPathEffectRequest) returns (NewDashPathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service BlurMaskFilterService {
+  rpc NewBlurMaskFilter (NewBlurMaskFilterRequest) returns (NewBlurMaskFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BlurMaskFilterBlurService {
+  rpc ToString (BlurMaskFilterBlurToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service PixelFormatService {
   rpc NewPixelFormat (NewPixelFormatRequest) returns (NewPixelFormatResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FormatHasAlpha (FormatHasAlphaRequest) returns (FormatHasAlphaResponse);
   rpc GetPixelFormatInfo (GetPixelFormatInfoRequest) returns (GetPixelFormatInfoResponse);
 }
 
 service BitmapFactoryService {
   rpc NewBitmapFactory (NewBitmapFactoryRequest) returns (NewBitmapFactoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc DecodeByteArray3 (DecodeByteArray3Request) returns (DecodeByteArray3Response);
   rpc DecodeByteArray4_1 (DecodeByteArray4_1Request) returns (DecodeByteArray4_1Response);
   rpc DecodeFile1 (DecodeFile1Request) returns (DecodeFile1Response);
@@ -7357,9 +7799,16 @@ service BitmapFactoryService {
 
 service BitmapFactoryOptionsService {
   rpc RequestCancelDecode (RequestCancelDecodeRequest) returns (RequestCancelDecodeResponse);
+  rpc ToString (BitmapFactoryOptionsToStringRequest) returns (ToStringResponse);
+}
+
+service PathDashPathEffectService {
+  rpc NewPathDashPathEffect (NewPathDashPathEffectRequest) returns (NewPathDashPathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PathDashPathEffectStyleService {
+  rpc ToString (PathDashPathEffectStyleToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -7378,12 +7827,19 @@ service NinePatchService {
   rpc GetWidth (NinePatchGetWidthRequest) returns (GetWidthResponse);
   rpc HasAlpha (HasAlphaRequest) returns (HasAlphaResponse);
   rpc SetPaint (SetPaintRequest) returns (SetPaintResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsNinePatchChunk (IsNinePatchChunkRequest) returns (IsNinePatchChunkResponse);
 }
 
 service RegionIteratorService {
   rpc NewRegionIterator (NewRegionIteratorRequest) returns (NewRegionIteratorResponse);
   rpc Next (NextRequest) returns (NextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DiscretePathEffectService {
+  rpc NewDiscretePathEffect (NewDiscretePathEffectRequest) returns (NewDiscretePathEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderNodeService {
@@ -7456,6 +7912,7 @@ service RenderNodeService {
   rpc SetTranslationY (SetTranslationYRequest) returns (SetTranslationYResponse);
   rpc SetTranslationZ (SetTranslationZRequest) returns (SetTranslationZResponse);
   rpc SetUseCompositingLayer (SetUseCompositingLayerRequest) returns (SetUseCompositingLayerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BitmapShaderService {
@@ -7465,15 +7922,18 @@ service BitmapShaderService {
   rpc SetFilterMode (SetFilterModeRequest) returns (SetFilterModeResponse);
   rpc SetMaxAnisotropy (SetMaxAnisotropyRequest) returns (SetMaxAnisotropyResponse);
   rpc SetOverrideGainmap (SetOverrideGainmapRequest) returns (SetOverrideGainmapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ShaderService {
   rpc NewShader (NewShaderRequest) returns (NewShaderResponse);
   rpc GetLocalMatrix (GetLocalMatrixRequest) returns (GetLocalMatrixResponse);
   rpc SetLocalMatrix (SetLocalMatrixRequest) returns (SetLocalMatrixResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ShaderTileModeService {
+  rpc ToString (ShaderTileModeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -7504,6 +7964,7 @@ service BlendModeColorFilterService {
   rpc GetColor (GetColorRequest) returns (GetColorResponse);
   rpc GetMode (GetModeRequest) returns (GetModeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InterpolatorService {
@@ -7517,9 +7978,16 @@ service InterpolatorService {
   rpc SetRepeatMirror (SetRepeatMirrorRequest) returns (SetRepeatMirrorResponse);
   rpc TimeToValues1 (TimeToValues1Request) returns (TimeToValues1Response);
   rpc TimeToValues2_1 (TimeToValues2_1Request) returns (TimeToValues2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InterpolatorResultService {
+  rpc ToString (InterpolatorResultToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service ComposeShaderService {
+  rpc NewComposeShader (NewComposeShaderRequest) returns (NewComposeShaderResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

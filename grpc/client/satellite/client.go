@@ -29,6 +29,15 @@ func (c *StateChangeListenerClient) OnEnabledStateChanged(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -56,4 +65,13 @@ func (c *ManagerClient) UnregisterStateChangeListener(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

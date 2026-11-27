@@ -356,6 +356,25 @@ var protoOutputStreamWriteTagCmd = &cobra.Command{
 	},
 }
 
+var protoOutputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var protoOutputStreamCheckFieldIdCmd = &cobra.Command{
 	Use:   "check-field-id",
 	Short: "CheckFieldId RPC",
@@ -599,6 +618,8 @@ func init() {
 	protoOutputStreamWriteTagCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	protoOutputStreamWriteTagCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	protoOutputStreamCmd.AddCommand(protoOutputStreamWriteTagCmd)
+	protoOutputStreamToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	protoOutputStreamCmd.AddCommand(protoOutputStreamToStringCmd)
 	protoOutputStreamCheckFieldIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	protoOutputStreamCheckFieldIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	protoOutputStreamCheckFieldIdCmd.Flags().Int64("arg1", 0, "arg1 (int64)")

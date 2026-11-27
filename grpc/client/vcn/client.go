@@ -50,6 +50,15 @@ func (c *WifiUnderlyingNetworkTemplateClient) HashCode(ctx context.Context) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WifiUnderlyingNetworkTemplateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WifiUnderlyingNetworkTemplateBuilderClient wraps the gRPC WifiUnderlyingNetworkTemplateBuilderService client.
 type WifiUnderlyingNetworkTemplateBuilderClient struct {
 	svc pb.WifiUnderlyingNetworkTemplateBuilderServiceClient
@@ -102,6 +111,15 @@ func (c *WifiUnderlyingNetworkTemplateBuilderClient) SetMinUpstreamBandwidthKbps
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WifiUnderlyingNetworkTemplateBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -224,6 +242,15 @@ func (c *CellUnderlyingNetworkTemplateClient) HashCode(ctx context.Context) (int
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CellUnderlyingNetworkTemplateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -372,6 +399,15 @@ func (c *CellUnderlyingNetworkTemplateBuilderClient) SetRoaming(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CellUnderlyingNetworkTemplateBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConfigClient wraps the gRPC ConfigService client.
 type ConfigClient struct {
 	svc pb.ConfigServiceClient
@@ -440,6 +476,15 @@ func (c *ConfigClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConfigBuilderClient wraps the gRPC ConfigBuilderService client.
 type ConfigBuilderClient struct {
 	svc pb.ConfigBuilderServiceClient
@@ -468,6 +513,15 @@ func (c *ConfigBuilderClient) Build(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -528,6 +582,15 @@ func (c *ManagerClient) UnregisterVcnStatusCallback(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerVcnStatusCallbackClient wraps the gRPC ManagerVcnStatusCallbackService client.
 type ManagerVcnStatusCallbackClient struct {
 	svc pb.ManagerVcnStatusCallbackServiceClient
@@ -556,6 +619,15 @@ func (c *ManagerVcnStatusCallbackClient) OnStatusChanged(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerVcnStatusCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GatewayConnectionConfigClient wraps the gRPC GatewayConnectionConfigService client.
@@ -660,6 +732,15 @@ func (c *GatewayConnectionConfigClient) IsSafeModeEnabled(ctx context.Context) (
 	resp, err := c.svc.IsSafeModeEnabled(ctx, &pb.IsSafeModeEnabledRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GatewayConnectionConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -773,6 +854,15 @@ func (c *GatewayConnectionConfigBuilderClient) SetSafeModeEnabled(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GatewayConnectionConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UnderlyingNetworkTemplateClient wraps the gRPC UnderlyingNetworkTemplateService client.
 type UnderlyingNetworkTemplateClient struct {
 	svc pb.UnderlyingNetworkTemplateServiceClient
@@ -846,6 +936,15 @@ func (c *UnderlyingNetworkTemplateClient) HashCode(ctx context.Context) (int32, 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UnderlyingNetworkTemplateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

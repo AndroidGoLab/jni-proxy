@@ -39,6 +39,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetGestureTargetActivityPendingIntentRequest {
 }
 
@@ -89,6 +97,9 @@ message SendWalletServiceEventRequest {
 message SendWalletServiceEventResponse {
 }
 
+message QuickAccessWalletServiceToStringRequest {
+}
+
 message OnFailureRequest {
   int64 arg0 = 1;
 }
@@ -101,6 +112,9 @@ message OnSuccessRequest {
 }
 
 message OnSuccessResponse {
+}
+
+message GetWalletCardsCallbackToStringRequest {
 }
 
 message NewGetWalletCardsErrorRequest {
@@ -195,6 +209,9 @@ message WalletCardWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message WalletCardToStringRequest {
+}
+
 message BuildRequest {
 }
 
@@ -224,6 +241,9 @@ message SetNonPaymentCardSecondaryImageRequest {
 
 message SetNonPaymentCardSecondaryImageResponse {
   int64 result = 1;
+}
+
+message WalletCardBuilderToStringRequest {
 }
 
 message NewWalletServiceEventRequest {
@@ -315,6 +335,7 @@ service SelectWalletCardRequestService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetCardId (GetCardIdRequest) returns (GetCardIdResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service QuickAccessWalletServiceService {
@@ -325,11 +346,13 @@ service QuickAccessWalletServiceService {
   rpc OnWalletCardsRequested (OnWalletCardsRequestedRequest) returns (OnWalletCardsRequestedResponse);
   rpc OnWalletDismissed (OnWalletDismissedRequest) returns (OnWalletDismissedResponse);
   rpc SendWalletServiceEvent (SendWalletServiceEventRequest) returns (SendWalletServiceEventResponse);
+  rpc ToString (QuickAccessWalletServiceToStringRequest) returns (ToStringResponse);
 }
 
 service GetWalletCardsCallbackService {
   rpc OnFailure (OnFailureRequest) returns (OnFailureResponse);
   rpc OnSuccess (OnSuccessRequest) returns (OnSuccessResponse);
+  rpc ToString (GetWalletCardsCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service GetWalletCardsErrorService {
@@ -338,6 +361,7 @@ service GetWalletCardsErrorService {
   rpc GetIcon (GetIconRequest) returns (GetIconResponse);
   rpc GetMessage (GetMessageRequest) returns (GetMessageResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WalletCardService {
@@ -352,6 +376,7 @@ service WalletCardService {
   rpc GetNonPaymentCardSecondaryImage (GetNonPaymentCardSecondaryImageRequest) returns (GetNonPaymentCardSecondaryImageResponse);
   rpc GetPendingIntent (GetPendingIntentRequest) returns (GetPendingIntentResponse);
   rpc WriteToParcel (WalletCardWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (WalletCardToStringRequest) returns (ToStringResponse);
 }
 
 service WalletCardBuilderService {
@@ -359,6 +384,7 @@ service WalletCardBuilderService {
   rpc SetCardIcon (SetCardIconRequest) returns (SetCardIconResponse);
   rpc SetCardLabel (SetCardLabelRequest) returns (SetCardLabelResponse);
   rpc SetNonPaymentCardSecondaryImage (SetNonPaymentCardSecondaryImageRequest) returns (SetNonPaymentCardSecondaryImageResponse);
+  rpc ToString (WalletCardBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service WalletServiceEventService {
@@ -366,6 +392,7 @@ service WalletServiceEventService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetEventType (GetEventTypeRequest) returns (GetEventTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetWalletCardsRequestService {
@@ -376,6 +403,7 @@ service GetWalletCardsRequestService {
   rpc GetIconSizePx (GetIconSizePxRequest) returns (GetIconSizePxResponse);
   rpc GetMaxCards (GetMaxCardsRequest) returns (GetMaxCardsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetWalletCardsResponseService {
@@ -384,4 +412,5 @@ service GetWalletCardsResponseService {
   rpc GetSelectedIndex (GetSelectedIndexRequest) returns (GetSelectedIndexResponse);
   rpc GetWalletCards (GetWalletCardsRequest) returns (GetWalletCardsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

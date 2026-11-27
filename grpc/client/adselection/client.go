@@ -113,6 +113,15 @@ func (c *AdSelectionConfigClient) WriteToParcel(ctx context.Context, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdSelectionConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdSelectionConfigBuilderClient wraps the gRPC AdSelectionConfigBuilderService client.
 type AdSelectionConfigBuilderClient struct {
 	svc pb.AdSelectionConfigBuilderServiceClient
@@ -189,6 +198,15 @@ func (c *AdSelectionConfigBuilderClient) SetTrustedScoringSignalsUri(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdSelectionConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReportEventRequestClient wraps the gRPC ReportEventRequestService client.
 type ReportEventRequestClient struct {
 	svc pb.ReportEventRequestServiceClient
@@ -242,6 +260,15 @@ func (c *ReportEventRequestClient) GetReportingDestinations(ctx context.Context)
 	resp, err := c.svc.GetReportingDestinations(ctx, &pb.GetReportingDestinationsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReportEventRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -322,6 +349,15 @@ func (c *ReportEventRequestBuilderClient) SetReportingDestinations(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReportEventRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AddAdSelectionOverrideRequestClient wraps the gRPC AddAdSelectionOverrideRequestService client.
 type AddAdSelectionOverrideRequestClient struct {
 	svc pb.AddAdSelectionOverrideRequestServiceClient
@@ -378,6 +414,17 @@ func (c *AddAdSelectionOverrideRequestClient) GetTrustedScoringSignals(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AddAdSelectionOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AddAdSelectionOverrideRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdSelectionManagerClient wraps the gRPC AdSelectionManagerService client.
 type AdSelectionManagerClient struct {
 	svc pb.AdSelectionManagerServiceClient
@@ -395,6 +442,15 @@ func (c *AdSelectionManagerClient) GetTestAdSelectionManager(ctx context.Context
 	resp, err := c.svc.GetTestAdSelectionManager(ctx, &pb.GetTestAdSelectionManagerRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AdSelectionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -469,7 +525,7 @@ func (c *DecisionLogicClient) HashCode(ctx context.Context, handle int64) (int32
 
 // ToString calls the ToString RPC.
 func (c *DecisionLogicClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.DecisionLogicToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -509,6 +565,15 @@ func (c *SetAppInstallAdvertisersRequestClient) GetAdvertisers(ctx context.Conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetAppInstallAdvertisersRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetAppInstallAdvertisersRequestBuilderClient wraps the gRPC SetAppInstallAdvertisersRequestBuilderService client.
 type SetAppInstallAdvertisersRequestBuilderClient struct {
 	svc pb.SetAppInstallAdvertisersRequestBuilderServiceClient
@@ -526,6 +591,15 @@ func (c *SetAppInstallAdvertisersRequestBuilderClient) Build(ctx context.Context
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SetAppInstallAdvertisersRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -609,7 +683,7 @@ func (c *SignedContextualAdsClient) HashCode(ctx context.Context) (int32, error)
 
 // ToString calls the ToString RPC.
 func (c *SignedContextualAdsClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.SignedContextualAdsToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -675,6 +749,15 @@ func (c *SignedContextualAdsBuilderClient) SetSignature(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SignedContextualAdsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -747,6 +830,15 @@ func (c *SellerConfigurationClient) WriteToParcel(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SellerConfigurationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SellerConfigurationBuilderClient wraps the gRPC SellerConfigurationBuilderService client.
 type SellerConfigurationBuilderClient struct {
 	svc pb.SellerConfigurationBuilderServiceClient
@@ -775,6 +867,15 @@ func (c *SellerConfigurationBuilderClient) SetMaximumPayloadSizeBytes(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SellerConfigurationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -856,6 +957,15 @@ func (c *AdSelectionOutcomeClient) HashCode(ctx context.Context) (int32, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdSelectionOutcomeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdSelectionOutcomeBuilderClient wraps the gRPC AdSelectionOutcomeBuilderService client.
 type AdSelectionOutcomeBuilderClient struct {
 	svc pb.AdSelectionOutcomeBuilderServiceClient
@@ -895,6 +1005,15 @@ func (c *AdSelectionOutcomeBuilderClient) SetRenderUri(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AdSelectionOutcomeBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -967,6 +1086,15 @@ func (c *PerBuyerConfigurationClient) WriteToParcel(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PerBuyerConfigurationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PerBuyerConfigurationBuilderClient wraps the gRPC PerBuyerConfigurationBuilderService client.
 type PerBuyerConfigurationBuilderClient struct {
 	svc pb.PerBuyerConfigurationBuilderServiceClient
@@ -1006,6 +1134,15 @@ func (c *PerBuyerConfigurationBuilderClient) SetTargetInputSizeBytes(ctx context
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PerBuyerConfigurationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1066,6 +1203,17 @@ func (c *PerBuyerDecisionLogicClient) WriteToParcel(ctx context.Context, handle 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PerBuyerDecisionLogicClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PerBuyerDecisionLogicToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveAdSelectionOverrideRequestClient wraps the gRPC RemoveAdSelectionOverrideRequestService client.
 type RemoveAdSelectionOverrideRequestClient struct {
 	svc pb.RemoveAdSelectionOverrideRequestServiceClient
@@ -1085,6 +1233,17 @@ func (c *RemoveAdSelectionOverrideRequestClient) GetAdSelectionConfig(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveAdSelectionOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RemoveAdSelectionOverrideRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1119,6 +1278,17 @@ func (c *ReportImpressionRequestClient) GetAdSelectionId(ctx context.Context, ha
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReportImpressionRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ReportImpressionRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1168,6 +1338,17 @@ func (c *AddAdSelectionFromOutcomesOverrideRequestClient) GetOutcomeSelectionTru
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AddAdSelectionFromOutcomesOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AddAdSelectionFromOutcomesOverrideRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetAdSelectionDataOutcomeClient wraps the gRPC GetAdSelectionDataOutcomeService client.
 type GetAdSelectionDataOutcomeClient struct {
 	svc pb.GetAdSelectionDataOutcomeServiceClient
@@ -1207,6 +1388,15 @@ func (c *GetAdSelectionDataOutcomeClient) GetAdSelectionId(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GetAdSelectionDataOutcomeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveAdSelectionFromOutcomesOverrideRequestClient wraps the gRPC RemoveAdSelectionFromOutcomesOverrideRequestService client.
 type RemoveAdSelectionFromOutcomesOverrideRequestClient struct {
 	svc pb.RemoveAdSelectionFromOutcomesOverrideRequestServiceClient
@@ -1226,6 +1416,38 @@ func (c *RemoveAdSelectionFromOutcomesOverrideRequestClient) GetAdSelectionFromO
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RemoveAdSelectionFromOutcomesOverrideRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RemoveAdSelectionFromOutcomesOverrideRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TestAdSelectionManagerClient wraps the gRPC TestAdSelectionManagerService client.
+type TestAdSelectionManagerClient struct {
+	svc pb.TestAdSelectionManagerServiceClient
+}
+
+// NewTestAdSelectionManagerClient creates a new TestAdSelectionManager client.
+func NewTestAdSelectionManagerClient(cc grpc.ClientConnInterface) *TestAdSelectionManagerClient {
+	return &TestAdSelectionManagerClient{
+		svc: pb.NewTestAdSelectionManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TestAdSelectionManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1274,6 +1496,15 @@ func (c *PersistAdSelectionResultRequestClient) GetSeller(ctx context.Context) (
 	resp, err := c.svc.GetSeller(ctx, &pb.GetSellerRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PersistAdSelectionResultRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1339,6 +1570,15 @@ func (c *PersistAdSelectionResultRequestBuilderClient) SetSeller(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PersistAdSelectionResultRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1429,6 +1669,15 @@ func (c *AdSelectionFromOutcomesConfigClient) WriteToParcel(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdSelectionFromOutcomesConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdSelectionFromOutcomesConfigBuilderClient wraps the gRPC AdSelectionFromOutcomesConfigBuilderService client.
 type AdSelectionFromOutcomesConfigBuilderClient struct {
 	svc pb.AdSelectionFromOutcomesConfigBuilderServiceClient
@@ -1483,6 +1732,15 @@ func (c *AdSelectionFromOutcomesConfigBuilderClient) SetSeller(ctx context.Conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdSelectionFromOutcomesConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetAdSelectionDataRequestClient wraps the gRPC GetAdSelectionDataRequestService client.
 type GetAdSelectionDataRequestClient struct {
 	svc pb.GetAdSelectionDataRequestServiceClient
@@ -1518,6 +1776,15 @@ func (c *GetAdSelectionDataRequestClient) GetSellerConfiguration(ctx context.Con
 	resp, err := c.svc.GetSellerConfiguration(ctx, &pb.GetSellerConfigurationRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetAdSelectionDataRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1572,6 +1839,15 @@ func (c *GetAdSelectionDataRequestBuilderClient) SetSellerConfiguration(ctx cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetAdSelectionDataRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1654,6 +1930,17 @@ func (c *AdWithBidClient) WriteToParcel(ctx context.Context, handle int64, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AdWithBidClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AdWithBidToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UpdateAdCounterHistogramRequestClient wraps the gRPC UpdateAdCounterHistogramRequestService client.
 type UpdateAdCounterHistogramRequestClient struct {
 	svc pb.UpdateAdCounterHistogramRequestServiceClient
@@ -1715,7 +2002,7 @@ func (c *UpdateAdCounterHistogramRequestClient) HashCode(ctx context.Context) (i
 
 // ToString calls the ToString RPC.
 func (c *UpdateAdCounterHistogramRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.UpdateAdCounterHistogramRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1772,6 +2059,15 @@ func (c *UpdateAdCounterHistogramRequestBuilderClient) SetCallerAdTech(ctx conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UpdateAdCounterHistogramRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

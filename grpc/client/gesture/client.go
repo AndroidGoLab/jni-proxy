@@ -21,6 +21,15 @@ func NewUtilsClient(cc grpc.ClientConnInterface) *UtilsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *UtilsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ComputeOrientedBoundingBox calls the ComputeOrientedBoundingBox RPC.
 func (c *UtilsClient) ComputeOrientedBoundingBox(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.ComputeOrientedBoundingBox(ctx, &pb.ComputeOrientedBoundingBoxRequest{
@@ -199,6 +208,15 @@ func (c *LibraryClient) SetSequenceType(ctx context.Context, arg0 int32) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LibraryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PredictionClient wraps the gRPC PredictionService client.
 type PredictionClient struct {
 	svc pb.PredictionServiceClient
@@ -239,6 +257,17 @@ func (c *PointClient) Clone(ctx context.Context, handle int64) (int64, error) {
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PointClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PointToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -310,6 +339,17 @@ func (c *StrokeClient) ToPath(ctx context.Context, handle int64, arg0 float32, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StrokeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StrokeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LibrariesClient wraps the gRPC LibrariesService client.
 type LibrariesClient struct {
 	svc pb.LibrariesServiceClient
@@ -320,6 +360,15 @@ func NewLibrariesClient(cc grpc.ClientConnInterface) *LibrariesClient {
 	return &LibrariesClient{
 		svc: pb.NewLibrariesServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LibrariesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FromFile1 calls the FromFile1 RPC.
@@ -820,6 +869,17 @@ func (c *OverlayViewClient) SetUncertainGestureColor(ctx context.Context, handle
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OverlayViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.OverlayViewToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OverlayViewOnGestureListenerClient wraps the gRPC OverlayViewOnGestureListenerService client.
 type OverlayViewOnGestureListenerClient struct {
 	svc pb.OverlayViewOnGestureListenerServiceClient
@@ -868,6 +928,15 @@ func (c *OverlayViewOnGestureListenerClient) OnGestureStarted(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OverlayViewOnGestureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OverlayViewOnGesturePerformedListenerClient wraps the gRPC OverlayViewOnGesturePerformedListenerService client.
 type OverlayViewOnGesturePerformedListenerClient struct {
 	svc pb.OverlayViewOnGesturePerformedListenerServiceClient
@@ -887,6 +956,15 @@ func (c *OverlayViewOnGesturePerformedListenerClient) OnGesturePerformed(ctx con
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OverlayViewOnGesturePerformedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // OverlayViewOnGesturingListenerClient wraps the gRPC OverlayViewOnGesturingListenerService client.
@@ -915,6 +993,15 @@ func (c *OverlayViewOnGesturingListenerClient) OnGesturingStarted(ctx context.Co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OverlayViewOnGesturingListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StoreClient wraps the gRPC StoreService client.
@@ -1080,6 +1167,38 @@ func (c *StoreClient) SetSequenceType(ctx context.Context, handle int64, arg0 in
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StoreClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StoreToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// OrientedBoundingBoxClient wraps the gRPC OrientedBoundingBoxService client.
+type OrientedBoundingBoxClient struct {
+	svc pb.OrientedBoundingBoxServiceClient
+}
+
+// NewOrientedBoundingBoxClient creates a new OrientedBoundingBox client.
+func NewOrientedBoundingBoxClient(cc grpc.ClientConnInterface) *OrientedBoundingBoxClient {
+	return &OrientedBoundingBoxClient{
+		svc: pb.NewOrientedBoundingBoxServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OrientedBoundingBoxClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GestureClient wraps the gRPC GestureService client.
@@ -1273,4 +1392,15 @@ func (c *GestureClient) WriteToParcel(ctx context.Context, handle int64, arg0 in
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GestureToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

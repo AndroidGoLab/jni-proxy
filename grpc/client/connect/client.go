@@ -39,6 +39,36 @@ func (c *ReadRecordsResponseClient) GetRecords(ctx context.Context) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReadRecordsResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// HealthPermissionsClient wraps the gRPC HealthPermissionsService client.
+type HealthPermissionsClient struct {
+	svc pb.HealthPermissionsServiceClient
+}
+
+// NewHealthPermissionsClient creates a new HealthPermissions client.
+func NewHealthPermissionsClient(cc grpc.ClientConnInterface) *HealthPermissionsClient {
+	return &HealthPermissionsClient{
+		svc: pb.NewHealthPermissionsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *HealthPermissionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LocalTimeRangeFilterClient wraps the gRPC LocalTimeRangeFilterService client.
 type LocalTimeRangeFilterClient struct {
 	svc pb.LocalTimeRangeFilterServiceClient
@@ -98,6 +128,15 @@ func (c *LocalTimeRangeFilterClient) IsBounded(ctx context.Context) (bool, error
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LocalTimeRangeFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LocalTimeRangeFilterBuilderClient wraps the gRPC LocalTimeRangeFilterBuilderService client.
 type LocalTimeRangeFilterBuilderClient struct {
 	svc pb.LocalTimeRangeFilterBuilderServiceClient
@@ -137,6 +176,15 @@ func (c *LocalTimeRangeFilterBuilderClient) SetStartTime(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LocalTimeRangeFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -222,7 +270,7 @@ func (c *MedicalResourceIdClient) HashCode(ctx context.Context, handle int64) (i
 
 // ToString calls the ToString RPC.
 func (c *MedicalResourceIdClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.MedicalResourceIdToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -297,7 +345,7 @@ func (c *ReadMedicalResourcesPageRequestClient) HashCode(ctx context.Context) (i
 
 // ToString calls the ToString RPC.
 func (c *ReadMedicalResourcesPageRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ReadMedicalResourcesPageRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -347,6 +395,36 @@ func (c *ReadMedicalResourcesPageRequestBuilderClient) SetPageToken(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReadMedicalResourcesPageRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TimeRangeFilterClient wraps the gRPC TimeRangeFilterService client.
+type TimeRangeFilterClient struct {
+	svc pb.TimeRangeFilterServiceClient
+}
+
+// NewTimeRangeFilterClient creates a new TimeRangeFilter client.
+func NewTimeRangeFilterClient(cc grpc.ClientConnInterface) *TimeRangeFilterClient {
+	return &TimeRangeFilterClient{
+		svc: pb.NewTimeRangeFilterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TimeRangeFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReadRecordsRequestClient wraps the gRPC ReadRecordsRequestService client.
 type ReadRecordsRequestClient struct {
 	svc pb.ReadRecordsRequestServiceClient
@@ -364,6 +442,15 @@ func (c *ReadRecordsRequestClient) GetRecordType(ctx context.Context) (int64, er
 	resp, err := c.svc.GetRecordType(ctx, &pb.GetRecordTypeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReadRecordsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -421,6 +508,15 @@ func (c *ReadRecordsRequestUsingFiltersClient) IsAscending(ctx context.Context) 
 	resp, err := c.svc.IsAscending(ctx, &pb.IsAscendingRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReadRecordsRequestUsingFiltersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -501,6 +597,15 @@ func (c *ReadRecordsRequestUsingFiltersBuilderClient) SetTimeRangeFilter(ctx con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReadRecordsRequestUsingFiltersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AggregateRecordsGroupedByDurationResponseClient wraps the gRPC AggregateRecordsGroupedByDurationResponseService client.
 type AggregateRecordsGroupedByDurationResponseClient struct {
 	svc pb.AggregateRecordsGroupedByDurationResponseServiceClient
@@ -531,6 +636,36 @@ func (c *AggregateRecordsGroupedByDurationResponseClient) GetStartTime(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AggregateRecordsGroupedByDurationResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AggregateRecordsResponseClient wraps the gRPC AggregateRecordsResponseService client.
+type AggregateRecordsResponseClient struct {
+	svc pb.AggregateRecordsResponseServiceClient
+}
+
+// NewAggregateRecordsResponseClient creates a new AggregateRecordsResponse client.
+func NewAggregateRecordsResponseClient(cc grpc.ClientConnInterface) *AggregateRecordsResponseClient {
+	return &AggregateRecordsResponseClient{
+		svc: pb.NewAggregateRecordsResponseServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AggregateRecordsResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HealthConnectExceptionClient wraps the gRPC HealthConnectExceptionService client.
 type HealthConnectExceptionClient struct {
 	svc pb.HealthConnectExceptionServiceClient
@@ -548,6 +683,15 @@ func (c *HealthConnectExceptionClient) GetErrorCode(ctx context.Context) (int32,
 	resp, err := c.svc.GetErrorCode(ctx, &pb.GetErrorCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HealthConnectExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -613,7 +757,7 @@ func (c *DeleteMedicalResourcesRequestClient) HashCode(ctx context.Context) (int
 
 // ToString calls the ToString RPC.
 func (c *DeleteMedicalResourcesRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.DeleteMedicalResourcesRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -690,6 +834,15 @@ func (c *DeleteMedicalResourcesRequestBuilderClient) ClearMedicalResourceTypes(c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeleteMedicalResourcesRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateMedicalDataSourceRequestClient wraps the gRPC CreateMedicalDataSourceRequestService client.
 type CreateMedicalDataSourceRequestClient struct {
 	svc pb.CreateMedicalDataSourceRequestServiceClient
@@ -760,7 +913,7 @@ func (c *CreateMedicalDataSourceRequestClient) HashCode(ctx context.Context) (in
 
 // ToString calls the ToString RPC.
 func (c *CreateMedicalDataSourceRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CreateMedicalDataSourceRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -830,6 +983,15 @@ func (c *CreateMedicalDataSourceRequestBuilderClient) SetFhirVersion(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CreateMedicalDataSourceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AggregateRecordsGroupedByPeriodResponseClient wraps the gRPC AggregateRecordsGroupedByPeriodResponseService client.
 type AggregateRecordsGroupedByPeriodResponseClient struct {
 	svc pb.AggregateRecordsGroupedByPeriodResponseServiceClient
@@ -860,6 +1022,15 @@ func (c *AggregateRecordsGroupedByPeriodResponseClient) GetStartTime(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AggregateRecordsGroupedByPeriodResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsertRecordsResponseClient wraps the gRPC InsertRecordsResponseService client.
 type InsertRecordsResponseClient struct {
 	svc pb.InsertRecordsResponseServiceClient
@@ -877,6 +1048,15 @@ func (c *InsertRecordsResponseClient) GetRecords(ctx context.Context) (int64, er
 	resp, err := c.svc.GetRecords(ctx, &pb.GetRecordsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InsertRecordsResponseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -933,7 +1113,7 @@ func (c *GetMedicalDataSourcesRequestClient) HashCode(ctx context.Context) (int3
 
 // ToString calls the ToString RPC.
 func (c *GetMedicalDataSourcesRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.GetMedicalDataSourcesRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -986,6 +1166,15 @@ func (c *GetMedicalDataSourcesRequestBuilderClient) ClearPackageNames(ctx contex
 	resp, err := c.svc.ClearPackageNames(ctx, &pb.ClearPackageNamesRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetMedicalDataSourcesRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1060,7 +1249,7 @@ func (c *UpsertMedicalResourceRequestClient) HashCode(ctx context.Context) (int3
 
 // ToString calls the ToString RPC.
 func (c *UpsertMedicalResourceRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.UpsertMedicalResourceRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1130,6 +1319,15 @@ func (c *UpsertMedicalResourceRequestBuilderClient) SetFhirVersion(ctx context.C
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UpsertMedicalResourceRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AggregateRecordsRequestClient wraps the gRPC AggregateRecordsRequestService client.
 type AggregateRecordsRequestClient struct {
 	svc pb.AggregateRecordsRequestServiceClient
@@ -1169,6 +1367,15 @@ func (c *AggregateRecordsRequestClient) GetTimeRangeFilter(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AggregateRecordsRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AggregateRecordsRequestBuilderClient wraps the gRPC AggregateRecordsRequestBuilderService client.
 type AggregateRecordsRequestBuilderClient struct {
 	svc pb.AggregateRecordsRequestBuilderServiceClient
@@ -1197,6 +1404,15 @@ func (c *AggregateRecordsRequestBuilderClient) Build(ctx context.Context) (int64
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AggregateRecordsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1260,6 +1476,15 @@ func (c *TimeInstantRangeFilterClient) IsBounded(ctx context.Context) (bool, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TimeInstantRangeFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TimeInstantRangeFilterBuilderClient wraps the gRPC TimeInstantRangeFilterBuilderService client.
 type TimeInstantRangeFilterBuilderClient struct {
 	svc pb.TimeInstantRangeFilterBuilderServiceClient
@@ -1303,6 +1528,36 @@ func (c *TimeInstantRangeFilterBuilderClient) SetStartTime(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TimeInstantRangeFilterBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// HealthConnectManagerClient wraps the gRPC HealthConnectManagerService client.
+type HealthConnectManagerClient struct {
+	svc pb.HealthConnectManagerServiceClient
+}
+
+// NewHealthConnectManagerClient creates a new HealthConnectManager client.
+func NewHealthConnectManagerClient(cc grpc.ClientConnInterface) *HealthConnectManagerClient {
+	return &HealthConnectManagerClient{
+		svc: pb.NewHealthConnectManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *HealthConnectManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ReadMedicalResourcesRequestClient wraps the gRPC ReadMedicalResourcesRequestService client.
 type ReadMedicalResourcesRequestClient struct {
 	svc pb.ReadMedicalResourcesRequestServiceClient
@@ -1320,6 +1575,15 @@ func (c *ReadMedicalResourcesRequestClient) GetPageSize(ctx context.Context) (in
 	resp, err := c.svc.GetPageSize(ctx, &pb.GetPageSizeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReadMedicalResourcesRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1376,7 +1640,7 @@ func (c *ReadMedicalResourcesInitialRequestClient) HashCode(ctx context.Context)
 
 // ToString calls the ToString RPC.
 func (c *ReadMedicalResourcesInitialRequestClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ReadMedicalResourcesInitialRequestToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1442,6 +1706,15 @@ func (c *ReadMedicalResourcesInitialRequestBuilderClient) SetPageSize(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReadMedicalResourcesInitialRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1527,7 +1800,7 @@ func (c *ReadMedicalResourcesResponseClient) HashCode(ctx context.Context, handl
 
 // ToString calls the ToString RPC.
 func (c *ReadMedicalResourcesResponseClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ReadMedicalResourcesResponseToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1563,6 +1836,15 @@ func (c *ReadRecordsRequestUsingIdsClient) GetRecordIdFilters(ctx context.Contex
 	resp, err := c.svc.GetRecordIdFilters(ctx, &pb.GetRecordIdFiltersRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ReadRecordsRequestUsingIdsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1610,6 +1892,15 @@ func (c *ReadRecordsRequestUsingIdsBuilderClient) Build(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ReadRecordsRequestUsingIdsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecordIdFilterClient wraps the gRPC RecordIdFilterService client.
 type RecordIdFilterClient struct {
 	svc pb.RecordIdFilterServiceClient
@@ -1634,6 +1925,15 @@ func (c *RecordIdFilterClient) GetClientRecordId(ctx context.Context) (string, e
 // GetId calls the GetId RPC.
 func (c *RecordIdFilterClient) GetId(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetId(ctx, &pb.GetIdRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RecordIdFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}

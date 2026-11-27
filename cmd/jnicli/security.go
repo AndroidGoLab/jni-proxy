@@ -71,6 +71,22 @@ var securityNetworkSecurityPolicyIsCleartextTrafficPermitted1_1Cmd = &cobra.Comm
 	},
 }
 
+var securityNetworkSecurityPolicyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkSecurityPolicyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityNetworkSecurityPolicyGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -104,6 +120,22 @@ var securityKeyChainAliasCallbackAliasCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Alias(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyChainAliasCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyChainAliasCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -151,6 +183,22 @@ var securityFileIntegrityManagerIsAppSourceCertificateTrustedCmd = &cobra.Comman
 	},
 }
 
+var securityFileIntegrityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileIntegrityManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityKeyChainCmd = &cobra.Command{
 	Use:   "key-chain",
 	Short: "KeyChainService operations",
@@ -165,6 +213,25 @@ var securityKeyChainNewKeyChainCmd = &cobra.Command{
 		client := pb.NewKeyChainServiceClient(grpcConn)
 		req := &pb.NewKeyChainRequest{}
 		resp, err := client.NewKeyChain(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyChainToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyChainServiceClient(grpcConn)
+		req := &pb.KeyChainToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -493,6 +560,22 @@ var securityConfirmationPromptPresentPromptCmd = &cobra.Command{
 	},
 }
 
+var securityConfirmationPromptToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationPromptServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityConfirmationPromptIsSupportedCmd = &cobra.Command{
 	Use:   "is-supported",
 	Short: "IsSupported RPC",
@@ -571,6 +654,22 @@ var securityConfirmationPromptBuilderSetPromptTextCmd = &cobra.Command{
 	},
 }
 
+var securityConfirmationPromptBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationPromptBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityAttestedKeyPairCmd = &cobra.Command{
 	Use:   "attested-key-pair",
 	Short: "AttestedKeyPairService operations",
@@ -629,6 +728,25 @@ var securityAttestedKeyPairGetKeyPairCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetKeyPair(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityAttestedKeyPairToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttestedKeyPairServiceClient(grpcConn)
+		req := &pb.AttestedKeyPairToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -877,6 +995,62 @@ var securityAppUriAuthenticationPolicyBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var securityAppUriAuthenticationPolicyBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppUriAuthenticationPolicyBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityConfirmationNotAvailableExceptionCmd = &cobra.Command{
+	Use:   "confirmation-not-available-exception",
+	Short: "ConfirmationNotAvailableExceptionService operations",
+}
+
+var securityConfirmationNotAvailableExceptionNewConfirmationNotAvailableExceptionCmd = &cobra.Command{
+	Use:   "new-confirmation-not-available-exception",
+	Short: "NewConfirmationNotAvailableException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationNotAvailableExceptionServiceClient(grpcConn)
+		req := &pb.NewConfirmationNotAvailableExceptionRequest{}
+		resp, err := client.NewConfirmationNotAvailableException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityConfirmationNotAvailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationNotAvailableExceptionServiceClient(grpcConn)
+		req := &pb.ConfirmationNotAvailableExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityKeyPairGeneratorSpecCmd = &cobra.Command{
 	Use:   "key-pair-generator-spec",
 	Short: "KeyPairGeneratorSpecService operations",
@@ -1035,6 +1209,22 @@ var securityKeyPairGeneratorSpecIsEncryptionRequiredCmd = &cobra.Command{
 		client := pb.NewKeyPairGeneratorSpecServiceClient(grpcConn)
 		req := &pb.IsEncryptionRequiredRequest{}
 		resp, err := client.IsEncryptionRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyPairGeneratorSpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyPairGeneratorSpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1231,6 +1421,22 @@ var securityKeyPairGeneratorSpecBuilderSetSubjectCmd = &cobra.Command{
 	},
 }
 
+var securityKeyPairGeneratorSpecBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyPairGeneratorSpecBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var securityKeyStoreParameterCmd = &cobra.Command{
 	Use:   "key-store-parameter",
 	Short: "KeyStoreParameterService operations",
@@ -1245,6 +1451,22 @@ var securityKeyStoreParameterIsEncryptionRequiredCmd = &cobra.Command{
 		client := pb.NewKeyStoreParameterServiceClient(grpcConn)
 		req := &pb.IsEncryptionRequiredRequest{}
 		resp, err := client.IsEncryptionRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyStoreParameterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyStoreParameterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1285,6 +1507,102 @@ var securityKeyStoreParameterBuilderSetEncryptionRequiredCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetEncryptionRequired(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyStoreParameterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyStoreParameterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyChainExceptionCmd = &cobra.Command{
+	Use:   "key-chain-exception",
+	Short: "KeyChainExceptionService operations",
+}
+
+var securityKeyChainExceptionNewKeyChainExceptionCmd = &cobra.Command{
+	Use:   "new-key-chain-exception",
+	Short: "NewKeyChainException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyChainExceptionServiceClient(grpcConn)
+		req := &pb.NewKeyChainExceptionRequest{}
+		resp, err := client.NewKeyChainException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityKeyChainExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyChainExceptionServiceClient(grpcConn)
+		req := &pb.KeyChainExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityConfirmationAlreadyPresentingExceptionCmd = &cobra.Command{
+	Use:   "confirmation-already-presenting-exception",
+	Short: "ConfirmationAlreadyPresentingExceptionService operations",
+}
+
+var securityConfirmationAlreadyPresentingExceptionNewConfirmationAlreadyPresentingExceptionCmd = &cobra.Command{
+	Use:   "new-confirmation-already-presenting-exception",
+	Short: "NewConfirmationAlreadyPresentingException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationAlreadyPresentingExceptionServiceClient(grpcConn)
+		req := &pb.NewConfirmationAlreadyPresentingExceptionRequest{}
+		resp, err := client.NewConfirmationAlreadyPresentingException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var securityConfirmationAlreadyPresentingExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationAlreadyPresentingExceptionServiceClient(grpcConn)
+		req := &pb.ConfirmationAlreadyPresentingExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1367,22 +1685,43 @@ var securityConfirmationCallbackOnErrorCmd = &cobra.Command{
 	},
 }
 
+var securityConfirmationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfirmationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	securityNetworkSecurityPolicyIsCertificateTransparencyVerificationRequiredCmd.Flags().String("arg0", "", "arg0 (string)")
 	securityNetworkSecurityPolicyCmd.AddCommand(securityNetworkSecurityPolicyIsCertificateTransparencyVerificationRequiredCmd)
 	securityNetworkSecurityPolicyCmd.AddCommand(securityNetworkSecurityPolicyIsCleartextTrafficPermitted0Cmd)
 	securityNetworkSecurityPolicyIsCleartextTrafficPermitted1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	securityNetworkSecurityPolicyCmd.AddCommand(securityNetworkSecurityPolicyIsCleartextTrafficPermitted1_1Cmd)
+	securityNetworkSecurityPolicyCmd.AddCommand(securityNetworkSecurityPolicyToStringCmd)
 	securityNetworkSecurityPolicyCmd.AddCommand(securityNetworkSecurityPolicyGetInstanceCmd)
 	securityCmd.AddCommand(securityNetworkSecurityPolicyCmd)
 	securityKeyChainAliasCallbackAliasCmd.Flags().String("arg0", "", "arg0 (string)")
 	securityKeyChainAliasCallbackCmd.AddCommand(securityKeyChainAliasCallbackAliasCmd)
+	securityKeyChainAliasCallbackCmd.AddCommand(securityKeyChainAliasCallbackToStringCmd)
 	securityCmd.AddCommand(securityKeyChainAliasCallbackCmd)
 	securityFileIntegrityManagerCmd.AddCommand(securityFileIntegrityManagerIsApkVeritySupportedCmd)
 	securityFileIntegrityManagerIsAppSourceCertificateTrustedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityFileIntegrityManagerCmd.AddCommand(securityFileIntegrityManagerIsAppSourceCertificateTrustedCmd)
+	securityFileIntegrityManagerCmd.AddCommand(securityFileIntegrityManagerToStringCmd)
 	securityCmd.AddCommand(securityFileIntegrityManagerCmd)
 	securityKeyChainCmd.AddCommand(securityKeyChainNewKeyChainCmd)
+	securityKeyChainToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	securityKeyChainCmd.AddCommand(securityKeyChainToStringCmd)
 	securityKeyChainChoosePrivateKeyAlias6Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	securityKeyChainChoosePrivateKeyAlias6Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityKeyChainChoosePrivateKeyAlias6Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1433,6 +1772,7 @@ func init() {
 	securityConfirmationPromptPresentPromptCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityConfirmationPromptPresentPromptCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	securityConfirmationPromptCmd.AddCommand(securityConfirmationPromptPresentPromptCmd)
+	securityConfirmationPromptCmd.AddCommand(securityConfirmationPromptToStringCmd)
 	securityConfirmationPromptIsSupportedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityConfirmationPromptCmd.AddCommand(securityConfirmationPromptIsSupportedCmd)
 	securityCmd.AddCommand(securityConfirmationPromptCmd)
@@ -1441,6 +1781,7 @@ func init() {
 	securityConfirmationPromptBuilderCmd.AddCommand(securityConfirmationPromptBuilderSetExtraDataCmd)
 	securityConfirmationPromptBuilderSetPromptTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	securityConfirmationPromptBuilderCmd.AddCommand(securityConfirmationPromptBuilderSetPromptTextCmd)
+	securityConfirmationPromptBuilderCmd.AddCommand(securityConfirmationPromptBuilderToStringCmd)
 	securityCmd.AddCommand(securityConfirmationPromptBuilderCmd)
 	securityAttestedKeyPairNewAttestedKeyPairCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityAttestedKeyPairNewAttestedKeyPairCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1449,6 +1790,8 @@ func init() {
 	securityAttestedKeyPairCmd.AddCommand(securityAttestedKeyPairGetAttestationRecordCmd)
 	securityAttestedKeyPairGetKeyPairCmd.Flags().Int64("handle", 0, "handle (int64)")
 	securityAttestedKeyPairCmd.AddCommand(securityAttestedKeyPairGetKeyPairCmd)
+	securityAttestedKeyPairToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	securityAttestedKeyPairCmd.AddCommand(securityAttestedKeyPairToStringCmd)
 	securityCmd.AddCommand(securityAttestedKeyPairCmd)
 	securityKeyStoreExceptionCmd.AddCommand(securityKeyStoreExceptionGetNumericErrorCodeCmd)
 	securityKeyStoreExceptionCmd.AddCommand(securityKeyStoreExceptionGetRetryPolicyCmd)
@@ -1471,7 +1814,12 @@ func init() {
 	securityAppUriAuthenticationPolicyBuilderAddAppAndUriMappingCmd.Flags().String("arg2", "", "arg2 (string)")
 	securityAppUriAuthenticationPolicyBuilderCmd.AddCommand(securityAppUriAuthenticationPolicyBuilderAddAppAndUriMappingCmd)
 	securityAppUriAuthenticationPolicyBuilderCmd.AddCommand(securityAppUriAuthenticationPolicyBuilderBuildCmd)
+	securityAppUriAuthenticationPolicyBuilderCmd.AddCommand(securityAppUriAuthenticationPolicyBuilderToStringCmd)
 	securityCmd.AddCommand(securityAppUriAuthenticationPolicyBuilderCmd)
+	securityConfirmationNotAvailableExceptionCmd.AddCommand(securityConfirmationNotAvailableExceptionNewConfirmationNotAvailableExceptionCmd)
+	securityConfirmationNotAvailableExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	securityConfirmationNotAvailableExceptionCmd.AddCommand(securityConfirmationNotAvailableExceptionToStringCmd)
+	securityCmd.AddCommand(securityConfirmationNotAvailableExceptionCmd)
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecGetAlgorithmParameterSpecCmd)
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecGetContextCmd)
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecGetEndDateCmd)
@@ -1482,6 +1830,7 @@ func init() {
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecGetStartDateCmd)
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecGetSubjectDNCmd)
 	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecIsEncryptionRequiredCmd)
+	securityKeyPairGeneratorSpecCmd.AddCommand(securityKeyPairGeneratorSpecToStringCmd)
 	securityCmd.AddCommand(securityKeyPairGeneratorSpecCmd)
 	securityKeyPairGeneratorSpecBuilderCmd.AddCommand(securityKeyPairGeneratorSpecBuilderBuildCmd)
 	securityKeyPairGeneratorSpecBuilderSetAlgorithmParameterSpecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1501,19 +1850,31 @@ func init() {
 	securityKeyPairGeneratorSpecBuilderCmd.AddCommand(securityKeyPairGeneratorSpecBuilderSetStartDateCmd)
 	securityKeyPairGeneratorSpecBuilderSetSubjectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityKeyPairGeneratorSpecBuilderCmd.AddCommand(securityKeyPairGeneratorSpecBuilderSetSubjectCmd)
+	securityKeyPairGeneratorSpecBuilderCmd.AddCommand(securityKeyPairGeneratorSpecBuilderToStringCmd)
 	securityCmd.AddCommand(securityKeyPairGeneratorSpecBuilderCmd)
 	securityKeyStoreParameterCmd.AddCommand(securityKeyStoreParameterIsEncryptionRequiredCmd)
+	securityKeyStoreParameterCmd.AddCommand(securityKeyStoreParameterToStringCmd)
 	securityCmd.AddCommand(securityKeyStoreParameterCmd)
 	securityKeyStoreParameterBuilderCmd.AddCommand(securityKeyStoreParameterBuilderBuildCmd)
 	securityKeyStoreParameterBuilderSetEncryptionRequiredCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	securityKeyStoreParameterBuilderCmd.AddCommand(securityKeyStoreParameterBuilderSetEncryptionRequiredCmd)
+	securityKeyStoreParameterBuilderCmd.AddCommand(securityKeyStoreParameterBuilderToStringCmd)
 	securityCmd.AddCommand(securityKeyStoreParameterBuilderCmd)
+	securityKeyChainExceptionCmd.AddCommand(securityKeyChainExceptionNewKeyChainExceptionCmd)
+	securityKeyChainExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	securityKeyChainExceptionCmd.AddCommand(securityKeyChainExceptionToStringCmd)
+	securityCmd.AddCommand(securityKeyChainExceptionCmd)
+	securityConfirmationAlreadyPresentingExceptionCmd.AddCommand(securityConfirmationAlreadyPresentingExceptionNewConfirmationAlreadyPresentingExceptionCmd)
+	securityConfirmationAlreadyPresentingExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	securityConfirmationAlreadyPresentingExceptionCmd.AddCommand(securityConfirmationAlreadyPresentingExceptionToStringCmd)
+	securityCmd.AddCommand(securityConfirmationAlreadyPresentingExceptionCmd)
 	securityConfirmationCallbackCmd.AddCommand(securityConfirmationCallbackOnCanceledCmd)
 	securityConfirmationCallbackOnConfirmedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityConfirmationCallbackCmd.AddCommand(securityConfirmationCallbackOnConfirmedCmd)
 	securityConfirmationCallbackCmd.AddCommand(securityConfirmationCallbackOnDismissedCmd)
 	securityConfirmationCallbackOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	securityConfirmationCallbackCmd.AddCommand(securityConfirmationCallbackOnErrorCmd)
+	securityConfirmationCallbackCmd.AddCommand(securityConfirmationCallbackToStringCmd)
 	securityCmd.AddCommand(securityConfirmationCallbackCmd)
 	rootCmd.AddCommand(securityCmd)
 }

@@ -106,6 +106,22 @@ var batteryManagerIsChargingCmd = &cobra.Command{
 	},
 }
 
+var batteryManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	batteryManagerCmd.AddCommand(batteryManagerComputeChargeTimeRemainingCmd)
 	batteryManagerGetIntPropertyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -115,6 +131,7 @@ func init() {
 	batteryManagerGetStringPropertyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	batteryManagerCmd.AddCommand(batteryManagerGetStringPropertyCmd)
 	batteryManagerCmd.AddCommand(batteryManagerIsChargingCmd)
+	batteryManagerCmd.AddCommand(batteryManagerToStringCmd)
 	batteryCmd.AddCommand(batteryManagerCmd)
 	rootCmd.AddCommand(batteryCmd)
 }

@@ -668,6 +668,25 @@ var styleSuggestionSpanWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleSuggestionSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSuggestionSpanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTextAppearanceSpanCmd = &cobra.Command{
 	Use:   "text-appearance-span",
 	Short: "TextAppearanceSpanService operations",
@@ -1635,6 +1654,22 @@ var styleTabStopSpanGetTabStopCmd = &cobra.Command{
 	},
 }
 
+var styleTabStopSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTabStopSpanServiceClient(grpcConn)
+		req := &pb.TabStopSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTabStopSpanStandardCmd = &cobra.Command{
 	Use:   "tab-stop-span-standard",
 	Short: "TabStopSpanStandardService operations",
@@ -1664,6 +1699,27 @@ var styleTabStopSpanStandardToStringCmd = &cobra.Command{
 		defer cancel()
 		client := pb.NewTabStopSpanStandardServiceClient(grpcConn)
 		req := &pb.TabStopSpanStandardToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleUpdateLayoutCmd = &cobra.Command{
+	Use:   "update-layout",
+	Short: "UpdateLayoutService operations",
+}
+
+var styleUpdateLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpdateLayoutServiceClient(grpcConn)
+		req := &pb.UpdateLayoutToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1966,6 +2022,25 @@ var styleSuggestionRangeSpanWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleSuggestionRangeSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSuggestionRangeSpanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLineBreakConfigSpanCmd = &cobra.Command{
 	Use:   "line-break-config-span",
 	Short: "LineBreakConfigSpanService operations",
@@ -2163,6 +2238,27 @@ var styleLineBreakConfigSpanCreateNoHyphenationSpanCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.CreateNoHyphenationSpan(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleUpdateAppearanceCmd = &cobra.Command{
+	Use:   "update-appearance",
+	Short: "UpdateAppearanceService operations",
+}
+
+var styleUpdateAppearanceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUpdateAppearanceServiceClient(grpcConn)
+		req := &pb.UpdateAppearanceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2483,6 +2579,25 @@ var styleTtsSpanWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanBuilderCmd = &cobra.Command{
 	Use:   "tts-span-builder",
 	Short: "TtsSpanBuilderService operations",
@@ -2497,6 +2612,22 @@ var styleTtsSpanBuilderBuildCmd = &cobra.Command{
 		client := pb.NewTtsSpanBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2540,6 +2671,22 @@ var styleTtsSpanCardinalBuilderSetNumber1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNumber1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanCardinalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanCardinalBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanCardinalBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2621,6 +2768,22 @@ var styleTtsSpanDateBuilderSetYearCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetYear(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanDateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanDateBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanDateBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2715,6 +2878,22 @@ var styleTtsSpanDecimalBuilderSetIntegerPart1_1Cmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanDecimalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanDecimalBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanDecimalBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanDigitsBuilderCmd = &cobra.Command{
 	Use:   "tts-span-digits-builder",
 	Short: "TtsSpanDigitsBuilderService operations",
@@ -2732,6 +2911,22 @@ var styleTtsSpanDigitsBuilderSetDigitsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetDigits(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanDigitsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanDigitsBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanDigitsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2794,6 +2989,22 @@ var styleTtsSpanDurationBuilderSetSecondsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSeconds(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanDurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanDurationBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanDurationBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2980,6 +3191,22 @@ var styleTtsSpanElectronicBuilderSetUsernameCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanElectronicBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanElectronicBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanElectronicBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanFractionBuilderCmd = &cobra.Command{
 	Use:   "tts-span-fraction-builder",
 	Short: "TtsSpanFractionBuilderService operations",
@@ -3092,6 +3319,22 @@ var styleTtsSpanFractionBuilderSetNumerator1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNumerator1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanFractionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanFractionBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanFractionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3294,6 +3537,22 @@ var styleTtsSpanMeasureBuilderSetUnitCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanMeasureBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanMeasureBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanMeasureBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanMoneyBuilderCmd = &cobra.Command{
 	Use:   "tts-span-money-builder",
 	Short: "TtsSpanMoneyBuilderService operations",
@@ -3394,6 +3653,22 @@ var styleTtsSpanMoneyBuilderSetQuantityCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanMoneyBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanMoneyBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanMoneyBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanOrdinalBuilderCmd = &cobra.Command{
 	Use:   "tts-span-ordinal-builder",
 	Short: "TtsSpanOrdinalBuilderService operations",
@@ -3430,6 +3705,43 @@ var styleTtsSpanOrdinalBuilderSetNumber1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetNumber1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanOrdinalBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanOrdinalBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanOrdinalBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanSemioticClassBuilderCmd = &cobra.Command{
+	Use:   "tts-span-semiotic-class-builder",
+	Short: "TtsSpanSemioticClassBuilderService operations",
+}
+
+var styleTtsSpanSemioticClassBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanSemioticClassBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanSemioticClassBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3499,6 +3811,22 @@ var styleTtsSpanTelephoneBuilderSetNumberPartsCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanTelephoneBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanTelephoneBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanTelephoneBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanTextBuilderCmd = &cobra.Command{
 	Use:   "tts-span-text-builder",
 	Short: "TtsSpanTextBuilderService operations",
@@ -3516,6 +3844,22 @@ var styleTtsSpanTextBuilderSetTextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanTextBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanTextBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanTextBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3585,6 +3929,22 @@ var styleTtsSpanTimeBuilderSetSecondsCmd = &cobra.Command{
 	},
 }
 
+var styleTtsSpanTimeBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanTimeBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanTimeBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleTtsSpanVerbatimBuilderCmd = &cobra.Command{
 	Use:   "tts-span-verbatim-builder",
 	Short: "TtsSpanVerbatimBuilderService operations",
@@ -3602,6 +3962,22 @@ var styleTtsSpanVerbatimBuilderSetVerbatimCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetVerbatim(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleTtsSpanVerbatimBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTtsSpanVerbatimBuilderServiceClient(grpcConn)
+		req := &pb.TtsSpanVerbatimBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3778,6 +4154,27 @@ var styleRelativeSizeSpanWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleParagraphStyleCmd = &cobra.Command{
+	Use:   "paragraph-style",
+	Short: "ParagraphStyleService operations",
+}
+
+var styleParagraphStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParagraphStyleServiceClient(grpcConn)
+		req := &pb.ParagraphStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleEasyEditSpanCmd = &cobra.Command{
 	Use:   "easy-edit-span",
 	Short: "EasyEditSpanService operations",
@@ -3855,6 +4252,25 @@ var styleEasyEditSpanWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleEasyEditSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEasyEditSpanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4308,6 +4724,22 @@ var styleReplacementSpanUpdateMeasureStateCmd = &cobra.Command{
 	},
 }
 
+var styleReplacementSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReplacementSpanServiceClient(grpcConn)
+		req := &pb.ReplacementSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLineHeightSpanCmd = &cobra.Command{
 	Use:   "line-height-span",
 	Short: "LineHeightSpanService operations",
@@ -4340,6 +4772,22 @@ var styleLineHeightSpanChooseHeightCmd = &cobra.Command{
 			req.Arg5 = v
 		}
 		resp, err := client.ChooseHeight(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleLineHeightSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineHeightSpanServiceClient(grpcConn)
+		req := &pb.LineHeightSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4456,6 +4904,22 @@ var styleLineHeightSpanStandardWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleLineHeightSpanStandardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineHeightSpanStandardServiceClient(grpcConn)
+		req := &pb.LineHeightSpanStandardToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLineHeightSpanWithDensityCmd = &cobra.Command{
 	Use:   "line-height-span-with-density",
 	Short: "LineHeightSpanWithDensityService operations",
@@ -4498,6 +4962,22 @@ var styleLineHeightSpanWithDensityChooseHeightCmd = &cobra.Command{
 	},
 }
 
+var styleLineHeightSpanWithDensityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineHeightSpanWithDensityServiceClient(grpcConn)
+		req := &pb.LineHeightSpanWithDensityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleAlignmentSpanCmd = &cobra.Command{
 	Use:   "alignment-span",
 	Short: "AlignmentSpanService operations",
@@ -4512,6 +4992,22 @@ var styleAlignmentSpanGetAlignmentCmd = &cobra.Command{
 		client := pb.NewAlignmentSpanServiceClient(grpcConn)
 		req := &pb.GetAlignmentRequest{}
 		resp, err := client.GetAlignment(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleAlignmentSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlignmentSpanServiceClient(grpcConn)
+		req := &pb.AlignmentSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4664,6 +5160,22 @@ var styleLineBackgroundSpanDrawBackgroundCmd = &cobra.Command{
 	},
 }
 
+var styleLineBackgroundSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBackgroundSpanServiceClient(grpcConn)
+		req := &pb.LineBackgroundSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLineBackgroundSpanStandardCmd = &cobra.Command{
 	Use:   "line-background-span-standard",
 	Short: "LineBackgroundSpanStandardService operations",
@@ -4781,6 +5293,22 @@ var styleLineBackgroundSpanStandardWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleLineBackgroundSpanStandardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBackgroundSpanStandardServiceClient(grpcConn)
+		req := &pb.LineBackgroundSpanStandardToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5247,6 +5775,22 @@ var styleLeadingMarginSpanGetLeadingMarginCmd = &cobra.Command{
 	},
 }
 
+var styleLeadingMarginSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeadingMarginSpanServiceClient(grpcConn)
+		req := &pb.LeadingMarginSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLeadingMarginSpanLeadingMarginSpan2Cmd = &cobra.Command{
 	Use:   "leading-margin-span-leading-margin-span2",
 	Short: "LeadingMarginSpanLeadingMarginSpan2Service operations",
@@ -5261,6 +5805,22 @@ var styleLeadingMarginSpanLeadingMarginSpan2GetLeadingMarginLineCountCmd = &cobr
 		client := pb.NewLeadingMarginSpanLeadingMarginSpan2ServiceClient(grpcConn)
 		req := &pb.GetLeadingMarginLineCountRequest{}
 		resp, err := client.GetLeadingMarginLineCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleLeadingMarginSpanLeadingMarginSpan2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeadingMarginSpanLeadingMarginSpan2ServiceClient(grpcConn)
+		req := &pb.LeadingMarginSpanLeadingMarginSpan2ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5398,6 +5958,22 @@ var styleLeadingMarginSpanStandardWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var styleLeadingMarginSpanStandardToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeadingMarginSpanStandardServiceClient(grpcConn)
+		req := &pb.LeadingMarginSpanStandardToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleCharacterStyleCmd = &cobra.Command{
 	Use:   "character-style",
 	Short: "CharacterStyleService operations",
@@ -5438,6 +6014,22 @@ var styleCharacterStyleUpdateDrawStateCmd = &cobra.Command{
 	},
 }
 
+var styleCharacterStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharacterStyleServiceClient(grpcConn)
+		req := &pb.CharacterStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleCharacterStyleWrapCmd = &cobra.Command{
 	Use:   "wrap",
 	Short: "Wrap RPC",
@@ -5450,6 +6042,27 @@ var styleCharacterStyleWrapCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Wrap(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var styleWrapTogetherSpanCmd = &cobra.Command{
+	Use:   "wrap-together-span",
+	Short: "WrapTogetherSpanService operations",
+}
+
+var styleWrapTogetherSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWrapTogetherSpanServiceClient(grpcConn)
+		req := &pb.WrapTogetherSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6209,6 +6822,22 @@ var styleMetricAffectingSpanGetUnderlying0_1Cmd = &cobra.Command{
 	},
 }
 
+var styleMetricAffectingSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetricAffectingSpanServiceClient(grpcConn)
+		req := &pb.MetricAffectingSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var styleLocaleSpanCmd = &cobra.Command{
 	Use:   "locale-span",
 	Short: "LocaleSpanService operations",
@@ -6947,6 +7576,8 @@ func init() {
 	styleSuggestionSpanWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleSuggestionSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleSuggestionSpanCmd.AddCommand(styleSuggestionSpanWriteToParcelCmd)
+	styleSuggestionSpanToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	styleSuggestionSpanCmd.AddCommand(styleSuggestionSpanToStringCmd)
 	styleCmd.AddCommand(styleSuggestionSpanCmd)
 	styleTextAppearanceSpanNewTextAppearanceSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTextAppearanceSpanNewTextAppearanceSpanCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7071,10 +7702,13 @@ func init() {
 	styleDynamicDrawableSpanCmd.AddCommand(styleDynamicDrawableSpanToStringCmd)
 	styleCmd.AddCommand(styleDynamicDrawableSpanCmd)
 	styleTabStopSpanCmd.AddCommand(styleTabStopSpanGetTabStopCmd)
+	styleTabStopSpanCmd.AddCommand(styleTabStopSpanToStringCmd)
 	styleCmd.AddCommand(styleTabStopSpanCmd)
 	styleTabStopSpanStandardCmd.AddCommand(styleTabStopSpanStandardGetTabStopCmd)
 	styleTabStopSpanStandardCmd.AddCommand(styleTabStopSpanStandardToStringCmd)
 	styleCmd.AddCommand(styleTabStopSpanStandardCmd)
+	styleUpdateLayoutCmd.AddCommand(styleUpdateLayoutToStringCmd)
+	styleCmd.AddCommand(styleUpdateLayoutCmd)
 	styleSubscriptSpanCmd.AddCommand(styleSubscriptSpanNewSubscriptSpanCmd)
 	styleSubscriptSpanDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	styleSubscriptSpanCmd.AddCommand(styleSubscriptSpanDescribeContentsCmd)
@@ -7110,6 +7744,8 @@ func init() {
 	styleSuggestionRangeSpanWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleSuggestionRangeSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleSuggestionRangeSpanCmd.AddCommand(styleSuggestionRangeSpanWriteToParcelCmd)
+	styleSuggestionRangeSpanToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	styleSuggestionRangeSpanCmd.AddCommand(styleSuggestionRangeSpanToStringCmd)
 	styleCmd.AddCommand(styleSuggestionRangeSpanCmd)
 	styleLineBreakConfigSpanNewLineBreakConfigSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleLineBreakConfigSpanCmd.AddCommand(styleLineBreakConfigSpanNewLineBreakConfigSpanCmd)
@@ -7135,6 +7771,8 @@ func init() {
 	styleLineBreakConfigSpanCreateNoHyphenationSpanCmd.Flags().Int64("handle", 0, "handle (int64)")
 	styleLineBreakConfigSpanCmd.AddCommand(styleLineBreakConfigSpanCreateNoHyphenationSpanCmd)
 	styleCmd.AddCommand(styleLineBreakConfigSpanCmd)
+	styleUpdateAppearanceCmd.AddCommand(styleUpdateAppearanceToStringCmd)
+	styleCmd.AddCommand(styleUpdateAppearanceCmd)
 	styleSpanNewSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleSpanCmd.AddCommand(styleSpanNewSpanCmd)
 	styleSpanDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -7172,13 +7810,17 @@ func init() {
 	styleTtsSpanWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTtsSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleTtsSpanCmd.AddCommand(styleTtsSpanWriteToParcelCmd)
+	styleTtsSpanToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	styleTtsSpanCmd.AddCommand(styleTtsSpanToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanCmd)
 	styleTtsSpanBuilderCmd.AddCommand(styleTtsSpanBuilderBuildCmd)
+	styleTtsSpanBuilderCmd.AddCommand(styleTtsSpanBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanBuilderCmd)
 	styleTtsSpanCardinalBuilderSetNumber1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanCardinalBuilderCmd.AddCommand(styleTtsSpanCardinalBuilderSetNumber1Cmd)
 	styleTtsSpanCardinalBuilderSetNumber1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTtsSpanCardinalBuilderCmd.AddCommand(styleTtsSpanCardinalBuilderSetNumber1_1Cmd)
+	styleTtsSpanCardinalBuilderCmd.AddCommand(styleTtsSpanCardinalBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanCardinalBuilderCmd)
 	styleTtsSpanDateBuilderSetDayCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanDateBuilderCmd.AddCommand(styleTtsSpanDateBuilderSetDayCmd)
@@ -7188,6 +7830,7 @@ func init() {
 	styleTtsSpanDateBuilderCmd.AddCommand(styleTtsSpanDateBuilderSetWeekdayCmd)
 	styleTtsSpanDateBuilderSetYearCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanDateBuilderCmd.AddCommand(styleTtsSpanDateBuilderSetYearCmd)
+	styleTtsSpanDateBuilderCmd.AddCommand(styleTtsSpanDateBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanDateBuilderCmd)
 	styleTtsSpanDecimalBuilderSetArgumentsFromDoubleCmd.Flags().Float64("arg0", 0, "arg0 (float64)")
 	styleTtsSpanDecimalBuilderSetArgumentsFromDoubleCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7199,9 +7842,11 @@ func init() {
 	styleTtsSpanDecimalBuilderCmd.AddCommand(styleTtsSpanDecimalBuilderSetIntegerPart1Cmd)
 	styleTtsSpanDecimalBuilderSetIntegerPart1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTtsSpanDecimalBuilderCmd.AddCommand(styleTtsSpanDecimalBuilderSetIntegerPart1_1Cmd)
+	styleTtsSpanDecimalBuilderCmd.AddCommand(styleTtsSpanDecimalBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanDecimalBuilderCmd)
 	styleTtsSpanDigitsBuilderSetDigitsCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanDigitsBuilderCmd.AddCommand(styleTtsSpanDigitsBuilderSetDigitsCmd)
+	styleTtsSpanDigitsBuilderCmd.AddCommand(styleTtsSpanDigitsBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanDigitsBuilderCmd)
 	styleTtsSpanDurationBuilderSetHoursCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanDurationBuilderCmd.AddCommand(styleTtsSpanDurationBuilderSetHoursCmd)
@@ -7209,6 +7854,7 @@ func init() {
 	styleTtsSpanDurationBuilderCmd.AddCommand(styleTtsSpanDurationBuilderSetMinutesCmd)
 	styleTtsSpanDurationBuilderSetSecondsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanDurationBuilderCmd.AddCommand(styleTtsSpanDurationBuilderSetSecondsCmd)
+	styleTtsSpanDurationBuilderCmd.AddCommand(styleTtsSpanDurationBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanDurationBuilderCmd)
 	styleTtsSpanElectronicBuilderSetDomainCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanElectronicBuilderCmd.AddCommand(styleTtsSpanElectronicBuilderSetDomainCmd)
@@ -7229,6 +7875,7 @@ func init() {
 	styleTtsSpanElectronicBuilderCmd.AddCommand(styleTtsSpanElectronicBuilderSetQueryStringCmd)
 	styleTtsSpanElectronicBuilderSetUsernameCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanElectronicBuilderCmd.AddCommand(styleTtsSpanElectronicBuilderSetUsernameCmd)
+	styleTtsSpanElectronicBuilderCmd.AddCommand(styleTtsSpanElectronicBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanElectronicBuilderCmd)
 	styleTtsSpanFractionBuilderSetDenominator1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanFractionBuilderCmd.AddCommand(styleTtsSpanFractionBuilderSetDenominator1Cmd)
@@ -7242,6 +7889,7 @@ func init() {
 	styleTtsSpanFractionBuilderCmd.AddCommand(styleTtsSpanFractionBuilderSetNumerator1Cmd)
 	styleTtsSpanFractionBuilderSetNumerator1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTtsSpanFractionBuilderCmd.AddCommand(styleTtsSpanFractionBuilderSetNumerator1_1Cmd)
+	styleTtsSpanFractionBuilderCmd.AddCommand(styleTtsSpanFractionBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanFractionBuilderCmd)
 	styleTtsSpanMeasureBuilderSetDenominator1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanMeasureBuilderCmd.AddCommand(styleTtsSpanMeasureBuilderSetDenominator1Cmd)
@@ -7263,6 +7911,7 @@ func init() {
 	styleTtsSpanMeasureBuilderCmd.AddCommand(styleTtsSpanMeasureBuilderSetNumerator1_1Cmd)
 	styleTtsSpanMeasureBuilderSetUnitCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanMeasureBuilderCmd.AddCommand(styleTtsSpanMeasureBuilderSetUnitCmd)
+	styleTtsSpanMeasureBuilderCmd.AddCommand(styleTtsSpanMeasureBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanMeasureBuilderCmd)
 	styleTtsSpanMoneyBuilderSetCurrencyCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanMoneyBuilderCmd.AddCommand(styleTtsSpanMoneyBuilderSetCurrencyCmd)
@@ -7274,21 +7923,27 @@ func init() {
 	styleTtsSpanMoneyBuilderCmd.AddCommand(styleTtsSpanMoneyBuilderSetIntegerPart1_1Cmd)
 	styleTtsSpanMoneyBuilderSetQuantityCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanMoneyBuilderCmd.AddCommand(styleTtsSpanMoneyBuilderSetQuantityCmd)
+	styleTtsSpanMoneyBuilderCmd.AddCommand(styleTtsSpanMoneyBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanMoneyBuilderCmd)
 	styleTtsSpanOrdinalBuilderSetNumber1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanOrdinalBuilderCmd.AddCommand(styleTtsSpanOrdinalBuilderSetNumber1Cmd)
 	styleTtsSpanOrdinalBuilderSetNumber1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleTtsSpanOrdinalBuilderCmd.AddCommand(styleTtsSpanOrdinalBuilderSetNumber1_1Cmd)
+	styleTtsSpanOrdinalBuilderCmd.AddCommand(styleTtsSpanOrdinalBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanOrdinalBuilderCmd)
+	styleTtsSpanSemioticClassBuilderCmd.AddCommand(styleTtsSpanSemioticClassBuilderToStringCmd)
+	styleCmd.AddCommand(styleTtsSpanSemioticClassBuilderCmd)
 	styleTtsSpanTelephoneBuilderSetCountryCodeCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanTelephoneBuilderCmd.AddCommand(styleTtsSpanTelephoneBuilderSetCountryCodeCmd)
 	styleTtsSpanTelephoneBuilderSetExtensionCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanTelephoneBuilderCmd.AddCommand(styleTtsSpanTelephoneBuilderSetExtensionCmd)
 	styleTtsSpanTelephoneBuilderSetNumberPartsCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanTelephoneBuilderCmd.AddCommand(styleTtsSpanTelephoneBuilderSetNumberPartsCmd)
+	styleTtsSpanTelephoneBuilderCmd.AddCommand(styleTtsSpanTelephoneBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanTelephoneBuilderCmd)
 	styleTtsSpanTextBuilderSetTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanTextBuilderCmd.AddCommand(styleTtsSpanTextBuilderSetTextCmd)
+	styleTtsSpanTextBuilderCmd.AddCommand(styleTtsSpanTextBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanTextBuilderCmd)
 	styleTtsSpanTimeBuilderSetHoursCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanTimeBuilderCmd.AddCommand(styleTtsSpanTimeBuilderSetHoursCmd)
@@ -7296,9 +7951,11 @@ func init() {
 	styleTtsSpanTimeBuilderCmd.AddCommand(styleTtsSpanTimeBuilderSetMinutesCmd)
 	styleTtsSpanTimeBuilderSetSecondsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	styleTtsSpanTimeBuilderCmd.AddCommand(styleTtsSpanTimeBuilderSetSecondsCmd)
+	styleTtsSpanTimeBuilderCmd.AddCommand(styleTtsSpanTimeBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanTimeBuilderCmd)
 	styleTtsSpanVerbatimBuilderSetVerbatimCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleTtsSpanVerbatimBuilderCmd.AddCommand(styleTtsSpanVerbatimBuilderSetVerbatimCmd)
+	styleTtsSpanVerbatimBuilderCmd.AddCommand(styleTtsSpanVerbatimBuilderToStringCmd)
 	styleCmd.AddCommand(styleTtsSpanVerbatimBuilderCmd)
 	styleRelativeSizeSpanNewRelativeSizeSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleRelativeSizeSpanCmd.AddCommand(styleRelativeSizeSpanNewRelativeSizeSpanCmd)
@@ -7321,6 +7978,8 @@ func init() {
 	styleRelativeSizeSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleRelativeSizeSpanCmd.AddCommand(styleRelativeSizeSpanWriteToParcelCmd)
 	styleCmd.AddCommand(styleRelativeSizeSpanCmd)
+	styleParagraphStyleCmd.AddCommand(styleParagraphStyleToStringCmd)
+	styleCmd.AddCommand(styleParagraphStyleCmd)
 	styleEasyEditSpanCmd.AddCommand(styleEasyEditSpanNewEasyEditSpanCmd)
 	styleEasyEditSpanDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	styleEasyEditSpanCmd.AddCommand(styleEasyEditSpanDescribeContentsCmd)
@@ -7330,6 +7989,8 @@ func init() {
 	styleEasyEditSpanWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleEasyEditSpanWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleEasyEditSpanCmd.AddCommand(styleEasyEditSpanWriteToParcelCmd)
+	styleEasyEditSpanToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	styleEasyEditSpanCmd.AddCommand(styleEasyEditSpanToStringCmd)
 	styleCmd.AddCommand(styleEasyEditSpanCmd)
 	styleURLSpanNewURLSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleURLSpanCmd.AddCommand(styleURLSpanNewURLSpanCmd)
@@ -7390,6 +8051,7 @@ func init() {
 	styleReplacementSpanCmd.AddCommand(styleReplacementSpanUpdateDrawStateCmd)
 	styleReplacementSpanUpdateMeasureStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleReplacementSpanCmd.AddCommand(styleReplacementSpanUpdateMeasureStateCmd)
+	styleReplacementSpanCmd.AddCommand(styleReplacementSpanToStringCmd)
 	styleCmd.AddCommand(styleReplacementSpanCmd)
 	styleLineHeightSpanChooseHeightCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleLineHeightSpanChooseHeightCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7398,6 +8060,7 @@ func init() {
 	styleLineHeightSpanChooseHeightCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	styleLineHeightSpanChooseHeightCmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	styleLineHeightSpanCmd.AddCommand(styleLineHeightSpanChooseHeightCmd)
+	styleLineHeightSpanCmd.AddCommand(styleLineHeightSpanToStringCmd)
 	styleCmd.AddCommand(styleLineHeightSpanCmd)
 	styleLineHeightSpanStandardChooseHeightCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleLineHeightSpanStandardChooseHeightCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7412,6 +8075,7 @@ func init() {
 	styleLineHeightSpanStandardWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleLineHeightSpanStandardWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleLineHeightSpanStandardCmd.AddCommand(styleLineHeightSpanStandardWriteToParcelCmd)
+	styleLineHeightSpanStandardCmd.AddCommand(styleLineHeightSpanStandardToStringCmd)
 	styleCmd.AddCommand(styleLineHeightSpanStandardCmd)
 	styleLineHeightSpanWithDensityChooseHeightCmd.Flags().String("arg0", "", "arg0 (string)")
 	styleLineHeightSpanWithDensityChooseHeightCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7421,8 +8085,10 @@ func init() {
 	styleLineHeightSpanWithDensityChooseHeightCmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	styleLineHeightSpanWithDensityChooseHeightCmd.Flags().Int64("arg6", 0, "arg6 (int64)")
 	styleLineHeightSpanWithDensityCmd.AddCommand(styleLineHeightSpanWithDensityChooseHeightCmd)
+	styleLineHeightSpanWithDensityCmd.AddCommand(styleLineHeightSpanWithDensityToStringCmd)
 	styleCmd.AddCommand(styleLineHeightSpanWithDensityCmd)
 	styleAlignmentSpanCmd.AddCommand(styleAlignmentSpanGetAlignmentCmd)
+	styleAlignmentSpanCmd.AddCommand(styleAlignmentSpanToStringCmd)
 	styleCmd.AddCommand(styleAlignmentSpanCmd)
 	styleAlignmentSpanStandardCmd.AddCommand(styleAlignmentSpanStandardDescribeContentsCmd)
 	styleAlignmentSpanStandardCmd.AddCommand(styleAlignmentSpanStandardGetAlignmentCmd)
@@ -7444,6 +8110,7 @@ func init() {
 	styleLineBackgroundSpanDrawBackgroundCmd.Flags().Int32("arg9", 0, "arg9 (int32)")
 	styleLineBackgroundSpanDrawBackgroundCmd.Flags().Int32("arg10", 0, "arg10 (int32)")
 	styleLineBackgroundSpanCmd.AddCommand(styleLineBackgroundSpanDrawBackgroundCmd)
+	styleLineBackgroundSpanCmd.AddCommand(styleLineBackgroundSpanToStringCmd)
 	styleCmd.AddCommand(styleLineBackgroundSpanCmd)
 	styleLineBackgroundSpanStandardCmd.AddCommand(styleLineBackgroundSpanStandardDescribeContentsCmd)
 	styleLineBackgroundSpanStandardDrawBackgroundCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7463,6 +8130,7 @@ func init() {
 	styleLineBackgroundSpanStandardWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleLineBackgroundSpanStandardWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleLineBackgroundSpanStandardCmd.AddCommand(styleLineBackgroundSpanStandardWriteToParcelCmd)
+	styleLineBackgroundSpanStandardCmd.AddCommand(styleLineBackgroundSpanStandardToStringCmd)
 	styleCmd.AddCommand(styleLineBackgroundSpanStandardCmd)
 	styleDrawableMarginSpanNewDrawableMarginSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleDrawableMarginSpanCmd.AddCommand(styleDrawableMarginSpanNewDrawableMarginSpanCmd)
@@ -7536,8 +8204,10 @@ func init() {
 	styleLeadingMarginSpanCmd.AddCommand(styleLeadingMarginSpanDrawLeadingMarginCmd)
 	styleLeadingMarginSpanGetLeadingMarginCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	styleLeadingMarginSpanCmd.AddCommand(styleLeadingMarginSpanGetLeadingMarginCmd)
+	styleLeadingMarginSpanCmd.AddCommand(styleLeadingMarginSpanToStringCmd)
 	styleCmd.AddCommand(styleLeadingMarginSpanCmd)
 	styleLeadingMarginSpanLeadingMarginSpan2Cmd.AddCommand(styleLeadingMarginSpanLeadingMarginSpan2GetLeadingMarginLineCountCmd)
+	styleLeadingMarginSpanLeadingMarginSpan2Cmd.AddCommand(styleLeadingMarginSpanLeadingMarginSpan2ToStringCmd)
 	styleCmd.AddCommand(styleLeadingMarginSpanLeadingMarginSpan2Cmd)
 	styleLeadingMarginSpanStandardCmd.AddCommand(styleLeadingMarginSpanStandardDescribeContentsCmd)
 	styleLeadingMarginSpanStandardDrawLeadingMarginCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7559,13 +8229,17 @@ func init() {
 	styleLeadingMarginSpanStandardWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleLeadingMarginSpanStandardWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	styleLeadingMarginSpanStandardCmd.AddCommand(styleLeadingMarginSpanStandardWriteToParcelCmd)
+	styleLeadingMarginSpanStandardCmd.AddCommand(styleLeadingMarginSpanStandardToStringCmd)
 	styleCmd.AddCommand(styleLeadingMarginSpanStandardCmd)
 	styleCharacterStyleCmd.AddCommand(styleCharacterStyleGetUnderlyingCmd)
 	styleCharacterStyleUpdateDrawStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleCharacterStyleCmd.AddCommand(styleCharacterStyleUpdateDrawStateCmd)
+	styleCharacterStyleCmd.AddCommand(styleCharacterStyleToStringCmd)
 	styleCharacterStyleWrapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleCharacterStyleCmd.AddCommand(styleCharacterStyleWrapCmd)
 	styleCmd.AddCommand(styleCharacterStyleCmd)
+	styleWrapTogetherSpanCmd.AddCommand(styleWrapTogetherSpanToStringCmd)
+	styleCmd.AddCommand(styleWrapTogetherSpanCmd)
 	styleMaskFilterSpanNewMaskFilterSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleMaskFilterSpanCmd.AddCommand(styleMaskFilterSpanNewMaskFilterSpanCmd)
 	styleMaskFilterSpanGetMaskFilterCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -7660,6 +8334,7 @@ func init() {
 	styleMetricAffectingSpanUpdateMeasureStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleMetricAffectingSpanCmd.AddCommand(styleMetricAffectingSpanUpdateMeasureStateCmd)
 	styleMetricAffectingSpanCmd.AddCommand(styleMetricAffectingSpanGetUnderlying0_1Cmd)
+	styleMetricAffectingSpanCmd.AddCommand(styleMetricAffectingSpanToStringCmd)
 	styleCmd.AddCommand(styleMetricAffectingSpanCmd)
 	styleLocaleSpanNewLocaleSpanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	styleLocaleSpanCmd.AddCommand(styleLocaleSpanNewLocaleSpanCmd)

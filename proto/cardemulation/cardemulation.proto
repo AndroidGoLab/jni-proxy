@@ -37,6 +37,13 @@ message SendResponsePacketRequest {
 message SendResponsePacketResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DisableServiceRequest {
   int64 arg0 = 1;
 }
@@ -350,13 +357,6 @@ message GetVendorSpecificGainResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -370,6 +370,7 @@ service HostNfcFServiceService {
   rpc OnDeactivated (OnDeactivatedRequest) returns (OnDeactivatedResponse);
   rpc ProcessNfcFPacket (ProcessNfcFPacketRequest) returns (ProcessNfcFPacketResponse);
   rpc SendResponsePacket (SendResponsePacketRequest) returns (SendResponsePacketResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NfcFCardEmulationService {
@@ -380,6 +381,7 @@ service NfcFCardEmulationService {
   rpc RegisterSystemCodeForService (RegisterSystemCodeForServiceRequest) returns (RegisterSystemCodeForServiceResponse);
   rpc SetNfcid2ForService (SetNfcid2ForServiceRequest) returns (SetNfcid2ForServiceResponse);
   rpc UnregisterSystemCodeForService (UnregisterSystemCodeForServiceRequest) returns (UnregisterSystemCodeForServiceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HostApduServiceService {
@@ -388,6 +390,7 @@ service HostApduServiceService {
   rpc OnDeactivated (OnDeactivatedRequest) returns (OnDeactivatedResponse);
   rpc ProcessCommandApdu (ProcessCommandApduRequest) returns (ProcessCommandApduResponse);
   rpc SendResponseApdu (SendResponseApduRequest) returns (SendResponseApduResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CardEmulationService {
@@ -414,10 +417,16 @@ service CardEmulationService {
   rpc UnregisterNfcEventCallback (UnregisterNfcEventCallbackRequest) returns (UnregisterNfcEventCallbackResponse);
   rpc UnsetOffHostForService (UnsetOffHostForServiceRequest) returns (UnsetOffHostForServiceResponse);
   rpc UnsetPreferredService (UnsetPreferredServiceRequest) returns (UnsetPreferredServiceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CardEmulationNfcEventCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OffHostApduServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PollingFrameService {

@@ -127,6 +127,9 @@ message SetMinimumNetworkChunkBytesResponse {
   int64 result = 1;
 }
 
+message WorkItemBuilderToStringRequest {
+}
+
 message NewPendingJobReasonsInfoRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -610,6 +613,9 @@ message SetUserInitiatedResponse {
   int64 result = 1;
 }
 
+message InfoBuilderToStringRequest {
+}
+
 message InfoTriggerContentUriDescribeContentsRequest {
 }
 
@@ -630,6 +636,9 @@ message GetUriResponse {
 message InfoTriggerContentUriWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message InfoTriggerContentUriToStringRequest {
 }
 
 message JobFinishedRequest {
@@ -717,6 +726,9 @@ message UpdateTransferredNetworkBytes3_1Request {
 }
 
 message UpdateTransferredNetworkBytes3_1Response {
+}
+
+message ServiceToStringRequest {
 }
 
 message CanRunUserInitiatedJobsRequest {
@@ -812,6 +824,9 @@ message ScheduleResponse {
   int32 result = 1;
 }
 
+message SchedulerToStringRequest {
+}
+
 message CompleteWorkRequest {
   int64 arg0 = 1;
 }
@@ -900,6 +915,9 @@ message ParametersWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ParametersToStringRequest {
+}
+
 message GetBinderRequest {
 }
 
@@ -927,6 +945,9 @@ message UpdateTransferredNetworkBytesRequest {
 message UpdateTransferredNetworkBytesResponse {
 }
 
+message ServiceEngineToStringRequest {
+}
+
 service WorkItemService {
   rpc NewWorkItem (NewWorkItemRequest) returns (NewWorkItemResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -946,6 +967,7 @@ service WorkItemBuilderService {
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetIntent (SetIntentRequest) returns (SetIntentResponse);
   rpc SetMinimumNetworkChunkBytes (SetMinimumNetworkChunkBytesRequest) returns (SetMinimumNetworkChunkBytesResponse);
+  rpc ToString (WorkItemBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service PendingJobReasonsInfoService {
@@ -954,6 +976,7 @@ service PendingJobReasonsInfoService {
   rpc GetPendingJobReasons (GetPendingJobReasonsRequest) returns (GetPendingJobReasonsResponse);
   rpc GetTimestampMillis (GetTimestampMillisRequest) returns (GetTimestampMillisResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InfoService {
@@ -1029,6 +1052,7 @@ service InfoBuilderService {
   rpc SetTriggerContentMaxDelay (SetTriggerContentMaxDelayRequest) returns (SetTriggerContentMaxDelayResponse);
   rpc SetTriggerContentUpdateDelay (SetTriggerContentUpdateDelayRequest) returns (SetTriggerContentUpdateDelayResponse);
   rpc SetUserInitiated (SetUserInitiatedRequest) returns (SetUserInitiatedResponse);
+  rpc ToString (InfoBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service InfoTriggerContentUriService {
@@ -1038,6 +1062,7 @@ service InfoTriggerContentUriService {
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (InfoTriggerContentUriWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (InfoTriggerContentUriToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceService {
@@ -1051,6 +1076,7 @@ service ServiceService {
   rpc UpdateEstimatedNetworkBytes3_1 (UpdateEstimatedNetworkBytes3_1Request) returns (UpdateEstimatedNetworkBytes3_1Response);
   rpc UpdateTransferredNetworkBytes4 (UpdateTransferredNetworkBytes4Request) returns (UpdateTransferredNetworkBytes4Response);
   rpc UpdateTransferredNetworkBytes3_1 (UpdateTransferredNetworkBytes3_1Request) returns (UpdateTransferredNetworkBytes3_1Response);
+  rpc ToString (ServiceToStringRequest) returns (ToStringResponse);
 }
 
 service SchedulerService {
@@ -1067,6 +1093,7 @@ service SchedulerService {
   rpc GetPendingJobReasons (SchedulerGetPendingJobReasonsRequest) returns (GetPendingJobReasonsResponse);
   rpc GetPendingJobReasonsHistory (GetPendingJobReasonsHistoryRequest) returns (GetPendingJobReasonsHistoryResponse);
   rpc Schedule (ScheduleRequest) returns (ScheduleResponse);
+  rpc ToString (SchedulerToStringRequest) returns (ToStringResponse);
 }
 
 service ParametersService {
@@ -1087,6 +1114,7 @@ service ParametersService {
   rpc IsOverrideDeadlineExpired (IsOverrideDeadlineExpiredRequest) returns (IsOverrideDeadlineExpiredResponse);
   rpc IsUserInitiatedJob (IsUserInitiatedJobRequest) returns (IsUserInitiatedJobResponse);
   rpc WriteToParcel (ParametersWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ParametersToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceEngineService {
@@ -1098,4 +1126,5 @@ service ServiceEngineService {
   rpc SetNotification (SetNotificationRequest) returns (SetNotificationResponse);
   rpc UpdateEstimatedNetworkBytes (UpdateEstimatedNetworkBytesRequest) returns (UpdateEstimatedNetworkBytesResponse);
   rpc UpdateTransferredNetworkBytes (UpdateTransferredNetworkBytesRequest) returns (UpdateTransferredNetworkBytesResponse);
+  rpc ToString (ServiceEngineToStringRequest) returns (ToStringResponse);
 }

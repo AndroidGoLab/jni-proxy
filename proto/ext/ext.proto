@@ -6,6 +6,13 @@ package ext;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/ext";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetExtensionVersionRequest {
   int32 arg0 = 1;
 }
@@ -15,5 +22,6 @@ message GetExtensionVersionResponse {
 }
 
 service SdkExtensionsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetExtensionVersion (GetExtensionVersionRequest) returns (GetExtensionVersionResponse);
 }

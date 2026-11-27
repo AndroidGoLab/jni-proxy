@@ -285,6 +285,17 @@ func (c *SmsMessageClient) IsStatusReportMessage(ctx context.Context, handle int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SmsMessageClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CalculateLength2 calls the CalculateLength2 RPC.
 func (c *SmsMessageClient) CalculateLength2(ctx context.Context, handle int64, arg0 string, arg1 bool) (int64, error) {
 	resp, err := c.svc.CalculateLength2(ctx, &pb.CalculateLength2Request{
@@ -378,6 +389,15 @@ func NewSmsMessageMessageClassClient(cc grpc.ClientConnInterface) *SmsMessageMes
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *SmsMessageMessageClassClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SmsMessageMessageClassToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *SmsMessageMessageClassClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -412,7 +432,7 @@ func NewSmsMessageSubmitPduClient(cc grpc.ClientConnInterface) *SmsMessageSubmit
 
 // ToString calls the ToString RPC.
 func (c *SmsMessageSubmitPduClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SmsMessageSubmitPduToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -465,6 +485,15 @@ func (c *SmsManagerClient) SendTextMessage(ctx context.Context, arg0 string, arg
 		Arg4: arg4,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SmsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SmsManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetDefault calls the GetDefault RPC.
@@ -573,7 +602,7 @@ func (c *CellLocationClient) SetStateInvalid(ctx context.Context, handle int64) 
 
 // ToString calls the ToString RPC.
 func (c *CellLocationClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.CellLocationToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {

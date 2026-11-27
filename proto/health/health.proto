@@ -6,6 +6,13 @@ package health;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/health";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewTimerStatRequest {
 }
 
@@ -60,6 +67,10 @@ message WriteToParcelRequest {
 }
 
 message WriteToParcelResponse {
+}
+
+message TimerStatToStringRequest {
+  int64 handle = 1;
 }
 
 message GetDataTypeRequest {
@@ -276,6 +287,10 @@ message TakeUidSnapshotsResponse {
   int64 result = 1;
 }
 
+service UidHealthStatsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service TimerStatService {
   rpc NewTimerStat (NewTimerStatRequest) returns (NewTimerStatResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -284,6 +299,19 @@ service TimerStatService {
   rpc SetCount (SetCountRequest) returns (SetCountResponse);
   rpc SetTime (SetTimeRequest) returns (SetTimeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TimerStatToStringRequest) returns (ToStringResponse);
+}
+
+service PackageHealthStatsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PidHealthStatsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ServiceHealthStatsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StatsService {
@@ -307,6 +335,7 @@ service StatsService {
   rpc HasStats (HasStatsRequest) returns (HasStatsResponse);
   rpc HasTimer (HasTimerRequest) returns (HasTimerResponse);
   rpc HasTimers (HasTimersRequest) returns (HasTimersResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SystemHealthManagerService {
@@ -318,4 +347,9 @@ service SystemHealthManagerService {
   rpc TakeMyUidSnapshot (TakeMyUidSnapshotRequest) returns (TakeMyUidSnapshotResponse);
   rpc TakeUidSnapshot (TakeUidSnapshotRequest) returns (TakeUidSnapshotResponse);
   rpc TakeUidSnapshots (TakeUidSnapshotsRequest) returns (TakeUidSnapshotsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ProcessHealthStatsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -80,6 +80,13 @@ message UnregisterOnSharedPreferenceChangeListenerRequest {
 message UnregisterOnSharedPreferenceChangeListenerResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ApplyRequest {
 }
 
@@ -522,6 +529,10 @@ message CloseRequest {
 message CloseResponse {
 }
 
+message SettingsPreferenceServiceClientToStringRequest {
+  int64 handle = 1;
+}
+
 message OnBindRequest {
   int64 arg0 = 1;
 }
@@ -540,6 +551,7 @@ service SharedPreferencesService {
   rpc GetString (GetStringRequest) returns (GetStringResponse);
   rpc RegisterOnSharedPreferenceChangeListener (RegisterOnSharedPreferenceChangeListenerRequest) returns (RegisterOnSharedPreferenceChangeListenerResponse);
   rpc UnregisterOnSharedPreferenceChangeListener (UnregisterOnSharedPreferenceChangeListenerRequest) returns (UnregisterOnSharedPreferenceChangeListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetStringSet (GetStringSetRequest) returns (GetStringSetResponse);
 }
 
@@ -553,11 +565,13 @@ service SharedPreferencesEditorService {
   rpc PutLong (PutLongRequest) returns (PutLongResponse);
   rpc PutString (PutStringRequest) returns (PutStringResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc PutStringSet (PutStringSetRequest) returns (PutStringSetResponse);
 }
 
 service SharedPreferencesOnSharedPreferenceChangeListenerService {
   rpc OnSharedPreferenceChanged (OnSharedPreferenceChangedRequest) returns (OnSharedPreferenceChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetValueRequestService {
@@ -566,10 +580,12 @@ service SetValueRequestService {
   rpc GetPreferenceValue (GetPreferenceValueRequest) returns (GetPreferenceValueResponse);
   rpc GetScreenKey (GetScreenKeyRequest) returns (GetScreenKeyResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetValueRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetValueRequestService {
@@ -577,10 +593,12 @@ service GetValueRequestService {
   rpc GetPreferenceKey (GetPreferenceKeyRequest) returns (GetPreferenceKeyResponse);
   rpc GetScreenKey (GetScreenKeyRequest) returns (GetScreenKeyResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetValueRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceValueService {
@@ -592,6 +610,7 @@ service SettingsPreferenceValueService {
   rpc GetStringValue (GetStringValueRequest) returns (GetStringValueResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceValueBuilderService {
@@ -601,6 +620,7 @@ service SettingsPreferenceValueBuilderService {
   rpc SetIntValue (SetIntValueRequest) returns (SetIntValueResponse);
   rpc SetLongValue (SetLongValueRequest) returns (SetLongValueResponse);
   rpc SetStringValue (SetStringValueRequest) returns (SetStringValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceMetadataService {
@@ -619,6 +639,7 @@ service SettingsPreferenceMetadataService {
   rpc IsRestricted (IsRestrictedRequest) returns (IsRestrictedResponse);
   rpc IsWritable (IsWritableRequest) returns (IsWritableResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceMetadataBuilderService {
@@ -632,25 +653,30 @@ service SettingsPreferenceMetadataBuilderService {
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
   rpc SetWritable (SetWritableRequest) returns (SetWritableResponse);
   rpc SetWriteSensitivity (SetWriteSensitivityRequest) returns (SetWriteSensitivityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataRequestService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetValueResultService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetValueResultBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetValueResultService {
@@ -659,12 +685,14 @@ service GetValueResultService {
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc GetValue (GetValueRequest) returns (GetValueResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GetValueResultBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetMetadata (SetMetadataRequest) returns (SetMetadataResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataResultService {
@@ -672,17 +700,21 @@ service MetadataResultService {
   rpc GetMetadataList (GetMetadataListRequest) returns (GetMetadataListResponse);
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataResultBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceServiceClientService {
   rpc NewSettingsPreferenceServiceClient (NewSettingsPreferenceServiceClientRequest) returns (NewSettingsPreferenceServiceClientResponse);
   rpc Close (CloseRequest) returns (CloseResponse);
+  rpc ToString (SettingsPreferenceServiceClientToStringRequest) returns (ToStringResponse);
 }
 
 service SettingsPreferenceServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

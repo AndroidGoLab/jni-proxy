@@ -39,6 +39,22 @@ var flaggingAconfigPackageGetBooleanFlagValueCmd = &cobra.Command{
 	},
 }
 
+var flaggingAconfigPackageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAconfigPackageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var flaggingAconfigPackageLoadCmd = &cobra.Command{
 	Use:   "load",
 	Short: "Load RPC",
@@ -123,10 +139,30 @@ var flaggingAconfigStorageReadExceptionGetMessageCmd = &cobra.Command{
 	},
 }
 
+var flaggingAconfigStorageReadExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAconfigStorageReadExceptionServiceClient(grpcConn)
+		req := &pb.AconfigStorageReadExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	flaggingAconfigPackageGetBooleanFlagValueCmd.Flags().String("arg0", "", "arg0 (string)")
 	flaggingAconfigPackageGetBooleanFlagValueCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	flaggingAconfigPackageCmd.AddCommand(flaggingAconfigPackageGetBooleanFlagValueCmd)
+	flaggingAconfigPackageCmd.AddCommand(flaggingAconfigPackageToStringCmd)
 	flaggingAconfigPackageLoadCmd.Flags().String("arg0", "", "arg0 (string)")
 	flaggingAconfigPackageCmd.AddCommand(flaggingAconfigPackageLoadCmd)
 	flaggingCmd.AddCommand(flaggingAconfigPackageCmd)
@@ -137,6 +173,8 @@ func init() {
 	flaggingAconfigStorageReadExceptionCmd.AddCommand(flaggingAconfigStorageReadExceptionGetErrorCodeCmd)
 	flaggingAconfigStorageReadExceptionGetMessageCmd.Flags().Int64("handle", 0, "handle (int64)")
 	flaggingAconfigStorageReadExceptionCmd.AddCommand(flaggingAconfigStorageReadExceptionGetMessageCmd)
+	flaggingAconfigStorageReadExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	flaggingAconfigStorageReadExceptionCmd.AddCommand(flaggingAconfigStorageReadExceptionToStringCmd)
 	flaggingCmd.AddCommand(flaggingAconfigStorageReadExceptionCmd)
 	rootCmd.AddCommand(flaggingCmd)
 }

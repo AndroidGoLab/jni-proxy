@@ -33,6 +33,25 @@ var buildBuildNewBuildCmd = &cobra.Command{
 	},
 }
 
+var buildBuildToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBuildServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var buildBuildGetFingerprintedPartitionsCmd = &cobra.Command{
 	Use:   "get-fingerprinted-partitions",
 	Short: "GetFingerprintedPartitions RPC",
@@ -222,8 +241,89 @@ var buildPartitionHashCodeCmd = &cobra.Command{
 	},
 }
 
+var buildPartitionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPartitionServiceClient(grpcConn)
+		req := &pb.PartitionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var buildVERSIONCmd = &cobra.Command{
+	Use:   "version",
+	Short: "VERSIONService operations",
+}
+
+var buildVERSIONToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVERSIONServiceClient(grpcConn)
+		req := &pb.VERSIONToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var buildVERSION_CODESCmd = &cobra.Command{
+	Use:   "version_codes",
+	Short: "VERSION_CODESService operations",
+}
+
+var buildVERSION_CODESToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVERSION_CODESServiceClient(grpcConn)
+		req := &pb.VERSION_CODESToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var buildVERSION_CODES_FULLCmd = &cobra.Command{
+	Use:   "version_codes_full",
+	Short: "VERSION_CODES_FULLService operations",
+}
+
+var buildVERSION_CODES_FULLToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVERSION_CODES_FULLServiceClient(grpcConn)
+		req := &pb.VERSION_CODES_FULLToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	buildBuildCmd.AddCommand(buildBuildNewBuildCmd)
+	buildBuildToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	buildBuildCmd.AddCommand(buildBuildToStringCmd)
 	buildBuildGetFingerprintedPartitionsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	buildBuildCmd.AddCommand(buildBuildGetFingerprintedPartitionsCmd)
 	buildBuildGetMajorSdkVersionCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -243,6 +343,13 @@ func init() {
 	buildPartitionCmd.AddCommand(buildPartitionGetFingerprintCmd)
 	buildPartitionCmd.AddCommand(buildPartitionGetNameCmd)
 	buildPartitionCmd.AddCommand(buildPartitionHashCodeCmd)
+	buildPartitionCmd.AddCommand(buildPartitionToStringCmd)
 	buildCmd.AddCommand(buildPartitionCmd)
+	buildVERSIONCmd.AddCommand(buildVERSIONToStringCmd)
+	buildCmd.AddCommand(buildVERSIONCmd)
+	buildVERSION_CODESCmd.AddCommand(buildVERSION_CODESToStringCmd)
+	buildCmd.AddCommand(buildVERSION_CODESCmd)
+	buildVERSION_CODES_FULLCmd.AddCommand(buildVERSION_CODES_FULLToStringCmd)
+	buildCmd.AddCommand(buildVERSION_CODES_FULLCmd)
 	rootCmd.AddCommand(buildCmd)
 }

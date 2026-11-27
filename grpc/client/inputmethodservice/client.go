@@ -249,6 +249,17 @@ func (c *KeyboardViewClient) SetVerticalCorrection(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyboardViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyboardViewOnKeyboardActionListenerClient wraps the gRPC KeyboardViewOnKeyboardActionListenerService client.
 type KeyboardViewOnKeyboardActionListenerClient struct {
 	svc pb.KeyboardViewOnKeyboardActionListenerServiceClient
@@ -316,6 +327,15 @@ func (c *KeyboardViewOnKeyboardActionListenerClient) SwipeRight(ctx context.Cont
 func (c *KeyboardViewOnKeyboardActionListenerClient) SwipeUp(ctx context.Context) error {
 	_, err := c.svc.SwipeUp(ctx, &pb.SwipeUpRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyboardViewOnKeyboardActionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyboardViewOnKeyboardActionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // KeyboardClient wraps the gRPC KeyboardService client.
@@ -421,6 +441,17 @@ func (c *KeyboardClient) SetShifted(ctx context.Context, handle int64, arg0 bool
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyboardClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyboardKeyClient wraps the gRPC KeyboardKeyService client.
 type KeyboardKeyClient struct {
 	svc pb.KeyboardKeyServiceClient
@@ -476,6 +507,36 @@ func (c *KeyboardKeyClient) SquaredDistanceFrom(ctx context.Context, arg0 int32,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyboardKeyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyboardKeyToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyboardRowClient wraps the gRPC KeyboardRowService client.
+type KeyboardRowClient struct {
+	svc pb.KeyboardRowServiceClient
+}
+
+// NewKeyboardRowClient creates a new KeyboardRow client.
+func NewKeyboardRowClient(cc grpc.ClientConnInterface) *KeyboardRowClient {
+	return &KeyboardRowClient{
+		svc: pb.NewKeyboardRowServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyboardRowClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyboardRowToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -593,6 +654,17 @@ func (c *ExtractEditTextClient) StartInternalChanges(ctx context.Context, handle
 		Handle: handle,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ExtractEditTextClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AbstractInputMethodServiceClient wraps the gRPC AbstractInputMethodServiceService client.
@@ -733,6 +805,15 @@ func (c *AbstractInputMethodServiceClient) UnregisterComponentCallbacks(ctx cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AbstractInputMethodServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractInputMethodServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AbstractInputMethodServiceAbstractInputMethodImplClient wraps the gRPC AbstractInputMethodServiceAbstractInputMethodImplService client.
 type AbstractInputMethodServiceAbstractInputMethodImplClient struct {
 	svc pb.AbstractInputMethodServiceAbstractInputMethodImplServiceClient
@@ -768,6 +849,15 @@ func (c *AbstractInputMethodServiceAbstractInputMethodImplClient) SetSessionEnab
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AbstractInputMethodServiceAbstractInputMethodImplClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractInputMethodServiceAbstractInputMethodImplToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AbstractInputMethodServiceAbstractInputMethodSessionImplClient wraps the gRPC AbstractInputMethodServiceAbstractInputMethodSessionImplService client.
@@ -853,6 +943,15 @@ func (c *AbstractInputMethodServiceAbstractInputMethodSessionImplClient) SetEnab
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AbstractInputMethodServiceAbstractInputMethodSessionImplClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AbstractInputMethodServiceAbstractInputMethodSessionImplToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputMethodServiceClient wraps the gRPC InputMethodServiceService client.
@@ -1875,6 +1974,17 @@ func (c *InputMethodServiceClient) UpdateInputViewShown(ctx context.Context, han
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputMethodServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetStylusHandwritingIdleTimeoutMax calls the GetStylusHandwritingIdleTimeoutMax RPC.
 func (c *InputMethodServiceClient) GetStylusHandwritingIdleTimeoutMax(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetStylusHandwritingIdleTimeoutMax(ctx, &pb.GetStylusHandwritingIdleTimeoutMaxRequest{
@@ -1962,6 +2072,15 @@ func (c *InputMethodServiceInputMethodImplClient) StartInput(ctx context.Context
 func (c *InputMethodServiceInputMethodImplClient) UnbindInput(ctx context.Context) error {
 	_, err := c.svc.UnbindInput(ctx, &pb.UnbindInputRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodServiceInputMethodImplClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputMethodServiceInputMethodImplToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputMethodServiceInputMethodSessionImplClient wraps the gRPC InputMethodServiceInputMethodSessionImplService client.
@@ -2052,4 +2171,34 @@ func (c *InputMethodServiceInputMethodSessionImplClient) ViewClicked(ctx context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodServiceInputMethodSessionImplClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputMethodServiceInputMethodSessionImplToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InputMethodServiceInsetsClient wraps the gRPC InputMethodServiceInsetsService client.
+type InputMethodServiceInsetsClient struct {
+	svc pb.InputMethodServiceInsetsServiceClient
+}
+
+// NewInputMethodServiceInsetsClient creates a new InputMethodServiceInsets client.
+func NewInputMethodServiceInsetsClient(cc grpc.ClientConnInterface) *InputMethodServiceInsetsClient {
+	return &InputMethodServiceInsetsClient{
+		svc: pb.NewInputMethodServiceInsetsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodServiceInsetsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputMethodServiceInsetsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

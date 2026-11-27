@@ -68,8 +68,10 @@ service UpdateSignalsRequestService {
 service UpdateSignalsRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetUpdateUri (SetUpdateUriRequest) returns (SetUpdateUriResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProtectedSignalsManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }

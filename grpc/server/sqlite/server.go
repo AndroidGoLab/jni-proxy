@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/sqlite"
@@ -16,6 +15,582 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// SQLiteDiskIOExceptionServer implements pb.SQLiteDiskIOExceptionServiceServer.
+type SQLiteDiskIOExceptionServer struct {
+	pb.UnimplementedSQLiteDiskIOExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteDiskIOExceptionServer) NewSQLiteDiskIOException(ctx context.Context, req *pb.NewSQLiteDiskIOExceptionRequest) (*pb.NewSQLiteDiskIOExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteDiskIOException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteDiskIOExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteDiskIOExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteDiskIOException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteAbortExceptionServer implements pb.SQLiteAbortExceptionServiceServer.
+type SQLiteAbortExceptionServer struct {
+	pb.UnimplementedSQLiteAbortExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteAbortExceptionServer) NewSQLiteAbortException(ctx context.Context, req *pb.NewSQLiteAbortExceptionRequest) (*pb.NewSQLiteAbortExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteAbortException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteAbortExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteAbortExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteAbortException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteDoneExceptionServer implements pb.SQLiteDoneExceptionServiceServer.
+type SQLiteDoneExceptionServer struct {
+	pb.UnimplementedSQLiteDoneExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteDoneExceptionServer) NewSQLiteDoneException(ctx context.Context, req *pb.NewSQLiteDoneExceptionRequest) (*pb.NewSQLiteDoneExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteDoneException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteDoneExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteDoneExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteDoneException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteBlobTooBigExceptionServer implements pb.SQLiteBlobTooBigExceptionServiceServer.
+type SQLiteBlobTooBigExceptionServer struct {
+	pb.UnimplementedSQLiteBlobTooBigExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteBlobTooBigExceptionServer) NewSQLiteBlobTooBigException(ctx context.Context, req *pb.NewSQLiteBlobTooBigExceptionRequest) (*pb.NewSQLiteBlobTooBigExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteBlobTooBigException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteBlobTooBigExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteBlobTooBigExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteBlobTooBigException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteConstraintExceptionServer implements pb.SQLiteConstraintExceptionServiceServer.
+type SQLiteConstraintExceptionServer struct {
+	pb.UnimplementedSQLiteConstraintExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteConstraintExceptionServer) NewSQLiteConstraintException(ctx context.Context, req *pb.NewSQLiteConstraintExceptionRequest) (*pb.NewSQLiteConstraintExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteConstraintException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteConstraintExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteConstraintExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteConstraintException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteMisuseExceptionServer implements pb.SQLiteMisuseExceptionServiceServer.
+type SQLiteMisuseExceptionServer struct {
+	pb.UnimplementedSQLiteMisuseExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteMisuseExceptionServer) NewSQLiteMisuseException(ctx context.Context, req *pb.NewSQLiteMisuseExceptionRequest) (*pb.NewSQLiteMisuseExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteMisuseException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteMisuseExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteMisuseExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteMisuseException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteExceptionServer implements pb.SQLiteExceptionServiceServer.
+type SQLiteExceptionServer struct {
+	pb.UnimplementedSQLiteExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteExceptionServer) NewSQLiteException(ctx context.Context, req *pb.NewSQLiteExceptionRequest) (*pb.NewSQLiteExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteReadOnlyDatabaseExceptionServer implements pb.SQLiteReadOnlyDatabaseExceptionServiceServer.
+type SQLiteReadOnlyDatabaseExceptionServer struct {
+	pb.UnimplementedSQLiteReadOnlyDatabaseExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteReadOnlyDatabaseExceptionServer) NewSQLiteReadOnlyDatabaseException(ctx context.Context, req *pb.NewSQLiteReadOnlyDatabaseExceptionRequest) (*pb.NewSQLiteReadOnlyDatabaseExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteReadOnlyDatabaseException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteReadOnlyDatabaseExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteReadOnlyDatabaseExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteReadOnlyDatabaseException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteOutOfMemoryExceptionServer implements pb.SQLiteOutOfMemoryExceptionServiceServer.
+type SQLiteOutOfMemoryExceptionServer struct {
+	pb.UnimplementedSQLiteOutOfMemoryExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteOutOfMemoryExceptionServer) NewSQLiteOutOfMemoryException(ctx context.Context, req *pb.NewSQLiteOutOfMemoryExceptionRequest) (*pb.NewSQLiteOutOfMemoryExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteOutOfMemoryException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteOutOfMemoryExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteOutOfMemoryExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteOutOfMemoryException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteTableLockedExceptionServer implements pb.SQLiteTableLockedExceptionServiceServer.
+type SQLiteTableLockedExceptionServer struct {
+	pb.UnimplementedSQLiteTableLockedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteTableLockedExceptionServer) NewSQLiteTableLockedException(ctx context.Context, req *pb.NewSQLiteTableLockedExceptionRequest) (*pb.NewSQLiteTableLockedExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteTableLockedException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteTableLockedExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteTableLockedExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteTableLockedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteCantOpenDatabaseExceptionServer implements pb.SQLiteCantOpenDatabaseExceptionServiceServer.
+type SQLiteCantOpenDatabaseExceptionServer struct {
+	pb.UnimplementedSQLiteCantOpenDatabaseExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteCantOpenDatabaseExceptionServer) NewSQLiteCantOpenDatabaseException(ctx context.Context, req *pb.NewSQLiteCantOpenDatabaseExceptionRequest) (*pb.NewSQLiteCantOpenDatabaseExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteCantOpenDatabaseException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteCantOpenDatabaseExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteCantOpenDatabaseExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteCantOpenDatabaseException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteFullExceptionServer implements pb.SQLiteFullExceptionServiceServer.
+type SQLiteFullExceptionServer struct {
+	pb.UnimplementedSQLiteFullExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteFullExceptionServer) NewSQLiteFullException(ctx context.Context, req *pb.NewSQLiteFullExceptionRequest) (*pb.NewSQLiteFullExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteFullException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteFullExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteFullExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteFullException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteDatabaseLockedExceptionServer implements pb.SQLiteDatabaseLockedExceptionServiceServer.
+type SQLiteDatabaseLockedExceptionServer struct {
+	pb.UnimplementedSQLiteDatabaseLockedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteDatabaseLockedExceptionServer) NewSQLiteDatabaseLockedException(ctx context.Context, req *pb.NewSQLiteDatabaseLockedExceptionRequest) (*pb.NewSQLiteDatabaseLockedExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteDatabaseLockedException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteDatabaseLockedExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteDatabaseLockedExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteDatabaseLockedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteDatabaseCorruptExceptionServer implements pb.SQLiteDatabaseCorruptExceptionServiceServer.
+type SQLiteDatabaseCorruptExceptionServer struct {
+	pb.UnimplementedSQLiteDatabaseCorruptExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteDatabaseCorruptExceptionServer) NewSQLiteDatabaseCorruptException(ctx context.Context, req *pb.NewSQLiteDatabaseCorruptExceptionRequest) (*pb.NewSQLiteDatabaseCorruptExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteDatabaseCorruptException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteDatabaseCorruptExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteDatabaseCorruptExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteDatabaseCorruptException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteDatatypeMismatchExceptionServer implements pb.SQLiteDatatypeMismatchExceptionServiceServer.
+type SQLiteDatatypeMismatchExceptionServer struct {
+	pb.UnimplementedSQLiteDatatypeMismatchExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteDatatypeMismatchExceptionServer) NewSQLiteDatatypeMismatchException(ctx context.Context, req *pb.NewSQLiteDatatypeMismatchExceptionRequest) (*pb.NewSQLiteDatatypeMismatchExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteDatatypeMismatchException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteDatatypeMismatchExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteDatatypeMismatchExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteDatatypeMismatchException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteAccessPermExceptionServer implements pb.SQLiteAccessPermExceptionServiceServer.
+type SQLiteAccessPermExceptionServer struct {
+	pb.UnimplementedSQLiteAccessPermExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteAccessPermExceptionServer) NewSQLiteAccessPermException(ctx context.Context, req *pb.NewSQLiteAccessPermExceptionRequest) (*pb.NewSQLiteAccessPermExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteAccessPermException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteAccessPermExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteAccessPermExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteAccessPermException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // SQLiteCursorServer implements pb.SQLiteCursorServiceServer.
 type SQLiteCursorServer struct {
@@ -204,6 +779,56 @@ func (s *SQLiteCursorServer) SetWindow(ctx context.Context, req *pb.SetWindowReq
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindowResponse{}, nil
+}
+
+func (s *SQLiteCursorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SQLiteBindOrColumnIndexOutOfRangeExceptionServer implements pb.SQLiteBindOrColumnIndexOutOfRangeExceptionServiceServer.
+type SQLiteBindOrColumnIndexOutOfRangeExceptionServer struct {
+	pb.UnimplementedSQLiteBindOrColumnIndexOutOfRangeExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SQLiteBindOrColumnIndexOutOfRangeExceptionServer) NewSQLiteBindOrColumnIndexOutOfRangeException(ctx context.Context, req *pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionRequest) (*pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionResponse, error) {
+	obj, err := jnipkg.NewSQLiteBindOrColumnIndexOutOfRangeException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionResponse{Result: handle}, nil
+}
+
+func (s *SQLiteBindOrColumnIndexOutOfRangeExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteBindOrColumnIndexOutOfRangeException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SQLiteQueryBuilderServer implements pb.SQLiteQueryBuilderServiceServer.
@@ -612,6 +1237,20 @@ func (s *SQLiteQueryBuilderServer) Update(ctx context.Context, req *pb.SQLiteQue
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateResponse{Result: result}, nil
+}
+
+func (s *SQLiteQueryBuilderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *SQLiteQueryBuilderServer) AppendColumns(ctx context.Context, req *pb.AppendColumnsRequest) (*pb.AppendColumnsResponse, error) {

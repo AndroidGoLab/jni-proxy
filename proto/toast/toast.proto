@@ -151,6 +151,14 @@ message ShowRequest {
 message ShowResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message MakeText3Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -185,6 +193,9 @@ message OnToastShownRequest {
 message OnToastShownResponse {
 }
 
+message CallbackToStringRequest {
+}
+
 service ToastService {
   rpc NewToast (NewToastRequest) returns (NewToastResponse);
   rpc AddCallback (AddCallbackRequest) returns (AddCallbackResponse);
@@ -204,6 +215,7 @@ service ToastService {
   rpc SetText1_1 (SetText1_1Request) returns (SetText1_1Response);
   rpc SetView (SetViewRequest) returns (SetViewResponse);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc MakeText3 (MakeText3Request) returns (MakeText3Response);
   rpc MakeText3_1 (MakeText3_1Request) returns (MakeText3_1Response);
 }
@@ -211,4 +223,5 @@ service ToastService {
 service CallbackService {
   rpc OnToastHidden (OnToastHiddenRequest) returns (OnToastHiddenResponse);
   rpc OnToastShown (OnToastShownRequest) returns (OnToastShownResponse);
+  rpc ToString (CallbackToStringRequest) returns (ToStringResponse);
 }

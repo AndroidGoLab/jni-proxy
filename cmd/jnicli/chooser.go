@@ -12,6 +12,90 @@ var chooserCmd = &cobra.Command{
 	Short: "chooser service operations",
 }
 
+var chooserAdditionalContentContractCmd = &cobra.Command{
+	Use:   "additional-content-contract",
+	Short: "AdditionalContentContractService operations",
+}
+
+var chooserAdditionalContentContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdditionalContentContractServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var chooserAdditionalContentContractColumnsCmd = &cobra.Command{
+	Use:   "additional-content-contract-columns",
+	Short: "AdditionalContentContractColumnsService operations",
+}
+
+var chooserAdditionalContentContractColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdditionalContentContractColumnsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var chooserAdditionalContentContractCursorExtraKeysCmd = &cobra.Command{
+	Use:   "additional-content-contract-cursor-extra-keys",
+	Short: "AdditionalContentContractCursorExtraKeysService operations",
+}
+
+var chooserAdditionalContentContractCursorExtraKeysToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdditionalContentContractCursorExtraKeysServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var chooserAdditionalContentContractMethodNamesCmd = &cobra.Command{
+	Use:   "additional-content-contract-method-names",
+	Short: "AdditionalContentContractMethodNamesService operations",
+}
+
+var chooserAdditionalContentContractMethodNamesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdditionalContentContractMethodNamesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var chooserTargetCmd = &cobra.Command{
 	Use:   "target",
 	Short: "TargetService operations",
@@ -169,7 +253,7 @@ var chooserTargetToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTargetServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.TargetToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -282,7 +366,7 @@ var chooserActionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewActionServiceClient(grpcConn)
-		req := &pb.ActionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -334,6 +418,22 @@ var chooserActionBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var chooserActionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var chooserTargetServiceCmd = &cobra.Command{
 	Use:   "target-service",
 	Short: "TargetServiceService operations",
@@ -373,6 +473,22 @@ var chooserTargetServiceOnGetChooserTargetsCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnGetChooserTargets(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var chooserTargetServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTargetServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -506,7 +622,31 @@ var chooserResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var chooserResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	chooserAdditionalContentContractCmd.AddCommand(chooserAdditionalContentContractToStringCmd)
+	chooserCmd.AddCommand(chooserAdditionalContentContractCmd)
+	chooserAdditionalContentContractColumnsCmd.AddCommand(chooserAdditionalContentContractColumnsToStringCmd)
+	chooserCmd.AddCommand(chooserAdditionalContentContractColumnsCmd)
+	chooserAdditionalContentContractCursorExtraKeysCmd.AddCommand(chooserAdditionalContentContractCursorExtraKeysToStringCmd)
+	chooserCmd.AddCommand(chooserAdditionalContentContractCursorExtraKeysCmd)
+	chooserAdditionalContentContractMethodNamesCmd.AddCommand(chooserAdditionalContentContractMethodNamesToStringCmd)
+	chooserCmd.AddCommand(chooserAdditionalContentContractMethodNamesCmd)
 	chooserTargetNewTargetCmd.Flags().String("arg0", "", "arg0 (string)")
 	chooserTargetNewTargetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	chooserTargetNewTargetCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
@@ -542,12 +682,14 @@ func init() {
 	chooserActionCmd.AddCommand(chooserActionWriteToParcelCmd)
 	chooserCmd.AddCommand(chooserActionCmd)
 	chooserActionBuilderCmd.AddCommand(chooserActionBuilderBuildCmd)
+	chooserActionBuilderCmd.AddCommand(chooserActionBuilderToStringCmd)
 	chooserCmd.AddCommand(chooserActionBuilderCmd)
 	chooserTargetServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	chooserTargetServiceCmd.AddCommand(chooserTargetServiceOnBindCmd)
 	chooserTargetServiceOnGetChooserTargetsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	chooserTargetServiceOnGetChooserTargetsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	chooserTargetServiceCmd.AddCommand(chooserTargetServiceOnGetChooserTargetsCmd)
+	chooserTargetServiceCmd.AddCommand(chooserTargetServiceToStringCmd)
 	chooserCmd.AddCommand(chooserTargetServiceCmd)
 	chooserResultCmd.AddCommand(chooserResultDescribeContentsCmd)
 	chooserResultEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -559,6 +701,7 @@ func init() {
 	chooserResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	chooserResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	chooserResultCmd.AddCommand(chooserResultWriteToParcelCmd)
+	chooserResultCmd.AddCommand(chooserResultToStringCmd)
 	chooserCmd.AddCommand(chooserResultCmd)
 	rootCmd.AddCommand(chooserCmd)
 }

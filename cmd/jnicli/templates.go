@@ -121,6 +121,25 @@ var templatesThumbnailTemplateIsActiveCmd = &cobra.Command{
 	},
 }
 
+var templatesThumbnailTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewThumbnailTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var templatesControlTemplateCmd = &cobra.Command{
 	Use:   "control-template",
 	Short: "ControlTemplateService operations",
@@ -151,6 +170,22 @@ var templatesControlTemplateGetTemplateTypeCmd = &cobra.Command{
 		client := pb.NewControlTemplateServiceClient(grpcConn)
 		req := &pb.ControlTemplateGetTemplateTypeRequest{}
 		resp, err := client.GetTemplateType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var templatesControlTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlTemplateServiceClient(grpcConn)
+		req := &pb.ControlTemplateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -226,6 +261,25 @@ var templatesStatelessTemplateGetTemplateTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetTemplateType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var templatesStatelessTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatelessTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -332,6 +386,25 @@ var templatesToggleRangeTemplateIsCheckedCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.IsChecked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var templatesToggleRangeTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewToggleRangeTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -492,6 +565,25 @@ var templatesRangeTemplateGetTemplateTypeCmd = &cobra.Command{
 	},
 }
 
+var templatesRangeTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangeTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var templatesTemperatureControlTemplateCmd = &cobra.Command{
 	Use:   "temperature-control-template",
 	Short: "TemperatureControlTemplateService operations",
@@ -623,6 +715,25 @@ var templatesTemperatureControlTemplateGetTemplateTypeCmd = &cobra.Command{
 	},
 }
 
+var templatesTemperatureControlTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTemperatureControlTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var templatesToggleTemplateCmd = &cobra.Command{
 	Use:   "toggle-template",
 	Short: "ToggleTemplateService operations",
@@ -700,6 +811,25 @@ var templatesToggleTemplateIsCheckedCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.IsChecked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var templatesToggleTemplateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewToggleTemplateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -816,6 +946,25 @@ var templatesControlButtonWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var templatesControlButtonToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlButtonServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	templatesThumbnailTemplateNewThumbnailTemplateCmd.Flags().String("arg0", "", "arg0 (string)")
 	templatesThumbnailTemplateNewThumbnailTemplateCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -830,9 +979,12 @@ func init() {
 	templatesThumbnailTemplateCmd.AddCommand(templatesThumbnailTemplateGetThumbnailCmd)
 	templatesThumbnailTemplateIsActiveCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesThumbnailTemplateCmd.AddCommand(templatesThumbnailTemplateIsActiveCmd)
+	templatesThumbnailTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesThumbnailTemplateCmd.AddCommand(templatesThumbnailTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesThumbnailTemplateCmd)
 	templatesControlTemplateCmd.AddCommand(templatesControlTemplateGetTemplateIdCmd)
 	templatesControlTemplateCmd.AddCommand(templatesControlTemplateGetTemplateTypeCmd)
+	templatesControlTemplateCmd.AddCommand(templatesControlTemplateToStringCmd)
 	templatesControlTemplateCmd.AddCommand(templatesControlTemplateGetErrorTemplateCmd)
 	templatesControlTemplateCmd.AddCommand(templatesControlTemplateGetNoTemplateObjectCmd)
 	templatesCmd.AddCommand(templatesControlTemplateCmd)
@@ -840,6 +992,8 @@ func init() {
 	templatesStatelessTemplateCmd.AddCommand(templatesStatelessTemplateNewStatelessTemplateCmd)
 	templatesStatelessTemplateGetTemplateTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesStatelessTemplateCmd.AddCommand(templatesStatelessTemplateGetTemplateTypeCmd)
+	templatesStatelessTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesStatelessTemplateCmd.AddCommand(templatesStatelessTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesStatelessTemplateCmd)
 	templatesToggleRangeTemplateNewToggleRangeTemplateCmd.Flags().String("arg0", "", "arg0 (string)")
 	templatesToggleRangeTemplateNewToggleRangeTemplateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -853,6 +1007,8 @@ func init() {
 	templatesToggleRangeTemplateCmd.AddCommand(templatesToggleRangeTemplateGetTemplateTypeCmd)
 	templatesToggleRangeTemplateIsCheckedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesToggleRangeTemplateCmd.AddCommand(templatesToggleRangeTemplateIsCheckedCmd)
+	templatesToggleRangeTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesToggleRangeTemplateCmd.AddCommand(templatesToggleRangeTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesToggleRangeTemplateCmd)
 	templatesRangeTemplateNewRangeTemplateCmd.Flags().String("arg0", "", "arg0 (string)")
 	templatesRangeTemplateNewRangeTemplateCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -873,6 +1029,8 @@ func init() {
 	templatesRangeTemplateCmd.AddCommand(templatesRangeTemplateGetStepValueCmd)
 	templatesRangeTemplateGetTemplateTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesRangeTemplateCmd.AddCommand(templatesRangeTemplateGetTemplateTypeCmd)
+	templatesRangeTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesRangeTemplateCmd.AddCommand(templatesRangeTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesRangeTemplateCmd)
 	templatesTemperatureControlTemplateNewTemperatureControlTemplateCmd.Flags().String("arg0", "", "arg0 (string)")
 	templatesTemperatureControlTemplateNewTemperatureControlTemplateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -890,6 +1048,8 @@ func init() {
 	templatesTemperatureControlTemplateCmd.AddCommand(templatesTemperatureControlTemplateGetTemplateCmd)
 	templatesTemperatureControlTemplateGetTemplateTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesTemperatureControlTemplateCmd.AddCommand(templatesTemperatureControlTemplateGetTemplateTypeCmd)
+	templatesTemperatureControlTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesTemperatureControlTemplateCmd.AddCommand(templatesTemperatureControlTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesTemperatureControlTemplateCmd)
 	templatesToggleTemplateNewToggleTemplateCmd.Flags().String("arg0", "", "arg0 (string)")
 	templatesToggleTemplateNewToggleTemplateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -900,6 +1060,8 @@ func init() {
 	templatesToggleTemplateCmd.AddCommand(templatesToggleTemplateGetTemplateTypeCmd)
 	templatesToggleTemplateIsCheckedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	templatesToggleTemplateCmd.AddCommand(templatesToggleTemplateIsCheckedCmd)
+	templatesToggleTemplateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesToggleTemplateCmd.AddCommand(templatesToggleTemplateToStringCmd)
 	templatesCmd.AddCommand(templatesToggleTemplateCmd)
 	templatesControlButtonNewControlButtonCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	templatesControlButtonNewControlButtonCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -914,6 +1076,8 @@ func init() {
 	templatesControlButtonWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	templatesControlButtonWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	templatesControlButtonCmd.AddCommand(templatesControlButtonWriteToParcelCmd)
+	templatesControlButtonToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	templatesControlButtonCmd.AddCommand(templatesControlButtonToStringCmd)
 	templatesCmd.AddCommand(templatesControlButtonCmd)
 	rootCmd.AddCommand(templatesCmd)
 }

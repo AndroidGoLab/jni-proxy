@@ -52,6 +52,22 @@ var textserviceSpellCheckerServiceOnBindCmd = &cobra.Command{
 	},
 }
 
+var textserviceSpellCheckerServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textserviceSpellCheckerServiceSessionCmd = &cobra.Command{
 	Use:   "spell-checker-service-session",
 	Short: "SpellCheckerServiceSessionService operations",
@@ -222,6 +238,22 @@ var textserviceSpellCheckerServiceSessionOnGetSuggestionsMultipleCmd = &cobra.Co
 	},
 }
 
+var textserviceSpellCheckerServiceSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerServiceSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textserviceTextInfoCmd = &cobra.Command{
 	Use:   "text-info",
 	Short: "TextInfoService operations",
@@ -359,6 +391,25 @@ var textserviceTextInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textserviceTextInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextInfoServiceClient(grpcConn)
+		req := &pb.TextInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -629,6 +680,25 @@ var textserviceSpellCheckerSubtypeWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textserviceSpellCheckerSubtypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerSubtypeServiceClient(grpcConn)
+		req := &pb.TextInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textserviceSentenceSuggestionsInfoCmd = &cobra.Command{
 	Use:   "sentence-suggestions-info",
 	Short: "SentenceSuggestionsInfoService operations",
@@ -782,6 +852,25 @@ var textserviceSentenceSuggestionsInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textserviceSentenceSuggestionsInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSentenceSuggestionsInfoServiceClient(grpcConn)
+		req := &pb.TextInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textserviceSpellCheckerSessionCmd = &cobra.Command{
 	Use:   "spell-checker-session",
 	Short: "SpellCheckerSessionService operations",
@@ -920,6 +1009,22 @@ var textserviceSpellCheckerSessionIsSessionDisconnectedCmd = &cobra.Command{
 	},
 }
 
+var textserviceSpellCheckerSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerSessionServiceClient(grpcConn)
+		req := &pb.SpellCheckerSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textserviceSpellCheckerSessionSpellCheckerSessionListenerCmd = &cobra.Command{
 	Use:   "spell-checker-session-spell-checker-session-listener",
 	Short: "SpellCheckerSessionSpellCheckerSessionListenerService operations",
@@ -956,6 +1061,22 @@ var textserviceSpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnGetSuggestions(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textserviceSpellCheckerSessionSpellCheckerSessionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerSessionSpellCheckerSessionListenerServiceClient(grpcConn)
+		req := &pb.SpellCheckerSessionSpellCheckerSessionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1025,6 +1146,22 @@ var textserviceSpellCheckerSessionSpellCheckerSessionParamsShouldReferToSpellChe
 		client := pb.NewSpellCheckerSessionSpellCheckerSessionParamsServiceClient(grpcConn)
 		req := &pb.ShouldReferToSpellCheckerLanguageSettingsRequest{}
 		resp, err := client.ShouldReferToSpellCheckerLanguageSettings(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textserviceSpellCheckerSessionSpellCheckerSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerSessionSpellCheckerSessionParamsServiceClient(grpcConn)
+		req := &pb.SpellCheckerSessionSpellCheckerSessionParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1131,6 +1268,22 @@ var textserviceTextServicesManagerNewSpellCheckerSession3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.NewSpellCheckerSession3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textserviceTextServicesManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextServicesManagerServiceClient(grpcConn)
+		req := &pb.TextServicesManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1322,6 +1475,25 @@ var textserviceSuggestionsInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textserviceSuggestionsInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSuggestionsInfoServiceClient(grpcConn)
+		req := &pb.TextInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1525,10 +1697,27 @@ var textserviceSpellCheckerInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textserviceSpellCheckerInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpellCheckerInfoServiceClient(grpcConn)
+		req := &pb.SpellCheckerInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	textserviceSpellCheckerServiceCmd.AddCommand(textserviceSpellCheckerServiceCreateSessionCmd)
 	textserviceSpellCheckerServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSpellCheckerServiceCmd.AddCommand(textserviceSpellCheckerServiceOnBindCmd)
+	textserviceSpellCheckerServiceCmd.AddCommand(textserviceSpellCheckerServiceToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerServiceCmd)
 	textserviceSpellCheckerServiceSessionCmd.AddCommand(textserviceSpellCheckerServiceSessionGetBundleCmd)
 	textserviceSpellCheckerServiceSessionCmd.AddCommand(textserviceSpellCheckerServiceSessionGetLocaleCmd)
@@ -1546,6 +1735,7 @@ func init() {
 	textserviceSpellCheckerServiceSessionOnGetSuggestionsMultipleCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceSpellCheckerServiceSessionOnGetSuggestionsMultipleCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	textserviceSpellCheckerServiceSessionCmd.AddCommand(textserviceSpellCheckerServiceSessionOnGetSuggestionsMultipleCmd)
+	textserviceSpellCheckerServiceSessionCmd.AddCommand(textserviceSpellCheckerServiceSessionToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerServiceSessionCmd)
 	textserviceTextInfoNewTextInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceTextInfoCmd.AddCommand(textserviceTextInfoNewTextInfoCmd)
@@ -1563,6 +1753,8 @@ func init() {
 	textserviceTextInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceTextInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceTextInfoCmd.AddCommand(textserviceTextInfoWriteToParcelCmd)
+	textserviceTextInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textserviceTextInfoCmd.AddCommand(textserviceTextInfoToStringCmd)
 	textserviceCmd.AddCommand(textserviceTextInfoCmd)
 	textserviceSpellCheckerSubtypeNewSpellCheckerSubtypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textserviceSpellCheckerSubtypeNewSpellCheckerSubtypeCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1598,6 +1790,8 @@ func init() {
 	textserviceSpellCheckerSubtypeWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSpellCheckerSubtypeWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceSpellCheckerSubtypeCmd.AddCommand(textserviceSpellCheckerSubtypeWriteToParcelCmd)
+	textserviceSpellCheckerSubtypeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textserviceSpellCheckerSubtypeCmd.AddCommand(textserviceSpellCheckerSubtypeToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerSubtypeCmd)
 	textserviceSentenceSuggestionsInfoNewSentenceSuggestionsInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSentenceSuggestionsInfoCmd.AddCommand(textserviceSentenceSuggestionsInfoNewSentenceSuggestionsInfoCmd)
@@ -1618,6 +1812,8 @@ func init() {
 	textserviceSentenceSuggestionsInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSentenceSuggestionsInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceSentenceSuggestionsInfoCmd.AddCommand(textserviceSentenceSuggestionsInfoWriteToParcelCmd)
+	textserviceSentenceSuggestionsInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textserviceSentenceSuggestionsInfoCmd.AddCommand(textserviceSentenceSuggestionsInfoToStringCmd)
 	textserviceCmd.AddCommand(textserviceSentenceSuggestionsInfoCmd)
 	textserviceSpellCheckerSessionCmd.AddCommand(textserviceSpellCheckerSessionCancelCmd)
 	textserviceSpellCheckerSessionCmd.AddCommand(textserviceSpellCheckerSessionCloseCmd)
@@ -1633,16 +1829,19 @@ func init() {
 	textserviceSpellCheckerSessionGetSuggestions3_1Cmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	textserviceSpellCheckerSessionCmd.AddCommand(textserviceSpellCheckerSessionGetSuggestions3_1Cmd)
 	textserviceSpellCheckerSessionCmd.AddCommand(textserviceSpellCheckerSessionIsSessionDisconnectedCmd)
+	textserviceSpellCheckerSessionCmd.AddCommand(textserviceSpellCheckerSessionToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerSessionCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionListenerOnGetSentenceSuggestionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSpellCheckerSessionSpellCheckerSessionListenerCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionListenerOnGetSentenceSuggestionsCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSpellCheckerSessionSpellCheckerSessionListenerCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionListenerOnGetSuggestionsCmd)
+	textserviceSpellCheckerSessionSpellCheckerSessionListenerCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionListenerToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionListenerCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsGetExtrasCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsGetLocaleCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsGetSupportedAttributesCmd)
 	textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsShouldReferToSpellCheckerLanguageSettingsCmd)
+	textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerSessionSpellCheckerSessionParamsCmd)
 	textserviceTextServicesManagerCmd.AddCommand(textserviceTextServicesManagerGetCurrentSpellCheckerInfoCmd)
 	textserviceTextServicesManagerCmd.AddCommand(textserviceTextServicesManagerGetEnabledSpellCheckerInfosCmd)
@@ -1656,6 +1855,7 @@ func init() {
 	textserviceTextServicesManagerNewSpellCheckerSession3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textserviceTextServicesManagerNewSpellCheckerSession3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textserviceTextServicesManagerCmd.AddCommand(textserviceTextServicesManagerNewSpellCheckerSession3_1Cmd)
+	textserviceTextServicesManagerCmd.AddCommand(textserviceTextServicesManagerToStringCmd)
 	textserviceCmd.AddCommand(textserviceTextServicesManagerCmd)
 	textserviceSuggestionsInfoNewSuggestionsInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSuggestionsInfoCmd.AddCommand(textserviceSuggestionsInfoNewSuggestionsInfoCmd)
@@ -1680,6 +1880,8 @@ func init() {
 	textserviceSuggestionsInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSuggestionsInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceSuggestionsInfoCmd.AddCommand(textserviceSuggestionsInfoWriteToParcelCmd)
+	textserviceSuggestionsInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textserviceSuggestionsInfoCmd.AddCommand(textserviceSuggestionsInfoToStringCmd)
 	textserviceCmd.AddCommand(textserviceSuggestionsInfoCmd)
 	textserviceSpellCheckerInfoCmd.AddCommand(textserviceSpellCheckerInfoDescribeContentsCmd)
 	textserviceSpellCheckerInfoCmd.AddCommand(textserviceSpellCheckerInfoGetComponentCmd)
@@ -1697,6 +1899,7 @@ func init() {
 	textserviceSpellCheckerInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textserviceSpellCheckerInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textserviceSpellCheckerInfoCmd.AddCommand(textserviceSpellCheckerInfoWriteToParcelCmd)
+	textserviceSpellCheckerInfoCmd.AddCommand(textserviceSpellCheckerInfoToStringCmd)
 	textserviceCmd.AddCommand(textserviceSpellCheckerInfoCmd)
 	rootCmd.AddCommand(textserviceCmd)
 }

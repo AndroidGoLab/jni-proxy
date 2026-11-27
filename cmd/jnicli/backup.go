@@ -80,6 +80,22 @@ var backupHelperWriteNewStateDescriptionCmd = &cobra.Command{
 	},
 }
 
+var backupHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHelperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var backupFullBackupDataOutputCmd = &cobra.Command{
 	Use:   "full-backup-data-output",
 	Short: "FullBackupDataOutputService operations",
@@ -110,6 +126,22 @@ var backupFullBackupDataOutputGetTransportFlagsCmd = &cobra.Command{
 		client := pb.NewFullBackupDataOutputServiceClient(grpcConn)
 		req := &pb.GetTransportFlagsRequest{}
 		resp, err := client.GetTransportFlags(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var backupFullBackupDataOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFullBackupDataOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -211,6 +243,22 @@ var backupDataInputSkipEntityDataCmd = &cobra.Command{
 	},
 }
 
+var backupDataInputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataInputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var backupRestoreObserverCmd = &cobra.Command{
 	Use:   "restore-observer",
 	Short: "RestoreObserverService operations",
@@ -269,6 +317,22 @@ var backupRestoreObserverRestoreStartingCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.RestoreStarting(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var backupRestoreObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRestoreObserverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -378,6 +442,25 @@ var backupAgentHelperOnRestoreCmd = &cobra.Command{
 	},
 }
 
+var backupAgentHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAgentHelperServiceClient(grpcConn)
+		req := &pb.AgentHelperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var backupManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -458,6 +541,25 @@ var backupManagerRequestRestoreCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.RequestRestore(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var backupManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -586,6 +688,25 @@ var backupSharedPreferencesBackupHelperWriteNewStateDescriptionCmd = &cobra.Comm
 	},
 }
 
+var backupSharedPreferencesBackupHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSharedPreferencesBackupHelperServiceClient(grpcConn)
+		req := &pb.SharedPreferencesBackupHelperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var backupDataOutputCmd = &cobra.Command{
 	Use:   "data-output",
 	Short: "DataOutputService operations",
@@ -660,6 +781,22 @@ var backupDataOutputWriteEntityHeaderCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteEntityHeader(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var backupDataOutputToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataOutputServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -892,6 +1029,22 @@ var backupAgentOnRestoreFinishedCmd = &cobra.Command{
 	},
 }
 
+var backupAgentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAgentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var backupDataInputStreamCmd = &cobra.Command{
 	Use:   "data-input-stream",
 	Short: "DataInputStreamService operations",
@@ -982,6 +1135,22 @@ var backupDataInputStreamSizeCmd = &cobra.Command{
 		client := pb.NewDataInputStreamServiceClient(grpcConn)
 		req := &pb.SizeRequest{}
 		resp, err := client.Size(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var backupDataInputStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataInputStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1088,6 +1257,25 @@ var backupFileBackupHelperWriteNewStateDescriptionCmd = &cobra.Command{
 	},
 }
 
+var backupFileBackupHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFileBackupHelperServiceClient(grpcConn)
+		req := &pb.FileBackupHelperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	backupHelperPerformBackupCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupHelperPerformBackupCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1097,9 +1285,11 @@ func init() {
 	backupHelperCmd.AddCommand(backupHelperRestoreEntityCmd)
 	backupHelperWriteNewStateDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupHelperCmd.AddCommand(backupHelperWriteNewStateDescriptionCmd)
+	backupHelperCmd.AddCommand(backupHelperToStringCmd)
 	backupCmd.AddCommand(backupHelperCmd)
 	backupFullBackupDataOutputCmd.AddCommand(backupFullBackupDataOutputGetQuotaCmd)
 	backupFullBackupDataOutputCmd.AddCommand(backupFullBackupDataOutputGetTransportFlagsCmd)
+	backupFullBackupDataOutputCmd.AddCommand(backupFullBackupDataOutputToStringCmd)
 	backupCmd.AddCommand(backupFullBackupDataOutputCmd)
 	backupDataInputCmd.AddCommand(backupDataInputGetDataSizeCmd)
 	backupDataInputCmd.AddCommand(backupDataInputGetKeyCmd)
@@ -1109,6 +1299,7 @@ func init() {
 	backupDataInputCmd.AddCommand(backupDataInputReadEntityDataCmd)
 	backupDataInputCmd.AddCommand(backupDataInputReadNextHeaderCmd)
 	backupDataInputCmd.AddCommand(backupDataInputSkipEntityDataCmd)
+	backupDataInputCmd.AddCommand(backupDataInputToStringCmd)
 	backupCmd.AddCommand(backupDataInputCmd)
 	backupRestoreObserverOnUpdateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	backupRestoreObserverOnUpdateCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1117,6 +1308,7 @@ func init() {
 	backupRestoreObserverCmd.AddCommand(backupRestoreObserverRestoreFinishedCmd)
 	backupRestoreObserverRestoreStartingCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	backupRestoreObserverCmd.AddCommand(backupRestoreObserverRestoreStartingCmd)
+	backupRestoreObserverCmd.AddCommand(backupRestoreObserverToStringCmd)
 	backupCmd.AddCommand(backupRestoreObserverCmd)
 	backupAgentHelperCmd.AddCommand(backupAgentHelperNewAgentHelperCmd)
 	backupAgentHelperAddHelperCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1133,6 +1325,8 @@ func init() {
 	backupAgentHelperOnRestoreCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	backupAgentHelperOnRestoreCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	backupAgentHelperCmd.AddCommand(backupAgentHelperOnRestoreCmd)
+	backupAgentHelperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	backupAgentHelperCmd.AddCommand(backupAgentHelperToStringCmd)
 	backupCmd.AddCommand(backupAgentHelperCmd)
 	backupManagerNewManagerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupManagerCmd.AddCommand(backupManagerNewManagerCmd)
@@ -1144,6 +1338,8 @@ func init() {
 	backupManagerRequestRestoreCmd.Flags().Int64("handle", 0, "handle (int64)")
 	backupManagerRequestRestoreCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupManagerCmd.AddCommand(backupManagerRequestRestoreCmd)
+	backupManagerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	backupManagerCmd.AddCommand(backupManagerToStringCmd)
 	backupManagerDataChanged1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	backupManagerDataChanged1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	backupManagerCmd.AddCommand(backupManagerDataChanged1_1Cmd)
@@ -1162,6 +1358,8 @@ func init() {
 	backupSharedPreferencesBackupHelperWriteNewStateDescriptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	backupSharedPreferencesBackupHelperWriteNewStateDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupSharedPreferencesBackupHelperCmd.AddCommand(backupSharedPreferencesBackupHelperWriteNewStateDescriptionCmd)
+	backupSharedPreferencesBackupHelperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	backupSharedPreferencesBackupHelperCmd.AddCommand(backupSharedPreferencesBackupHelperToStringCmd)
 	backupCmd.AddCommand(backupSharedPreferencesBackupHelperCmd)
 	backupDataOutputCmd.AddCommand(backupDataOutputGetQuotaCmd)
 	backupDataOutputCmd.AddCommand(backupDataOutputGetTransportFlagsCmd)
@@ -1171,6 +1369,7 @@ func init() {
 	backupDataOutputWriteEntityHeaderCmd.Flags().String("arg0", "", "arg0 (string)")
 	backupDataOutputWriteEntityHeaderCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	backupDataOutputCmd.AddCommand(backupDataOutputWriteEntityHeaderCmd)
+	backupDataOutputCmd.AddCommand(backupDataOutputToStringCmd)
 	backupCmd.AddCommand(backupDataOutputCmd)
 	backupAgentFullBackupFileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupAgentFullBackupFileCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1202,6 +1401,7 @@ func init() {
 	backupAgentOnRestoreFileCmd.Flags().Int64("arg5", 0, "arg5 (int64)")
 	backupAgentCmd.AddCommand(backupAgentOnRestoreFileCmd)
 	backupAgentCmd.AddCommand(backupAgentOnRestoreFinishedCmd)
+	backupAgentCmd.AddCommand(backupAgentToStringCmd)
 	backupCmd.AddCommand(backupAgentCmd)
 	backupDataInputStreamCmd.AddCommand(backupDataInputStreamGetKeyCmd)
 	backupDataInputStreamCmd.AddCommand(backupDataInputStreamRead0Cmd)
@@ -1212,6 +1412,7 @@ func init() {
 	backupDataInputStreamRead3_2Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	backupDataInputStreamCmd.AddCommand(backupDataInputStreamRead3_2Cmd)
 	backupDataInputStreamCmd.AddCommand(backupDataInputStreamSizeCmd)
+	backupDataInputStreamCmd.AddCommand(backupDataInputStreamToStringCmd)
 	backupCmd.AddCommand(backupDataInputStreamCmd)
 	backupFileBackupHelperNewFileBackupHelperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupFileBackupHelperNewFileBackupHelperCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1227,6 +1428,8 @@ func init() {
 	backupFileBackupHelperWriteNewStateDescriptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	backupFileBackupHelperWriteNewStateDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	backupFileBackupHelperCmd.AddCommand(backupFileBackupHelperWriteNewStateDescriptionCmd)
+	backupFileBackupHelperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	backupFileBackupHelperCmd.AddCommand(backupFileBackupHelperToStringCmd)
 	backupCmd.AddCommand(backupFileBackupHelperCmd)
 	rootCmd.AddCommand(backupCmd)
 }

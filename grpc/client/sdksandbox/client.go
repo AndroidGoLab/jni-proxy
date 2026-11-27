@@ -43,6 +43,17 @@ func (c *RequestSurfacePackageExceptionClient) GetRequestSurfacePackageErrorCode
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RequestSurfacePackageExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SandboxedSdkProviderClient wraps the gRPC SandboxedSdkProviderService client.
 type SandboxedSdkProviderClient struct {
 	svc pb.SandboxedSdkProviderServiceClient
@@ -99,6 +110,15 @@ func (c *SandboxedSdkProviderClient) OnLoadSdk(ctx context.Context, arg0 int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SandboxedSdkProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SandboxedSdkProviderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -192,6 +212,15 @@ func (c *SdkSandboxManagerClient) UnregisterAppOwnedSdkSandboxInterface(ctx cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SdkSandboxManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SdkSandboxManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetSdkSandboxState calls the GetSdkSandboxState RPC.
 func (c *SdkSandboxManagerClient) GetSdkSandboxState(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetSdkSandboxState(ctx, &pb.GetSdkSandboxStateRequest{})
@@ -217,6 +246,15 @@ func NewSdkSandboxManagerSdkSandboxProcessDeathCallbackClient(cc grpc.ClientConn
 func (c *SdkSandboxManagerSdkSandboxProcessDeathCallbackClient) OnSdkSandboxDied(ctx context.Context) error {
 	_, err := c.svc.OnSdkSandboxDied(ctx, &pb.OnSdkSandboxDiedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SdkSandboxManagerSdkSandboxProcessDeathCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SdkSandboxManagerSdkSandboxProcessDeathCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SandboxedSdkClient wraps the gRPC SandboxedSdkService client.
@@ -272,6 +310,17 @@ func (c *SandboxedSdkClient) WriteToParcel(ctx context.Context, handle int64, ar
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SandboxedSdkClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AppOwnedSdkSandboxInterfaceClient wraps the gRPC AppOwnedSdkSandboxInterfaceService client.
@@ -340,6 +389,17 @@ func (c *AppOwnedSdkSandboxInterfaceClient) WriteToParcel(ctx context.Context, h
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AppOwnedSdkSandboxInterfaceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LoadSdkExceptionClient wraps the gRPC LoadSdkExceptionService client.
 type LoadSdkExceptionClient struct {
 	svc pb.LoadSdkExceptionServiceClient
@@ -393,4 +453,15 @@ func (c *LoadSdkExceptionClient) WriteToParcel(ctx context.Context, handle int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LoadSdkExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

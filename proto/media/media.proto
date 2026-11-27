@@ -471,6 +471,10 @@ message ScanFile2_1Request {
 message ScanFile2_1Response {
 }
 
+message ScannerConnectionToStringRequest {
+  int64 handle = 1;
+}
+
 message ScanFile4Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -527,6 +531,10 @@ message SetMediaDrmSessionRequest {
 }
 
 message SetMediaDrmSessionResponse {
+}
+
+message CryptoToStringRequest {
+  int64 handle = 1;
 }
 
 message IsCryptoSchemeSupportedRequest {
@@ -726,6 +734,10 @@ message GetTrackIndexResponse {
   int32 result = 1;
 }
 
+message SubtitleDataToStringRequest {
+  int64 handle = 1;
+}
+
 message NewAsyncPlayerRequest {
   string arg0 = 1;
 }
@@ -763,6 +775,22 @@ message StopRequest {
 message StopResponse {
 }
 
+message AsyncPlayerToStringRequest {
+  int64 handle = 1;
+}
+
+message NewDrmResetExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewDrmResetExceptionResponse {
+  int64 result = 1;
+}
+
+message DrmResetExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 message GetDescriptorRequest {
 }
 
@@ -782,6 +810,18 @@ message GetStandardRequest {
 
 message GetStandardResponse {
   int32 result = 1;
+}
+
+message NewNotProvisionedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewNotProvisionedExceptionResponse {
+  int64 result = 1;
+}
+
+message NotProvisionedExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message CancelSessionCommandRequest {
@@ -1459,6 +1499,10 @@ message SetMediaCasSessionRequest {
 message SetMediaCasSessionResponse {
 }
 
+message DescramblerToStringRequest {
+  int64 handle = 1;
+}
+
 message GetExcludeUidsRequest {
 }
 
@@ -1596,6 +1640,10 @@ message SetSynchronizationModeResponse {
   bool result = 1;
 }
 
+message RemoteControllerToStringRequest {
+  int64 handle = 1;
+}
+
 message OnClientChangeRequest {
   bool arg0 = 1;
 }
@@ -1674,6 +1722,10 @@ message StartRequest {
 }
 
 message StartResponse {
+}
+
+message MuxerToStringRequest {
+  int64 handle = 1;
 }
 
 message GetSupportedHdrTypesRequest {
@@ -1913,6 +1965,10 @@ message SetTransportControlFlagsRequest {
 message SetTransportControlFlagsResponse {
 }
 
+message RemoteControlClientToStringRequest {
+  int64 handle = 1;
+}
+
 message CloneRequest {
 }
 
@@ -1984,6 +2040,10 @@ message GetMetaDataResponse {
 }
 
 message TimedMetaDataGetTimestampRequest {
+  int64 handle = 1;
+}
+
+message TimedMetaDataToStringRequest {
   int64 handle = 1;
 }
 
@@ -2085,6 +2145,10 @@ message SetPrivateDataRequest {
 }
 
 message SetPrivateDataResponse {
+}
+
+message CasToStringRequest {
+  int64 handle = 1;
 }
 
 message EnumeratePluginsRequest {
@@ -2428,6 +2492,10 @@ message SetToleranceResponse {
   int64 result = 1;
 }
 
+message SyncParamsToStringRequest {
+  int64 handle = 1;
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -2472,6 +2540,10 @@ message PlayRequest {
 }
 
 message PlayResponse {
+}
+
+message ActionSoundToStringRequest {
+  int64 handle = 1;
 }
 
 message MustPlayShutterSoundRequest {
@@ -2836,6 +2908,10 @@ message SetPropertyStringRequest {
 }
 
 message SetPropertyStringResponse {
+}
+
+message DrmToStringRequest {
+  int64 handle = 1;
 }
 
 message GetMaxSecurityLevelRequest {
@@ -3948,6 +4024,10 @@ message Session2CommandWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message Session2CommandToStringRequest {
+  int64 handle = 1;
+}
+
 message GetResultCodeRequest {
 }
 
@@ -4325,6 +4405,10 @@ message CryptoExceptionGetOemErrorRequest {
 }
 
 message CryptoExceptionGetVendorErrorRequest {
+  int64 handle = 1;
+}
+
+message CryptoExceptionToStringRequest {
   int64 handle = 1;
 }
 
@@ -4768,6 +4852,10 @@ message SetAttributeRequest {
 }
 
 message SetAttributeResponse {
+}
+
+message ExifInterfaceToStringRequest {
+  int64 handle = 1;
 }
 
 message IsSupportedMimeTypeRequest {
@@ -5540,6 +5628,10 @@ message Write4_4Response {
   int32 result = 1;
 }
 
+message AudioTrackToStringRequest {
+  int64 handle = 1;
+}
+
 message AudioTrackGetMaxVolumeRequest {
   int64 handle = 1;
 }
@@ -6010,6 +6102,18 @@ message GetHdrFormatRequest {
 
 message GetHdrFormatResponse {
   int32 result = 1;
+}
+
+message NewResourceBusyExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewResourceBusyExceptionResponse {
+  int64 result = 1;
+}
+
+message ResourceBusyExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message BroadcastSessionCommandRequest {
@@ -6539,6 +6643,10 @@ message NewThumbnailUtilsRequest {
 
 message NewThumbnailUtilsResponse {
   int64 result = 1;
+}
+
+message ThumbnailUtilsToStringRequest {
+  int64 handle = 1;
 }
 
 message CreateAudioThumbnail3Request {
@@ -7142,6 +7250,10 @@ message SetSyncParamsRequest {
 message SetSyncParamsResponse {
 }
 
+message SyncToStringRequest {
+  int64 handle = 1;
+}
+
 message SyncOnErrorListenerOnErrorRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -7164,6 +7276,30 @@ message SetPreferredMicrophoneFieldDimensionResponse {
   bool result = 1;
 }
 
+message NewUnsupportedSchemeExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewUnsupportedSchemeExceptionResponse {
+  int64 result = 1;
+}
+
+message UnsupportedSchemeExceptionToStringRequest {
+  int64 handle = 1;
+}
+
+message NewDeniedByServerExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewDeniedByServerExceptionResponse {
+  int64 result = 1;
+}
+
+message DeniedByServerExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewFaceDetectorRequest {
   int32 arg0 = 1;
   int32 arg1 = 2;
@@ -7182,6 +7318,10 @@ message FindFacesRequest {
 
 message FindFacesResponse {
   int32 result = 1;
+}
+
+message FaceDetectorToStringRequest {
+  int64 handle = 1;
 }
 
 message ConfidenceRequest {
@@ -7259,6 +7399,10 @@ message NewCameraProfileResponse {
   int64 result = 1;
 }
 
+message CameraProfileToStringRequest {
+  int64 handle = 1;
+}
+
 message GetJpegEncodingQualityParameter1Request {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -7290,6 +7434,17 @@ message GetVersionRequest {
 
 message GetVersionResponse {
   int32 result = 1;
+}
+
+message NewFeatureRequest {
+}
+
+message NewFeatureResponse {
+  int64 result = 1;
+}
+
+message FeatureToStringRequest {
+  int64 handle = 1;
 }
 
 message NewExtractorRequest {
@@ -7491,6 +7646,10 @@ message UnselectTrackRequest {
 message UnselectTrackResponse {
 }
 
+message ExtractorToStringRequest {
+  int64 handle = 1;
+}
+
 message GetPrivateDataRequest {
 }
 
@@ -7557,6 +7716,10 @@ message DrmExceptionGetOemErrorRequest {
 }
 
 message DrmExceptionGetVendorErrorRequest {
+  int64 handle = 1;
+}
+
+message DrmExceptionToStringRequest {
   int64 handle = 1;
 }
 
@@ -7771,6 +7934,10 @@ message UnloadRequest {
 
 message UnloadResponse {
   bool result = 1;
+}
+
+message SoundPoolToStringRequest {
+  int64 handle = 1;
 }
 
 message SetMaxStreamsRequest {
@@ -8112,6 +8279,10 @@ message SetDataSource2Request {
 message SetDataSource2Response {
 }
 
+message MetadataRetrieverToStringRequest {
+  int64 handle = 1;
+}
+
 message GetActualConfigRequest {
 }
 
@@ -8165,6 +8336,10 @@ message GetCodecInfosRequest {
 
 message GetCodecInfosResponse {
   int64 result = 1;
+}
+
+message CodecListToStringRequest {
+  int64 handle = 1;
 }
 
 message GetCodecCountRequest {
@@ -8221,6 +8396,10 @@ message StopToneRequest {
 }
 
 message StopToneResponse {
+}
+
+message ToneGeneratorToStringRequest {
+  int64 handle = 1;
 }
 
 message ParserAdvanceRequest {
@@ -8435,6 +8614,10 @@ message PlaybackParamsWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message PlaybackParamsToStringRequest {
+  int64 handle = 1;
+}
+
 message OnCooldownRequest {
   bool arg0 = 1;
 }
@@ -8557,6 +8740,7 @@ service AudioAttributesBuilderService {
   rpc SetLegacyStreamType (SetLegacyStreamTypeRequest) returns (SetLegacyStreamTypeResponse);
   rpc SetSpatializationBehavior (SetSpatializationBehaviorRequest) returns (SetSpatializationBehaviorResponse);
   rpc SetUsage (SetUsageRequest) returns (SetUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DescriptionService {
@@ -8584,6 +8768,7 @@ service DescriptionBuilderService {
   rpc SetMediaUri (SetMediaUriRequest) returns (SetMediaUriResponse);
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageService {
@@ -8601,17 +8786,20 @@ service ImageService {
   rpc SetDataSpace (SetDataSpaceRequest) returns (SetDataSpaceResponse);
   rpc SetFence (SetFenceRequest) returns (SetFenceResponse);
   rpc SetTimestamp (SetTimestampRequest) returns (SetTimestampResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImagePlaneService {
   rpc GetBuffer (GetBufferRequest) returns (GetBufferResponse);
   rpc GetPixelStride (GetPixelStrideRequest) returns (GetPixelStrideResponse);
   rpc GetRowStride (GetRowStrideRequest) returns (GetRowStrideResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioMetadataReadMapService {
   rpc Dup (DupRequest) returns (DupResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScannerConnectionService {
@@ -8621,15 +8809,18 @@ service ScannerConnectionService {
   rpc OnServiceConnected (OnServiceConnectedRequest) returns (OnServiceConnectedResponse);
   rpc OnServiceDisconnected (OnServiceDisconnectedRequest) returns (OnServiceDisconnectedResponse);
   rpc ScanFile2_1 (ScanFile2_1Request) returns (ScanFile2_1Response);
+  rpc ToString (ScannerConnectionToStringRequest) returns (ToStringResponse);
   rpc ScanFile4 (ScanFile4Request) returns (ScanFile4Response);
 }
 
 service ScannerConnectionMediaScannerConnectionClientService {
   rpc OnMediaScannerConnected (OnMediaScannerConnectedRequest) returns (OnMediaScannerConnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScannerConnectionOnScanCompletedListenerService {
   rpc OnScanCompleted (OnScanCompletedRequest) returns (OnScanCompletedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CryptoService {
@@ -8637,6 +8828,7 @@ service CryptoService {
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
   rpc RequiresSecureDecoderComponent (RequiresSecureDecoderComponentRequest) returns (RequiresSecureDecoderComponentResponse);
   rpc SetMediaDrmSession (SetMediaDrmSessionRequest) returns (SetMediaDrmSessionResponse);
+  rpc ToString (CryptoToStringRequest) returns (ToStringResponse);
   rpc IsCryptoSchemeSupported (IsCryptoSchemeSupportedRequest) returns (IsCryptoSchemeSupportedResponse);
 }
 
@@ -8655,6 +8847,7 @@ service MetadataService {
   rpc KeySet (KeySetRequest) returns (KeySetResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataBuilderService {
@@ -8665,6 +8858,7 @@ service MetadataBuilderService {
   rpc PutString (PutStringRequest) returns (PutStringResponse);
   rpc PutText (PutTextRequest) returns (PutTextResponse);
   rpc SetBitmapDimensionLimit (SetBitmapDimensionLimitRequest) returns (SetBitmapDimensionLimitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncEventService {
@@ -8679,12 +8873,37 @@ service SyncEventService {
   rpc CreateEvent (CreateEventRequest) returns (CreateEventResponse);
 }
 
+service CasExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CasExceptionDeniedByServerExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CasExceptionInsufficientResourceExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CasExceptionNotProvisionedExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CasExceptionResourceBusyExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CasExceptionUnsupportedCasExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SubtitleDataService {
   rpc NewSubtitleData (NewSubtitleDataRequest) returns (NewSubtitleDataResponse);
   rpc GetData (GetDataRequest) returns (GetDataResponse);
   rpc GetDurationUs (GetDurationUsRequest) returns (GetDurationUsResponse);
   rpc GetStartTimeUs (GetStartTimeUsRequest) returns (GetStartTimeUsResponse);
   rpc GetTrackIndex (GetTrackIndexRequest) returns (GetTrackIndexResponse);
+  rpc ToString (SubtitleDataToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncPlayerService {
@@ -8692,6 +8911,12 @@ service AsyncPlayerService {
   rpc Play4 (Play4Request) returns (Play4Response);
   rpc Play4_1 (Play4_1Request) returns (Play4_1Response);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (AsyncPlayerToStringRequest) returns (ToStringResponse);
+}
+
+service DrmResetExceptionService {
+  rpc NewDrmResetException (NewDrmResetExceptionRequest) returns (NewDrmResetExceptionResponse);
+  rpc ToString (DrmResetExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service AudioDescriptorService {
@@ -8705,18 +8930,25 @@ service AudioDescriptorService {
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
+service NotProvisionedExceptionService {
+  rpc NewNotProvisionedException (NewNotProvisionedExceptionRequest) returns (NewNotProvisionedExceptionResponse);
+  rpc ToString (NotProvisionedExceptionToStringRequest) returns (ToStringResponse);
+}
+
 service Controller2Service {
   rpc CancelSessionCommand (CancelSessionCommandRequest) returns (CancelSessionCommandResponse);
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetConnectedToken (GetConnectedTokenRequest) returns (GetConnectedTokenResponse);
   rpc IsPlaybackActive (IsPlaybackActiveRequest) returns (IsPlaybackActiveResponse);
   rpc SendSessionCommand (SendSessionCommandRequest) returns (SendSessionCommandResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Controller2BuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetConnectionHints (SetConnectionHintsRequest) returns (SetConnectionHintsResponse);
   rpc SetControllerCallback (SetControllerCallbackRequest) returns (SetControllerCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Controller2ControllerCallbackService {
@@ -8725,6 +8957,7 @@ service Controller2ControllerCallbackService {
   rpc OnDisconnected (OnDisconnectedRequest) returns (OnDisconnectedResponse);
   rpc OnPlaybackActiveChanged (OnPlaybackActiveChangedRequest) returns (OnPlaybackActiveChangedResponse);
   rpc OnSessionCommand (OnSessionCommandRequest) returns (OnSessionCommandResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouterService {
@@ -8744,6 +8977,7 @@ service RouterService {
   rpc RemoveCallback (RemoveCallbackRequest) returns (RemoveCallbackResponse);
   rpc RemoveUserRoute (RemoveUserRouteRequest) returns (RemoveUserRouteResponse);
   rpc SelectRoute (SelectRouteRequest) returns (SelectRouteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouterCallbackService {
@@ -8756,6 +8990,7 @@ service RouterCallbackService {
   rpc OnRouteUngrouped (OnRouteUngroupedRequest) returns (OnRouteUngroupedResponse);
   rpc OnRouteUnselected (OnRouteUnselectedRequest) returns (OnRouteUnselectedResponse);
   rpc OnRouteVolumeChanged (OnRouteVolumeChangedRequest) returns (OnRouteVolumeChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouterRouteCategoryService {
@@ -8814,6 +9049,7 @@ service RouterSimpleCallbackService {
   rpc OnRouteUngrouped (OnRouteUngroupedRequest) returns (OnRouteUngroupedResponse);
   rpc OnRouteUnselected (OnRouteUnselectedRequest) returns (OnRouteUnselectedResponse);
   rpc OnRouteVolumeChanged (OnRouteVolumeChangedRequest) returns (OnRouteVolumeChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouterUserRouteInfoService {
@@ -8833,11 +9069,13 @@ service RouterUserRouteInfoService {
   rpc SetVolumeCallback (SetVolumeCallbackRequest) returns (SetVolumeCallbackResponse);
   rpc SetVolumeHandling (SetVolumeHandlingRequest) returns (SetVolumeHandlingResponse);
   rpc SetVolumeMax (SetVolumeMaxRequest) returns (SetVolumeMaxResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouterVolumeCallbackService {
   rpc OnVolumeSetRequest (OnVolumeSetRequestRequest) returns (OnVolumeSetRequestResponse);
   rpc OnVolumeUpdateRequest (OnVolumeUpdateRequestRequest) returns (OnVolumeUpdateRequestResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MicrophoneInfoService {
@@ -8854,10 +9092,12 @@ service MicrophoneInfoService {
   rpc GetPosition (GetPositionRequest) returns (GetPositionResponse);
   rpc GetSensitivity (GetSensitivityRequest) returns (GetSensitivityResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MicrophoneInfoCoordinate3FService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DescramblerService {
@@ -8865,6 +9105,7 @@ service DescramblerService {
   rpc Close (DescramblerCloseRequest) returns (CloseResponse);
   rpc RequiresSecureDecoderComponent (RequiresSecureDecoderComponentRequest) returns (RequiresSecureDecoderComponentResponse);
   rpc SetMediaCasSession (SetMediaCasSessionRequest) returns (SetMediaCasSessionResponse);
+  rpc ToString (DescramblerToStringRequest) returns (ToStringResponse);
 }
 
 service AudioPlaybackCaptureConfigurationService {
@@ -8873,6 +9114,7 @@ service AudioPlaybackCaptureConfigurationService {
   rpc GetMatchingUids (GetMatchingUidsRequest) returns (GetMatchingUidsResponse);
   rpc GetMatchingUsages (GetMatchingUsagesRequest) returns (GetMatchingUsagesResponse);
   rpc GetMediaProjection (GetMediaProjectionRequest) returns (GetMediaProjectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioPlaybackCaptureConfigurationBuilderService {
@@ -8881,6 +9123,7 @@ service AudioPlaybackCaptureConfigurationBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ExcludeUid (ExcludeUidRequest) returns (ExcludeUidResponse);
   rpc ExcludeUsage (ExcludeUsageRequest) returns (ExcludeUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControllerService {
@@ -8892,6 +9135,11 @@ service RemoteControllerService {
   rpc SendMediaKeyEvent (SendMediaKeyEventRequest) returns (SendMediaKeyEventResponse);
   rpc SetArtworkConfiguration (SetArtworkConfigurationRequest) returns (SetArtworkConfigurationResponse);
   rpc SetSynchronizationMode (SetSynchronizationModeRequest) returns (SetSynchronizationModeResponse);
+  rpc ToString (RemoteControllerToStringRequest) returns (ToStringResponse);
+}
+
+service RemoteControllerMetadataEditorService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControllerOnClientUpdateListenerService {
@@ -8900,6 +9148,7 @@ service RemoteControllerOnClientUpdateListenerService {
   rpc OnClientPlaybackStateUpdate1 (OnClientPlaybackStateUpdate1Request) returns (OnClientPlaybackStateUpdate1Response);
   rpc OnClientPlaybackStateUpdate4_1 (OnClientPlaybackStateUpdate4_1Request) returns (OnClientPlaybackStateUpdate4_1Response);
   rpc OnClientTransportControlUpdate (OnClientTransportControlUpdateRequest) returns (OnClientTransportControlUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MuxerService {
@@ -8910,6 +9159,11 @@ service MuxerService {
   rpc SetOrientationHint (SetOrientationHintRequest) returns (SetOrientationHintResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (MuxerToStringRequest) returns (ToStringResponse);
+}
+
+service MuxerOutputFormatService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ApplicationMediaCapabilitiesService {
@@ -8932,6 +9186,11 @@ service ApplicationMediaCapabilitiesBuilderService {
   rpc AddUnsupportedHdrType (AddUnsupportedHdrTypeRequest) returns (AddUnsupportedHdrTypeResponse);
   rpc AddUnsupportedVideoMimeType (AddUnsupportedVideoMimeTypeRequest) returns (AddUnsupportedVideoMimeTypeResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AudioMetadataMapService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioFormatService {
@@ -8954,6 +9213,7 @@ service AudioFormatBuilderService {
   rpc SetChannelMask (SetChannelMaskRequest) returns (SetChannelMaskResponse);
   rpc SetEncoding (SetEncodingRequest) returns (SetEncodingResponse);
   rpc SetSampleRate (SetSampleRateRequest) returns (SetSampleRateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControlClientService {
@@ -8966,6 +9226,7 @@ service RemoteControlClientService {
   rpc SetPlaybackState1 (SetPlaybackState1Request) returns (SetPlaybackState1Response);
   rpc SetPlaybackState3_1 (SetPlaybackState3_1Request) returns (SetPlaybackState3_1Response);
   rpc SetTransportControlFlags (SetTransportControlFlagsRequest) returns (SetTransportControlFlagsResponse);
+  rpc ToString (RemoteControlClientToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControlClientMetadataEditorService {
@@ -8974,29 +9235,35 @@ service RemoteControlClientMetadataEditorService {
   rpc PutObject (PutObjectRequest) returns (PutObjectResponse);
   rpc PutLong (RemoteControlClientMetadataEditorPutLongRequest) returns (PutLongResponse);
   rpc PutBitmap (RemoteControlClientMetadataEditorPutBitmapRequest) returns (PutBitmapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControlClientOnGetPlaybackPositionListenerService {
   rpc OnGetPlaybackPosition (OnGetPlaybackPositionRequest) returns (OnGetPlaybackPositionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControlClientOnMetadataUpdateListenerService {
   rpc OnMetadataUpdate (OnMetadataUpdateRequest) returns (OnMetadataUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteControlClientOnPlaybackPositionUpdateListenerService {
   rpc OnPlaybackPositionUpdate (OnPlaybackPositionUpdateRequest) returns (OnPlaybackPositionUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimedMetaDataService {
   rpc NewTimedMetaData (NewTimedMetaDataRequest) returns (NewTimedMetaDataResponse);
   rpc GetMetaData (GetMetaDataRequest) returns (GetMetaDataResponse);
   rpc GetTimestamp (TimedMetaDataGetTimestampRequest) returns (GetTimestampResponse);
+  rpc ToString (TimedMetaDataToStringRequest) returns (ToStringResponse);
 }
 
 service TimedTextService {
   rpc GetBounds (GetBoundsRequest) returns (GetBoundsResponse);
   rpc GetText (TimedTextGetTextRequest) returns (TimedTextGetTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CasService {
@@ -9010,12 +9277,14 @@ service CasService {
   rpc RefreshEntitlements (RefreshEntitlementsRequest) returns (RefreshEntitlementsResponse);
   rpc SendEvent (SendEventRequest) returns (SendEventResponse);
   rpc SetPrivateData (SetPrivateDataRequest) returns (SetPrivateDataResponse);
+  rpc ToString (CasToStringRequest) returns (ToStringResponse);
   rpc EnumeratePlugins (EnumeratePluginsRequest) returns (EnumeratePluginsResponse);
   rpc IsSystemIdSupported (IsSystemIdSupportedRequest) returns (IsSystemIdSupportedResponse);
 }
 
 service CasEventListenerService {
   rpc OnEvent (OnEventRequest) returns (OnEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CasPluginDescriptorService {
@@ -9032,6 +9301,7 @@ service CasSessionService {
   rpc ProcessEcm3_1 (ProcessEcm3_1Request) returns (ProcessEcm3_1Response);
   rpc SendSessionEvent (SendSessionEventRequest) returns (SendSessionEventResponse);
   rpc SetPrivateData (CasSessionSetPrivateDataRequest) returns (SetPrivateDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioFocusRequestService {
@@ -9039,6 +9309,7 @@ service AudioFocusRequestService {
   rpc GetAudioAttributes (GetAudioAttributesRequest) returns (GetAudioAttributesResponse);
   rpc GetFocusGain (GetFocusGainRequest) returns (GetFocusGainResponse);
   rpc WillPauseWhenDucked (WillPauseWhenDuckedRequest) returns (WillPauseWhenDuckedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioFocusRequestBuilderService {
@@ -9049,6 +9320,7 @@ service AudioFocusRequestBuilderService {
   rpc SetForceDucking (SetForceDuckingRequest) returns (SetForceDuckingResponse);
   rpc SetOnAudioFocusChangeListener (SetOnAudioFocusChangeListenerRequest) returns (SetOnAudioFocusChangeListenerResponse);
   rpc SetWillPauseWhenDucked (SetWillPauseWhenDuckedRequest) returns (SetWillPauseWhenDuckedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2TokenService {
@@ -9070,8 +9342,13 @@ service LoudnessCodecControllerService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetLoudnessCodecParams (GetLoudnessCodecParamsRequest) returns (GetLoudnessCodecParamsResponse);
   rpc RemoveMediaCodec (RemoveMediaCodecRequest) returns (RemoveMediaCodecResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create1 (Create1Request) returns (Create1Response);
   rpc Create3_1 (Create3_1Request) returns (Create3_1Response);
+}
+
+service LoudnessCodecControllerOnLoudnessCodecUpdateListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncParamsService {
@@ -9085,17 +9362,20 @@ service SyncParamsService {
   rpc SetFrameRate (SetFrameRateRequest) returns (SetFrameRateResponse);
   rpc SetSyncSource (SetSyncSourceRequest) returns (SetSyncSourceResponse);
   rpc SetTolerance (SetToleranceRequest) returns (SetToleranceResponse);
+  rpc ToString (SyncParamsToStringRequest) returns (ToStringResponse);
 }
 
 service DrmInitDataService {
   rpc Get (GetRequest) returns (GetResponse);
   rpc GetSchemeInitDataAt (GetSchemeInitDataAtRequest) returns (GetSchemeInitDataAtResponse);
   rpc GetSchemeInitDataCount (GetSchemeInitDataCountRequest) returns (GetSchemeInitDataCountResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmInitDataSchemeInitDataService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionSoundService {
@@ -9103,6 +9383,7 @@ service ActionSoundService {
   rpc Load (LoadRequest) returns (LoadResponse);
   rpc Play (PlayRequest) returns (PlayResponse);
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
+  rpc ToString (ActionSoundToStringRequest) returns (ToStringResponse);
   rpc MustPlayShutterSound (MustPlayShutterSoundRequest) returns (MustPlayShutterSoundResponse);
 }
 
@@ -9152,6 +9433,7 @@ service DrmService {
   rpc SetOnSessionLostStateListener (SetOnSessionLostStateListenerRequest) returns (SetOnSessionLostStateListenerResponse);
   rpc SetPropertyByteArray (SetPropertyByteArrayRequest) returns (SetPropertyByteArrayResponse);
   rpc SetPropertyString (SetPropertyStringRequest) returns (SetPropertyStringResponse);
+  rpc ToString (DrmToStringRequest) returns (ToStringResponse);
   rpc GetMaxSecurityLevel (GetMaxSecurityLevelRequest) returns (GetMaxSecurityLevelResponse);
   rpc GetSupportedCryptoSchemes (GetSupportedCryptoSchemesRequest) returns (GetSupportedCryptoSchemesResponse);
   rpc IsCryptoSchemeSupported1 (IsCryptoSchemeSupported1Request) returns (IsCryptoSchemeSupported1Response);
@@ -9164,17 +9446,24 @@ service DrmCryptoSessionService {
   rpc Encrypt (EncryptRequest) returns (EncryptResponse);
   rpc Sign (SignRequest) returns (SignResponse);
   rpc Verify (VerifyRequest) returns (VerifyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DrmErrorCodesService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmKeyRequestService {
   rpc GetData (DrmKeyRequestGetDataRequest) returns (GetDataResponse);
   rpc GetDefaultUrl (GetDefaultUrlRequest) returns (GetDefaultUrlResponse);
   rpc GetRequestType (GetRequestTypeRequest) returns (GetRequestTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmKeyStatusService {
   rpc GetKeyId (GetKeyIdRequest) returns (GetKeyIdResponse);
   rpc GetStatusCode (GetStatusCodeRequest) returns (GetStatusCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmLogMessageService {
@@ -9191,28 +9480,42 @@ service DrmMediaDrmStateExceptionService {
   rpc GetOemError (GetOemErrorRequest) returns (GetOemErrorResponse);
   rpc GetVendorError (GetVendorErrorRequest) returns (GetVendorErrorResponse);
   rpc IsTransient (IsTransientRequest) returns (IsTransientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DrmMetricsConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmOnEventListenerService {
   rpc OnEvent (DrmOnEventListenerOnEventRequest) returns (OnEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmOnExpirationUpdateListenerService {
   rpc OnExpirationUpdate (OnExpirationUpdateRequest) returns (OnExpirationUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DrmOnKeyStatusChangeListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmOnSessionLostStateListenerService {
   rpc OnSessionLostState (OnSessionLostStateRequest) returns (OnSessionLostStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmPlaybackComponentService {
   rpc GetLogSessionId (GetLogSessionIdRequest) returns (GetLogSessionIdResponse);
   rpc SetLogSessionId (SetLogSessionIdRequest) returns (SetLogSessionIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmProvisionRequestService {
   rpc GetData (DrmProvisionRequestGetDataRequest) returns (GetDataResponse);
   rpc GetDefaultUrl (GetDefaultUrlRequest) returns (GetDefaultUrlResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmSessionExceptionService {
@@ -9221,6 +9524,7 @@ service DrmSessionExceptionService {
   rpc GetOemError (GetOemErrorRequest) returns (GetOemErrorResponse);
   rpc GetVendorError (GetVendorErrorRequest) returns (GetVendorErrorResponse);
   rpc IsTransient (IsTransientRequest) returns (IsTransientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Route2InfoService {
@@ -9261,13 +9565,16 @@ service Route2InfoBuilderService {
   rpc SetVolume (SetVolumeRequest) returns (Route2InfoBuilderSetVolumeResponse);
   rpc SetVolumeHandling (SetVolumeHandlingRequest) returns (Route2InfoBuilderSetVolumeHandlingResponse);
   rpc SetVolumeMax (SetVolumeMaxRequest) returns (Route2InfoBuilderSetVolumeMaxResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VolumeAutomationService {
   rpc CreateVolumeShaper (CreateVolumeShaperRequest) returns (CreateVolumeShaperResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CamcorderProfileService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get1 (Get1Request) returns (Get1Response);
   rpc Get2_1 (Get2_1Request) returns (Get2_1Response);
   rpc GetAll (GetAllRequest) returns (GetAllResponse);
@@ -9286,6 +9593,7 @@ service ImageWriterService {
   rpc GetUsage (GetUsageRequest) returns (ImageWriterGetUsageResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
   rpc QueueInputImage (QueueInputImageRequest) returns (QueueInputImageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc NewInstance2 (NewInstance2Request) returns (NewInstance2Response);
   rpc NewInstance3_1 (NewInstance3_1Request) returns (NewInstance3_1Response);
 }
@@ -9298,10 +9606,12 @@ service ImageWriterBuilderService {
   rpc SetMaxImages (SetMaxImagesRequest) returns (SetMaxImagesResponse);
   rpc SetUsage (ImageWriterBuilderSetUsageRequest) returns (SetUsageResponse);
   rpc SetWidthAndHeight (SetWidthAndHeightRequest) returns (SetWidthAndHeightResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageWriterOnImageReleasedListenerService {
   rpc OnImageReleased (OnImageReleasedRequest) returns (OnImageReleasedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecService {
@@ -9344,6 +9654,7 @@ service CodecService {
   rpc SignalEndOfInputStream (SignalEndOfInputStreamRequest) returns (SignalEndOfInputStreamResponse);
   rpc Start (CodecStartRequest) returns (StartResponse);
   rpc Stop (CodecStopRequest) returns (StopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateByCodecName (CreateByCodecNameRequest) returns (CreateByCodecNameResponse);
   rpc CreateDecoderByType (CreateDecoderByTypeRequest) returns (CreateDecoderByTypeResponse);
   rpc CreateEncoderByType (CreateEncoderByTypeRequest) returns (CreateEncoderByTypeResponse);
@@ -9353,6 +9664,7 @@ service CodecService {
 
 service CodecBufferInfoService {
   rpc Set (SetRequest) returns (SetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecCallbackService {
@@ -9362,6 +9674,7 @@ service CodecCallbackService {
   rpc OnMetricsFlushed (OnMetricsFlushedRequest) returns (OnMetricsFlushedResponse);
   rpc OnOutputBufferAvailable (OnOutputBufferAvailableRequest) returns (OnOutputBufferAvailableResponse);
   rpc OnOutputFormatChanged (OnOutputFormatChangedRequest) returns (OnOutputFormatChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecCodecExceptionService {
@@ -9369,6 +9682,7 @@ service CodecCodecExceptionService {
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
   rpc IsRecoverable (IsRecoverableRequest) returns (IsRecoverableResponse);
   rpc IsTransient (IsTransientRequest) returns (IsTransientResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecCryptoExceptionService {
@@ -9377,6 +9691,7 @@ service CodecCryptoExceptionService {
   rpc GetErrorContext (GetErrorContextRequest) returns (GetErrorContextResponse);
   rpc GetOemError (GetOemErrorRequest) returns (GetOemErrorResponse);
   rpc GetVendorError (GetVendorErrorRequest) returns (GetVendorErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecCryptoInfoService {
@@ -9386,20 +9701,35 @@ service CodecCryptoInfoService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service CodecIncompatibleWithBlockModelExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CodecInvalidBufferFlagsExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service CodecLinearBlockService {
   rpc IsMappable (IsMappableRequest) returns (IsMappableResponse);
   rpc Map (MapRequest) returns (MapResponse);
   rpc Recycle (RecycleRequest) returns (RecycleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsCodecCopyFreeCompatible (IsCodecCopyFreeCompatibleRequest) returns (IsCodecCopyFreeCompatibleResponse);
   rpc Obtain (ObtainRequest) returns (ObtainResponse);
 }
 
+service CodecMetricsConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service CodecOnFirstTunnelFrameReadyListenerService {
   rpc OnFirstTunnelFrameReady (OnFirstTunnelFrameReadyRequest) returns (OnFirstTunnelFrameReadyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecOnFrameRenderedListenerService {
   rpc OnFrameRendered (OnFrameRenderedRequest) returns (OnFrameRenderedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecOutputFrameService {
@@ -9410,6 +9740,7 @@ service CodecOutputFrameService {
   rpc GetHardwareBuffer (GetHardwareBufferRequest) returns (GetHardwareBufferResponse);
   rpc GetLinearBlock (GetLinearBlockRequest) returns (GetLinearBlockResponse);
   rpc GetPresentationTimeUs (GetPresentationTimeUsRequest) returns (GetPresentationTimeUsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecParameterDescriptorService {
@@ -9417,6 +9748,7 @@ service CodecParameterDescriptorService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecQueueRequestService {
@@ -9430,6 +9762,7 @@ service CodecQueueRequestService {
   rpc SetLongParameter (SetLongParameterRequest) returns (SetLongParameterResponse);
   rpc SetPresentationTimeUs (SetPresentationTimeUsRequest) returns (SetPresentationTimeUsResponse);
   rpc SetStringParameter (SetStringParameterRequest) returns (SetStringParameterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2CommandService {
@@ -9441,11 +9774,13 @@ service Session2CommandService {
   rpc GetCustomExtras (GetCustomExtrasRequest) returns (GetCustomExtrasResponse);
   rpc HashCode (Session2CommandHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (Session2CommandWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (Session2CommandToStringRequest) returns (ToStringResponse);
 }
 
 service Session2CommandResultService {
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc GetResultData (GetResultDataRequest) returns (GetResultDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VolumeProviderService {
@@ -9456,6 +9791,7 @@ service VolumeProviderService {
   rpc OnAdjustVolume (OnAdjustVolumeRequest) returns (OnAdjustVolumeResponse);
   rpc OnSetVolumeTo (OnSetVolumeToRequest) returns (OnSetVolumeToResponse);
   rpc SetCurrentVolume (SetCurrentVolumeRequest) returns (SetCurrentVolumeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecInfoService {
@@ -9469,6 +9805,7 @@ service CodecInfoService {
   rpc IsHardwareAccelerated (IsHardwareAcceleratedRequest) returns (IsHardwareAcceleratedResponse);
   rpc IsSoftwareOnly (IsSoftwareOnlyRequest) returns (IsSoftwareOnlyResponse);
   rpc IsVendor (IsVendorRequest) returns (IsVendorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecInfoAudioCapabilitiesService {
@@ -9479,6 +9816,7 @@ service CodecInfoAudioCapabilitiesService {
   rpc GetSupportedSampleRateRanges (GetSupportedSampleRateRangesRequest) returns (GetSupportedSampleRateRangesResponse);
   rpc GetSupportedSampleRates (GetSupportedSampleRatesRequest) returns (GetSupportedSampleRatesResponse);
   rpc IsSampleRateSupported (IsSampleRateSupportedRequest) returns (IsSampleRateSupportedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecInfoCodecCapabilitiesService {
@@ -9491,18 +9829,21 @@ service CodecInfoCodecCapabilitiesService {
   rpc IsFeatureRequired (IsFeatureRequiredRequest) returns (IsFeatureRequiredResponse);
   rpc IsFeatureSupported (IsFeatureSupportedRequest) returns (IsFeatureSupportedResponse);
   rpc IsFormatSupported (IsFormatSupportedRequest) returns (IsFormatSupportedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateFromProfileLevel (CreateFromProfileLevelRequest) returns (CreateFromProfileLevelResponse);
 }
 
 service CodecInfoCodecProfileLevelService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecInfoEncoderCapabilitiesService {
   rpc GetComplexityRange (GetComplexityRangeRequest) returns (GetComplexityRangeResponse);
   rpc GetQualityRange (GetQualityRangeRequest) returns (GetQualityRangeResponse);
   rpc IsBitrateModeSupported (IsBitrateModeSupportedRequest) returns (IsBitrateModeSupportedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecInfoVideoCapabilitiesService {
@@ -9519,6 +9860,7 @@ service CodecInfoVideoCapabilitiesService {
   rpc GetSupportedWidthsFor (GetSupportedWidthsForRequest) returns (GetSupportedWidthsForResponse);
   rpc GetWidthAlignment (GetWidthAlignmentRequest) returns (GetWidthAlignmentResponse);
   rpc IsSizeSupported (IsSizeSupportedRequest) returns (IsSizeSupportedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CryptoExceptionService {
@@ -9526,6 +9868,7 @@ service CryptoExceptionService {
   rpc GetErrorContext (CryptoExceptionGetErrorContextRequest) returns (GetErrorContextResponse);
   rpc GetOemError (CryptoExceptionGetOemErrorRequest) returns (GetOemErrorResponse);
   rpc GetVendorError (CryptoExceptionGetVendorErrorRequest) returns (GetVendorErrorResponse);
+  rpc ToString (CryptoExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service FormatService {
@@ -9563,6 +9906,7 @@ service FormatService {
 service FormatQpOffsetRectService {
   rpc FlattenToString (FlattenToStringRequest) returns (FlattenToStringResponse);
   rpc Set (FormatQpOffsetRectSetRequest) returns (SetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExifInterfaceService {
@@ -9587,12 +9931,14 @@ service ExifInterfaceService {
   rpc IsThumbnailCompressed (IsThumbnailCompressedRequest) returns (IsThumbnailCompressedResponse);
   rpc SaveAttributes (SaveAttributesRequest) returns (SaveAttributesResponse);
   rpc SetAttribute (SetAttributeRequest) returns (SetAttributeResponse);
+  rpc ToString (ExifInterfaceToStringRequest) returns (ToStringResponse);
   rpc IsSupportedMimeType (IsSupportedMimeTypeRequest) returns (IsSupportedMimeTypeResponse);
 }
 
 service DataSourceService {
   rpc GetSize (GetSizeRequest) returns (GetSizeResponse);
   rpc ReadAt (ReadAtRequest) returns (ReadAtResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioProfileService {
@@ -9624,6 +9970,7 @@ service JetPlayerService {
   rpc SetMuteFlag (SetMuteFlagRequest) returns (SetMuteFlagResponse);
   rpc SetMuteFlags (SetMuteFlagsRequest) returns (SetMuteFlagsResponse);
   rpc TriggerClip (TriggerClipRequest) returns (TriggerClipResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetJetPlayer (GetJetPlayerRequest) returns (GetJetPlayerResponse);
   rpc GetMaxTracks (GetMaxTracksRequest) returns (GetMaxTracksResponse);
 }
@@ -9633,6 +9980,7 @@ service JetPlayerOnJetEventListenerService {
   rpc OnJetNumQueuedSegmentUpdate (OnJetNumQueuedSegmentUpdateRequest) returns (OnJetNumQueuedSegmentUpdateResponse);
   rpc OnJetPauseUpdate (OnJetPauseUpdateRequest) returns (OnJetPauseUpdateResponse);
   rpc OnJetUserIdUpdate (OnJetUserIdUpdateRequest) returns (OnJetUserIdUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioMixerAttributesService {
@@ -9648,6 +9996,7 @@ service AudioMixerAttributesService {
 service AudioMixerAttributesBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetMixerBehavior (SetMixerBehaviorRequest) returns (SetMixerBehaviorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTrackService {
@@ -9721,6 +10070,7 @@ service AudioTrackService {
   rpc Write4_2 (Write4_2Request) returns (Write4_2Response);
   rpc Write3_3 (Write3_3Request) returns (Write3_3Response);
   rpc Write4_4 (Write4_4Request) returns (Write4_4Response);
+  rpc ToString (AudioTrackToStringRequest) returns (ToStringResponse);
   rpc GetMaxVolume (AudioTrackGetMaxVolumeRequest) returns (AudioTrackGetMaxVolumeResponse);
   rpc GetMinBufferSize (GetMinBufferSizeRequest) returns (GetMinBufferSizeResponse);
   rpc GetMinVolume (GetMinVolumeRequest) returns (GetMinVolumeResponse);
@@ -9739,25 +10089,34 @@ service AudioTrackBuilderService {
   rpc SetPerformanceMode (SetPerformanceModeRequest) returns (SetPerformanceModeResponse);
   rpc SetSessionId (SetSessionIdRequest) returns (SetSessionIdResponse);
   rpc SetTransferMode (SetTransferModeRequest) returns (SetTransferModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AudioTrackMetricsConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTrackOnCodecFormatChangedListenerService {
   rpc OnCodecFormatChanged (OnCodecFormatChangedRequest) returns (OnCodecFormatChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTrackOnPlaybackPositionUpdateListenerService {
   rpc OnMarkerReached (OnMarkerReachedRequest) returns (OnMarkerReachedResponse);
   rpc OnPeriodicNotification (OnPeriodicNotificationRequest) returns (OnPeriodicNotificationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTrackOnRoutingChangedListenerService {
   rpc OnRoutingChanged (OnRoutingChangedRequest) returns (OnRoutingChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTrackStreamEventCallbackService {
   rpc OnDataRequest (OnDataRequestRequest) returns (OnDataRequestResponse);
   rpc OnPresentationEnded (OnPresentationEndedRequest) returns (OnPresentationEndedResponse);
   rpc OnTearDown (OnTearDownRequest) returns (OnTearDownResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioPresentationService {
@@ -9783,10 +10142,12 @@ service AudioPresentationBuilderService {
   rpc SetLocale (SetLocaleRequest) returns (SetLocaleResponse);
   rpc SetMasteringIndication (SetMasteringIndicationRequest) returns (SetMasteringIndicationResponse);
   rpc SetProgramId (SetProgramIdRequest) returns (SetProgramIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CasStateExceptionService {
   rpc GetDiagnosticInfo (GetDiagnosticInfoRequest) returns (GetDiagnosticInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VolumeShaperService {
@@ -9794,6 +10155,7 @@ service VolumeShaperService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetVolume (GetVolumeRequest) returns (VolumeShaperGetVolumeResponse);
   rpc Replace (ReplaceRequest) returns (ReplaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VolumeShaperConfigurationService {
@@ -9825,12 +10187,14 @@ service RouteListingPreferenceService {
   rpc GetUseSystemOrdering (GetUseSystemOrderingRequest) returns (GetUseSystemOrderingResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouteListingPreferenceBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetLinkedItemComponentName (SetLinkedItemComponentNameRequest) returns (SetLinkedItemComponentNameResponse);
   rpc SetUseSystemOrdering (SetUseSystemOrderingRequest) returns (SetUseSystemOrderingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RouteListingPreferenceItemService {
@@ -9843,10 +10207,12 @@ service RouteListingPreferenceItemService {
   rpc GetSubText (GetSubTextRequest) returns (GetSubTextResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataEditorService {
   rpc Apply (MetadataEditorApplyRequest) returns (ApplyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EncoderProfilesService {
@@ -9854,6 +10220,7 @@ service EncoderProfilesService {
   rpc GetDefaultDurationSeconds (GetDefaultDurationSecondsRequest) returns (GetDefaultDurationSecondsResponse);
   rpc GetRecommendedFileFormat (GetRecommendedFileFormatRequest) returns (GetRecommendedFileFormatResponse);
   rpc GetVideoProfiles (GetVideoProfilesRequest) returns (GetVideoProfilesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EncoderProfilesAudioProfileService {
@@ -9863,6 +10230,7 @@ service EncoderProfilesAudioProfileService {
   rpc GetMediaType (GetMediaTypeRequest) returns (GetMediaTypeResponse);
   rpc GetProfile (GetProfileRequest) returns (GetProfileResponse);
   rpc GetSampleRate (GetSampleRateRequest) returns (GetSampleRateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EncoderProfilesVideoProfileService {
@@ -9876,6 +10244,12 @@ service EncoderProfilesVideoProfileService {
   rpc GetMediaType (GetMediaTypeRequest) returns (GetMediaTypeResponse);
   rpc GetProfile (GetProfileRequest) returns (GetProfileResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ResourceBusyExceptionService {
+  rpc NewResourceBusyException (NewResourceBusyExceptionRequest) returns (NewResourceBusyExceptionResponse);
+  rpc ToString (ResourceBusyExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service Session2Service {
@@ -9888,6 +10262,7 @@ service Session2Service {
   rpc IsPlaybackActive (IsPlaybackActiveRequest) returns (IsPlaybackActiveResponse);
   rpc SendSessionCommand (Session2SendSessionCommandRequest) returns (SendSessionCommandResponse);
   rpc SetPlaybackActive (SetPlaybackActiveRequest) returns (SetPlaybackActiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2BuilderService {
@@ -9896,6 +10271,7 @@ service Session2BuilderService {
   rpc SetId (SetIdRequest) returns (SetIdResponse);
   rpc SetSessionActivity (SetSessionActivityRequest) returns (SetSessionActivityResponse);
   rpc SetSessionCallback (SetSessionCallbackRequest) returns (SetSessionCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2ControllerInfoService {
@@ -9914,6 +10290,7 @@ service Session2SessionCallbackService {
   rpc OnDisconnected (Session2SessionCallbackOnDisconnectedRequest) returns (OnDisconnectedResponse);
   rpc OnPostConnect (OnPostConnectRequest) returns (OnPostConnectResponse);
   rpc OnSessionCommand (Session2SessionCallbackOnSessionCommandRequest) returns (OnSessionCommandResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Route2ProviderServiceService {
@@ -9932,6 +10309,7 @@ service Route2ProviderServiceService {
   rpc OnSetRouteVolume (OnSetRouteVolumeRequest) returns (OnSetRouteVolumeResponse);
   rpc OnSetSessionVolume (OnSetSessionVolumeRequest) returns (OnSetSessionVolumeResponse);
   rpc OnTransferToRoute (OnTransferToRouteRequest) returns (OnTransferToRouteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Router2Service {
@@ -9954,16 +10332,23 @@ service Router2Service {
   rpc UnregisterControllerCallback (UnregisterControllerCallbackRequest) returns (UnregisterControllerCallbackResponse);
   rpc UnregisterRouteCallback (UnregisterRouteCallbackRequest) returns (UnregisterRouteCallbackResponse);
   rpc UnregisterTransferCallback (UnregisterTransferCallbackRequest) returns (UnregisterTransferCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstance1 (GetInstance1Request) returns (GetInstance1Response);
   rpc GetInstance4_1 (GetInstance4_1Request) returns (GetInstance4_1Response);
 }
 
 service Router2ControllerCallbackService {
   rpc OnControllerUpdated (OnControllerUpdatedRequest) returns (OnControllerUpdatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Router2OnGetControllerHintsListenerService {
   rpc OnGetControllerHints (OnGetControllerHintsRequest) returns (OnGetControllerHintsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Router2RouteCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Router2RoutingControllerService {
@@ -9988,16 +10373,23 @@ service Router2RoutingControllerService {
 
 service Router2ScanRequestService {
   rpc IsScreenOffScan (IsScreenOffScanRequest) returns (IsScreenOffScanResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Router2ScanTokenService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Router2TransferCallbackService {
   rpc OnStop (OnStopRequest) returns (OnStopResponse);
   rpc OnTransfer (OnTransferRequest) returns (OnTransferResponse);
   rpc OnTransferFailure (OnTransferFailureRequest) returns (OnTransferFailureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ThumbnailUtilsService {
   rpc NewThumbnailUtils (NewThumbnailUtilsRequest) returns (NewThumbnailUtilsResponse);
+  rpc ToString (ThumbnailUtilsToStringRequest) returns (ToStringResponse);
   rpc CreateAudioThumbnail3 (CreateAudioThumbnail3Request) returns (CreateAudioThumbnail3Response);
   rpc CreateAudioThumbnail2_1 (CreateAudioThumbnail2_1Request) returns (CreateAudioThumbnail2_1Response);
   rpc CreateImageThumbnail3 (CreateImageThumbnail3Request) returns (CreateImageThumbnail3Response);
@@ -10049,12 +10441,14 @@ service RoutingSessionInfoBuilderService {
   rpc SetVolume (SetVolumeRequest) returns (RoutingSessionInfoBuilderSetVolumeResponse);
   rpc SetVolumeHandling (SetVolumeHandlingRequest) returns (RoutingSessionInfoBuilderSetVolumeHandlingResponse);
   rpc SetVolumeMax (SetVolumeMaxRequest) returns (RoutingSessionInfoBuilderSetVolumeMaxResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioRecordingMonitorService {
   rpc GetActiveRecordingConfiguration (GetActiveRecordingConfigurationRequest) returns (GetActiveRecordingConfigurationResponse);
   rpc RegisterAudioRecordingCallback (RegisterAudioRecordingCallbackRequest) returns (RegisterAudioRecordingCallbackResponse);
   rpc UnregisterAudioRecordingCallback (UnregisterAudioRecordingCallbackRequest) returns (UnregisterAudioRecordingCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageReaderService {
@@ -10070,6 +10464,7 @@ service ImageReaderService {
   rpc GetSurface (GetSurfaceRequest) returns (GetSurfaceResponse);
   rpc GetUsage (GetUsageRequest) returns (ImageReaderGetUsageResponse);
   rpc GetWidth (GetWidthRequest) returns (GetWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc NewInstance4 (NewInstance4Request) returns (NewInstance4Response);
   rpc NewInstance5_1 (NewInstance5_1Request) returns (NewInstance5_1Response);
 }
@@ -10081,10 +10476,12 @@ service ImageReaderBuilderService {
   rpc SetImageFormat (SetImageFormatRequest) returns (SetImageFormatResponse);
   rpc SetMaxImages (SetMaxImagesRequest) returns (SetMaxImagesResponse);
   rpc SetUsage (ImageReaderBuilderSetUsageRequest) returns (SetUsageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageReaderOnImageAvailableListenerService {
   rpc OnImageAvailable (OnImageAvailableRequest) returns (OnImageAvailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimestampService {
@@ -10110,6 +10507,7 @@ service RouteDiscoveryPreferenceService {
 service RouteDiscoveryPreferenceBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetShouldPerformActiveScan (SetShouldPerformActiveScanRequest) returns (SetShouldPerformActiveScanResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioTimestampService {
@@ -10124,10 +10522,12 @@ service AudioRoutingService {
   rpc GetRoutedDevice (AudioRoutingGetRoutedDeviceRequest) returns (GetRoutedDeviceResponse);
   rpc RemoveOnRoutingChangedListener (RemoveOnRoutingChangedListenerRequest) returns (RemoveOnRoutingChangedListenerResponse);
   rpc SetPreferredDevice (AudioRoutingSetPreferredDeviceRequest) returns (SetPreferredDeviceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioRoutingOnRoutingChangedListenerService {
   rpc OnRoutingChanged (OnRoutingChangedRequest) returns (OnRoutingChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpatializerService {
@@ -10141,15 +10541,18 @@ service SpatializerService {
   rpc IsHeadTrackerAvailable (IsHeadTrackerAvailableRequest) returns (IsHeadTrackerAvailableResponse);
   rpc RemoveOnHeadTrackerAvailableListener (RemoveOnHeadTrackerAvailableListenerRequest) returns (RemoveOnHeadTrackerAvailableListenerResponse);
   rpc RemoveOnSpatializerStateChangedListener (RemoveOnSpatializerStateChangedListenerRequest) returns (RemoveOnSpatializerStateChangedListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpatializerOnHeadTrackerAvailableListenerService {
   rpc OnHeadTrackerAvailableChanged (OnHeadTrackerAvailableChangedRequest) returns (OnHeadTrackerAvailableChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SpatializerOnSpatializerStateChangedListenerService {
   rpc OnSpatializerAvailableChanged (OnSpatializerAvailableChangedRequest) returns (OnSpatializerAvailableChangedResponse);
   rpc OnSpatializerEnabledChanged (OnSpatializerEnabledChangedRequest) returns (OnSpatializerEnabledChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncService {
@@ -10164,20 +10567,38 @@ service SyncService {
   rpc SetPlaybackParams (SetPlaybackParamsRequest) returns (SetPlaybackParamsResponse);
   rpc SetSurface (SetSurfaceRequest) returns (SetSurfaceResponse);
   rpc SetSyncParams (SetSyncParamsRequest) returns (SetSyncParamsResponse);
+  rpc ToString (SyncToStringRequest) returns (ToStringResponse);
+}
+
+service SyncCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncOnErrorListenerService {
   rpc OnError (SyncOnErrorListenerOnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MicrophoneDirectionService {
   rpc SetPreferredMicrophoneDirection (SetPreferredMicrophoneDirectionRequest) returns (SetPreferredMicrophoneDirectionResponse);
   rpc SetPreferredMicrophoneFieldDimension (SetPreferredMicrophoneFieldDimensionRequest) returns (SetPreferredMicrophoneFieldDimensionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UnsupportedSchemeExceptionService {
+  rpc NewUnsupportedSchemeException (NewUnsupportedSchemeExceptionRequest) returns (NewUnsupportedSchemeExceptionResponse);
+  rpc ToString (UnsupportedSchemeExceptionToStringRequest) returns (ToStringResponse);
+}
+
+service DeniedByServerExceptionService {
+  rpc NewDeniedByServerException (NewDeniedByServerExceptionRequest) returns (NewDeniedByServerExceptionResponse);
+  rpc ToString (DeniedByServerExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service FaceDetectorService {
   rpc NewFaceDetector (NewFaceDetectorRequest) returns (NewFaceDetectorResponse);
   rpc FindFaces (FindFacesRequest) returns (FindFacesResponse);
+  rpc ToString (FaceDetectorToStringRequest) returns (ToStringResponse);
 }
 
 service FaceDetectorFaceService {
@@ -10185,6 +10606,7 @@ service FaceDetectorFaceService {
   rpc EyesDistance (EyesDistanceRequest) returns (EyesDistanceResponse);
   rpc GetMidPoint (GetMidPointRequest) returns (GetMidPointResponse);
   rpc Pose (PoseRequest) returns (PoseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2CommandGroupService {
@@ -10193,16 +10615,19 @@ service Session2CommandGroupService {
   rpc HasCommand1 (HasCommand1Request) returns (HasCommand1Response);
   rpc HasCommand1_1 (HasCommand1_1Request) returns (HasCommand1_1Response);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2CommandGroupBuilderService {
   rpc AddCommand (AddCommandRequest) returns (AddCommandResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc RemoveCommand (RemoveCommandRequest) returns (RemoveCommandResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CameraProfileService {
   rpc NewCameraProfile (NewCameraProfileRequest) returns (NewCameraProfileResponse);
+  rpc ToString (CameraProfileToStringRequest) returns (ToStringResponse);
   rpc GetJpegEncodingQualityParameter1 (GetJpegEncodingQualityParameter1Request) returns (GetJpegEncodingQualityParameter1Response);
   rpc GetJpegEncodingQualityParameter2_1 (GetJpegEncodingQualityParameter2_1Request) returns (GetJpegEncodingQualityParameter2_1Response);
 }
@@ -10210,6 +10635,20 @@ service CameraProfileService {
 service CommunicationManagerService {
   rpc GetSession2Tokens (GetSession2TokensRequest) returns (GetSession2TokensResponse);
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DrmThrowableService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service FeatureService {
+  rpc NewFeature (NewFeatureRequest) returns (NewFeatureResponse);
+  rpc ToString (FeatureToStringRequest) returns (ToStringResponse);
+}
+
+service FeatureHdrTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExtractorService {
@@ -10240,12 +10679,18 @@ service ExtractorService {
   rpc SetLogSessionId (ExtractorSetLogSessionIdRequest) returns (SetLogSessionIdResponse);
   rpc SetMediaCas (SetMediaCasRequest) returns (SetMediaCasResponse);
   rpc UnselectTrack (UnselectTrackRequest) returns (UnselectTrackResponse);
+  rpc ToString (ExtractorToStringRequest) returns (ToStringResponse);
 }
 
 service ExtractorCasInfoService {
   rpc GetPrivateData (GetPrivateDataRequest) returns (GetPrivateDataResponse);
   rpc GetSession (GetSessionRequest) returns (GetSessionResponse);
   rpc GetSystemId (GetSystemIdRequest) returns (GetSystemIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ExtractorMetricsConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioPlaybackConfigurationService {
@@ -10261,15 +10706,22 @@ service AudioPlaybackConfigurationService {
 service AudioDeviceCallbackService {
   rpc OnAudioDevicesAdded (OnAudioDevicesAddedRequest) returns (OnAudioDevicesAddedResponse);
   rpc OnAudioDevicesRemoved (OnAudioDevicesRemovedRequest) returns (OnAudioDevicesRemovedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioMetadataService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateMap (CreateMapRequest) returns (CreateMapResponse);
+}
+
+service AudioMetadataFormatService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioMetadataKeyService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetValueClass (GetValueClassRequest) returns (GetValueClassResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DrmExceptionService {
@@ -10277,6 +10729,7 @@ service DrmExceptionService {
   rpc GetErrorContext (DrmExceptionGetErrorContextRequest) returns (GetErrorContextResponse);
   rpc GetOemError (DrmExceptionGetOemErrorRequest) returns (GetOemErrorResponse);
   rpc GetVendorError (DrmExceptionGetVendorErrorRequest) returns (GetVendorErrorResponse);
+  rpc ToString (DrmExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service AudioRecordingConfigurationService {
@@ -10293,6 +10746,7 @@ service AudioRecordingConfigurationService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsClientSilenced (IsClientSilencedRequest) returns (IsClientSilencedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SoundPoolService {
@@ -10314,6 +10768,7 @@ service SoundPoolService {
   rpc SetVolume (SoundPoolSetVolumeRequest) returns (SetVolumeResponse);
   rpc Stop (SoundPoolStopRequest) returns (StopResponse);
   rpc Unload (UnloadRequest) returns (UnloadResponse);
+  rpc ToString (SoundPoolToStringRequest) returns (ToStringResponse);
 }
 
 service SoundPoolBuilderService {
@@ -10322,10 +10777,12 @@ service SoundPoolBuilderService {
   rpc SetAudioSessionId (SetAudioSessionIdRequest) returns (SetAudioSessionIdResponse);
   rpc SetContext (SetContextRequest) returns (SetContextResponse);
   rpc SetMaxStreams (SetMaxStreamsRequest) returns (SetMaxStreamsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SoundPoolOnLoadCompleteListenerService {
   rpc OnLoadComplete (OnLoadCompleteRequest) returns (OnLoadCompleteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RatingService {
@@ -10354,11 +10811,13 @@ service Session2ServiceService {
   rpc OnGetSession (OnGetSessionRequest) returns (OnGetSessionResponse);
   rpc OnUpdateNotification (OnUpdateNotificationRequest) returns (OnUpdateNotificationResponse);
   rpc RemoveSession (RemoveSessionRequest) returns (RemoveSessionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service Session2ServiceMediaNotificationService {
   rpc GetNotification (GetNotificationRequest) returns (GetNotificationResponse);
   rpc GetNotificationId (GetNotificationIdRequest) returns (GetNotificationIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataRetrieverService {
@@ -10386,12 +10845,14 @@ service MetadataRetrieverService {
   rpc SetDataSource1_2 (SetDataSource1_2Request) returns (SetDataSource1_2Response);
   rpc SetDataSource3_3 (SetDataSource3_3Request) returns (SetDataSource3_3Response);
   rpc SetDataSource1_4 (SetDataSource1_4Request) returns (SetDataSource1_4Response);
+  rpc ToString (MetadataRetrieverToStringRequest) returns (ToStringResponse);
 }
 
 service MetadataRetrieverBitmapParamsService {
   rpc GetActualConfig (GetActualConfigRequest) returns (GetActualConfigResponse);
   rpc GetPreferredConfig (GetPreferredConfigRequest) returns (GetPreferredConfigResponse);
   rpc SetPreferredConfig (SetPreferredConfigRequest) returns (SetPreferredConfigResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CodecListService {
@@ -10399,6 +10860,7 @@ service CodecListService {
   rpc FindDecoderForFormat (FindDecoderForFormatRequest) returns (FindDecoderForFormatResponse);
   rpc FindEncoderForFormat (FindEncoderForFormatRequest) returns (FindEncoderForFormatResponse);
   rpc GetCodecInfos (GetCodecInfosRequest) returns (GetCodecInfosResponse);
+  rpc ToString (CodecListToStringRequest) returns (ToStringResponse);
   rpc GetCodecCount (GetCodecCountRequest) returns (GetCodecCountResponse);
   rpc GetCodecInfoAt (GetCodecInfoAtRequest) returns (GetCodecInfoAtResponse);
 }
@@ -10410,6 +10872,7 @@ service ToneGeneratorService {
   rpc StartTone1 (StartTone1Request) returns (StartTone1Response);
   rpc StartTone2_1 (StartTone2_1Request) returns (StartTone2_1Response);
   rpc StopTone (StopToneRequest) returns (StopToneResponse);
+  rpc ToString (ToneGeneratorToStringRequest) returns (ToStringResponse);
 }
 
 service ParserService {
@@ -10421,6 +10884,7 @@ service ParserService {
   rpc SetLogSessionId (SetLogSessionIdRequest) returns (SetLogSessionIdResponse);
   rpc SetParameter (SetParameterRequest) returns (SetParameterResponse);
   rpc SupportsParameter (SupportsParameterRequest) returns (SupportsParameterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc CreateByName (CreateByNameRequest) returns (CreateByNameResponse);
   rpc GetParserNames (GetParserNamesRequest) returns (GetParserNamesResponse);
@@ -10430,6 +10894,7 @@ service ParserInputReaderService {
   rpc GetLength (GetLengthRequest) returns (GetLengthResponse);
   rpc GetPosition (GetPositionRequest) returns (GetPositionResponse);
   rpc Read (ReadRequest) returns (ReadResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParserOutputConsumerService {
@@ -10438,11 +10903,17 @@ service ParserOutputConsumerService {
   rpc OnSeekMapFound (OnSeekMapFoundRequest) returns (OnSeekMapFoundResponse);
   rpc OnTrackCountFound (OnTrackCountFoundRequest) returns (OnTrackCountFoundResponse);
   rpc OnTrackDataFound (OnTrackDataFoundRequest) returns (OnTrackDataFoundResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ParserParsingExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParserSeekMapService {
   rpc GetDurationMicros (GetDurationMicrosRequest) returns (GetDurationMicrosResponse);
   rpc IsSeekable (IsSeekableRequest) returns (IsSeekableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParserSeekPointService {
@@ -10453,6 +10924,15 @@ service ParserSeekPointService {
 
 service ParserSeekableInputReaderService {
   rpc SeekToPosition (SeekToPositionRequest) returns (SeekToPositionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ParserTrackDataService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ParserUnrecognizedInputFormatExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackParamsService {
@@ -10466,6 +10946,7 @@ service PlaybackParamsService {
   rpc SetPitch (SetPitchRequest) returns (SetPitchResponse);
   rpc SetSpeed (SetSpeedRequest) returns (SetSpeedResponse);
   rpc WriteToParcel (PlaybackParamsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PlaybackParamsToStringRequest) returns (ToStringResponse);
 }
 
 service CameraPrewarmServiceService {
@@ -10473,6 +10954,7 @@ service CameraPrewarmServiceService {
   rpc OnCooldown (OnCooldownRequest) returns (OnCooldownResponse);
   rpc OnPrewarm (OnPrewarmRequest) returns (OnPrewarmResponse);
   rpc OnUnbind (OnUnbindRequest) returns (OnUnbindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BrowserServiceService {
@@ -10486,13 +10968,16 @@ service BrowserServiceService {
   rpc OnCreate (OnCreateRequest) returns (OnCreateResponse);
   rpc OnGetRoot (OnGetRootRequest) returns (OnGetRootResponse);
   rpc SetSessionToken (SetSessionTokenRequest) returns (SetSessionTokenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BrowserServiceBrowserRootService {
   rpc GetExtras (GetExtrasRequest) returns (GetExtrasResponse);
   rpc GetRootId (GetRootIdRequest) returns (GetRootIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BrowserServiceResultService {
   rpc Detach (DetachRequest) returns (DetachResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

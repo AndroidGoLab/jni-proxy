@@ -12,6 +12,49 @@ var databaseCmd = &cobra.Command{
 	Short: "database service operations",
 }
 
+var databaseCharArrayBufferCmd = &cobra.Command{
+	Use:   "char-array-buffer",
+	Short: "CharArrayBufferService operations",
+}
+
+var databaseCharArrayBufferNewCharArrayBufferCmd = &cobra.Command{
+	Use:   "new-char-array-buffer",
+	Short: "NewCharArrayBuffer RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharArrayBufferServiceClient(grpcConn)
+		req := &pb.NewCharArrayBufferRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCharArrayBuffer(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCharArrayBufferToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharArrayBufferServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseMatrixCursorCmd = &cobra.Command{
 	Use:   "matrix-cursor",
 	Short: "MatrixCursorService operations",
@@ -313,6 +356,25 @@ var databaseMatrixCursorNewRowCmd = &cobra.Command{
 	},
 }
 
+var databaseMatrixCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrixCursorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseMatrixCursorRowBuilderCmd = &cobra.Command{
 	Use:   "matrix-cursor-row-builder",
 	Short: "MatrixCursorRowBuilderService operations",
@@ -352,6 +414,62 @@ var databaseMatrixCursorRowBuilderAdd2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Add2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseMatrixCursorRowBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMatrixCursorRowBuilderServiceClient(grpcConn)
+		req := &pb.MatrixCursorRowBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseSQLExceptionCmd = &cobra.Command{
+	Use:   "sql-exception",
+	Short: "SQLExceptionService operations",
+}
+
+var databaseSQLExceptionNewSQLExceptionCmd = &cobra.Command{
+	Use:   "new-sql-exception",
+	Short: "NewSQLException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLExceptionServiceClient(grpcConn)
+		req := &pb.NewSQLExceptionRequest{}
+		resp, err := client.NewSQLException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseSQLExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSQLExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -684,6 +802,22 @@ var databaseAbstractWindowedCursorSetWindowCmd = &cobra.Command{
 	},
 }
 
+var databaseAbstractWindowedCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractWindowedCursorServiceClient(grpcConn)
+		req := &pb.AbstractWindowedCursorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseCrossProcessCursorCmd = &cobra.Command{
 	Use:   "cross-process-cursor",
 	Short: "CrossProcessCursorService operations",
@@ -749,6 +883,22 @@ var databaseCrossProcessCursorOnMoveCmd = &cobra.Command{
 	},
 }
 
+var databaseCrossProcessCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCrossProcessCursorServiceClient(grpcConn)
+		req := &pb.CrossProcessCursorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseDataSetObserverCmd = &cobra.Command{
 	Use:   "data-set-observer",
 	Short: "DataSetObserverService operations",
@@ -786,6 +936,62 @@ var databaseDataSetObserverOnInvalidatedCmd = &cobra.Command{
 	},
 }
 
+var databaseDataSetObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataSetObserverServiceClient(grpcConn)
+		req := &pb.DataSetObserverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseStaleDataExceptionCmd = &cobra.Command{
+	Use:   "stale-data-exception",
+	Short: "StaleDataExceptionService operations",
+}
+
+var databaseStaleDataExceptionNewStaleDataExceptionCmd = &cobra.Command{
+	Use:   "new-stale-data-exception",
+	Short: "NewStaleDataException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaleDataExceptionServiceClient(grpcConn)
+		req := &pb.NewStaleDataExceptionRequest{}
+		resp, err := client.NewStaleDataException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseStaleDataExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaleDataExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseUtilsCmd = &cobra.Command{
 	Use:   "utils",
 	Short: "UtilsService operations",
@@ -800,6 +1006,25 @@ var databaseUtilsNewUtilsCmd = &cobra.Command{
 		client := pb.NewUtilsServiceClient(grpcConn)
 		req := &pb.NewUtilsRequest{}
 		resp, err := client.NewUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2335,6 +2560,22 @@ var databaseUtilsInsertHelperReplaceCmd = &cobra.Command{
 	},
 }
 
+var databaseUtilsInsertHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsInsertHelperServiceClient(grpcConn)
+		req := &pb.UtilsInsertHelperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseCrossProcessCursorWrapperCmd = &cobra.Command{
 	Use:   "cross-process-cursor-wrapper",
 	Short: "CrossProcessCursorWrapperService operations",
@@ -2421,6 +2662,25 @@ var databaseCrossProcessCursorWrapperOnMoveCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnMove(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCrossProcessCursorWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCrossProcessCursorWrapperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2581,6 +2841,22 @@ var databaseContentObserverOnChange3_2Cmd = &cobra.Command{
 	},
 }
 
+var databaseContentObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentObserverServiceClient(grpcConn)
+		req := &pb.ContentObserverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseDefaultDatabaseErrorHandlerCmd = &cobra.Command{
 	Use:   "default-database-error-handler",
 	Short: "DefaultDatabaseErrorHandlerService operations",
@@ -2617,6 +2893,25 @@ var databaseDefaultDatabaseErrorHandlerOnCorruptionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnCorruption(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseDefaultDatabaseErrorHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDefaultDatabaseErrorHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2751,6 +3046,25 @@ var databaseContentObservableRegisterObserver1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.RegisterObserver1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseContentObservableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentObservableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3520,6 +3834,22 @@ var databaseErrorHandlerOnCorruptionCmd = &cobra.Command{
 	},
 }
 
+var databaseErrorHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorHandlerServiceClient(grpcConn)
+		req := &pb.ErrorHandlerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseObservableCmd = &cobra.Command{
 	Use:   "observable",
 	Short: "ObservableService operations",
@@ -3534,6 +3864,22 @@ var databaseObservableUnregisterAllCmd = &cobra.Command{
 		client := pb.NewObservableServiceClient(grpcConn)
 		req := &pb.UnregisterAllRequest{}
 		resp, err := client.UnregisterAll(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseObservableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewObservableServiceClient(grpcConn)
+		req := &pb.ObservableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3964,6 +4310,25 @@ var databaseMergeCursorUnregisterDataSetObserverCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterDataSetObserver(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseMergeCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMergeCursorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4780,6 +5145,22 @@ var databaseAbstractCursorUnregisterDataSetObserverCmd = &cobra.Command{
 	},
 }
 
+var databaseAbstractCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractCursorServiceClient(grpcConn)
+		req := &pb.AbstractCursorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseAbstractCursorSelfContentObserverCmd = &cobra.Command{
 	Use:   "abstract-cursor-self-content-observer",
 	Short: "AbstractCursorSelfContentObserverService operations",
@@ -4813,6 +5194,22 @@ var databaseAbstractCursorSelfContentObserverOnChangeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseAbstractCursorSelfContentObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractCursorSelfContentObserverServiceClient(grpcConn)
+		req := &pb.AbstractCursorSelfContentObserverToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4948,9 +5345,44 @@ var databaseCursorJoinerNext0_1Cmd = &cobra.Command{
 	},
 }
 
+var databaseCursorJoinerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorJoinerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseCursorJoinerResultCmd = &cobra.Command{
 	Use:   "cursor-joiner-result",
 	Short: "CursorJoinerResultService operations",
+}
+
+var databaseCursorJoinerResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorJoinerResultServiceClient(grpcConn)
+		req := &pb.CursorJoinerResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var databaseCursorJoinerResultValuesCmd = &cobra.Command{
@@ -4981,6 +5413,49 @@ var databaseCursorJoinerResultValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCursorWindowAllocationExceptionCmd = &cobra.Command{
+	Use:   "cursor-window-allocation-exception",
+	Short: "CursorWindowAllocationExceptionService operations",
+}
+
+var databaseCursorWindowAllocationExceptionNewCursorWindowAllocationExceptionCmd = &cobra.Command{
+	Use:   "new-cursor-window-allocation-exception",
+	Short: "NewCursorWindowAllocationException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorWindowAllocationExceptionServiceClient(grpcConn)
+		req := &pb.NewCursorWindowAllocationExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewCursorWindowAllocationException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCursorWindowAllocationExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorWindowAllocationExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5901,6 +6376,25 @@ var databaseCursorWrapperUnregisterDataSetObserverCmd = &cobra.Command{
 	},
 }
 
+var databaseCursorWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorWrapperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var databaseDataSetObservableCmd = &cobra.Command{
 	Use:   "data-set-observable",
 	Short: "DataSetObservableService operations",
@@ -5960,7 +6454,77 @@ var databaseDataSetObservableNotifyInvalidatedCmd = &cobra.Command{
 	},
 }
 
+var databaseDataSetObservableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataSetObservableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCursorIndexOutOfBoundsExceptionCmd = &cobra.Command{
+	Use:   "cursor-index-out-of-bounds-exception",
+	Short: "CursorIndexOutOfBoundsExceptionService operations",
+}
+
+var databaseCursorIndexOutOfBoundsExceptionNewCursorIndexOutOfBoundsExceptionCmd = &cobra.Command{
+	Use:   "new-cursor-index-out-of-bounds-exception",
+	Short: "NewCursorIndexOutOfBoundsException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorIndexOutOfBoundsExceptionServiceClient(grpcConn)
+		req := &pb.NewCursorIndexOutOfBoundsExceptionRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewCursorIndexOutOfBoundsException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var databaseCursorIndexOutOfBoundsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorIndexOutOfBoundsExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	databaseCharArrayBufferNewCharArrayBufferCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	databaseCharArrayBufferCmd.AddCommand(databaseCharArrayBufferNewCharArrayBufferCmd)
+	databaseCharArrayBufferToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCharArrayBufferCmd.AddCommand(databaseCharArrayBufferToStringCmd)
+	databaseCmd.AddCommand(databaseCharArrayBufferCmd)
 	databaseMatrixCursorNewMatrixCursorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseMatrixCursorCmd.AddCommand(databaseMatrixCursorNewMatrixCursorCmd)
 	databaseMatrixCursorAddRowCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -5999,13 +6563,20 @@ func init() {
 	databaseMatrixCursorCmd.AddCommand(databaseMatrixCursorIsNullCmd)
 	databaseMatrixCursorNewRowCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseMatrixCursorCmd.AddCommand(databaseMatrixCursorNewRowCmd)
+	databaseMatrixCursorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseMatrixCursorCmd.AddCommand(databaseMatrixCursorToStringCmd)
 	databaseCmd.AddCommand(databaseMatrixCursorCmd)
 	databaseMatrixCursorRowBuilderAdd1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseMatrixCursorRowBuilderCmd.AddCommand(databaseMatrixCursorRowBuilderAdd1Cmd)
 	databaseMatrixCursorRowBuilderAdd2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	databaseMatrixCursorRowBuilderAdd2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	databaseMatrixCursorRowBuilderCmd.AddCommand(databaseMatrixCursorRowBuilderAdd2_1Cmd)
+	databaseMatrixCursorRowBuilderCmd.AddCommand(databaseMatrixCursorRowBuilderToStringCmd)
 	databaseCmd.AddCommand(databaseMatrixCursorRowBuilderCmd)
+	databaseSQLExceptionCmd.AddCommand(databaseSQLExceptionNewSQLExceptionCmd)
+	databaseSQLExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseSQLExceptionCmd.AddCommand(databaseSQLExceptionToStringCmd)
+	databaseCmd.AddCommand(databaseSQLExceptionCmd)
 	databaseAbstractWindowedCursorCopyStringToBufferCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	databaseAbstractWindowedCursorCopyStringToBufferCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	databaseAbstractWindowedCursorCmd.AddCommand(databaseAbstractWindowedCursorCopyStringToBufferCmd)
@@ -6039,6 +6610,7 @@ func init() {
 	databaseAbstractWindowedCursorCmd.AddCommand(databaseAbstractWindowedCursorIsStringCmd)
 	databaseAbstractWindowedCursorSetWindowCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseAbstractWindowedCursorCmd.AddCommand(databaseAbstractWindowedCursorSetWindowCmd)
+	databaseAbstractWindowedCursorCmd.AddCommand(databaseAbstractWindowedCursorToStringCmd)
 	databaseCmd.AddCommand(databaseAbstractWindowedCursorCmd)
 	databaseCrossProcessCursorFillWindowCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	databaseCrossProcessCursorFillWindowCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -6047,11 +6619,19 @@ func init() {
 	databaseCrossProcessCursorOnMoveCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	databaseCrossProcessCursorOnMoveCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	databaseCrossProcessCursorCmd.AddCommand(databaseCrossProcessCursorOnMoveCmd)
+	databaseCrossProcessCursorCmd.AddCommand(databaseCrossProcessCursorToStringCmd)
 	databaseCmd.AddCommand(databaseCrossProcessCursorCmd)
 	databaseDataSetObserverCmd.AddCommand(databaseDataSetObserverOnChangedCmd)
 	databaseDataSetObserverCmd.AddCommand(databaseDataSetObserverOnInvalidatedCmd)
+	databaseDataSetObserverCmd.AddCommand(databaseDataSetObserverToStringCmd)
 	databaseCmd.AddCommand(databaseDataSetObserverCmd)
+	databaseStaleDataExceptionCmd.AddCommand(databaseStaleDataExceptionNewStaleDataExceptionCmd)
+	databaseStaleDataExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseStaleDataExceptionCmd.AddCommand(databaseStaleDataExceptionToStringCmd)
+	databaseCmd.AddCommand(databaseStaleDataExceptionCmd)
 	databaseUtilsCmd.AddCommand(databaseUtilsNewUtilsCmd)
+	databaseUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseUtilsCmd.AddCommand(databaseUtilsToStringCmd)
 	databaseUtilsAppendEscapedSQLStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseUtilsAppendEscapedSQLStringCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseUtilsAppendEscapedSQLStringCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -6292,6 +6872,7 @@ func init() {
 	databaseUtilsInsertHelperCmd.AddCommand(databaseUtilsInsertHelperPrepareForReplaceCmd)
 	databaseUtilsInsertHelperReplaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseUtilsInsertHelperCmd.AddCommand(databaseUtilsInsertHelperReplaceCmd)
+	databaseUtilsInsertHelperCmd.AddCommand(databaseUtilsInsertHelperToStringCmd)
 	databaseCmd.AddCommand(databaseUtilsInsertHelperCmd)
 	databaseCrossProcessCursorWrapperNewCrossProcessCursorWrapperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseCrossProcessCursorWrapperCmd.AddCommand(databaseCrossProcessCursorWrapperNewCrossProcessCursorWrapperCmd)
@@ -6305,6 +6886,8 @@ func init() {
 	databaseCrossProcessCursorWrapperOnMoveCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	databaseCrossProcessCursorWrapperOnMoveCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	databaseCrossProcessCursorWrapperCmd.AddCommand(databaseCrossProcessCursorWrapperOnMoveCmd)
+	databaseCrossProcessCursorWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCrossProcessCursorWrapperCmd.AddCommand(databaseCrossProcessCursorWrapperToStringCmd)
 	databaseCmd.AddCommand(databaseCrossProcessCursorWrapperCmd)
 	databaseContentObserverCmd.AddCommand(databaseContentObserverDeliverSelfNotificationsCmd)
 	databaseContentObserverDispatchChange1Cmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -6325,11 +6908,14 @@ func init() {
 	databaseContentObserverOnChange3_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	databaseContentObserverOnChange3_2Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	databaseContentObserverCmd.AddCommand(databaseContentObserverOnChange3_2Cmd)
+	databaseContentObserverCmd.AddCommand(databaseContentObserverToStringCmd)
 	databaseCmd.AddCommand(databaseContentObserverCmd)
 	databaseDefaultDatabaseErrorHandlerCmd.AddCommand(databaseDefaultDatabaseErrorHandlerNewDefaultDatabaseErrorHandlerCmd)
 	databaseDefaultDatabaseErrorHandlerOnCorruptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseDefaultDatabaseErrorHandlerOnCorruptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseDefaultDatabaseErrorHandlerCmd.AddCommand(databaseDefaultDatabaseErrorHandlerOnCorruptionCmd)
+	databaseDefaultDatabaseErrorHandlerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseDefaultDatabaseErrorHandlerCmd.AddCommand(databaseDefaultDatabaseErrorHandlerToStringCmd)
 	databaseCmd.AddCommand(databaseDefaultDatabaseErrorHandlerCmd)
 	databaseContentObservableCmd.AddCommand(databaseContentObservableNewContentObservableCmd)
 	databaseContentObservableDispatchChange1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -6348,6 +6934,8 @@ func init() {
 	databaseContentObservableRegisterObserver1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseContentObservableRegisterObserver1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseContentObservableCmd.AddCommand(databaseContentObservableRegisterObserver1_1Cmd)
+	databaseContentObservableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseContentObservableCmd.AddCommand(databaseContentObservableToStringCmd)
 	databaseCmd.AddCommand(databaseContentObservableCmd)
 	databaseCursorWindowNewCursorWindowCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	databaseCursorWindowCmd.AddCommand(databaseCursorWindowNewCursorWindowCmd)
@@ -6462,8 +7050,10 @@ func init() {
 	databaseCmd.AddCommand(databaseCursorWindowCmd)
 	databaseErrorHandlerOnCorruptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseErrorHandlerCmd.AddCommand(databaseErrorHandlerOnCorruptionCmd)
+	databaseErrorHandlerCmd.AddCommand(databaseErrorHandlerToStringCmd)
 	databaseCmd.AddCommand(databaseErrorHandlerCmd)
 	databaseObservableCmd.AddCommand(databaseObservableUnregisterAllCmd)
+	databaseObservableCmd.AddCommand(databaseObservableToStringCmd)
 	databaseCmd.AddCommand(databaseObservableCmd)
 	databaseMergeCursorNewMergeCursorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseMergeCursorCmd.AddCommand(databaseMergeCursorNewMergeCursorCmd)
@@ -6520,6 +7110,8 @@ func init() {
 	databaseMergeCursorUnregisterDataSetObserverCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseMergeCursorUnregisterDataSetObserverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseMergeCursorCmd.AddCommand(databaseMergeCursorUnregisterDataSetObserverCmd)
+	databaseMergeCursorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseMergeCursorCmd.AddCommand(databaseMergeCursorToStringCmd)
 	databaseCmd.AddCommand(databaseMergeCursorCmd)
 	databaseAbstractCursorCmd.AddCommand(databaseAbstractCursorCloseCmd)
 	databaseAbstractCursorCopyStringToBufferCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -6594,10 +7186,12 @@ func init() {
 	databaseAbstractCursorCmd.AddCommand(databaseAbstractCursorUnregisterContentObserverCmd)
 	databaseAbstractCursorUnregisterDataSetObserverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseAbstractCursorCmd.AddCommand(databaseAbstractCursorUnregisterDataSetObserverCmd)
+	databaseAbstractCursorCmd.AddCommand(databaseAbstractCursorToStringCmd)
 	databaseCmd.AddCommand(databaseAbstractCursorCmd)
 	databaseAbstractCursorSelfContentObserverCmd.AddCommand(databaseAbstractCursorSelfContentObserverDeliverSelfNotificationsCmd)
 	databaseAbstractCursorSelfContentObserverOnChangeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	databaseAbstractCursorSelfContentObserverCmd.AddCommand(databaseAbstractCursorSelfContentObserverOnChangeCmd)
+	databaseAbstractCursorSelfContentObserverCmd.AddCommand(databaseAbstractCursorSelfContentObserverToStringCmd)
 	databaseCmd.AddCommand(databaseAbstractCursorSelfContentObserverCmd)
 	databaseCursorJoinerNewCursorJoinerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseCursorJoinerNewCursorJoinerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -6614,11 +7208,19 @@ func init() {
 	databaseCursorJoinerCmd.AddCommand(databaseCursorJoinerRemoveCmd)
 	databaseCursorJoinerNext0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseCursorJoinerCmd.AddCommand(databaseCursorJoinerNext0_1Cmd)
+	databaseCursorJoinerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCursorJoinerCmd.AddCommand(databaseCursorJoinerToStringCmd)
 	databaseCmd.AddCommand(databaseCursorJoinerCmd)
+	databaseCursorJoinerResultCmd.AddCommand(databaseCursorJoinerResultToStringCmd)
 	databaseCursorJoinerResultCmd.AddCommand(databaseCursorJoinerResultValuesCmd)
 	databaseCursorJoinerResultValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	databaseCursorJoinerResultCmd.AddCommand(databaseCursorJoinerResultValueOfCmd)
 	databaseCmd.AddCommand(databaseCursorJoinerResultCmd)
+	databaseCursorWindowAllocationExceptionNewCursorWindowAllocationExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	databaseCursorWindowAllocationExceptionCmd.AddCommand(databaseCursorWindowAllocationExceptionNewCursorWindowAllocationExceptionCmd)
+	databaseCursorWindowAllocationExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCursorWindowAllocationExceptionCmd.AddCommand(databaseCursorWindowAllocationExceptionToStringCmd)
+	databaseCmd.AddCommand(databaseCursorWindowAllocationExceptionCmd)
 	databaseCursorWrapperNewCursorWrapperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseCursorWrapperCmd.AddCommand(databaseCursorWrapperNewCursorWrapperCmd)
 	databaseCursorWrapperCloseCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -6731,12 +7333,22 @@ func init() {
 	databaseCursorWrapperUnregisterDataSetObserverCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseCursorWrapperUnregisterDataSetObserverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	databaseCursorWrapperCmd.AddCommand(databaseCursorWrapperUnregisterDataSetObserverCmd)
+	databaseCursorWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCursorWrapperCmd.AddCommand(databaseCursorWrapperToStringCmd)
 	databaseCmd.AddCommand(databaseCursorWrapperCmd)
 	databaseDataSetObservableCmd.AddCommand(databaseDataSetObservableNewDataSetObservableCmd)
 	databaseDataSetObservableNotifyChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseDataSetObservableCmd.AddCommand(databaseDataSetObservableNotifyChangedCmd)
 	databaseDataSetObservableNotifyInvalidatedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	databaseDataSetObservableCmd.AddCommand(databaseDataSetObservableNotifyInvalidatedCmd)
+	databaseDataSetObservableToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseDataSetObservableCmd.AddCommand(databaseDataSetObservableToStringCmd)
 	databaseCmd.AddCommand(databaseDataSetObservableCmd)
+	databaseCursorIndexOutOfBoundsExceptionNewCursorIndexOutOfBoundsExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	databaseCursorIndexOutOfBoundsExceptionNewCursorIndexOutOfBoundsExceptionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	databaseCursorIndexOutOfBoundsExceptionCmd.AddCommand(databaseCursorIndexOutOfBoundsExceptionNewCursorIndexOutOfBoundsExceptionCmd)
+	databaseCursorIndexOutOfBoundsExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	databaseCursorIndexOutOfBoundsExceptionCmd.AddCommand(databaseCursorIndexOutOfBoundsExceptionToStringCmd)
+	databaseCmd.AddCommand(databaseCursorIndexOutOfBoundsExceptionCmd)
 	rootCmd.AddCommand(databaseCmd)
 }

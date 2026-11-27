@@ -75,6 +75,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CloseRequest {
 }
 
@@ -104,6 +112,9 @@ message GetDevicesMatchingConnectionStatesResponse {
   int64 result = 1;
 }
 
+message CsipSetCoordinatorToStringRequest {
+}
+
 message FinalizeRequest {
 }
 
@@ -123,6 +134,9 @@ message IsA2dpPlayingRequest {
 
 message IsA2dpPlayingResponse {
   bool result = 1;
+}
+
+message A2dpToStringRequest {
 }
 
 message NewHidDeviceAppQosSettingsRequest {
@@ -206,6 +220,9 @@ message OnHealthChannelStateChangeRequest {
 message OnHealthChannelStateChangeResponse {
 }
 
+message HealthCallbackToStringRequest {
+}
+
 message GetAdapterRequest {
 }
 
@@ -234,6 +251,9 @@ message OpenGattServerRequest {
 
 message OpenGattServerResponse {
   int64 result = 1;
+}
+
+message ManagerToStringRequest {
 }
 
 message ConnectRequest {
@@ -301,6 +321,9 @@ message UnregisterAppResponse {
   bool result = 1;
 }
 
+message HidDeviceToStringRequest {
+}
+
 message OnAppStatusChangedRequest {
   int64 arg0 = 1;
   bool arg1 = 2;
@@ -361,6 +384,9 @@ message OnVirtualCableUnplugRequest {
 message OnVirtualCableUnplugResponse {
 }
 
+message HidDeviceCallbackToStringRequest {
+}
+
 message Accept0Request {
 }
 
@@ -383,11 +409,7 @@ message GetPsmResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
+message ServerSocketToStringRequest {
 }
 
 message SocketConnectRequest {
@@ -443,6 +465,9 @@ message IsConnectedRequest {
 
 message IsConnectedResponse {
   bool result = 1;
+}
+
+message SocketToStringRequest {
 }
 
 message NewLeAudioCodecStatusRequest {
@@ -539,10 +564,6 @@ message IsOutputCodecConfigSelectableRequest {
 
 message IsOutputCodecConfigSelectableResponse {
   bool result = 1;
-}
-
-message LeAudioCodecStatusToStringRequest {
-  int64 handle = 1;
 }
 
 message NewGattCharacteristicRequest {
@@ -730,6 +751,9 @@ message GetRoleResponse {
 message HealthAppConfigurationWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message HealthAppConfigurationToStringRequest {
 }
 
 message CancelDiscoveryRequest {
@@ -1033,6 +1057,9 @@ message StopLeScanRequest {
 message StopLeScanResponse {
 }
 
+message AdapterToStringRequest {
+}
+
 message CheckBluetoothAddressRequest {
   string arg0 = 1;
 }
@@ -1048,6 +1075,12 @@ message OnLeScanRequest {
 }
 
 message OnLeScanResponse {
+}
+
+message AdapterLeScanCallbackToStringRequest {
+}
+
+message AssignedNumbersToStringRequest {
 }
 
 message AddServiceRequest {
@@ -1145,6 +1178,9 @@ message SetPreferredPhyRequest {
 message SetPreferredPhyResponse {
 }
 
+message GattServerToStringRequest {
+}
+
 message GetConnectedGroupLeadDeviceRequest {
   int32 arg0 = 1;
 }
@@ -1159,6 +1195,9 @@ message GetGroupIdRequest {
 
 message GetGroupIdResponse {
   int32 result = 1;
+}
+
+message LeAudioToStringRequest {
 }
 
 message LeAudioCodecConfigDescribeContentsRequest {
@@ -1239,6 +1278,9 @@ message GetSampleRateResponse {
 }
 
 message LeAudioCodecConfigHashCodeRequest {
+}
+
+message LeAudioCodecConfigToStringRequest {
 }
 
 message LeAudioCodecConfigWriteToParcelRequest {
@@ -1325,6 +1367,9 @@ message SetSampleRateResponse {
   int64 result = 1;
 }
 
+message LeAudioCodecConfigBuilderToStringRequest {
+}
+
 message CodecConfigDescribeContentsRequest {
 }
 
@@ -1384,6 +1429,9 @@ message IsMandatoryCodecResponse {
   bool result = 1;
 }
 
+message CodecConfigToStringRequest {
+}
+
 message CodecConfigWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1435,6 +1483,9 @@ message SetExtendedCodecTypeRequest {
 
 message SetExtendedCodecTypeResponse {
   int64 result = 1;
+}
+
+message CodecConfigBuilderToStringRequest {
 }
 
 message OnCharacteristicReadRequestRequest {
@@ -1545,6 +1596,9 @@ message OnServiceAddedRequest {
 message OnServiceAddedResponse {
 }
 
+message GattServerCallbackToStringRequest {
+}
+
 message IsAudioConnectedRequest {
   int64 arg0 = 1;
 }
@@ -1593,6 +1647,9 @@ message StopVoiceRecognitionRequest {
 
 message StopVoiceRecognitionResponse {
   bool result = 1;
+}
+
+message HeadsetToStringRequest {
 }
 
 message ConnectGatt3Request {
@@ -1768,6 +1825,9 @@ message SetPinResponse {
   bool result = 1;
 }
 
+message DeviceToStringRequest {
+}
+
 message DeviceWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1779,6 +1839,9 @@ message DeviceBluetoothAddressDescribeContentsRequest {
 message DeviceBluetoothAddressWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message DeviceBluetoothAddressToStringRequest {
 }
 
 message AbortReliableWrite0Request {
@@ -1927,6 +1990,12 @@ message WriteDescriptor2_1Response {
   int32 result = 1;
 }
 
+message GattToStringRequest {
+}
+
+message StatusCodesToStringRequest {
+}
+
 message CodecStatusDescribeContentsRequest {
 }
 
@@ -1966,6 +2035,9 @@ message IsCodecConfigSelectableResponse {
   bool result = 1;
 }
 
+message CodecStatusToStringRequest {
+}
+
 message CodecStatusWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1977,6 +2049,9 @@ message SetCodecConfigRequest {
 
 message SetCodecConfigResponse {
   int64 result = 1;
+}
+
+message CodecStatusBuilderToStringRequest {
 }
 
 message GetL2capPsmRequest {
@@ -2019,6 +2094,9 @@ message IsEncryptionRequiredRequest {
 
 message IsEncryptionRequiredResponse {
   bool result = 1;
+}
+
+message SocketSettingsToStringRequest {
 }
 
 message SetAuthenticationRequiredRequest {
@@ -2067,6 +2145,9 @@ message SetSocketTypeRequest {
 
 message SetSocketTypeResponse {
   int64 result = 1;
+}
+
+message SocketSettingsBuilderToStringRequest {
 }
 
 message NewGattServiceRequest {
@@ -2161,9 +2242,18 @@ message HasServiceResponse {
 message ClassHashCodeRequest {
 }
 
+message ClassToStringRequest {
+}
+
 message ClassWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ClassDeviceToStringRequest {
+}
+
+message ClassServiceToStringRequest {
 }
 
 message ConnectChannelToSourceRequest {
@@ -2212,6 +2302,9 @@ message UnregisterAppConfigurationResponse {
   bool result = 1;
 }
 
+message HealthToStringRequest {
+}
+
 message NewGattDescriptorRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -2234,6 +2327,9 @@ message SetValueResponse {
   bool result = 1;
 }
 
+message ProfileToStringRequest {
+}
+
 message OnServiceConnectedRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -2247,6 +2343,9 @@ message OnServiceDisconnectedRequest {
 }
 
 message OnServiceDisconnectedResponse {
+}
+
+message ProfileServiceListenerToStringRequest {
 }
 
 message NewSocketExceptionRequest {
@@ -2263,6 +2362,9 @@ message GetErrorCodeRequest {
 
 message GetErrorCodeResponse {
   int32 result = 1;
+}
+
+message HearingAidToStringRequest {
 }
 
 message OnCharacteristicChanged2Request {
@@ -2376,6 +2478,9 @@ message OnServicesDiscoveredRequest {
 message OnServicesDiscoveredResponse {
 }
 
+message GattCallbackToStringRequest {
+}
+
 message CodecTypeDescribeContentsRequest {
 }
 
@@ -2391,6 +2496,9 @@ message GetCodecIdResponse {
 }
 
 message CodecTypeHashCodeRequest {
+}
+
+message CodecTypeToStringRequest {
 }
 
 message CodecTypeWriteToParcelRequest {
@@ -2433,6 +2541,7 @@ service HidDeviceAppSdpSettingsService {
   rpc GetProvider (GetProviderRequest) returns (GetProviderResponse);
   rpc GetSubclass (GetSubclassRequest) returns (GetSubclassResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CsipSetCoordinatorService {
@@ -2440,6 +2549,7 @@ service CsipSetCoordinatorService {
   rpc GetConnectedDevices (GetConnectedDevicesRequest) returns (GetConnectedDevicesResponse);
   rpc GetConnectionState (GetConnectionStateRequest) returns (GetConnectionStateResponse);
   rpc GetDevicesMatchingConnectionStates (GetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
+  rpc ToString (CsipSetCoordinatorToStringRequest) returns (ToStringResponse);
 }
 
 service A2dpService {
@@ -2449,6 +2559,7 @@ service A2dpService {
   rpc GetDevicesMatchingConnectionStates (GetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
   rpc GetSupportedCodecTypes (GetSupportedCodecTypesRequest) returns (GetSupportedCodecTypesResponse);
   rpc IsA2dpPlaying (IsA2dpPlayingRequest) returns (IsA2dpPlayingResponse);
+  rpc ToString (A2dpToStringRequest) returns (ToStringResponse);
 }
 
 service HidDeviceAppQosSettingsService {
@@ -2461,11 +2572,13 @@ service HidDeviceAppQosSettingsService {
   rpc GetTokenBucketSize (GetTokenBucketSizeRequest) returns (GetTokenBucketSizeResponse);
   rpc GetTokenRate (GetTokenRateRequest) returns (GetTokenRateResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HealthCallbackService {
   rpc OnHealthAppConfigurationStatusChange (OnHealthAppConfigurationStatusChangeRequest) returns (OnHealthAppConfigurationStatusChangeResponse);
   rpc OnHealthChannelStateChange (OnHealthChannelStateChangeRequest) returns (OnHealthChannelStateChangeResponse);
+  rpc ToString (HealthCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -2474,6 +2587,7 @@ service ManagerService {
   rpc GetConnectionState (ManagerGetConnectionStateRequest) returns (GetConnectionStateResponse);
   rpc GetDevicesMatchingConnectionStates (ManagerGetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
   rpc OpenGattServer (OpenGattServerRequest) returns (OpenGattServerResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
 }
 
 service HidDeviceService {
@@ -2487,6 +2601,7 @@ service HidDeviceService {
   rpc ReportError (ReportErrorRequest) returns (ReportErrorResponse);
   rpc SendReport (SendReportRequest) returns (SendReportResponse);
   rpc UnregisterApp (UnregisterAppRequest) returns (UnregisterAppResponse);
+  rpc ToString (HidDeviceToStringRequest) returns (ToStringResponse);
 }
 
 service HidDeviceCallbackService {
@@ -2497,6 +2612,7 @@ service HidDeviceCallbackService {
   rpc OnSetProtocol (OnSetProtocolRequest) returns (OnSetProtocolResponse);
   rpc OnSetReport (OnSetReportRequest) returns (OnSetReportResponse);
   rpc OnVirtualCableUnplug (OnVirtualCableUnplugRequest) returns (OnVirtualCableUnplugResponse);
+  rpc ToString (HidDeviceCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ServerSocketService {
@@ -2504,7 +2620,7 @@ service ServerSocketService {
   rpc Accept1_1 (Accept1_1Request) returns (Accept1_1Response);
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetPsm (GetPsmRequest) returns (GetPsmResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ServerSocketToStringRequest) returns (ToStringResponse);
 }
 
 service SocketService {
@@ -2517,7 +2633,7 @@ service SocketService {
   rpc GetOutputStream (GetOutputStreamRequest) returns (GetOutputStreamResponse);
   rpc GetRemoteDevice (GetRemoteDeviceRequest) returns (GetRemoteDeviceResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SocketToStringRequest) returns (ToStringResponse);
 }
 
 service LeAudioCodecStatusService {
@@ -2533,7 +2649,7 @@ service LeAudioCodecStatusService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsInputCodecConfigSelectable (IsInputCodecConfigSelectableRequest) returns (IsInputCodecConfigSelectableResponse);
   rpc IsOutputCodecConfigSelectable (IsOutputCodecConfigSelectableRequest) returns (IsOutputCodecConfigSelectableResponse);
-  rpc ToString (LeAudioCodecStatusToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2559,6 +2675,7 @@ service GattCharacteristicService {
   rpc SetValue1_3 (SetValue1_3Request) returns (SetValue1_3Response);
   rpc SetWriteType (SetWriteTypeRequest) returns (SetWriteTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HealthAppConfigurationService {
@@ -2567,6 +2684,7 @@ service HealthAppConfigurationService {
   rpc GetName (HealthAppConfigurationGetNameRequest) returns (GetNameResponse);
   rpc GetRole (GetRoleRequest) returns (GetRoleResponse);
   rpc WriteToParcel (HealthAppConfigurationWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (HealthAppConfigurationToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterService {
@@ -2611,11 +2729,17 @@ service AdapterService {
   rpc StartLeScan1 (StartLeScan1Request) returns (StartLeScan1Response);
   rpc StartLeScan2_1 (StartLeScan2_1Request) returns (StartLeScan2_1Response);
   rpc StopLeScan (StopLeScanRequest) returns (StopLeScanResponse);
+  rpc ToString (AdapterToStringRequest) returns (ToStringResponse);
   rpc CheckBluetoothAddress (CheckBluetoothAddressRequest) returns (CheckBluetoothAddressResponse);
 }
 
 service AdapterLeScanCallbackService {
   rpc OnLeScan (OnLeScanRequest) returns (OnLeScanResponse);
+  rpc ToString (AdapterLeScanCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service AssignedNumbersService {
+  rpc ToString (AssignedNumbersToStringRequest) returns (ToStringResponse);
 }
 
 service GattServerService {
@@ -2635,6 +2759,7 @@ service GattServerService {
   rpc RemoveService (RemoveServiceRequest) returns (RemoveServiceResponse);
   rpc SendResponse (SendResponseRequest) returns (SendResponseResponse);
   rpc SetPreferredPhy (SetPreferredPhyRequest) returns (SetPreferredPhyResponse);
+  rpc ToString (GattServerToStringRequest) returns (ToStringResponse);
 }
 
 service LeAudioService {
@@ -2644,6 +2769,7 @@ service LeAudioService {
   rpc GetConnectionState (GetConnectionStateRequest) returns (GetConnectionStateResponse);
   rpc GetDevicesMatchingConnectionStates (GetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
   rpc GetGroupId (GetGroupIdRequest) returns (GetGroupIdResponse);
+  rpc ToString (LeAudioToStringRequest) returns (ToStringResponse);
 }
 
 service LeAudioCodecConfigService {
@@ -2660,7 +2786,7 @@ service LeAudioCodecConfigService {
   rpc GetOctetsPerFrame (GetOctetsPerFrameRequest) returns (GetOctetsPerFrameResponse);
   rpc GetSampleRate (GetSampleRateRequest) returns (GetSampleRateResponse);
   rpc HashCode (LeAudioCodecConfigHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LeAudioCodecConfigToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (LeAudioCodecConfigWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2675,6 +2801,7 @@ service LeAudioCodecConfigBuilderService {
   rpc SetMinOctetsPerFrame (SetMinOctetsPerFrameRequest) returns (SetMinOctetsPerFrameResponse);
   rpc SetOctetsPerFrame (SetOctetsPerFrameRequest) returns (SetOctetsPerFrameResponse);
   rpc SetSampleRate (SetSampleRateRequest) returns (SetSampleRateResponse);
+  rpc ToString (LeAudioCodecConfigBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service CodecConfigService {
@@ -2692,7 +2819,7 @@ service CodecConfigService {
   rpc GetSampleRate (GetSampleRateRequest) returns (GetSampleRateResponse);
   rpc HashCode (CodecConfigHashCodeRequest) returns (HashCodeResponse);
   rpc IsMandatoryCodec (IsMandatoryCodecRequest) returns (IsMandatoryCodecResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CodecConfigToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CodecConfigWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2708,6 +2835,7 @@ service CodecConfigBuilderService {
   rpc SetCodecType (SetCodecTypeRequest) returns (SetCodecTypeResponse);
   rpc SetExtendedCodecType (SetExtendedCodecTypeRequest) returns (SetExtendedCodecTypeResponse);
   rpc SetSampleRate (SetSampleRateRequest) returns (SetSampleRateResponse);
+  rpc ToString (CodecConfigBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GattServerCallbackService {
@@ -2722,6 +2850,7 @@ service GattServerCallbackService {
   rpc OnPhyRead (OnPhyReadRequest) returns (OnPhyReadResponse);
   rpc OnPhyUpdate (OnPhyUpdateRequest) returns (OnPhyUpdateResponse);
   rpc OnServiceAdded (OnServiceAddedRequest) returns (OnServiceAddedResponse);
+  rpc ToString (GattServerCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service HeadsetService {
@@ -2734,6 +2863,7 @@ service HeadsetService {
   rpc SendVendorSpecificResultCode (SendVendorSpecificResultCodeRequest) returns (SendVendorSpecificResultCodeResponse);
   rpc StartVoiceRecognition (StartVoiceRecognitionRequest) returns (StartVoiceRecognitionResponse);
   rpc StopVoiceRecognition (StopVoiceRecognitionRequest) returns (StopVoiceRecognitionResponse);
+  rpc ToString (HeadsetToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceService {
@@ -2762,7 +2892,7 @@ service DeviceService {
   rpc SetAlias (SetAliasRequest) returns (SetAliasResponse);
   rpc SetPairingConfirmation (SetPairingConfirmationRequest) returns (SetPairingConfirmationResponse);
   rpc SetPin (SetPinRequest) returns (SetPinResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DeviceToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (DeviceWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -2771,6 +2901,7 @@ service DeviceBluetoothAddressService {
   rpc GetAddress (GetAddressRequest) returns (GetAddressResponse);
   rpc GetAddressType (GetAddressTypeRequest) returns (GetAddressTypeResponse);
   rpc WriteToParcel (DeviceBluetoothAddressWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (DeviceBluetoothAddressToStringRequest) returns (ToStringResponse);
 }
 
 service GattService {
@@ -2800,6 +2931,11 @@ service GattService {
   rpc WriteCharacteristic3_1 (WriteCharacteristic3_1Request) returns (WriteCharacteristic3_1Response);
   rpc WriteDescriptor1 (WriteDescriptor1Request) returns (WriteDescriptor1Response);
   rpc WriteDescriptor2_1 (WriteDescriptor2_1Request) returns (WriteDescriptor2_1Response);
+  rpc ToString (GattToStringRequest) returns (ToStringResponse);
+}
+
+service StatusCodesService {
+  rpc ToString (StatusCodesToStringRequest) returns (ToStringResponse);
 }
 
 service CodecStatusService {
@@ -2810,13 +2946,14 @@ service CodecStatusService {
   rpc GetCodecsSelectableCapabilities (GetCodecsSelectableCapabilitiesRequest) returns (GetCodecsSelectableCapabilitiesResponse);
   rpc HashCode (CodecStatusHashCodeRequest) returns (HashCodeResponse);
   rpc IsCodecConfigSelectable (IsCodecConfigSelectableRequest) returns (IsCodecConfigSelectableResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CodecStatusToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CodecStatusWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service CodecStatusBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCodecConfig (SetCodecConfigRequest) returns (SetCodecConfigResponse);
+  rpc ToString (CodecStatusBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service SocketSettingsService {
@@ -2826,7 +2963,7 @@ service SocketSettingsService {
   rpc GetSocketType (GetSocketTypeRequest) returns (GetSocketTypeResponse);
   rpc IsAuthenticationRequired (IsAuthenticationRequiredRequest) returns (IsAuthenticationRequiredResponse);
   rpc IsEncryptionRequired (IsEncryptionRequiredRequest) returns (IsEncryptionRequiredResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SocketSettingsToStringRequest) returns (ToStringResponse);
 }
 
 service SocketSettingsBuilderService {
@@ -2837,6 +2974,7 @@ service SocketSettingsBuilderService {
   rpc SetRfcommServiceName (SetRfcommServiceNameRequest) returns (SetRfcommServiceNameResponse);
   rpc SetRfcommUuid (SetRfcommUuidRequest) returns (SetRfcommUuidResponse);
   rpc SetSocketType (SetSocketTypeRequest) returns (SetSocketTypeResponse);
+  rpc ToString (SocketSettingsBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GattServiceService {
@@ -2851,6 +2989,7 @@ service GattServiceService {
   rpc GetType (GattServiceGetTypeRequest) returns (GetTypeResponse);
   rpc GetUuid (GetUuidRequest) returns (GetUuidResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ClassService {
@@ -2861,8 +3000,16 @@ service ClassService {
   rpc GetMajorDeviceClass (GetMajorDeviceClassRequest) returns (GetMajorDeviceClassResponse);
   rpc HasService (HasServiceRequest) returns (HasServiceResponse);
   rpc HashCode (ClassHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ClassToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ClassWriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service ClassDeviceService {
+  rpc ToString (ClassDeviceToStringRequest) returns (ToStringResponse);
+}
+
+service ClassServiceService {
+  rpc ToString (ClassServiceToStringRequest) returns (ToStringResponse);
 }
 
 service HealthService {
@@ -2874,6 +3021,7 @@ service HealthService {
   rpc GetMainChannelFd (GetMainChannelFdRequest) returns (GetMainChannelFdResponse);
   rpc RegisterSinkAppConfiguration (RegisterSinkAppConfigurationRequest) returns (RegisterSinkAppConfigurationResponse);
   rpc UnregisterAppConfiguration (UnregisterAppConfigurationRequest) returns (UnregisterAppConfigurationResponse);
+  rpc ToString (HealthToStringRequest) returns (ToStringResponse);
 }
 
 service GattDescriptorService {
@@ -2885,28 +3033,33 @@ service GattDescriptorService {
   rpc GetValue (GetValueRequest) returns (GetValueResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProfileService {
   rpc GetConnectedDevices (GetConnectedDevicesRequest) returns (GetConnectedDevicesResponse);
   rpc GetConnectionState (GetConnectionStateRequest) returns (GetConnectionStateResponse);
   rpc GetDevicesMatchingConnectionStates (GetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
+  rpc ToString (ProfileToStringRequest) returns (ToStringResponse);
 }
 
 service ProfileServiceListenerService {
   rpc OnServiceConnected (OnServiceConnectedRequest) returns (OnServiceConnectedResponse);
   rpc OnServiceDisconnected (OnServiceDisconnectedRequest) returns (OnServiceDisconnectedResponse);
+  rpc ToString (ProfileServiceListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SocketExceptionService {
   rpc NewSocketException (NewSocketExceptionRequest) returns (NewSocketExceptionResponse);
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HearingAidService {
   rpc GetConnectedDevices (GetConnectedDevicesRequest) returns (GetConnectedDevicesResponse);
   rpc GetConnectionState (GetConnectionStateRequest) returns (GetConnectionStateResponse);
   rpc GetDevicesMatchingConnectionStates (GetDevicesMatchingConnectionStatesRequest) returns (GetDevicesMatchingConnectionStatesResponse);
+  rpc ToString (HearingAidToStringRequest) returns (ToStringResponse);
 }
 
 service GattCallbackService {
@@ -2926,6 +3079,7 @@ service GattCallbackService {
   rpc OnReliableWriteCompleted (OnReliableWriteCompletedRequest) returns (OnReliableWriteCompletedResponse);
   rpc OnServiceChanged (OnServiceChangedRequest) returns (OnServiceChangedResponse);
   rpc OnServicesDiscovered (OnServicesDiscoveredRequest) returns (OnServicesDiscoveredResponse);
+  rpc ToString (GattCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service CodecTypeService {
@@ -2935,6 +3089,6 @@ service CodecTypeService {
   rpc GetCodecName (GetCodecNameRequest) returns (GetCodecNameResponse);
   rpc HashCode (CodecTypeHashCodeRequest) returns (HashCodeResponse);
   rpc IsMandatoryCodec (IsMandatoryCodecRequest) returns (IsMandatoryCodecResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (CodecTypeToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CodecTypeWriteToParcelRequest) returns (WriteToParcelResponse);
 }

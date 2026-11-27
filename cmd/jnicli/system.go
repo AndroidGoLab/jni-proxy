@@ -17,6 +17,22 @@ var systemOsConstantsCmd = &cobra.Command{
 	Short: "OsConstantsService operations",
 }
 
+var systemOsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOsConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var systemOsConstantsS_ISBLKCmd = &cobra.Command{
 	Use:   "s_isblk",
 	Short: "S_ISBLK RPC",
@@ -405,6 +421,25 @@ var systemErrnoExceptionRethrowAsSocketExceptionCmd = &cobra.Command{
 	},
 }
 
+var systemErrnoExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrnoExceptionServiceClient(grpcConn)
+		req := &pb.ErrnoExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var systemStructPollfdCmd = &cobra.Command{
 	Use:   "struct-pollfd",
 	Short: "StructPollfdService operations",
@@ -433,7 +468,7 @@ var systemStructPollfdToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructPollfdServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.StructPollfdToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -476,7 +511,7 @@ var systemInt64RefToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewInt64RefServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.Int64RefToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -551,7 +586,7 @@ var systemStructTimevalToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructTimevalServiceClient(grpcConn)
-		req := &pb.StructTimevalToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -572,6 +607,55 @@ var systemStructTimevalFromMillisCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.FromMillis(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var systemStructCmsghdrCmd = &cobra.Command{
+	Use:   "struct-cmsghdr",
+	Short: "StructCmsghdrService operations",
+}
+
+var systemStructCmsghdrNewStructCmsghdrCmd = &cobra.Command{
+	Use:   "new-struct-cmsghdr",
+	Short: "NewStructCmsghdr RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructCmsghdrServiceClient(grpcConn)
+		req := &pb.NewStructCmsghdrRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		resp, err := client.NewStructCmsghdr(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var systemStructCmsghdrToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructCmsghdrServiceClient(grpcConn)
+		req := &pb.StructCmsghdrToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -622,7 +706,7 @@ var systemStructUtsnameToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructUtsnameServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.StructUtsnameToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -731,7 +815,7 @@ var systemStructTimespecToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructTimespecServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.StructTimespecToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -768,6 +852,22 @@ var systemStructTimespecCompareTo1_1Cmd = &cobra.Command{
 var systemOsCmd = &cobra.Command{
 	Use:   "os",
 	Short: "OsService operations",
+}
+
+var systemOsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var systemOsAcceptCmd = &cobra.Command{
@@ -2986,6 +3086,22 @@ var systemCleanerCmd = &cobra.Command{
 	Short: "CleanerService operations",
 }
 
+var systemCleanerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCleanerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var systemCleanerCleanerCmd = &cobra.Command{
 	Use:   "cleaner",
 	Short: "Cleaner RPC",
@@ -3067,6 +3183,25 @@ var systemVmSocketAddressGetSvmPortCmd = &cobra.Command{
 	},
 }
 
+var systemVmSocketAddressToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVmSocketAddressServiceClient(grpcConn)
+		req := &pb.VmSocketAddressToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var systemStructStatVfsCmd = &cobra.Command{
 	Use:   "struct-stat-vfs",
 	Short: "StructStatVfsService operations",
@@ -3128,7 +3263,59 @@ var systemStructStatVfsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructStatVfsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.StructStatVfsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var systemStructMsghdrCmd = &cobra.Command{
+	Use:   "struct-msghdr",
+	Short: "StructMsghdrService operations",
+}
+
+var systemStructMsghdrNewStructMsghdrCmd = &cobra.Command{
+	Use:   "new-struct-msghdr",
+	Short: "NewStructMsghdr RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructMsghdrServiceClient(grpcConn)
+		req := &pb.NewStructMsghdrRequest{}
+		if v, err := cmd.Flags().GetInt64("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		resp, err := client.NewStructMsghdr(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var systemStructMsghdrToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructMsghdrServiceClient(grpcConn)
+		req := &pb.StructMsghdrToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -3207,7 +3394,7 @@ var systemStructStatToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStructStatServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.StructStatToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -3220,6 +3407,7 @@ var systemStructStatToStringCmd = &cobra.Command{
 }
 
 func init() {
+	systemOsConstantsCmd.AddCommand(systemOsConstantsToStringCmd)
 	systemOsConstantsS_ISBLKCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	systemOsConstantsCmd.AddCommand(systemOsConstantsS_ISBLKCmd)
 	systemOsConstantsS_ISCHRCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3262,6 +3450,8 @@ func init() {
 	systemErrnoExceptionCmd.AddCommand(systemErrnoExceptionRethrowAsIOExceptionCmd)
 	systemErrnoExceptionRethrowAsSocketExceptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	systemErrnoExceptionCmd.AddCommand(systemErrnoExceptionRethrowAsSocketExceptionCmd)
+	systemErrnoExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	systemErrnoExceptionCmd.AddCommand(systemErrnoExceptionToStringCmd)
 	systemCmd.AddCommand(systemErrnoExceptionCmd)
 	systemStructPollfdCmd.AddCommand(systemStructPollfdNewStructPollfdCmd)
 	systemStructPollfdToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3280,6 +3470,13 @@ func init() {
 	systemStructTimevalFromMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	systemStructTimevalCmd.AddCommand(systemStructTimevalFromMillisCmd)
 	systemCmd.AddCommand(systemStructTimevalCmd)
+	systemStructCmsghdrNewStructCmsghdrCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	systemStructCmsghdrNewStructCmsghdrCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	systemStructCmsghdrNewStructCmsghdrCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
+	systemStructCmsghdrCmd.AddCommand(systemStructCmsghdrNewStructCmsghdrCmd)
+	systemStructCmsghdrToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	systemStructCmsghdrCmd.AddCommand(systemStructCmsghdrToStringCmd)
+	systemCmd.AddCommand(systemStructCmsghdrCmd)
 	systemStructUtsnameNewStructUtsnameCmd.Flags().String("arg0", "", "arg0 (string)")
 	systemStructUtsnameNewStructUtsnameCmd.Flags().String("arg1", "", "arg1 (string)")
 	systemStructUtsnameNewStructUtsnameCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -3306,6 +3503,7 @@ func init() {
 	systemStructTimespecCompareTo1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	systemStructTimespecCmd.AddCommand(systemStructTimespecCompareTo1_1Cmd)
 	systemCmd.AddCommand(systemStructTimespecCmd)
+	systemOsCmd.AddCommand(systemOsToStringCmd)
 	systemOsAcceptCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	systemOsAcceptCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	systemOsCmd.AddCommand(systemOsAcceptCmd)
@@ -3615,6 +3813,7 @@ func init() {
 	systemOsWritevCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	systemOsCmd.AddCommand(systemOsWritevCmd)
 	systemCmd.AddCommand(systemOsCmd)
+	systemCleanerCmd.AddCommand(systemCleanerToStringCmd)
 	systemCleanerCmd.AddCommand(systemCleanerCleanerCmd)
 	systemCmd.AddCommand(systemCleanerCmd)
 	systemVmSocketAddressNewVmSocketAddressCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3624,6 +3823,8 @@ func init() {
 	systemVmSocketAddressCmd.AddCommand(systemVmSocketAddressGetSvmCidCmd)
 	systemVmSocketAddressGetSvmPortCmd.Flags().Int64("handle", 0, "handle (int64)")
 	systemVmSocketAddressCmd.AddCommand(systemVmSocketAddressGetSvmPortCmd)
+	systemVmSocketAddressToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	systemVmSocketAddressCmd.AddCommand(systemVmSocketAddressToStringCmd)
 	systemCmd.AddCommand(systemVmSocketAddressCmd)
 	systemStructStatVfsNewStructStatVfsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	systemStructStatVfsNewStructStatVfsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3640,6 +3841,14 @@ func init() {
 	systemStructStatVfsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	systemStructStatVfsCmd.AddCommand(systemStructStatVfsToStringCmd)
 	systemCmd.AddCommand(systemStructStatVfsCmd)
+	systemStructMsghdrNewStructMsghdrCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
+	systemStructMsghdrNewStructMsghdrCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	systemStructMsghdrNewStructMsghdrCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
+	systemStructMsghdrNewStructMsghdrCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
+	systemStructMsghdrCmd.AddCommand(systemStructMsghdrNewStructMsghdrCmd)
+	systemStructMsghdrToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	systemStructMsghdrCmd.AddCommand(systemStructMsghdrToStringCmd)
+	systemCmd.AddCommand(systemStructMsghdrCmd)
 	systemStructStatNewStructStatCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	systemStructStatNewStructStatCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	systemStructStatNewStructStatCmd.Flags().Int32("arg2", 0, "arg2 (int32)")

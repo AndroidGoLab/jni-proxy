@@ -115,6 +115,13 @@ message UnregisterTorchCallbackRequest {
 message UnregisterTorchCallbackResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnCameraAccessPrioritiesChangedRequest {
 }
 
@@ -189,6 +196,7 @@ service ManagerService {
   rpc TurnOnTorchWithStrengthLevel (TurnOnTorchWithStrengthLevelRequest) returns (TurnOnTorchWithStrengthLevelResponse);
   rpc UnregisterAvailabilityCallback (UnregisterAvailabilityCallbackRequest) returns (UnregisterAvailabilityCallbackResponse);
   rpc UnregisterTorchCallback (UnregisterTorchCallbackRequest) returns (UnregisterTorchCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAvailabilityCallbackService {
@@ -197,10 +205,12 @@ service ManagerAvailabilityCallbackService {
   rpc OnCameraUnavailable (OnCameraUnavailableRequest) returns (OnCameraUnavailableResponse);
   rpc OnPhysicalCameraAvailable (OnPhysicalCameraAvailableRequest) returns (OnPhysicalCameraAvailableResponse);
   rpc OnPhysicalCameraUnavailable (OnPhysicalCameraUnavailableRequest) returns (OnPhysicalCameraUnavailableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerTorchCallbackService {
   rpc OnTorchModeChanged (OnTorchModeChangedRequest) returns (OnTorchModeChangedResponse);
   rpc OnTorchModeUnavailable (OnTorchModeUnavailableRequest) returns (OnTorchModeUnavailableResponse);
   rpc OnTorchStrengthLevelChanged (OnTorchStrengthLevelChangedRequest) returns (OnTorchStrengthLevelChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -129,6 +129,15 @@ func (c *ComplexChannelBuilderClient) SetPreambleIndex(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ComplexChannelBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AddressClient wraps the gRPC AddressService client.
 type AddressClient struct {
 	svc pb.AddressServiceClient
@@ -449,6 +458,15 @@ func (c *RangingParamsBuilderClient) SetSubSessionKeyInfo(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RangingParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

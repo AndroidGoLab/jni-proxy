@@ -43,6 +43,14 @@ message OpenRequest {
 message OpenResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CancelRequest {
 }
 
@@ -86,6 +94,9 @@ message Vibrate2_1Request {
 message Vibrate2_1Response {
 }
 
+message VibratorManagerToStringRequest {
+}
+
 message AddOnFileDescriptorEventListenerRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -109,11 +120,17 @@ message RemoveOnFileDescriptorEventListenerRequest {
 message RemoveOnFileDescriptorEventListenerResponse {
 }
 
+message MessageQueueToStringRequest {
+}
+
 message QueueIdleRequest {
 }
 
 message QueueIdleResponse {
   bool result = 1;
+}
+
+message MessageQueueIdleHandlerToStringRequest {
 }
 
 message OnFileDescriptorEventsRequest {
@@ -125,11 +142,17 @@ message OnFileDescriptorEventsResponse {
   int32 result = 1;
 }
 
+message MessageQueueOnFileDescriptorEventListenerToStringRequest {
+}
+
 message DescribeContentsRequest {
 }
 
 message DescribeContentsResponse {
   int32 result = 1;
+}
+
+message VibrationEffectToStringRequest {
 }
 
 message CreateOneShotRequest {
@@ -217,6 +240,9 @@ message SetInitialSharpnessResponse {
   int64 result = 1;
 }
 
+message VibrationEffectBasicEnvelopeBuilderToStringRequest {
+}
+
 message AddPrimitive1Request {
   int32 arg0 = 1;
 }
@@ -262,12 +288,18 @@ message ComposeResponse {
   int64 result = 1;
 }
 
+message VibrationEffectCompositionToStringRequest {
+}
+
 message SetInitialFrequencyHzRequest {
   float arg0 = 1;
 }
 
 message SetInitialFrequencyHzResponse {
   int64 result = 1;
+}
+
+message VibrationEffectWaveformEnvelopeBuilderToStringRequest {
 }
 
 message NewPersistableBundleRequest {
@@ -341,6 +373,9 @@ message ReadFromStreamResponse {
   int64 result = 1;
 }
 
+message RecoverySystemToStringRequest {
+}
+
 message InstallPackageRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -379,6 +414,16 @@ message OnProgressRequest {
 message OnProgressResponse {
 }
 
+message RecoverySystemProgressListenerToStringRequest {
+}
+
+message NewDeadSystemExceptionRequest {
+}
+
+message NewDeadSystemExceptionResponse {
+  int64 result = 1;
+}
+
 message CreateHintSessionRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -393,6 +438,9 @@ message GetPreferredUpdateRateNanosRequest {
 
 message GetPreferredUpdateRateNanosResponse {
   int64 result = 1;
+}
+
+message PerformanceHintManagerToStringRequest {
 }
 
 message PerformanceHintManagerSessionCloseRequest {
@@ -431,6 +479,12 @@ message UpdateTargetWorkDurationRequest {
 }
 
 message UpdateTargetWorkDurationResponse {
+}
+
+message PerformanceHintManagerSessionToStringRequest {
+}
+
+message SystemClockToStringRequest {
 }
 
 message CurrentGnssTimeClockRequest {
@@ -577,14 +631,6 @@ message ToLanguageTagsResponse {
   string result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message ForLanguageTagsRequest {
   int64 handle = 1;
   string arg0 = 2;
@@ -664,6 +710,9 @@ message PowerMonitorWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PowerMonitorToStringRequest {
+}
+
 message OnFsyncRequest {
 }
 
@@ -701,6 +750,9 @@ message OnWriteRequest {
 
 message OnWriteResponse {
   int32 result = 1;
+}
+
+message ProxyFileDescriptorCallbackToStringRequest {
 }
 
 message NewHandlerThreadRequest {
@@ -769,6 +821,9 @@ message CpuUsageInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message CpuUsageInfoToStringRequest {
+}
+
 message OnEventRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -787,6 +842,9 @@ message StopWatchingRequest {
 }
 
 message StopWatchingResponse {
+}
+
+message FileObserverToStringRequest {
 }
 
 message ExecuteRequest {
@@ -842,6 +900,9 @@ message ReleaseRequest {
 }
 
 message ReleaseResponse {
+}
+
+message TestLooperManagerToStringRequest {
 }
 
 message VibrationAttributesEqualsRequest {
@@ -911,6 +972,9 @@ message SetUsageRequest {
 
 message SetUsageResponse {
   int64 result = 1;
+}
+
+message VibrationAttributesBuilderToStringRequest {
 }
 
 message DumpRequest {
@@ -986,6 +1050,9 @@ message UnlinkToDeathResponse {
   bool result = 1;
 }
 
+message IBinderToStringRequest {
+}
+
 message GetSuggestedMaxIpcSizeBytesRequest {
 }
 
@@ -999,12 +1066,18 @@ message BinderDiedRequest {
 message BinderDiedResponse {
 }
 
+message IBinderDeathRecipientToStringRequest {
+}
+
 message OnFrozenStateChangedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
 }
 
 message OnFrozenStateChangedResponse {
+}
+
+message IBinderFrozenStateChangeCallbackToStringRequest {
 }
 
 message AcquireRequest {
@@ -1057,6 +1130,9 @@ message ReleasedRequest {
 }
 
 message ReleasedResponse {
+}
+
+message TokenWatcherToStringRequest {
 }
 
 message GetApplicationRestrictionsRequest {
@@ -1273,6 +1349,9 @@ message SetUserRestrictions2_1Request {
 message SetUserRestrictions2_1Response {
 }
 
+message UserManagerToStringRequest {
+}
+
 message CreateUserCreationIntentRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -1305,6 +1384,16 @@ message GetUserOperationResultResponse {
   int32 result = 1;
 }
 
+message UserManagerUserOperationExceptionToStringRequest {
+}
+
+message NewDeadObjectExceptionRequest {
+}
+
+message NewDeadObjectExceptionResponse {
+  int64 result = 1;
+}
+
 message NewResultReceiverRequest {
   int64 arg0 = 1;
 }
@@ -1324,6 +1413,9 @@ message SendRequest {
 }
 
 message SendResponse {
+}
+
+message OutcomeReceiverToStringRequest {
 }
 
 message NewPatternMatcherRequest {
@@ -1370,6 +1462,12 @@ message OnTickRequest {
 }
 
 message OnTickResponse {
+}
+
+message CountDownTimerToStringRequest {
+}
+
+message DebugToStringRequest {
 }
 
 message AttachJvmtiAgentRequest {
@@ -1864,6 +1962,9 @@ message ResetAndStartResponse {
   bool result = 1;
 }
 
+message DebugInstructionCountToStringRequest {
+}
+
 message GetMemoryStatRequest {
   string arg0 = 1;
 }
@@ -1926,6 +2027,9 @@ message DebugMemoryInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message DebugMemoryInfoToStringRequest {
+}
+
 message SharedMemoryCloseRequest {
 }
 
@@ -1973,6 +2077,9 @@ message SharedMemoryWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SharedMemoryToStringRequest {
+}
+
 message CreateRequest {
   string arg0 = 1;
   int32 arg1 = 2;
@@ -1988,6 +2095,9 @@ message FromFileDescriptorRequest {
 
 message FromFileDescriptorResponse {
   int64 result = 1;
+}
+
+message CombinedVibrationToStringRequest {
 }
 
 message CreateParallelRequest {
@@ -2018,6 +2128,16 @@ message CombineRequest {
 }
 
 message CombineResponse {
+  int64 result = 1;
+}
+
+message CombinedVibrationParallelCombinationToStringRequest {
+}
+
+message NewNetworkOnMainThreadExceptionRequest {
+}
+
+message NewNetworkOnMainThreadExceptionResponse {
   int64 result = 1;
 }
 
@@ -2079,10 +2199,38 @@ message ParcelableWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ParcelableToStringRequest {
+}
+
+message ParcelableClassLoaderCreatorToStringRequest {
+}
+
+message ParcelableCreatorToStringRequest {
+}
+
 message GetGlobalSecurityStateRequest {
 }
 
 message GetGlobalSecurityStateResponse {
+  int64 result = 1;
+}
+
+message SecurityStateManagerToStringRequest {
+}
+
+message NewFileUriExposedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewFileUriExposedExceptionResponse {
+  int64 result = 1;
+}
+
+message NewBadParcelableExceptionRequest {
+  int64 arg0 = 1;
+}
+
+message NewBadParcelableExceptionResponse {
   int64 result = 1;
 }
 
@@ -2176,6 +2324,13 @@ message SetWorkPeriodStartTimestampNanosRequest {
 message SetWorkPeriodStartTimestampNanosResponse {
 }
 
+message NewParcelFormatExceptionRequest {
+}
+
+message NewParcelFormatExceptionResponse {
+  int64 result = 1;
+}
+
 message ClearProfilingTriggersRequest {
 }
 
@@ -2187,6 +2342,16 @@ message RemoveProfilingTriggersByTypeRequest {
 }
 
 message RemoveProfilingTriggersByTypeResponse {
+}
+
+message ProfilingManagerToStringRequest {
+}
+
+message NewOperationCanceledExceptionRequest {
+}
+
+message NewOperationCanceledExceptionResponse {
+  int64 result = 1;
 }
 
 message AddDataRequest {
@@ -2232,6 +2397,9 @@ message IsTagEnabledResponse {
   bool result = 1;
 }
 
+message DropBoxManagerToStringRequest {
+}
+
 message DropBoxManagerEntryCloseRequest {
 }
 
@@ -2267,6 +2435,9 @@ message GetTimeMillisResponse {
 message DropBoxManagerEntryWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message DropBoxManagerEntryToStringRequest {
 }
 
 message NewParcelUuidRequest {
@@ -2319,6 +2490,12 @@ message GetFanSpeedsRequest {
 
 message GetFanSpeedsResponse {
   int64 result = 1;
+}
+
+message HardwarePropertiesManagerToStringRequest {
+}
+
+message TraceToStringRequest {
 }
 
 message BeginAsyncSectionRequest {
@@ -3086,6 +3263,9 @@ message WriteValueRequest {
 message WriteValueResponse {
 }
 
+message ParcelToStringRequest {
+}
+
 message Obtain0Request {
 }
 
@@ -3205,6 +3385,13 @@ message RestatRequest {
 message RestatResponse {
 }
 
+message NewTransactionTooLargeExceptionRequest {
+}
+
+message NewTransactionTooLargeExceptionResponse {
+  int64 result = 1;
+}
+
 message CancelBugreportRequest {
 }
 
@@ -3218,6 +3405,9 @@ message StartConnectivityBugreportRequest {
 }
 
 message StartConnectivityBugreportResponse {
+}
+
+message BugreportManagerToStringRequest {
 }
 
 message OnEarlyReportFinishedRequest {
@@ -3241,6 +3431,9 @@ message OnFinishedResponse {
 
 message BugreportManagerBugreportCallbackOnProgressRequest {
   float arg0 = 1;
+}
+
+message BugreportManagerBugreportCallbackToStringRequest {
 }
 
 message NewMessengerRequest {
@@ -3348,6 +3541,9 @@ message SetTidsResponse {
   int64 result = 1;
 }
 
+message CpuHeadroomParamsBuilderToStringRequest {
+}
+
 message NewRemoteCallbackListRequest {
 }
 
@@ -3443,6 +3639,9 @@ message SetMaxQueueSizeResponse {
   int64 result = 1;
 }
 
+message RemoteCallbackListBuilderToStringRequest {
+}
+
 message GpuHeadroomParamsEqualsRequest {
   int64 arg0 = 1;
 }
@@ -3455,6 +3654,9 @@ message GpuHeadroomParamsHashCodeRequest {
 }
 
 message GpuHeadroomParamsToStringRequest {
+}
+
+message GpuHeadroomParamsBuilderToStringRequest {
 }
 
 message NewProcessRequest {
@@ -4004,6 +4206,16 @@ message AsBinderResponse {
   int64 result = 1;
 }
 
+message IInterfaceToStringRequest {
+}
+
+message NewLimitExceededExceptionRequest {
+}
+
+message NewLimitExceededExceptionResponse {
+  int64 result = 1;
+}
+
 message NewUserHandleRequest {
   int64 arg0 = 1;
 }
@@ -4050,6 +4262,9 @@ message WriteToParcel2_1Request {
 }
 
 message WriteToParcel2_1Response {
+}
+
+message StrictModeToStringRequest {
 }
 
 message AllowThreadDiskReadsRequest {
@@ -4114,11 +4329,17 @@ message OnThreadViolationRequest {
 message OnThreadViolationResponse {
 }
 
+message StrictModeOnThreadViolationListenerToStringRequest {
+}
+
 message OnVmViolationRequest {
   int64 arg0 = 1;
 }
 
 message OnVmViolationResponse {
+}
+
+message StrictModeOnVmViolationListenerToStringRequest {
 }
 
 message StrictModeThreadPolicyToStringRequest {
@@ -4165,6 +4386,9 @@ message ProfilingResultHashCodeRequest {
 message ProfilingResultWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ProfilingResultToStringRequest {
 }
 
 message NewRemoteExceptionRequest {
@@ -4437,6 +4661,9 @@ message BaseBundleRemoveResponse {
 message BaseBundleSizeRequest {
 }
 
+message BaseBundleToStringRequest {
+}
+
 message AsyncTaskCancelRequest {
   bool arg0 = 1;
 }
@@ -4475,6 +4702,12 @@ message IsCancelledResponse {
   bool result = 1;
 }
 
+message AsyncTaskToStringRequest {
+}
+
+message AsyncTaskStatusToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -4497,12 +4730,18 @@ message GetRateLimitingPeriodHoursResponse {
   int32 result = 1;
 }
 
+message ProfilingTriggerToStringRequest {
+}
+
 message SetRateLimitingPeriodHoursRequest {
   int32 arg0 = 1;
 }
 
 message SetRateLimitingPeriodHoursResponse {
   int64 result = 1;
+}
+
+message ProfilingTriggerBuilderToStringRequest {
 }
 
 message NewHandlerRequest {
@@ -4807,6 +5046,9 @@ message HandlerCallbackHandleMessageResponse {
   bool result = 1;
 }
 
+message HandlerCallbackToStringRequest {
+}
+
 message NewMessageRequest {
 }
 
@@ -4910,6 +5152,9 @@ message MessageObtain1_1Request {
   int64 arg0 = 2;
 }
 
+message FileUtilsToStringRequest {
+}
+
 message CloseQuietly1Request {
   int64 arg0 = 1;
 }
@@ -4970,12 +5215,16 @@ message FileUtilsProgressListenerOnProgressRequest {
   int64 arg0 = 1;
 }
 
+message FileUtilsProgressListenerToStringRequest {
+}
+
 service ConditionVariableService {
   rpc NewConditionVariable (NewConditionVariableRequest) returns (NewConditionVariableResponse);
   rpc Block0 (Block0Request) returns (Block0Response);
   rpc Block1_1 (Block1_1Request) returns (Block1_1Response);
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Open (OpenRequest) returns (OpenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VibratorManagerService {
@@ -4985,24 +5234,29 @@ service VibratorManagerService {
   rpc GetVibratorIds (GetVibratorIdsRequest) returns (GetVibratorIdsResponse);
   rpc Vibrate1 (Vibrate1Request) returns (Vibrate1Response);
   rpc Vibrate2_1 (Vibrate2_1Request) returns (Vibrate2_1Response);
+  rpc ToString (VibratorManagerToStringRequest) returns (ToStringResponse);
 }
 
 service MessageQueueService {
   rpc AddOnFileDescriptorEventListener (AddOnFileDescriptorEventListenerRequest) returns (AddOnFileDescriptorEventListenerResponse);
   rpc IsIdle (IsIdleRequest) returns (IsIdleResponse);
   rpc RemoveOnFileDescriptorEventListener (RemoveOnFileDescriptorEventListenerRequest) returns (RemoveOnFileDescriptorEventListenerResponse);
+  rpc ToString (MessageQueueToStringRequest) returns (ToStringResponse);
 }
 
 service MessageQueueIdleHandlerService {
   rpc QueueIdle (QueueIdleRequest) returns (QueueIdleResponse);
+  rpc ToString (MessageQueueIdleHandlerToStringRequest) returns (ToStringResponse);
 }
 
 service MessageQueueOnFileDescriptorEventListenerService {
   rpc OnFileDescriptorEvents (OnFileDescriptorEventsRequest) returns (OnFileDescriptorEventsResponse);
+  rpc ToString (MessageQueueOnFileDescriptorEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service VibrationEffectService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
+  rpc ToString (VibrationEffectToStringRequest) returns (ToStringResponse);
   rpc CreateOneShot (CreateOneShotRequest) returns (CreateOneShotResponse);
   rpc CreatePredefined (CreatePredefinedRequest) returns (CreatePredefinedResponse);
   rpc CreateRepeatingEffect1 (CreateRepeatingEffect1Request) returns (CreateRepeatingEffect1Response);
@@ -5016,6 +5270,7 @@ service VibrationEffectBasicEnvelopeBuilderService {
   rpc AddControlPoint (AddControlPointRequest) returns (AddControlPointResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetInitialSharpness (SetInitialSharpnessRequest) returns (SetInitialSharpnessResponse);
+  rpc ToString (VibrationEffectBasicEnvelopeBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service VibrationEffectCompositionService {
@@ -5024,12 +5279,14 @@ service VibrationEffectCompositionService {
   rpc AddPrimitive3_2 (AddPrimitive3_2Request) returns (AddPrimitive3_2Response);
   rpc AddPrimitive4_3 (AddPrimitive4_3Request) returns (AddPrimitive4_3Response);
   rpc Compose (ComposeRequest) returns (ComposeResponse);
+  rpc ToString (VibrationEffectCompositionToStringRequest) returns (ToStringResponse);
 }
 
 service VibrationEffectWaveformEnvelopeBuilderService {
   rpc AddControlPoint (AddControlPointRequest) returns (AddControlPointResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetInitialFrequencyHz (SetInitialFrequencyHzRequest) returns (SetInitialFrequencyHzResponse);
+  rpc ToString (VibrationEffectWaveformEnvelopeBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service PersistableBundleService {
@@ -5041,10 +5298,12 @@ service PersistableBundleService {
   rpc PutPersistableBundle (PutPersistableBundleRequest) returns (PutPersistableBundleResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc WriteToStream (WriteToStreamRequest) returns (WriteToStreamResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ReadFromStream (ReadFromStreamRequest) returns (ReadFromStreamResponse);
 }
 
 service RecoverySystemService {
+  rpc ToString (RecoverySystemToStringRequest) returns (ToStringResponse);
   rpc InstallPackage (InstallPackageRequest) returns (InstallPackageResponse);
   rpc RebootWipeCache (RebootWipeCacheRequest) returns (RebootWipeCacheResponse);
   rpc RebootWipeUserData (RebootWipeUserDataRequest) returns (RebootWipeUserDataResponse);
@@ -5053,11 +5312,18 @@ service RecoverySystemService {
 
 service RecoverySystemProgressListenerService {
   rpc OnProgress (OnProgressRequest) returns (OnProgressResponse);
+  rpc ToString (RecoverySystemProgressListenerToStringRequest) returns (ToStringResponse);
+}
+
+service DeadSystemExceptionService {
+  rpc NewDeadSystemException (NewDeadSystemExceptionRequest) returns (NewDeadSystemExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PerformanceHintManagerService {
   rpc CreateHintSession (CreateHintSessionRequest) returns (CreateHintSessionResponse);
   rpc GetPreferredUpdateRateNanos (GetPreferredUpdateRateNanosRequest) returns (GetPreferredUpdateRateNanosResponse);
+  rpc ToString (PerformanceHintManagerToStringRequest) returns (ToStringResponse);
 }
 
 service PerformanceHintManagerSessionService {
@@ -5067,9 +5333,11 @@ service PerformanceHintManagerSessionService {
   rpc SetPreferPowerEfficiency (SetPreferPowerEfficiencyRequest) returns (SetPreferPowerEfficiencyResponse);
   rpc SetThreads (SetThreadsRequest) returns (SetThreadsResponse);
   rpc UpdateTargetWorkDuration (UpdateTargetWorkDurationRequest) returns (UpdateTargetWorkDurationResponse);
+  rpc ToString (PerformanceHintManagerSessionToStringRequest) returns (ToStringResponse);
 }
 
 service SystemClockService {
+  rpc ToString (SystemClockToStringRequest) returns (ToStringResponse);
   rpc CurrentGnssTimeClock (CurrentGnssTimeClockRequest) returns (CurrentGnssTimeClockResponse);
   rpc CurrentNetworkTimeClock (CurrentNetworkTimeClockRequest) returns (CurrentNetworkTimeClockResponse);
   rpc CurrentThreadTimeMillis (CurrentThreadTimeMillisRequest) returns (CurrentThreadTimeMillisResponse);
@@ -5108,6 +5376,7 @@ service PowerMonitorService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc WriteToParcel (PowerMonitorWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PowerMonitorToStringRequest) returns (ToStringResponse);
 }
 
 service ProxyFileDescriptorCallbackService {
@@ -5116,6 +5385,7 @@ service ProxyFileDescriptorCallbackService {
   rpc OnRead (OnReadRequest) returns (OnReadResponse);
   rpc OnRelease (OnReleaseRequest) returns (OnReleaseResponse);
   rpc OnWrite (OnWriteRequest) returns (OnWriteResponse);
+  rpc ToString (ProxyFileDescriptorCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service HandlerThreadService {
@@ -5125,6 +5395,7 @@ service HandlerThreadService {
   rpc Quit (QuitRequest) returns (QuitResponse);
   rpc QuitSafely (QuitSafelyRequest) returns (QuitSafelyResponse);
   rpc Run (RunRequest) returns (RunResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CpuUsageInfoService {
@@ -5132,12 +5403,14 @@ service CpuUsageInfoService {
   rpc GetActive (GetActiveRequest) returns (GetActiveResponse);
   rpc GetTotal (GetTotalRequest) returns (GetTotalResponse);
   rpc WriteToParcel (CpuUsageInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CpuUsageInfoToStringRequest) returns (ToStringResponse);
 }
 
 service FileObserverService {
   rpc OnEvent (OnEventRequest) returns (OnEventResponse);
   rpc StartWatching (StartWatchingRequest) returns (StartWatchingResponse);
   rpc StopWatching (StopWatchingRequest) returns (StopWatchingResponse);
+  rpc ToString (FileObserverToStringRequest) returns (ToStringResponse);
 }
 
 service TestLooperManagerService {
@@ -5149,6 +5422,7 @@ service TestLooperManagerService {
   rpc Poll (PollRequest) returns (PollResponse);
   rpc Recycle (RecycleRequest) returns (RecycleResponse);
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
+  rpc ToString (TestLooperManagerToStringRequest) returns (ToStringResponse);
 }
 
 service VibrationAttributesService {
@@ -5168,6 +5442,7 @@ service VibrationAttributesBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
   rpc SetUsage (SetUsageRequest) returns (SetUsageResponse);
+  rpc ToString (VibrationAttributesBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service IBinderService {
@@ -5180,15 +5455,18 @@ service IBinderService {
   rpc QueryLocalInterface (QueryLocalInterfaceRequest) returns (QueryLocalInterfaceResponse);
   rpc Transact (TransactRequest) returns (TransactResponse);
   rpc UnlinkToDeath (UnlinkToDeathRequest) returns (UnlinkToDeathResponse);
+  rpc ToString (IBinderToStringRequest) returns (ToStringResponse);
   rpc GetSuggestedMaxIpcSizeBytes (GetSuggestedMaxIpcSizeBytesRequest) returns (GetSuggestedMaxIpcSizeBytesResponse);
 }
 
 service IBinderDeathRecipientService {
   rpc BinderDied (BinderDiedRequest) returns (BinderDiedResponse);
+  rpc ToString (IBinderDeathRecipientToStringRequest) returns (ToStringResponse);
 }
 
 service IBinderFrozenStateChangeCallbackService {
   rpc OnFrozenStateChanged (OnFrozenStateChangedRequest) returns (OnFrozenStateChangedResponse);
+  rpc ToString (IBinderFrozenStateChangeCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TokenWatcherService {
@@ -5200,6 +5478,7 @@ service TokenWatcherService {
   rpc IsAcquired (IsAcquiredRequest) returns (IsAcquiredResponse);
   rpc Release (TokenWatcherReleaseRequest) returns (ReleaseResponse);
   rpc Released (ReleasedRequest) returns (ReleasedResponse);
+  rpc ToString (TokenWatcherToStringRequest) returns (ToStringResponse);
 }
 
 service UserManagerService {
@@ -5231,6 +5510,7 @@ service UserManagerService {
   rpc SetUserRestriction (SetUserRestrictionRequest) returns (SetUserRestrictionResponse);
   rpc SetUserRestrictions1 (SetUserRestrictions1Request) returns (SetUserRestrictions1Response);
   rpc SetUserRestrictions2_1 (SetUserRestrictions2_1Request) returns (SetUserRestrictions2_1Response);
+  rpc ToString (UserManagerToStringRequest) returns (ToStringResponse);
   rpc CreateUserCreationIntent (CreateUserCreationIntentRequest) returns (CreateUserCreationIntentResponse);
   rpc IsHeadlessSystemUserMode (IsHeadlessSystemUserModeRequest) returns (IsHeadlessSystemUserModeResponse);
   rpc SupportsMultipleUsers (SupportsMultipleUsersRequest) returns (SupportsMultipleUsersResponse);
@@ -5238,6 +5518,12 @@ service UserManagerService {
 
 service UserManagerUserOperationExceptionService {
   rpc GetUserOperationResult (GetUserOperationResultRequest) returns (GetUserOperationResultResponse);
+  rpc ToString (UserManagerUserOperationExceptionToStringRequest) returns (ToStringResponse);
+}
+
+service DeadObjectExceptionService {
+  rpc NewDeadObjectException (NewDeadObjectExceptionRequest) returns (NewDeadObjectExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResultReceiverService {
@@ -5245,6 +5531,11 @@ service ResultReceiverService {
   rpc DescribeContents (ResultReceiverDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc Send (SendRequest) returns (SendResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service OutcomeReceiverService {
+  rpc ToString (OutcomeReceiverToStringRequest) returns (ToStringResponse);
 }
 
 service PatternMatcherService {
@@ -5260,9 +5551,11 @@ service PatternMatcherService {
 service CountDownTimerService {
   rpc OnFinish (OnFinishRequest) returns (OnFinishResponse);
   rpc OnTick (OnTickRequest) returns (OnTickResponse);
+  rpc ToString (CountDownTimerToStringRequest) returns (ToStringResponse);
 }
 
 service DebugService {
+  rpc ToString (DebugToStringRequest) returns (ToStringResponse);
   rpc AttachJvmtiAgent (AttachJvmtiAgentRequest) returns (AttachJvmtiAgentResponse);
   rpc ChangeDebugPort (ChangeDebugPortRequest) returns (ChangeDebugPortResponse);
   rpc DumpHprofData (DumpHprofDataRequest) returns (DumpHprofDataResponse);
@@ -5338,6 +5631,7 @@ service DebugInstructionCountService {
   rpc GlobalMethodInvocations (GlobalMethodInvocationsRequest) returns (GlobalMethodInvocationsResponse);
   rpc GlobalTotal (GlobalTotalRequest) returns (GlobalTotalResponse);
   rpc ResetAndStart (ResetAndStartRequest) returns (ResetAndStartResponse);
+  rpc ToString (DebugInstructionCountToStringRequest) returns (ToStringResponse);
 }
 
 service DebugMemoryInfoService {
@@ -5351,6 +5645,7 @@ service DebugMemoryInfoService {
   rpc GetTotalSwappablePss (GetTotalSwappablePssRequest) returns (GetTotalSwappablePssResponse);
   rpc ReadFromParcel (ReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (DebugMemoryInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (DebugMemoryInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SharedMemoryService {
@@ -5362,12 +5657,14 @@ service SharedMemoryService {
   rpc MapReadWrite (MapReadWriteRequest) returns (MapReadWriteResponse);
   rpc SetProtect (SetProtectRequest) returns (SetProtectResponse);
   rpc WriteToParcel (SharedMemoryWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SharedMemoryToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc FromFileDescriptor (FromFileDescriptorRequest) returns (FromFileDescriptorResponse);
 }
 
 service CombinedVibrationService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
+  rpc ToString (CombinedVibrationToStringRequest) returns (ToStringResponse);
   rpc CreateParallel (CreateParallelRequest) returns (CreateParallelResponse);
   rpc StartParallel (StartParallelRequest) returns (StartParallelResponse);
 }
@@ -5375,6 +5672,12 @@ service CombinedVibrationService {
 service CombinedVibrationParallelCombinationService {
   rpc AddVibrator (AddVibratorRequest) returns (AddVibratorResponse);
   rpc Combine (CombineRequest) returns (CombineResponse);
+  rpc ToString (CombinedVibrationParallelCombinationToStringRequest) returns (ToStringResponse);
+}
+
+service NetworkOnMainThreadExceptionService {
+  rpc NewNetworkOnMainThreadException (NewNetworkOnMainThreadExceptionRequest) returns (NewNetworkOnMainThreadExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WorkSourceService {
@@ -5394,10 +5697,30 @@ service WorkSourceService {
 service ParcelableService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (ParcelableWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ParcelableToStringRequest) returns (ToStringResponse);
+}
+
+service ParcelableClassLoaderCreatorService {
+  rpc ToString (ParcelableClassLoaderCreatorToStringRequest) returns (ToStringResponse);
+}
+
+service ParcelableCreatorService {
+  rpc ToString (ParcelableCreatorToStringRequest) returns (ToStringResponse);
 }
 
 service SecurityStateManagerService {
   rpc GetGlobalSecurityState (GetGlobalSecurityStateRequest) returns (GetGlobalSecurityStateResponse);
+  rpc ToString (SecurityStateManagerToStringRequest) returns (ToStringResponse);
+}
+
+service FileUriExposedExceptionService {
+  rpc NewFileUriExposedException (NewFileUriExposedExceptionRequest) returns (NewFileUriExposedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service BadParcelableExceptionService {
+  rpc NewBadParcelableException (NewBadParcelableExceptionRequest) returns (NewBadParcelableExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PowerMonitorReadingsService {
@@ -5418,11 +5741,23 @@ service WorkDurationService {
   rpc SetActualGpuDurationNanos (SetActualGpuDurationNanosRequest) returns (SetActualGpuDurationNanosResponse);
   rpc SetActualTotalDurationNanos (SetActualTotalDurationNanosRequest) returns (SetActualTotalDurationNanosResponse);
   rpc SetWorkPeriodStartTimestampNanos (SetWorkPeriodStartTimestampNanosRequest) returns (SetWorkPeriodStartTimestampNanosResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ParcelFormatExceptionService {
+  rpc NewParcelFormatException (NewParcelFormatExceptionRequest) returns (NewParcelFormatExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProfilingManagerService {
   rpc ClearProfilingTriggers (ClearProfilingTriggersRequest) returns (ClearProfilingTriggersResponse);
   rpc RemoveProfilingTriggersByType (RemoveProfilingTriggersByTypeRequest) returns (RemoveProfilingTriggersByTypeResponse);
+  rpc ToString (ProfilingManagerToStringRequest) returns (ToStringResponse);
+}
+
+service OperationCanceledExceptionService {
+  rpc NewOperationCanceledException (NewOperationCanceledExceptionRequest) returns (NewOperationCanceledExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DropBoxManagerService {
@@ -5431,6 +5766,7 @@ service DropBoxManagerService {
   rpc AddText (AddTextRequest) returns (AddTextResponse);
   rpc GetNextEntry (GetNextEntryRequest) returns (GetNextEntryResponse);
   rpc IsTagEnabled (IsTagEnabledRequest) returns (IsTagEnabledResponse);
+  rpc ToString (DropBoxManagerToStringRequest) returns (ToStringResponse);
 }
 
 service DropBoxManagerEntryService {
@@ -5442,6 +5778,7 @@ service DropBoxManagerEntryService {
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc GetTimeMillis (GetTimeMillisRequest) returns (GetTimeMillisResponse);
   rpc WriteToParcel (DropBoxManagerEntryWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (DropBoxManagerEntryToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelUuidService {
@@ -5459,9 +5796,11 @@ service HardwarePropertiesManagerService {
   rpc GetCpuUsages (GetCpuUsagesRequest) returns (GetCpuUsagesResponse);
   rpc GetDeviceTemperatures (GetDeviceTemperaturesRequest) returns (GetDeviceTemperaturesResponse);
   rpc GetFanSpeeds (GetFanSpeedsRequest) returns (GetFanSpeedsResponse);
+  rpc ToString (HardwarePropertiesManagerToStringRequest) returns (ToStringResponse);
 }
 
 service TraceService {
+  rpc ToString (TraceToStringRequest) returns (ToStringResponse);
   rpc BeginAsyncSection (BeginAsyncSectionRequest) returns (BeginAsyncSectionResponse);
   rpc BeginSection (BeginSectionRequest) returns (BeginSectionResponse);
   rpc EndAsyncSection (EndAsyncSectionRequest) returns (EndAsyncSectionResponse);
@@ -5572,6 +5911,7 @@ service ParcelService {
   rpc WriteStrongBinder (WriteStrongBinderRequest) returns (WriteStrongBinderResponse);
   rpc WriteStrongInterface (WriteStrongInterfaceRequest) returns (WriteStrongInterfaceResponse);
   rpc WriteValue (WriteValueRequest) returns (WriteValueResponse);
+  rpc ToString (ParcelToStringRequest) returns (ToStringResponse);
   rpc Obtain0 (Obtain0Request) returns (Obtain0Response);
   rpc Obtain1_1 (Obtain1_1Request) returns (Obtain1_1Response);
 }
@@ -5590,11 +5930,18 @@ service StatFsService {
   rpc GetFreeBytes (GetFreeBytesRequest) returns (GetFreeBytesResponse);
   rpc GetTotalBytes (GetTotalBytesRequest) returns (GetTotalBytesResponse);
   rpc Restat (RestatRequest) returns (RestatResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TransactionTooLargeExceptionService {
+  rpc NewTransactionTooLargeException (NewTransactionTooLargeExceptionRequest) returns (NewTransactionTooLargeExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BugreportManagerService {
   rpc CancelBugreport (CancelBugreportRequest) returns (CancelBugreportResponse);
   rpc StartConnectivityBugreport (StartConnectivityBugreportRequest) returns (StartConnectivityBugreportResponse);
+  rpc ToString (BugreportManagerToStringRequest) returns (ToStringResponse);
 }
 
 service BugreportManagerBugreportCallbackService {
@@ -5602,6 +5949,7 @@ service BugreportManagerBugreportCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnFinished (OnFinishedRequest) returns (OnFinishedResponse);
   rpc OnProgress (BugreportManagerBugreportCallbackOnProgressRequest) returns (OnProgressResponse);
+  rpc ToString (BugreportManagerBugreportCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service MessengerService {
@@ -5612,6 +5960,7 @@ service MessengerService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc Send (MessengerSendRequest) returns (SendResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ReadMessengerOrNullFromParcel (ReadMessengerOrNullFromParcelRequest) returns (ReadMessengerOrNullFromParcelResponse);
   rpc WriteMessengerOrNullToParcel (WriteMessengerOrNullToParcelRequest) returns (WriteMessengerOrNullToParcelResponse);
 }
@@ -5631,6 +5980,7 @@ service CpuHeadroomParamsBuilderService {
   rpc SetCalculationType (SetCalculationTypeRequest) returns (SetCalculationTypeResponse);
   rpc SetCalculationWindowMillis (SetCalculationWindowMillisRequest) returns (SetCalculationWindowMillisResponse);
   rpc SetTids (SetTidsRequest) returns (SetTidsResponse);
+  rpc ToString (CpuHeadroomParamsBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteCallbackListService {
@@ -5644,12 +5994,14 @@ service RemoteCallbackListService {
   rpc GetRegisteredCallbackCookie (GetRegisteredCallbackCookieRequest) returns (GetRegisteredCallbackCookieResponse);
   rpc GetRegisteredCallbackCount (GetRegisteredCallbackCountRequest) returns (GetRegisteredCallbackCountResponse);
   rpc Kill (KillRequest) returns (KillResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteCallbackListBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetExecutor (SetExecutorRequest) returns (SetExecutorResponse);
   rpc SetMaxQueueSize (SetMaxQueueSizeRequest) returns (SetMaxQueueSizeResponse);
+  rpc ToString (RemoteCallbackListBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GpuHeadroomParamsService {
@@ -5664,10 +6016,12 @@ service GpuHeadroomParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCalculationType (SetCalculationTypeRequest) returns (SetCalculationTypeResponse);
   rpc SetCalculationWindowMillis (SetCalculationWindowMillisRequest) returns (SetCalculationWindowMillisResponse);
+  rpc ToString (GpuHeadroomParamsBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ProcessService {
   rpc NewProcess (NewProcessRequest) returns (NewProcessResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetAppUidForSdkSandboxUid (GetAppUidForSdkSandboxUidRequest) returns (GetAppUidForSdkSandboxUidResponse);
   rpc GetElapsedCpuTime (GetElapsedCpuTimeRequest) returns (GetElapsedCpuTimeResponse);
   rpc GetExclusiveCores (GetExclusiveCoresRequest) returns (GetExclusiveCoresResponse);
@@ -5706,6 +6060,7 @@ service MemoryFileService {
   rpc Length (LengthRequest) returns (LengthResponse);
   rpc ReadBytes (ReadBytesRequest) returns (ReadBytesResponse);
   rpc WriteBytes (WriteBytesRequest) returns (WriteBytesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LooperService {
@@ -5737,6 +6092,7 @@ service BinderService {
   rpc QueryLocalInterface (BinderQueryLocalInterfaceRequest) returns (QueryLocalInterfaceResponse);
   rpc Transact (BinderTransactRequest) returns (TransactResponse);
   rpc UnlinkToDeath (BinderUnlinkToDeathRequest) returns (UnlinkToDeathResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ClearCallingIdentity (ClearCallingIdentityRequest) returns (ClearCallingIdentityResponse);
   rpc ClearCallingWorkSource (ClearCallingWorkSourceRequest) returns (ClearCallingWorkSourceResponse);
   rpc FlushPendingCommands (FlushPendingCommandsRequest) returns (FlushPendingCommandsResponse);
@@ -5753,6 +6109,12 @@ service BinderService {
 
 service IInterfaceService {
   rpc AsBinder (AsBinderRequest) returns (AsBinderResponse);
+  rpc ToString (IInterfaceToStringRequest) returns (ToStringResponse);
+}
+
+service LimitExceededExceptionService {
+  rpc NewLimitExceededException (NewLimitExceededExceptionRequest) returns (NewLimitExceededExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UserHandleService {
@@ -5768,6 +6130,7 @@ service UserHandleService {
 }
 
 service StrictModeService {
+  rpc ToString (StrictModeToStringRequest) returns (ToStringResponse);
   rpc AllowThreadDiskReads (AllowThreadDiskReadsRequest) returns (AllowThreadDiskReadsResponse);
   rpc AllowThreadDiskWrites (AllowThreadDiskWritesRequest) returns (AllowThreadDiskWritesResponse);
   rpc EnableDefaults (EnableDefaultsRequest) returns (EnableDefaultsResponse);
@@ -5780,10 +6143,12 @@ service StrictModeService {
 
 service StrictModeOnThreadViolationListenerService {
   rpc OnThreadViolation (OnThreadViolationRequest) returns (OnThreadViolationResponse);
+  rpc ToString (StrictModeOnThreadViolationListenerToStringRequest) returns (ToStringResponse);
 }
 
 service StrictModeOnVmViolationListenerService {
   rpc OnVmViolation (OnVmViolationRequest) returns (OnVmViolationResponse);
+  rpc ToString (StrictModeOnVmViolationListenerToStringRequest) returns (ToStringResponse);
 }
 
 service StrictModeThreadPolicyService {
@@ -5804,12 +6169,14 @@ service ProfilingResultService {
   rpc GetTriggerType (GetTriggerTypeRequest) returns (GetTriggerTypeResponse);
   rpc HashCode (ProfilingResultHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (ProfilingResultWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ProfilingResultToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteExceptionService {
   rpc NewRemoteException (NewRemoteExceptionRequest) returns (NewRemoteExceptionResponse);
   rpc RethrowAsRuntimeException (RethrowAsRuntimeExceptionRequest) returns (RethrowAsRuntimeExceptionResponse);
   rpc RethrowFromSystemServer (RethrowFromSystemServerRequest) returns (RethrowFromSystemServerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BaseBundleService {
@@ -5846,6 +6213,7 @@ service BaseBundleService {
   rpc PutStringArray (PutStringArrayRequest) returns (PutStringArrayResponse);
   rpc Remove (BaseBundleRemoveRequest) returns (BaseBundleRemoveResponse);
   rpc Size (BaseBundleSizeRequest) returns (SizeResponse);
+  rpc ToString (BaseBundleToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncTaskService {
@@ -5854,10 +6222,12 @@ service AsyncTaskService {
   rpc Get2_1 (Get2_1Request) returns (Get2_1Response);
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
   rpc IsCancelled (IsCancelledRequest) returns (IsCancelledResponse);
+  rpc ToString (AsyncTaskToStringRequest) returns (ToStringResponse);
   rpc Execute (ExecuteRequest) returns (ExecuteResponse);
 }
 
 service AsyncTaskStatusService {
+  rpc ToString (AsyncTaskStatusToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5865,11 +6235,13 @@ service AsyncTaskStatusService {
 service ProfilingTriggerService {
   rpc GetRateLimitingPeriodHours (GetRateLimitingPeriodHoursRequest) returns (GetRateLimitingPeriodHoursResponse);
   rpc GetTriggerType (GetTriggerTypeRequest) returns (GetTriggerTypeResponse);
+  rpc ToString (ProfilingTriggerToStringRequest) returns (ToStringResponse);
 }
 
 service ProfilingTriggerBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRateLimitingPeriodHours (SetRateLimitingPeriodHoursRequest) returns (SetRateLimitingPeriodHoursResponse);
+  rpc ToString (ProfilingTriggerBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service HandlerService {
@@ -5911,6 +6283,7 @@ service HandlerService {
 
 service HandlerCallbackService {
   rpc HandleMessage (HandlerCallbackHandleMessageRequest) returns (HandlerCallbackHandleMessageResponse);
+  rpc ToString (HandlerCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service MessageService {
@@ -5934,6 +6307,7 @@ service MessageService {
 }
 
 service FileUtilsService {
+  rpc ToString (FileUtilsToStringRequest) returns (ToStringResponse);
   rpc CloseQuietly1 (CloseQuietly1Request) returns (CloseQuietly1Response);
   rpc CloseQuietly1_1 (CloseQuietly1_1Request) returns (CloseQuietly1_1Response);
   rpc Copy2 (Copy2Request) returns (Copy2Response);
@@ -5944,4 +6318,5 @@ service FileUtilsService {
 
 service FileUtilsProgressListenerService {
   rpc OnProgress (FileUtilsProgressListenerOnProgressRequest) returns (OnProgressResponse);
+  rpc ToString (FileUtilsProgressListenerToStringRequest) returns (ToStringResponse);
 }

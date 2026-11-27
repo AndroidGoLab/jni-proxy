@@ -220,6 +220,12 @@ message SetNetworkSpecifier1_1Response {
   int64 result = 1;
 }
 
+message WorkRequestBuilderToStringRequest {
+}
+
+message WorkSpecifierToStringRequest {
+}
+
 message IpSecTransformStateDescribeContentsRequest {
 }
 
@@ -270,6 +276,9 @@ message IpSecTransformStateWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message IpSecTransformStateToStringRequest {
+}
+
 message SetByteCountRequest {
   int64 arg0 = 1;
 }
@@ -316,6 +325,9 @@ message SetTxHighestSequenceNumberRequest {
 
 message SetTxHighestSequenceNumberResponse {
   int64 result = 1;
+}
+
+message IpSecTransformStateBuilderToStringRequest {
 }
 
 message GetBodyRequest {
@@ -416,6 +428,9 @@ message SetIpv4EncapsulationResponse {
   int64 result = 1;
 }
 
+message IpSecTransformBuilderToStringRequest {
+}
+
 message TelephonyNetworkSpecifierDescribeContentsRequest {
 }
 
@@ -442,6 +457,9 @@ message SetSubscriptionIdResponse {
   int64 result = 1;
 }
 
+message TelephonyNetworkSpecifierBuilderToStringRequest {
+}
+
 message CaptivePortalDescribeContentsRequest {
 }
 
@@ -460,6 +478,9 @@ message ReportCaptivePortalDismissedResponse {
 message CaptivePortalWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message CaptivePortalToStringRequest {
 }
 
 message NewLinkPropertiesRequest {
@@ -919,6 +940,15 @@ message SanitizeResponse {
   string result = 1;
 }
 
+message UrlQuerySanitizerIllegalCharacterValueSanitizerToStringRequest {
+}
+
+message UrlQuerySanitizerParameterValuePairToStringRequest {
+}
+
+message UrlQuerySanitizerValueSanitizerToStringRequest {
+}
+
 message NewLocalSocketAddressRequest {
   string arg0 = 1;
 }
@@ -941,6 +971,9 @@ message GetNamespaceRequest {
 
 message GetNamespaceResponse {
   int64 result = 1;
+}
+
+message LocalSocketAddressNamespaceToStringRequest {
 }
 
 message ValuesRequest {
@@ -1184,6 +1217,9 @@ message StopProvisionedVpnProfileRequest {
 message StopProvisionedVpnProfileResponse {
 }
 
+message VpnManagerToStringRequest {
+}
+
 message AreLocalRoutesExcludedRequest {
 }
 
@@ -1210,6 +1246,12 @@ message IsInternetValidationRequiredRequest {
 
 message IsInternetValidationRequiredResponse {
   bool result = 1;
+}
+
+message PlatformVpnProfileToStringRequest {
+}
+
+message InetAddressesToStringRequest {
 }
 
 message IsNumericAddressRequest {
@@ -1857,6 +1899,12 @@ message SetDetailedStateRequest {
 message SetDetailedStateResponse {
 }
 
+message WorkInfoDetailedStateToStringRequest {
+}
+
+message WorkInfoStateToStringRequest {
+}
+
 message RegisterConnectivityDiagnosticsCallbackRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1871,6 +1919,9 @@ message UnregisterConnectivityDiagnosticsCallbackRequest {
 }
 
 message UnregisterConnectivityDiagnosticsCallbackResponse {
+}
+
+message ConnectivityDiagnosticsManagerToStringRequest {
 }
 
 message OnConnectivityReportAvailableRequest {
@@ -1893,6 +1944,9 @@ message OnNetworkConnectivityReportedRequest {
 }
 
 message OnNetworkConnectivityReportedResponse {
+}
+
+message ConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackToStringRequest {
 }
 
 message ConnectivityDiagnosticsManagerConnectivityReportDescribeContentsRequest {
@@ -1938,6 +1992,9 @@ message ConnectivityDiagnosticsManagerConnectivityReportWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ConnectivityDiagnosticsManagerConnectivityReportToStringRequest {
+}
+
 message ConnectivityDiagnosticsManagerDataStallReportDescribeContentsRequest {
 }
 
@@ -1958,6 +2015,9 @@ message GetStallDetailsResponse {
 message ConnectivityDiagnosticsManagerDataStallReportWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ConnectivityDiagnosticsManagerDataStallReportToStringRequest {
 }
 
 message LinkAddressDescribeContentsRequest {
@@ -1991,6 +2051,9 @@ message LinkAddressWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message DnsResolverToStringRequest {
+}
+
 message GetInstanceRequest {
 }
 
@@ -2003,6 +2066,12 @@ message OnErrorRequest {
 }
 
 message OnErrorResponse {
+}
+
+message DnsResolverCallbackToStringRequest {
+}
+
+message DnsResolverDnsExceptionToStringRequest {
 }
 
 message NewProxyRequest {
@@ -2352,6 +2421,9 @@ message UnregisterNetworkCallback1_1Request {
 message UnregisterNetworkCallback1_1Response {
 }
 
+message ConnectivityManagerToStringRequest {
+}
+
 message GetProcessDefaultNetworkRequest {
 }
 
@@ -2434,10 +2506,16 @@ message OnUnavailableRequest {
 message OnUnavailableResponse {
 }
 
+message ConnectivityManagerNetworkCallbackToStringRequest {
+}
+
 message OnNetworkActiveRequest {
 }
 
 message OnNetworkActiveResponse {
+}
+
+message ConnectivityManagerOnNetworkActiveListenerToStringRequest {
 }
 
 message NewIpSecAlgorithmRequest {
@@ -2470,6 +2548,14 @@ message GetSupportedAlgorithmsRequest {
 }
 
 message GetSupportedAlgorithmsResponse {
+  int64 result = 1;
+}
+
+message NewSSLSessionCacheRequest {
+  int64 arg0 = 1;
+}
+
+message NewSSLSessionCacheResponse {
   int64 result = 1;
 }
 
@@ -2508,6 +2594,9 @@ message SetStaticIpConfigurationRequest {
 
 message SetStaticIpConfigurationResponse {
   int64 result = 1;
+}
+
+message IpConfigurationBuilderToStringRequest {
 }
 
 message L2capNetworkSpecifierDescribeContentsRequest {
@@ -2586,6 +2675,9 @@ message SetRoleRequest {
 
 message SetRoleResponse {
   int64 result = 1;
+}
+
+message L2capNetworkSpecifierBuilderToStringRequest {
 }
 
 message NewWorkCapabilitiesRequest {
@@ -2885,6 +2977,14 @@ message TetheringInterfaceHashCodeRequest {
   int64 handle = 1;
 }
 
+message NewParseExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewParseExceptionResponse {
+  int64 result = 1;
+}
+
 message NewVpnProfileStateRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -2946,6 +3046,9 @@ message StopRequest {
 message StopResponse {
 }
 
+message SocketKeepaliveToStringRequest {
+}
+
 message OnDataReceivedRequest {
 }
 
@@ -2966,6 +3069,9 @@ message OnStoppedRequest {
 }
 
 message OnStoppedResponse {
+}
+
+message SocketKeepaliveCallbackToStringRequest {
 }
 
 message GetAllowedAlgorithmsRequest {
@@ -3175,6 +3281,12 @@ message SetRequiresInternetValidationResponse {
   int64 result = 1;
 }
 
+message Ikev2VpnProfileBuilderToStringRequest {
+}
+
+message TransportInfoToStringRequest {
+}
+
 message StaticIpConfigurationDescribeContentsRequest {
 }
 
@@ -3223,6 +3335,9 @@ message SetIpAddressResponse {
   int64 result = 1;
 }
 
+message StaticIpConfigurationBuilderToStringRequest {
+}
+
 message RegisterTetheringEventCallbackRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -3254,6 +3369,18 @@ message UnregisterTetheringEventCallbackRequest {
 }
 
 message UnregisterTetheringEventCallbackResponse {
+}
+
+message TetheringManagerToStringRequest {
+}
+
+message TetheringManagerStartTetheringCallbackToStringRequest {
+}
+
+message TetheringManagerStopTetheringCallbackToStringRequest {
+}
+
+message TetheringManagerTetheringEventCallbackToStringRequest {
 }
 
 message TetheringManagerTetheringRequestDescribeContentsRequest {
@@ -3459,6 +3586,12 @@ message RemoveTransportModeTransforms1_2Request {
 message RemoveTransportModeTransforms1_2Response {
 }
 
+message IpSecManagerToStringRequest {
+}
+
+message IpSecManagerResourceUnavailableExceptionToStringRequest {
+}
+
 message GetSpiRequest {
 }
 
@@ -3467,6 +3600,9 @@ message GetSpiResponse {
 }
 
 message IpSecManagerSecurityParameterIndexToStringRequest {
+}
+
+message IpSecManagerSpiUnavailableExceptionToStringRequest {
 }
 
 message IpSecManagerUdpEncapsulationSocketGetFileDescriptorRequest {
@@ -3490,6 +3626,7 @@ service CredentialsService {
   rpc GetGid (GetGidRequest) returns (GetGidResponse);
   rpc GetPid (GetPidRequest) returns (GetPidResponse);
   rpc GetUid (GetUidRequest) returns (GetUidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WorkRequestService {
@@ -3517,6 +3654,11 @@ service WorkRequestBuilderService {
   rpc SetIncludeOtherUidNetworks (SetIncludeOtherUidNetworksRequest) returns (SetIncludeOtherUidNetworksResponse);
   rpc SetNetworkSpecifier1 (SetNetworkSpecifier1Request) returns (SetNetworkSpecifier1Response);
   rpc SetNetworkSpecifier1_1 (SetNetworkSpecifier1_1Request) returns (SetNetworkSpecifier1_1Response);
+  rpc ToString (WorkRequestBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service WorkSpecifierService {
+  rpc ToString (WorkSpecifierToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecTransformStateService {
@@ -3528,6 +3670,7 @@ service IpSecTransformStateService {
   rpc GetTimestampMillis (GetTimestampMillisRequest) returns (GetTimestampMillisResponse);
   rpc GetTxHighestSequenceNumber (GetTxHighestSequenceNumberRequest) returns (GetTxHighestSequenceNumberResponse);
   rpc WriteToParcel (IpSecTransformStateWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (IpSecTransformStateToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecTransformStateBuilderService {
@@ -3538,6 +3681,7 @@ service IpSecTransformStateBuilderService {
   rpc SetRxHighestSequenceNumber (SetRxHighestSequenceNumberRequest) returns (SetRxHighestSequenceNumberResponse);
   rpc SetTimestampMillis (SetTimestampMillisRequest) returns (SetTimestampMillisResponse);
   rpc SetTxHighestSequenceNumber (SetTxHighestSequenceNumberRequest) returns (SetTxHighestSequenceNumberResponse);
+  rpc ToString (IpSecTransformStateBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service MailToService {
@@ -3562,6 +3706,7 @@ service IpSecTransformBuilderService {
   rpc SetAuthentication (SetAuthenticationRequest) returns (SetAuthenticationResponse);
   rpc SetEncryption (SetEncryptionRequest) returns (SetEncryptionResponse);
   rpc SetIpv4Encapsulation (SetIpv4EncapsulationRequest) returns (SetIpv4EncapsulationResponse);
+  rpc ToString (IpSecTransformBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TelephonyNetworkSpecifierService {
@@ -3576,6 +3721,7 @@ service TelephonyNetworkSpecifierService {
 service TelephonyNetworkSpecifierBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetSubscriptionId (SetSubscriptionIdRequest) returns (SetSubscriptionIdResponse);
+  rpc ToString (TelephonyNetworkSpecifierBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service CaptivePortalService {
@@ -3583,6 +3729,7 @@ service CaptivePortalService {
   rpc IgnoreNetwork (IgnoreNetworkRequest) returns (IgnoreNetworkResponse);
   rpc ReportCaptivePortalDismissed (ReportCaptivePortalDismissedRequest) returns (ReportCaptivePortalDismissedResponse);
   rpc WriteToParcel (CaptivePortalWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (CaptivePortalToStringRequest) returns (ToStringResponse);
 }
 
 service LinkPropertiesService {
@@ -3646,6 +3793,7 @@ service UrlQuerySanitizerService {
   rpc SetPreferFirstRepeatedParameter (SetPreferFirstRepeatedParameterRequest) returns (SetPreferFirstRepeatedParameterResponse);
   rpc SetUnregisteredParameterValueSanitizer (SetUnregisteredParameterValueSanitizerRequest) returns (SetUnregisteredParameterValueSanitizerResponse);
   rpc Unescape (UnescapeRequest) returns (UnescapeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetAllButNulAndAngleBracketsLegal (GetAllButNulAndAngleBracketsLegalRequest) returns (GetAllButNulAndAngleBracketsLegalResponse);
   rpc GetAllButNulLegal (GetAllButNulLegalRequest) returns (GetAllButNulLegalResponse);
   rpc GetAllButWhitespaceLegal (GetAllButWhitespaceLegalRequest) returns (GetAllButWhitespaceLegalResponse);
@@ -3659,19 +3807,27 @@ service UrlQuerySanitizerService {
 
 service UrlQuerySanitizerIllegalCharacterValueSanitizerService {
   rpc Sanitize (SanitizeRequest) returns (SanitizeResponse);
+  rpc ToString (UrlQuerySanitizerIllegalCharacterValueSanitizerToStringRequest) returns (ToStringResponse);
+}
+
+service UrlQuerySanitizerParameterValuePairService {
+  rpc ToString (UrlQuerySanitizerParameterValuePairToStringRequest) returns (ToStringResponse);
 }
 
 service UrlQuerySanitizerValueSanitizerService {
   rpc Sanitize (SanitizeRequest) returns (SanitizeResponse);
+  rpc ToString (UrlQuerySanitizerValueSanitizerToStringRequest) returns (ToStringResponse);
 }
 
 service LocalSocketAddressService {
   rpc NewLocalSocketAddress (NewLocalSocketAddressRequest) returns (NewLocalSocketAddressResponse);
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc GetNamespace (GetNamespaceRequest) returns (GetNamespaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LocalSocketAddressNamespaceService {
+  rpc ToString (LocalSocketAddressNamespaceToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -3711,6 +3867,7 @@ service VpnManagerService {
   rpc StartProvisionedVpnProfile (StartProvisionedVpnProfileRequest) returns (StartProvisionedVpnProfileResponse);
   rpc StartProvisionedVpnProfileSession (StartProvisionedVpnProfileSessionRequest) returns (StartProvisionedVpnProfileSessionResponse);
   rpc StopProvisionedVpnProfile (StopProvisionedVpnProfileRequest) returns (StopProvisionedVpnProfileResponse);
+  rpc ToString (VpnManagerToStringRequest) returns (ToStringResponse);
 }
 
 service PlatformVpnProfileService {
@@ -3718,9 +3875,11 @@ service PlatformVpnProfileService {
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc GetTypeString (GetTypeStringRequest) returns (GetTypeStringResponse);
   rpc IsInternetValidationRequired (IsInternetValidationRequiredRequest) returns (IsInternetValidationRequiredResponse);
+  rpc ToString (PlatformVpnProfileToStringRequest) returns (ToStringResponse);
 }
 
 service InetAddressesService {
+  rpc ToString (InetAddressesToStringRequest) returns (ToStringResponse);
   rpc IsNumericAddress (IsNumericAddressRequest) returns (IsNumericAddressResponse);
   rpc ParseNumericAddress (ParseNumericAddressRequest) returns (ParseNumericAddressResponse);
 }
@@ -3762,6 +3921,7 @@ service WorkService {
 
 service TrafficStatsService {
   rpc NewTrafficStats (NewTrafficStatsRequest) returns (NewTrafficStatsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ClearThreadStatsTag (ClearThreadStatsTagRequest) returns (ClearThreadStatsTagResponse);
   rpc ClearThreadStatsUid (ClearThreadStatsUidRequest) returns (ClearThreadStatsUidResponse);
   rpc GetAndSetThreadStatsTag (GetAndSetThreadStatsTagRequest) returns (GetAndSetThreadStatsTagResponse);
@@ -3825,11 +3985,13 @@ service WorkInfoService {
 }
 
 service WorkInfoDetailedStateService {
+  rpc ToString (WorkInfoDetailedStateToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service WorkInfoStateService {
+  rpc ToString (WorkInfoStateToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -3837,12 +3999,14 @@ service WorkInfoStateService {
 service ConnectivityDiagnosticsManagerService {
   rpc RegisterConnectivityDiagnosticsCallback (RegisterConnectivityDiagnosticsCallbackRequest) returns (RegisterConnectivityDiagnosticsCallbackResponse);
   rpc UnregisterConnectivityDiagnosticsCallback (UnregisterConnectivityDiagnosticsCallbackRequest) returns (UnregisterConnectivityDiagnosticsCallbackResponse);
+  rpc ToString (ConnectivityDiagnosticsManagerToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackService {
   rpc OnConnectivityReportAvailable (OnConnectivityReportAvailableRequest) returns (OnConnectivityReportAvailableResponse);
   rpc OnDataStallSuspected (OnDataStallSuspectedRequest) returns (OnDataStallSuspectedResponse);
   rpc OnNetworkConnectivityReported (OnNetworkConnectivityReportedRequest) returns (OnNetworkConnectivityReportedResponse);
+  rpc ToString (ConnectivityDiagnosticsManagerConnectivityDiagnosticsCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectivityDiagnosticsManagerConnectivityReportService {
@@ -3855,6 +4019,7 @@ service ConnectivityDiagnosticsManagerConnectivityReportService {
   rpc GetReportTimestamp (GetReportTimestampRequest) returns (GetReportTimestampResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (ConnectivityDiagnosticsManagerConnectivityReportWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ConnectivityDiagnosticsManagerConnectivityReportToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectivityDiagnosticsManagerDataStallReportService {
@@ -3868,6 +4033,7 @@ service ConnectivityDiagnosticsManagerDataStallReportService {
   rpc GetStallDetails (GetStallDetailsRequest) returns (GetStallDetailsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (ConnectivityDiagnosticsManagerDataStallReportWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ConnectivityDiagnosticsManagerDataStallReportToStringRequest) returns (ToStringResponse);
 }
 
 service LinkAddressService {
@@ -3883,15 +4049,22 @@ service LinkAddressService {
 }
 
 service DnsResolverService {
+  rpc ToString (DnsResolverToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service DnsResolverCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (DnsResolverCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service DnsResolverDnsExceptionService {
+  rpc ToString (DnsResolverDnsExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service ProxyService {
   rpc NewProxy (NewProxyRequest) returns (NewProxyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultHost (GetDefaultHostRequest) returns (GetDefaultHostResponse);
   rpc GetDefaultPort (GetDefaultPortRequest) returns (GetDefaultPortResponse);
   rpc GetHost (ProxyGetHostRequest) returns (GetHostResponse);
@@ -3949,6 +4122,7 @@ service ConnectivityManagerService {
   rpc SetNetworkPreference (SetNetworkPreferenceRequest) returns (SetNetworkPreferenceResponse);
   rpc UnregisterNetworkCallback1 (UnregisterNetworkCallback1Request) returns (UnregisterNetworkCallback1Response);
   rpc UnregisterNetworkCallback1_1 (UnregisterNetworkCallback1_1Request) returns (UnregisterNetworkCallback1_1Response);
+  rpc ToString (ConnectivityManagerToStringRequest) returns (ToStringResponse);
   rpc GetProcessDefaultNetwork (GetProcessDefaultNetworkRequest) returns (GetProcessDefaultNetworkResponse);
   rpc IsNetworkTypeValid (IsNetworkTypeValidRequest) returns (IsNetworkTypeValidResponse);
   rpc SetProcessDefaultNetwork (SetProcessDefaultNetworkRequest) returns (SetProcessDefaultNetworkResponse);
@@ -3963,10 +4137,12 @@ service ConnectivityManagerNetworkCallbackService {
   rpc OnLost (OnLostRequest) returns (OnLostResponse);
   rpc OnReserved (OnReservedRequest) returns (OnReservedResponse);
   rpc OnUnavailable (OnUnavailableRequest) returns (OnUnavailableResponse);
+  rpc ToString (ConnectivityManagerNetworkCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectivityManagerOnNetworkActiveListenerService {
   rpc OnNetworkActive (OnNetworkActiveRequest) returns (OnNetworkActiveResponse);
+  rpc ToString (ConnectivityManagerOnNetworkActiveListenerToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecAlgorithmService {
@@ -3978,6 +4154,11 @@ service IpSecAlgorithmService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc GetSupportedAlgorithms (GetSupportedAlgorithmsRequest) returns (GetSupportedAlgorithmsResponse);
+}
+
+service SSLSessionCacheService {
+  rpc NewSSLSessionCache (NewSSLSessionCacheRequest) returns (NewSSLSessionCacheResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IpConfigurationService {
@@ -3994,6 +4175,7 @@ service IpConfigurationBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetHttpProxy (IpConfigurationBuilderSetHttpProxyRequest) returns (IpConfigurationBuilderSetHttpProxyResponse);
   rpc SetStaticIpConfiguration (SetStaticIpConfigurationRequest) returns (SetStaticIpConfigurationResponse);
+  rpc ToString (IpConfigurationBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service L2capNetworkSpecifierService {
@@ -4016,6 +4198,7 @@ service L2capNetworkSpecifierBuilderService {
   rpc SetPsm (SetPsmRequest) returns (SetPsmResponse);
   rpc SetRemoteAddress (SetRemoteAddressRequest) returns (SetRemoteAddressResponse);
   rpc SetRole (SetRoleRequest) returns (SetRoleResponse);
+  rpc ToString (L2capNetworkSpecifierBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service WorkCapabilitiesService {
@@ -4055,6 +4238,7 @@ service SSLCertificateSocketFactoryService {
   rpc SetNpnProtocols (SetNpnProtocolsRequest) returns (SetNpnProtocolsResponse);
   rpc SetTrustManagers (SetTrustManagersRequest) returns (SetTrustManagersResponse);
   rpc SetUseSessionTickets (SetUseSessionTicketsRequest) returns (SetUseSessionTicketsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefault1 (GetDefault1Request) returns (GetDefault1Response);
   rpc GetDefault2_1 (GetDefault2_1Request) returns (GetDefault2_1Response);
   rpc GetInsecure (GetInsecureRequest) returns (GetInsecureResponse);
@@ -4070,6 +4254,11 @@ service TetheringInterfaceService {
   rpc HashCode (TetheringInterfaceHashCodeRequest) returns (HashCodeResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service ParseExceptionService {
+  rpc NewParseException (NewParseExceptionRequest) returns (NewParseExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VpnProfileStateService {
@@ -4089,6 +4278,7 @@ service SocketKeepaliveService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (SocketKeepaliveToStringRequest) returns (ToStringResponse);
 }
 
 service SocketKeepaliveCallbackService {
@@ -4096,6 +4286,7 @@ service SocketKeepaliveCallbackService {
   rpc OnError (SocketKeepaliveCallbackOnErrorRequest) returns (OnErrorResponse);
   rpc OnStarted (OnStartedRequest) returns (OnStartedResponse);
   rpc OnStopped (OnStoppedRequest) returns (OnStoppedResponse);
+  rpc ToString (SocketKeepaliveCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service Ikev2VpnProfileService {
@@ -4133,6 +4324,11 @@ service Ikev2VpnProfileBuilderService {
   rpc SetMetered (SetMeteredRequest) returns (SetMeteredResponse);
   rpc SetProxy (SetProxyRequest) returns (SetProxyResponse);
   rpc SetRequiresInternetValidation (SetRequiresInternetValidationRequest) returns (SetRequiresInternetValidationResponse);
+  rpc ToString (Ikev2VpnProfileBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service TransportInfoService {
+  rpc ToString (TransportInfoToStringRequest) returns (ToStringResponse);
 }
 
 service StaticIpConfigurationService {
@@ -4152,6 +4348,7 @@ service StaticIpConfigurationBuilderService {
   rpc SetDomains (StaticIpConfigurationBuilderSetDomainsRequest) returns (StaticIpConfigurationBuilderSetDomainsResponse);
   rpc SetGateway (SetGatewayRequest) returns (SetGatewayResponse);
   rpc SetIpAddress (SetIpAddressRequest) returns (SetIpAddressResponse);
+  rpc ToString (StaticIpConfigurationBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TetheringManagerService {
@@ -4159,6 +4356,19 @@ service TetheringManagerService {
   rpc StartTethering (StartTetheringRequest) returns (StartTetheringResponse);
   rpc StopTethering (StopTetheringRequest) returns (StopTetheringResponse);
   rpc UnregisterTetheringEventCallback (UnregisterTetheringEventCallbackRequest) returns (UnregisterTetheringEventCallbackResponse);
+  rpc ToString (TetheringManagerToStringRequest) returns (ToStringResponse);
+}
+
+service TetheringManagerStartTetheringCallbackService {
+  rpc ToString (TetheringManagerStartTetheringCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service TetheringManagerStopTetheringCallbackService {
+  rpc ToString (TetheringManagerStopTetheringCallbackToStringRequest) returns (ToStringResponse);
+}
+
+service TetheringManagerTetheringEventCallbackService {
+  rpc ToString (TetheringManagerTetheringEventCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TetheringManagerTetheringRequestService {
@@ -4203,6 +4413,7 @@ service LocalServerSocketService {
   rpc Close (LocalServerSocketCloseRequest) returns (CloseResponse);
   rpc GetFileDescriptor (GetFileDescriptorRequest) returns (GetFileDescriptorResponse);
   rpc GetLocalSocketAddress (GetLocalSocketAddressRequest) returns (GetLocalSocketAddressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecManagerService {
@@ -4216,6 +4427,11 @@ service IpSecManagerService {
   rpc RemoveTransportModeTransforms1 (RemoveTransportModeTransforms1Request) returns (RemoveTransportModeTransforms1Response);
   rpc RemoveTransportModeTransforms1_1 (RemoveTransportModeTransforms1_1Request) returns (RemoveTransportModeTransforms1_1Response);
   rpc RemoveTransportModeTransforms1_2 (RemoveTransportModeTransforms1_2Request) returns (RemoveTransportModeTransforms1_2Response);
+  rpc ToString (IpSecManagerToStringRequest) returns (ToStringResponse);
+}
+
+service IpSecManagerResourceUnavailableExceptionService {
+  rpc ToString (IpSecManagerResourceUnavailableExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecManagerSecurityParameterIndexService {
@@ -4226,6 +4442,7 @@ service IpSecManagerSecurityParameterIndexService {
 
 service IpSecManagerSpiUnavailableExceptionService {
   rpc GetSpi (GetSpiRequest) returns (GetSpiResponse);
+  rpc ToString (IpSecManagerSpiUnavailableExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service IpSecManagerUdpEncapsulationSocketService {

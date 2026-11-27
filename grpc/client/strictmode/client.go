@@ -9,6 +9,153 @@ import (
 	"google.golang.org/grpc"
 )
 
+// SqliteObjectLeakedViolationClient wraps the gRPC SqliteObjectLeakedViolationService client.
+type SqliteObjectLeakedViolationClient struct {
+	svc pb.SqliteObjectLeakedViolationServiceClient
+}
+
+// NewSqliteObjectLeakedViolationClient creates a new SqliteObjectLeakedViolation client.
+func NewSqliteObjectLeakedViolationClient(cc grpc.ClientConnInterface) *SqliteObjectLeakedViolationClient {
+	return &SqliteObjectLeakedViolationClient{
+		svc: pb.NewSqliteObjectLeakedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SqliteObjectLeakedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DiskWriteViolationClient wraps the gRPC DiskWriteViolationService client.
+type DiskWriteViolationClient struct {
+	svc pb.DiskWriteViolationServiceClient
+}
+
+// NewDiskWriteViolationClient creates a new DiskWriteViolation client.
+func NewDiskWriteViolationClient(cc grpc.ClientConnInterface) *DiskWriteViolationClient {
+	return &DiskWriteViolationClient{
+		svc: pb.NewDiskWriteViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DiskWriteViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// NonSdkApiUsedViolationClient wraps the gRPC NonSdkApiUsedViolationService client.
+type NonSdkApiUsedViolationClient struct {
+	svc pb.NonSdkApiUsedViolationServiceClient
+}
+
+// NewNonSdkApiUsedViolationClient creates a new NonSdkApiUsedViolation client.
+func NewNonSdkApiUsedViolationClient(cc grpc.ClientConnInterface) *NonSdkApiUsedViolationClient {
+	return &NonSdkApiUsedViolationClient{
+		svc: pb.NewNonSdkApiUsedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *NonSdkApiUsedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// LeakedClosableViolationClient wraps the gRPC LeakedClosableViolationService client.
+type LeakedClosableViolationClient struct {
+	svc pb.LeakedClosableViolationServiceClient
+}
+
+// NewLeakedClosableViolationClient creates a new LeakedClosableViolation client.
+func NewLeakedClosableViolationClient(cc grpc.ClientConnInterface) *LeakedClosableViolationClient {
+	return &LeakedClosableViolationClient{
+		svc: pb.NewLeakedClosableViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LeakedClosableViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// NetworkViolationClient wraps the gRPC NetworkViolationService client.
+type NetworkViolationClient struct {
+	svc pb.NetworkViolationServiceClient
+}
+
+// NewNetworkViolationClient creates a new NetworkViolation client.
+func NewNetworkViolationClient(cc grpc.ClientConnInterface) *NetworkViolationClient {
+	return &NetworkViolationClient{
+		svc: pb.NewNetworkViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *NetworkViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExplicitGcViolationClient wraps the gRPC ExplicitGcViolationService client.
+type ExplicitGcViolationClient struct {
+	svc pb.ExplicitGcViolationServiceClient
+}
+
+// NewExplicitGcViolationClient creates a new ExplicitGcViolation client.
+func NewExplicitGcViolationClient(cc grpc.ClientConnInterface) *ExplicitGcViolationClient {
+	return &ExplicitGcViolationClient{
+		svc: pb.NewExplicitGcViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExplicitGcViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ServiceConnectionLeakedViolationClient wraps the gRPC ServiceConnectionLeakedViolationService client.
+type ServiceConnectionLeakedViolationClient struct {
+	svc pb.ServiceConnectionLeakedViolationServiceClient
+}
+
+// NewServiceConnectionLeakedViolationClient creates a new ServiceConnectionLeakedViolation client.
+func NewServiceConnectionLeakedViolationClient(cc grpc.ClientConnInterface) *ServiceConnectionLeakedViolationClient {
+	return &ServiceConnectionLeakedViolationClient{
+		svc: pb.NewServiceConnectionLeakedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceConnectionLeakedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InstanceCountViolationClient wraps the gRPC InstanceCountViolationService client.
 type InstanceCountViolationClient struct {
 	svc pb.InstanceCountViolationServiceClient
@@ -26,6 +173,59 @@ func (c *InstanceCountViolationClient) GetNumberOfInstances(ctx context.Context)
 	resp, err := c.svc.GetNumberOfInstances(ctx, &pb.GetNumberOfInstancesRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InstanceCountViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IncorrectContextUseViolationClient wraps the gRPC IncorrectContextUseViolationService client.
+type IncorrectContextUseViolationClient struct {
+	svc pb.IncorrectContextUseViolationServiceClient
+}
+
+// NewIncorrectContextUseViolationClient creates a new IncorrectContextUseViolation client.
+func NewIncorrectContextUseViolationClient(cc grpc.ClientConnInterface) *IncorrectContextUseViolationClient {
+	return &IncorrectContextUseViolationClient{
+		svc: pb.NewIncorrectContextUseViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IncorrectContextUseViolationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IncorrectContextUseViolationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// WebViewMethodCalledOnWrongThreadViolationClient wraps the gRPC WebViewMethodCalledOnWrongThreadViolationService client.
+type WebViewMethodCalledOnWrongThreadViolationClient struct {
+	svc pb.WebViewMethodCalledOnWrongThreadViolationServiceClient
+}
+
+// NewWebViewMethodCalledOnWrongThreadViolationClient creates a new WebViewMethodCalledOnWrongThreadViolation client.
+func NewWebViewMethodCalledOnWrongThreadViolationClient(cc grpc.ClientConnInterface) *WebViewMethodCalledOnWrongThreadViolationClient {
+	return &WebViewMethodCalledOnWrongThreadViolationClient{
+		svc: pb.NewWebViewMethodCalledOnWrongThreadViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WebViewMethodCalledOnWrongThreadViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -59,6 +259,15 @@ func (c *ViolationClient) SetStackTrace(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UnsafeIntentLaunchViolationClient wraps the gRPC UnsafeIntentLaunchViolationService client.
 type UnsafeIntentLaunchViolationClient struct {
 	svc pb.UnsafeIntentLaunchViolationServiceClient
@@ -78,6 +287,248 @@ func (c *UnsafeIntentLaunchViolationClient) GetIntent(ctx context.Context, handl
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UnsafeIntentLaunchViolationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UnsafeIntentLaunchViolationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContentUriWithoutPermissionViolationClient wraps the gRPC ContentUriWithoutPermissionViolationService client.
+type ContentUriWithoutPermissionViolationClient struct {
+	svc pb.ContentUriWithoutPermissionViolationServiceClient
+}
+
+// NewContentUriWithoutPermissionViolationClient creates a new ContentUriWithoutPermissionViolation client.
+func NewContentUriWithoutPermissionViolationClient(cc grpc.ClientConnInterface) *ContentUriWithoutPermissionViolationClient {
+	return &ContentUriWithoutPermissionViolationClient{
+		svc: pb.NewContentUriWithoutPermissionViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContentUriWithoutPermissionViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UnbufferedIoViolationClient wraps the gRPC UnbufferedIoViolationService client.
+type UnbufferedIoViolationClient struct {
+	svc pb.UnbufferedIoViolationServiceClient
+}
+
+// NewUnbufferedIoViolationClient creates a new UnbufferedIoViolation client.
+func NewUnbufferedIoViolationClient(cc grpc.ClientConnInterface) *UnbufferedIoViolationClient {
+	return &UnbufferedIoViolationClient{
+		svc: pb.NewUnbufferedIoViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UnbufferedIoViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CleartextNetworkViolationClient wraps the gRPC CleartextNetworkViolationService client.
+type CleartextNetworkViolationClient struct {
+	svc pb.CleartextNetworkViolationServiceClient
+}
+
+// NewCleartextNetworkViolationClient creates a new CleartextNetworkViolation client.
+func NewCleartextNetworkViolationClient(cc grpc.ClientConnInterface) *CleartextNetworkViolationClient {
+	return &CleartextNetworkViolationClient{
+		svc: pb.NewCleartextNetworkViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CleartextNetworkViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ImplicitDirectBootViolationClient wraps the gRPC ImplicitDirectBootViolationService client.
+type ImplicitDirectBootViolationClient struct {
+	svc pb.ImplicitDirectBootViolationServiceClient
+}
+
+// NewImplicitDirectBootViolationClient creates a new ImplicitDirectBootViolation client.
+func NewImplicitDirectBootViolationClient(cc grpc.ClientConnInterface) *ImplicitDirectBootViolationClient {
+	return &ImplicitDirectBootViolationClient{
+		svc: pb.NewImplicitDirectBootViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ImplicitDirectBootViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UntaggedSocketViolationClient wraps the gRPC UntaggedSocketViolationService client.
+type UntaggedSocketViolationClient struct {
+	svc pb.UntaggedSocketViolationServiceClient
+}
+
+// NewUntaggedSocketViolationClient creates a new UntaggedSocketViolation client.
+func NewUntaggedSocketViolationClient(cc grpc.ClientConnInterface) *UntaggedSocketViolationClient {
+	return &UntaggedSocketViolationClient{
+		svc: pb.NewUntaggedSocketViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UntaggedSocketViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ResourceMismatchViolationClient wraps the gRPC ResourceMismatchViolationService client.
+type ResourceMismatchViolationClient struct {
+	svc pb.ResourceMismatchViolationServiceClient
+}
+
+// NewResourceMismatchViolationClient creates a new ResourceMismatchViolation client.
+func NewResourceMismatchViolationClient(cc grpc.ClientConnInterface) *ResourceMismatchViolationClient {
+	return &ResourceMismatchViolationClient{
+		svc: pb.NewResourceMismatchViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ResourceMismatchViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// FileUriExposedViolationClient wraps the gRPC FileUriExposedViolationService client.
+type FileUriExposedViolationClient struct {
+	svc pb.FileUriExposedViolationServiceClient
+}
+
+// NewFileUriExposedViolationClient creates a new FileUriExposedViolation client.
+func NewFileUriExposedViolationClient(cc grpc.ClientConnInterface) *FileUriExposedViolationClient {
+	return &FileUriExposedViolationClient{
+		svc: pb.NewFileUriExposedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FileUriExposedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CredentialProtectedWhileLockedViolationClient wraps the gRPC CredentialProtectedWhileLockedViolationService client.
+type CredentialProtectedWhileLockedViolationClient struct {
+	svc pb.CredentialProtectedWhileLockedViolationServiceClient
+}
+
+// NewCredentialProtectedWhileLockedViolationClient creates a new CredentialProtectedWhileLockedViolation client.
+func NewCredentialProtectedWhileLockedViolationClient(cc grpc.ClientConnInterface) *CredentialProtectedWhileLockedViolationClient {
+	return &CredentialProtectedWhileLockedViolationClient{
+		svc: pb.NewCredentialProtectedWhileLockedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialProtectedWhileLockedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IntentReceiverLeakedViolationClient wraps the gRPC IntentReceiverLeakedViolationService client.
+type IntentReceiverLeakedViolationClient struct {
+	svc pb.IntentReceiverLeakedViolationServiceClient
+}
+
+// NewIntentReceiverLeakedViolationClient creates a new IntentReceiverLeakedViolation client.
+func NewIntentReceiverLeakedViolationClient(cc grpc.ClientConnInterface) *IntentReceiverLeakedViolationClient {
+	return &IntentReceiverLeakedViolationClient{
+		svc: pb.NewIntentReceiverLeakedViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IntentReceiverLeakedViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CustomViolationClient wraps the gRPC CustomViolationService client.
+type CustomViolationClient struct {
+	svc pb.CustomViolationServiceClient
+}
+
+// NewCustomViolationClient creates a new CustomViolation client.
+func NewCustomViolationClient(cc grpc.ClientConnInterface) *CustomViolationClient {
+	return &CustomViolationClient{
+		svc: pb.NewCustomViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CustomViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DiskReadViolationClient wraps the gRPC DiskReadViolationService client.
+type DiskReadViolationClient struct {
+	svc pb.DiskReadViolationServiceClient
+}
+
+// NewDiskReadViolationClient creates a new DiskReadViolation client.
+func NewDiskReadViolationClient(cc grpc.ClientConnInterface) *DiskReadViolationClient {
+	return &DiskReadViolationClient{
+		svc: pb.NewDiskReadViolationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DiskReadViolationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

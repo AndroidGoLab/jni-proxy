@@ -509,6 +509,22 @@ var customaudienceCustomAudienceBuilderSetUserBiddingSignalsCmd = &cobra.Command
 	},
 }
 
+var customaudienceCustomAudienceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCustomAudienceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceRemoveCustomAudienceOverrideRequestCmd = &cobra.Command{
 	Use:   "remove-custom-audience-override-request",
 	Short: "RemoveCustomAudienceOverrideRequestService operations",
@@ -574,6 +590,25 @@ var customaudienceRemoveCustomAudienceOverrideRequestGetNameCmd = &cobra.Command
 	},
 }
 
+var customaudienceRemoveCustomAudienceOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveCustomAudienceOverrideRequestServiceClient(grpcConn)
+		req := &pb.RemoveCustomAudienceOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd = &cobra.Command{
 	Use:   "remove-custom-audience-override-request-builder",
 	Short: "RemoveCustomAudienceOverrideRequestBuilderService operations",
@@ -626,6 +661,22 @@ var customaudienceRemoveCustomAudienceOverrideRequestBuilderSetNameCmd = &cobra.
 			req.Arg0 = v
 		}
 		resp, err := client.SetName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceRemoveCustomAudienceOverrideRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoveCustomAudienceOverrideRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -869,6 +920,22 @@ var customaudiencePartialCustomAudienceBuilderSetUserBiddingSignalsCmd = &cobra.
 	},
 }
 
+var customaudiencePartialCustomAudienceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPartialCustomAudienceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceScheduleCustomAudienceUpdateRequestCmd = &cobra.Command{
 	Use:   "schedule-custom-audience-update-request",
 	Short: "ScheduleCustomAudienceUpdateRequestService operations",
@@ -1060,6 +1127,22 @@ var customaudienceScheduleCustomAudienceUpdateRequestBuilderSetUpdateUriCmd = &c
 			req.Arg0 = v
 		}
 		resp, err := client.SetUpdateUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceScheduleCustomAudienceUpdateRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScheduleCustomAudienceUpdateRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1319,6 +1402,43 @@ var customaudienceFetchAndJoinCustomAudienceRequestBuilderSetUserBiddingSignalsC
 	},
 }
 
+var customaudienceFetchAndJoinCustomAudienceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFetchAndJoinCustomAudienceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceTestCustomAudienceManagerCmd = &cobra.Command{
+	Use:   "test-custom-audience-manager",
+	Short: "TestCustomAudienceManagerService operations",
+}
+
+var customaudienceTestCustomAudienceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTestCustomAudienceManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceAddCustomAudienceOverrideRequestCmd = &cobra.Command{
 	Use:   "add-custom-audience-override-request",
 	Short: "AddCustomAudienceOverrideRequestService operations",
@@ -1447,6 +1567,25 @@ var customaudienceAddCustomAudienceOverrideRequestGetTrustedBiddingSignalsCmd = 
 	},
 }
 
+var customaudienceAddCustomAudienceOverrideRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAddCustomAudienceOverrideRequestServiceClient(grpcConn)
+		req := &pb.AddCustomAudienceOverrideRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceAddCustomAudienceOverrideRequestBuilderCmd = &cobra.Command{
 	Use:   "add-custom-audience-override-request-builder",
 	Short: "AddCustomAudienceOverrideRequestBuilderService operations",
@@ -1563,6 +1702,22 @@ var customaudienceAddCustomAudienceOverrideRequestBuilderSetTrustedBiddingSignal
 	},
 }
 
+var customaudienceAddCustomAudienceOverrideRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAddCustomAudienceOverrideRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceLeaveCustomAudienceRequestCmd = &cobra.Command{
 	Use:   "leave-custom-audience-request",
 	Short: "LeaveCustomAudienceRequestService operations",
@@ -1635,6 +1790,22 @@ var customaudienceLeaveCustomAudienceRequestHashCodeCmd = &cobra.Command{
 	},
 }
 
+var customaudienceLeaveCustomAudienceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeaveCustomAudienceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceLeaveCustomAudienceRequestBuilderCmd = &cobra.Command{
 	Use:   "leave-custom-audience-request-builder",
 	Short: "LeaveCustomAudienceRequestBuilderService operations",
@@ -1687,6 +1858,22 @@ var customaudienceLeaveCustomAudienceRequestBuilderSetNameCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceLeaveCustomAudienceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeaveCustomAudienceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1750,6 +1937,22 @@ var customaudienceJoinCustomAudienceRequestHashCodeCmd = &cobra.Command{
 	},
 }
 
+var customaudienceJoinCustomAudienceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinCustomAudienceRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceJoinCustomAudienceRequestBuilderCmd = &cobra.Command{
 	Use:   "join-custom-audience-request-builder",
 	Short: "JoinCustomAudienceRequestBuilderService operations",
@@ -1790,6 +1993,22 @@ var customaudienceJoinCustomAudienceRequestBuilderSetCustomAudienceCmd = &cobra.
 	},
 }
 
+var customaudienceJoinCustomAudienceRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJoinCustomAudienceRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceCustomAudienceManagerCmd = &cobra.Command{
 	Use:   "custom-audience-manager",
 	Short: "CustomAudienceManagerService operations",
@@ -1804,6 +2023,22 @@ var customaudienceCustomAudienceManagerGetTestCustomAudienceManagerCmd = &cobra.
 		client := pb.NewCustomAudienceManagerServiceClient(grpcConn)
 		req := &pb.GetTestCustomAudienceManagerRequest{}
 		resp, err := client.GetTestCustomAudienceManager(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceCustomAudienceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCustomAudienceManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1940,6 +2175,22 @@ var customaudienceTrustedBiddingDataWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var customaudienceTrustedBiddingDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrustedBiddingDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var customaudienceTrustedBiddingDataBuilderCmd = &cobra.Command{
 	Use:   "trusted-bidding-data-builder",
 	Short: "TrustedBiddingDataBuilderService operations",
@@ -1973,6 +2224,22 @@ var customaudienceTrustedBiddingDataBuilderSetTrustedBiddingUriCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.SetTrustedBiddingUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var customaudienceTrustedBiddingDataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrustedBiddingDataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2023,6 +2290,7 @@ func init() {
 	customaudienceCustomAudienceBuilderCmd.AddCommand(customaudienceCustomAudienceBuilderSetTrustedBiddingDataCmd)
 	customaudienceCustomAudienceBuilderSetUserBiddingSignalsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceCustomAudienceBuilderCmd.AddCommand(customaudienceCustomAudienceBuilderSetUserBiddingSignalsCmd)
+	customaudienceCustomAudienceBuilderCmd.AddCommand(customaudienceCustomAudienceBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceCustomAudienceBuilderCmd)
 	customaudienceRemoveCustomAudienceOverrideRequestNewRemoveCustomAudienceOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceRemoveCustomAudienceOverrideRequestNewRemoveCustomAudienceOverrideRequestCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -2031,12 +2299,15 @@ func init() {
 	customaudienceRemoveCustomAudienceOverrideRequestCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestGetBuyerCmd)
 	customaudienceRemoveCustomAudienceOverrideRequestGetNameCmd.Flags().Int64("handle", 0, "handle (int64)")
 	customaudienceRemoveCustomAudienceOverrideRequestCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestGetNameCmd)
+	customaudienceRemoveCustomAudienceOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	customaudienceRemoveCustomAudienceOverrideRequestCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestCmd)
 	customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestBuilderBuildCmd)
 	customaudienceRemoveCustomAudienceOverrideRequestBuilderSetBuyerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestBuilderSetBuyerCmd)
 	customaudienceRemoveCustomAudienceOverrideRequestBuilderSetNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestBuilderSetNameCmd)
+	customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceRemoveCustomAudienceOverrideRequestBuilderCmd)
 	customaudiencePartialCustomAudienceCmd.AddCommand(customaudiencePartialCustomAudienceDescribeContentsCmd)
 	customaudiencePartialCustomAudienceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2058,6 +2329,7 @@ func init() {
 	customaudiencePartialCustomAudienceBuilderCmd.AddCommand(customaudiencePartialCustomAudienceBuilderSetExpirationTimeCmd)
 	customaudiencePartialCustomAudienceBuilderSetUserBiddingSignalsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudiencePartialCustomAudienceBuilderCmd.AddCommand(customaudiencePartialCustomAudienceBuilderSetUserBiddingSignalsCmd)
+	customaudiencePartialCustomAudienceBuilderCmd.AddCommand(customaudiencePartialCustomAudienceBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudiencePartialCustomAudienceBuilderCmd)
 	customaudienceScheduleCustomAudienceUpdateRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceScheduleCustomAudienceUpdateRequestCmd.AddCommand(customaudienceScheduleCustomAudienceUpdateRequestEqualsCmd)
@@ -2075,6 +2347,7 @@ func init() {
 	customaudienceScheduleCustomAudienceUpdateRequestBuilderCmd.AddCommand(customaudienceScheduleCustomAudienceUpdateRequestBuilderSetShouldReplacePendingUpdatesCmd)
 	customaudienceScheduleCustomAudienceUpdateRequestBuilderSetUpdateUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceScheduleCustomAudienceUpdateRequestBuilderCmd.AddCommand(customaudienceScheduleCustomAudienceUpdateRequestBuilderSetUpdateUriCmd)
+	customaudienceScheduleCustomAudienceUpdateRequestBuilderCmd.AddCommand(customaudienceScheduleCustomAudienceUpdateRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceScheduleCustomAudienceUpdateRequestBuilderCmd)
 	customaudienceFetchAndJoinCustomAudienceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceFetchAndJoinCustomAudienceRequestCmd.AddCommand(customaudienceFetchAndJoinCustomAudienceRequestEqualsCmd)
@@ -2097,7 +2370,10 @@ func init() {
 	customaudienceFetchAndJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceFetchAndJoinCustomAudienceRequestBuilderSetNameCmd)
 	customaudienceFetchAndJoinCustomAudienceRequestBuilderSetUserBiddingSignalsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceFetchAndJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceFetchAndJoinCustomAudienceRequestBuilderSetUserBiddingSignalsCmd)
+	customaudienceFetchAndJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceFetchAndJoinCustomAudienceRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceFetchAndJoinCustomAudienceRequestBuilderCmd)
+	customaudienceTestCustomAudienceManagerCmd.AddCommand(customaudienceTestCustomAudienceManagerToStringCmd)
+	customaudienceCmd.AddCommand(customaudienceTestCustomAudienceManagerCmd)
 	customaudienceAddCustomAudienceOverrideRequestNewAddCustomAudienceOverrideRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceAddCustomAudienceOverrideRequestNewAddCustomAudienceOverrideRequestCmd.Flags().String("arg1", "", "arg1 (string)")
 	customaudienceAddCustomAudienceOverrideRequestNewAddCustomAudienceOverrideRequestCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -2113,6 +2389,8 @@ func init() {
 	customaudienceAddCustomAudienceOverrideRequestCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestGetNameCmd)
 	customaudienceAddCustomAudienceOverrideRequestGetTrustedBiddingSignalsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	customaudienceAddCustomAudienceOverrideRequestCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestGetTrustedBiddingSignalsCmd)
+	customaudienceAddCustomAudienceOverrideRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	customaudienceAddCustomAudienceOverrideRequestCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestCmd)
 	customaudienceAddCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestBuilderBuildCmd)
 	customaudienceAddCustomAudienceOverrideRequestBuilderSetBiddingLogicJsCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -2125,29 +2403,35 @@ func init() {
 	customaudienceAddCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestBuilderSetNameCmd)
 	customaudienceAddCustomAudienceOverrideRequestBuilderSetTrustedBiddingSignalsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceAddCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestBuilderSetTrustedBiddingSignalsCmd)
+	customaudienceAddCustomAudienceOverrideRequestBuilderCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceAddCustomAudienceOverrideRequestBuilderCmd)
 	customaudienceLeaveCustomAudienceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceLeaveCustomAudienceRequestCmd.AddCommand(customaudienceLeaveCustomAudienceRequestEqualsCmd)
 	customaudienceLeaveCustomAudienceRequestCmd.AddCommand(customaudienceLeaveCustomAudienceRequestGetBuyerCmd)
 	customaudienceLeaveCustomAudienceRequestCmd.AddCommand(customaudienceLeaveCustomAudienceRequestGetNameCmd)
 	customaudienceLeaveCustomAudienceRequestCmd.AddCommand(customaudienceLeaveCustomAudienceRequestHashCodeCmd)
+	customaudienceLeaveCustomAudienceRequestCmd.AddCommand(customaudienceLeaveCustomAudienceRequestToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceLeaveCustomAudienceRequestCmd)
 	customaudienceLeaveCustomAudienceRequestBuilderCmd.AddCommand(customaudienceLeaveCustomAudienceRequestBuilderBuildCmd)
 	customaudienceLeaveCustomAudienceRequestBuilderSetBuyerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceLeaveCustomAudienceRequestBuilderCmd.AddCommand(customaudienceLeaveCustomAudienceRequestBuilderSetBuyerCmd)
 	customaudienceLeaveCustomAudienceRequestBuilderSetNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	customaudienceLeaveCustomAudienceRequestBuilderCmd.AddCommand(customaudienceLeaveCustomAudienceRequestBuilderSetNameCmd)
+	customaudienceLeaveCustomAudienceRequestBuilderCmd.AddCommand(customaudienceLeaveCustomAudienceRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceLeaveCustomAudienceRequestBuilderCmd)
 	customaudienceJoinCustomAudienceRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceJoinCustomAudienceRequestCmd.AddCommand(customaudienceJoinCustomAudienceRequestEqualsCmd)
 	customaudienceJoinCustomAudienceRequestCmd.AddCommand(customaudienceJoinCustomAudienceRequestGetCustomAudienceCmd)
 	customaudienceJoinCustomAudienceRequestCmd.AddCommand(customaudienceJoinCustomAudienceRequestHashCodeCmd)
+	customaudienceJoinCustomAudienceRequestCmd.AddCommand(customaudienceJoinCustomAudienceRequestToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceJoinCustomAudienceRequestCmd)
 	customaudienceJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceJoinCustomAudienceRequestBuilderBuildCmd)
 	customaudienceJoinCustomAudienceRequestBuilderSetCustomAudienceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceJoinCustomAudienceRequestBuilderSetCustomAudienceCmd)
+	customaudienceJoinCustomAudienceRequestBuilderCmd.AddCommand(customaudienceJoinCustomAudienceRequestBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceJoinCustomAudienceRequestBuilderCmd)
 	customaudienceCustomAudienceManagerCmd.AddCommand(customaudienceCustomAudienceManagerGetTestCustomAudienceManagerCmd)
+	customaudienceCustomAudienceManagerCmd.AddCommand(customaudienceCustomAudienceManagerToStringCmd)
 	customaudienceCustomAudienceManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceCustomAudienceManagerCmd.AddCommand(customaudienceCustomAudienceManagerGetCmd)
 	customaudienceCmd.AddCommand(customaudienceCustomAudienceManagerCmd)
@@ -2160,10 +2444,12 @@ func init() {
 	customaudienceTrustedBiddingDataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceTrustedBiddingDataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	customaudienceTrustedBiddingDataCmd.AddCommand(customaudienceTrustedBiddingDataWriteToParcelCmd)
+	customaudienceTrustedBiddingDataCmd.AddCommand(customaudienceTrustedBiddingDataToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceTrustedBiddingDataCmd)
 	customaudienceTrustedBiddingDataBuilderCmd.AddCommand(customaudienceTrustedBiddingDataBuilderBuildCmd)
 	customaudienceTrustedBiddingDataBuilderSetTrustedBiddingUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	customaudienceTrustedBiddingDataBuilderCmd.AddCommand(customaudienceTrustedBiddingDataBuilderSetTrustedBiddingUriCmd)
+	customaudienceTrustedBiddingDataBuilderCmd.AddCommand(customaudienceTrustedBiddingDataBuilderToStringCmd)
 	customaudienceCmd.AddCommand(customaudienceTrustedBiddingDataBuilderCmd)
 	rootCmd.AddCommand(customaudienceCmd)
 }

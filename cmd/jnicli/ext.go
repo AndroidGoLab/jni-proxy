@@ -17,6 +17,22 @@ var extSdkExtensionsCmd = &cobra.Command{
 	Short: "SdkExtensionsService operations",
 }
 
+var extSdkExtensionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkExtensionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var extSdkExtensionsGetExtensionVersionCmd = &cobra.Command{
 	Use:   "get-extension-version",
 	Short: "GetExtensionVersion RPC",
@@ -37,6 +53,7 @@ var extSdkExtensionsGetExtensionVersionCmd = &cobra.Command{
 }
 
 func init() {
+	extSdkExtensionsCmd.AddCommand(extSdkExtensionsToStringCmd)
 	extSdkExtensionsGetExtensionVersionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	extSdkExtensionsCmd.AddCommand(extSdkExtensionsGetExtensionVersionCmd)
 	extCmd.AddCommand(extSdkExtensionsCmd)

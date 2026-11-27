@@ -122,6 +122,27 @@ var textclassifierTextClassificationSessionIdWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextClassifierCmd = &cobra.Command{
+	Use:   "text-classifier",
+	Short: "TextClassifierService operations",
+}
+
+var textclassifierTextClassifierToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextClassifierEntityConfigCmd = &cobra.Command{
 	Use:   "text-classifier-entity-config",
 	Short: "TextClassifierEntityConfigService operations",
@@ -190,6 +211,22 @@ var textclassifierTextClassifierEntityConfigWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassifierEntityConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEntityConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -320,6 +357,22 @@ var textclassifierConversationActionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textclassifierConversationActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierConversationActionBuilderCmd = &cobra.Command{
 	Use:   "conversation-action-builder",
 	Short: "ConversationActionBuilderService operations",
@@ -417,6 +470,22 @@ var textclassifierConversationActionBuilderSetTextReplyCmd = &cobra.Command{
 	},
 }
 
+var textclassifierConversationActionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationActionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextClassificationSessionFactoryCmd = &cobra.Command{
 	Use:   "text-classification-session-factory",
 	Short: "TextClassificationSessionFactoryService operations",
@@ -434,6 +503,22 @@ var textclassifierTextClassificationSessionFactoryCreateTextClassificationSessio
 			req.Arg0 = v
 		}
 		resp, err := client.CreateTextClassificationSession(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassificationSessionFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassificationSessionFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -581,6 +666,22 @@ var textclassifierTextClassificationContextBuilderSetWidgetVersionCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.SetWidgetVersion(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassificationContextBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassificationContextBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -751,6 +852,22 @@ var textclassifierTextLinksBuilderSetExtrasCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextLinksBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextLinksBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextLinksRequestCmd = &cobra.Command{
 	Use:   "text-links-request",
 	Short: "TextLinksRequestService operations",
@@ -883,6 +1000,22 @@ var textclassifierTextLinksRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextLinksRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextLinksRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1084,6 +1217,22 @@ var textclassifierTextLinksTextLinkSpanOnClickCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextLinksTextLinkSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextLinksTextLinkSpanServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1326,6 +1475,90 @@ var textclassifierTextClassifierEventWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextClassifierEventBuilderCmd = &cobra.Command{
+	Use:   "text-classifier-event-builder",
+	Short: "TextClassifierEventBuilderService operations",
+}
+
+var textclassifierTextClassifierEventBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEventBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassifierEventConversationActionsEventCmd = &cobra.Command{
+	Use:   "text-classifier-event-conversation-actions-event",
+	Short: "TextClassifierEventConversationActionsEventService operations",
+}
+
+var textclassifierTextClassifierEventConversationActionsEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEventConversationActionsEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassifierEventLanguageDetectionEventCmd = &cobra.Command{
+	Use:   "text-classifier-event-language-detection-event",
+	Short: "TextClassifierEventLanguageDetectionEventService operations",
+}
+
+var textclassifierTextClassifierEventLanguageDetectionEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEventLanguageDetectionEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassifierEventTextLinkifyEventCmd = &cobra.Command{
+	Use:   "text-classifier-event-text-linkify-event",
+	Short: "TextClassifierEventTextLinkifyEventService operations",
+}
+
+var textclassifierTextClassifierEventTextLinkifyEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEventTextLinkifyEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextClassifierEventTextSelectionEventCmd = &cobra.Command{
 	Use:   "text-classifier-event-text-selection-event",
 	Short: "TextClassifierEventTextSelectionEventService operations",
@@ -1410,6 +1643,22 @@ var textclassifierTextClassifierEventTextSelectionEventWriteToParcelCmd = &cobra
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassifierEventTextSelectionEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassifierEventTextSelectionEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1643,6 +1892,22 @@ var textclassifierTextLanguageBuilderSetIdCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextLanguageBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextLanguageBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextLanguageRequestCmd = &cobra.Command{
 	Use:   "text-language-request",
 	Short: "TextLanguageRequestService operations",
@@ -1727,6 +1992,22 @@ var textclassifierTextLanguageRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextLanguageRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextLanguageRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2170,6 +2451,22 @@ var textclassifierTextClassificationBuilderSetTextCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextClassificationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassificationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextClassificationRequestCmd = &cobra.Command{
 	Use:   "text-classification-request",
 	Short: "TextClassificationRequestService operations",
@@ -2325,6 +2622,22 @@ var textclassifierTextClassificationRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextClassificationRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassificationRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextClassificationManagerCmd = &cobra.Command{
 	Use:   "text-classification-manager",
 	Short: "TextClassificationManagerService operations",
@@ -2396,6 +2709,22 @@ var textclassifierTextClassificationManagerSetTextClassifierCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.SetTextClassifier(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextClassificationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextClassificationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2512,6 +2841,25 @@ var textclassifierConversationActionsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textclassifierConversationActionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationActionsServiceClient(grpcConn)
+		req := &pb.ConversationActionsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierConversationActionsMessageCmd = &cobra.Command{
 	Use:   "conversation-actions-message",
 	Short: "ConversationActionsMessageService operations",
@@ -2612,6 +2960,22 @@ var textclassifierConversationActionsMessageWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierConversationActionsMessageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationActionsMessageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2751,6 +3115,22 @@ var textclassifierConversationActionsRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierConversationActionsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationActionsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3051,6 +3431,22 @@ var textclassifierTextSelectionBuilderSetTextClassificationCmd = &cobra.Command{
 	},
 }
 
+var textclassifierTextSelectionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextSelectionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textclassifierTextSelectionRequestCmd = &cobra.Command{
 	Use:   "text-selection-request",
 	Short: "TextSelectionRequestService operations",
@@ -3199,6 +3595,22 @@ var textclassifierTextSelectionRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textclassifierTextSelectionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextSelectionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3733,12 +4145,15 @@ func init() {
 	textclassifierTextClassificationSessionIdWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextClassificationSessionIdCmd.AddCommand(textclassifierTextClassificationSessionIdWriteToParcelCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationSessionIdCmd)
+	textclassifierTextClassifierCmd.AddCommand(textclassifierTextClassifierToStringCmd)
+	textclassifierCmd.AddCommand(textclassifierTextClassifierCmd)
 	textclassifierTextClassifierEntityConfigCmd.AddCommand(textclassifierTextClassifierEntityConfigDescribeContentsCmd)
 	textclassifierTextClassifierEntityConfigCmd.AddCommand(textclassifierTextClassifierEntityConfigGetHintsCmd)
 	textclassifierTextClassifierEntityConfigCmd.AddCommand(textclassifierTextClassifierEntityConfigShouldIncludeTypesFromTextClassifierCmd)
 	textclassifierTextClassifierEntityConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassifierEntityConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextClassifierEntityConfigCmd.AddCommand(textclassifierTextClassifierEntityConfigWriteToParcelCmd)
+	textclassifierTextClassifierEntityConfigCmd.AddCommand(textclassifierTextClassifierEntityConfigToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassifierEntityConfigCmd)
 	textclassifierConversationActionCmd.AddCommand(textclassifierConversationActionDescribeContentsCmd)
 	textclassifierConversationActionCmd.AddCommand(textclassifierConversationActionGetActionCmd)
@@ -3749,6 +4164,7 @@ func init() {
 	textclassifierConversationActionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierConversationActionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierConversationActionCmd.AddCommand(textclassifierConversationActionWriteToParcelCmd)
+	textclassifierConversationActionCmd.AddCommand(textclassifierConversationActionToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierConversationActionCmd)
 	textclassifierConversationActionBuilderCmd.AddCommand(textclassifierConversationActionBuilderBuildCmd)
 	textclassifierConversationActionBuilderSetActionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3759,9 +4175,11 @@ func init() {
 	textclassifierConversationActionBuilderCmd.AddCommand(textclassifierConversationActionBuilderSetExtrasCmd)
 	textclassifierConversationActionBuilderSetTextReplyCmd.Flags().String("arg0", "", "arg0 (string)")
 	textclassifierConversationActionBuilderCmd.AddCommand(textclassifierConversationActionBuilderSetTextReplyCmd)
+	textclassifierConversationActionBuilderCmd.AddCommand(textclassifierConversationActionBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierConversationActionBuilderCmd)
 	textclassifierTextClassificationSessionFactoryCreateTextClassificationSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassificationSessionFactoryCmd.AddCommand(textclassifierTextClassificationSessionFactoryCreateTextClassificationSessionCmd)
+	textclassifierTextClassificationSessionFactoryCmd.AddCommand(textclassifierTextClassificationSessionFactoryToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationSessionFactoryCmd)
 	textclassifierTextClassificationContextCmd.AddCommand(textclassifierTextClassificationContextDescribeContentsCmd)
 	textclassifierTextClassificationContextCmd.AddCommand(textclassifierTextClassificationContextGetPackageNameCmd)
@@ -3775,6 +4193,7 @@ func init() {
 	textclassifierTextClassificationContextBuilderCmd.AddCommand(textclassifierTextClassificationContextBuilderBuildCmd)
 	textclassifierTextClassificationContextBuilderSetWidgetVersionCmd.Flags().String("arg0", "", "arg0 (string)")
 	textclassifierTextClassificationContextBuilderCmd.AddCommand(textclassifierTextClassificationContextBuilderSetWidgetVersionCmd)
+	textclassifierTextClassificationContextBuilderCmd.AddCommand(textclassifierTextClassificationContextBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationContextBuilderCmd)
 	textclassifierTextLinksCmd.AddCommand(textclassifierTextLinksDescribeContentsCmd)
 	textclassifierTextLinksCmd.AddCommand(textclassifierTextLinksGetExtrasCmd)
@@ -3789,6 +4208,7 @@ func init() {
 	textclassifierTextLinksBuilderCmd.AddCommand(textclassifierTextLinksBuilderClearTextLinksCmd)
 	textclassifierTextLinksBuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextLinksBuilderCmd.AddCommand(textclassifierTextLinksBuilderSetExtrasCmd)
+	textclassifierTextLinksBuilderCmd.AddCommand(textclassifierTextLinksBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextLinksBuilderCmd)
 	textclassifierTextLinksRequestCmd.AddCommand(textclassifierTextLinksRequestDescribeContentsCmd)
 	textclassifierTextLinksRequestCmd.AddCommand(textclassifierTextLinksRequestGetCallingPackageNameCmd)
@@ -3800,6 +4220,7 @@ func init() {
 	textclassifierTextLinksRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextLinksRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextLinksRequestCmd.AddCommand(textclassifierTextLinksRequestWriteToParcelCmd)
+	textclassifierTextLinksRequestCmd.AddCommand(textclassifierTextLinksRequestToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextLinksRequestCmd)
 	textclassifierTextLinksTextLinkCmd.AddCommand(textclassifierTextLinksTextLinkDescribeContentsCmd)
 	textclassifierTextLinksTextLinkGetConfidenceScoreCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -3818,6 +4239,7 @@ func init() {
 	textclassifierTextLinksTextLinkSpanCmd.AddCommand(textclassifierTextLinksTextLinkSpanGetTextLinkCmd)
 	textclassifierTextLinksTextLinkSpanOnClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextLinksTextLinkSpanCmd.AddCommand(textclassifierTextLinksTextLinkSpanOnClickCmd)
+	textclassifierTextLinksTextLinkSpanCmd.AddCommand(textclassifierTextLinksTextLinkSpanToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextLinksTextLinkSpanCmd)
 	textclassifierTextClassifierEventCmd.AddCommand(textclassifierTextClassifierEventDescribeContentsCmd)
 	textclassifierTextClassifierEventCmd.AddCommand(textclassifierTextClassifierEventGetActionIndicesCmd)
@@ -3836,6 +4258,14 @@ func init() {
 	textclassifierTextClassifierEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextClassifierEventCmd.AddCommand(textclassifierTextClassifierEventWriteToParcelCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassifierEventCmd)
+	textclassifierTextClassifierEventBuilderCmd.AddCommand(textclassifierTextClassifierEventBuilderToStringCmd)
+	textclassifierCmd.AddCommand(textclassifierTextClassifierEventBuilderCmd)
+	textclassifierTextClassifierEventConversationActionsEventCmd.AddCommand(textclassifierTextClassifierEventConversationActionsEventToStringCmd)
+	textclassifierCmd.AddCommand(textclassifierTextClassifierEventConversationActionsEventCmd)
+	textclassifierTextClassifierEventLanguageDetectionEventCmd.AddCommand(textclassifierTextClassifierEventLanguageDetectionEventToStringCmd)
+	textclassifierCmd.AddCommand(textclassifierTextClassifierEventLanguageDetectionEventCmd)
+	textclassifierTextClassifierEventTextLinkifyEventCmd.AddCommand(textclassifierTextClassifierEventTextLinkifyEventToStringCmd)
+	textclassifierCmd.AddCommand(textclassifierTextClassifierEventTextLinkifyEventCmd)
 	textclassifierTextClassifierEventTextSelectionEventCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventGetRelativeSuggestedWordEndIndexCmd)
 	textclassifierTextClassifierEventTextSelectionEventCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventGetRelativeSuggestedWordStartIndexCmd)
 	textclassifierTextClassifierEventTextSelectionEventCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventGetRelativeWordEndIndexCmd)
@@ -3843,6 +4273,7 @@ func init() {
 	textclassifierTextClassifierEventTextSelectionEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassifierEventTextSelectionEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextClassifierEventTextSelectionEventCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventWriteToParcelCmd)
+	textclassifierTextClassifierEventTextSelectionEventCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassifierEventTextSelectionEventCmd)
 	textclassifierTextLanguageCmd.AddCommand(textclassifierTextLanguageDescribeContentsCmd)
 	textclassifierTextLanguageGetConfidenceScoreCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3865,6 +4296,7 @@ func init() {
 	textclassifierTextLanguageBuilderCmd.AddCommand(textclassifierTextLanguageBuilderSetExtrasCmd)
 	textclassifierTextLanguageBuilderSetIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	textclassifierTextLanguageBuilderCmd.AddCommand(textclassifierTextLanguageBuilderSetIdCmd)
+	textclassifierTextLanguageBuilderCmd.AddCommand(textclassifierTextLanguageBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextLanguageBuilderCmd)
 	textclassifierTextLanguageRequestCmd.AddCommand(textclassifierTextLanguageRequestDescribeContentsCmd)
 	textclassifierTextLanguageRequestCmd.AddCommand(textclassifierTextLanguageRequestGetCallingPackageNameCmd)
@@ -3873,6 +4305,7 @@ func init() {
 	textclassifierTextLanguageRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextLanguageRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextLanguageRequestCmd.AddCommand(textclassifierTextLanguageRequestWriteToParcelCmd)
+	textclassifierTextLanguageRequestCmd.AddCommand(textclassifierTextLanguageRequestToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextLanguageRequestCmd)
 	textclassifierTextClassificationCmd.AddCommand(textclassifierTextClassificationDescribeContentsCmd)
 	textclassifierTextClassificationCmd.AddCommand(textclassifierTextClassificationGetActionsCmd)
@@ -3913,6 +4346,7 @@ func init() {
 	textclassifierTextClassificationBuilderCmd.AddCommand(textclassifierTextClassificationBuilderSetOnClickListenerCmd)
 	textclassifierTextClassificationBuilderSetTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	textclassifierTextClassificationBuilderCmd.AddCommand(textclassifierTextClassificationBuilderSetTextCmd)
+	textclassifierTextClassificationBuilderCmd.AddCommand(textclassifierTextClassificationBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationBuilderCmd)
 	textclassifierTextClassificationRequestCmd.AddCommand(textclassifierTextClassificationRequestDescribeContentsCmd)
 	textclassifierTextClassificationRequestCmd.AddCommand(textclassifierTextClassificationRequestGetCallingPackageNameCmd)
@@ -3925,6 +4359,7 @@ func init() {
 	textclassifierTextClassificationRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassificationRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextClassificationRequestCmd.AddCommand(textclassifierTextClassificationRequestWriteToParcelCmd)
+	textclassifierTextClassificationRequestCmd.AddCommand(textclassifierTextClassificationRequestToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationRequestCmd)
 	textclassifierTextClassificationManagerCreateTextClassificationSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassificationManagerCmd.AddCommand(textclassifierTextClassificationManagerCreateTextClassificationSessionCmd)
@@ -3933,6 +4368,7 @@ func init() {
 	textclassifierTextClassificationManagerCmd.AddCommand(textclassifierTextClassificationManagerSetTextClassificationSessionFactoryCmd)
 	textclassifierTextClassificationManagerSetTextClassifierCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextClassificationManagerCmd.AddCommand(textclassifierTextClassificationManagerSetTextClassifierCmd)
+	textclassifierTextClassificationManagerCmd.AddCommand(textclassifierTextClassificationManagerToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextClassificationManagerCmd)
 	textclassifierConversationActionsNewConversationActionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierConversationActionsNewConversationActionsCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -3947,6 +4383,8 @@ func init() {
 	textclassifierConversationActionsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierConversationActionsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierConversationActionsCmd.AddCommand(textclassifierConversationActionsWriteToParcelCmd)
+	textclassifierConversationActionsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textclassifierConversationActionsCmd.AddCommand(textclassifierConversationActionsToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierConversationActionsCmd)
 	textclassifierConversationActionsMessageCmd.AddCommand(textclassifierConversationActionsMessageDescribeContentsCmd)
 	textclassifierConversationActionsMessageCmd.AddCommand(textclassifierConversationActionsMessageGetAuthorCmd)
@@ -3956,6 +4394,7 @@ func init() {
 	textclassifierConversationActionsMessageWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierConversationActionsMessageWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierConversationActionsMessageCmd.AddCommand(textclassifierConversationActionsMessageWriteToParcelCmd)
+	textclassifierConversationActionsMessageCmd.AddCommand(textclassifierConversationActionsMessageToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierConversationActionsMessageCmd)
 	textclassifierConversationActionsRequestCmd.AddCommand(textclassifierConversationActionsRequestDescribeContentsCmd)
 	textclassifierConversationActionsRequestCmd.AddCommand(textclassifierConversationActionsRequestGetCallingPackageNameCmd)
@@ -3967,6 +4406,7 @@ func init() {
 	textclassifierConversationActionsRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierConversationActionsRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierConversationActionsRequestCmd.AddCommand(textclassifierConversationActionsRequestWriteToParcelCmd)
+	textclassifierConversationActionsRequestCmd.AddCommand(textclassifierConversationActionsRequestToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierConversationActionsRequestCmd)
 	textclassifierTextSelectionCmd.AddCommand(textclassifierTextSelectionDescribeContentsCmd)
 	textclassifierTextSelectionGetConfidenceScoreCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -3994,6 +4434,7 @@ func init() {
 	textclassifierTextSelectionBuilderCmd.AddCommand(textclassifierTextSelectionBuilderSetIdCmd)
 	textclassifierTextSelectionBuilderSetTextClassificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextSelectionBuilderCmd.AddCommand(textclassifierTextSelectionBuilderSetTextClassificationCmd)
+	textclassifierTextSelectionBuilderCmd.AddCommand(textclassifierTextSelectionBuilderToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextSelectionBuilderCmd)
 	textclassifierTextSelectionRequestCmd.AddCommand(textclassifierTextSelectionRequestDescribeContentsCmd)
 	textclassifierTextSelectionRequestCmd.AddCommand(textclassifierTextSelectionRequestGetCallingPackageNameCmd)
@@ -4006,6 +4447,7 @@ func init() {
 	textclassifierTextSelectionRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textclassifierTextSelectionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textclassifierTextSelectionRequestCmd.AddCommand(textclassifierTextSelectionRequestWriteToParcelCmd)
+	textclassifierTextSelectionRequestCmd.AddCommand(textclassifierTextSelectionRequestToStringCmd)
 	textclassifierCmd.AddCommand(textclassifierTextSelectionRequestCmd)
 	textclassifierSelectionEventCmd.AddCommand(textclassifierSelectionEventDescribeContentsCmd)
 	textclassifierSelectionEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

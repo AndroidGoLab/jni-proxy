@@ -745,6 +745,22 @@ var resolverCursorUnregisterDataSetObserverCmd = &cobra.Command{
 	},
 }
 
+var resolverCursorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCursorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var resolverContentResolverCmd = &cobra.Command{
 	Use:   "content-resolver",
 	Short: "ContentResolverService operations",
@@ -1810,6 +1826,22 @@ var resolverContentResolverUpdate4_1Cmd = &cobra.Command{
 	},
 }
 
+var resolverContentResolverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentResolverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var resolverContentResolverAddPeriodicSyncCmd = &cobra.Command{
 	Use:   "add-periodic-sync",
 	Short: "AddPeriodicSync RPC",
@@ -2335,6 +2367,22 @@ var resolverContentResolverMimeTypeInfoGetLabelCmd = &cobra.Command{
 		client := pb.NewContentResolverMimeTypeInfoServiceClient(grpcConn)
 		req := &pb.GetLabelRequest{}
 		resp, err := client.GetLabel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var resolverContentResolverMimeTypeInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentResolverMimeTypeInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3435,6 +3483,7 @@ func init() {
 	resolverCursorCmd.AddCommand(resolverCursorUnregisterContentObserverCmd)
 	resolverCursorUnregisterDataSetObserverCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resolverCursorCmd.AddCommand(resolverCursorUnregisterDataSetObserverCmd)
+	resolverCursorCmd.AddCommand(resolverCursorToStringCmd)
 	resolverCmd.AddCommand(resolverCursorCmd)
 	resolverContentResolverAcquireContentProviderClient1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resolverContentResolverCmd.AddCommand(resolverContentResolverAcquireContentProviderClient1Cmd)
@@ -3590,6 +3639,7 @@ func init() {
 	resolverContentResolverUpdate4_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	resolverContentResolverUpdate4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	resolverContentResolverCmd.AddCommand(resolverContentResolverUpdate4_1Cmd)
+	resolverContentResolverCmd.AddCommand(resolverContentResolverToStringCmd)
 	resolverContentResolverAddPeriodicSyncCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	resolverContentResolverAddPeriodicSyncCmd.Flags().String("arg1", "", "arg1 (string)")
 	resolverContentResolverAddPeriodicSyncCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -3654,6 +3704,7 @@ func init() {
 	resolverContentResolverMimeTypeInfoCmd.AddCommand(resolverContentResolverMimeTypeInfoGetContentDescriptionCmd)
 	resolverContentResolverMimeTypeInfoCmd.AddCommand(resolverContentResolverMimeTypeInfoGetIconCmd)
 	resolverContentResolverMimeTypeInfoCmd.AddCommand(resolverContentResolverMimeTypeInfoGetLabelCmd)
+	resolverContentResolverMimeTypeInfoCmd.AddCommand(resolverContentResolverMimeTypeInfoToStringCmd)
 	resolverCmd.AddCommand(resolverContentResolverMimeTypeInfoCmd)
 	resolverUriCmd.AddCommand(resolverUriBuildUponCmd)
 	resolverUriCompareTo1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")

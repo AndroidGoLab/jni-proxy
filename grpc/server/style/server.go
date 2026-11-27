@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/style"
@@ -473,6 +472,20 @@ func (s *SuggestionSpanServer) WriteToParcel(ctx context.Context, req *pb.WriteT
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *SuggestionSpanServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SuggestionSpan{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TextAppearanceSpanServer implements pb.TextAppearanceSpanServiceServer.
@@ -1280,6 +1293,20 @@ func (s *SuggestionRangeSpanServer) WriteToParcel(ctx context.Context, req *pb.W
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *SuggestionRangeSpanServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SuggestionRangeSpan{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // LineBreakConfigSpanServer implements pb.LineBreakConfigSpanServiceServer.
 type LineBreakConfigSpanServer struct {
 	pb.UnimplementedLineBreakConfigSpanServiceServer
@@ -1685,6 +1712,20 @@ func (s *TtsSpanServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcel
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *TtsSpanServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TtsSpan{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RelativeSizeSpanServer implements pb.RelativeSizeSpanServiceServer.
 type RelativeSizeSpanServer struct {
 	pb.UnimplementedRelativeSizeSpanServiceServer
@@ -1863,6 +1904,20 @@ func (s *EasyEditSpanServer) WriteToParcel(ctx context.Context, req *pb.WriteToP
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *EasyEditSpanServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EasyEditSpan{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // URLSpanServer implements pb.URLSpanServiceServer.

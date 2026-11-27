@@ -46,6 +46,13 @@ message IsConnectedResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -285,6 +292,7 @@ service NfcBarcodeService {
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -295,6 +303,7 @@ service NdefFormatableService {
   rpc FormatReadOnly (FormatReadOnlyRequest) returns (FormatReadOnlyResponse);
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -310,6 +319,7 @@ service MifareUltralightService {
   rpc SetTimeout (SetTimeoutRequest) returns (SetTimeoutResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
   rpc WritePage (WritePageRequest) returns (WritePageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -324,6 +334,7 @@ service NfcAService {
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc SetTimeout (SetTimeoutRequest) returns (SetTimeoutResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -351,6 +362,7 @@ service MifareClassicService {
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
   rpc Transfer (TransferRequest) returns (TransferResponse);
   rpc WriteBlock (WriteBlockRequest) returns (WriteBlockResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -363,6 +375,7 @@ service NfcVService {
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -375,6 +388,7 @@ service NfcBService {
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -383,6 +397,7 @@ service TagTechnologyService {
   rpc Connect (ConnectRequest) returns (ConnectResponse);
   rpc GetTag (GetTagRequest) returns (GetTagResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NfcFService {
@@ -396,5 +411,6 @@ service NfcFService {
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc SetTimeout (SetTimeoutRequest) returns (SetTimeoutResponse);
   rpc Transceive (TransceiveRequest) returns (TransceiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }

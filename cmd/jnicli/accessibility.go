@@ -61,6 +61,22 @@ var accessibilityRequestPreparerOnPrepareExtraDataCmd = &cobra.Command{
 	},
 }
 
+var accessibilityRequestPreparerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestPreparerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityEventSourceCmd = &cobra.Command{
 	Use:   "event-source",
 	Short: "EventSourceService operations",
@@ -97,6 +113,22 @@ var accessibilityEventSourceSendAccessibilityEventUncheckedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SendAccessibilityEventUnchecked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityEventSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventSourceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -584,7 +616,7 @@ var accessibilityWindowInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewWindowInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.WindowInfoToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -4234,7 +4266,7 @@ var accessibilityNodeInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewNodeInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.NodeInfoToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -4454,7 +4486,7 @@ var accessibilityNodeInfoAccessibilityActionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewNodeInfoAccessibilityActionServiceClient(grpcConn)
-		req := &pb.NodeInfoAccessibilityActionToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -4579,6 +4611,22 @@ var accessibilityNodeInfoCollectionInfoIsHierarchicalCmd = &cobra.Command{
 		client := pb.NewNodeInfoCollectionInfoServiceClient(grpcConn)
 		req := &pb.IsHierarchicalRequest{}
 		resp, err := client.IsHierarchical(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityNodeInfoCollectionInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeInfoCollectionInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4772,6 +4820,22 @@ var accessibilityNodeInfoCollectionItemInfoIsSelectedCmd = &cobra.Command{
 	},
 }
 
+var accessibilityNodeInfoCollectionItemInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeInfoCollectionItemInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityNodeInfoCollectionItemInfoObtain5Cmd = &cobra.Command{
 	Use:   "obtain5",
 	Short: "Obtain5 RPC",
@@ -4890,6 +4954,22 @@ var accessibilityNodeInfoExtraRenderingInfoGetTextSizeUnitCmd = &cobra.Command{
 	},
 }
 
+var accessibilityNodeInfoExtraRenderingInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeInfoExtraRenderingInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityNodeInfoRangeInfoCmd = &cobra.Command{
 	Use:   "node-info-range-info",
 	Short: "NodeInfoRangeInfoService operations",
@@ -4952,6 +5032,22 @@ var accessibilityNodeInfoRangeInfoGetTypeCmd = &cobra.Command{
 		client := pb.NewNodeInfoRangeInfoServiceClient(grpcConn)
 		req := &pb.NodeInfoRangeInfoGetTypeRequest{}
 		resp, err := client.GetType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityNodeInfoRangeInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeInfoRangeInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5077,6 +5173,22 @@ var accessibilityNodeInfoTouchDelegateInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityNodeInfoTouchDelegateInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeInfoTouchDelegateInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5239,6 +5351,22 @@ var accessibilityCaptioningManagerRemoveCaptioningChangeListenerCmd = &cobra.Com
 	},
 }
 
+var accessibilityCaptioningManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptioningManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityCaptioningManagerCaptionStyleCmd = &cobra.Command{
 	Use:   "captioning-manager-caption-style",
 	Short: "CaptioningManagerCaptionStyleService operations",
@@ -5333,6 +5461,22 @@ var accessibilityCaptioningManagerCaptionStyleHasWindowColorCmd = &cobra.Command
 		client := pb.NewCaptioningManagerCaptionStyleServiceClient(grpcConn)
 		req := &pb.HasWindowColorRequest{}
 		resp, err := client.HasWindowColor(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityCaptioningManagerCaptionStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptioningManagerCaptionStyleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5452,6 +5596,22 @@ var accessibilityCaptioningManagerCaptioningChangeListenerOnUserStyleChangedCmd 
 			req.Arg0 = v
 		}
 		resp, err := client.OnUserStyleChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityCaptioningManagerCaptioningChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptioningManagerCaptioningChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5940,6 +6100,22 @@ var accessibilityManagerSendAccessibilityEventCmd = &cobra.Command{
 	},
 }
 
+var accessibilityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityManagerIsAccessibilityButtonSupportedCmd = &cobra.Command{
 	Use:   "is-accessibility-button-supported",
 	Short: "IsAccessibilityButtonSupported RPC",
@@ -5980,6 +6156,22 @@ var accessibilityManagerAccessibilityServicesStateChangeListenerOnAccessibilityS
 	},
 }
 
+var accessibilityManagerAccessibilityServicesStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAccessibilityServicesStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityManagerAccessibilityStateChangeListenerCmd = &cobra.Command{
 	Use:   "manager-accessibility-state-change-listener",
 	Short: "ManagerAccessibilityStateChangeListenerService operations",
@@ -5997,6 +6189,22 @@ var accessibilityManagerAccessibilityStateChangeListenerOnAccessibilityStateChan
 			req.Arg0 = v
 		}
 		resp, err := client.OnAccessibilityStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityManagerAccessibilityStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAccessibilityStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6028,6 +6236,22 @@ var accessibilityManagerAudioDescriptionRequestedChangeListenerOnAudioDescriptio
 	},
 }
 
+var accessibilityManagerAudioDescriptionRequestedChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAudioDescriptionRequestedChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityManagerHighContrastTextStateChangeListenerCmd = &cobra.Command{
 	Use:   "manager-high-contrast-text-state-change-listener",
 	Short: "ManagerHighContrastTextStateChangeListenerService operations",
@@ -6052,6 +6276,22 @@ var accessibilityManagerHighContrastTextStateChangeListenerOnHighContrastTextSta
 	},
 }
 
+var accessibilityManagerHighContrastTextStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerHighContrastTextStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accessibilityManagerTouchExplorationStateChangeListenerCmd = &cobra.Command{
 	Use:   "manager-touch-exploration-state-change-listener",
 	Short: "ManagerTouchExplorationStateChangeListenerService operations",
@@ -6069,6 +6309,22 @@ var accessibilityManagerTouchExplorationStateChangeListenerOnTouchExplorationSta
 			req.Arg0 = v
 		}
 		resp, err := client.OnTouchExplorationStateChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accessibilityManagerTouchExplorationStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerTouchExplorationStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6574,7 +6830,7 @@ var accessibilityEventToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewEventServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.EventToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7749,7 +8005,7 @@ var accessibilityRecordToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRecordServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.RecordToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -7920,6 +8176,22 @@ var accessibilityNodeProviderPerformActionCmd = &cobra.Command{
 	},
 }
 
+var accessibilityNodeProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNodeProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	accessibilityRequestPreparerCmd.AddCommand(accessibilityRequestPreparerGetViewCmd)
 	accessibilityRequestPreparerOnPrepareExtraDataCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -7927,11 +8199,13 @@ func init() {
 	accessibilityRequestPreparerOnPrepareExtraDataCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	accessibilityRequestPreparerOnPrepareExtraDataCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	accessibilityRequestPreparerCmd.AddCommand(accessibilityRequestPreparerOnPrepareExtraDataCmd)
+	accessibilityRequestPreparerCmd.AddCommand(accessibilityRequestPreparerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityRequestPreparerCmd)
 	accessibilityEventSourceSendAccessibilityEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityEventSourceCmd.AddCommand(accessibilityEventSourceSendAccessibilityEventCmd)
 	accessibilityEventSourceSendAccessibilityEventUncheckedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityEventSourceCmd.AddCommand(accessibilityEventSourceSendAccessibilityEventUncheckedCmd)
+	accessibilityEventSourceCmd.AddCommand(accessibilityEventSourceToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityEventSourceCmd)
 	accessibilityWindowInfoCmd.AddCommand(accessibilityWindowInfoNewWindowInfoCmd)
 	accessibilityWindowInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8483,6 +8757,7 @@ func init() {
 	accessibilityNodeInfoCollectionInfoCmd.AddCommand(accessibilityNodeInfoCollectionInfoGetRowCountCmd)
 	accessibilityNodeInfoCollectionInfoCmd.AddCommand(accessibilityNodeInfoCollectionInfoGetSelectionModeCmd)
 	accessibilityNodeInfoCollectionInfoCmd.AddCommand(accessibilityNodeInfoCollectionInfoIsHierarchicalCmd)
+	accessibilityNodeInfoCollectionInfoCmd.AddCommand(accessibilityNodeInfoCollectionInfoToStringCmd)
 	accessibilityNodeInfoCollectionInfoObtain3Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityNodeInfoCollectionInfoObtain3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accessibilityNodeInfoCollectionInfoObtain3Cmd.Flags().Bool("arg2", false, "arg2 (bool)")
@@ -8501,6 +8776,7 @@ func init() {
 	accessibilityNodeInfoCollectionItemInfoCmd.AddCommand(accessibilityNodeInfoCollectionItemInfoGetRowTitleCmd)
 	accessibilityNodeInfoCollectionItemInfoCmd.AddCommand(accessibilityNodeInfoCollectionItemInfoIsHeadingCmd)
 	accessibilityNodeInfoCollectionItemInfoCmd.AddCommand(accessibilityNodeInfoCollectionItemInfoIsSelectedCmd)
+	accessibilityNodeInfoCollectionItemInfoCmd.AddCommand(accessibilityNodeInfoCollectionItemInfoToStringCmd)
 	accessibilityNodeInfoCollectionItemInfoObtain5Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityNodeInfoCollectionItemInfoObtain5Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accessibilityNodeInfoCollectionItemInfoObtain5Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -8518,11 +8794,13 @@ func init() {
 	accessibilityNodeInfoExtraRenderingInfoCmd.AddCommand(accessibilityNodeInfoExtraRenderingInfoGetLayoutSizeCmd)
 	accessibilityNodeInfoExtraRenderingInfoCmd.AddCommand(accessibilityNodeInfoExtraRenderingInfoGetTextSizeInPxCmd)
 	accessibilityNodeInfoExtraRenderingInfoCmd.AddCommand(accessibilityNodeInfoExtraRenderingInfoGetTextSizeUnitCmd)
+	accessibilityNodeInfoExtraRenderingInfoCmd.AddCommand(accessibilityNodeInfoExtraRenderingInfoToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityNodeInfoExtraRenderingInfoCmd)
 	accessibilityNodeInfoRangeInfoCmd.AddCommand(accessibilityNodeInfoRangeInfoGetCurrentCmd)
 	accessibilityNodeInfoRangeInfoCmd.AddCommand(accessibilityNodeInfoRangeInfoGetMaxCmd)
 	accessibilityNodeInfoRangeInfoCmd.AddCommand(accessibilityNodeInfoRangeInfoGetMinCmd)
 	accessibilityNodeInfoRangeInfoCmd.AddCommand(accessibilityNodeInfoRangeInfoGetTypeCmd)
+	accessibilityNodeInfoRangeInfoCmd.AddCommand(accessibilityNodeInfoRangeInfoToStringCmd)
 	accessibilityNodeInfoRangeInfoObtainCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	accessibilityNodeInfoRangeInfoObtainCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	accessibilityNodeInfoRangeInfoObtainCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
@@ -8538,6 +8816,7 @@ func init() {
 	accessibilityNodeInfoTouchDelegateInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityNodeInfoTouchDelegateInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accessibilityNodeInfoTouchDelegateInfoCmd.AddCommand(accessibilityNodeInfoTouchDelegateInfoWriteToParcelCmd)
+	accessibilityNodeInfoTouchDelegateInfoCmd.AddCommand(accessibilityNodeInfoTouchDelegateInfoToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityNodeInfoTouchDelegateInfoCmd)
 	accessibilityCaptioningManagerAddCaptioningChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityCaptioningManagerCmd.AddCommand(accessibilityCaptioningManagerAddCaptioningChangeListenerCmd)
@@ -8550,6 +8829,7 @@ func init() {
 	accessibilityCaptioningManagerCmd.AddCommand(accessibilityCaptioningManagerIsSystemAudioCaptioningUiEnabledCmd)
 	accessibilityCaptioningManagerRemoveCaptioningChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityCaptioningManagerCmd.AddCommand(accessibilityCaptioningManagerRemoveCaptioningChangeListenerCmd)
+	accessibilityCaptioningManagerCmd.AddCommand(accessibilityCaptioningManagerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityCaptioningManagerCmd)
 	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleGetTypefaceCmd)
 	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleHasBackgroundColorCmd)
@@ -8557,6 +8837,7 @@ func init() {
 	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleHasEdgeTypeCmd)
 	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleHasForegroundColorCmd)
 	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleHasWindowColorCmd)
+	accessibilityCaptioningManagerCaptionStyleCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityCaptioningManagerCaptionStyleCmd)
 	accessibilityCaptioningManagerCaptioningChangeListenerOnEnabledChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityCaptioningManagerCaptioningChangeListenerCmd.AddCommand(accessibilityCaptioningManagerCaptioningChangeListenerOnEnabledChangedCmd)
@@ -8570,6 +8851,7 @@ func init() {
 	accessibilityCaptioningManagerCaptioningChangeListenerCmd.AddCommand(accessibilityCaptioningManagerCaptioningChangeListenerOnSystemAudioCaptioningUiChangedCmd)
 	accessibilityCaptioningManagerCaptioningChangeListenerOnUserStyleChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityCaptioningManagerCaptioningChangeListenerCmd.AddCommand(accessibilityCaptioningManagerCaptioningChangeListenerOnUserStyleChangedCmd)
+	accessibilityCaptioningManagerCaptioningChangeListenerCmd.AddCommand(accessibilityCaptioningManagerCaptioningChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityCaptioningManagerCaptioningChangeListenerCmd)
 	accessibilityManagerAddAccessibilityRequestPreparerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityManagerCmd.AddCommand(accessibilityManagerAddAccessibilityRequestPreparerCmd)
@@ -8617,22 +8899,28 @@ func init() {
 	accessibilityManagerCmd.AddCommand(accessibilityManagerRemoveTouchExplorationStateChangeListenerCmd)
 	accessibilityManagerSendAccessibilityEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityManagerCmd.AddCommand(accessibilityManagerSendAccessibilityEventCmd)
+	accessibilityManagerCmd.AddCommand(accessibilityManagerToStringCmd)
 	accessibilityManagerCmd.AddCommand(accessibilityManagerIsAccessibilityButtonSupportedCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerCmd)
 	accessibilityManagerAccessibilityServicesStateChangeListenerOnAccessibilityServicesStateChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accessibilityManagerAccessibilityServicesStateChangeListenerCmd.AddCommand(accessibilityManagerAccessibilityServicesStateChangeListenerOnAccessibilityServicesStateChangedCmd)
+	accessibilityManagerAccessibilityServicesStateChangeListenerCmd.AddCommand(accessibilityManagerAccessibilityServicesStateChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerAccessibilityServicesStateChangeListenerCmd)
 	accessibilityManagerAccessibilityStateChangeListenerOnAccessibilityStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityManagerAccessibilityStateChangeListenerCmd.AddCommand(accessibilityManagerAccessibilityStateChangeListenerOnAccessibilityStateChangedCmd)
+	accessibilityManagerAccessibilityStateChangeListenerCmd.AddCommand(accessibilityManagerAccessibilityStateChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerAccessibilityStateChangeListenerCmd)
 	accessibilityManagerAudioDescriptionRequestedChangeListenerOnAudioDescriptionRequestedChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityManagerAudioDescriptionRequestedChangeListenerCmd.AddCommand(accessibilityManagerAudioDescriptionRequestedChangeListenerOnAudioDescriptionRequestedChangedCmd)
+	accessibilityManagerAudioDescriptionRequestedChangeListenerCmd.AddCommand(accessibilityManagerAudioDescriptionRequestedChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerAudioDescriptionRequestedChangeListenerCmd)
 	accessibilityManagerHighContrastTextStateChangeListenerOnHighContrastTextStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityManagerHighContrastTextStateChangeListenerCmd.AddCommand(accessibilityManagerHighContrastTextStateChangeListenerOnHighContrastTextStateChangedCmd)
+	accessibilityManagerHighContrastTextStateChangeListenerCmd.AddCommand(accessibilityManagerHighContrastTextStateChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerHighContrastTextStateChangeListenerCmd)
 	accessibilityManagerTouchExplorationStateChangeListenerOnTouchExplorationStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accessibilityManagerTouchExplorationStateChangeListenerCmd.AddCommand(accessibilityManagerTouchExplorationStateChangeListenerOnTouchExplorationStateChangedCmd)
+	accessibilityManagerTouchExplorationStateChangeListenerCmd.AddCommand(accessibilityManagerTouchExplorationStateChangeListenerToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityManagerTouchExplorationStateChangeListenerCmd)
 	accessibilityEventCmd.AddCommand(accessibilityEventNewEventCmd)
 	accessibilityEventAppendRecordCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8860,6 +9148,7 @@ func init() {
 	accessibilityNodeProviderPerformActionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accessibilityNodeProviderPerformActionCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	accessibilityNodeProviderCmd.AddCommand(accessibilityNodeProviderPerformActionCmd)
+	accessibilityNodeProviderCmd.AddCommand(accessibilityNodeProviderToStringCmd)
 	accessibilityCmd.AddCommand(accessibilityNodeProviderCmd)
 	rootCmd.AddCommand(accessibilityCmd)
 }

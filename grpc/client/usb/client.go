@@ -183,6 +183,15 @@ func (c *DeviceConnectionClient) SetInterface(ctx context.Context, arg0 int64) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceConnectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessoryClient wraps the gRPC AccessoryService client.
 type AccessoryClient struct {
 	svc pb.AccessoryServiceClient
@@ -371,6 +380,17 @@ func (c *RequestClient) SetClientData(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InterfaceClient wraps the gRPC InterfaceService client.
 type InterfaceClient struct {
 	svc pb.InterfaceServiceClient
@@ -482,6 +502,29 @@ func (c *InterfaceClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 in
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ConstantsClient wraps the gRPC ConstantsService client.
+type ConstantsClient struct {
+	svc pb.ConstantsServiceClient
+}
+
+// NewConstantsClient creates a new Constants client.
+func NewConstantsClient(cc grpc.ClientConnInterface) *ConstantsClient {
+	return &ConstantsClient{
+		svc: pb.NewConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ConstantsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConstantsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EndpointClient wraps the gRPC EndpointService client.
@@ -1013,4 +1056,13 @@ func (c *ManagerClient) RequestPermission2_1(ctx context.Context, arg0 int64, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

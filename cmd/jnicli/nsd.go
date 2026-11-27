@@ -761,6 +761,22 @@ var nsdManagerUnregisterServiceInfoCallbackCmd = &cobra.Command{
 	},
 }
 
+var nsdManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdManagerDiscoveryListenerCmd = &cobra.Command{
 	Use:   "manager-discovery-listener",
 	Short: "ManagerDiscoveryListenerService operations",
@@ -886,6 +902,22 @@ var nsdManagerDiscoveryListenerOnStopDiscoveryFailedCmd = &cobra.Command{
 	},
 }
 
+var nsdManagerDiscoveryListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerDiscoveryListenerServiceClient(grpcConn)
+		req := &pb.ManagerDiscoveryListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdManagerRegistrationListenerCmd = &cobra.Command{
 	Use:   "manager-registration-listener",
 	Short: "ManagerRegistrationListenerService operations",
@@ -973,6 +1005,22 @@ var nsdManagerRegistrationListenerOnUnregistrationFailedCmd = &cobra.Command{
 	},
 }
 
+var nsdManagerRegistrationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerRegistrationListenerServiceClient(grpcConn)
+		req := &pb.ManagerRegistrationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdManagerResolveListenerCmd = &cobra.Command{
 	Use:   "manager-resolve-listener",
 	Short: "ManagerResolveListenerService operations",
@@ -1012,6 +1060,22 @@ var nsdManagerResolveListenerOnServiceResolvedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnServiceResolved(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nsdManagerResolveListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerResolveListenerServiceClient(grpcConn)
+		req := &pb.ManagerResolveListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1087,6 +1151,22 @@ var nsdManagerServiceInfoCallbackOnServiceUpdatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnServiceUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nsdManagerServiceInfoCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceInfoCallbackServiceClient(grpcConn)
+		req := &pb.ManagerServiceInfoCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1295,6 +1375,22 @@ var nsdDiscoveryRequestBuilderSetSubtypeCmd = &cobra.Command{
 	},
 }
 
+var nsdDiscoveryRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiscoveryRequestBuilderServiceClient(grpcConn)
+		req := &pb.DiscoveryRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdAdvertisingRequestCmd = &cobra.Command{
 	Use:   "advertising-request",
 	Short: "AdvertisingRequestService operations",
@@ -1496,9 +1592,41 @@ var nsdAdvertisingRequestBuilderSetProtocolTypeCmd = &cobra.Command{
 	},
 }
 
+var nsdAdvertisingRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertisingRequestBuilderServiceClient(grpcConn)
+		req := &pb.AdvertisingRequestBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdWifiP2pUpnpServiceRequestCmd = &cobra.Command{
 	Use:   "wifi-p2p-upnp-service-request",
 	Short: "WifiP2pUpnpServiceRequestService operations",
+}
+
+var nsdWifiP2pUpnpServiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PUpnpServiceRequestServiceClient(grpcConn)
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var nsdWifiP2pUpnpServiceRequestNewInstance0Cmd = &cobra.Command{
@@ -1664,6 +1792,25 @@ var nsdWifiP2pServiceRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var nsdWifiP2pServiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PServiceRequestServiceClient(grpcConn)
+		req := &pb.WifiP2PServiceRequestToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdWifiP2pServiceRequestNewInstance1Cmd = &cobra.Command{
 	Use:   "new-instance1",
 	Short: "NewInstance1 RPC",
@@ -1771,7 +1918,7 @@ var nsdWifiP2pUsdBasedServiceResponseToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewWifiP2PUsdBasedServiceResponseServiceClient(grpcConn)
-		req := &pb.WifiP2PUsdBasedServiceResponseToStringRequest{}
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1923,6 +2070,25 @@ var nsdWifiP2pServiceInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nsdWifiP2pServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PServiceInfoServiceClient(grpcConn)
+		req := &pb.WifiP2PServiceInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2149,9 +2315,62 @@ var nsdWifiP2pUsdBasedServiceConfigBuilderSetServiceSpecificInfoCmd = &cobra.Com
 	},
 }
 
+var nsdWifiP2pUsdBasedServiceConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PUsdBasedServiceConfigBuilderServiceClient(grpcConn)
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nsdWifiP2pUpnpServiceInfoCmd = &cobra.Command{
+	Use:   "wifi-p2p-upnp-service-info",
+	Short: "WifiP2pUpnpServiceInfoService operations",
+}
+
+var nsdWifiP2pUpnpServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PUpnpServiceInfoServiceClient(grpcConn)
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var nsdWifiP2pDnsSdServiceRequestCmd = &cobra.Command{
 	Use:   "wifi-p2p-dns-sd-service-request",
 	Short: "WifiP2pDnsSdServiceRequestService operations",
+}
+
+var nsdWifiP2pDnsSdServiceRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PDnsSdServiceRequestServiceClient(grpcConn)
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var nsdWifiP2pDnsSdServiceRequestNewInstance0Cmd = &cobra.Command{
@@ -2204,6 +2423,27 @@ var nsdWifiP2pDnsSdServiceRequestNewInstance2_2Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.NewInstance2_2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var nsdWifiP2pDnsSdServiceInfoCmd = &cobra.Command{
+	Use:   "wifi-p2p-dns-sd-service-info",
+	Short: "WifiP2pDnsSdServiceInfoService operations",
+}
+
+var nsdWifiP2pDnsSdServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiP2PDnsSdServiceInfoServiceClient(grpcConn)
+		req := &pb.WifiP2PUpnpServiceRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2312,6 +2552,7 @@ func init() {
 	nsdManagerCmd.AddCommand(nsdManagerUnregisterServiceCmd)
 	nsdManagerUnregisterServiceInfoCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerCmd.AddCommand(nsdManagerUnregisterServiceInfoCallbackCmd)
+	nsdManagerCmd.AddCommand(nsdManagerToStringCmd)
 	nsdCmd.AddCommand(nsdManagerCmd)
 	nsdManagerDiscoveryListenerOnDiscoveryStartedCmd.Flags().String("arg0", "", "arg0 (string)")
 	nsdManagerDiscoveryListenerCmd.AddCommand(nsdManagerDiscoveryListenerOnDiscoveryStartedCmd)
@@ -2327,6 +2568,7 @@ func init() {
 	nsdManagerDiscoveryListenerOnStopDiscoveryFailedCmd.Flags().String("arg0", "", "arg0 (string)")
 	nsdManagerDiscoveryListenerOnStopDiscoveryFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nsdManagerDiscoveryListenerCmd.AddCommand(nsdManagerDiscoveryListenerOnStopDiscoveryFailedCmd)
+	nsdManagerDiscoveryListenerCmd.AddCommand(nsdManagerDiscoveryListenerToStringCmd)
 	nsdCmd.AddCommand(nsdManagerDiscoveryListenerCmd)
 	nsdManagerRegistrationListenerOnRegistrationFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerRegistrationListenerOnRegistrationFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2338,12 +2580,14 @@ func init() {
 	nsdManagerRegistrationListenerOnUnregistrationFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerRegistrationListenerOnUnregistrationFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nsdManagerRegistrationListenerCmd.AddCommand(nsdManagerRegistrationListenerOnUnregistrationFailedCmd)
+	nsdManagerRegistrationListenerCmd.AddCommand(nsdManagerRegistrationListenerToStringCmd)
 	nsdCmd.AddCommand(nsdManagerRegistrationListenerCmd)
 	nsdManagerResolveListenerOnResolveFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerResolveListenerOnResolveFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nsdManagerResolveListenerCmd.AddCommand(nsdManagerResolveListenerOnResolveFailedCmd)
 	nsdManagerResolveListenerOnServiceResolvedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerResolveListenerCmd.AddCommand(nsdManagerResolveListenerOnServiceResolvedCmd)
+	nsdManagerResolveListenerCmd.AddCommand(nsdManagerResolveListenerToStringCmd)
 	nsdCmd.AddCommand(nsdManagerResolveListenerCmd)
 	nsdManagerServiceInfoCallbackOnServiceInfoCallbackRegistrationFailedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	nsdManagerServiceInfoCallbackCmd.AddCommand(nsdManagerServiceInfoCallbackOnServiceInfoCallbackRegistrationFailedCmd)
@@ -2351,6 +2595,7 @@ func init() {
 	nsdManagerServiceInfoCallbackCmd.AddCommand(nsdManagerServiceInfoCallbackOnServiceLostCmd)
 	nsdManagerServiceInfoCallbackOnServiceUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdManagerServiceInfoCallbackCmd.AddCommand(nsdManagerServiceInfoCallbackOnServiceUpdatedCmd)
+	nsdManagerServiceInfoCallbackCmd.AddCommand(nsdManagerServiceInfoCallbackToStringCmd)
 	nsdCmd.AddCommand(nsdManagerServiceInfoCallbackCmd)
 	nsdDiscoveryRequestCmd.AddCommand(nsdDiscoveryRequestDescribeContentsCmd)
 	nsdDiscoveryRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2369,6 +2614,7 @@ func init() {
 	nsdDiscoveryRequestBuilderCmd.AddCommand(nsdDiscoveryRequestBuilderSetNetworkCmd)
 	nsdDiscoveryRequestBuilderSetSubtypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	nsdDiscoveryRequestBuilderCmd.AddCommand(nsdDiscoveryRequestBuilderSetSubtypeCmd)
+	nsdDiscoveryRequestBuilderCmd.AddCommand(nsdDiscoveryRequestBuilderToStringCmd)
 	nsdCmd.AddCommand(nsdDiscoveryRequestBuilderCmd)
 	nsdAdvertisingRequestCmd.AddCommand(nsdAdvertisingRequestDescribeContentsCmd)
 	nsdAdvertisingRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2387,7 +2633,9 @@ func init() {
 	nsdAdvertisingRequestBuilderCmd.AddCommand(nsdAdvertisingRequestBuilderSetFlagsCmd)
 	nsdAdvertisingRequestBuilderSetProtocolTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	nsdAdvertisingRequestBuilderCmd.AddCommand(nsdAdvertisingRequestBuilderSetProtocolTypeCmd)
+	nsdAdvertisingRequestBuilderCmd.AddCommand(nsdAdvertisingRequestBuilderToStringCmd)
 	nsdCmd.AddCommand(nsdAdvertisingRequestBuilderCmd)
+	nsdWifiP2pUpnpServiceRequestCmd.AddCommand(nsdWifiP2pUpnpServiceRequestToStringCmd)
 	nsdWifiP2pUpnpServiceRequestCmd.AddCommand(nsdWifiP2pUpnpServiceRequestNewInstance0Cmd)
 	nsdWifiP2pUpnpServiceRequestNewInstance1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	nsdWifiP2pUpnpServiceRequestCmd.AddCommand(nsdWifiP2pUpnpServiceRequestNewInstance1_1Cmd)
@@ -2407,6 +2655,8 @@ func init() {
 	nsdWifiP2pServiceRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdWifiP2pServiceRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nsdWifiP2pServiceRequestCmd.AddCommand(nsdWifiP2pServiceRequestWriteToParcelCmd)
+	nsdWifiP2pServiceRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	nsdWifiP2pServiceRequestCmd.AddCommand(nsdWifiP2pServiceRequestToStringCmd)
 	nsdWifiP2pServiceRequestNewInstance1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	nsdWifiP2pServiceRequestNewInstance1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	nsdWifiP2pServiceRequestCmd.AddCommand(nsdWifiP2pServiceRequestNewInstance1Cmd)
@@ -2438,6 +2688,8 @@ func init() {
 	nsdWifiP2pServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdWifiP2pServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	nsdWifiP2pServiceInfoCmd.AddCommand(nsdWifiP2pServiceInfoWriteToParcelCmd)
+	nsdWifiP2pServiceInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	nsdWifiP2pServiceInfoCmd.AddCommand(nsdWifiP2pServiceInfoToStringCmd)
 	nsdCmd.AddCommand(nsdWifiP2pServiceInfoCmd)
 	nsdWifiP2pUsdBasedServiceConfigCmd.AddCommand(nsdWifiP2pUsdBasedServiceConfigNewWifiP2pUsdBasedServiceConfigCmd)
 	nsdWifiP2pUsdBasedServiceConfigDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -2462,7 +2714,11 @@ func init() {
 	nsdWifiP2pUsdBasedServiceConfigBuilderCmd.AddCommand(nsdWifiP2pUsdBasedServiceConfigBuilderSetServiceProtocolTypeCmd)
 	nsdWifiP2pUsdBasedServiceConfigBuilderSetServiceSpecificInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	nsdWifiP2pUsdBasedServiceConfigBuilderCmd.AddCommand(nsdWifiP2pUsdBasedServiceConfigBuilderSetServiceSpecificInfoCmd)
+	nsdWifiP2pUsdBasedServiceConfigBuilderCmd.AddCommand(nsdWifiP2pUsdBasedServiceConfigBuilderToStringCmd)
 	nsdCmd.AddCommand(nsdWifiP2pUsdBasedServiceConfigBuilderCmd)
+	nsdWifiP2pUpnpServiceInfoCmd.AddCommand(nsdWifiP2pUpnpServiceInfoToStringCmd)
+	nsdCmd.AddCommand(nsdWifiP2pUpnpServiceInfoCmd)
+	nsdWifiP2pDnsSdServiceRequestCmd.AddCommand(nsdWifiP2pDnsSdServiceRequestToStringCmd)
 	nsdWifiP2pDnsSdServiceRequestCmd.AddCommand(nsdWifiP2pDnsSdServiceRequestNewInstance0Cmd)
 	nsdWifiP2pDnsSdServiceRequestNewInstance1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	nsdWifiP2pDnsSdServiceRequestCmd.AddCommand(nsdWifiP2pDnsSdServiceRequestNewInstance1_1Cmd)
@@ -2470,5 +2726,7 @@ func init() {
 	nsdWifiP2pDnsSdServiceRequestNewInstance2_2Cmd.Flags().String("arg1", "", "arg1 (string)")
 	nsdWifiP2pDnsSdServiceRequestCmd.AddCommand(nsdWifiP2pDnsSdServiceRequestNewInstance2_2Cmd)
 	nsdCmd.AddCommand(nsdWifiP2pDnsSdServiceRequestCmd)
+	nsdWifiP2pDnsSdServiceInfoCmd.AddCommand(nsdWifiP2pDnsSdServiceInfoToStringCmd)
+	nsdCmd.AddCommand(nsdWifiP2pDnsSdServiceInfoCmd)
 	rootCmd.AddCommand(nsdCmd)
 }

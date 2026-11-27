@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/mtp"
@@ -413,7 +412,7 @@ func (s *DeviceServer) SendObjectInfo(ctx context.Context, req *pb.SendObjectInf
 	return &pb.SendObjectInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DeviceServer) ToString(ctx context.Context, req *pb.DeviceToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

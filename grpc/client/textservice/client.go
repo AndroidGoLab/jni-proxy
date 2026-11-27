@@ -41,6 +41,15 @@ func (c *SpellCheckerServiceClient) OnBind(ctx context.Context, arg0 int64) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SpellCheckerServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpellCheckerServiceSessionClient wraps the gRPC SpellCheckerServiceSessionService client.
 type SpellCheckerServiceSessionClient struct {
 	svc pb.SpellCheckerServiceSessionServiceClient
@@ -135,6 +144,15 @@ func (c *SpellCheckerServiceSessionClient) OnGetSuggestionsMultiple(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SpellCheckerServiceSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextInfoClient wraps the gRPC TextInfoService client.
 type TextInfoClient struct {
 	svc pb.TextInfoServiceClient
@@ -210,6 +228,17 @@ func (c *TextInfoClient) WriteToParcel(ctx context.Context, handle int64, arg0 i
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SpellCheckerSubtypeClient wraps the gRPC SpellCheckerSubtypeService client.
@@ -350,6 +379,17 @@ func (c *SpellCheckerSubtypeClient) WriteToParcel(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SpellCheckerSubtypeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SentenceSuggestionsInfoClient wraps the gRPC SentenceSuggestionsInfoService client.
 type SentenceSuggestionsInfoClient struct {
 	svc pb.SentenceSuggestionsInfoServiceClient
@@ -430,6 +470,17 @@ func (c *SentenceSuggestionsInfoClient) WriteToParcel(ctx context.Context, handl
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SentenceSuggestionsInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpellCheckerSessionClient wraps the gRPC SpellCheckerSessionService client.
 type SpellCheckerSessionClient struct {
 	svc pb.SpellCheckerSessionServiceClient
@@ -500,6 +551,15 @@ func (c *SpellCheckerSessionClient) IsSessionDisconnected(ctx context.Context) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SpellCheckerSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SpellCheckerSessionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpellCheckerSessionSpellCheckerSessionListenerClient wraps the gRPC SpellCheckerSessionSpellCheckerSessionListenerService client.
 type SpellCheckerSessionSpellCheckerSessionListenerClient struct {
 	svc pb.SpellCheckerSessionSpellCheckerSessionListenerServiceClient
@@ -526,6 +586,15 @@ func (c *SpellCheckerSessionSpellCheckerSessionListenerClient) OnGetSuggestions(
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SpellCheckerSessionSpellCheckerSessionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SpellCheckerSessionSpellCheckerSessionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SpellCheckerSessionSpellCheckerSessionParamsClient wraps the gRPC SpellCheckerSessionSpellCheckerSessionParamsService client.
@@ -572,6 +641,15 @@ func (c *SpellCheckerSessionSpellCheckerSessionParamsClient) ShouldReferToSpellC
 	resp, err := c.svc.ShouldReferToSpellCheckerLanguageSettings(ctx, &pb.ShouldReferToSpellCheckerLanguageSettingsRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SpellCheckerSessionSpellCheckerSessionParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SpellCheckerSessionSpellCheckerSessionParamsToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -638,6 +716,15 @@ func (c *TextServicesManagerClient) NewSpellCheckerSession3_1(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextServicesManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextServicesManagerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -739,6 +826,17 @@ func (c *SuggestionsInfoClient) WriteToParcel(ctx context.Context, handle int64,
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SuggestionsInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SpellCheckerInfoClient wraps the gRPC SpellCheckerInfoService client.
@@ -856,4 +954,13 @@ func (c *SpellCheckerInfoClient) WriteToParcel(ctx context.Context, arg0 int64, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SpellCheckerInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SpellCheckerInfoToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

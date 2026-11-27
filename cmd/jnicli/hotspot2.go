@@ -344,6 +344,22 @@ var hotspot2ConfigParserCmd = &cobra.Command{
 	Short: "ConfigParserService operations",
 }
 
+var hotspot2ConfigParserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigParserServiceClient(grpcConn)
+		req := &pb.ConfigParserToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hotspot2ConfigParserParsePasspointConfigCmd = &cobra.Command{
 	Use:   "parse-passpoint-config",
 	Short: "ParsePasspointConfig RPC",
@@ -406,6 +422,7 @@ func init() {
 	hotspot2PasspointConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hotspot2PasspointConfigurationCmd.AddCommand(hotspot2PasspointConfigurationWriteToParcelCmd)
 	hotspot2Cmd.AddCommand(hotspot2PasspointConfigurationCmd)
+	hotspot2ConfigParserCmd.AddCommand(hotspot2ConfigParserToStringCmd)
 	hotspot2ConfigParserParsePasspointConfigCmd.Flags().String("arg0", "", "arg0 (string)")
 	hotspot2ConfigParserParsePasspointConfigCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hotspot2ConfigParserCmd.AddCommand(hotspot2ConfigParserParsePasspointConfigCmd)

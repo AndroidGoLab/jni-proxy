@@ -88,6 +88,13 @@ message RequestDismissKeyguardRequest {
 message RequestDismissKeyguardResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnDismissCancelledRequest {
 }
 
@@ -144,23 +151,28 @@ service ManagerService {
   rpc NewKeyguardLock (NewKeyguardLockRequest) returns (NewKeyguardLockResponse);
   rpc RemoveKeyguardLockedStateListener (RemoveKeyguardLockedStateListenerRequest) returns (RemoveKeyguardLockedStateListenerResponse);
   rpc RequestDismissKeyguard (RequestDismissKeyguardRequest) returns (RequestDismissKeyguardResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerKeyguardDismissCallbackService {
   rpc OnDismissCancelled (OnDismissCancelledRequest) returns (OnDismissCancelledResponse);
   rpc OnDismissError (OnDismissErrorRequest) returns (OnDismissErrorResponse);
   rpc OnDismissSucceeded (OnDismissSucceededRequest) returns (OnDismissSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerKeyguardLockService {
   rpc DisableKeyguard (DisableKeyguardRequest) returns (DisableKeyguardResponse);
   rpc ReenableKeyguard (ReenableKeyguardRequest) returns (ReenableKeyguardResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerKeyguardLockedStateListenerService {
   rpc OnKeyguardLockedStateChanged (OnKeyguardLockedStateChangedRequest) returns (OnKeyguardLockedStateChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnKeyguardExitResultService {
   rpc OnKeyguardExitResult (OnKeyguardExitResultRequest) returns (OnKeyguardExitResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

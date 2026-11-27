@@ -149,6 +149,36 @@ func (c *KeyedFrequencyCapBuilderClient) SetMaxCount(ctx context.Context, arg0 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyedFrequencyCapBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AdServicesPermissionsClient wraps the gRPC AdServicesPermissionsService client.
+type AdServicesPermissionsClient struct {
+	svc pb.AdServicesPermissionsServiceClient
+}
+
+// NewAdServicesPermissionsClient creates a new AdServicesPermissions client.
+func NewAdServicesPermissionsClient(cc grpc.ClientConnInterface) *AdServicesPermissionsClient {
+	return &AdServicesPermissionsClient{
+		svc: pb.NewAdServicesPermissionsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdServicesPermissionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdSelectionSignalsClient wraps the gRPC AdSelectionSignalsService client.
 type AdSelectionSignalsClient struct {
 	svc pb.AdSelectionSignalsServiceClient
@@ -335,6 +365,15 @@ func (c *FrequencyCapFiltersBuilderClient) Build(ctx context.Context) (int64, er
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FrequencyCapFiltersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ComponentAdDataClient wraps the gRPC ComponentAdDataService client.
 type ComponentAdDataClient struct {
 	svc pb.ComponentAdDataServiceClient
@@ -422,6 +461,27 @@ func (c *ComponentAdDataClient) WriteToParcel(ctx context.Context, handle int64,
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// AdServicesOutcomeReceiverClient wraps the gRPC AdServicesOutcomeReceiverService client.
+type AdServicesOutcomeReceiverClient struct {
+	svc pb.AdServicesOutcomeReceiverServiceClient
+}
+
+// NewAdServicesOutcomeReceiverClient creates a new AdServicesOutcomeReceiver client.
+func NewAdServicesOutcomeReceiverClient(cc grpc.ClientConnInterface) *AdServicesOutcomeReceiverClient {
+	return &AdServicesOutcomeReceiverClient{
+		svc: pb.NewAdServicesOutcomeReceiverServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AdServicesOutcomeReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AdTechIdentifierClient wraps the gRPC AdTechIdentifierService client.
@@ -663,6 +723,15 @@ func (c *AdDataBuilderClient) SetRenderUri(ctx context.Context, arg0 int64) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdDataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AdFiltersClient wraps the gRPC AdFiltersService client.
 type AdFiltersClient struct {
 	svc pb.AdFiltersServiceClient
@@ -783,6 +852,15 @@ func (c *AdFiltersBuilderClient) SetFrequencyCapFilters(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AdFiltersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppInstallFiltersClient wraps the gRPC AppInstallFiltersService client.
 type AppInstallFiltersClient struct {
 	svc pb.AppInstallFiltersServiceClient
@@ -868,6 +946,15 @@ func (c *AppInstallFiltersBuilderClient) Build(ctx context.Context) (int64, erro
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppInstallFiltersBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

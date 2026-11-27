@@ -154,6 +154,7 @@ service PresentationSpecService {
 service PresentationSpecBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetStyle (SetStyleRequest) returns (SetStyleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentViewService {
@@ -163,9 +164,11 @@ service ContentViewService {
   rpc SetClipBounds (SetClipBoundsRequest) returns (SetClipBoundsResponse);
   rpc SetSurfaceControlCallback (SetSurfaceControlCallbackRequest) returns (SetSurfaceControlCallbackResponse);
   rpc SetZOrderedOnTop (SetZOrderedOnTopRequest) returns (SetZOrderedOnTopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContentViewSurfaceControlCallbackService {
   rpc OnCreated (OnCreatedRequest) returns (OnCreatedResponse);
   rpc OnDestroyed (OnDestroyedRequest) returns (OnDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

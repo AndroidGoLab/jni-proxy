@@ -407,6 +407,22 @@ var mediaAudioAttributesBuilderSetUsageCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioAttributesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioAttributesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDescriptionCmd = &cobra.Command{
 	Use:   "description",
 	Short: "DescriptionService operations",
@@ -786,6 +802,22 @@ var mediaDescriptionBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var mediaDescriptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDescriptionBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImageCmd = &cobra.Command{
 	Use:   "image",
 	Short: "ImageService operations",
@@ -1027,6 +1059,22 @@ var mediaImageSetTimestampCmd = &cobra.Command{
 	},
 }
 
+var mediaImageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImagePlaneCmd = &cobra.Command{
 	Use:   "image-plane",
 	Short: "ImagePlaneService operations",
@@ -1080,6 +1128,22 @@ var mediaImagePlaneGetRowStrideCmd = &cobra.Command{
 	},
 }
 
+var mediaImagePlaneToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImagePlaneServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioMetadataReadMapCmd = &cobra.Command{
 	Use:   "audio-metadata-read-map",
 	Short: "AudioMetadataReadMapService operations",
@@ -1110,6 +1174,22 @@ var mediaAudioMetadataReadMapSizeCmd = &cobra.Command{
 		client := pb.NewAudioMetadataReadMapServiceClient(grpcConn)
 		req := &pb.SizeRequest{}
 		resp, err := client.Size(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioMetadataReadMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMetadataReadMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1254,6 +1334,25 @@ var mediaScannerConnectionScanFile2_1Cmd = &cobra.Command{
 	},
 }
 
+var mediaScannerConnectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScannerConnectionServiceClient(grpcConn)
+		req := &pb.ScannerConnectionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaScannerConnectionScanFile4Cmd = &cobra.Command{
 	Use:   "scan-file4",
 	Short: "ScanFile4 RPC",
@@ -1306,6 +1405,22 @@ var mediaScannerConnectionMediaScannerConnectionClientOnMediaScannerConnectedCmd
 	},
 }
 
+var mediaScannerConnectionMediaScannerConnectionClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScannerConnectionMediaScannerConnectionClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaScannerConnectionOnScanCompletedListenerCmd = &cobra.Command{
 	Use:   "scanner-connection-on-scan-completed-listener",
 	Short: "ScannerConnectionOnScanCompletedListenerService operations",
@@ -1326,6 +1441,22 @@ var mediaScannerConnectionOnScanCompletedListenerOnScanCompletedCmd = &cobra.Com
 			req.Arg1 = v
 		}
 		resp, err := client.OnScanCompleted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaScannerConnectionOnScanCompletedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScannerConnectionOnScanCompletedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1416,6 +1547,25 @@ var mediaCryptoSetMediaDrmSessionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetMediaDrmSession(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCryptoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCryptoServiceClient(grpcConn)
+		req := &pb.CryptoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1701,6 +1851,22 @@ var mediaMetadataWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaMetadataBuilderCmd = &cobra.Command{
 	Use:   "metadata-builder",
 	Short: "MetadataBuilderService operations",
@@ -1844,6 +2010,22 @@ var mediaMetadataBuilderSetBitmapDimensionLimitCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetBitmapDimensionLimit(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMetadataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2015,6 +2197,132 @@ var mediaSyncEventCreateEventCmd = &cobra.Command{
 	},
 }
 
+var mediaCasExceptionCmd = &cobra.Command{
+	Use:   "cas-exception",
+	Short: "CasExceptionService operations",
+}
+
+var mediaCasExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasExceptionDeniedByServerExceptionCmd = &cobra.Command{
+	Use:   "cas-exception-denied-by-server-exception",
+	Short: "CasExceptionDeniedByServerExceptionService operations",
+}
+
+var mediaCasExceptionDeniedByServerExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionDeniedByServerExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasExceptionInsufficientResourceExceptionCmd = &cobra.Command{
+	Use:   "cas-exception-insufficient-resource-exception",
+	Short: "CasExceptionInsufficientResourceExceptionService operations",
+}
+
+var mediaCasExceptionInsufficientResourceExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionInsufficientResourceExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasExceptionNotProvisionedExceptionCmd = &cobra.Command{
+	Use:   "cas-exception-not-provisioned-exception",
+	Short: "CasExceptionNotProvisionedExceptionService operations",
+}
+
+var mediaCasExceptionNotProvisionedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionNotProvisionedExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasExceptionResourceBusyExceptionCmd = &cobra.Command{
+	Use:   "cas-exception-resource-busy-exception",
+	Short: "CasExceptionResourceBusyExceptionService operations",
+}
+
+var mediaCasExceptionResourceBusyExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionResourceBusyExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasExceptionUnsupportedCasExceptionCmd = &cobra.Command{
+	Use:   "cas-exception-unsupported-cas-exception",
+	Short: "CasExceptionUnsupportedCasExceptionService operations",
+}
+
+var mediaCasExceptionUnsupportedCasExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasExceptionUnsupportedCasExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSubtitleDataCmd = &cobra.Command{
 	Use:   "subtitle-data",
 	Short: "SubtitleDataService operations",
@@ -2124,6 +2432,25 @@ var mediaSubtitleDataGetTrackIndexCmd = &cobra.Command{
 	},
 }
 
+var mediaSubtitleDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubtitleDataServiceClient(grpcConn)
+		req := &pb.SubtitleDataToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAsyncPlayerCmd = &cobra.Command{
 	Use:   "async-player",
 	Short: "AsyncPlayerService operations",
@@ -2222,6 +2549,68 @@ var mediaAsyncPlayerStopCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Stop(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAsyncPlayerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAsyncPlayerServiceClient(grpcConn)
+		req := &pb.AsyncPlayerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmResetExceptionCmd = &cobra.Command{
+	Use:   "drm-reset-exception",
+	Short: "DrmResetExceptionService operations",
+}
+
+var mediaDrmResetExceptionNewDrmResetExceptionCmd = &cobra.Command{
+	Use:   "new-drm-reset-exception",
+	Short: "NewDrmResetException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmResetExceptionServiceClient(grpcConn)
+		req := &pb.NewDrmResetExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewDrmResetException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmResetExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmResetExceptionServiceClient(grpcConn)
+		req := &pb.DrmResetExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2371,6 +2760,49 @@ var mediaAudioDescriptorWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaNotProvisionedExceptionCmd = &cobra.Command{
+	Use:   "not-provisioned-exception",
+	Short: "NotProvisionedExceptionService operations",
+}
+
+var mediaNotProvisionedExceptionNewNotProvisionedExceptionCmd = &cobra.Command{
+	Use:   "new-not-provisioned-exception",
+	Short: "NewNotProvisionedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNotProvisionedExceptionServiceClient(grpcConn)
+		req := &pb.NewNotProvisionedExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewNotProvisionedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaNotProvisionedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNotProvisionedExceptionServiceClient(grpcConn)
+		req := &pb.NotProvisionedExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaController2Cmd = &cobra.Command{
 	Use:   "controller2",
 	Short: "Controller2Service operations",
@@ -2465,6 +2897,22 @@ var mediaController2SendSessionCommandCmd = &cobra.Command{
 	},
 }
 
+var mediaController2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewController2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaController2BuilderCmd = &cobra.Command{
 	Use:   "controller2builder",
 	Short: "Controller2BuilderService operations",
@@ -2520,6 +2968,22 @@ var mediaController2BuilderSetControllerCallbackCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetControllerCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaController2BuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewController2BuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2641,6 +3105,22 @@ var mediaController2ControllerCallbackOnSessionCommandCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnSessionCommand(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaController2ControllerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewController2ControllerCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2963,6 +3443,22 @@ var mediaRouterSelectRouteCmd = &cobra.Command{
 	},
 }
 
+var mediaRouterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouterCallbackCmd = &cobra.Command{
 	Use:   "router-callback",
 	Short: "RouterCallbackService operations",
@@ -3174,6 +3670,22 @@ var mediaRouterCallbackOnRouteVolumeChangedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnRouteVolumeChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouterCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouterCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4045,6 +4557,22 @@ var mediaRouterSimpleCallbackOnRouteVolumeChangedCmd = &cobra.Command{
 	},
 }
 
+var mediaRouterSimpleCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouterSimpleCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouterUserRouteInfoCmd = &cobra.Command{
 	Use:   "router-user-route-info",
 	Short: "RouterUserRouteInfoService operations",
@@ -4351,6 +4879,22 @@ var mediaRouterUserRouteInfoSetVolumeMaxCmd = &cobra.Command{
 	},
 }
 
+var mediaRouterUserRouteInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouterUserRouteInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouterVolumeCallbackCmd = &cobra.Command{
 	Use:   "router-volume-callback",
 	Short: "RouterVolumeCallbackService operations",
@@ -4393,6 +4937,22 @@ var mediaRouterVolumeCallbackOnVolumeUpdateRequestCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnVolumeUpdateRequest(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouterVolumeCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouterVolumeCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4613,6 +5173,22 @@ var mediaMicrophoneInfoGetTypeCmd = &cobra.Command{
 	},
 }
 
+var mediaMicrophoneInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMicrophoneInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaMicrophoneInfoCoordinate3FCmd = &cobra.Command{
 	Use:   "microphone-info-coordinate3f",
 	Short: "MicrophoneInfoCoordinate3FService operations",
@@ -4630,6 +5206,22 @@ var mediaMicrophoneInfoCoordinate3FEqualsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Equals(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMicrophoneInfoCoordinate3FToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMicrophoneInfoCoordinate3FServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4724,6 +5316,25 @@ var mediaDescramblerSetMediaCasSessionCmd = &cobra.Command{
 	},
 }
 
+var mediaDescramblerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDescramblerServiceClient(grpcConn)
+		req := &pb.DescramblerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioPlaybackCaptureConfigurationCmd = &cobra.Command{
 	Use:   "audio-playback-capture-configuration",
 	Short: "AudioPlaybackCaptureConfigurationService operations",
@@ -4802,6 +5413,22 @@ var mediaAudioPlaybackCaptureConfigurationGetMediaProjectionCmd = &cobra.Command
 		client := pb.NewAudioPlaybackCaptureConfigurationServiceClient(grpcConn)
 		req := &pb.GetMediaProjectionRequest{}
 		resp, err := client.GetMediaProjection(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioPlaybackCaptureConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioPlaybackCaptureConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4899,6 +5526,22 @@ var mediaAudioPlaybackCaptureConfigurationBuilderExcludeUsageCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.ExcludeUsage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioPlaybackCaptureConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioPlaybackCaptureConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5081,6 +5724,46 @@ var mediaRemoteControllerSetSynchronizationModeCmd = &cobra.Command{
 	},
 }
 
+var mediaRemoteControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControllerServiceClient(grpcConn)
+		req := &pb.RemoteControllerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRemoteControllerMetadataEditorCmd = &cobra.Command{
+	Use:   "remote-controller-metadata-editor",
+	Short: "RemoteControllerMetadataEditorService operations",
+}
+
+var mediaRemoteControllerMetadataEditorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControllerMetadataEditorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRemoteControllerOnClientUpdateListenerCmd = &cobra.Command{
 	Use:   "remote-controller-on-client-update-listener",
 	Short: "RemoteControllerOnClientUpdateListenerService operations",
@@ -5183,6 +5866,22 @@ var mediaRemoteControllerOnClientUpdateListenerOnClientTransportControlUpdateCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnClientTransportControlUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRemoteControllerOnClientUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControllerOnClientUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5336,6 +6035,46 @@ var mediaMuxerStopCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Stop(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMuxerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMuxerServiceClient(grpcConn)
+		req := &pb.MuxerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMuxerOutputFormatCmd = &cobra.Command{
+	Use:   "muxer-output-format",
+	Short: "MuxerOutputFormatService operations",
+}
+
+var mediaMuxerOutputFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMuxerOutputFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5639,6 +6378,43 @@ var mediaApplicationMediaCapabilitiesBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var mediaApplicationMediaCapabilitiesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewApplicationMediaCapabilitiesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioMetadataMapCmd = &cobra.Command{
+	Use:   "audio-metadata-map",
+	Short: "AudioMetadataMapService operations",
+}
+
+var mediaAudioMetadataMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMetadataMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioFormatCmd = &cobra.Command{
 	Use:   "audio-format",
 	Short: "AudioFormatService operations",
@@ -5926,6 +6702,22 @@ var mediaAudioFormatBuilderSetSampleRateCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioFormatBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioFormatBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRemoteControlClientCmd = &cobra.Command{
 	Use:   "remote-control-client",
 	Short: "RemoteControlClientService operations",
@@ -6129,6 +6921,25 @@ var mediaRemoteControlClientSetTransportControlFlagsCmd = &cobra.Command{
 	},
 }
 
+var mediaRemoteControlClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControlClientServiceClient(grpcConn)
+		req := &pb.RemoteControlClientToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRemoteControlClientMetadataEditorCmd = &cobra.Command{
 	Use:   "remote-control-client-metadata-editor",
 	Short: "RemoteControlClientMetadataEditorService operations",
@@ -6238,6 +7049,22 @@ var mediaRemoteControlClientMetadataEditorPutBitmapCmd = &cobra.Command{
 	},
 }
 
+var mediaRemoteControlClientMetadataEditorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControlClientMetadataEditorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRemoteControlClientOnGetPlaybackPositionListenerCmd = &cobra.Command{
 	Use:   "remote-control-client-on-get-playback-position-listener",
 	Short: "RemoteControlClientOnGetPlaybackPositionListenerService operations",
@@ -6252,6 +7079,22 @@ var mediaRemoteControlClientOnGetPlaybackPositionListenerOnGetPlaybackPositionCm
 		client := pb.NewRemoteControlClientOnGetPlaybackPositionListenerServiceClient(grpcConn)
 		req := &pb.OnGetPlaybackPositionRequest{}
 		resp, err := client.OnGetPlaybackPosition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRemoteControlClientOnGetPlaybackPositionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControlClientOnGetPlaybackPositionListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6286,6 +7129,22 @@ var mediaRemoteControlClientOnMetadataUpdateListenerOnMetadataUpdateCmd = &cobra
 	},
 }
 
+var mediaRemoteControlClientOnMetadataUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControlClientOnMetadataUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRemoteControlClientOnPlaybackPositionUpdateListenerCmd = &cobra.Command{
 	Use:   "remote-control-client-on-playback-position-update-listener",
 	Short: "RemoteControlClientOnPlaybackPositionUpdateListenerService operations",
@@ -6303,6 +7162,22 @@ var mediaRemoteControlClientOnPlaybackPositionUpdateListenerOnPlaybackPositionUp
 			req.Arg0 = v
 		}
 		resp, err := client.OnPlaybackPositionUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRemoteControlClientOnPlaybackPositionUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRemoteControlClientOnPlaybackPositionUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6375,6 +7250,25 @@ var mediaTimedMetaDataGetTimestampCmd = &cobra.Command{
 	},
 }
 
+var mediaTimedMetaDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimedMetaDataServiceClient(grpcConn)
+		req := &pb.TimedMetaDataToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaTimedTextCmd = &cobra.Command{
 	Use:   "timed-text",
 	Short: "TimedTextService operations",
@@ -6405,6 +7299,22 @@ var mediaTimedTextGetTextCmd = &cobra.Command{
 		client := pb.NewTimedTextServiceClient(grpcConn)
 		req := &pb.TimedTextGetTextRequest{}
 		resp, err := client.GetText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaTimedTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimedTextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6655,6 +7565,25 @@ var mediaCasSetPrivateDataCmd = &cobra.Command{
 	},
 }
 
+var mediaCasToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasServiceClient(grpcConn)
+		req := &pb.CasToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCasEnumeratePluginsCmd = &cobra.Command{
 	Use:   "enumerate-plugins",
 	Short: "EnumeratePlugins RPC",
@@ -6722,6 +7651,22 @@ var mediaCasEventListenerOnEventCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6926,6 +7871,22 @@ var mediaCasSessionSetPrivateDataCmd = &cobra.Command{
 	},
 }
 
+var mediaCasSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioFocusRequestCmd = &cobra.Command{
 	Use:   "audio-focus-request",
 	Short: "AudioFocusRequestService operations",
@@ -6988,6 +7949,22 @@ var mediaAudioFocusRequestWillPauseWhenDuckedCmd = &cobra.Command{
 		client := pb.NewAudioFocusRequestServiceClient(grpcConn)
 		req := &pb.WillPauseWhenDuckedRequest{}
 		resp, err := client.WillPauseWhenDucked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioFocusRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioFocusRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7123,6 +8100,22 @@ var mediaAudioFocusRequestBuilderSetWillPauseWhenDuckedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetWillPauseWhenDucked(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioFocusRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioFocusRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7434,6 +8427,22 @@ var mediaLoudnessCodecControllerRemoveMediaCodecCmd = &cobra.Command{
 	},
 }
 
+var mediaLoudnessCodecControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoudnessCodecControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaLoudnessCodecControllerCreate1Cmd = &cobra.Command{
 	Use:   "create1",
 	Short: "Create1 RPC",
@@ -7471,6 +8480,27 @@ var mediaLoudnessCodecControllerCreate3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Create3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaLoudnessCodecControllerOnLoudnessCodecUpdateListenerCmd = &cobra.Command{
+	Use:   "loudness-codec-controller-on-loudness-codec-update-listener",
+	Short: "LoudnessCodecControllerOnLoudnessCodecUpdateListenerService operations",
+}
+
+var mediaLoudnessCodecControllerOnLoudnessCodecUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoudnessCodecControllerOnLoudnessCodecUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7682,6 +8712,25 @@ var mediaSyncParamsSetToleranceCmd = &cobra.Command{
 	},
 }
 
+var mediaSyncParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncParamsServiceClient(grpcConn)
+		req := &pb.SyncParamsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmInitDataCmd = &cobra.Command{
 	Use:   "drm-init-data",
 	Short: "DrmInitDataService operations",
@@ -7741,6 +8790,22 @@ var mediaDrmInitDataGetSchemeInitDataCountCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmInitDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmInitDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmInitDataSchemeInitDataCmd = &cobra.Command{
 	Use:   "drm-init-data-scheme-init-data",
 	Short: "DrmInitDataSchemeInitDataService operations",
@@ -7774,6 +8839,22 @@ var mediaDrmInitDataSchemeInitDataHashCodeCmd = &cobra.Command{
 		client := pb.NewDrmInitDataSchemeInitDataServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmInitDataSchemeInitDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmInitDataSchemeInitDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7858,6 +8939,25 @@ var mediaActionSoundReleaseCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Release(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaActionSoundToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionSoundServiceClient(grpcConn)
+		req := &pb.ActionSoundToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8852,6 +9952,25 @@ var mediaDrmSetPropertyStringCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmServiceClient(grpcConn)
+		req := &pb.DrmToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmGetMaxSecurityLevelCmd = &cobra.Command{
 	Use:   "get-max-security-level",
 	Short: "GetMaxSecurityLevel RPC",
@@ -9067,6 +10186,43 @@ var mediaDrmCryptoSessionVerifyCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmCryptoSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmCryptoSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmErrorCodesCmd = &cobra.Command{
+	Use:   "drm-error-codes",
+	Short: "DrmErrorCodesService operations",
+}
+
+var mediaDrmErrorCodesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmErrorCodesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmKeyRequestCmd = &cobra.Command{
 	Use:   "drm-key-request",
 	Short: "DrmKeyRequestService operations",
@@ -9120,6 +10276,22 @@ var mediaDrmKeyRequestGetRequestTypeCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmKeyRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmKeyRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmKeyStatusCmd = &cobra.Command{
 	Use:   "drm-key-status",
 	Short: "DrmKeyStatusService operations",
@@ -9150,6 +10322,22 @@ var mediaDrmKeyStatusGetStatusCodeCmd = &cobra.Command{
 		client := pb.NewDrmKeyStatusServiceClient(grpcConn)
 		req := &pb.GetStatusCodeRequest{}
 		resp, err := client.GetStatusCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmKeyStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmKeyStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9327,6 +10515,43 @@ var mediaDrmMediaDrmStateExceptionIsTransientCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmMediaDrmStateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmMediaDrmStateExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmMetricsConstantsCmd = &cobra.Command{
+	Use:   "drm-metrics-constants",
+	Short: "DrmMetricsConstantsService operations",
+}
+
+var mediaDrmMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmMetricsConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmOnEventListenerCmd = &cobra.Command{
 	Use:   "drm-on-event-listener",
 	Short: "DrmOnEventListenerService operations",
@@ -9356,6 +10581,22 @@ var mediaDrmOnEventListenerOnEventCmd = &cobra.Command{
 			req.Arg4 = v
 		}
 		resp, err := client.OnEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmOnEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmOnEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9393,6 +10634,43 @@ var mediaDrmOnExpirationUpdateListenerOnExpirationUpdateCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmOnExpirationUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmOnExpirationUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmOnKeyStatusChangeListenerCmd = &cobra.Command{
+	Use:   "drm-on-key-status-change-listener",
+	Short: "DrmOnKeyStatusChangeListenerService operations",
+}
+
+var mediaDrmOnKeyStatusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmOnKeyStatusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmOnSessionLostStateListenerCmd = &cobra.Command{
 	Use:   "drm-on-session-lost-state-listener",
 	Short: "DrmOnSessionLostStateListenerService operations",
@@ -9413,6 +10691,22 @@ var mediaDrmOnSessionLostStateListenerOnSessionLostStateCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnSessionLostState(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmOnSessionLostStateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmOnSessionLostStateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9460,6 +10754,22 @@ var mediaDrmPlaybackComponentSetLogSessionIdCmd = &cobra.Command{
 	},
 }
 
+var mediaDrmPlaybackComponentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmPlaybackComponentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaDrmProvisionRequestCmd = &cobra.Command{
 	Use:   "drm-provision-request",
 	Short: "DrmProvisionRequestService operations",
@@ -9490,6 +10800,22 @@ var mediaDrmProvisionRequestGetDefaultUrlCmd = &cobra.Command{
 		client := pb.NewDrmProvisionRequestServiceClient(grpcConn)
 		req := &pb.GetDefaultUrlRequest{}
 		resp, err := client.GetDefaultUrl(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmProvisionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmProvisionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9575,6 +10901,22 @@ var mediaDrmSessionExceptionIsTransientCmd = &cobra.Command{
 		client := pb.NewDrmSessionExceptionServiceClient(grpcConn)
 		req := &pb.IsTransientRequest{}
 		resp, err := client.IsTransient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmSessionExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmSessionExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10178,6 +11520,22 @@ var mediaRoute2InfoBuilderSetVolumeMaxCmd = &cobra.Command{
 	},
 }
 
+var mediaRoute2InfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRoute2InfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaVolumeAutomationCmd = &cobra.Command{
 	Use:   "volume-automation",
 	Short: "VolumeAutomationService operations",
@@ -10202,9 +11560,41 @@ var mediaVolumeAutomationCreateVolumeShaperCmd = &cobra.Command{
 	},
 }
 
+var mediaVolumeAutomationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVolumeAutomationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCamcorderProfileCmd = &cobra.Command{
 	Use:   "camcorder-profile",
 	Short: "CamcorderProfileService operations",
+}
+
+var mediaCamcorderProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCamcorderProfileServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var mediaCamcorderProfileGet1Cmd = &cobra.Command{
@@ -10479,6 +11869,22 @@ var mediaImageWriterQueueInputImageCmd = &cobra.Command{
 	},
 }
 
+var mediaImageWriterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageWriterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImageWriterNewInstance2Cmd = &cobra.Command{
 	Use:   "new-instance2",
 	Short: "NewInstance2 RPC",
@@ -10664,6 +12070,22 @@ var mediaImageWriterBuilderSetWidthAndHeightCmd = &cobra.Command{
 	},
 }
 
+var mediaImageWriterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageWriterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImageWriterOnImageReleasedListenerCmd = &cobra.Command{
 	Use:   "image-writer-on-image-released-listener",
 	Short: "ImageWriterOnImageReleasedListenerService operations",
@@ -10681,6 +12103,22 @@ var mediaImageWriterOnImageReleasedListenerOnImageReleasedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnImageReleased(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaImageWriterOnImageReleasedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageWriterOnImageReleasedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11434,6 +12872,22 @@ var mediaCodecStopCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecCreateByCodecNameCmd = &cobra.Command{
 	Use:   "create-by-codec-name",
 	Short: "CreateByCodecName RPC",
@@ -11552,6 +13006,22 @@ var mediaCodecBufferInfoSetCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.Set(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecBufferInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecBufferInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11699,6 +13169,22 @@ var mediaCodecCallbackOnOutputFormatChangedCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecCodecExceptionCmd = &cobra.Command{
 	Use:   "codec-codec-exception",
 	Short: "CodecCodecExceptionService operations",
@@ -11761,6 +13247,22 @@ var mediaCodecCodecExceptionIsTransientCmd = &cobra.Command{
 		client := pb.NewCodecCodecExceptionServiceClient(grpcConn)
 		req := &pb.IsTransientRequest{}
 		resp, err := client.IsTransient(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecCodecExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecCodecExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11846,6 +13348,22 @@ var mediaCodecCryptoExceptionGetVendorErrorCmd = &cobra.Command{
 		client := pb.NewCodecCryptoExceptionServiceClient(grpcConn)
 		req := &pb.GetVendorErrorRequest{}
 		resp, err := client.GetVendorError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecCryptoExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecCryptoExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11943,6 +13461,48 @@ var mediaCodecCryptoInfoToStringCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecIncompatibleWithBlockModelExceptionCmd = &cobra.Command{
+	Use:   "codec-incompatible-with-block-model-exception",
+	Short: "CodecIncompatibleWithBlockModelExceptionService operations",
+}
+
+var mediaCodecIncompatibleWithBlockModelExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecIncompatibleWithBlockModelExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecInvalidBufferFlagsExceptionCmd = &cobra.Command{
+	Use:   "codec-invalid-buffer-flags-exception",
+	Short: "CodecInvalidBufferFlagsExceptionService operations",
+}
+
+var mediaCodecInvalidBufferFlagsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInvalidBufferFlagsExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecLinearBlockCmd = &cobra.Command{
 	Use:   "codec-linear-block",
 	Short: "CodecLinearBlockService operations",
@@ -11996,6 +13556,22 @@ var mediaCodecLinearBlockRecycleCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecLinearBlockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecLinearBlockServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecLinearBlockIsCodecCopyFreeCompatibleCmd = &cobra.Command{
 	Use:   "is-codec-copy-free-compatible",
 	Short: "IsCodecCopyFreeCompatible RPC",
@@ -12037,6 +13613,27 @@ var mediaCodecLinearBlockObtainCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecMetricsConstantsCmd = &cobra.Command{
+	Use:   "codec-metrics-constants",
+	Short: "CodecMetricsConstantsService operations",
+}
+
+var mediaCodecMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecMetricsConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecOnFirstTunnelFrameReadyListenerCmd = &cobra.Command{
 	Use:   "codec-on-first-tunnel-frame-ready-listener",
 	Short: "CodecOnFirstTunnelFrameReadyListenerService operations",
@@ -12054,6 +13651,22 @@ var mediaCodecOnFirstTunnelFrameReadyListenerOnFirstTunnelFrameReadyCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.OnFirstTunnelFrameReady(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecOnFirstTunnelFrameReadyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecOnFirstTunnelFrameReadyListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12084,6 +13697,22 @@ var mediaCodecOnFrameRenderedListenerOnFrameRenderedCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnFrameRendered(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecOnFrameRenderedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecOnFrameRenderedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12208,6 +13837,22 @@ var mediaCodecOutputFrameGetPresentationTimeUsCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecOutputFrameToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecOutputFrameServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecParameterDescriptorCmd = &cobra.Command{
 	Use:   "codec-parameter-descriptor",
 	Short: "CodecParameterDescriptorService operations",
@@ -12273,6 +13918,22 @@ var mediaCodecParameterDescriptorHashCodeCmd = &cobra.Command{
 		client := pb.NewCodecParameterDescriptorServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecParameterDescriptorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecParameterDescriptorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12499,6 +14160,22 @@ var mediaCodecQueueRequestSetStringParameterCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecQueueRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecQueueRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSession2CommandCmd = &cobra.Command{
 	Use:   "session2command",
 	Short: "Session2CommandService operations",
@@ -12665,6 +14342,25 @@ var mediaSession2CommandWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaSession2CommandToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2CommandServiceClient(grpcConn)
+		req := &pb.Session2CommandToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSession2CommandResultCmd = &cobra.Command{
 	Use:   "session2command-result",
 	Short: "Session2CommandResultService operations",
@@ -12695,6 +14391,22 @@ var mediaSession2CommandResultGetResultDataCmd = &cobra.Command{
 		client := pb.NewSession2CommandResultServiceClient(grpcConn)
 		req := &pb.GetResultDataRequest{}
 		resp, err := client.GetResultData(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSession2CommandResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2CommandResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12821,6 +14533,22 @@ var mediaVolumeProviderSetCurrentVolumeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetCurrentVolume(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaVolumeProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVolumeProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12996,6 +14724,22 @@ var mediaCodecInfoIsVendorCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecInfoAudioCapabilitiesCmd = &cobra.Command{
 	Use:   "codec-info-audio-capabilities",
 	Short: "CodecInfoAudioCapabilitiesService operations",
@@ -13109,6 +14853,22 @@ var mediaCodecInfoAudioCapabilitiesIsSampleRateSupportedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsSampleRateSupported(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecInfoAudioCapabilitiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoAudioCapabilitiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13274,6 +15034,22 @@ var mediaCodecInfoCodecCapabilitiesIsFormatSupportedCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecInfoCodecCapabilitiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoCodecCapabilitiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecInfoCodecCapabilitiesCreateFromProfileLevelCmd = &cobra.Command{
 	Use:   "create-from-profile-level",
 	Short: "CreateFromProfileLevel RPC",
@@ -13339,6 +15115,22 @@ var mediaCodecInfoCodecProfileLevelHashCodeCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecInfoCodecProfileLevelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoCodecProfileLevelServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCodecInfoEncoderCapabilitiesCmd = &cobra.Command{
 	Use:   "codec-info-encoder-capabilities",
 	Short: "CodecInfoEncoderCapabilitiesService operations",
@@ -13388,6 +15180,22 @@ var mediaCodecInfoEncoderCapabilitiesIsBitrateModeSupportedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsBitrateModeSupported(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecInfoEncoderCapabilitiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoEncoderCapabilitiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13641,6 +15449,22 @@ var mediaCodecInfoVideoCapabilitiesIsSizeSupportedCmd = &cobra.Command{
 	},
 }
 
+var mediaCodecInfoVideoCapabilitiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecInfoVideoCapabilitiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCryptoExceptionCmd = &cobra.Command{
 	Use:   "crypto-exception",
 	Short: "CryptoExceptionService operations",
@@ -13715,6 +15539,25 @@ var mediaCryptoExceptionGetVendorErrorCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetVendorError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCryptoExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCryptoExceptionServiceClient(grpcConn)
+		req := &pb.CryptoExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14438,6 +16281,22 @@ var mediaFormatQpOffsetRectSetCmd = &cobra.Command{
 	},
 }
 
+var mediaFormatQpOffsetRectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFormatQpOffsetRectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaExifInterfaceCmd = &cobra.Command{
 	Use:   "exif-interface",
 	Short: "ExifInterfaceService operations",
@@ -14878,6 +16737,25 @@ var mediaExifInterfaceSetAttributeCmd = &cobra.Command{
 	},
 }
 
+var mediaExifInterfaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExifInterfaceServiceClient(grpcConn)
+		req := &pb.ExifInterfaceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaExifInterfaceIsSupportedMimeTypeCmd = &cobra.Command{
 	Use:   "is-supported-mime-type",
 	Short: "IsSupportedMimeType RPC",
@@ -14942,6 +16820,22 @@ var mediaDataSourceReadAtCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.ReadAt(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDataSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataSourceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15437,6 +17331,22 @@ var mediaJetPlayerTriggerClipCmd = &cobra.Command{
 	},
 }
 
+var mediaJetPlayerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJetPlayerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaJetPlayerGetJetPlayerCmd = &cobra.Command{
 	Use:   "get-jet-player",
 	Short: "GetJetPlayer RPC",
@@ -15570,6 +17480,22 @@ var mediaJetPlayerOnJetEventListenerOnJetUserIdUpdateCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnJetUserIdUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaJetPlayerOnJetEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewJetPlayerOnJetEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15736,6 +17662,22 @@ var mediaAudioMixerAttributesBuilderSetMixerBehaviorCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetMixerBehavior(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioMixerAttributesBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMixerAttributesBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17243,6 +19185,25 @@ var mediaAudioTrackWrite4_4Cmd = &cobra.Command{
 	},
 }
 
+var mediaAudioTrackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackServiceClient(grpcConn)
+		req := &pb.AudioTrackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioTrackGetMaxVolumeCmd = &cobra.Command{
 	Use:   "get-max-volume",
 	Short: "GetMaxVolume RPC",
@@ -17548,6 +19509,43 @@ var mediaAudioTrackBuilderSetTransferModeCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioTrackBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioTrackMetricsConstantsCmd = &cobra.Command{
+	Use:   "audio-track-metrics-constants",
+	Short: "AudioTrackMetricsConstantsService operations",
+}
+
+var mediaAudioTrackMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackMetricsConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioTrackOnCodecFormatChangedListenerCmd = &cobra.Command{
 	Use:   "audio-track-on-codec-format-changed-listener",
 	Short: "AudioTrackOnCodecFormatChangedListenerService operations",
@@ -17568,6 +19566,22 @@ var mediaAudioTrackOnCodecFormatChangedListenerOnCodecFormatChangedCmd = &cobra.
 			req.Arg1 = v
 		}
 		resp, err := client.OnCodecFormatChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioTrackOnCodecFormatChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackOnCodecFormatChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17618,6 +19632,22 @@ var mediaAudioTrackOnPlaybackPositionUpdateListenerOnPeriodicNotificationCmd = &
 	},
 }
 
+var mediaAudioTrackOnPlaybackPositionUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackOnPlaybackPositionUpdateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioTrackOnRoutingChangedListenerCmd = &cobra.Command{
 	Use:   "audio-track-on-routing-changed-listener",
 	Short: "AudioTrackOnRoutingChangedListenerService operations",
@@ -17635,6 +19665,22 @@ var mediaAudioTrackOnRoutingChangedListenerOnRoutingChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnRoutingChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioTrackOnRoutingChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackOnRoutingChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17700,6 +19746,22 @@ var mediaAudioTrackStreamEventCallbackOnTearDownCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnTearDown(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioTrackStreamEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioTrackStreamEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18048,6 +20110,22 @@ var mediaAudioPresentationBuilderSetProgramIdCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioPresentationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioPresentationBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCasStateExceptionCmd = &cobra.Command{
 	Use:   "cas-state-exception",
 	Short: "CasStateExceptionService operations",
@@ -18062,6 +20140,22 @@ var mediaCasStateExceptionGetDiagnosticInfoCmd = &cobra.Command{
 		client := pb.NewCasStateExceptionServiceClient(grpcConn)
 		req := &pb.GetDiagnosticInfoRequest{}
 		resp, err := client.GetDiagnosticInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCasStateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCasStateExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18143,6 +20237,22 @@ var mediaVolumeShaperReplaceCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Replace(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaVolumeShaperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVolumeShaperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18544,6 +20654,22 @@ var mediaRouteListingPreferenceWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaRouteListingPreferenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouteListingPreferenceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouteListingPreferenceBuilderCmd = &cobra.Command{
 	Use:   "route-listing-preference-builder",
 	Short: "RouteListingPreferenceBuilderService operations",
@@ -18596,6 +20722,22 @@ var mediaRouteListingPreferenceBuilderSetUseSystemOrderingCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetUseSystemOrdering(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouteListingPreferenceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouteListingPreferenceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18761,6 +20903,22 @@ var mediaRouteListingPreferenceItemWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaRouteListingPreferenceItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouteListingPreferenceItemServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaMetadataEditorCmd = &cobra.Command{
 	Use:   "metadata-editor",
 	Short: "MetadataEditorService operations",
@@ -18775,6 +20933,22 @@ var mediaMetadataEditorApplyCmd = &cobra.Command{
 		client := pb.NewMetadataEditorServiceClient(grpcConn)
 		req := &pb.MetadataEditorApplyRequest{}
 		resp, err := client.Apply(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMetadataEditorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataEditorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18844,6 +21018,22 @@ var mediaEncoderProfilesGetVideoProfilesCmd = &cobra.Command{
 		client := pb.NewEncoderProfilesServiceClient(grpcConn)
 		req := &pb.GetVideoProfilesRequest{}
 		resp, err := client.GetVideoProfiles(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaEncoderProfilesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEncoderProfilesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18945,6 +21135,22 @@ var mediaEncoderProfilesAudioProfileGetSampleRateCmd = &cobra.Command{
 		client := pb.NewEncoderProfilesAudioProfileServiceClient(grpcConn)
 		req := &pb.GetSampleRateRequest{}
 		resp, err := client.GetSampleRate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaEncoderProfilesAudioProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEncoderProfilesAudioProfileServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19110,6 +21316,65 @@ var mediaEncoderProfilesVideoProfileGetWidthCmd = &cobra.Command{
 		client := pb.NewEncoderProfilesVideoProfileServiceClient(grpcConn)
 		req := &pb.GetWidthRequest{}
 		resp, err := client.GetWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaEncoderProfilesVideoProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEncoderProfilesVideoProfileServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaResourceBusyExceptionCmd = &cobra.Command{
+	Use:   "resource-busy-exception",
+	Short: "ResourceBusyExceptionService operations",
+}
+
+var mediaResourceBusyExceptionNewResourceBusyExceptionCmd = &cobra.Command{
+	Use:   "new-resource-busy-exception",
+	Short: "NewResourceBusyException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourceBusyExceptionServiceClient(grpcConn)
+		req := &pb.NewResourceBusyExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewResourceBusyException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaResourceBusyExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourceBusyExceptionServiceClient(grpcConn)
+		req := &pb.ResourceBusyExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19290,6 +21555,22 @@ var mediaSession2SetPlaybackActiveCmd = &cobra.Command{
 	},
 }
 
+var mediaSession2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSession2BuilderCmd = &cobra.Command{
 	Use:   "session2builder",
 	Short: "Session2BuilderService operations",
@@ -19383,6 +21664,22 @@ var mediaSession2BuilderSetSessionCallbackCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetSessionCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSession2BuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2BuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19633,6 +21930,22 @@ var mediaSession2SessionCallbackOnSessionCommandCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.OnSessionCommand(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSession2SessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2SessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19968,6 +22281,22 @@ var mediaRoute2ProviderServiceOnTransferToRouteCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnTransferToRoute(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRoute2ProviderServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRoute2ProviderServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20338,6 +22667,22 @@ var mediaRouter2UnregisterTransferCallbackCmd = &cobra.Command{
 	},
 }
 
+var mediaRouter2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouter2GetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -20409,6 +22754,22 @@ var mediaRouter2ControllerCallbackOnControllerUpdatedCmd = &cobra.Command{
 	},
 }
 
+var mediaRouter2ControllerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2ControllerCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouter2OnGetControllerHintsListenerCmd = &cobra.Command{
 	Use:   "router2on-get-controller-hints-listener",
 	Short: "Router2OnGetControllerHintsListenerService operations",
@@ -20426,6 +22787,43 @@ var mediaRouter2OnGetControllerHintsListenerOnGetControllerHintsCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.OnGetControllerHints(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouter2OnGetControllerHintsListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2OnGetControllerHintsListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouter2RouteCallbackCmd = &cobra.Command{
+	Use:   "router2route-callback",
+	Short: "Router2RouteCallbackService operations",
+}
+
+var mediaRouter2RouteCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2RouteCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20740,6 +23138,43 @@ var mediaRouter2ScanRequestIsScreenOffScanCmd = &cobra.Command{
 	},
 }
 
+var mediaRouter2ScanRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2ScanRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaRouter2ScanTokenCmd = &cobra.Command{
+	Use:   "router2scan-token",
+	Short: "Router2ScanTokenService operations",
+}
+
+var mediaRouter2ScanTokenToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2ScanTokenServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaRouter2TransferCallbackCmd = &cobra.Command{
 	Use:   "router2transfer-callback",
 	Short: "Router2TransferCallbackService operations",
@@ -20805,6 +23240,22 @@ var mediaRouter2TransferCallbackOnTransferFailureCmd = &cobra.Command{
 	},
 }
 
+var mediaRouter2TransferCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouter2TransferCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaThumbnailUtilsCmd = &cobra.Command{
 	Use:   "thumbnail-utils",
 	Short: "ThumbnailUtilsService operations",
@@ -20819,6 +23270,25 @@ var mediaThumbnailUtilsNewThumbnailUtilsCmd = &cobra.Command{
 		client := pb.NewThumbnailUtilsServiceClient(grpcConn)
 		req := &pb.NewThumbnailUtilsRequest{}
 		resp, err := client.NewThumbnailUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaThumbnailUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewThumbnailUtilsServiceClient(grpcConn)
+		req := &pb.ThumbnailUtilsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21703,6 +24173,22 @@ var mediaRoutingSessionInfoBuilderSetVolumeMaxCmd = &cobra.Command{
 	},
 }
 
+var mediaRoutingSessionInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRoutingSessionInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioRecordingMonitorCmd = &cobra.Command{
 	Use:   "audio-recording-monitor",
 	Short: "AudioRecordingMonitorService operations",
@@ -21758,6 +24244,22 @@ var mediaAudioRecordingMonitorUnregisterAudioRecordingCallbackCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.UnregisterAudioRecordingCallback(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioRecordingMonitorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordingMonitorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21962,6 +24464,22 @@ var mediaImageReaderGetWidthCmd = &cobra.Command{
 	},
 }
 
+var mediaImageReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImageReaderNewInstance4Cmd = &cobra.Command{
 	Use:   "new-instance4",
 	Short: "NewInstance4 RPC",
@@ -22137,6 +24655,22 @@ var mediaImageReaderBuilderSetUsageCmd = &cobra.Command{
 	},
 }
 
+var mediaImageReaderBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageReaderBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaImageReaderOnImageAvailableListenerCmd = &cobra.Command{
 	Use:   "image-reader-on-image-available-listener",
 	Short: "ImageReaderOnImageAvailableListenerService operations",
@@ -22154,6 +24688,22 @@ var mediaImageReaderOnImageAvailableListenerOnImageAvailableCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnImageAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaImageReaderOnImageAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewImageReaderOnImageAvailableListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22474,6 +25024,22 @@ var mediaRouteDiscoveryPreferenceBuilderSetShouldPerformActiveScanCmd = &cobra.C
 	},
 }
 
+var mediaRouteDiscoveryPreferenceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRouteDiscoveryPreferenceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioTimestampCmd = &cobra.Command{
 	Use:   "audio-timestamp",
 	Short: "AudioTimestampService operations",
@@ -22633,6 +25199,22 @@ var mediaAudioRoutingSetPreferredDeviceCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioRoutingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRoutingServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioRoutingOnRoutingChangedListenerCmd = &cobra.Command{
 	Use:   "audio-routing-on-routing-changed-listener",
 	Short: "AudioRoutingOnRoutingChangedListenerService operations",
@@ -22650,6 +25232,22 @@ var mediaAudioRoutingOnRoutingChangedListenerOnRoutingChangedCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.OnRoutingChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioRoutingOnRoutingChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRoutingOnRoutingChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22846,6 +25444,22 @@ var mediaSpatializerRemoveOnSpatializerStateChangedListenerCmd = &cobra.Command{
 	},
 }
 
+var mediaSpatializerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpatializerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSpatializerOnHeadTrackerAvailableListenerCmd = &cobra.Command{
 	Use:   "spatializer-on-head-tracker-available-listener",
 	Short: "SpatializerOnHeadTrackerAvailableListenerService operations",
@@ -22866,6 +25480,22 @@ var mediaSpatializerOnHeadTrackerAvailableListenerOnHeadTrackerAvailableChangedC
 			req.Arg1 = v
 		}
 		resp, err := client.OnHeadTrackerAvailableChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSpatializerOnHeadTrackerAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpatializerOnHeadTrackerAvailableListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22915,6 +25545,22 @@ var mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerEnabledChanged
 			req.Arg1 = v
 		}
 		resp, err := client.OnSpatializerEnabledChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSpatializerOnSpatializerStateChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpatializerOnSpatializerStateChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23145,6 +25791,46 @@ var mediaSyncSetSyncParamsCmd = &cobra.Command{
 	},
 }
 
+var mediaSyncToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncServiceClient(grpcConn)
+		req := &pb.SyncToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSyncCallbackCmd = &cobra.Command{
+	Use:   "sync-callback",
+	Short: "SyncCallbackService operations",
+}
+
+var mediaSyncCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSyncOnErrorListenerCmd = &cobra.Command{
 	Use:   "sync-on-error-listener",
 	Short: "SyncOnErrorListenerService operations",
@@ -23168,6 +25854,22 @@ var mediaSyncOnErrorListenerOnErrorCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSyncOnErrorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncOnErrorListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23211,6 +25913,108 @@ var mediaMicrophoneDirectionSetPreferredMicrophoneFieldDimensionCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.SetPreferredMicrophoneFieldDimension(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMicrophoneDirectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMicrophoneDirectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaUnsupportedSchemeExceptionCmd = &cobra.Command{
+	Use:   "unsupported-scheme-exception",
+	Short: "UnsupportedSchemeExceptionService operations",
+}
+
+var mediaUnsupportedSchemeExceptionNewUnsupportedSchemeExceptionCmd = &cobra.Command{
+	Use:   "new-unsupported-scheme-exception",
+	Short: "NewUnsupportedSchemeException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnsupportedSchemeExceptionServiceClient(grpcConn)
+		req := &pb.NewUnsupportedSchemeExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewUnsupportedSchemeException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaUnsupportedSchemeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnsupportedSchemeExceptionServiceClient(grpcConn)
+		req := &pb.UnsupportedSchemeExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDeniedByServerExceptionCmd = &cobra.Command{
+	Use:   "denied-by-server-exception",
+	Short: "DeniedByServerExceptionService operations",
+}
+
+var mediaDeniedByServerExceptionNewDeniedByServerExceptionCmd = &cobra.Command{
+	Use:   "new-denied-by-server-exception",
+	Short: "NewDeniedByServerException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeniedByServerExceptionServiceClient(grpcConn)
+		req := &pb.NewDeniedByServerExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		resp, err := client.NewDeniedByServerException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDeniedByServerExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeniedByServerExceptionServiceClient(grpcConn)
+		req := &pb.DeniedByServerExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23266,6 +26070,25 @@ var mediaFaceDetectorFindFacesCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.FindFaces(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaFaceDetectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFaceDetectorServiceClient(grpcConn)
+		req := &pb.FaceDetectorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23341,6 +26164,22 @@ var mediaFaceDetectorFacePoseCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Pose(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaFaceDetectorFaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFaceDetectorFaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23445,6 +26284,22 @@ var mediaSession2CommandGroupWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaSession2CommandGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2CommandGroupServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSession2CommandGroupBuilderCmd = &cobra.Command{
 	Use:   "session2command-group-builder",
 	Short: "Session2CommandGroupBuilderService operations",
@@ -23504,6 +26359,22 @@ var mediaSession2CommandGroupBuilderRemoveCommandCmd = &cobra.Command{
 	},
 }
 
+var mediaSession2CommandGroupBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2CommandGroupBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCameraProfileCmd = &cobra.Command{
 	Use:   "camera-profile",
 	Short: "CameraProfileService operations",
@@ -23518,6 +26389,25 @@ var mediaCameraProfileNewCameraProfileCmd = &cobra.Command{
 		client := pb.NewCameraProfileServiceClient(grpcConn)
 		req := &pb.NewCameraProfileRequest{}
 		resp, err := client.NewCameraProfile(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCameraProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraProfileServiceClient(grpcConn)
+		req := &pb.CameraProfileToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23602,6 +26492,104 @@ var mediaCommunicationManagerGetVersionCmd = &cobra.Command{
 		client := pb.NewCommunicationManagerServiceClient(grpcConn)
 		req := &pb.GetVersionRequest{}
 		resp, err := client.GetVersion(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCommunicationManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCommunicationManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmThrowableCmd = &cobra.Command{
+	Use:   "drm-throwable",
+	Short: "DrmThrowableService operations",
+}
+
+var mediaDrmThrowableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmThrowableServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaFeatureCmd = &cobra.Command{
+	Use:   "feature",
+	Short: "FeatureService operations",
+}
+
+var mediaFeatureNewFeatureCmd = &cobra.Command{
+	Use:   "new-feature",
+	Short: "NewFeature RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFeatureServiceClient(grpcConn)
+		req := &pb.NewFeatureRequest{}
+		resp, err := client.NewFeature(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaFeatureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFeatureServiceClient(grpcConn)
+		req := &pb.FeatureToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaFeatureHdrTypeCmd = &cobra.Command{
+	Use:   "feature-hdr-type",
+	Short: "FeatureHdrTypeService operations",
+}
+
+var mediaFeatureHdrTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFeatureHdrTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24175,6 +27163,25 @@ var mediaExtractorUnselectTrackCmd = &cobra.Command{
 	},
 }
 
+var mediaExtractorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractorServiceClient(grpcConn)
+		req := &pb.ExtractorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaExtractorCasInfoCmd = &cobra.Command{
 	Use:   "extractor-cas-info",
 	Short: "ExtractorCasInfoService operations",
@@ -24221,6 +27228,43 @@ var mediaExtractorCasInfoGetSystemIdCmd = &cobra.Command{
 		client := pb.NewExtractorCasInfoServiceClient(grpcConn)
 		req := &pb.GetSystemIdRequest{}
 		resp, err := client.GetSystemId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaExtractorCasInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractorCasInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaExtractorMetricsConstantsCmd = &cobra.Command{
+	Use:   "extractor-metrics-constants",
+	Short: "ExtractorMetricsConstantsService operations",
+}
+
+var mediaExtractorMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtractorMetricsConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24397,9 +27441,41 @@ var mediaAudioDeviceCallbackOnAudioDevicesRemovedCmd = &cobra.Command{
 	},
 }
 
+var mediaAudioDeviceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioDeviceCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaAudioMetadataCmd = &cobra.Command{
 	Use:   "audio-metadata",
 	Short: "AudioMetadataService operations",
+}
+
+var mediaAudioMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var mediaAudioMetadataCreateMapCmd = &cobra.Command{
@@ -24411,6 +27487,27 @@ var mediaAudioMetadataCreateMapCmd = &cobra.Command{
 		client := pb.NewAudioMetadataServiceClient(grpcConn)
 		req := &pb.CreateMapRequest{}
 		resp, err := client.CreateMap(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioMetadataFormatCmd = &cobra.Command{
+	Use:   "audio-metadata-format",
+	Short: "AudioMetadataFormatService operations",
+}
+
+var mediaAudioMetadataFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMetadataFormatServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24448,6 +27545,22 @@ var mediaAudioMetadataKeyGetValueClassCmd = &cobra.Command{
 		client := pb.NewAudioMetadataKeyServiceClient(grpcConn)
 		req := &pb.GetValueClassRequest{}
 		resp, err := client.GetValueClass(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioMetadataKeyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioMetadataKeyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24529,6 +27642,25 @@ var mediaDrmExceptionGetVendorErrorCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetVendorError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaDrmExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDrmExceptionServiceClient(grpcConn)
+		req := &pb.DrmExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24751,6 +27883,22 @@ var mediaAudioRecordingConfigurationWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaAudioRecordingConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioRecordingConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -25204,6 +28352,25 @@ var mediaSoundPoolUnloadCmd = &cobra.Command{
 	},
 }
 
+var mediaSoundPoolToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundPoolServiceClient(grpcConn)
+		req := &pb.SoundPoolToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSoundPoolBuilderCmd = &cobra.Command{
 	Use:   "sound-pool-builder",
 	Short: "SoundPoolBuilderService operations",
@@ -25301,6 +28468,22 @@ var mediaSoundPoolBuilderSetMaxStreamsCmd = &cobra.Command{
 	},
 }
 
+var mediaSoundPoolBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundPoolBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSoundPoolOnLoadCompleteListenerCmd = &cobra.Command{
 	Use:   "sound-pool-on-load-complete-listener",
 	Short: "SoundPoolOnLoadCompleteListenerService operations",
@@ -25324,6 +28507,22 @@ var mediaSoundPoolOnLoadCompleteListenerOnLoadCompleteCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnLoadComplete(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSoundPoolOnLoadCompleteListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundPoolOnLoadCompleteListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -25732,6 +28931,22 @@ var mediaSession2ServiceRemoveSessionCmd = &cobra.Command{
 	},
 }
 
+var mediaSession2ServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2ServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaSession2ServiceMediaNotificationCmd = &cobra.Command{
 	Use:   "session2service-media-notification",
 	Short: "Session2ServiceMediaNotificationService operations",
@@ -25762,6 +28977,22 @@ var mediaSession2ServiceMediaNotificationGetNotificationIdCmd = &cobra.Command{
 		client := pb.NewSession2ServiceMediaNotificationServiceClient(grpcConn)
 		req := &pb.GetNotificationIdRequest{}
 		resp, err := client.GetNotificationId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaSession2ServiceMediaNotificationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSession2ServiceMediaNotificationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -26335,6 +29566,25 @@ var mediaMetadataRetrieverSetDataSource1_4Cmd = &cobra.Command{
 	},
 }
 
+var mediaMetadataRetrieverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataRetrieverServiceClient(grpcConn)
+		req := &pb.MetadataRetrieverToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaMetadataRetrieverBitmapParamsCmd = &cobra.Command{
 	Use:   "metadata-retriever-bitmap-params",
 	Short: "MetadataRetrieverBitmapParamsService operations",
@@ -26384,6 +29634,22 @@ var mediaMetadataRetrieverBitmapParamsSetPreferredConfigCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPreferredConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaMetadataRetrieverBitmapParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataRetrieverBitmapParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -26471,6 +29737,25 @@ var mediaCodecListGetCodecInfosCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetCodecInfos(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCodecListToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecListServiceClient(grpcConn)
+		req := &pb.CodecListToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -26650,6 +29935,25 @@ var mediaToneGeneratorStopToneCmd = &cobra.Command{
 	},
 }
 
+var mediaToneGeneratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewToneGeneratorServiceClient(grpcConn)
+		req := &pb.ToneGeneratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaParserCmd = &cobra.Command{
 	Use:   "parser",
 	Short: "ParserService operations",
@@ -26801,6 +30105,22 @@ var mediaParserSupportsParameterCmd = &cobra.Command{
 	},
 }
 
+var mediaParserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaParserCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -26919,6 +30239,22 @@ var mediaParserInputReaderReadCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Read(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserInputReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserInputReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27047,6 +30383,43 @@ var mediaParserOutputConsumerOnTrackDataFoundCmd = &cobra.Command{
 	},
 }
 
+var mediaParserOutputConsumerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserOutputConsumerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserParsingExceptionCmd = &cobra.Command{
+	Use:   "parser-parsing-exception",
+	Short: "ParserParsingExceptionService operations",
+}
+
+var mediaParserParsingExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserParsingExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaParserSeekMapCmd = &cobra.Command{
 	Use:   "parser-seek-map",
 	Short: "ParserSeekMapService operations",
@@ -27077,6 +30450,22 @@ var mediaParserSeekMapIsSeekableCmd = &cobra.Command{
 		client := pb.NewParserSeekMapServiceClient(grpcConn)
 		req := &pb.IsSeekableRequest{}
 		resp, err := client.IsSeekable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserSeekMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserSeekMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27157,6 +30546,64 @@ var mediaParserSeekableInputReaderSeekToPositionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SeekToPosition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserSeekableInputReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserSeekableInputReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserTrackDataCmd = &cobra.Command{
+	Use:   "parser-track-data",
+	Short: "ParserTrackDataService operations",
+}
+
+var mediaParserTrackDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserTrackDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaParserUnrecognizedInputFormatExceptionCmd = &cobra.Command{
+	Use:   "parser-unrecognized-input-format-exception",
+	Short: "ParserUnrecognizedInputFormatExceptionService operations",
+}
+
+var mediaParserUnrecognizedInputFormatExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParserUnrecognizedInputFormatExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27371,6 +30818,25 @@ var mediaPlaybackParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var mediaPlaybackParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlaybackParamsServiceClient(grpcConn)
+		req := &pb.PlaybackParamsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaCameraPrewarmServiceCmd = &cobra.Command{
 	Use:   "camera-prewarm-service",
 	Short: "CameraPrewarmServiceService operations",
@@ -27442,6 +30908,22 @@ var mediaCameraPrewarmServiceOnUnbindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnbind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaCameraPrewarmServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraPrewarmServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27647,6 +31129,22 @@ var mediaBrowserServiceSetSessionTokenCmd = &cobra.Command{
 	},
 }
 
+var mediaBrowserServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrowserServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaBrowserServiceBrowserRootCmd = &cobra.Command{
 	Use:   "browser-service-browser-root",
 	Short: "BrowserServiceBrowserRootService operations",
@@ -27684,6 +31182,22 @@ var mediaBrowserServiceBrowserRootGetRootIdCmd = &cobra.Command{
 	},
 }
 
+var mediaBrowserServiceBrowserRootToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrowserServiceBrowserRootServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var mediaBrowserServiceResultCmd = &cobra.Command{
 	Use:   "browser-service-result",
 	Short: "BrowserServiceResultService operations",
@@ -27698,6 +31212,22 @@ var mediaBrowserServiceResultDetachCmd = &cobra.Command{
 		client := pb.NewBrowserServiceResultServiceClient(grpcConn)
 		req := &pb.DetachRequest{}
 		resp, err := client.Detach(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var mediaBrowserServiceResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBrowserServiceResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -27740,6 +31270,7 @@ func init() {
 	mediaAudioAttributesBuilderCmd.AddCommand(mediaAudioAttributesBuilderSetSpatializationBehaviorCmd)
 	mediaAudioAttributesBuilderSetUsageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioAttributesBuilderCmd.AddCommand(mediaAudioAttributesBuilderSetUsageCmd)
+	mediaAudioAttributesBuilderCmd.AddCommand(mediaAudioAttributesBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioAttributesBuilderCmd)
 	mediaDescriptionCmd.AddCommand(mediaDescriptionDescribeContentsCmd)
 	mediaDescriptionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27774,6 +31305,7 @@ func init() {
 	mediaDescriptionBuilderCmd.AddCommand(mediaDescriptionBuilderSetSubtitleCmd)
 	mediaDescriptionBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaDescriptionBuilderCmd.AddCommand(mediaDescriptionBuilderSetTitleCmd)
+	mediaDescriptionBuilderCmd.AddCommand(mediaDescriptionBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaDescriptionBuilderCmd)
 	mediaImageCmd.AddCommand(mediaImageCloseCmd)
 	mediaImageCmd.AddCommand(mediaImageGetCropRectCmd)
@@ -27793,13 +31325,16 @@ func init() {
 	mediaImageCmd.AddCommand(mediaImageSetFenceCmd)
 	mediaImageSetTimestampCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageCmd.AddCommand(mediaImageSetTimestampCmd)
+	mediaImageCmd.AddCommand(mediaImageToStringCmd)
 	mediaCmd.AddCommand(mediaImageCmd)
 	mediaImagePlaneCmd.AddCommand(mediaImagePlaneGetBufferCmd)
 	mediaImagePlaneCmd.AddCommand(mediaImagePlaneGetPixelStrideCmd)
 	mediaImagePlaneCmd.AddCommand(mediaImagePlaneGetRowStrideCmd)
+	mediaImagePlaneCmd.AddCommand(mediaImagePlaneToStringCmd)
 	mediaCmd.AddCommand(mediaImagePlaneCmd)
 	mediaAudioMetadataReadMapCmd.AddCommand(mediaAudioMetadataReadMapDupCmd)
 	mediaAudioMetadataReadMapCmd.AddCommand(mediaAudioMetadataReadMapSizeCmd)
+	mediaAudioMetadataReadMapCmd.AddCommand(mediaAudioMetadataReadMapToStringCmd)
 	mediaCmd.AddCommand(mediaAudioMetadataReadMapCmd)
 	mediaScannerConnectionNewScannerConnectionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaScannerConnectionNewScannerConnectionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27819,6 +31354,8 @@ func init() {
 	mediaScannerConnectionScanFile2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaScannerConnectionScanFile2_1Cmd.Flags().String("arg1", "", "arg1 (string)")
 	mediaScannerConnectionCmd.AddCommand(mediaScannerConnectionScanFile2_1Cmd)
+	mediaScannerConnectionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaScannerConnectionCmd.AddCommand(mediaScannerConnectionToStringCmd)
 	mediaScannerConnectionScanFile4Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaScannerConnectionScanFile4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaScannerConnectionScanFile4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27827,10 +31364,12 @@ func init() {
 	mediaScannerConnectionCmd.AddCommand(mediaScannerConnectionScanFile4Cmd)
 	mediaCmd.AddCommand(mediaScannerConnectionCmd)
 	mediaScannerConnectionMediaScannerConnectionClientCmd.AddCommand(mediaScannerConnectionMediaScannerConnectionClientOnMediaScannerConnectedCmd)
+	mediaScannerConnectionMediaScannerConnectionClientCmd.AddCommand(mediaScannerConnectionMediaScannerConnectionClientToStringCmd)
 	mediaCmd.AddCommand(mediaScannerConnectionMediaScannerConnectionClientCmd)
 	mediaScannerConnectionOnScanCompletedListenerOnScanCompletedCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaScannerConnectionOnScanCompletedListenerOnScanCompletedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaScannerConnectionOnScanCompletedListenerCmd.AddCommand(mediaScannerConnectionOnScanCompletedListenerOnScanCompletedCmd)
+	mediaScannerConnectionOnScanCompletedListenerCmd.AddCommand(mediaScannerConnectionOnScanCompletedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaScannerConnectionOnScanCompletedListenerCmd)
 	mediaCryptoNewCryptoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCryptoNewCryptoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27843,6 +31382,8 @@ func init() {
 	mediaCryptoSetMediaDrmSessionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCryptoSetMediaDrmSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCryptoCmd.AddCommand(mediaCryptoSetMediaDrmSessionCmd)
+	mediaCryptoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaCryptoCmd.AddCommand(mediaCryptoToStringCmd)
 	mediaCryptoIsCryptoSchemeSupportedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCryptoIsCryptoSchemeSupportedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCryptoCmd.AddCommand(mediaCryptoIsCryptoSchemeSupportedCmd)
@@ -27870,6 +31411,7 @@ func init() {
 	mediaMetadataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaMetadataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaMetadataCmd.AddCommand(mediaMetadataWriteToParcelCmd)
+	mediaMetadataCmd.AddCommand(mediaMetadataToStringCmd)
 	mediaCmd.AddCommand(mediaMetadataCmd)
 	mediaMetadataBuilderCmd.AddCommand(mediaMetadataBuilderBuildCmd)
 	mediaMetadataBuilderPutBitmapCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -27889,6 +31431,7 @@ func init() {
 	mediaMetadataBuilderCmd.AddCommand(mediaMetadataBuilderPutTextCmd)
 	mediaMetadataBuilderSetBitmapDimensionLimitCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaMetadataBuilderCmd.AddCommand(mediaMetadataBuilderSetBitmapDimensionLimitCmd)
+	mediaMetadataBuilderCmd.AddCommand(mediaMetadataBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaMetadataBuilderCmd)
 	mediaSyncEventCmd.AddCommand(mediaSyncEventDescribeContentsCmd)
 	mediaSyncEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27905,6 +31448,18 @@ func init() {
 	mediaSyncEventCreateEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSyncEventCmd.AddCommand(mediaSyncEventCreateEventCmd)
 	mediaCmd.AddCommand(mediaSyncEventCmd)
+	mediaCasExceptionCmd.AddCommand(mediaCasExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionCmd)
+	mediaCasExceptionDeniedByServerExceptionCmd.AddCommand(mediaCasExceptionDeniedByServerExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionDeniedByServerExceptionCmd)
+	mediaCasExceptionInsufficientResourceExceptionCmd.AddCommand(mediaCasExceptionInsufficientResourceExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionInsufficientResourceExceptionCmd)
+	mediaCasExceptionNotProvisionedExceptionCmd.AddCommand(mediaCasExceptionNotProvisionedExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionNotProvisionedExceptionCmd)
+	mediaCasExceptionResourceBusyExceptionCmd.AddCommand(mediaCasExceptionResourceBusyExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionResourceBusyExceptionCmd)
+	mediaCasExceptionUnsupportedCasExceptionCmd.AddCommand(mediaCasExceptionUnsupportedCasExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCasExceptionUnsupportedCasExceptionCmd)
 	mediaSubtitleDataNewSubtitleDataCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSubtitleDataNewSubtitleDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaSubtitleDataNewSubtitleDataCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -27918,6 +31473,8 @@ func init() {
 	mediaSubtitleDataCmd.AddCommand(mediaSubtitleDataGetStartTimeUsCmd)
 	mediaSubtitleDataGetTrackIndexCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaSubtitleDataCmd.AddCommand(mediaSubtitleDataGetTrackIndexCmd)
+	mediaSubtitleDataToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaSubtitleDataCmd.AddCommand(mediaSubtitleDataToStringCmd)
 	mediaCmd.AddCommand(mediaSubtitleDataCmd)
 	mediaAsyncPlayerNewAsyncPlayerCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaAsyncPlayerCmd.AddCommand(mediaAsyncPlayerNewAsyncPlayerCmd)
@@ -27935,7 +31492,14 @@ func init() {
 	mediaAsyncPlayerCmd.AddCommand(mediaAsyncPlayerPlay4_1Cmd)
 	mediaAsyncPlayerStopCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaAsyncPlayerCmd.AddCommand(mediaAsyncPlayerStopCmd)
+	mediaAsyncPlayerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaAsyncPlayerCmd.AddCommand(mediaAsyncPlayerToStringCmd)
 	mediaCmd.AddCommand(mediaAsyncPlayerCmd)
+	mediaDrmResetExceptionNewDrmResetExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	mediaDrmResetExceptionCmd.AddCommand(mediaDrmResetExceptionNewDrmResetExceptionCmd)
+	mediaDrmResetExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaDrmResetExceptionCmd.AddCommand(mediaDrmResetExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaDrmResetExceptionCmd)
 	mediaAudioDescriptorCmd.AddCommand(mediaAudioDescriptorDescribeContentsCmd)
 	mediaAudioDescriptorEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioDescriptorCmd.AddCommand(mediaAudioDescriptorEqualsCmd)
@@ -27948,6 +31512,11 @@ func init() {
 	mediaAudioDescriptorWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaAudioDescriptorCmd.AddCommand(mediaAudioDescriptorWriteToParcelCmd)
 	mediaCmd.AddCommand(mediaAudioDescriptorCmd)
+	mediaNotProvisionedExceptionNewNotProvisionedExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	mediaNotProvisionedExceptionCmd.AddCommand(mediaNotProvisionedExceptionNewNotProvisionedExceptionCmd)
+	mediaNotProvisionedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaNotProvisionedExceptionCmd.AddCommand(mediaNotProvisionedExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaNotProvisionedExceptionCmd)
 	mediaController2CancelSessionCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaController2Cmd.AddCommand(mediaController2CancelSessionCommandCmd)
 	mediaController2Cmd.AddCommand(mediaController2CloseCmd)
@@ -27956,6 +31525,7 @@ func init() {
 	mediaController2SendSessionCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaController2SendSessionCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaController2Cmd.AddCommand(mediaController2SendSessionCommandCmd)
+	mediaController2Cmd.AddCommand(mediaController2ToStringCmd)
 	mediaCmd.AddCommand(mediaController2Cmd)
 	mediaController2BuilderCmd.AddCommand(mediaController2BuilderBuildCmd)
 	mediaController2BuilderSetConnectionHintsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27963,6 +31533,7 @@ func init() {
 	mediaController2BuilderSetControllerCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaController2BuilderSetControllerCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaController2BuilderCmd.AddCommand(mediaController2BuilderSetControllerCallbackCmd)
+	mediaController2BuilderCmd.AddCommand(mediaController2BuilderToStringCmd)
 	mediaCmd.AddCommand(mediaController2BuilderCmd)
 	mediaController2ControllerCallbackOnCommandResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaController2ControllerCallbackOnCommandResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27981,6 +31552,7 @@ func init() {
 	mediaController2ControllerCallbackOnSessionCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaController2ControllerCallbackOnSessionCommandCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaController2ControllerCallbackCmd.AddCommand(mediaController2ControllerCallbackOnSessionCommandCmd)
+	mediaController2ControllerCallbackCmd.AddCommand(mediaController2ControllerCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaController2ControllerCallbackCmd)
 	mediaRouterAddCallback2Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRouterAddCallback2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28016,6 +31588,7 @@ func init() {
 	mediaRouterSelectRouteCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRouterSelectRouteCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaRouterCmd.AddCommand(mediaRouterSelectRouteCmd)
+	mediaRouterCmd.AddCommand(mediaRouterToStringCmd)
 	mediaCmd.AddCommand(mediaRouterCmd)
 	mediaRouterCallbackOnRouteAddedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouterCallbackOnRouteAddedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28049,6 +31622,7 @@ func init() {
 	mediaRouterCallbackOnRouteVolumeChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouterCallbackOnRouteVolumeChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaRouterCallbackCmd.AddCommand(mediaRouterCallbackOnRouteVolumeChangedCmd)
+	mediaRouterCallbackCmd.AddCommand(mediaRouterCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaRouterCallbackCmd)
 	mediaRouterRouteCategoryCmd.AddCommand(mediaRouterRouteCategoryGetName0Cmd)
 	mediaRouterRouteCategoryGetName1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -28135,6 +31709,7 @@ func init() {
 	mediaRouterSimpleCallbackOnRouteVolumeChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouterSimpleCallbackOnRouteVolumeChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaRouterSimpleCallbackCmd.AddCommand(mediaRouterSimpleCallbackOnRouteVolumeChangedCmd)
+	mediaRouterSimpleCallbackCmd.AddCommand(mediaRouterSimpleCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaRouterSimpleCallbackCmd)
 	mediaRouterUserRouteInfoCmd.AddCommand(mediaRouterUserRouteInfoGetRemoteControlClientCmd)
 	mediaRouterUserRouteInfoRequestSetVolumeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -28167,6 +31742,7 @@ func init() {
 	mediaRouterUserRouteInfoCmd.AddCommand(mediaRouterUserRouteInfoSetVolumeHandlingCmd)
 	mediaRouterUserRouteInfoSetVolumeMaxCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRouterUserRouteInfoCmd.AddCommand(mediaRouterUserRouteInfoSetVolumeMaxCmd)
+	mediaRouterUserRouteInfoCmd.AddCommand(mediaRouterUserRouteInfoToStringCmd)
 	mediaCmd.AddCommand(mediaRouterUserRouteInfoCmd)
 	mediaRouterVolumeCallbackOnVolumeSetRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouterVolumeCallbackOnVolumeSetRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -28174,6 +31750,7 @@ func init() {
 	mediaRouterVolumeCallbackOnVolumeUpdateRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouterVolumeCallbackOnVolumeUpdateRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaRouterVolumeCallbackCmd.AddCommand(mediaRouterVolumeCallbackOnVolumeUpdateRequestCmd)
+	mediaRouterVolumeCallbackCmd.AddCommand(mediaRouterVolumeCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaRouterVolumeCallbackCmd)
 	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoGetAddressCmd)
 	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoGetDescriptionCmd)
@@ -28188,9 +31765,11 @@ func init() {
 	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoGetPositionCmd)
 	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoGetSensitivityCmd)
 	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoGetTypeCmd)
+	mediaMicrophoneInfoCmd.AddCommand(mediaMicrophoneInfoToStringCmd)
 	mediaCmd.AddCommand(mediaMicrophoneInfoCmd)
 	mediaMicrophoneInfoCoordinate3FEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaMicrophoneInfoCoordinate3FCmd.AddCommand(mediaMicrophoneInfoCoordinate3FEqualsCmd)
+	mediaMicrophoneInfoCoordinate3FCmd.AddCommand(mediaMicrophoneInfoCoordinate3FToStringCmd)
 	mediaCmd.AddCommand(mediaMicrophoneInfoCoordinate3FCmd)
 	mediaDescramblerNewDescramblerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaDescramblerCmd.AddCommand(mediaDescramblerNewDescramblerCmd)
@@ -28202,12 +31781,15 @@ func init() {
 	mediaDescramblerSetMediaCasSessionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaDescramblerSetMediaCasSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDescramblerCmd.AddCommand(mediaDescramblerSetMediaCasSessionCmd)
+	mediaDescramblerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaDescramblerCmd.AddCommand(mediaDescramblerToStringCmd)
 	mediaCmd.AddCommand(mediaDescramblerCmd)
 	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationGetExcludeUidsCmd)
 	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationGetExcludeUsagesCmd)
 	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationGetMatchingUidsCmd)
 	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationGetMatchingUsagesCmd)
 	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationGetMediaProjectionCmd)
+	mediaAudioPlaybackCaptureConfigurationCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationToStringCmd)
 	mediaCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationCmd)
 	mediaAudioPlaybackCaptureConfigurationBuilderAddMatchingUidCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioPlaybackCaptureConfigurationBuilderCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationBuilderAddMatchingUidCmd)
@@ -28218,6 +31800,7 @@ func init() {
 	mediaAudioPlaybackCaptureConfigurationBuilderCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationBuilderExcludeUidCmd)
 	mediaAudioPlaybackCaptureConfigurationBuilderExcludeUsageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioPlaybackCaptureConfigurationBuilderCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationBuilderExcludeUsageCmd)
+	mediaAudioPlaybackCaptureConfigurationBuilderCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioPlaybackCaptureConfigurationBuilderCmd)
 	mediaRemoteControllerNewRemoteControllerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRemoteControllerNewRemoteControllerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28241,7 +31824,11 @@ func init() {
 	mediaRemoteControllerSetSynchronizationModeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaRemoteControllerSetSynchronizationModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRemoteControllerCmd.AddCommand(mediaRemoteControllerSetSynchronizationModeCmd)
+	mediaRemoteControllerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaRemoteControllerCmd.AddCommand(mediaRemoteControllerToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControllerCmd)
+	mediaRemoteControllerMetadataEditorCmd.AddCommand(mediaRemoteControllerMetadataEditorToStringCmd)
+	mediaCmd.AddCommand(mediaRemoteControllerMetadataEditorCmd)
 	mediaRemoteControllerOnClientUpdateListenerOnClientChangeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	mediaRemoteControllerOnClientUpdateListenerCmd.AddCommand(mediaRemoteControllerOnClientUpdateListenerOnClientChangeCmd)
 	mediaRemoteControllerOnClientUpdateListenerOnClientMetadataUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -28255,6 +31842,7 @@ func init() {
 	mediaRemoteControllerOnClientUpdateListenerCmd.AddCommand(mediaRemoteControllerOnClientUpdateListenerOnClientPlaybackStateUpdate4_1Cmd)
 	mediaRemoteControllerOnClientUpdateListenerOnClientTransportControlUpdateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRemoteControllerOnClientUpdateListenerCmd.AddCommand(mediaRemoteControllerOnClientUpdateListenerOnClientTransportControlUpdateCmd)
+	mediaRemoteControllerOnClientUpdateListenerCmd.AddCommand(mediaRemoteControllerOnClientUpdateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControllerOnClientUpdateListenerCmd)
 	mediaMuxerNewMuxerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaMuxerNewMuxerCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -28275,7 +31863,11 @@ func init() {
 	mediaMuxerCmd.AddCommand(mediaMuxerStartCmd)
 	mediaMuxerStopCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaMuxerCmd.AddCommand(mediaMuxerStopCmd)
+	mediaMuxerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaMuxerCmd.AddCommand(mediaMuxerToStringCmd)
 	mediaCmd.AddCommand(mediaMuxerCmd)
+	mediaMuxerOutputFormatCmd.AddCommand(mediaMuxerOutputFormatToStringCmd)
+	mediaCmd.AddCommand(mediaMuxerOutputFormatCmd)
 	mediaApplicationMediaCapabilitiesCmd.AddCommand(mediaApplicationMediaCapabilitiesDescribeContentsCmd)
 	mediaApplicationMediaCapabilitiesCmd.AddCommand(mediaApplicationMediaCapabilitiesGetSupportedHdrTypesCmd)
 	mediaApplicationMediaCapabilitiesCmd.AddCommand(mediaApplicationMediaCapabilitiesGetSupportedVideoMimeTypesCmd)
@@ -28303,7 +31895,10 @@ func init() {
 	mediaApplicationMediaCapabilitiesBuilderAddUnsupportedVideoMimeTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaApplicationMediaCapabilitiesBuilderCmd.AddCommand(mediaApplicationMediaCapabilitiesBuilderAddUnsupportedVideoMimeTypeCmd)
 	mediaApplicationMediaCapabilitiesBuilderCmd.AddCommand(mediaApplicationMediaCapabilitiesBuilderBuildCmd)
+	mediaApplicationMediaCapabilitiesBuilderCmd.AddCommand(mediaApplicationMediaCapabilitiesBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaApplicationMediaCapabilitiesBuilderCmd)
+	mediaAudioMetadataMapCmd.AddCommand(mediaAudioMetadataMapToStringCmd)
+	mediaCmd.AddCommand(mediaAudioMetadataMapCmd)
 	mediaAudioFormatCmd.AddCommand(mediaAudioFormatDescribeContentsCmd)
 	mediaAudioFormatEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioFormatCmd.AddCommand(mediaAudioFormatEqualsCmd)
@@ -28328,6 +31923,7 @@ func init() {
 	mediaAudioFormatBuilderCmd.AddCommand(mediaAudioFormatBuilderSetEncodingCmd)
 	mediaAudioFormatBuilderSetSampleRateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioFormatBuilderCmd.AddCommand(mediaAudioFormatBuilderSetSampleRateCmd)
+	mediaAudioFormatBuilderCmd.AddCommand(mediaAudioFormatBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioFormatBuilderCmd)
 	mediaRemoteControlClientNewRemoteControlClientCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRemoteControlClientCmd.AddCommand(mediaRemoteControlClientNewRemoteControlClientCmd)
@@ -28356,6 +31952,8 @@ func init() {
 	mediaRemoteControlClientSetTransportControlFlagsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaRemoteControlClientSetTransportControlFlagsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRemoteControlClientCmd.AddCommand(mediaRemoteControlClientSetTransportControlFlagsCmd)
+	mediaRemoteControlClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaRemoteControlClientCmd.AddCommand(mediaRemoteControlClientToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControlClientCmd)
 	mediaRemoteControlClientMetadataEditorCmd.AddCommand(mediaRemoteControlClientMetadataEditorCloneCmd)
 	mediaRemoteControlClientMetadataEditorPutStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -28370,15 +31968,19 @@ func init() {
 	mediaRemoteControlClientMetadataEditorPutBitmapCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRemoteControlClientMetadataEditorPutBitmapCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaRemoteControlClientMetadataEditorCmd.AddCommand(mediaRemoteControlClientMetadataEditorPutBitmapCmd)
+	mediaRemoteControlClientMetadataEditorCmd.AddCommand(mediaRemoteControlClientMetadataEditorToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControlClientMetadataEditorCmd)
 	mediaRemoteControlClientOnGetPlaybackPositionListenerCmd.AddCommand(mediaRemoteControlClientOnGetPlaybackPositionListenerOnGetPlaybackPositionCmd)
+	mediaRemoteControlClientOnGetPlaybackPositionListenerCmd.AddCommand(mediaRemoteControlClientOnGetPlaybackPositionListenerToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControlClientOnGetPlaybackPositionListenerCmd)
 	mediaRemoteControlClientOnMetadataUpdateListenerOnMetadataUpdateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRemoteControlClientOnMetadataUpdateListenerOnMetadataUpdateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaRemoteControlClientOnMetadataUpdateListenerCmd.AddCommand(mediaRemoteControlClientOnMetadataUpdateListenerOnMetadataUpdateCmd)
+	mediaRemoteControlClientOnMetadataUpdateListenerCmd.AddCommand(mediaRemoteControlClientOnMetadataUpdateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControlClientOnMetadataUpdateListenerCmd)
 	mediaRemoteControlClientOnPlaybackPositionUpdateListenerOnPlaybackPositionUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRemoteControlClientOnPlaybackPositionUpdateListenerCmd.AddCommand(mediaRemoteControlClientOnPlaybackPositionUpdateListenerOnPlaybackPositionUpdateCmd)
+	mediaRemoteControlClientOnPlaybackPositionUpdateListenerCmd.AddCommand(mediaRemoteControlClientOnPlaybackPositionUpdateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaRemoteControlClientOnPlaybackPositionUpdateListenerCmd)
 	mediaTimedMetaDataNewTimedMetaDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaTimedMetaDataNewTimedMetaDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28387,9 +31989,12 @@ func init() {
 	mediaTimedMetaDataCmd.AddCommand(mediaTimedMetaDataGetMetaDataCmd)
 	mediaTimedMetaDataGetTimestampCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaTimedMetaDataCmd.AddCommand(mediaTimedMetaDataGetTimestampCmd)
+	mediaTimedMetaDataToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaTimedMetaDataCmd.AddCommand(mediaTimedMetaDataToStringCmd)
 	mediaCmd.AddCommand(mediaTimedMetaDataCmd)
 	mediaTimedTextCmd.AddCommand(mediaTimedTextGetBoundsCmd)
 	mediaTimedTextCmd.AddCommand(mediaTimedTextGetTextCmd)
+	mediaTimedTextCmd.AddCommand(mediaTimedTextToStringCmd)
 	mediaCmd.AddCommand(mediaTimedTextCmd)
 	mediaCasNewCasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCasNewCasCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -28427,6 +32032,8 @@ func init() {
 	mediaCasSetPrivateDataCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCasSetPrivateDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCasCmd.AddCommand(mediaCasSetPrivateDataCmd)
+	mediaCasToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaCasCmd.AddCommand(mediaCasToStringCmd)
 	mediaCasEnumeratePluginsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCasCmd.AddCommand(mediaCasEnumeratePluginsCmd)
 	mediaCasIsSystemIdSupportedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -28438,6 +32045,7 @@ func init() {
 	mediaCasEventListenerOnEventCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaCasEventListenerOnEventCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	mediaCasEventListenerCmd.AddCommand(mediaCasEventListenerOnEventCmd)
+	mediaCasEventListenerCmd.AddCommand(mediaCasEventListenerToStringCmd)
 	mediaCmd.AddCommand(mediaCasEventListenerCmd)
 	mediaCasPluginDescriptorCmd.AddCommand(mediaCasPluginDescriptorGetNameCmd)
 	mediaCasPluginDescriptorCmd.AddCommand(mediaCasPluginDescriptorGetSystemIdCmd)
@@ -28459,11 +32067,13 @@ func init() {
 	mediaCasSessionCmd.AddCommand(mediaCasSessionSendSessionEventCmd)
 	mediaCasSessionSetPrivateDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCasSessionCmd.AddCommand(mediaCasSessionSetPrivateDataCmd)
+	mediaCasSessionCmd.AddCommand(mediaCasSessionToStringCmd)
 	mediaCmd.AddCommand(mediaCasSessionCmd)
 	mediaAudioFocusRequestCmd.AddCommand(mediaAudioFocusRequestAcceptsDelayedFocusGainCmd)
 	mediaAudioFocusRequestCmd.AddCommand(mediaAudioFocusRequestGetAudioAttributesCmd)
 	mediaAudioFocusRequestCmd.AddCommand(mediaAudioFocusRequestGetFocusGainCmd)
 	mediaAudioFocusRequestCmd.AddCommand(mediaAudioFocusRequestWillPauseWhenDuckedCmd)
+	mediaAudioFocusRequestCmd.AddCommand(mediaAudioFocusRequestToStringCmd)
 	mediaCmd.AddCommand(mediaAudioFocusRequestCmd)
 	mediaAudioFocusRequestBuilderCmd.AddCommand(mediaAudioFocusRequestBuilderBuildCmd)
 	mediaAudioFocusRequestBuilderSetAcceptsDelayedFocusGainCmd.Flags().Bool("arg0", false, "arg0 (bool)")
@@ -28478,6 +32088,7 @@ func init() {
 	mediaAudioFocusRequestBuilderCmd.AddCommand(mediaAudioFocusRequestBuilderSetOnAudioFocusChangeListenerCmd)
 	mediaAudioFocusRequestBuilderSetWillPauseWhenDuckedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	mediaAudioFocusRequestBuilderCmd.AddCommand(mediaAudioFocusRequestBuilderSetWillPauseWhenDuckedCmd)
+	mediaAudioFocusRequestBuilderCmd.AddCommand(mediaAudioFocusRequestBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioFocusRequestBuilderCmd)
 	mediaSession2TokenNewSession2TokenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2TokenNewSession2TokenCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28513,6 +32124,7 @@ func init() {
 	mediaLoudnessCodecControllerCmd.AddCommand(mediaLoudnessCodecControllerGetLoudnessCodecParamsCmd)
 	mediaLoudnessCodecControllerRemoveMediaCodecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaLoudnessCodecControllerCmd.AddCommand(mediaLoudnessCodecControllerRemoveMediaCodecCmd)
+	mediaLoudnessCodecControllerCmd.AddCommand(mediaLoudnessCodecControllerToStringCmd)
 	mediaLoudnessCodecControllerCreate1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaLoudnessCodecControllerCmd.AddCommand(mediaLoudnessCodecControllerCreate1Cmd)
 	mediaLoudnessCodecControllerCreate3_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -28520,6 +32132,8 @@ func init() {
 	mediaLoudnessCodecControllerCreate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaLoudnessCodecControllerCmd.AddCommand(mediaLoudnessCodecControllerCreate3_1Cmd)
 	mediaCmd.AddCommand(mediaLoudnessCodecControllerCmd)
+	mediaLoudnessCodecControllerOnLoudnessCodecUpdateListenerCmd.AddCommand(mediaLoudnessCodecControllerOnLoudnessCodecUpdateListenerToStringCmd)
+	mediaCmd.AddCommand(mediaLoudnessCodecControllerOnLoudnessCodecUpdateListenerCmd)
 	mediaSyncParamsCmd.AddCommand(mediaSyncParamsNewSyncParamsCmd)
 	mediaSyncParamsAllowDefaultsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaSyncParamsCmd.AddCommand(mediaSyncParamsAllowDefaultsCmd)
@@ -28543,16 +32157,20 @@ func init() {
 	mediaSyncParamsSetToleranceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaSyncParamsSetToleranceCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	mediaSyncParamsCmd.AddCommand(mediaSyncParamsSetToleranceCmd)
+	mediaSyncParamsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaSyncParamsCmd.AddCommand(mediaSyncParamsToStringCmd)
 	mediaCmd.AddCommand(mediaSyncParamsCmd)
 	mediaDrmInitDataGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmInitDataCmd.AddCommand(mediaDrmInitDataGetCmd)
 	mediaDrmInitDataGetSchemeInitDataAtCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaDrmInitDataCmd.AddCommand(mediaDrmInitDataGetSchemeInitDataAtCmd)
 	mediaDrmInitDataCmd.AddCommand(mediaDrmInitDataGetSchemeInitDataCountCmd)
+	mediaDrmInitDataCmd.AddCommand(mediaDrmInitDataToStringCmd)
 	mediaCmd.AddCommand(mediaDrmInitDataCmd)
 	mediaDrmInitDataSchemeInitDataEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmInitDataSchemeInitDataCmd.AddCommand(mediaDrmInitDataSchemeInitDataEqualsCmd)
 	mediaDrmInitDataSchemeInitDataCmd.AddCommand(mediaDrmInitDataSchemeInitDataHashCodeCmd)
+	mediaDrmInitDataSchemeInitDataCmd.AddCommand(mediaDrmInitDataSchemeInitDataToStringCmd)
 	mediaCmd.AddCommand(mediaDrmInitDataSchemeInitDataCmd)
 	mediaActionSoundCmd.AddCommand(mediaActionSoundNewActionSoundCmd)
 	mediaActionSoundLoadCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -28563,6 +32181,8 @@ func init() {
 	mediaActionSoundCmd.AddCommand(mediaActionSoundPlayCmd)
 	mediaActionSoundReleaseCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaActionSoundCmd.AddCommand(mediaActionSoundReleaseCmd)
+	mediaActionSoundToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaActionSoundCmd.AddCommand(mediaActionSoundToStringCmd)
 	mediaActionSoundMustPlayShutterSoundCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaActionSoundCmd.AddCommand(mediaActionSoundMustPlayShutterSoundCmd)
 	mediaCmd.AddCommand(mediaActionSoundCmd)
@@ -28692,6 +32312,8 @@ func init() {
 	mediaDrmSetPropertyStringCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaDrmSetPropertyStringCmd.Flags().String("arg1", "", "arg1 (string)")
 	mediaDrmCmd.AddCommand(mediaDrmSetPropertyStringCmd)
+	mediaDrmToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaDrmCmd.AddCommand(mediaDrmToStringCmd)
 	mediaDrmGetMaxSecurityLevelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaDrmCmd.AddCommand(mediaDrmGetMaxSecurityLevelCmd)
 	mediaDrmGetSupportedCryptoSchemesCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -28724,13 +32346,18 @@ func init() {
 	mediaDrmCryptoSessionVerifyCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaDrmCryptoSessionVerifyCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaDrmCryptoSessionCmd.AddCommand(mediaDrmCryptoSessionVerifyCmd)
+	mediaDrmCryptoSessionCmd.AddCommand(mediaDrmCryptoSessionToStringCmd)
 	mediaCmd.AddCommand(mediaDrmCryptoSessionCmd)
+	mediaDrmErrorCodesCmd.AddCommand(mediaDrmErrorCodesToStringCmd)
+	mediaCmd.AddCommand(mediaDrmErrorCodesCmd)
 	mediaDrmKeyRequestCmd.AddCommand(mediaDrmKeyRequestGetDataCmd)
 	mediaDrmKeyRequestCmd.AddCommand(mediaDrmKeyRequestGetDefaultUrlCmd)
 	mediaDrmKeyRequestCmd.AddCommand(mediaDrmKeyRequestGetRequestTypeCmd)
+	mediaDrmKeyRequestCmd.AddCommand(mediaDrmKeyRequestToStringCmd)
 	mediaCmd.AddCommand(mediaDrmKeyRequestCmd)
 	mediaDrmKeyStatusCmd.AddCommand(mediaDrmKeyStatusGetKeyIdCmd)
 	mediaDrmKeyStatusCmd.AddCommand(mediaDrmKeyStatusGetStatusCodeCmd)
+	mediaDrmKeyStatusCmd.AddCommand(mediaDrmKeyStatusToStringCmd)
 	mediaCmd.AddCommand(mediaDrmKeyStatusCmd)
 	mediaDrmLogMessageCmd.AddCommand(mediaDrmLogMessageGetMessageCmd)
 	mediaDrmLogMessageCmd.AddCommand(mediaDrmLogMessageGetPriorityCmd)
@@ -28743,35 +32370,46 @@ func init() {
 	mediaDrmMediaDrmStateExceptionCmd.AddCommand(mediaDrmMediaDrmStateExceptionGetOemErrorCmd)
 	mediaDrmMediaDrmStateExceptionCmd.AddCommand(mediaDrmMediaDrmStateExceptionGetVendorErrorCmd)
 	mediaDrmMediaDrmStateExceptionCmd.AddCommand(mediaDrmMediaDrmStateExceptionIsTransientCmd)
+	mediaDrmMediaDrmStateExceptionCmd.AddCommand(mediaDrmMediaDrmStateExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaDrmMediaDrmStateExceptionCmd)
+	mediaDrmMetricsConstantsCmd.AddCommand(mediaDrmMetricsConstantsToStringCmd)
+	mediaCmd.AddCommand(mediaDrmMetricsConstantsCmd)
 	mediaDrmOnEventListenerOnEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmOnEventListenerOnEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaDrmOnEventListenerOnEventCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaDrmOnEventListenerOnEventCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	mediaDrmOnEventListenerOnEventCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	mediaDrmOnEventListenerCmd.AddCommand(mediaDrmOnEventListenerOnEventCmd)
+	mediaDrmOnEventListenerCmd.AddCommand(mediaDrmOnEventListenerToStringCmd)
 	mediaCmd.AddCommand(mediaDrmOnEventListenerCmd)
 	mediaDrmOnExpirationUpdateListenerOnExpirationUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmOnExpirationUpdateListenerOnExpirationUpdateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaDrmOnExpirationUpdateListenerOnExpirationUpdateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaDrmOnExpirationUpdateListenerCmd.AddCommand(mediaDrmOnExpirationUpdateListenerOnExpirationUpdateCmd)
+	mediaDrmOnExpirationUpdateListenerCmd.AddCommand(mediaDrmOnExpirationUpdateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaDrmOnExpirationUpdateListenerCmd)
+	mediaDrmOnKeyStatusChangeListenerCmd.AddCommand(mediaDrmOnKeyStatusChangeListenerToStringCmd)
+	mediaCmd.AddCommand(mediaDrmOnKeyStatusChangeListenerCmd)
 	mediaDrmOnSessionLostStateListenerOnSessionLostStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmOnSessionLostStateListenerOnSessionLostStateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaDrmOnSessionLostStateListenerCmd.AddCommand(mediaDrmOnSessionLostStateListenerOnSessionLostStateCmd)
+	mediaDrmOnSessionLostStateListenerCmd.AddCommand(mediaDrmOnSessionLostStateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaDrmOnSessionLostStateListenerCmd)
 	mediaDrmPlaybackComponentCmd.AddCommand(mediaDrmPlaybackComponentGetLogSessionIdCmd)
 	mediaDrmPlaybackComponentSetLogSessionIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaDrmPlaybackComponentCmd.AddCommand(mediaDrmPlaybackComponentSetLogSessionIdCmd)
+	mediaDrmPlaybackComponentCmd.AddCommand(mediaDrmPlaybackComponentToStringCmd)
 	mediaCmd.AddCommand(mediaDrmPlaybackComponentCmd)
 	mediaDrmProvisionRequestCmd.AddCommand(mediaDrmProvisionRequestGetDataCmd)
 	mediaDrmProvisionRequestCmd.AddCommand(mediaDrmProvisionRequestGetDefaultUrlCmd)
+	mediaDrmProvisionRequestCmd.AddCommand(mediaDrmProvisionRequestToStringCmd)
 	mediaCmd.AddCommand(mediaDrmProvisionRequestCmd)
 	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionGetErrorCodeCmd)
 	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionGetErrorContextCmd)
 	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionGetOemErrorCmd)
 	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionGetVendorErrorCmd)
 	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionIsTransientCmd)
+	mediaDrmSessionExceptionCmd.AddCommand(mediaDrmSessionExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaDrmSessionExceptionCmd)
 	mediaRoute2InfoCmd.AddCommand(mediaRoute2InfoDescribeContentsCmd)
 	mediaRoute2InfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -28822,10 +32460,13 @@ func init() {
 	mediaRoute2InfoBuilderCmd.AddCommand(mediaRoute2InfoBuilderSetVolumeHandlingCmd)
 	mediaRoute2InfoBuilderSetVolumeMaxCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRoute2InfoBuilderCmd.AddCommand(mediaRoute2InfoBuilderSetVolumeMaxCmd)
+	mediaRoute2InfoBuilderCmd.AddCommand(mediaRoute2InfoBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaRoute2InfoBuilderCmd)
 	mediaVolumeAutomationCreateVolumeShaperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaVolumeAutomationCmd.AddCommand(mediaVolumeAutomationCreateVolumeShaperCmd)
+	mediaVolumeAutomationCmd.AddCommand(mediaVolumeAutomationToStringCmd)
 	mediaCmd.AddCommand(mediaVolumeAutomationCmd)
+	mediaCamcorderProfileCmd.AddCommand(mediaCamcorderProfileToStringCmd)
 	mediaCamcorderProfileGet1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCamcorderProfileCmd.AddCommand(mediaCamcorderProfileGet1Cmd)
 	mediaCamcorderProfileGet2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -28851,6 +32492,7 @@ func init() {
 	mediaImageWriterCmd.AddCommand(mediaImageWriterGetWidthCmd)
 	mediaImageWriterQueueInputImageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageWriterCmd.AddCommand(mediaImageWriterQueueInputImageCmd)
+	mediaImageWriterCmd.AddCommand(mediaImageWriterToStringCmd)
 	mediaImageWriterNewInstance2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageWriterNewInstance2Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaImageWriterCmd.AddCommand(mediaImageWriterNewInstance2Cmd)
@@ -28873,9 +32515,11 @@ func init() {
 	mediaImageWriterBuilderSetWidthAndHeightCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaImageWriterBuilderSetWidthAndHeightCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaImageWriterBuilderCmd.AddCommand(mediaImageWriterBuilderSetWidthAndHeightCmd)
+	mediaImageWriterBuilderCmd.AddCommand(mediaImageWriterBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaImageWriterBuilderCmd)
 	mediaImageWriterOnImageReleasedListenerOnImageReleasedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageWriterOnImageReleasedListenerCmd.AddCommand(mediaImageWriterOnImageReleasedListenerOnImageReleasedCmd)
+	mediaImageWriterOnImageReleasedListenerCmd.AddCommand(mediaImageWriterOnImageReleasedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaImageWriterOnImageReleasedListenerCmd)
 	mediaCodecConfigure4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecConfigure4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28955,6 +32599,7 @@ func init() {
 	mediaCodecCmd.AddCommand(mediaCodecSignalEndOfInputStreamCmd)
 	mediaCodecCmd.AddCommand(mediaCodecStartCmd)
 	mediaCodecCmd.AddCommand(mediaCodecStopCmd)
+	mediaCodecCmd.AddCommand(mediaCodecToStringCmd)
 	mediaCodecCreateByCodecNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaCodecCmd.AddCommand(mediaCodecCreateByCodecNameCmd)
 	mediaCodecCreateDecoderByTypeCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -28970,6 +32615,7 @@ func init() {
 	mediaCodecBufferInfoSetCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaCodecBufferInfoSetCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	mediaCodecBufferInfoCmd.AddCommand(mediaCodecBufferInfoSetCmd)
+	mediaCodecBufferInfoCmd.AddCommand(mediaCodecBufferInfoToStringCmd)
 	mediaCmd.AddCommand(mediaCodecBufferInfoCmd)
 	mediaCodecCallbackOnCryptoErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecCallbackOnCryptoErrorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28990,17 +32636,20 @@ func init() {
 	mediaCodecCallbackOnOutputFormatChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecCallbackOnOutputFormatChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaCodecCallbackCmd.AddCommand(mediaCodecCallbackOnOutputFormatChangedCmd)
+	mediaCodecCallbackCmd.AddCommand(mediaCodecCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaCodecCallbackCmd)
 	mediaCodecCodecExceptionCmd.AddCommand(mediaCodecCodecExceptionGetDiagnosticInfoCmd)
 	mediaCodecCodecExceptionCmd.AddCommand(mediaCodecCodecExceptionGetErrorCodeCmd)
 	mediaCodecCodecExceptionCmd.AddCommand(mediaCodecCodecExceptionIsRecoverableCmd)
 	mediaCodecCodecExceptionCmd.AddCommand(mediaCodecCodecExceptionIsTransientCmd)
+	mediaCodecCodecExceptionCmd.AddCommand(mediaCodecCodecExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaCodecCodecExceptionCmd)
 	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionGetCryptoInfoCmd)
 	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionGetErrorCodeCmd)
 	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionGetErrorContextCmd)
 	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionGetOemErrorCmd)
 	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionGetVendorErrorCmd)
+	mediaCodecCryptoExceptionCmd.AddCommand(mediaCodecCryptoExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaCodecCryptoExceptionCmd)
 	mediaCodecCryptoInfoCmd.AddCommand(mediaCodecCryptoInfoGetPatternCmd)
 	mediaCodecCryptoInfoSetCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -29014,22 +32663,31 @@ func init() {
 	mediaCodecCryptoInfoCmd.AddCommand(mediaCodecCryptoInfoSetPatternCmd)
 	mediaCodecCryptoInfoCmd.AddCommand(mediaCodecCryptoInfoToStringCmd)
 	mediaCmd.AddCommand(mediaCodecCryptoInfoCmd)
+	mediaCodecIncompatibleWithBlockModelExceptionCmd.AddCommand(mediaCodecIncompatibleWithBlockModelExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCodecIncompatibleWithBlockModelExceptionCmd)
+	mediaCodecInvalidBufferFlagsExceptionCmd.AddCommand(mediaCodecInvalidBufferFlagsExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaCodecInvalidBufferFlagsExceptionCmd)
 	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockIsMappableCmd)
 	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockMapCmd)
 	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockRecycleCmd)
+	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockToStringCmd)
 	mediaCodecLinearBlockIsCodecCopyFreeCompatibleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockIsCodecCopyFreeCompatibleCmd)
 	mediaCodecLinearBlockObtainCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecLinearBlockObtainCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaCodecLinearBlockCmd.AddCommand(mediaCodecLinearBlockObtainCmd)
 	mediaCmd.AddCommand(mediaCodecLinearBlockCmd)
+	mediaCodecMetricsConstantsCmd.AddCommand(mediaCodecMetricsConstantsToStringCmd)
+	mediaCmd.AddCommand(mediaCodecMetricsConstantsCmd)
 	mediaCodecOnFirstTunnelFrameReadyListenerOnFirstTunnelFrameReadyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecOnFirstTunnelFrameReadyListenerCmd.AddCommand(mediaCodecOnFirstTunnelFrameReadyListenerOnFirstTunnelFrameReadyCmd)
+	mediaCodecOnFirstTunnelFrameReadyListenerCmd.AddCommand(mediaCodecOnFirstTunnelFrameReadyListenerToStringCmd)
 	mediaCmd.AddCommand(mediaCodecOnFirstTunnelFrameReadyListenerCmd)
 	mediaCodecOnFrameRenderedListenerOnFrameRenderedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecOnFrameRenderedListenerOnFrameRenderedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaCodecOnFrameRenderedListenerOnFrameRenderedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaCodecOnFrameRenderedListenerCmd.AddCommand(mediaCodecOnFrameRenderedListenerOnFrameRenderedCmd)
+	mediaCodecOnFrameRenderedListenerCmd.AddCommand(mediaCodecOnFrameRenderedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaCodecOnFrameRenderedListenerCmd)
 	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameGetBufferInfosCmd)
 	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameGetChangedKeysCmd)
@@ -29038,12 +32696,14 @@ func init() {
 	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameGetHardwareBufferCmd)
 	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameGetLinearBlockCmd)
 	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameGetPresentationTimeUsCmd)
+	mediaCodecOutputFrameCmd.AddCommand(mediaCodecOutputFrameToStringCmd)
 	mediaCmd.AddCommand(mediaCodecOutputFrameCmd)
 	mediaCodecParameterDescriptorEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecParameterDescriptorCmd.AddCommand(mediaCodecParameterDescriptorEqualsCmd)
 	mediaCodecParameterDescriptorCmd.AddCommand(mediaCodecParameterDescriptorGetNameCmd)
 	mediaCodecParameterDescriptorCmd.AddCommand(mediaCodecParameterDescriptorGetTypeCmd)
 	mediaCodecParameterDescriptorCmd.AddCommand(mediaCodecParameterDescriptorHashCodeCmd)
+	mediaCodecParameterDescriptorCmd.AddCommand(mediaCodecParameterDescriptorToStringCmd)
 	mediaCmd.AddCommand(mediaCodecParameterDescriptorCmd)
 	mediaCodecQueueRequestCmd.AddCommand(mediaCodecQueueRequestQueueCmd)
 	mediaCodecQueueRequestSetEncryptedLinearBlockCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29073,6 +32733,7 @@ func init() {
 	mediaCodecQueueRequestSetStringParameterCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaCodecQueueRequestSetStringParameterCmd.Flags().String("arg1", "", "arg1 (string)")
 	mediaCodecQueueRequestCmd.AddCommand(mediaCodecQueueRequestSetStringParameterCmd)
+	mediaCodecQueueRequestCmd.AddCommand(mediaCodecQueueRequestToStringCmd)
 	mediaCmd.AddCommand(mediaCodecQueueRequestCmd)
 	mediaSession2CommandNewSession2CommandCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSession2CommandCmd.AddCommand(mediaSession2CommandNewSession2CommandCmd)
@@ -29093,9 +32754,12 @@ func init() {
 	mediaSession2CommandWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2CommandWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaSession2CommandCmd.AddCommand(mediaSession2CommandWriteToParcelCmd)
+	mediaSession2CommandToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaSession2CommandCmd.AddCommand(mediaSession2CommandToStringCmd)
 	mediaCmd.AddCommand(mediaSession2CommandCmd)
 	mediaSession2CommandResultCmd.AddCommand(mediaSession2CommandResultGetResultCodeCmd)
 	mediaSession2CommandResultCmd.AddCommand(mediaSession2CommandResultGetResultDataCmd)
+	mediaSession2CommandResultCmd.AddCommand(mediaSession2CommandResultToStringCmd)
 	mediaCmd.AddCommand(mediaSession2CommandResultCmd)
 	mediaVolumeProviderCmd.AddCommand(mediaVolumeProviderGetCurrentVolumeCmd)
 	mediaVolumeProviderCmd.AddCommand(mediaVolumeProviderGetMaxVolumeCmd)
@@ -29107,6 +32771,7 @@ func init() {
 	mediaVolumeProviderCmd.AddCommand(mediaVolumeProviderOnSetVolumeToCmd)
 	mediaVolumeProviderSetCurrentVolumeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaVolumeProviderCmd.AddCommand(mediaVolumeProviderSetCurrentVolumeCmd)
+	mediaVolumeProviderCmd.AddCommand(mediaVolumeProviderToStringCmd)
 	mediaCmd.AddCommand(mediaVolumeProviderCmd)
 	mediaCodecInfoCmd.AddCommand(mediaCodecInfoGetCanonicalNameCmd)
 	mediaCodecInfoGetCapabilitiesForTypeCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -29119,6 +32784,7 @@ func init() {
 	mediaCodecInfoCmd.AddCommand(mediaCodecInfoIsHardwareAcceleratedCmd)
 	mediaCodecInfoCmd.AddCommand(mediaCodecInfoIsSoftwareOnlyCmd)
 	mediaCodecInfoCmd.AddCommand(mediaCodecInfoIsVendorCmd)
+	mediaCodecInfoCmd.AddCommand(mediaCodecInfoToStringCmd)
 	mediaCmd.AddCommand(mediaCodecInfoCmd)
 	mediaCodecInfoAudioCapabilitiesCmd.AddCommand(mediaCodecInfoAudioCapabilitiesGetBitrateRangeCmd)
 	mediaCodecInfoAudioCapabilitiesCmd.AddCommand(mediaCodecInfoAudioCapabilitiesGetInputChannelCountRangesCmd)
@@ -29128,6 +32794,7 @@ func init() {
 	mediaCodecInfoAudioCapabilitiesCmd.AddCommand(mediaCodecInfoAudioCapabilitiesGetSupportedSampleRatesCmd)
 	mediaCodecInfoAudioCapabilitiesIsSampleRateSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecInfoAudioCapabilitiesCmd.AddCommand(mediaCodecInfoAudioCapabilitiesIsSampleRateSupportedCmd)
+	mediaCodecInfoAudioCapabilitiesCmd.AddCommand(mediaCodecInfoAudioCapabilitiesToStringCmd)
 	mediaCmd.AddCommand(mediaCodecInfoAudioCapabilitiesCmd)
 	mediaCodecInfoCodecCapabilitiesCmd.AddCommand(mediaCodecInfoCodecCapabilitiesGetAudioCapabilitiesCmd)
 	mediaCodecInfoCodecCapabilitiesCmd.AddCommand(mediaCodecInfoCodecCapabilitiesGetDefaultFormatCmd)
@@ -29141,6 +32808,7 @@ func init() {
 	mediaCodecInfoCodecCapabilitiesCmd.AddCommand(mediaCodecInfoCodecCapabilitiesIsFeatureSupportedCmd)
 	mediaCodecInfoCodecCapabilitiesIsFormatSupportedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecInfoCodecCapabilitiesCmd.AddCommand(mediaCodecInfoCodecCapabilitiesIsFormatSupportedCmd)
+	mediaCodecInfoCodecCapabilitiesCmd.AddCommand(mediaCodecInfoCodecCapabilitiesToStringCmd)
 	mediaCodecInfoCodecCapabilitiesCreateFromProfileLevelCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaCodecInfoCodecCapabilitiesCreateFromProfileLevelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaCodecInfoCodecCapabilitiesCreateFromProfileLevelCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -29149,11 +32817,13 @@ func init() {
 	mediaCodecInfoCodecProfileLevelEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCodecInfoCodecProfileLevelCmd.AddCommand(mediaCodecInfoCodecProfileLevelEqualsCmd)
 	mediaCodecInfoCodecProfileLevelCmd.AddCommand(mediaCodecInfoCodecProfileLevelHashCodeCmd)
+	mediaCodecInfoCodecProfileLevelCmd.AddCommand(mediaCodecInfoCodecProfileLevelToStringCmd)
 	mediaCmd.AddCommand(mediaCodecInfoCodecProfileLevelCmd)
 	mediaCodecInfoEncoderCapabilitiesCmd.AddCommand(mediaCodecInfoEncoderCapabilitiesGetComplexityRangeCmd)
 	mediaCodecInfoEncoderCapabilitiesCmd.AddCommand(mediaCodecInfoEncoderCapabilitiesGetQualityRangeCmd)
 	mediaCodecInfoEncoderCapabilitiesIsBitrateModeSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecInfoEncoderCapabilitiesCmd.AddCommand(mediaCodecInfoEncoderCapabilitiesIsBitrateModeSupportedCmd)
+	mediaCodecInfoEncoderCapabilitiesCmd.AddCommand(mediaCodecInfoEncoderCapabilitiesToStringCmd)
 	mediaCmd.AddCommand(mediaCodecInfoEncoderCapabilitiesCmd)
 	mediaCodecInfoVideoCapabilitiesAreSizeAndRateSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecInfoVideoCapabilitiesAreSizeAndRateSupportedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -29179,6 +32849,7 @@ func init() {
 	mediaCodecInfoVideoCapabilitiesIsSizeSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecInfoVideoCapabilitiesIsSizeSupportedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaCodecInfoVideoCapabilitiesCmd.AddCommand(mediaCodecInfoVideoCapabilitiesIsSizeSupportedCmd)
+	mediaCodecInfoVideoCapabilitiesCmd.AddCommand(mediaCodecInfoVideoCapabilitiesToStringCmd)
 	mediaCmd.AddCommand(mediaCodecInfoVideoCapabilitiesCmd)
 	mediaCryptoExceptionNewCryptoExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaCryptoExceptionCmd.AddCommand(mediaCryptoExceptionNewCryptoExceptionCmd)
@@ -29188,6 +32859,8 @@ func init() {
 	mediaCryptoExceptionCmd.AddCommand(mediaCryptoExceptionGetOemErrorCmd)
 	mediaCryptoExceptionGetVendorErrorCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCryptoExceptionCmd.AddCommand(mediaCryptoExceptionGetVendorErrorCmd)
+	mediaCryptoExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaCryptoExceptionCmd.AddCommand(mediaCryptoExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaCryptoExceptionCmd)
 	mediaFormatCmd.AddCommand(mediaFormatNewFormatCmd)
 	mediaFormatContainsFeatureCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -29291,6 +32964,7 @@ func init() {
 	mediaFormatQpOffsetRectSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaFormatQpOffsetRectSetCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaFormatQpOffsetRectCmd.AddCommand(mediaFormatQpOffsetRectSetCmd)
+	mediaFormatQpOffsetRectCmd.AddCommand(mediaFormatQpOffsetRectToStringCmd)
 	mediaCmd.AddCommand(mediaFormatQpOffsetRectCmd)
 	mediaExifInterfaceNewExifInterfaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaExifInterfaceCmd.AddCommand(mediaExifInterfaceNewExifInterfaceCmd)
@@ -29346,6 +33020,8 @@ func init() {
 	mediaExifInterfaceSetAttributeCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaExifInterfaceSetAttributeCmd.Flags().String("arg1", "", "arg1 (string)")
 	mediaExifInterfaceCmd.AddCommand(mediaExifInterfaceSetAttributeCmd)
+	mediaExifInterfaceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaExifInterfaceCmd.AddCommand(mediaExifInterfaceToStringCmd)
 	mediaExifInterfaceIsSupportedMimeTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaExifInterfaceIsSupportedMimeTypeCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaExifInterfaceCmd.AddCommand(mediaExifInterfaceIsSupportedMimeTypeCmd)
@@ -29356,6 +33032,7 @@ func init() {
 	mediaDataSourceReadAtCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaDataSourceReadAtCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	mediaDataSourceCmd.AddCommand(mediaDataSourceReadAtCmd)
+	mediaDataSourceCmd.AddCommand(mediaDataSourceToStringCmd)
 	mediaCmd.AddCommand(mediaDataSourceCmd)
 	mediaAudioProfileCmd.AddCommand(mediaAudioProfileDescribeContentsCmd)
 	mediaAudioProfileEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29409,6 +33086,7 @@ func init() {
 	mediaJetPlayerCmd.AddCommand(mediaJetPlayerSetMuteFlagsCmd)
 	mediaJetPlayerTriggerClipCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaJetPlayerCmd.AddCommand(mediaJetPlayerTriggerClipCmd)
+	mediaJetPlayerCmd.AddCommand(mediaJetPlayerToStringCmd)
 	mediaJetPlayerCmd.AddCommand(mediaJetPlayerGetJetPlayerCmd)
 	mediaJetPlayerCmd.AddCommand(mediaJetPlayerGetMaxTracksCmd)
 	mediaCmd.AddCommand(mediaJetPlayerCmd)
@@ -29429,6 +33107,7 @@ func init() {
 	mediaJetPlayerOnJetEventListenerOnJetUserIdUpdateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaJetPlayerOnJetEventListenerOnJetUserIdUpdateCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaJetPlayerOnJetEventListenerCmd.AddCommand(mediaJetPlayerOnJetEventListenerOnJetUserIdUpdateCmd)
+	mediaJetPlayerOnJetEventListenerCmd.AddCommand(mediaJetPlayerOnJetEventListenerToStringCmd)
 	mediaCmd.AddCommand(mediaJetPlayerOnJetEventListenerCmd)
 	mediaAudioMixerAttributesCmd.AddCommand(mediaAudioMixerAttributesDescribeContentsCmd)
 	mediaAudioMixerAttributesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29444,6 +33123,7 @@ func init() {
 	mediaAudioMixerAttributesBuilderCmd.AddCommand(mediaAudioMixerAttributesBuilderBuildCmd)
 	mediaAudioMixerAttributesBuilderSetMixerBehaviorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioMixerAttributesBuilderCmd.AddCommand(mediaAudioMixerAttributesBuilderSetMixerBehaviorCmd)
+	mediaAudioMixerAttributesBuilderCmd.AddCommand(mediaAudioMixerAttributesBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioMixerAttributesBuilderCmd)
 	mediaAudioTrackNewAudioTrackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackNewAudioTrackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29640,6 +33320,8 @@ func init() {
 	mediaAudioTrackWrite4_4Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaAudioTrackWrite4_4Cmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	mediaAudioTrackCmd.AddCommand(mediaAudioTrackWrite4_4Cmd)
+	mediaAudioTrackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaAudioTrackCmd.AddCommand(mediaAudioTrackToStringCmd)
 	mediaAudioTrackGetMaxVolumeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaAudioTrackCmd.AddCommand(mediaAudioTrackGetMaxVolumeCmd)
 	mediaAudioTrackGetMinBufferSizeCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -29676,18 +33358,24 @@ func init() {
 	mediaAudioTrackBuilderCmd.AddCommand(mediaAudioTrackBuilderSetSessionIdCmd)
 	mediaAudioTrackBuilderSetTransferModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioTrackBuilderCmd.AddCommand(mediaAudioTrackBuilderSetTransferModeCmd)
+	mediaAudioTrackBuilderCmd.AddCommand(mediaAudioTrackBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioTrackBuilderCmd)
+	mediaAudioTrackMetricsConstantsCmd.AddCommand(mediaAudioTrackMetricsConstantsToStringCmd)
+	mediaCmd.AddCommand(mediaAudioTrackMetricsConstantsCmd)
 	mediaAudioTrackOnCodecFormatChangedListenerOnCodecFormatChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackOnCodecFormatChangedListenerOnCodecFormatChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaAudioTrackOnCodecFormatChangedListenerCmd.AddCommand(mediaAudioTrackOnCodecFormatChangedListenerOnCodecFormatChangedCmd)
+	mediaAudioTrackOnCodecFormatChangedListenerCmd.AddCommand(mediaAudioTrackOnCodecFormatChangedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaAudioTrackOnCodecFormatChangedListenerCmd)
 	mediaAudioTrackOnPlaybackPositionUpdateListenerOnMarkerReachedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackOnPlaybackPositionUpdateListenerCmd.AddCommand(mediaAudioTrackOnPlaybackPositionUpdateListenerOnMarkerReachedCmd)
 	mediaAudioTrackOnPlaybackPositionUpdateListenerOnPeriodicNotificationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackOnPlaybackPositionUpdateListenerCmd.AddCommand(mediaAudioTrackOnPlaybackPositionUpdateListenerOnPeriodicNotificationCmd)
+	mediaAudioTrackOnPlaybackPositionUpdateListenerCmd.AddCommand(mediaAudioTrackOnPlaybackPositionUpdateListenerToStringCmd)
 	mediaCmd.AddCommand(mediaAudioTrackOnPlaybackPositionUpdateListenerCmd)
 	mediaAudioTrackOnRoutingChangedListenerOnRoutingChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackOnRoutingChangedListenerCmd.AddCommand(mediaAudioTrackOnRoutingChangedListenerOnRoutingChangedCmd)
+	mediaAudioTrackOnRoutingChangedListenerCmd.AddCommand(mediaAudioTrackOnRoutingChangedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaAudioTrackOnRoutingChangedListenerCmd)
 	mediaAudioTrackStreamEventCallbackOnDataRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackStreamEventCallbackOnDataRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -29696,6 +33384,7 @@ func init() {
 	mediaAudioTrackStreamEventCallbackCmd.AddCommand(mediaAudioTrackStreamEventCallbackOnPresentationEndedCmd)
 	mediaAudioTrackStreamEventCallbackOnTearDownCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioTrackStreamEventCallbackCmd.AddCommand(mediaAudioTrackStreamEventCallbackOnTearDownCmd)
+	mediaAudioTrackStreamEventCallbackCmd.AddCommand(mediaAudioTrackStreamEventCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaAudioTrackStreamEventCallbackCmd)
 	mediaAudioPresentationCmd.AddCommand(mediaAudioPresentationDescribeContentsCmd)
 	mediaAudioPresentationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29726,8 +33415,10 @@ func init() {
 	mediaAudioPresentationBuilderCmd.AddCommand(mediaAudioPresentationBuilderSetMasteringIndicationCmd)
 	mediaAudioPresentationBuilderSetProgramIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaAudioPresentationBuilderCmd.AddCommand(mediaAudioPresentationBuilderSetProgramIdCmd)
+	mediaAudioPresentationBuilderCmd.AddCommand(mediaAudioPresentationBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaAudioPresentationBuilderCmd)
 	mediaCasStateExceptionCmd.AddCommand(mediaCasStateExceptionGetDiagnosticInfoCmd)
+	mediaCasStateExceptionCmd.AddCommand(mediaCasStateExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaCasStateExceptionCmd)
 	mediaVolumeShaperApplyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaVolumeShaperCmd.AddCommand(mediaVolumeShaperApplyCmd)
@@ -29737,6 +33428,7 @@ func init() {
 	mediaVolumeShaperReplaceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaVolumeShaperReplaceCmd.Flags().Bool("arg2", false, "arg2 (bool)")
 	mediaVolumeShaperCmd.AddCommand(mediaVolumeShaperReplaceCmd)
+	mediaVolumeShaperCmd.AddCommand(mediaVolumeShaperToStringCmd)
 	mediaCmd.AddCommand(mediaVolumeShaperCmd)
 	mediaVolumeShaperConfigurationCmd.AddCommand(mediaVolumeShaperConfigurationDescribeContentsCmd)
 	mediaVolumeShaperConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29771,12 +33463,14 @@ func init() {
 	mediaRouteListingPreferenceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouteListingPreferenceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaRouteListingPreferenceCmd.AddCommand(mediaRouteListingPreferenceWriteToParcelCmd)
+	mediaRouteListingPreferenceCmd.AddCommand(mediaRouteListingPreferenceToStringCmd)
 	mediaCmd.AddCommand(mediaRouteListingPreferenceCmd)
 	mediaRouteListingPreferenceBuilderCmd.AddCommand(mediaRouteListingPreferenceBuilderBuildCmd)
 	mediaRouteListingPreferenceBuilderSetLinkedItemComponentNameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouteListingPreferenceBuilderCmd.AddCommand(mediaRouteListingPreferenceBuilderSetLinkedItemComponentNameCmd)
 	mediaRouteListingPreferenceBuilderSetUseSystemOrderingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	mediaRouteListingPreferenceBuilderCmd.AddCommand(mediaRouteListingPreferenceBuilderSetUseSystemOrderingCmd)
+	mediaRouteListingPreferenceBuilderCmd.AddCommand(mediaRouteListingPreferenceBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaRouteListingPreferenceBuilderCmd)
 	mediaRouteListingPreferenceItemCmd.AddCommand(mediaRouteListingPreferenceItemDescribeContentsCmd)
 	mediaRouteListingPreferenceItemEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29790,13 +33484,16 @@ func init() {
 	mediaRouteListingPreferenceItemWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouteListingPreferenceItemWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaRouteListingPreferenceItemCmd.AddCommand(mediaRouteListingPreferenceItemWriteToParcelCmd)
+	mediaRouteListingPreferenceItemCmd.AddCommand(mediaRouteListingPreferenceItemToStringCmd)
 	mediaCmd.AddCommand(mediaRouteListingPreferenceItemCmd)
 	mediaMetadataEditorCmd.AddCommand(mediaMetadataEditorApplyCmd)
+	mediaMetadataEditorCmd.AddCommand(mediaMetadataEditorToStringCmd)
 	mediaCmd.AddCommand(mediaMetadataEditorCmd)
 	mediaEncoderProfilesCmd.AddCommand(mediaEncoderProfilesGetAudioProfilesCmd)
 	mediaEncoderProfilesCmd.AddCommand(mediaEncoderProfilesGetDefaultDurationSecondsCmd)
 	mediaEncoderProfilesCmd.AddCommand(mediaEncoderProfilesGetRecommendedFileFormatCmd)
 	mediaEncoderProfilesCmd.AddCommand(mediaEncoderProfilesGetVideoProfilesCmd)
+	mediaEncoderProfilesCmd.AddCommand(mediaEncoderProfilesToStringCmd)
 	mediaCmd.AddCommand(mediaEncoderProfilesCmd)
 	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileGetBitrateCmd)
 	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileGetChannelsCmd)
@@ -29804,6 +33501,7 @@ func init() {
 	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileGetMediaTypeCmd)
 	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileGetProfileCmd)
 	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileGetSampleRateCmd)
+	mediaEncoderProfilesAudioProfileCmd.AddCommand(mediaEncoderProfilesAudioProfileToStringCmd)
 	mediaCmd.AddCommand(mediaEncoderProfilesAudioProfileCmd)
 	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileGetBitDepthCmd)
 	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileGetBitrateCmd)
@@ -29815,7 +33513,13 @@ func init() {
 	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileGetMediaTypeCmd)
 	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileGetProfileCmd)
 	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileGetWidthCmd)
+	mediaEncoderProfilesVideoProfileCmd.AddCommand(mediaEncoderProfilesVideoProfileToStringCmd)
 	mediaCmd.AddCommand(mediaEncoderProfilesVideoProfileCmd)
+	mediaResourceBusyExceptionNewResourceBusyExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	mediaResourceBusyExceptionCmd.AddCommand(mediaResourceBusyExceptionNewResourceBusyExceptionCmd)
+	mediaResourceBusyExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaResourceBusyExceptionCmd.AddCommand(mediaResourceBusyExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaResourceBusyExceptionCmd)
 	mediaSession2BroadcastSessionCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2BroadcastSessionCommandCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaSession2Cmd.AddCommand(mediaSession2BroadcastSessionCommandCmd)
@@ -29833,6 +33537,7 @@ func init() {
 	mediaSession2Cmd.AddCommand(mediaSession2SendSessionCommandCmd)
 	mediaSession2SetPlaybackActiveCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	mediaSession2Cmd.AddCommand(mediaSession2SetPlaybackActiveCmd)
+	mediaSession2Cmd.AddCommand(mediaSession2ToStringCmd)
 	mediaCmd.AddCommand(mediaSession2Cmd)
 	mediaSession2BuilderCmd.AddCommand(mediaSession2BuilderBuildCmd)
 	mediaSession2BuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29844,6 +33549,7 @@ func init() {
 	mediaSession2BuilderSetSessionCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2BuilderSetSessionCallbackCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaSession2BuilderCmd.AddCommand(mediaSession2BuilderSetSessionCallbackCmd)
+	mediaSession2BuilderCmd.AddCommand(mediaSession2BuilderToStringCmd)
 	mediaCmd.AddCommand(mediaSession2BuilderCmd)
 	mediaSession2ControllerInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2ControllerInfoCmd.AddCommand(mediaSession2ControllerInfoEqualsCmd)
@@ -29874,6 +33580,7 @@ func init() {
 	mediaSession2SessionCallbackOnSessionCommandCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	mediaSession2SessionCallbackOnSessionCommandCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	mediaSession2SessionCallbackCmd.AddCommand(mediaSession2SessionCallbackOnSessionCommandCmd)
+	mediaSession2SessionCallbackCmd.AddCommand(mediaSession2SessionCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaSession2SessionCallbackCmd)
 	mediaRoute2ProviderServiceCmd.AddCommand(mediaRoute2ProviderServiceGetAllSessionInfoCmd)
 	mediaRoute2ProviderServiceGetSessionInfoCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -29920,6 +33627,7 @@ func init() {
 	mediaRoute2ProviderServiceOnTransferToRouteCmd.Flags().String("arg1", "", "arg1 (string)")
 	mediaRoute2ProviderServiceOnTransferToRouteCmd.Flags().String("arg2", "", "arg2 (string)")
 	mediaRoute2ProviderServiceCmd.AddCommand(mediaRoute2ProviderServiceOnTransferToRouteCmd)
+	mediaRoute2ProviderServiceCmd.AddCommand(mediaRoute2ProviderServiceToStringCmd)
 	mediaCmd.AddCommand(mediaRoute2ProviderServiceCmd)
 	mediaRouter2CancelScanRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2Cmd.AddCommand(mediaRouter2CancelScanRequestCmd)
@@ -29958,6 +33666,7 @@ func init() {
 	mediaRouter2Cmd.AddCommand(mediaRouter2UnregisterRouteCallbackCmd)
 	mediaRouter2UnregisterTransferCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2Cmd.AddCommand(mediaRouter2UnregisterTransferCallbackCmd)
+	mediaRouter2Cmd.AddCommand(mediaRouter2ToStringCmd)
 	mediaRouter2GetInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2Cmd.AddCommand(mediaRouter2GetInstance1Cmd)
 	mediaRouter2GetInstance4_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29968,10 +33677,14 @@ func init() {
 	mediaCmd.AddCommand(mediaRouter2Cmd)
 	mediaRouter2ControllerCallbackOnControllerUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2ControllerCallbackCmd.AddCommand(mediaRouter2ControllerCallbackOnControllerUpdatedCmd)
+	mediaRouter2ControllerCallbackCmd.AddCommand(mediaRouter2ControllerCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaRouter2ControllerCallbackCmd)
 	mediaRouter2OnGetControllerHintsListenerOnGetControllerHintsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2OnGetControllerHintsListenerCmd.AddCommand(mediaRouter2OnGetControllerHintsListenerOnGetControllerHintsCmd)
+	mediaRouter2OnGetControllerHintsListenerCmd.AddCommand(mediaRouter2OnGetControllerHintsListenerToStringCmd)
 	mediaCmd.AddCommand(mediaRouter2OnGetControllerHintsListenerCmd)
+	mediaRouter2RouteCallbackCmd.AddCommand(mediaRouter2RouteCallbackToStringCmd)
+	mediaCmd.AddCommand(mediaRouter2RouteCallbackCmd)
 	mediaRouter2RoutingControllerDeselectRouteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2RoutingControllerCmd.AddCommand(mediaRouter2RoutingControllerDeselectRouteCmd)
 	mediaRouter2RoutingControllerCmd.AddCommand(mediaRouter2RoutingControllerGetControlHintsCmd)
@@ -29994,7 +33707,10 @@ func init() {
 	mediaRouter2RoutingControllerCmd.AddCommand(mediaRouter2RoutingControllerWasTransferInitiatedBySelfCmd)
 	mediaCmd.AddCommand(mediaRouter2RoutingControllerCmd)
 	mediaRouter2ScanRequestCmd.AddCommand(mediaRouter2ScanRequestIsScreenOffScanCmd)
+	mediaRouter2ScanRequestCmd.AddCommand(mediaRouter2ScanRequestToStringCmd)
 	mediaCmd.AddCommand(mediaRouter2ScanRequestCmd)
+	mediaRouter2ScanTokenCmd.AddCommand(mediaRouter2ScanTokenToStringCmd)
+	mediaCmd.AddCommand(mediaRouter2ScanTokenCmd)
 	mediaRouter2TransferCallbackOnStopCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2TransferCallbackCmd.AddCommand(mediaRouter2TransferCallbackOnStopCmd)
 	mediaRouter2TransferCallbackOnTransferCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -30002,8 +33718,11 @@ func init() {
 	mediaRouter2TransferCallbackCmd.AddCommand(mediaRouter2TransferCallbackOnTransferCmd)
 	mediaRouter2TransferCallbackOnTransferFailureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaRouter2TransferCallbackCmd.AddCommand(mediaRouter2TransferCallbackOnTransferFailureCmd)
+	mediaRouter2TransferCallbackCmd.AddCommand(mediaRouter2TransferCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaRouter2TransferCallbackCmd)
 	mediaThumbnailUtilsCmd.AddCommand(mediaThumbnailUtilsNewThumbnailUtilsCmd)
+	mediaThumbnailUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaThumbnailUtilsCmd.AddCommand(mediaThumbnailUtilsToStringCmd)
 	mediaThumbnailUtilsCreateAudioThumbnail3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaThumbnailUtilsCreateAudioThumbnail3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaThumbnailUtilsCreateAudioThumbnail3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -30100,6 +33819,7 @@ func init() {
 	mediaRoutingSessionInfoBuilderCmd.AddCommand(mediaRoutingSessionInfoBuilderSetVolumeHandlingCmd)
 	mediaRoutingSessionInfoBuilderSetVolumeMaxCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaRoutingSessionInfoBuilderCmd.AddCommand(mediaRoutingSessionInfoBuilderSetVolumeMaxCmd)
+	mediaRoutingSessionInfoBuilderCmd.AddCommand(mediaRoutingSessionInfoBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaRoutingSessionInfoBuilderCmd)
 	mediaAudioRecordingMonitorCmd.AddCommand(mediaAudioRecordingMonitorGetActiveRecordingConfigurationCmd)
 	mediaAudioRecordingMonitorRegisterAudioRecordingCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -30107,6 +33827,7 @@ func init() {
 	mediaAudioRecordingMonitorCmd.AddCommand(mediaAudioRecordingMonitorRegisterAudioRecordingCallbackCmd)
 	mediaAudioRecordingMonitorUnregisterAudioRecordingCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioRecordingMonitorCmd.AddCommand(mediaAudioRecordingMonitorUnregisterAudioRecordingCallbackCmd)
+	mediaAudioRecordingMonitorCmd.AddCommand(mediaAudioRecordingMonitorToStringCmd)
 	mediaCmd.AddCommand(mediaAudioRecordingMonitorCmd)
 	mediaImageReaderCmd.AddCommand(mediaImageReaderAcquireLatestImageCmd)
 	mediaImageReaderCmd.AddCommand(mediaImageReaderAcquireNextImageCmd)
@@ -30120,6 +33841,7 @@ func init() {
 	mediaImageReaderCmd.AddCommand(mediaImageReaderGetSurfaceCmd)
 	mediaImageReaderCmd.AddCommand(mediaImageReaderGetUsageCmd)
 	mediaImageReaderCmd.AddCommand(mediaImageReaderGetWidthCmd)
+	mediaImageReaderCmd.AddCommand(mediaImageReaderToStringCmd)
 	mediaImageReaderNewInstance4Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaImageReaderNewInstance4Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaImageReaderNewInstance4Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -30143,9 +33865,11 @@ func init() {
 	mediaImageReaderBuilderCmd.AddCommand(mediaImageReaderBuilderSetMaxImagesCmd)
 	mediaImageReaderBuilderSetUsageCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageReaderBuilderCmd.AddCommand(mediaImageReaderBuilderSetUsageCmd)
+	mediaImageReaderBuilderCmd.AddCommand(mediaImageReaderBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaImageReaderBuilderCmd)
 	mediaImageReaderOnImageAvailableListenerOnImageAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaImageReaderOnImageAvailableListenerCmd.AddCommand(mediaImageReaderOnImageAvailableListenerOnImageAvailableCmd)
+	mediaImageReaderOnImageAvailableListenerCmd.AddCommand(mediaImageReaderOnImageAvailableListenerToStringCmd)
 	mediaCmd.AddCommand(mediaImageReaderOnImageAvailableListenerCmd)
 	mediaTimestampNewTimestampCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaTimestampNewTimestampCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -30179,6 +33903,7 @@ func init() {
 	mediaRouteDiscoveryPreferenceBuilderCmd.AddCommand(mediaRouteDiscoveryPreferenceBuilderBuildCmd)
 	mediaRouteDiscoveryPreferenceBuilderSetShouldPerformActiveScanCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	mediaRouteDiscoveryPreferenceBuilderCmd.AddCommand(mediaRouteDiscoveryPreferenceBuilderSetShouldPerformActiveScanCmd)
+	mediaRouteDiscoveryPreferenceBuilderCmd.AddCommand(mediaRouteDiscoveryPreferenceBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaRouteDiscoveryPreferenceBuilderCmd)
 	mediaAudioTimestampCmd.AddCommand(mediaAudioTimestampNewAudioTimestampCmd)
 	mediaAudioTimestampDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -30196,9 +33921,11 @@ func init() {
 	mediaAudioRoutingCmd.AddCommand(mediaAudioRoutingRemoveOnRoutingChangedListenerCmd)
 	mediaAudioRoutingSetPreferredDeviceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioRoutingCmd.AddCommand(mediaAudioRoutingSetPreferredDeviceCmd)
+	mediaAudioRoutingCmd.AddCommand(mediaAudioRoutingToStringCmd)
 	mediaCmd.AddCommand(mediaAudioRoutingCmd)
 	mediaAudioRoutingOnRoutingChangedListenerOnRoutingChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioRoutingOnRoutingChangedListenerCmd.AddCommand(mediaAudioRoutingOnRoutingChangedListenerOnRoutingChangedCmd)
+	mediaAudioRoutingOnRoutingChangedListenerCmd.AddCommand(mediaAudioRoutingOnRoutingChangedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaAudioRoutingOnRoutingChangedListenerCmd)
 	mediaSpatializerAddOnHeadTrackerAvailableListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSpatializerAddOnHeadTrackerAvailableListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -30218,10 +33945,12 @@ func init() {
 	mediaSpatializerCmd.AddCommand(mediaSpatializerRemoveOnHeadTrackerAvailableListenerCmd)
 	mediaSpatializerRemoveOnSpatializerStateChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSpatializerCmd.AddCommand(mediaSpatializerRemoveOnSpatializerStateChangedListenerCmd)
+	mediaSpatializerCmd.AddCommand(mediaSpatializerToStringCmd)
 	mediaCmd.AddCommand(mediaSpatializerCmd)
 	mediaSpatializerOnHeadTrackerAvailableListenerOnHeadTrackerAvailableChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSpatializerOnHeadTrackerAvailableListenerOnHeadTrackerAvailableChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	mediaSpatializerOnHeadTrackerAvailableListenerCmd.AddCommand(mediaSpatializerOnHeadTrackerAvailableListenerOnHeadTrackerAvailableChangedCmd)
+	mediaSpatializerOnHeadTrackerAvailableListenerCmd.AddCommand(mediaSpatializerOnHeadTrackerAvailableListenerToStringCmd)
 	mediaCmd.AddCommand(mediaSpatializerOnHeadTrackerAvailableListenerCmd)
 	mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerAvailableChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerAvailableChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -30229,6 +33958,7 @@ func init() {
 	mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerEnabledChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerEnabledChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	mediaSpatializerOnSpatializerStateChangedListenerCmd.AddCommand(mediaSpatializerOnSpatializerStateChangedListenerOnSpatializerEnabledChangedCmd)
+	mediaSpatializerOnSpatializerStateChangedListenerCmd.AddCommand(mediaSpatializerOnSpatializerStateChangedListenerToStringCmd)
 	mediaCmd.AddCommand(mediaSpatializerOnSpatializerStateChangedListenerCmd)
 	mediaSyncCmd.AddCommand(mediaSyncNewSyncCmd)
 	mediaSyncCreateInputSurfaceCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -30255,17 +33985,33 @@ func init() {
 	mediaSyncSetSyncParamsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaSyncSetSyncParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSyncCmd.AddCommand(mediaSyncSetSyncParamsCmd)
+	mediaSyncToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaSyncCmd.AddCommand(mediaSyncToStringCmd)
 	mediaCmd.AddCommand(mediaSyncCmd)
+	mediaSyncCallbackCmd.AddCommand(mediaSyncCallbackToStringCmd)
+	mediaCmd.AddCommand(mediaSyncCallbackCmd)
 	mediaSyncOnErrorListenerOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSyncOnErrorListenerOnErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaSyncOnErrorListenerOnErrorCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaSyncOnErrorListenerCmd.AddCommand(mediaSyncOnErrorListenerOnErrorCmd)
+	mediaSyncOnErrorListenerCmd.AddCommand(mediaSyncOnErrorListenerToStringCmd)
 	mediaCmd.AddCommand(mediaSyncOnErrorListenerCmd)
 	mediaMicrophoneDirectionSetPreferredMicrophoneDirectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaMicrophoneDirectionCmd.AddCommand(mediaMicrophoneDirectionSetPreferredMicrophoneDirectionCmd)
 	mediaMicrophoneDirectionSetPreferredMicrophoneFieldDimensionCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	mediaMicrophoneDirectionCmd.AddCommand(mediaMicrophoneDirectionSetPreferredMicrophoneFieldDimensionCmd)
+	mediaMicrophoneDirectionCmd.AddCommand(mediaMicrophoneDirectionToStringCmd)
 	mediaCmd.AddCommand(mediaMicrophoneDirectionCmd)
+	mediaUnsupportedSchemeExceptionNewUnsupportedSchemeExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	mediaUnsupportedSchemeExceptionCmd.AddCommand(mediaUnsupportedSchemeExceptionNewUnsupportedSchemeExceptionCmd)
+	mediaUnsupportedSchemeExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaUnsupportedSchemeExceptionCmd.AddCommand(mediaUnsupportedSchemeExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaUnsupportedSchemeExceptionCmd)
+	mediaDeniedByServerExceptionNewDeniedByServerExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	mediaDeniedByServerExceptionCmd.AddCommand(mediaDeniedByServerExceptionNewDeniedByServerExceptionCmd)
+	mediaDeniedByServerExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaDeniedByServerExceptionCmd.AddCommand(mediaDeniedByServerExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaDeniedByServerExceptionCmd)
 	mediaFaceDetectorNewFaceDetectorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaFaceDetectorNewFaceDetectorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaFaceDetectorNewFaceDetectorCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -30274,6 +34020,8 @@ func init() {
 	mediaFaceDetectorFindFacesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaFaceDetectorFindFacesCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaFaceDetectorCmd.AddCommand(mediaFaceDetectorFindFacesCmd)
+	mediaFaceDetectorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaFaceDetectorCmd.AddCommand(mediaFaceDetectorToStringCmd)
 	mediaCmd.AddCommand(mediaFaceDetectorCmd)
 	mediaFaceDetectorFaceCmd.AddCommand(mediaFaceDetectorFaceConfidenceCmd)
 	mediaFaceDetectorFaceCmd.AddCommand(mediaFaceDetectorFaceEyesDistanceCmd)
@@ -30281,6 +34029,7 @@ func init() {
 	mediaFaceDetectorFaceCmd.AddCommand(mediaFaceDetectorFaceGetMidPointCmd)
 	mediaFaceDetectorFacePoseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaFaceDetectorFaceCmd.AddCommand(mediaFaceDetectorFacePoseCmd)
+	mediaFaceDetectorFaceCmd.AddCommand(mediaFaceDetectorFaceToStringCmd)
 	mediaCmd.AddCommand(mediaFaceDetectorFaceCmd)
 	mediaSession2CommandGroupCmd.AddCommand(mediaSession2CommandGroupDescribeContentsCmd)
 	mediaSession2CommandGroupCmd.AddCommand(mediaSession2CommandGroupGetCommandsCmd)
@@ -30291,14 +34040,18 @@ func init() {
 	mediaSession2CommandGroupWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2CommandGroupWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaSession2CommandGroupCmd.AddCommand(mediaSession2CommandGroupWriteToParcelCmd)
+	mediaSession2CommandGroupCmd.AddCommand(mediaSession2CommandGroupToStringCmd)
 	mediaCmd.AddCommand(mediaSession2CommandGroupCmd)
 	mediaSession2CommandGroupBuilderAddCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2CommandGroupBuilderCmd.AddCommand(mediaSession2CommandGroupBuilderAddCommandCmd)
 	mediaSession2CommandGroupBuilderCmd.AddCommand(mediaSession2CommandGroupBuilderBuildCmd)
 	mediaSession2CommandGroupBuilderRemoveCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2CommandGroupBuilderCmd.AddCommand(mediaSession2CommandGroupBuilderRemoveCommandCmd)
+	mediaSession2CommandGroupBuilderCmd.AddCommand(mediaSession2CommandGroupBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaSession2CommandGroupBuilderCmd)
 	mediaCameraProfileCmd.AddCommand(mediaCameraProfileNewCameraProfileCmd)
+	mediaCameraProfileToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaCameraProfileCmd.AddCommand(mediaCameraProfileToStringCmd)
 	mediaCameraProfileGetJpegEncodingQualityParameter1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCameraProfileGetJpegEncodingQualityParameter1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCameraProfileCmd.AddCommand(mediaCameraProfileGetJpegEncodingQualityParameter1Cmd)
@@ -30309,7 +34062,16 @@ func init() {
 	mediaCmd.AddCommand(mediaCameraProfileCmd)
 	mediaCommunicationManagerCmd.AddCommand(mediaCommunicationManagerGetSession2TokensCmd)
 	mediaCommunicationManagerCmd.AddCommand(mediaCommunicationManagerGetVersionCmd)
+	mediaCommunicationManagerCmd.AddCommand(mediaCommunicationManagerToStringCmd)
 	mediaCmd.AddCommand(mediaCommunicationManagerCmd)
+	mediaDrmThrowableCmd.AddCommand(mediaDrmThrowableToStringCmd)
+	mediaCmd.AddCommand(mediaDrmThrowableCmd)
+	mediaFeatureCmd.AddCommand(mediaFeatureNewFeatureCmd)
+	mediaFeatureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaFeatureCmd.AddCommand(mediaFeatureToStringCmd)
+	mediaCmd.AddCommand(mediaFeatureCmd)
+	mediaFeatureHdrTypeCmd.AddCommand(mediaFeatureHdrTypeToStringCmd)
+	mediaCmd.AddCommand(mediaFeatureHdrTypeCmd)
 	mediaExtractorCmd.AddCommand(mediaExtractorNewExtractorCmd)
 	mediaExtractorAdvanceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaExtractorCmd.AddCommand(mediaExtractorAdvanceCmd)
@@ -30380,11 +34142,16 @@ func init() {
 	mediaExtractorUnselectTrackCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaExtractorUnselectTrackCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaExtractorCmd.AddCommand(mediaExtractorUnselectTrackCmd)
+	mediaExtractorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaExtractorCmd.AddCommand(mediaExtractorToStringCmd)
 	mediaCmd.AddCommand(mediaExtractorCmd)
 	mediaExtractorCasInfoCmd.AddCommand(mediaExtractorCasInfoGetPrivateDataCmd)
 	mediaExtractorCasInfoCmd.AddCommand(mediaExtractorCasInfoGetSessionCmd)
 	mediaExtractorCasInfoCmd.AddCommand(mediaExtractorCasInfoGetSystemIdCmd)
+	mediaExtractorCasInfoCmd.AddCommand(mediaExtractorCasInfoToStringCmd)
 	mediaCmd.AddCommand(mediaExtractorCasInfoCmd)
+	mediaExtractorMetricsConstantsCmd.AddCommand(mediaExtractorMetricsConstantsToStringCmd)
+	mediaCmd.AddCommand(mediaExtractorMetricsConstantsCmd)
 	mediaAudioPlaybackConfigurationCmd.AddCommand(mediaAudioPlaybackConfigurationDescribeContentsCmd)
 	mediaAudioPlaybackConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioPlaybackConfigurationCmd.AddCommand(mediaAudioPlaybackConfigurationEqualsCmd)
@@ -30400,11 +34167,16 @@ func init() {
 	mediaAudioDeviceCallbackCmd.AddCommand(mediaAudioDeviceCallbackOnAudioDevicesAddedCmd)
 	mediaAudioDeviceCallbackOnAudioDevicesRemovedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioDeviceCallbackCmd.AddCommand(mediaAudioDeviceCallbackOnAudioDevicesRemovedCmd)
+	mediaAudioDeviceCallbackCmd.AddCommand(mediaAudioDeviceCallbackToStringCmd)
 	mediaCmd.AddCommand(mediaAudioDeviceCallbackCmd)
+	mediaAudioMetadataCmd.AddCommand(mediaAudioMetadataToStringCmd)
 	mediaAudioMetadataCmd.AddCommand(mediaAudioMetadataCreateMapCmd)
 	mediaCmd.AddCommand(mediaAudioMetadataCmd)
+	mediaAudioMetadataFormatCmd.AddCommand(mediaAudioMetadataFormatToStringCmd)
+	mediaCmd.AddCommand(mediaAudioMetadataFormatCmd)
 	mediaAudioMetadataKeyCmd.AddCommand(mediaAudioMetadataKeyGetNameCmd)
 	mediaAudioMetadataKeyCmd.AddCommand(mediaAudioMetadataKeyGetValueClassCmd)
+	mediaAudioMetadataKeyCmd.AddCommand(mediaAudioMetadataKeyToStringCmd)
 	mediaCmd.AddCommand(mediaAudioMetadataKeyCmd)
 	mediaDrmExceptionNewDrmExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaDrmExceptionCmd.AddCommand(mediaDrmExceptionNewDrmExceptionCmd)
@@ -30414,6 +34186,8 @@ func init() {
 	mediaDrmExceptionCmd.AddCommand(mediaDrmExceptionGetOemErrorCmd)
 	mediaDrmExceptionGetVendorErrorCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaDrmExceptionCmd.AddCommand(mediaDrmExceptionGetVendorErrorCmd)
+	mediaDrmExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaDrmExceptionCmd.AddCommand(mediaDrmExceptionToStringCmd)
 	mediaCmd.AddCommand(mediaDrmExceptionCmd)
 	mediaAudioRecordingConfigurationCmd.AddCommand(mediaAudioRecordingConfigurationDescribeContentsCmd)
 	mediaAudioRecordingConfigurationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -30431,6 +34205,7 @@ func init() {
 	mediaAudioRecordingConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaAudioRecordingConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaAudioRecordingConfigurationCmd.AddCommand(mediaAudioRecordingConfigurationWriteToParcelCmd)
+	mediaAudioRecordingConfigurationCmd.AddCommand(mediaAudioRecordingConfigurationToStringCmd)
 	mediaCmd.AddCommand(mediaAudioRecordingConfigurationCmd)
 	mediaSoundPoolNewSoundPoolCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSoundPoolNewSoundPoolCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -30501,6 +34276,8 @@ func init() {
 	mediaSoundPoolUnloadCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaSoundPoolUnloadCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSoundPoolCmd.AddCommand(mediaSoundPoolUnloadCmd)
+	mediaSoundPoolToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaSoundPoolCmd.AddCommand(mediaSoundPoolToStringCmd)
 	mediaCmd.AddCommand(mediaSoundPoolCmd)
 	mediaSoundPoolBuilderCmd.AddCommand(mediaSoundPoolBuilderBuildCmd)
 	mediaSoundPoolBuilderSetAudioAttributesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -30511,11 +34288,13 @@ func init() {
 	mediaSoundPoolBuilderCmd.AddCommand(mediaSoundPoolBuilderSetContextCmd)
 	mediaSoundPoolBuilderSetMaxStreamsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaSoundPoolBuilderCmd.AddCommand(mediaSoundPoolBuilderSetMaxStreamsCmd)
+	mediaSoundPoolBuilderCmd.AddCommand(mediaSoundPoolBuilderToStringCmd)
 	mediaCmd.AddCommand(mediaSoundPoolBuilderCmd)
 	mediaSoundPoolOnLoadCompleteListenerOnLoadCompleteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSoundPoolOnLoadCompleteListenerOnLoadCompleteCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaSoundPoolOnLoadCompleteListenerOnLoadCompleteCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaSoundPoolOnLoadCompleteListenerCmd.AddCommand(mediaSoundPoolOnLoadCompleteListenerOnLoadCompleteCmd)
+	mediaSoundPoolOnLoadCompleteListenerCmd.AddCommand(mediaSoundPoolOnLoadCompleteListenerToStringCmd)
 	mediaCmd.AddCommand(mediaSoundPoolOnLoadCompleteListenerCmd)
 	mediaRatingCmd.AddCommand(mediaRatingDescribeContentsCmd)
 	mediaRatingCmd.AddCommand(mediaRatingGetPercentRatingCmd)
@@ -30553,9 +34332,11 @@ func init() {
 	mediaSession2ServiceCmd.AddCommand(mediaSession2ServiceOnUpdateNotificationCmd)
 	mediaSession2ServiceRemoveSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaSession2ServiceCmd.AddCommand(mediaSession2ServiceRemoveSessionCmd)
+	mediaSession2ServiceCmd.AddCommand(mediaSession2ServiceToStringCmd)
 	mediaCmd.AddCommand(mediaSession2ServiceCmd)
 	mediaSession2ServiceMediaNotificationCmd.AddCommand(mediaSession2ServiceMediaNotificationGetNotificationCmd)
 	mediaSession2ServiceMediaNotificationCmd.AddCommand(mediaSession2ServiceMediaNotificationGetNotificationIdCmd)
+	mediaSession2ServiceMediaNotificationCmd.AddCommand(mediaSession2ServiceMediaNotificationToStringCmd)
 	mediaCmd.AddCommand(mediaSession2ServiceMediaNotificationCmd)
 	mediaMetadataRetrieverCmd.AddCommand(mediaMetadataRetrieverNewMetadataRetrieverCmd)
 	mediaMetadataRetrieverCloseCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -30640,11 +34421,14 @@ func init() {
 	mediaMetadataRetrieverSetDataSource1_4Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaMetadataRetrieverSetDataSource1_4Cmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaMetadataRetrieverCmd.AddCommand(mediaMetadataRetrieverSetDataSource1_4Cmd)
+	mediaMetadataRetrieverToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaMetadataRetrieverCmd.AddCommand(mediaMetadataRetrieverToStringCmd)
 	mediaCmd.AddCommand(mediaMetadataRetrieverCmd)
 	mediaMetadataRetrieverBitmapParamsCmd.AddCommand(mediaMetadataRetrieverBitmapParamsGetActualConfigCmd)
 	mediaMetadataRetrieverBitmapParamsCmd.AddCommand(mediaMetadataRetrieverBitmapParamsGetPreferredConfigCmd)
 	mediaMetadataRetrieverBitmapParamsSetPreferredConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaMetadataRetrieverBitmapParamsCmd.AddCommand(mediaMetadataRetrieverBitmapParamsSetPreferredConfigCmd)
+	mediaMetadataRetrieverBitmapParamsCmd.AddCommand(mediaMetadataRetrieverBitmapParamsToStringCmd)
 	mediaCmd.AddCommand(mediaMetadataRetrieverBitmapParamsCmd)
 	mediaCodecListNewCodecListCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaCodecListCmd.AddCommand(mediaCodecListNewCodecListCmd)
@@ -30656,6 +34440,8 @@ func init() {
 	mediaCodecListCmd.AddCommand(mediaCodecListFindEncoderForFormatCmd)
 	mediaCodecListGetCodecInfosCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCodecListCmd.AddCommand(mediaCodecListGetCodecInfosCmd)
+	mediaCodecListToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaCodecListCmd.AddCommand(mediaCodecListToStringCmd)
 	mediaCodecListGetCodecCountCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaCodecListCmd.AddCommand(mediaCodecListGetCodecCountCmd)
 	mediaCodecListGetCodecInfoAtCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -30678,6 +34464,8 @@ func init() {
 	mediaToneGeneratorCmd.AddCommand(mediaToneGeneratorStartTone2_1Cmd)
 	mediaToneGeneratorStopToneCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaToneGeneratorCmd.AddCommand(mediaToneGeneratorStopToneCmd)
+	mediaToneGeneratorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaToneGeneratorCmd.AddCommand(mediaToneGeneratorToStringCmd)
 	mediaCmd.AddCommand(mediaToneGeneratorCmd)
 	mediaParserAdvanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaParserCmd.AddCommand(mediaParserAdvanceCmd)
@@ -30693,6 +34481,7 @@ func init() {
 	mediaParserCmd.AddCommand(mediaParserSetParameterCmd)
 	mediaParserSupportsParameterCmd.Flags().String("arg0", "", "arg0 (string)")
 	mediaParserCmd.AddCommand(mediaParserSupportsParameterCmd)
+	mediaParserCmd.AddCommand(mediaParserToStringCmd)
 	mediaParserCreateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaParserCreateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaParserCmd.AddCommand(mediaParserCreateCmd)
@@ -30708,6 +34497,7 @@ func init() {
 	mediaParserInputReaderReadCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaParserInputReaderReadCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	mediaParserInputReaderCmd.AddCommand(mediaParserInputReaderReadCmd)
+	mediaParserInputReaderCmd.AddCommand(mediaParserInputReaderToStringCmd)
 	mediaCmd.AddCommand(mediaParserInputReaderCmd)
 	mediaParserOutputConsumerOnSampleCompletedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaParserOutputConsumerOnSampleCompletedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -30726,9 +34516,13 @@ func init() {
 	mediaParserOutputConsumerOnTrackDataFoundCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	mediaParserOutputConsumerOnTrackDataFoundCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	mediaParserOutputConsumerCmd.AddCommand(mediaParserOutputConsumerOnTrackDataFoundCmd)
+	mediaParserOutputConsumerCmd.AddCommand(mediaParserOutputConsumerToStringCmd)
 	mediaCmd.AddCommand(mediaParserOutputConsumerCmd)
+	mediaParserParsingExceptionCmd.AddCommand(mediaParserParsingExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaParserParsingExceptionCmd)
 	mediaParserSeekMapCmd.AddCommand(mediaParserSeekMapGetDurationMicrosCmd)
 	mediaParserSeekMapCmd.AddCommand(mediaParserSeekMapIsSeekableCmd)
+	mediaParserSeekMapCmd.AddCommand(mediaParserSeekMapToStringCmd)
 	mediaCmd.AddCommand(mediaParserSeekMapCmd)
 	mediaParserSeekPointEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaParserSeekPointCmd.AddCommand(mediaParserSeekPointEqualsCmd)
@@ -30737,7 +34531,12 @@ func init() {
 	mediaCmd.AddCommand(mediaParserSeekPointCmd)
 	mediaParserSeekableInputReaderSeekToPositionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaParserSeekableInputReaderCmd.AddCommand(mediaParserSeekableInputReaderSeekToPositionCmd)
+	mediaParserSeekableInputReaderCmd.AddCommand(mediaParserSeekableInputReaderToStringCmd)
 	mediaCmd.AddCommand(mediaParserSeekableInputReaderCmd)
+	mediaParserTrackDataCmd.AddCommand(mediaParserTrackDataToStringCmd)
+	mediaCmd.AddCommand(mediaParserTrackDataCmd)
+	mediaParserUnrecognizedInputFormatExceptionCmd.AddCommand(mediaParserUnrecognizedInputFormatExceptionToStringCmd)
+	mediaCmd.AddCommand(mediaParserUnrecognizedInputFormatExceptionCmd)
 	mediaPlaybackParamsCmd.AddCommand(mediaPlaybackParamsNewPlaybackParamsCmd)
 	mediaPlaybackParamsAllowDefaultsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	mediaPlaybackParamsCmd.AddCommand(mediaPlaybackParamsAllowDefaultsCmd)
@@ -30762,6 +34561,8 @@ func init() {
 	mediaPlaybackParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaPlaybackParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	mediaPlaybackParamsCmd.AddCommand(mediaPlaybackParamsWriteToParcelCmd)
+	mediaPlaybackParamsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	mediaPlaybackParamsCmd.AddCommand(mediaPlaybackParamsToStringCmd)
 	mediaCmd.AddCommand(mediaPlaybackParamsCmd)
 	mediaCameraPrewarmServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCameraPrewarmServiceCmd.AddCommand(mediaCameraPrewarmServiceOnBindCmd)
@@ -30770,6 +34571,7 @@ func init() {
 	mediaCameraPrewarmServiceCmd.AddCommand(mediaCameraPrewarmServiceOnPrewarmCmd)
 	mediaCameraPrewarmServiceOnUnbindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaCameraPrewarmServiceCmd.AddCommand(mediaCameraPrewarmServiceOnUnbindCmd)
+	mediaCameraPrewarmServiceCmd.AddCommand(mediaCameraPrewarmServiceToStringCmd)
 	mediaCmd.AddCommand(mediaCameraPrewarmServiceCmd)
 	mediaBrowserServiceDumpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaBrowserServiceDumpCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -30792,11 +34594,14 @@ func init() {
 	mediaBrowserServiceCmd.AddCommand(mediaBrowserServiceOnGetRootCmd)
 	mediaBrowserServiceSetSessionTokenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	mediaBrowserServiceCmd.AddCommand(mediaBrowserServiceSetSessionTokenCmd)
+	mediaBrowserServiceCmd.AddCommand(mediaBrowserServiceToStringCmd)
 	mediaCmd.AddCommand(mediaBrowserServiceCmd)
 	mediaBrowserServiceBrowserRootCmd.AddCommand(mediaBrowserServiceBrowserRootGetExtrasCmd)
 	mediaBrowserServiceBrowserRootCmd.AddCommand(mediaBrowserServiceBrowserRootGetRootIdCmd)
+	mediaBrowserServiceBrowserRootCmd.AddCommand(mediaBrowserServiceBrowserRootToStringCmd)
 	mediaCmd.AddCommand(mediaBrowserServiceBrowserRootCmd)
 	mediaBrowserServiceResultCmd.AddCommand(mediaBrowserServiceResultDetachCmd)
+	mediaBrowserServiceResultCmd.AddCommand(mediaBrowserServiceResultToStringCmd)
 	mediaCmd.AddCommand(mediaBrowserServiceResultCmd)
 	rootCmd.AddCommand(mediaCmd)
 }

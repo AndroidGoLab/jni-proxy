@@ -644,6 +644,7 @@ service AssociationRequestBuilderService {
   rpc SetForceConfirmation (SetForceConfirmationRequest) returns (SetForceConfirmationResponse);
   rpc SetSelfManaged (SetSelfManagedRequest) returns (SetSelfManagedResponse);
   rpc SetSingleDevice (SetSingleDeviceRequest) returns (SetSingleDeviceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BluetoothDeviceFilterService {
@@ -659,6 +660,11 @@ service BluetoothDeviceFilterBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAddress (SetAddressRequest) returns (SetAddressResponse);
   rpc SetNamePattern (SetNamePatternRequest) returns (SetNamePatternResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DeviceNotAssociatedExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DevicePresenceEventService {
@@ -687,6 +693,7 @@ service ObservingDevicePresenceRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAssociationId (SetAssociationIdRequest) returns (SetAssociationIdResponse);
   rpc SetUuid (SetUuidRequest) returns (SetUuidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceManagerService {
@@ -710,6 +717,7 @@ service DeviceManagerService {
   rpc StartObservingDevicePresence1_1 (StartObservingDevicePresence1_1Request) returns (StartObservingDevicePresence1_1Response);
   rpc StopObservingDevicePresence1 (StopObservingDevicePresence1Request) returns (StopObservingDevicePresence1Response);
   rpc StopObservingDevicePresence1_1 (StopObservingDevicePresence1_1Request) returns (StopObservingDevicePresence1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceManagerCallbackService {
@@ -718,6 +726,15 @@ service DeviceManagerCallbackService {
   rpc OnDeviceFound (OnDeviceFoundRequest) returns (OnDeviceFoundResponse);
   rpc OnFailure2 (OnFailure2Request) returns (OnFailure2Response);
   rpc OnFailure1_1 (OnFailure1_1Request) returns (OnFailure1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DeviceFilterService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceIdService {
@@ -734,6 +751,7 @@ service DeviceIdBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCustomId (SetCustomIdRequest) returns (SetCustomIdResponse);
   rpc SetMacAddress (SetMacAddressRequest) returns (SetMacAddressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeviceServiceService {
@@ -745,6 +763,7 @@ service DeviceServiceService {
   rpc OnDeviceDisappeared1 (OnDeviceDisappeared1Request) returns (OnDeviceDisappeared1Response);
   rpc OnDeviceDisappeared1_1 (OnDeviceDisappeared1_1Request) returns (OnDeviceDisappeared1_1Response);
   rpc OnDevicePresenceEvent (OnDevicePresenceEventRequest) returns (OnDevicePresenceEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiDeviceFilterService {
@@ -752,6 +771,7 @@ service WifiDeviceFilterService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiDeviceFilterBuilderService {
@@ -759,6 +779,7 @@ service WifiDeviceFilterBuilderService {
   rpc SetBssid (SetBssidRequest) returns (SetBssidResponse);
   rpc SetBssidMask (SetBssidMaskRequest) returns (SetBssidMaskResponse);
   rpc SetNamePattern (SetNamePatternRequest) returns (SetNamePatternResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AssociatedDeviceService {
@@ -788,4 +809,5 @@ service BluetoothLeDeviceFilterBuilderService {
   rpc SetRenameFromBytes (SetRenameFromBytesRequest) returns (SetRenameFromBytesResponse);
   rpc SetRenameFromName (SetRenameFromNameRequest) returns (SetRenameFromNameResponse);
   rpc SetScanFilter (SetScanFilterRequest) returns (SetScanFilterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

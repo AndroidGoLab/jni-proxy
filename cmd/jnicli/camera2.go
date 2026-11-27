@@ -36,6 +36,22 @@ var camera2CameraConstrainedHighSpeedCaptureSessionCreateHighSpeedRequestListCmd
 	},
 }
 
+var camera2CameraConstrainedHighSpeedCaptureSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraConstrainedHighSpeedCaptureSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CaptureResultCmd = &cobra.Command{
 	Use:   "capture-result",
 	Short: "CaptureResultService operations",
@@ -114,6 +130,22 @@ var camera2CaptureResultGetSequenceIdCmd = &cobra.Command{
 		client := pb.NewCaptureResultServiceClient(grpcConn)
 		req := &pb.GetSequenceIdRequest{}
 		resp, err := client.GetSequenceId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CaptureResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptureResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -207,6 +239,22 @@ var camera2CameraMetadataGetKeysCmd = &cobra.Command{
 		client := pb.NewCameraMetadataServiceClient(grpcConn)
 		req := &pb.GetKeysRequest{}
 		resp, err := client.GetKeys(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -415,6 +463,22 @@ var camera2CameraCaptureSessionUpdateOutputConfigurationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UpdateOutputConfiguration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraCaptureSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraCaptureSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -633,6 +697,22 @@ var camera2CameraCaptureSessionCaptureCallbackOnReadoutStartedCmd = &cobra.Comma
 	},
 }
 
+var camera2CameraCaptureSessionCaptureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraCaptureSessionCaptureCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraCaptureSessionStateCallbackCmd = &cobra.Command{
 	Use:   "camera-capture-session-state-callback",
 	Short: "CameraCaptureSessionStateCallbackService operations",
@@ -774,6 +854,22 @@ var camera2CameraCaptureSessionStateCallbackOnSurfacePreparedCmd = &cobra.Comman
 	},
 }
 
+var camera2CameraCaptureSessionStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraCaptureSessionStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CaptureFailureCmd = &cobra.Command{
 	Use:   "capture-failure",
 	Short: "CaptureFailureService operations",
@@ -875,6 +971,22 @@ var camera2CaptureFailureWasImageCapturedCmd = &cobra.Command{
 	},
 }
 
+var camera2CaptureFailureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptureFailureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2TotalCaptureResultCmd = &cobra.Command{
 	Use:   "total-capture-result",
 	Short: "TotalCaptureResultService operations",
@@ -889,6 +1001,22 @@ var camera2TotalCaptureResultGetPartialResultsCmd = &cobra.Command{
 		client := pb.NewTotalCaptureResultServiceClient(grpcConn)
 		req := &pb.GetPartialResultsRequest{}
 		resp, err := client.GetPartialResults(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2TotalCaptureResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTotalCaptureResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1063,6 +1191,22 @@ var camera2CameraDeviceSetCameraAudioRestrictionCmd = &cobra.Command{
 	},
 }
 
+var camera2CameraDeviceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraDeviceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraDeviceCameraDeviceSetupCmd = &cobra.Command{
 	Use:   "camera-device-camera-device-setup",
 	Short: "CameraDeviceCameraDeviceSetupService operations",
@@ -1163,6 +1307,22 @@ var camera2CameraDeviceCameraDeviceSetupOpenCameraCmd = &cobra.Command{
 	},
 }
 
+var camera2CameraDeviceCameraDeviceSetupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraDeviceCameraDeviceSetupServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraDeviceStateCallbackCmd = &cobra.Command{
 	Use:   "camera-device-state-callback",
 	Short: "CameraDeviceStateCallbackService operations",
@@ -1247,6 +1407,22 @@ var camera2CameraDeviceStateCallbackOnOpenedCmd = &cobra.Command{
 	},
 }
 
+var camera2CameraDeviceStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraDeviceStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraAccessExceptionCmd = &cobra.Command{
 	Use:   "camera-access-exception",
 	Short: "CameraAccessExceptionService operations",
@@ -1290,6 +1466,25 @@ var camera2CameraAccessExceptionGetReasonCmd = &cobra.Command{
 	},
 }
 
+var camera2CameraAccessExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraAccessExceptionServiceClient(grpcConn)
+		req := &pb.CameraAccessExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraOfflineSessionCmd = &cobra.Command{
 	Use:   "camera-offline-session",
 	Short: "CameraOfflineSessionService operations",
@@ -1304,6 +1499,22 @@ var camera2CameraOfflineSessionCloseCmd = &cobra.Command{
 		client := pb.NewCameraOfflineSessionServiceClient(grpcConn)
 		req := &pb.CloseRequest{}
 		resp, err := client.Close(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraOfflineSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraOfflineSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1407,6 +1618,22 @@ var camera2CameraOfflineSessionCameraOfflineSessionCallbackOnSwitchFailedCmd = &
 			req.Arg0 = v
 		}
 		resp, err := client.OnSwitchFailed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraOfflineSessionCameraOfflineSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraOfflineSessionCameraOfflineSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1559,6 +1786,22 @@ var camera2CameraCharacteristicsGetRecommendedStreamConfigurationMapCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.GetRecommendedStreamConfigurationMap(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraCharacteristicsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraCharacteristicsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1850,6 +2093,25 @@ var camera2DngCreatorWriteInputStreamCmd = &cobra.Command{
 	},
 }
 
+var camera2DngCreatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDngCreatorServiceClient(grpcConn)
+		req := &pb.DngCreatorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CaptureRequestCmd = &cobra.Command{
 	Use:   "capture-request",
 	Short: "CaptureRequestService operations",
@@ -1976,6 +2238,22 @@ var camera2CaptureRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var camera2CaptureRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptureRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CaptureRequestBuilderCmd = &cobra.Command{
 	Use:   "capture-request-builder",
 	Short: "CaptureRequestBuilderService operations",
@@ -2047,6 +2325,22 @@ var camera2CaptureRequestBuilderSetTagCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTag(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CaptureRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaptureRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2260,6 +2554,25 @@ var camera2MultiResolutionImageReaderSetOnImageAvailableListenerCmd = &cobra.Com
 	},
 }
 
+var camera2MultiResolutionImageReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMultiResolutionImageReaderServiceClient(grpcConn)
+		req := &pb.MultiResolutionImageReaderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraExtensionSessionCmd = &cobra.Command{
 	Use:   "camera-extension-session",
 	Short: "CameraExtensionSessionService operations",
@@ -2372,6 +2685,22 @@ var camera2CameraExtensionSessionStopRepeatingCmd = &cobra.Command{
 		client := pb.NewCameraExtensionSessionServiceClient(grpcConn)
 		req := &pb.StopRepeatingRequest{}
 		resp, err := client.StopRepeating(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraExtensionSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraExtensionSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2572,6 +2901,22 @@ var camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureStartedCmd = &
 	},
 }
 
+var camera2CameraExtensionSessionExtensionCaptureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraExtensionSessionExtensionCaptureCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var camera2CameraExtensionSessionStateCallbackCmd = &cobra.Command{
 	Use:   "camera-extension-session-state-callback",
 	Short: "CameraExtensionSessionStateCallbackService operations",
@@ -2627,6 +2972,22 @@ var camera2CameraExtensionSessionStateCallbackOnConfiguredCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnConfigured(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var camera2CameraExtensionSessionStateCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraExtensionSessionStateCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2910,15 +3271,33 @@ var camera2CameraExtensionCharacteristicsIsPostviewAvailableCmd = &cobra.Command
 	},
 }
 
+var camera2CameraExtensionCharacteristicsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraExtensionCharacteristicsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	camera2CameraConstrainedHighSpeedCaptureSessionCreateHighSpeedRequestListCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraConstrainedHighSpeedCaptureSessionCmd.AddCommand(camera2CameraConstrainedHighSpeedCaptureSessionCreateHighSpeedRequestListCmd)
+	camera2CameraConstrainedHighSpeedCaptureSessionCmd.AddCommand(camera2CameraConstrainedHighSpeedCaptureSessionToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraConstrainedHighSpeedCaptureSessionCmd)
 	camera2CaptureResultCmd.AddCommand(camera2CaptureResultGetCameraIdCmd)
 	camera2CaptureResultCmd.AddCommand(camera2CaptureResultGetFrameNumberCmd)
 	camera2CaptureResultCmd.AddCommand(camera2CaptureResultGetKeysCmd)
 	camera2CaptureResultCmd.AddCommand(camera2CaptureResultGetRequestCmd)
 	camera2CaptureResultCmd.AddCommand(camera2CaptureResultGetSequenceIdCmd)
+	camera2CaptureResultCmd.AddCommand(camera2CaptureResultToStringCmd)
 	camera2Cmd.AddCommand(camera2CaptureResultCmd)
 	camera2CaptureResultKeyEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CaptureResultKeyCmd.AddCommand(camera2CaptureResultKeyEqualsCmd)
@@ -2927,6 +3306,7 @@ func init() {
 	camera2CaptureResultKeyCmd.AddCommand(camera2CaptureResultKeyToStringCmd)
 	camera2Cmd.AddCommand(camera2CaptureResultKeyCmd)
 	camera2CameraMetadataCmd.AddCommand(camera2CameraMetadataGetKeysCmd)
+	camera2CameraMetadataCmd.AddCommand(camera2CameraMetadataToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraMetadataCmd)
 	camera2CameraCaptureSessionCmd.AddCommand(camera2CameraCaptureSessionAbortCapturesCmd)
 	camera2CameraCaptureSessionCaptureSingleRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2948,6 +3328,7 @@ func init() {
 	camera2CameraCaptureSessionCmd.AddCommand(camera2CameraCaptureSessionSupportsOfflineProcessingCmd)
 	camera2CameraCaptureSessionUpdateOutputConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraCaptureSessionCmd.AddCommand(camera2CameraCaptureSessionUpdateOutputConfigurationCmd)
+	camera2CameraCaptureSessionCmd.AddCommand(camera2CameraCaptureSessionToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraCaptureSessionCmd)
 	camera2CameraCaptureSessionCaptureCallbackOnCaptureBufferLostCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraCaptureSessionCaptureCallbackOnCaptureBufferLostCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2983,6 +3364,7 @@ func init() {
 	camera2CameraCaptureSessionCaptureCallbackOnReadoutStartedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	camera2CameraCaptureSessionCaptureCallbackOnReadoutStartedCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	camera2CameraCaptureSessionCaptureCallbackCmd.AddCommand(camera2CameraCaptureSessionCaptureCallbackOnReadoutStartedCmd)
+	camera2CameraCaptureSessionCaptureCallbackCmd.AddCommand(camera2CameraCaptureSessionCaptureCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraCaptureSessionCaptureCallbackCmd)
 	camera2CameraCaptureSessionStateCallbackOnActiveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraCaptureSessionStateCallbackCmd.AddCommand(camera2CameraCaptureSessionStateCallbackOnActiveCmd)
@@ -2999,6 +3381,7 @@ func init() {
 	camera2CameraCaptureSessionStateCallbackOnSurfacePreparedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraCaptureSessionStateCallbackOnSurfacePreparedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	camera2CameraCaptureSessionStateCallbackCmd.AddCommand(camera2CameraCaptureSessionStateCallbackOnSurfacePreparedCmd)
+	camera2CameraCaptureSessionStateCallbackCmd.AddCommand(camera2CameraCaptureSessionStateCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraCaptureSessionStateCallbackCmd)
 	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureGetFrameNumberCmd)
 	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureGetPhysicalCameraIdCmd)
@@ -3006,8 +3389,10 @@ func init() {
 	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureGetRequestCmd)
 	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureGetSequenceIdCmd)
 	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureWasImageCapturedCmd)
+	camera2CaptureFailureCmd.AddCommand(camera2CaptureFailureToStringCmd)
 	camera2Cmd.AddCommand(camera2CaptureFailureCmd)
 	camera2TotalCaptureResultCmd.AddCommand(camera2TotalCaptureResultGetPartialResultsCmd)
+	camera2TotalCaptureResultCmd.AddCommand(camera2TotalCaptureResultToStringCmd)
 	camera2Cmd.AddCommand(camera2TotalCaptureResultCmd)
 	camera2CameraDeviceCmd.AddCommand(camera2CameraDeviceCloseCmd)
 	camera2CameraDeviceCreateCaptureRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3024,6 +3409,7 @@ func init() {
 	camera2CameraDeviceCmd.AddCommand(camera2CameraDeviceIsSessionConfigurationSupportedCmd)
 	camera2CameraDeviceSetCameraAudioRestrictionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	camera2CameraDeviceCmd.AddCommand(camera2CameraDeviceSetCameraAudioRestrictionCmd)
+	camera2CameraDeviceCmd.AddCommand(camera2CameraDeviceToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraDeviceCmd)
 	camera2CameraDeviceCameraDeviceSetupCreateCaptureRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	camera2CameraDeviceCameraDeviceSetupCmd.AddCommand(camera2CameraDeviceCameraDeviceSetupCreateCaptureRequestCmd)
@@ -3035,6 +3421,7 @@ func init() {
 	camera2CameraDeviceCameraDeviceSetupOpenCameraCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraDeviceCameraDeviceSetupOpenCameraCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	camera2CameraDeviceCameraDeviceSetupCmd.AddCommand(camera2CameraDeviceCameraDeviceSetupOpenCameraCmd)
+	camera2CameraDeviceCameraDeviceSetupCmd.AddCommand(camera2CameraDeviceCameraDeviceSetupToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraDeviceCameraDeviceSetupCmd)
 	camera2CameraDeviceStateCallbackOnClosedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraDeviceStateCallbackCmd.AddCommand(camera2CameraDeviceStateCallbackOnClosedCmd)
@@ -3045,13 +3432,17 @@ func init() {
 	camera2CameraDeviceStateCallbackCmd.AddCommand(camera2CameraDeviceStateCallbackOnErrorCmd)
 	camera2CameraDeviceStateCallbackOnOpenedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraDeviceStateCallbackCmd.AddCommand(camera2CameraDeviceStateCallbackOnOpenedCmd)
+	camera2CameraDeviceStateCallbackCmd.AddCommand(camera2CameraDeviceStateCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraDeviceStateCallbackCmd)
 	camera2CameraAccessExceptionNewCameraAccessExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	camera2CameraAccessExceptionCmd.AddCommand(camera2CameraAccessExceptionNewCameraAccessExceptionCmd)
 	camera2CameraAccessExceptionGetReasonCmd.Flags().Int64("handle", 0, "handle (int64)")
 	camera2CameraAccessExceptionCmd.AddCommand(camera2CameraAccessExceptionGetReasonCmd)
+	camera2CameraAccessExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	camera2CameraAccessExceptionCmd.AddCommand(camera2CameraAccessExceptionToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraAccessExceptionCmd)
 	camera2CameraOfflineSessionCmd.AddCommand(camera2CameraOfflineSessionCloseCmd)
+	camera2CameraOfflineSessionCmd.AddCommand(camera2CameraOfflineSessionToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraOfflineSessionCmd)
 	camera2CameraOfflineSessionCameraOfflineSessionCallbackOnClosedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraOfflineSessionCameraOfflineSessionCallbackCmd.AddCommand(camera2CameraOfflineSessionCameraOfflineSessionCallbackOnClosedCmd)
@@ -3064,6 +3455,7 @@ func init() {
 	camera2CameraOfflineSessionCameraOfflineSessionCallbackCmd.AddCommand(camera2CameraOfflineSessionCameraOfflineSessionCallbackOnReadyCmd)
 	camera2CameraOfflineSessionCameraOfflineSessionCallbackOnSwitchFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraOfflineSessionCameraOfflineSessionCallbackCmd.AddCommand(camera2CameraOfflineSessionCameraOfflineSessionCallbackOnSwitchFailedCmd)
+	camera2CameraOfflineSessionCameraOfflineSessionCallbackCmd.AddCommand(camera2CameraOfflineSessionCameraOfflineSessionCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraOfflineSessionCameraOfflineSessionCallbackCmd)
 	camera2CameraCharacteristicsCmd.AddCommand(camera2CameraCharacteristicsGetAvailableCaptureRequestKeysCmd)
 	camera2CameraCharacteristicsCmd.AddCommand(camera2CameraCharacteristicsGetAvailableCaptureResultKeysCmd)
@@ -3075,6 +3467,7 @@ func init() {
 	camera2CameraCharacteristicsCmd.AddCommand(camera2CameraCharacteristicsGetPhysicalCameraIdsCmd)
 	camera2CameraCharacteristicsGetRecommendedStreamConfigurationMapCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	camera2CameraCharacteristicsCmd.AddCommand(camera2CameraCharacteristicsGetRecommendedStreamConfigurationMapCmd)
+	camera2CameraCharacteristicsCmd.AddCommand(camera2CameraCharacteristicsToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraCharacteristicsCmd)
 	camera2CameraCharacteristicsKeyEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraCharacteristicsKeyCmd.AddCommand(camera2CameraCharacteristicsKeyEqualsCmd)
@@ -3112,6 +3505,8 @@ func init() {
 	camera2DngCreatorWriteInputStreamCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	camera2DngCreatorWriteInputStreamCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	camera2DngCreatorCmd.AddCommand(camera2DngCreatorWriteInputStreamCmd)
+	camera2DngCreatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	camera2DngCreatorCmd.AddCommand(camera2DngCreatorToStringCmd)
 	camera2Cmd.AddCommand(camera2DngCreatorCmd)
 	camera2CaptureRequestCmd.AddCommand(camera2CaptureRequestDescribeContentsCmd)
 	camera2CaptureRequestEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3123,6 +3518,7 @@ func init() {
 	camera2CaptureRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CaptureRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	camera2CaptureRequestCmd.AddCommand(camera2CaptureRequestWriteToParcelCmd)
+	camera2CaptureRequestCmd.AddCommand(camera2CaptureRequestToStringCmd)
 	camera2Cmd.AddCommand(camera2CaptureRequestCmd)
 	camera2CaptureRequestBuilderAddTargetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CaptureRequestBuilderCmd.AddCommand(camera2CaptureRequestBuilderAddTargetCmd)
@@ -3131,6 +3527,7 @@ func init() {
 	camera2CaptureRequestBuilderCmd.AddCommand(camera2CaptureRequestBuilderRemoveTargetCmd)
 	camera2CaptureRequestBuilderSetTagCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CaptureRequestBuilderCmd.AddCommand(camera2CaptureRequestBuilderSetTagCmd)
+	camera2CaptureRequestBuilderCmd.AddCommand(camera2CaptureRequestBuilderToStringCmd)
 	camera2Cmd.AddCommand(camera2CaptureRequestBuilderCmd)
 	camera2CaptureRequestKeyEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CaptureRequestKeyCmd.AddCommand(camera2CaptureRequestKeyEqualsCmd)
@@ -3155,6 +3552,8 @@ func init() {
 	camera2MultiResolutionImageReaderSetOnImageAvailableListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2MultiResolutionImageReaderSetOnImageAvailableListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	camera2MultiResolutionImageReaderCmd.AddCommand(camera2MultiResolutionImageReaderSetOnImageAvailableListenerCmd)
+	camera2MultiResolutionImageReaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	camera2MultiResolutionImageReaderCmd.AddCommand(camera2MultiResolutionImageReaderToStringCmd)
 	camera2Cmd.AddCommand(camera2MultiResolutionImageReaderCmd)
 	camera2CameraExtensionSessionCaptureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraExtensionSessionCaptureCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3168,6 +3567,7 @@ func init() {
 	camera2CameraExtensionSessionSetRepeatingRequestCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	camera2CameraExtensionSessionCmd.AddCommand(camera2CameraExtensionSessionSetRepeatingRequestCmd)
 	camera2CameraExtensionSessionCmd.AddCommand(camera2CameraExtensionSessionStopRepeatingCmd)
+	camera2CameraExtensionSessionCmd.AddCommand(camera2CameraExtensionSessionToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraExtensionSessionCmd)
 	camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureFailed2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureFailed2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3197,6 +3597,7 @@ func init() {
 	camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureStartedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureStartedCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	camera2CameraExtensionSessionExtensionCaptureCallbackCmd.AddCommand(camera2CameraExtensionSessionExtensionCaptureCallbackOnCaptureStartedCmd)
+	camera2CameraExtensionSessionExtensionCaptureCallbackCmd.AddCommand(camera2CameraExtensionSessionExtensionCaptureCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraExtensionSessionExtensionCaptureCallbackCmd)
 	camera2CameraExtensionSessionStateCallbackOnClosedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraExtensionSessionStateCallbackCmd.AddCommand(camera2CameraExtensionSessionStateCallbackOnClosedCmd)
@@ -3204,6 +3605,7 @@ func init() {
 	camera2CameraExtensionSessionStateCallbackCmd.AddCommand(camera2CameraExtensionSessionStateCallbackOnConfigureFailedCmd)
 	camera2CameraExtensionSessionStateCallbackOnConfiguredCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraExtensionSessionStateCallbackCmd.AddCommand(camera2CameraExtensionSessionStateCallbackOnConfiguredCmd)
+	camera2CameraExtensionSessionStateCallbackCmd.AddCommand(camera2CameraExtensionSessionStateCallbackToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraExtensionSessionStateCallbackCmd)
 	camera2CameraExtensionSessionStillCaptureLatencyEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	camera2CameraExtensionSessionStillCaptureLatencyCmd.AddCommand(camera2CameraExtensionSessionStillCaptureLatencyEqualsCmd)
@@ -3234,6 +3636,7 @@ func init() {
 	camera2CameraExtensionCharacteristicsCmd.AddCommand(camera2CameraExtensionCharacteristicsIsCaptureProcessProgressAvailableCmd)
 	camera2CameraExtensionCharacteristicsIsPostviewAvailableCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	camera2CameraExtensionCharacteristicsCmd.AddCommand(camera2CameraExtensionCharacteristicsIsPostviewAvailableCmd)
+	camera2CameraExtensionCharacteristicsCmd.AddCommand(camera2CameraExtensionCharacteristicsToStringCmd)
 	camera2Cmd.AddCommand(camera2CameraExtensionCharacteristicsCmd)
 	rootCmd.AddCommand(camera2Cmd)
 }

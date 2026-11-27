@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/pm"
@@ -556,6 +555,20 @@ func (s *ArchivedPackageInfoServer) SetVersionCodeMajor(ctx context.Context, req
 	return &pb.SetVersionCodeMajorResponse{Result: handle}, nil
 }
 
+func (s *ArchivedPackageInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArchivedPackageInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SignatureServer implements pb.SignatureServiceServer.
 type SignatureServer struct {
 	pb.UnimplementedSignatureServiceServer
@@ -714,6 +727,20 @@ func (s *SignatureServer) WriteToParcel(ctx context.Context, req *pb.WriteToParc
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *SignatureServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Signature{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ResolveInfoServer implements pb.ResolveInfoServiceServer.
@@ -1048,6 +1075,20 @@ func (s *ComponentInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteTo
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *ComponentInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ComponentInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PackageInfoServer implements pb.PackageInfoServiceServer.
 type PackageInfoServer struct {
 	pb.UnimplementedPackageInfoServiceServer
@@ -1227,6 +1268,20 @@ func (s *PathPermissionServer) WriteToParcel(ctx context.Context, req *pb.WriteT
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *PathPermissionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PathPermission{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ShortcutManagerServer implements pb.ShortcutManagerServiceServer.
@@ -1474,6 +1529,20 @@ func (s *ShortcutManagerServer) RequestPinShortcut(ctx context.Context, req *pb.
 	return &pb.RequestPinShortcutResponse{Result: result}, nil
 }
 
+func (s *ShortcutManagerServer) ToString(ctx context.Context, req *pb.ShortcutManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewShortcutManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CrossProfileAppsServer implements pb.CrossProfileAppsServiceServer.
 type CrossProfileAppsServer struct {
 	pb.UnimplementedCrossProfileAppsServiceServer
@@ -1679,6 +1748,20 @@ func (s *CrossProfileAppsServer) StartMainActivity4_1(ctx context.Context, req *
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartMainActivity4_1Response{}, nil
+}
+
+func (s *CrossProfileAppsServer) ToString(ctx context.Context, req *pb.CrossProfileAppsToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewCrossProfileApps(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InstrumentationInfoServer implements pb.InstrumentationInfoServiceServer.
@@ -2101,6 +2184,20 @@ func (s *ChecksumServer) WriteToParcel(ctx context.Context, req *pb.WriteToParce
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *ChecksumServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Checksum{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // VersionedPackageServer implements pb.VersionedPackageServiceServer.
 type VersionedPackageServer struct {
 	pb.UnimplementedVersionedPackageServiceServer
@@ -2393,6 +2490,20 @@ func (s *LabeledIntentServer) WriteToParcel(ctx context.Context, req *pb.WriteTo
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *LabeledIntentServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LabeledIntent{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SigningInfoServer implements pb.SigningInfoServiceServer.
 type SigningInfoServer struct {
 	pb.UnimplementedSigningInfoServiceServer
@@ -2567,6 +2678,20 @@ func (s *SigningInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToPa
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *SigningInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SigningInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FeatureGroupInfoServer implements pb.FeatureGroupInfoServiceServer.
 type FeatureGroupInfoServer struct {
 	pb.UnimplementedFeatureGroupInfoServiceServer
@@ -2614,6 +2739,20 @@ func (s *FeatureGroupInfoServer) WriteToParcel(ctx context.Context, req *pb.Writ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *FeatureGroupInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FeatureGroupInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PermissionInfoServer implements pb.PermissionInfoServiceServer.
@@ -3314,6 +3453,20 @@ func (s *LauncherAppsServer) UnregisterPackageInstallerSessionCallback(ctx conte
 	return &pb.UnregisterPackageInstallerSessionCallbackResponse{}, nil
 }
 
+func (s *LauncherAppsServer) ToString(ctx context.Context, req *pb.LauncherAppsToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewLauncherApps(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PackageItemInfoServer implements pb.PackageItemInfoServiceServer.
 type PackageItemInfoServer struct {
 	pb.UnimplementedPackageItemInfoServiceServer
@@ -3487,6 +3640,20 @@ func (s *PackageItemInfoServer) WriteToParcel(ctx context.Context, req *pb.Write
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *PackageItemInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PackageItemInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ConfigurationInfoServer implements pb.ConfigurationInfoServiceServer.
 type ConfigurationInfoServer struct {
 	pb.UnimplementedConfigurationInfoServiceServer
@@ -3648,6 +3815,20 @@ func (s *ChangedPackagesServer) WriteToParcel(ctx context.Context, req *pb.Write
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ChangedPackagesServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ChangedPackages{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // FeatureInfoServer implements pb.FeatureInfoServiceServer.
@@ -4107,4 +4288,18 @@ func (s *ArchivedActivityInfoServer) SetMonochromeIcon(ctx context.Context, req 
 		}
 	}
 	return &pb.SetMonochromeIconResponse{Result: handle}, nil
+}
+
+func (s *ArchivedActivityInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArchivedActivityInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

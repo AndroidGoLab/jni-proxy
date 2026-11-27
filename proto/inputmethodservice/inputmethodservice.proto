@@ -204,6 +204,14 @@ message SetVerticalCorrectionRequest {
 message SetVerticalCorrectionResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnKeyRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -255,6 +263,9 @@ message SwipeUpRequest {
 }
 
 message SwipeUpResponse {
+}
+
+message KeyboardViewOnKeyboardActionListenerToStringRequest {
 }
 
 message NewKeyboardRequest {
@@ -352,6 +363,12 @@ message SquaredDistanceFromRequest {
 
 message SquaredDistanceFromResponse {
   int32 result = 1;
+}
+
+message KeyboardKeyToStringRequest {
+}
+
+message KeyboardRowToStringRequest {
 }
 
 message NewExtractEditTextRequest {
@@ -542,6 +559,9 @@ message UnregisterComponentCallbacksRequest {
 message UnregisterComponentCallbacksResponse {
 }
 
+message AbstractInputMethodServiceToStringRequest {
+}
+
 message CreateSessionRequest {
   int64 arg0 = 1;
 }
@@ -562,6 +582,9 @@ message SetSessionEnabledRequest {
 }
 
 message SetSessionEnabledResponse {
+}
+
+message AbstractInputMethodServiceAbstractInputMethodImplToStringRequest {
 }
 
 message DispatchGenericMotionEventRequest {
@@ -616,6 +639,9 @@ message SetEnabledRequest {
 }
 
 message SetEnabledResponse {
+}
+
+message AbstractInputMethodServiceAbstractInputMethodSessionImplToStringRequest {
 }
 
 message NewInputMethodServiceRequest {
@@ -1484,6 +1510,9 @@ message UnbindInputRequest {
 message UnbindInputResponse {
 }
 
+message InputMethodServiceInputMethodImplToStringRequest {
+}
+
 message AppPrivateCommandRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -1554,6 +1583,12 @@ message ViewClickedRequest {
 message ViewClickedResponse {
 }
 
+message InputMethodServiceInputMethodSessionImplToStringRequest {
+}
+
+message InputMethodServiceInsetsToStringRequest {
+}
+
 service KeyboardViewService {
   rpc NewKeyboardView (NewKeyboardViewRequest) returns (NewKeyboardViewResponse);
   rpc Closing (ClosingRequest) returns (ClosingResponse);
@@ -1579,6 +1614,7 @@ service KeyboardViewService {
   rpc SetProximityCorrectionEnabled (SetProximityCorrectionEnabledRequest) returns (SetProximityCorrectionEnabledResponse);
   rpc SetShifted (SetShiftedRequest) returns (SetShiftedResponse);
   rpc SetVerticalCorrection (SetVerticalCorrectionRequest) returns (SetVerticalCorrectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyboardViewOnKeyboardActionListenerService {
@@ -1590,6 +1626,7 @@ service KeyboardViewOnKeyboardActionListenerService {
   rpc SwipeLeft (SwipeLeftRequest) returns (SwipeLeftResponse);
   rpc SwipeRight (SwipeRightRequest) returns (SwipeRightResponse);
   rpc SwipeUp (SwipeUpRequest) returns (SwipeUpResponse);
+  rpc ToString (KeyboardViewOnKeyboardActionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service KeyboardService {
@@ -1602,6 +1639,7 @@ service KeyboardService {
   rpc GetShiftKeyIndex (GetShiftKeyIndexRequest) returns (GetShiftKeyIndexResponse);
   rpc IsShifted (IsShiftedRequest) returns (IsShiftedResponse);
   rpc SetShifted (SetShiftedRequest) returns (SetShiftedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service KeyboardKeyService {
@@ -1610,6 +1648,11 @@ service KeyboardKeyService {
   rpc OnPressed (OnPressedRequest) returns (OnPressedResponse);
   rpc OnReleased (OnReleasedRequest) returns (OnReleasedResponse);
   rpc SquaredDistanceFrom (SquaredDistanceFromRequest) returns (SquaredDistanceFromResponse);
+  rpc ToString (KeyboardKeyToStringRequest) returns (ToStringResponse);
+}
+
+service KeyboardRowService {
+  rpc ToString (KeyboardRowToStringRequest) returns (ToStringResponse);
 }
 
 service ExtractEditTextService {
@@ -1624,6 +1667,7 @@ service ExtractEditTextService {
   rpc PerformClick (PerformClickRequest) returns (PerformClickResponse);
   rpc SetExtractedText (SetExtractedTextRequest) returns (SetExtractedTextResponse);
   rpc StartInternalChanges (StartInternalChangesRequest) returns (StartInternalChangesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractInputMethodServiceService {
@@ -1641,12 +1685,14 @@ service AbstractInputMethodServiceService {
   rpc OnTrimMemory (OnTrimMemoryRequest) returns (OnTrimMemoryResponse);
   rpc RegisterComponentCallbacks (RegisterComponentCallbacksRequest) returns (RegisterComponentCallbacksResponse);
   rpc UnregisterComponentCallbacks (UnregisterComponentCallbacksRequest) returns (UnregisterComponentCallbacksResponse);
+  rpc ToString (AbstractInputMethodServiceToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractInputMethodServiceAbstractInputMethodImplService {
   rpc CreateSession (CreateSessionRequest) returns (CreateSessionResponse);
   rpc RevokeSession (RevokeSessionRequest) returns (RevokeSessionResponse);
   rpc SetSessionEnabled (SetSessionEnabledRequest) returns (SetSessionEnabledResponse);
+  rpc ToString (AbstractInputMethodServiceAbstractInputMethodImplToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractInputMethodServiceAbstractInputMethodSessionImplService {
@@ -1658,6 +1704,7 @@ service AbstractInputMethodServiceAbstractInputMethodSessionImplService {
   rpc OnShouldVerifyKeyEvent (OnShouldVerifyKeyEventRequest) returns (OnShouldVerifyKeyEventResponse);
   rpc RevokeSelf (RevokeSelfRequest) returns (RevokeSelfResponse);
   rpc SetEnabled (SetEnabledRequest) returns (SetEnabledResponse);
+  rpc ToString (AbstractInputMethodServiceAbstractInputMethodSessionImplToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodServiceService {
@@ -1762,6 +1809,7 @@ service InputMethodServiceService {
   rpc SwitchToPreviousInputMethod (SwitchToPreviousInputMethodRequest) returns (SwitchToPreviousInputMethodResponse);
   rpc UpdateFullscreenMode (UpdateFullscreenModeRequest) returns (UpdateFullscreenModeResponse);
   rpc UpdateInputViewShown (UpdateInputViewShownRequest) returns (UpdateInputViewShownResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetStylusHandwritingIdleTimeoutMax (GetStylusHandwritingIdleTimeoutMaxRequest) returns (GetStylusHandwritingIdleTimeoutMaxResponse);
 }
 
@@ -1774,6 +1822,7 @@ service InputMethodServiceInputMethodImplService {
   rpc ShowSoftInput (ShowSoftInputRequest) returns (ShowSoftInputResponse);
   rpc StartInput (StartInputRequest) returns (StartInputResponse);
   rpc UnbindInput (UnbindInputRequest) returns (UnbindInputResponse);
+  rpc ToString (InputMethodServiceInputMethodImplToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodServiceInputMethodSessionImplService {
@@ -1786,4 +1835,9 @@ service InputMethodServiceInputMethodSessionImplService {
   rpc UpdateExtractedText (UpdateExtractedTextRequest) returns (UpdateExtractedTextResponse);
   rpc UpdateSelection (UpdateSelectionRequest) returns (UpdateSelectionResponse);
   rpc ViewClicked (ViewClickedRequest) returns (ViewClickedResponse);
+  rpc ToString (InputMethodServiceInputMethodSessionImplToStringRequest) returns (ToStringResponse);
+}
+
+service InputMethodServiceInsetsService {
+  rpc ToString (InputMethodServiceInsetsToStringRequest) returns (ToStringResponse);
 }

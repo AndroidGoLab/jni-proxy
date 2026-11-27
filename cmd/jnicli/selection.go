@@ -165,6 +165,25 @@ var selectionPageSelectionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var selectionPageSelectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPageSelectionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var selectionBoundaryCmd = &cobra.Command{
 	Use:   "boundary",
 	Short: "BoundaryService operations",
@@ -290,6 +309,25 @@ var selectionBoundaryWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var selectionBoundaryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBoundaryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	selectionPageSelectionNewPageSelectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	selectionPageSelectionNewPageSelectionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -310,6 +348,8 @@ func init() {
 	selectionPageSelectionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	selectionPageSelectionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	selectionPageSelectionCmd.AddCommand(selectionPageSelectionWriteToParcelCmd)
+	selectionPageSelectionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	selectionPageSelectionCmd.AddCommand(selectionPageSelectionToStringCmd)
 	selectionCmd.AddCommand(selectionPageSelectionCmd)
 	selectionBoundaryNewBoundaryCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	selectionBoundaryCmd.AddCommand(selectionBoundaryNewBoundaryCmd)
@@ -325,6 +365,8 @@ func init() {
 	selectionBoundaryWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	selectionBoundaryWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	selectionBoundaryCmd.AddCommand(selectionBoundaryWriteToParcelCmd)
+	selectionBoundaryToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	selectionBoundaryCmd.AddCommand(selectionBoundaryToStringCmd)
 	selectionCmd.AddCommand(selectionBoundaryCmd)
 	rootCmd.AddCommand(selectionCmd)
 }

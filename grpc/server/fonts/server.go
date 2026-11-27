@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/fonts"
@@ -95,7 +94,7 @@ func (s *FontStyleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest)
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *FontStyleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FontStyleServer) ToString(ctx context.Context, req *pb.FontStyleToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -187,7 +186,7 @@ func (s *FontVariationAxisServer) HashCode(ctx context.Context, req *pb.HashCode
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FontVariationAxisServer) ToString(ctx context.Context, req *pb.FontVariationAxisToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

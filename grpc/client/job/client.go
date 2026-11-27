@@ -185,6 +185,15 @@ func (c *WorkItemBuilderClient) SetMinimumNetworkChunkBytes(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WorkItemBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WorkItemBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PendingJobReasonsInfoClient wraps the gRPC PendingJobReasonsInfoService client.
 type PendingJobReasonsInfoClient struct {
 	svc pb.PendingJobReasonsInfoServiceClient
@@ -238,6 +247,17 @@ func (c *PendingJobReasonsInfoClient) WriteToParcel(ctx context.Context, handle 
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PendingJobReasonsInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InfoClient wraps the gRPC InfoService client.
@@ -947,6 +967,15 @@ func (c *InfoBuilderClient) SetUserInitiated(ctx context.Context, arg0 bool) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InfoBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InfoTriggerContentUriClient wraps the gRPC InfoTriggerContentUriService client.
 type InfoTriggerContentUriClient struct {
 	svc pb.InfoTriggerContentUriServiceClient
@@ -1013,6 +1042,15 @@ func (c *InfoTriggerContentUriClient) WriteToParcel(ctx context.Context, arg0 in
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InfoTriggerContentUriClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InfoTriggerContentUriToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceClient wraps the gRPC ServiceService client.
@@ -1128,6 +1166,15 @@ func (c *ServiceClient) UpdateTransferredNetworkBytes3_1(ctx context.Context, ar
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SchedulerClient wraps the gRPC SchedulerService client.
@@ -1263,6 +1310,15 @@ func (c *SchedulerClient) Schedule(ctx context.Context, arg0 int64) (int32, erro
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SchedulerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SchedulerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1431,6 +1487,15 @@ func (c *ParametersClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ParametersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ParametersToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ServiceEngineClient wraps the gRPC ServiceEngineService client.
 type ServiceEngineClient struct {
 	svc pb.ServiceEngineServiceClient
@@ -1522,4 +1587,13 @@ func (c *ServiceEngineClient) UpdateTransferredNetworkBytes(ctx context.Context,
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceEngineClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ServiceEngineToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

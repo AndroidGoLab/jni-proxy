@@ -13,6 +13,13 @@ message MapPropertiesRequest {
 message MapPropertiesResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewIntFlagMappingRequest {
 }
 
@@ -37,6 +44,10 @@ message GetRequest {
 
 message GetResponse {
   int64 result = 1;
+}
+
+message IntFlagMappingToStringRequest {
+  int64 handle = 1;
 }
 
 message MapBooleanRequest {
@@ -152,6 +163,17 @@ message GetGlobalWindowViewsRequest {
 
 message GetGlobalWindowViewsResponse {
   int64 result = 1;
+}
+
+message NewStaticInspectionCompanionProviderRequest {
+}
+
+message NewStaticInspectionCompanionProviderResponse {
+  int64 result = 1;
+}
+
+message StaticInspectionCompanionProviderToStringRequest {
+  int64 handle = 1;
 }
 
 message ReadBooleanRequest {
@@ -284,12 +306,18 @@ message ReadShortResponse {
 
 service InspectionCompanionService {
   rpc MapProperties (MapPropertiesRequest) returns (MapPropertiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InspectionCompanionUninitializedPropertyMapExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IntFlagMappingService {
   rpc NewIntFlagMapping (NewIntFlagMappingRequest) returns (NewIntFlagMappingResponse);
   rpc Add (AddRequest) returns (AddResponse);
   rpc Get (GetRequest) returns (GetResponse);
+  rpc ToString (IntFlagMappingToStringRequest) returns (ToStringResponse);
 }
 
 service PropertyMapperService {
@@ -305,10 +333,25 @@ service PropertyMapperService {
   rpc MapObject (MapObjectRequest) returns (MapObjectResponse);
   rpc MapResourceId (MapResourceIdRequest) returns (MapResourceIdResponse);
   rpc MapShort (MapShortRequest) returns (MapShortResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PropertyMapperPropertyConflictExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service InspectionCompanionProviderService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WindowInspectorService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetGlobalWindowViews (GetGlobalWindowViewsRequest) returns (GetGlobalWindowViewsResponse);
+}
+
+service StaticInspectionCompanionProviderService {
+  rpc NewStaticInspectionCompanionProvider (NewStaticInspectionCompanionProviderRequest) returns (NewStaticInspectionCompanionProviderResponse);
+  rpc ToString (StaticInspectionCompanionProviderToStringRequest) returns (ToStringResponse);
 }
 
 service PropertyReaderService {
@@ -328,4 +371,9 @@ service PropertyReaderService {
   rpc ReadObject (ReadObjectRequest) returns (ReadObjectResponse);
   rpc ReadResourceId (ReadResourceIdRequest) returns (ReadResourceIdResponse);
   rpc ReadShort (ReadShortRequest) returns (ReadShortResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PropertyReaderPropertyTypeMismatchExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -36,6 +36,22 @@ var hardwareSensorEventListener2OnFlushCompletedCmd = &cobra.Command{
 	},
 }
 
+var hardwareSensorEventListener2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorEventListener2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareDisplayLutsCmd = &cobra.Command{
 	Use:   "display-luts",
 	Short: "DisplayLutsService operations",
@@ -111,7 +127,7 @@ var hardwareDisplayLutsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDisplayLutsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DisplayLutsToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -183,7 +199,7 @@ var hardwareDisplayLutsEntryToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDisplayLutsEntryServiceClient(grpcConn)
-		req := &pb.DisplayLutsEntryToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -276,9 +292,41 @@ var hardwareSensorEventCallbackOnSensorChangedCmd = &cobra.Command{
 	},
 }
 
+var hardwareSensorEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareDataSpaceCmd = &cobra.Command{
 	Use:   "data-space",
 	Short: "DataSpaceService operations",
+}
+
+var hardwareDataSpaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataSpaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var hardwareDataSpaceGetRangeCmd = &cobra.Command{
@@ -409,6 +457,22 @@ var hardwareSensorEventListenerOnSensorChangedCmd = &cobra.Command{
 	},
 }
 
+var hardwareSensorEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareSensorPrivacyManagerCmd = &cobra.Command{
 	Use:   "sensor-privacy-manager",
 	Short: "SensorPrivacyManagerService operations",
@@ -448,6 +512,64 @@ var hardwareSensorPrivacyManagerSupportsSensorToggle2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SupportsSensorToggle2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorPrivacyManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorPrivacyManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorPrivacyManagerSensorsCmd = &cobra.Command{
+	Use:   "sensor-privacy-manager-sensors",
+	Short: "SensorPrivacyManagerSensorsService operations",
+}
+
+var hardwareSensorPrivacyManagerSensorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorPrivacyManagerSensorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareTriggerEventCmd = &cobra.Command{
+	Use:   "trigger-event",
+	Short: "TriggerEventService operations",
+}
+
+var hardwareTriggerEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTriggerEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -497,6 +619,22 @@ var hardwareSensorListenerOnSensorChangedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnSensorChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -670,6 +808,25 @@ var hardwareSyncFenceWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var hardwareSyncFenceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSyncFenceServiceClient(grpcConn)
+		req := &pb.SyncFenceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareGeomagneticFieldCmd = &cobra.Command{
 	Use:   "geomagnetic-field",
 	Short: "GeomagneticFieldService operations",
@@ -829,6 +986,25 @@ var hardwareGeomagneticFieldGetZCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetZ(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareGeomagneticFieldToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGeomagneticFieldServiceClient(grpcConn)
+		req := &pb.GeomagneticFieldToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1273,6 +1449,22 @@ var hardwareSensorManagerUnregisterListener2_3Cmd = &cobra.Command{
 	},
 }
 
+var hardwareSensorManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareSensorManagerGetAltitudeCmd = &cobra.Command{
 	Use:   "get-altitude",
 	Short: "GetAltitude RPC",
@@ -1504,6 +1696,43 @@ var hardwareSensorManagerDynamicSensorCallbackOnDynamicSensorDisconnectedCmd = &
 	},
 }
 
+var hardwareSensorManagerDynamicSensorCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorManagerDynamicSensorCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorEventCmd = &cobra.Command{
+	Use:   "sensor-event",
+	Short: "SensorEventService operations",
+}
+
+var hardwareSensorEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareBatteryStateCmd = &cobra.Command{
 	Use:   "battery-state",
 	Short: "BatteryStateService operations",
@@ -1557,6 +1786,22 @@ var hardwareBatteryStateIsPresentCmd = &cobra.Command{
 	},
 }
 
+var hardwareBatteryStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBatteryStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareTriggerEventListenerCmd = &cobra.Command{
 	Use:   "trigger-event-listener",
 	Short: "TriggerEventListenerService operations",
@@ -1574,6 +1819,22 @@ var hardwareTriggerEventListenerOnTriggerCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnTrigger(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareTriggerEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTriggerEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1900,7 +2161,28 @@ var hardwareSensorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSensorServiceClient(grpcConn)
-		req := &pb.SensorToStringRequest{}
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorAdditionalInfoCmd = &cobra.Command{
+	Use:   "sensor-additional-info",
+	Short: "SensorAdditionalInfoService operations",
+}
+
+var hardwareSensorAdditionalInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorAdditionalInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2006,6 +2288,22 @@ var hardwareOverlayPropertiesWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var hardwareOverlayPropertiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayPropertiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareSensorDirectChannelCmd = &cobra.Command{
 	Use:   "sensor-direct-channel",
 	Short: "SensorDirectChannelService operations",
@@ -2058,6 +2356,22 @@ var hardwareSensorDirectChannelIsOpenCmd = &cobra.Command{
 		client := pb.NewSensorDirectChannelServiceClient(grpcConn)
 		req := &pb.IsOpenRequest{}
 		resp, err := client.IsOpen(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareSensorDirectChannelToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorDirectChannelServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2229,6 +2543,22 @@ var hardwareBufferWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareBufferToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBufferServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2817,6 +3147,22 @@ var hardwareCameraUnlockCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraGetCameraInfoCmd = &cobra.Command{
 	Use:   "get-camera-info",
 	Short: "GetCameraInfo RPC",
@@ -2914,6 +3260,22 @@ var hardwareCameraAreaEqualsCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraAreaToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraAreaServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraAutoFocusCallbackCmd = &cobra.Command{
 	Use:   "camera-auto-focus-callback",
 	Short: "CameraAutoFocusCallbackService operations",
@@ -2934,6 +3296,22 @@ var hardwareCameraAutoFocusCallbackOnAutoFocusCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnAutoFocus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraAutoFocusCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraAutoFocusCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2968,6 +3346,43 @@ var hardwareCameraAutoFocusMoveCallbackOnAutoFocusMovingCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraAutoFocusMoveCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraAutoFocusMoveCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraCameraInfoCmd = &cobra.Command{
+	Use:   "camera-camera-info",
+	Short: "CameraCameraInfoService operations",
+}
+
+var hardwareCameraCameraInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraCameraInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraErrorCallbackCmd = &cobra.Command{
 	Use:   "camera-error-callback",
 	Short: "CameraErrorCallbackService operations",
@@ -2988,6 +3403,43 @@ var hardwareCameraErrorCallbackOnErrorCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraErrorCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraErrorCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraFaceCmd = &cobra.Command{
+	Use:   "camera-face",
+	Short: "CameraFaceService operations",
+}
+
+var hardwareCameraFaceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraFaceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3022,6 +3474,22 @@ var hardwareCameraFaceDetectionListenerOnFaceDetectionCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraFaceDetectionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraFaceDetectionListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraOnZoomChangeListenerCmd = &cobra.Command{
 	Use:   "camera-on-zoom-change-listener",
 	Short: "CameraOnZoomChangeListenerService operations",
@@ -3045,6 +3513,22 @@ var hardwareCameraOnZoomChangeListenerOnZoomChangeCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnZoomChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraOnZoomChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraOnZoomChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4620,6 +5104,22 @@ var hardwareCameraParametersUnflattenCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraParametersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraParametersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraPictureCallbackCmd = &cobra.Command{
 	Use:   "camera-picture-callback",
 	Short: "CameraPictureCallbackService operations",
@@ -4640,6 +5140,22 @@ var hardwareCameraPictureCallbackOnPictureTakenCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnPictureTaken(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraPictureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraPictureCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4674,6 +5190,22 @@ var hardwareCameraPreviewCallbackOnPreviewFrameCmd = &cobra.Command{
 	},
 }
 
+var hardwareCameraPreviewCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraPreviewCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hardwareCameraShutterCallbackCmd = &cobra.Command{
 	Use:   "camera-shutter-callback",
 	Short: "CameraShutterCallbackService operations",
@@ -4688,6 +5220,22 @@ var hardwareCameraShutterCallbackOnShutterCmd = &cobra.Command{
 		client := pb.NewCameraShutterCallbackServiceClient(grpcConn)
 		req := &pb.OnShutterRequest{}
 		resp, err := client.OnShutter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraShutterCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraShutterCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4728,6 +5276,22 @@ var hardwareCameraSizeHashCodeCmd = &cobra.Command{
 		client := pb.NewCameraSizeServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var hardwareCameraSizeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCameraSizeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4788,9 +5352,26 @@ var hardwareLutPropertiesGetSizeCmd = &cobra.Command{
 	},
 }
 
+var hardwareLutPropertiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLutPropertiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	hardwareSensorEventListener2OnFlushCompletedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorEventListener2Cmd.AddCommand(hardwareSensorEventListener2OnFlushCompletedCmd)
+	hardwareSensorEventListener2Cmd.AddCommand(hardwareSensorEventListener2ToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorEventListener2Cmd)
 	hardwareDisplayLutsCmd.AddCommand(hardwareDisplayLutsNewDisplayLutsCmd)
 	hardwareDisplayLutsSet1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -4817,7 +5398,9 @@ func init() {
 	hardwareSensorEventCallbackCmd.AddCommand(hardwareSensorEventCallbackOnSensorAdditionalInfoCmd)
 	hardwareSensorEventCallbackOnSensorChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorEventCallbackCmd.AddCommand(hardwareSensorEventCallbackOnSensorChangedCmd)
+	hardwareSensorEventCallbackCmd.AddCommand(hardwareSensorEventCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorEventCallbackCmd)
+	hardwareDataSpaceCmd.AddCommand(hardwareDataSpaceToStringCmd)
 	hardwareDataSpaceGetRangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareDataSpaceCmd.AddCommand(hardwareDataSpaceGetRangeCmd)
 	hardwareDataSpaceGetStandardCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4834,19 +5417,26 @@ func init() {
 	hardwareSensorEventListenerCmd.AddCommand(hardwareSensorEventListenerOnAccuracyChangedCmd)
 	hardwareSensorEventListenerOnSensorChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorEventListenerCmd.AddCommand(hardwareSensorEventListenerOnSensorChangedCmd)
+	hardwareSensorEventListenerCmd.AddCommand(hardwareSensorEventListenerToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorEventListenerCmd)
 	hardwareSensorPrivacyManagerSupportsSensorToggle1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareSensorPrivacyManagerCmd.AddCommand(hardwareSensorPrivacyManagerSupportsSensorToggle1Cmd)
 	hardwareSensorPrivacyManagerSupportsSensorToggle2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareSensorPrivacyManagerSupportsSensorToggle2_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareSensorPrivacyManagerCmd.AddCommand(hardwareSensorPrivacyManagerSupportsSensorToggle2_1Cmd)
+	hardwareSensorPrivacyManagerCmd.AddCommand(hardwareSensorPrivacyManagerToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorPrivacyManagerCmd)
+	hardwareSensorPrivacyManagerSensorsCmd.AddCommand(hardwareSensorPrivacyManagerSensorsToStringCmd)
+	hardwareCmd.AddCommand(hardwareSensorPrivacyManagerSensorsCmd)
+	hardwareTriggerEventCmd.AddCommand(hardwareTriggerEventToStringCmd)
+	hardwareCmd.AddCommand(hardwareTriggerEventCmd)
 	hardwareSensorListenerOnAccuracyChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareSensorListenerOnAccuracyChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareSensorListenerCmd.AddCommand(hardwareSensorListenerOnAccuracyChangedCmd)
 	hardwareSensorListenerOnSensorChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareSensorListenerOnSensorChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareSensorListenerCmd.AddCommand(hardwareSensorListenerOnSensorChangedCmd)
+	hardwareSensorListenerCmd.AddCommand(hardwareSensorListenerToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorListenerCmd)
 	hardwareSyncFenceNewSyncFenceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSyncFenceCmd.AddCommand(hardwareSyncFenceNewSyncFenceCmd)
@@ -4867,6 +5457,8 @@ func init() {
 	hardwareSyncFenceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSyncFenceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareSyncFenceCmd.AddCommand(hardwareSyncFenceWriteToParcelCmd)
+	hardwareSyncFenceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	hardwareSyncFenceCmd.AddCommand(hardwareSyncFenceToStringCmd)
 	hardwareCmd.AddCommand(hardwareSyncFenceCmd)
 	hardwareGeomagneticFieldNewGeomagneticFieldCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	hardwareGeomagneticFieldNewGeomagneticFieldCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -4887,6 +5479,8 @@ func init() {
 	hardwareGeomagneticFieldCmd.AddCommand(hardwareGeomagneticFieldGetYCmd)
 	hardwareGeomagneticFieldGetZCmd.Flags().Int64("handle", 0, "handle (int64)")
 	hardwareGeomagneticFieldCmd.AddCommand(hardwareGeomagneticFieldGetZCmd)
+	hardwareGeomagneticFieldToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	hardwareGeomagneticFieldCmd.AddCommand(hardwareGeomagneticFieldToStringCmd)
 	hardwareCmd.AddCommand(hardwareGeomagneticFieldCmd)
 	hardwareSensorManagerCancelTriggerSensorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorManagerCancelTriggerSensorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4941,6 +5535,7 @@ func init() {
 	hardwareSensorManagerUnregisterListener2_3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorManagerUnregisterListener2_3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareSensorManagerCmd.AddCommand(hardwareSensorManagerUnregisterListener2_3Cmd)
+	hardwareSensorManagerCmd.AddCommand(hardwareSensorManagerToStringCmd)
 	hardwareSensorManagerGetAltitudeCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	hardwareSensorManagerGetAltitudeCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	hardwareSensorManagerCmd.AddCommand(hardwareSensorManagerGetAltitudeCmd)
@@ -4974,13 +5569,18 @@ func init() {
 	hardwareSensorManagerDynamicSensorCallbackCmd.AddCommand(hardwareSensorManagerDynamicSensorCallbackOnDynamicSensorConnectedCmd)
 	hardwareSensorManagerDynamicSensorCallbackOnDynamicSensorDisconnectedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorManagerDynamicSensorCallbackCmd.AddCommand(hardwareSensorManagerDynamicSensorCallbackOnDynamicSensorDisconnectedCmd)
+	hardwareSensorManagerDynamicSensorCallbackCmd.AddCommand(hardwareSensorManagerDynamicSensorCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorManagerDynamicSensorCallbackCmd)
+	hardwareSensorEventCmd.AddCommand(hardwareSensorEventToStringCmd)
+	hardwareCmd.AddCommand(hardwareSensorEventCmd)
 	hardwareBatteryStateCmd.AddCommand(hardwareBatteryStateGetCapacityCmd)
 	hardwareBatteryStateCmd.AddCommand(hardwareBatteryStateGetStatusCmd)
 	hardwareBatteryStateCmd.AddCommand(hardwareBatteryStateIsPresentCmd)
+	hardwareBatteryStateCmd.AddCommand(hardwareBatteryStateToStringCmd)
 	hardwareCmd.AddCommand(hardwareBatteryStateCmd)
 	hardwareTriggerEventListenerOnTriggerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareTriggerEventListenerCmd.AddCommand(hardwareTriggerEventListenerOnTriggerCmd)
+	hardwareTriggerEventListenerCmd.AddCommand(hardwareTriggerEventListenerToStringCmd)
 	hardwareCmd.AddCommand(hardwareTriggerEventListenerCmd)
 	hardwareSensorCmd.AddCommand(hardwareSensorGetFifoMaxEventCountCmd)
 	hardwareSensorCmd.AddCommand(hardwareSensorGetFifoReservedEventCountCmd)
@@ -5004,6 +5604,8 @@ func init() {
 	hardwareSensorCmd.AddCommand(hardwareSensorIsWakeUpSensorCmd)
 	hardwareSensorCmd.AddCommand(hardwareSensorToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorCmd)
+	hardwareSensorAdditionalInfoCmd.AddCommand(hardwareSensorAdditionalInfoToStringCmd)
+	hardwareCmd.AddCommand(hardwareSensorAdditionalInfoCmd)
 	hardwareOverlayPropertiesCmd.AddCommand(hardwareOverlayPropertiesDescribeContentsCmd)
 	hardwareOverlayPropertiesCmd.AddCommand(hardwareOverlayPropertiesGetLutPropertiesCmd)
 	hardwareOverlayPropertiesIsCombinationSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -5013,12 +5615,14 @@ func init() {
 	hardwareOverlayPropertiesWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareOverlayPropertiesWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareOverlayPropertiesCmd.AddCommand(hardwareOverlayPropertiesWriteToParcelCmd)
+	hardwareOverlayPropertiesCmd.AddCommand(hardwareOverlayPropertiesToStringCmd)
 	hardwareCmd.AddCommand(hardwareOverlayPropertiesCmd)
 	hardwareSensorDirectChannelCmd.AddCommand(hardwareSensorDirectChannelCloseCmd)
 	hardwareSensorDirectChannelConfigureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareSensorDirectChannelConfigureCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareSensorDirectChannelCmd.AddCommand(hardwareSensorDirectChannelConfigureCmd)
 	hardwareSensorDirectChannelCmd.AddCommand(hardwareSensorDirectChannelIsOpenCmd)
+	hardwareSensorDirectChannelCmd.AddCommand(hardwareSensorDirectChannelToStringCmd)
 	hardwareCmd.AddCommand(hardwareSensorDirectChannelCmd)
 	hardwareBufferCmd.AddCommand(hardwareBufferCloseCmd)
 	hardwareBufferCmd.AddCommand(hardwareBufferDescribeContentsCmd)
@@ -5032,6 +5636,7 @@ func init() {
 	hardwareBufferWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareBufferWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareBufferCmd.AddCommand(hardwareBufferWriteToParcelCmd)
+	hardwareBufferCmd.AddCommand(hardwareBufferToStringCmd)
 	hardwareBufferCreateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareBufferCreateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	hardwareBufferCreateCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -5095,6 +5700,7 @@ func init() {
 	hardwareCameraTakePicture4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	hardwareCameraCmd.AddCommand(hardwareCameraTakePicture4_1Cmd)
 	hardwareCameraCmd.AddCommand(hardwareCameraUnlockCmd)
+	hardwareCameraCmd.AddCommand(hardwareCameraToStringCmd)
 	hardwareCameraGetCameraInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareCameraGetCameraInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraCmd.AddCommand(hardwareCameraGetCameraInfoCmd)
@@ -5105,27 +5711,37 @@ func init() {
 	hardwareCmd.AddCommand(hardwareCameraCmd)
 	hardwareCameraAreaEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareCameraAreaCmd.AddCommand(hardwareCameraAreaEqualsCmd)
+	hardwareCameraAreaCmd.AddCommand(hardwareCameraAreaToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraAreaCmd)
 	hardwareCameraAutoFocusCallbackOnAutoFocusCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	hardwareCameraAutoFocusCallbackOnAutoFocusCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraAutoFocusCallbackCmd.AddCommand(hardwareCameraAutoFocusCallbackOnAutoFocusCmd)
+	hardwareCameraAutoFocusCallbackCmd.AddCommand(hardwareCameraAutoFocusCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraAutoFocusCallbackCmd)
 	hardwareCameraAutoFocusMoveCallbackOnAutoFocusMovingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	hardwareCameraAutoFocusMoveCallbackOnAutoFocusMovingCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraAutoFocusMoveCallbackCmd.AddCommand(hardwareCameraAutoFocusMoveCallbackOnAutoFocusMovingCmd)
+	hardwareCameraAutoFocusMoveCallbackCmd.AddCommand(hardwareCameraAutoFocusMoveCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraAutoFocusMoveCallbackCmd)
+	hardwareCameraCameraInfoCmd.AddCommand(hardwareCameraCameraInfoToStringCmd)
+	hardwareCmd.AddCommand(hardwareCameraCameraInfoCmd)
 	hardwareCameraErrorCallbackOnErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareCameraErrorCallbackOnErrorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraErrorCallbackCmd.AddCommand(hardwareCameraErrorCallbackOnErrorCmd)
+	hardwareCameraErrorCallbackCmd.AddCommand(hardwareCameraErrorCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraErrorCallbackCmd)
+	hardwareCameraFaceCmd.AddCommand(hardwareCameraFaceToStringCmd)
+	hardwareCmd.AddCommand(hardwareCameraFaceCmd)
 	hardwareCameraFaceDetectionListenerOnFaceDetectionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareCameraFaceDetectionListenerOnFaceDetectionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraFaceDetectionListenerCmd.AddCommand(hardwareCameraFaceDetectionListenerOnFaceDetectionCmd)
+	hardwareCameraFaceDetectionListenerCmd.AddCommand(hardwareCameraFaceDetectionListenerToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraFaceDetectionListenerCmd)
 	hardwareCameraOnZoomChangeListenerOnZoomChangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hardwareCameraOnZoomChangeListenerOnZoomChangeCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	hardwareCameraOnZoomChangeListenerOnZoomChangeCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	hardwareCameraOnZoomChangeListenerCmd.AddCommand(hardwareCameraOnZoomChangeListenerOnZoomChangeCmd)
+	hardwareCameraOnZoomChangeListenerCmd.AddCommand(hardwareCameraOnZoomChangeListenerToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraOnZoomChangeListenerCmd)
 	hardwareCameraParametersCmd.AddCommand(hardwareCameraParametersFlattenCmd)
 	hardwareCameraParametersGetCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -5258,24 +5874,30 @@ func init() {
 	hardwareCameraParametersCmd.AddCommand(hardwareCameraParametersSetZoomCmd)
 	hardwareCameraParametersUnflattenCmd.Flags().String("arg0", "", "arg0 (string)")
 	hardwareCameraParametersCmd.AddCommand(hardwareCameraParametersUnflattenCmd)
+	hardwareCameraParametersCmd.AddCommand(hardwareCameraParametersToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraParametersCmd)
 	hardwareCameraPictureCallbackOnPictureTakenCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareCameraPictureCallbackOnPictureTakenCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraPictureCallbackCmd.AddCommand(hardwareCameraPictureCallbackOnPictureTakenCmd)
+	hardwareCameraPictureCallbackCmd.AddCommand(hardwareCameraPictureCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraPictureCallbackCmd)
 	hardwareCameraPreviewCallbackOnPreviewFrameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareCameraPreviewCallbackOnPreviewFrameCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hardwareCameraPreviewCallbackCmd.AddCommand(hardwareCameraPreviewCallbackOnPreviewFrameCmd)
+	hardwareCameraPreviewCallbackCmd.AddCommand(hardwareCameraPreviewCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraPreviewCallbackCmd)
 	hardwareCameraShutterCallbackCmd.AddCommand(hardwareCameraShutterCallbackOnShutterCmd)
+	hardwareCameraShutterCallbackCmd.AddCommand(hardwareCameraShutterCallbackToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraShutterCallbackCmd)
 	hardwareCameraSizeEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hardwareCameraSizeCmd.AddCommand(hardwareCameraSizeEqualsCmd)
 	hardwareCameraSizeCmd.AddCommand(hardwareCameraSizeHashCodeCmd)
+	hardwareCameraSizeCmd.AddCommand(hardwareCameraSizeToStringCmd)
 	hardwareCmd.AddCommand(hardwareCameraSizeCmd)
 	hardwareLutPropertiesCmd.AddCommand(hardwareLutPropertiesGetDimensionCmd)
 	hardwareLutPropertiesCmd.AddCommand(hardwareLutPropertiesGetSamplingKeysCmd)
 	hardwareLutPropertiesCmd.AddCommand(hardwareLutPropertiesGetSizeCmd)
+	hardwareLutPropertiesCmd.AddCommand(hardwareLutPropertiesToStringCmd)
 	hardwareCmd.AddCommand(hardwareLutPropertiesCmd)
 	rootCmd.AddCommand(hardwareCmd)
 }

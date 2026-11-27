@@ -128,6 +128,22 @@ var contentcaptureContentCaptureManagerShareDataCmd = &cobra.Command{
 	},
 }
 
+var contentcaptureContentCaptureManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentCaptureManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentcaptureContentCaptureSessionCmd = &cobra.Command{
 	Use:   "content-capture-session",
 	Short: "ContentCaptureSessionService operations",
@@ -766,6 +782,22 @@ var contentcaptureDataShareWriteAdapterOnWriteCmd = &cobra.Command{
 	},
 }
 
+var contentcaptureDataShareWriteAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataShareWriteAdapterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentcaptureContentCaptureContextCmd = &cobra.Command{
 	Use:   "content-capture-context",
 	Short: "ContentCaptureContextService operations",
@@ -916,6 +948,22 @@ var contentcaptureContentCaptureContextBuilderSetExtrasCmd = &cobra.Command{
 	},
 }
 
+var contentcaptureContentCaptureContextBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentCaptureContextBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentcaptureDataRemovalRequestCmd = &cobra.Command{
 	Use:   "data-removal-request",
 	Short: "DataRemovalRequestService operations",
@@ -1007,6 +1055,22 @@ var contentcaptureDataRemovalRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var contentcaptureDataRemovalRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataRemovalRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentcaptureDataRemovalRequestBuilderCmd = &cobra.Command{
 	Use:   "data-removal-request-builder",
 	Short: "DataRemovalRequestBuilderService operations",
@@ -1066,6 +1130,22 @@ var contentcaptureDataRemovalRequestBuilderForEverythingCmd = &cobra.Command{
 	},
 }
 
+var contentcaptureDataRemovalRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataRemovalRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var contentcaptureDataRemovalRequestLocusIdRequestCmd = &cobra.Command{
 	Use:   "data-removal-request-locus-id-request",
 	Short: "DataRemovalRequestLocusIdRequestService operations",
@@ -1096,6 +1176,22 @@ var contentcaptureDataRemovalRequestLocusIdRequestGetLocusIdCmd = &cobra.Command
 		client := pb.NewDataRemovalRequestLocusIdRequestServiceClient(grpcConn)
 		req := &pb.DataRemovalRequestLocusIdRequestGetLocusIdRequest{}
 		resp, err := client.GetLocusId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var contentcaptureDataRemovalRequestLocusIdRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataRemovalRequestLocusIdRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1303,6 +1399,7 @@ func init() {
 	contentcaptureContentCaptureManagerShareDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	contentcaptureContentCaptureManagerShareDataCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	contentcaptureContentCaptureManagerCmd.AddCommand(contentcaptureContentCaptureManagerShareDataCmd)
+	contentcaptureContentCaptureManagerCmd.AddCommand(contentcaptureContentCaptureManagerToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureContentCaptureManagerCmd)
 	contentcaptureContentCaptureSessionCmd.AddCommand(contentcaptureContentCaptureSessionCloseCmd)
 	contentcaptureContentCaptureSessionCreateContentCaptureSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1370,6 +1467,7 @@ func init() {
 	contentcaptureDataShareWriteAdapterCmd.AddCommand(contentcaptureDataShareWriteAdapterOnRejectedCmd)
 	contentcaptureDataShareWriteAdapterOnWriteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentcaptureDataShareWriteAdapterCmd.AddCommand(contentcaptureDataShareWriteAdapterOnWriteCmd)
+	contentcaptureDataShareWriteAdapterCmd.AddCommand(contentcaptureDataShareWriteAdapterToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureDataShareWriteAdapterCmd)
 	contentcaptureContentCaptureContextCmd.AddCommand(contentcaptureContentCaptureContextDescribeContentsCmd)
 	contentcaptureContentCaptureContextCmd.AddCommand(contentcaptureContentCaptureContextGetExtrasCmd)
@@ -1384,6 +1482,7 @@ func init() {
 	contentcaptureContentCaptureContextBuilderCmd.AddCommand(contentcaptureContentCaptureContextBuilderBuildCmd)
 	contentcaptureContentCaptureContextBuilderSetExtrasCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentcaptureContentCaptureContextBuilderCmd.AddCommand(contentcaptureContentCaptureContextBuilderSetExtrasCmd)
+	contentcaptureContentCaptureContextBuilderCmd.AddCommand(contentcaptureContentCaptureContextBuilderToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureContentCaptureContextBuilderCmd)
 	contentcaptureDataRemovalRequestCmd.AddCommand(contentcaptureDataRemovalRequestDescribeContentsCmd)
 	contentcaptureDataRemovalRequestCmd.AddCommand(contentcaptureDataRemovalRequestGetLocusIdRequestsCmd)
@@ -1392,15 +1491,18 @@ func init() {
 	contentcaptureDataRemovalRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentcaptureDataRemovalRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentcaptureDataRemovalRequestCmd.AddCommand(contentcaptureDataRemovalRequestWriteToParcelCmd)
+	contentcaptureDataRemovalRequestCmd.AddCommand(contentcaptureDataRemovalRequestToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureDataRemovalRequestCmd)
 	contentcaptureDataRemovalRequestBuilderAddLocusIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentcaptureDataRemovalRequestBuilderAddLocusIdCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	contentcaptureDataRemovalRequestBuilderCmd.AddCommand(contentcaptureDataRemovalRequestBuilderAddLocusIdCmd)
 	contentcaptureDataRemovalRequestBuilderCmd.AddCommand(contentcaptureDataRemovalRequestBuilderBuildCmd)
 	contentcaptureDataRemovalRequestBuilderCmd.AddCommand(contentcaptureDataRemovalRequestBuilderForEverythingCmd)
+	contentcaptureDataRemovalRequestBuilderCmd.AddCommand(contentcaptureDataRemovalRequestBuilderToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureDataRemovalRequestBuilderCmd)
 	contentcaptureDataRemovalRequestLocusIdRequestCmd.AddCommand(contentcaptureDataRemovalRequestLocusIdRequestGetFlagsCmd)
 	contentcaptureDataRemovalRequestLocusIdRequestCmd.AddCommand(contentcaptureDataRemovalRequestLocusIdRequestGetLocusIdCmd)
+	contentcaptureDataRemovalRequestLocusIdRequestCmd.AddCommand(contentcaptureDataRemovalRequestLocusIdRequestToStringCmd)
 	contentcaptureCmd.AddCommand(contentcaptureDataRemovalRequestLocusIdRequestCmd)
 	contentcaptureDataShareRequestNewDataShareRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	contentcaptureDataShareRequestNewDataShareRequestCmd.Flags().String("arg1", "", "arg1 (string)")

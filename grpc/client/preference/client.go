@@ -166,6 +166,15 @@ func (c *FragmentClient) SetPreferenceScreen(ctx context.Context, arg0 int64) er
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FragmentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FragmentOnPreferenceStartFragmentCallbackClient wraps the gRPC FragmentOnPreferenceStartFragmentCallbackService client.
 type FragmentOnPreferenceStartFragmentCallbackClient struct {
 	svc pb.FragmentOnPreferenceStartFragmentCallbackServiceClient
@@ -186,6 +195,15 @@ func (c *FragmentOnPreferenceStartFragmentCallbackClient) OnPreferenceStartFragm
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FragmentOnPreferenceStartFragmentCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -258,6 +276,40 @@ func (c *SwitchPreferenceClient) SetSwitchTextOn1_1(ctx context.Context, handle 
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SwitchPreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SwitchPreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CheckBoxPreferenceClient wraps the gRPC CheckBoxPreferenceService client.
+type CheckBoxPreferenceClient struct {
+	svc pb.CheckBoxPreferenceServiceClient
+}
+
+// NewCheckBoxPreferenceClient creates a new CheckBoxPreference client.
+func NewCheckBoxPreferenceClient(cc grpc.ClientConnInterface) *CheckBoxPreferenceClient {
+	return &CheckBoxPreferenceClient{
+		svc: pb.NewCheckBoxPreferenceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CheckBoxPreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CheckBoxPreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PreferenceClient wraps the gRPC PreferenceService client.
@@ -903,7 +955,7 @@ func (c *PreferenceClient) ShouldDisableDependents(ctx context.Context, handle i
 
 // ToString calls the ToString RPC.
 func (c *PreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.PreferenceToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -920,6 +972,27 @@ func (c *PreferenceClient) CompareTo1_1(ctx context.Context, handle int64, arg0 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// BaseSavedStateClient wraps the gRPC BaseSavedStateService client.
+type BaseSavedStateClient struct {
+	svc pb.BaseSavedStateServiceClient
+}
+
+// NewBaseSavedStateClient creates a new BaseSavedState client.
+func NewBaseSavedStateClient(cc grpc.ClientConnInterface) *BaseSavedStateClient {
+	return &BaseSavedStateClient{
+		svc: pb.NewBaseSavedStateServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BaseSavedStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -948,6 +1021,15 @@ func (c *OnPreferenceChangeListenerClient) OnPreferenceChange(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *OnPreferenceChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OnPreferenceClickListenerClient wraps the gRPC OnPreferenceClickListenerService client.
 type OnPreferenceClickListenerClient struct {
 	svc pb.OnPreferenceClickListenerServiceClient
@@ -967,6 +1049,15 @@ func (c *OnPreferenceClickListenerClient) OnPreferenceClick(ctx context.Context,
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OnPreferenceClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1055,6 +1146,17 @@ func (c *RingtonePreferenceClient) SetShowSilent(ctx context.Context, handle int
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RingtonePreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RingtonePreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ActivityClient wraps the gRPC ActivityService client.
@@ -1352,6 +1454,15 @@ func (c *ActivityClient) SwitchToHeader2_1(ctx context.Context, arg0 string, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ActivityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActivityHeaderClient wraps the gRPC ActivityHeaderService client.
 type ActivityHeaderClient struct {
 	svc pb.ActivityHeaderServiceClient
@@ -1432,6 +1543,15 @@ func (c *ActivityHeaderClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ActivityHeaderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TwoStatePreferenceClient wraps the gRPC TwoStatePreferenceService client.
@@ -1539,6 +1659,36 @@ func (c *TwoStatePreferenceClient) ShouldDisableDependents(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TwoStatePreferenceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DataStoreClient wraps the gRPC DataStoreService client.
+type DataStoreClient struct {
+	svc pb.DataStoreServiceClient
+}
+
+// NewDataStoreClient creates a new DataStore client.
+func NewDataStoreClient(cc grpc.ClientConnInterface) *DataStoreClient {
+	return &DataStoreClient{
+		svc: pb.NewDataStoreServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DataStoreClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MultiSelectListPreferenceClient wraps the gRPC MultiSelectListPreferenceService client.
 type MultiSelectListPreferenceClient struct {
 	svc pb.MultiSelectListPreferenceServiceClient
@@ -1632,6 +1782,17 @@ func (c *MultiSelectListPreferenceClient) SetEntryValues1_1(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MultiSelectListPreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MultiSelectListPreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EditTextPreferenceClient wraps the gRPC EditTextPreferenceService client.
 type EditTextPreferenceClient struct {
 	svc pb.EditTextPreferenceServiceClient
@@ -1682,6 +1843,17 @@ func (c *EditTextPreferenceClient) ShouldDisableDependents(ctx context.Context, 
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *EditTextPreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EditTextPreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1810,6 +1982,15 @@ func (c *ManagerClient) SetStorageDeviceProtected(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultSharedPreferences calls the GetDefaultSharedPreferences RPC.
 func (c *ManagerClient) GetDefaultSharedPreferences(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.GetDefaultSharedPreferences(ctx, &pb.GetDefaultSharedPreferencesRequest{
@@ -1872,6 +2053,15 @@ func (c *ManagerOnActivityDestroyListenerClient) OnActivityDestroy(ctx context.C
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerOnActivityDestroyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnActivityResultListenerClient wraps the gRPC ManagerOnActivityResultListenerService client.
 type ManagerOnActivityResultListenerClient struct {
 	svc pb.ManagerOnActivityResultListenerServiceClient
@@ -1897,6 +2087,15 @@ func (c *ManagerOnActivityResultListenerClient) OnActivityResult(ctx context.Con
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerOnActivityResultListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnActivityStopListenerClient wraps the gRPC ManagerOnActivityStopListenerService client.
 type ManagerOnActivityStopListenerClient struct {
 	svc pb.ManagerOnActivityStopListenerServiceClient
@@ -1913,6 +2112,15 @@ func NewManagerOnActivityStopListenerClient(cc grpc.ClientConnInterface) *Manage
 func (c *ManagerOnActivityStopListenerClient) OnActivityStop(ctx context.Context) error {
 	_, err := c.svc.OnActivityStop(ctx, &pb.OnActivityStopRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnActivityStopListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ListPreferenceClient wraps the gRPC ListPreferenceService client.
@@ -2057,6 +2265,17 @@ func (c *ListPreferenceClient) SetValueIndex(ctx context.Context, handle int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ListPreferenceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ListPreferenceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GroupClient wraps the gRPC GroupService client.
 type GroupClient struct {
 	svc pb.GroupServiceClient
@@ -2161,6 +2380,15 @@ func (c *GroupClient) SetOrderingAsAdded(ctx context.Context, arg0 bool) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GroupClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CategoryClient wraps the gRPC CategoryService client.
 type CategoryClient struct {
 	svc pb.CategoryServiceClient
@@ -2191,6 +2419,17 @@ func (c *CategoryClient) ShouldDisableDependents(ctx context.Context, handle int
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CategoryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CategoryToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2250,6 +2489,15 @@ func (c *ScreenClient) OnItemClick(ctx context.Context, arg0 int64, arg1 int64, 
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScreenClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DialogPreferenceClient wraps the gRPC DialogPreferenceService client.
@@ -2436,4 +2684,13 @@ func (c *DialogPreferenceClient) SetPositiveButtonText1_1(ctx context.Context, a
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DialogPreferenceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

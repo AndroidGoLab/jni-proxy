@@ -36,6 +36,22 @@ var sdkproviderSdkSandboxActivityHandlerOnActivityCreatedCmd = &cobra.Command{
 	},
 }
 
+var sdkproviderSdkSandboxActivityHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkSandboxActivityHandlerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sdkproviderSdkSandboxControllerCmd = &cobra.Command{
 	Use:   "sdk-sandbox-controller",
 	Short: "SdkSandboxControllerService operations",
@@ -146,6 +162,22 @@ var sdkproviderSdkSandboxControllerUnregisterSdkSandboxClientImportanceListenerC
 	},
 }
 
+var sdkproviderSdkSandboxControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkSandboxControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sdkproviderSdkSandboxClientImportanceListenerCmd = &cobra.Command{
 	Use:   "sdk-sandbox-client-importance-listener",
 	Short: "SdkSandboxClientImportanceListenerService operations",
@@ -170,9 +202,26 @@ var sdkproviderSdkSandboxClientImportanceListenerOnForegroundImportanceChangedCm
 	},
 }
 
+var sdkproviderSdkSandboxClientImportanceListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSdkSandboxClientImportanceListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	sdkproviderSdkSandboxActivityHandlerOnActivityCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdkproviderSdkSandboxActivityHandlerCmd.AddCommand(sdkproviderSdkSandboxActivityHandlerOnActivityCreatedCmd)
+	sdkproviderSdkSandboxActivityHandlerCmd.AddCommand(sdkproviderSdkSandboxActivityHandlerToStringCmd)
 	sdkproviderCmd.AddCommand(sdkproviderSdkSandboxActivityHandlerCmd)
 	sdkproviderSdkSandboxControllerCmd.AddCommand(sdkproviderSdkSandboxControllerGetAppOwnedSdkSandboxInterfacesCmd)
 	sdkproviderSdkSandboxControllerCmd.AddCommand(sdkproviderSdkSandboxControllerGetClientPackageNameCmd)
@@ -183,9 +232,11 @@ func init() {
 	sdkproviderSdkSandboxControllerCmd.AddCommand(sdkproviderSdkSandboxControllerRegisterSdkSandboxClientImportanceListenerCmd)
 	sdkproviderSdkSandboxControllerUnregisterSdkSandboxClientImportanceListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sdkproviderSdkSandboxControllerCmd.AddCommand(sdkproviderSdkSandboxControllerUnregisterSdkSandboxClientImportanceListenerCmd)
+	sdkproviderSdkSandboxControllerCmd.AddCommand(sdkproviderSdkSandboxControllerToStringCmd)
 	sdkproviderCmd.AddCommand(sdkproviderSdkSandboxControllerCmd)
 	sdkproviderSdkSandboxClientImportanceListenerOnForegroundImportanceChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	sdkproviderSdkSandboxClientImportanceListenerCmd.AddCommand(sdkproviderSdkSandboxClientImportanceListenerOnForegroundImportanceChangedCmd)
+	sdkproviderSdkSandboxClientImportanceListenerCmd.AddCommand(sdkproviderSdkSandboxClientImportanceListenerToStringCmd)
 	sdkproviderCmd.AddCommand(sdkproviderSdkSandboxClientImportanceListenerCmd)
 	rootCmd.AddCommand(sdkproviderCmd)
 }

@@ -47,6 +47,15 @@ func (c *HelperClient) WriteNewStateDescription(ctx context.Context, arg0 int64)
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *HelperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FullBackupDataOutputClient wraps the gRPC FullBackupDataOutputService client.
 type FullBackupDataOutputClient struct {
 	svc pb.FullBackupDataOutputServiceClient
@@ -73,6 +82,15 @@ func (c *FullBackupDataOutputClient) GetTransportFlags(ctx context.Context) (int
 	resp, err := c.svc.GetTransportFlags(ctx, &pb.GetTransportFlagsRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FullBackupDataOutputClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -135,6 +153,15 @@ func (c *DataInputClient) SkipEntityData(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DataInputClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RestoreObserverClient wraps the gRPC RestoreObserverService client.
 type RestoreObserverClient struct {
 	svc pb.RestoreObserverServiceClient
@@ -170,6 +197,15 @@ func (c *RestoreObserverClient) RestoreStarting(ctx context.Context, arg0 int32)
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RestoreObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AgentHelperClient wraps the gRPC AgentHelperService client.
@@ -216,6 +252,17 @@ func (c *AgentHelperClient) OnRestore(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AgentHelperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AgentHelperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -256,6 +303,17 @@ func (c *ManagerClient) RequestRestore(ctx context.Context, handle int64, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ManagerToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -310,6 +368,17 @@ func (c *SharedPreferencesBackupHelperClient) WriteNewStateDescription(ctx conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SharedPreferencesBackupHelperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SharedPreferencesBackupHelperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataOutputClient wraps the gRPC DataOutputService client.
 type DataOutputClient struct {
 	svc pb.DataOutputServiceClient
@@ -360,6 +429,15 @@ func (c *DataOutputClient) WriteEntityHeader(ctx context.Context, arg0 string, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DataOutputClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -463,6 +541,15 @@ func (c *AgentClient) OnRestoreFinished(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AgentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataInputStreamClient wraps the gRPC DataInputStreamService client.
 type DataInputStreamClient struct {
 	svc pb.DataInputStreamServiceClient
@@ -526,6 +613,15 @@ func (c *DataInputStreamClient) Size(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DataInputStreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FileBackupHelperClient wraps the gRPC FileBackupHelperService client.
 type FileBackupHelperClient struct {
 	svc pb.FileBackupHelperServiceClient
@@ -565,4 +661,15 @@ func (c *FileBackupHelperClient) WriteNewStateDescription(ctx context.Context, h
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *FileBackupHelperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FileBackupHelperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

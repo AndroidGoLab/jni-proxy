@@ -349,6 +349,22 @@ var awareSubscribeConfigBuilderSetTtlSecCmd = &cobra.Command{
 	},
 }
 
+var awareSubscribeConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscribeConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awareWifiAwareManagerCmd = &cobra.Command{
 	Use:   "wifi-aware-manager",
 	Short: "WifiAwareManagerService operations",
@@ -497,6 +513,22 @@ var awareWifiAwareManagerSetOpportunisticModeEnabledCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetOpportunisticModeEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareWifiAwareManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiAwareManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -687,6 +719,22 @@ var awareDiscoverySessionSendMessageCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.SendMessage(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareDiscoverySessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiscoverySessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -986,6 +1034,22 @@ var awareWifiAwareNetworkSpecifierBuilderSetTransportProtocolCmd = &cobra.Comman
 			req.Arg0 = v
 		}
 		resp, err := client.SetTransportProtocol(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareWifiAwareNetworkSpecifierBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiAwareNetworkSpecifierBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1346,6 +1410,22 @@ var awarePublishConfigBuilderSetTtlSecCmd = &cobra.Command{
 	},
 }
 
+var awarePublishConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPublishConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awareIdentityChangedListenerCmd = &cobra.Command{
 	Use:   "identity-changed-listener",
 	Short: "IdentityChangedListenerService operations",
@@ -1414,6 +1494,25 @@ var awareIdentityChangedListenerOnIdentityChangedCmd = &cobra.Command{
 	},
 }
 
+var awareIdentityChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIdentityChangedListenerServiceClient(grpcConn)
+		req := &pb.IdentityChangedListenerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awarePeerHandleCmd = &cobra.Command{
 	Use:   "peer-handle",
 	Short: "PeerHandleService operations",
@@ -1454,6 +1553,22 @@ var awarePeerHandleHashCodeCmd = &cobra.Command{
 	},
 }
 
+var awarePeerHandleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPeerHandleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awareSubscribeDiscoverySessionCmd = &cobra.Command{
 	Use:   "subscribe-discovery-session",
 	Short: "SubscribeDiscoverySessionService operations",
@@ -1471,6 +1586,22 @@ var awareSubscribeDiscoverySessionUpdateSubscribeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UpdateSubscribe(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareSubscribeDiscoverySessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubscribeDiscoverySessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1714,6 +1845,22 @@ var awareWifiAwareDataPathSecurityConfigBuilderSetPskPassphraseCmd = &cobra.Comm
 	},
 }
 
+var awareWifiAwareDataPathSecurityConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiAwareDataPathSecurityConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awareParcelablePeerHandleCmd = &cobra.Command{
 	Use:   "parcelable-peer-handle",
 	Short: "ParcelablePeerHandleService operations",
@@ -1775,6 +1922,25 @@ var awareParcelablePeerHandleWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareParcelablePeerHandleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelablePeerHandleServiceClient(grpcConn)
+		req := &pb.ParcelablePeerHandleToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1850,6 +2016,22 @@ var awareWifiAwareSessionCreateNetworkSpecifierPassphraseCmd = &cobra.Command{
 	},
 }
 
+var awareWifiAwareSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWifiAwareSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awarePublishDiscoverySessionCmd = &cobra.Command{
 	Use:   "publish-discovery-session",
 	Short: "PublishDiscoverySessionService operations",
@@ -1867,6 +2049,22 @@ var awarePublishDiscoverySessionUpdatePublishCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.UpdatePublish(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awarePublishDiscoverySessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPublishDiscoverySessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1984,6 +2182,22 @@ var awareServiceDiscoveryInfoGetServiceSpecificInfoCmd = &cobra.Command{
 		client := pb.NewServiceDiscoveryInfoServiceClient(grpcConn)
 		req := &pb.GetServiceSpecificInfoRequest{}
 		resp, err := client.GetServiceSpecificInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareServiceDiscoveryInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceDiscoveryInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2273,6 +2487,25 @@ var awareResourcesWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareResourcesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourcesServiceClient(grpcConn)
+		req := &pb.ResourcesToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2709,6 +2942,25 @@ var awareDiscoverySessionCallbackOnSubscribeStartedCmd = &cobra.Command{
 	},
 }
 
+var awareDiscoverySessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDiscoverySessionCallbackServiceClient(grpcConn)
+		req := &pb.DiscoverySessionCallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awareAttachCallbackCmd = &cobra.Command{
 	Use:   "attach-callback",
 	Short: "AttachCallbackService operations",
@@ -2783,6 +3035,25 @@ var awareAttachCallbackOnAwareSessionTerminatedCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.OnAwareSessionTerminated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var awareAttachCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttachCallbackServiceClient(grpcConn)
+		req := &pb.AttachCallbackToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3167,6 +3438,22 @@ var awareCharacteristicsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var awareCharacteristicsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCharacteristicsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awarePairingConfigCmd = &cobra.Command{
 	Use:   "pairing-config",
 	Short: "PairingConfigService operations",
@@ -3325,6 +3612,22 @@ var awarePairingConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var awarePairingConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPairingConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var awarePairingConfigBuilderCmd = &cobra.Command{
 	Use:   "pairing-config-builder",
 	Short: "PairingConfigBuilderService operations",
@@ -3441,6 +3744,22 @@ var awarePairingConfigBuilderSetSupportedCipherSuitesCmd = &cobra.Command{
 	},
 }
 
+var awarePairingConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPairingConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	awareSubscribeConfigCmd.AddCommand(awareSubscribeConfigDescribeContentsCmd)
 	awareSubscribeConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3474,6 +3793,7 @@ func init() {
 	awareSubscribeConfigBuilderCmd.AddCommand(awareSubscribeConfigBuilderSetTerminateNotificationEnabledCmd)
 	awareSubscribeConfigBuilderSetTtlSecCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	awareSubscribeConfigBuilderCmd.AddCommand(awareSubscribeConfigBuilderSetTtlSecCmd)
+	awareSubscribeConfigBuilderCmd.AddCommand(awareSubscribeConfigBuilderToStringCmd)
 	awareCmd.AddCommand(awareSubscribeConfigBuilderCmd)
 	awareWifiAwareManagerCmd.AddCommand(awareWifiAwareManagerGetAvailableAwareResourcesCmd)
 	awareWifiAwareManagerCmd.AddCommand(awareWifiAwareManagerGetCharacteristicsCmd)
@@ -3486,6 +3806,7 @@ func init() {
 	awareWifiAwareManagerCmd.AddCommand(awareWifiAwareManagerResetPairedDevicesCmd)
 	awareWifiAwareManagerSetOpportunisticModeEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	awareWifiAwareManagerCmd.AddCommand(awareWifiAwareManagerSetOpportunisticModeEnabledCmd)
+	awareWifiAwareManagerCmd.AddCommand(awareWifiAwareManagerToStringCmd)
 	awareCmd.AddCommand(awareWifiAwareManagerCmd)
 	awareDiscoverySessionAcceptPairingRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	awareDiscoverySessionAcceptPairingRequestCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3514,6 +3835,7 @@ func init() {
 	awareDiscoverySessionSendMessageCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	awareDiscoverySessionSendMessageCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	awareDiscoverySessionCmd.AddCommand(awareDiscoverySessionSendMessageCmd)
+	awareDiscoverySessionCmd.AddCommand(awareDiscoverySessionToStringCmd)
 	awareCmd.AddCommand(awareDiscoverySessionCmd)
 	awareWifiAwareNetworkSpecifierCanBeSatisfiedByCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareWifiAwareNetworkSpecifierCmd.AddCommand(awareWifiAwareNetworkSpecifierCanBeSatisfiedByCmd)
@@ -3543,6 +3865,7 @@ func init() {
 	awareWifiAwareNetworkSpecifierBuilderCmd.AddCommand(awareWifiAwareNetworkSpecifierBuilderSetPskPassphraseCmd)
 	awareWifiAwareNetworkSpecifierBuilderSetTransportProtocolCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	awareWifiAwareNetworkSpecifierBuilderCmd.AddCommand(awareWifiAwareNetworkSpecifierBuilderSetTransportProtocolCmd)
+	awareWifiAwareNetworkSpecifierBuilderCmd.AddCommand(awareWifiAwareNetworkSpecifierBuilderToStringCmd)
 	awareCmd.AddCommand(awareWifiAwareNetworkSpecifierBuilderCmd)
 	awarePublishConfigCmd.AddCommand(awarePublishConfigDescribeContentsCmd)
 	awarePublishConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3577,6 +3900,7 @@ func init() {
 	awarePublishConfigBuilderCmd.AddCommand(awarePublishConfigBuilderSetTerminateNotificationEnabledCmd)
 	awarePublishConfigBuilderSetTtlSecCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	awarePublishConfigBuilderCmd.AddCommand(awarePublishConfigBuilderSetTtlSecCmd)
+	awarePublishConfigBuilderCmd.AddCommand(awarePublishConfigBuilderToStringCmd)
 	awareCmd.AddCommand(awarePublishConfigBuilderCmd)
 	awareIdentityChangedListenerCmd.AddCommand(awareIdentityChangedListenerNewIdentityChangedListenerCmd)
 	awareIdentityChangedListenerOnClusterIdChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3586,13 +3910,17 @@ func init() {
 	awareIdentityChangedListenerOnIdentityChangedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	awareIdentityChangedListenerOnIdentityChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareIdentityChangedListenerCmd.AddCommand(awareIdentityChangedListenerOnIdentityChangedCmd)
+	awareIdentityChangedListenerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	awareIdentityChangedListenerCmd.AddCommand(awareIdentityChangedListenerToStringCmd)
 	awareCmd.AddCommand(awareIdentityChangedListenerCmd)
 	awarePeerHandleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awarePeerHandleCmd.AddCommand(awarePeerHandleEqualsCmd)
 	awarePeerHandleCmd.AddCommand(awarePeerHandleHashCodeCmd)
+	awarePeerHandleCmd.AddCommand(awarePeerHandleToStringCmd)
 	awareCmd.AddCommand(awarePeerHandleCmd)
 	awareSubscribeDiscoverySessionUpdateSubscribeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareSubscribeDiscoverySessionCmd.AddCommand(awareSubscribeDiscoverySessionUpdateSubscribeCmd)
+	awareSubscribeDiscoverySessionCmd.AddCommand(awareSubscribeDiscoverySessionToStringCmd)
 	awareCmd.AddCommand(awareSubscribeDiscoverySessionCmd)
 	awareWifiAwareDataPathSecurityConfigCmd.AddCommand(awareWifiAwareDataPathSecurityConfigDescribeContentsCmd)
 	awareWifiAwareDataPathSecurityConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3614,6 +3942,7 @@ func init() {
 	awareWifiAwareDataPathSecurityConfigBuilderCmd.AddCommand(awareWifiAwareDataPathSecurityConfigBuilderSetPmkIdCmd)
 	awareWifiAwareDataPathSecurityConfigBuilderSetPskPassphraseCmd.Flags().String("arg0", "", "arg0 (string)")
 	awareWifiAwareDataPathSecurityConfigBuilderCmd.AddCommand(awareWifiAwareDataPathSecurityConfigBuilderSetPskPassphraseCmd)
+	awareWifiAwareDataPathSecurityConfigBuilderCmd.AddCommand(awareWifiAwareDataPathSecurityConfigBuilderToStringCmd)
 	awareCmd.AddCommand(awareWifiAwareDataPathSecurityConfigBuilderCmd)
 	awareParcelablePeerHandleNewParcelablePeerHandleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareParcelablePeerHandleCmd.AddCommand(awareParcelablePeerHandleNewParcelablePeerHandleCmd)
@@ -3623,6 +3952,8 @@ func init() {
 	awareParcelablePeerHandleWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareParcelablePeerHandleWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	awareParcelablePeerHandleCmd.AddCommand(awareParcelablePeerHandleWriteToParcelCmd)
+	awareParcelablePeerHandleToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	awareParcelablePeerHandleCmd.AddCommand(awareParcelablePeerHandleToStringCmd)
 	awareCmd.AddCommand(awareParcelablePeerHandleCmd)
 	awareWifiAwareSessionCmd.AddCommand(awareWifiAwareSessionCloseCmd)
 	awareWifiAwareSessionCreateNetworkSpecifierOpenCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3632,9 +3963,11 @@ func init() {
 	awareWifiAwareSessionCreateNetworkSpecifierPassphraseCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	awareWifiAwareSessionCreateNetworkSpecifierPassphraseCmd.Flags().String("arg2", "", "arg2 (string)")
 	awareWifiAwareSessionCmd.AddCommand(awareWifiAwareSessionCreateNetworkSpecifierPassphraseCmd)
+	awareWifiAwareSessionCmd.AddCommand(awareWifiAwareSessionToStringCmd)
 	awareCmd.AddCommand(awareWifiAwareSessionCmd)
 	awarePublishDiscoverySessionUpdatePublishCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awarePublishDiscoverySessionCmd.AddCommand(awarePublishDiscoverySessionUpdatePublishCmd)
+	awarePublishDiscoverySessionCmd.AddCommand(awarePublishDiscoverySessionToStringCmd)
 	awareCmd.AddCommand(awarePublishDiscoverySessionCmd)
 	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoGetMatchFiltersCmd)
 	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoGetPairedAliasCmd)
@@ -3643,6 +3976,7 @@ func init() {
 	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoGetPeerHandleCmd)
 	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoGetScidCmd)
 	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoGetServiceSpecificInfoCmd)
+	awareServiceDiscoveryInfoCmd.AddCommand(awareServiceDiscoveryInfoToStringCmd)
 	awareCmd.AddCommand(awareServiceDiscoveryInfoCmd)
 	awareWifiAwareNetworkInfoCmd.AddCommand(awareWifiAwareNetworkInfoDescribeContentsCmd)
 	awareWifiAwareNetworkInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3673,6 +4007,8 @@ func init() {
 	awareResourcesWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareResourcesWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	awareResourcesCmd.AddCommand(awareResourcesWriteToParcelCmd)
+	awareResourcesToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	awareResourcesCmd.AddCommand(awareResourcesToStringCmd)
 	awareCmd.AddCommand(awareResourcesCmd)
 	awareDiscoverySessionCallbackCmd.AddCommand(awareDiscoverySessionCallbackNewDiscoverySessionCallbackCmd)
 	awareDiscoverySessionCallbackOnBootstrappingFailedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3733,6 +4069,8 @@ func init() {
 	awareDiscoverySessionCallbackOnSubscribeStartedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	awareDiscoverySessionCallbackOnSubscribeStartedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareDiscoverySessionCallbackCmd.AddCommand(awareDiscoverySessionCallbackOnSubscribeStartedCmd)
+	awareDiscoverySessionCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	awareDiscoverySessionCallbackCmd.AddCommand(awareDiscoverySessionCallbackToStringCmd)
 	awareCmd.AddCommand(awareDiscoverySessionCallbackCmd)
 	awareAttachCallbackCmd.AddCommand(awareAttachCallbackNewAttachCallbackCmd)
 	awareAttachCallbackOnAttachFailedCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -3742,6 +4080,8 @@ func init() {
 	awareAttachCallbackCmd.AddCommand(awareAttachCallbackOnAttachedCmd)
 	awareAttachCallbackOnAwareSessionTerminatedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	awareAttachCallbackCmd.AddCommand(awareAttachCallbackOnAwareSessionTerminatedCmd)
+	awareAttachCallbackToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	awareAttachCallbackCmd.AddCommand(awareAttachCallbackToStringCmd)
 	awareCmd.AddCommand(awareAttachCallbackCmd)
 	awareWifiAwareChannelInfoCmd.AddCommand(awareWifiAwareChannelInfoDescribeContentsCmd)
 	awareWifiAwareChannelInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3771,6 +4111,7 @@ func init() {
 	awareCharacteristicsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awareCharacteristicsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	awareCharacteristicsCmd.AddCommand(awareCharacteristicsWriteToParcelCmd)
+	awareCharacteristicsCmd.AddCommand(awareCharacteristicsToStringCmd)
 	awareCmd.AddCommand(awareCharacteristicsCmd)
 	awarePairingConfigCmd.AddCommand(awarePairingConfigDescribeContentsCmd)
 	awarePairingConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3784,6 +4125,7 @@ func init() {
 	awarePairingConfigWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	awarePairingConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	awarePairingConfigCmd.AddCommand(awarePairingConfigWriteToParcelCmd)
+	awarePairingConfigCmd.AddCommand(awarePairingConfigToStringCmd)
 	awareCmd.AddCommand(awarePairingConfigCmd)
 	awarePairingConfigBuilderCmd.AddCommand(awarePairingConfigBuilderBuildCmd)
 	awarePairingConfigBuilderSetBootstrappingMethodsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3796,6 +4138,7 @@ func init() {
 	awarePairingConfigBuilderCmd.AddCommand(awarePairingConfigBuilderSetPairingVerificationEnabledCmd)
 	awarePairingConfigBuilderSetSupportedCipherSuitesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	awarePairingConfigBuilderCmd.AddCommand(awarePairingConfigBuilderSetSupportedCipherSuitesCmd)
+	awarePairingConfigBuilderCmd.AddCommand(awarePairingConfigBuilderToStringCmd)
 	awareCmd.AddCommand(awarePairingConfigBuilderCmd)
 	rootCmd.AddCommand(awareCmd)
 }

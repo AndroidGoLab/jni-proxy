@@ -627,6 +627,22 @@ var qualitySoundProfileWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var qualitySoundProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundProfileServiceClient(grpcConn)
+		req := &pb.SoundProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var qualitySoundProfileBuilderCmd = &cobra.Command{
 	Use:   "sound-profile-builder",
 	Short: "SoundProfileBuilderService operations",
@@ -660,6 +676,22 @@ var qualitySoundProfileBuilderSetParametersCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetParameters(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualitySoundProfileBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundProfileBuilderServiceClient(grpcConn)
+		req := &pb.SoundProfileBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -943,6 +975,85 @@ var qualityParameterCapabilityWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var qualityParameterCapabilityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParameterCapabilityServiceClient(grpcConn)
+		req := &pb.ParameterCapabilityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityMediaQualityContractCmd = &cobra.Command{
+	Use:   "media-quality-contract",
+	Short: "MediaQualityContractService operations",
+}
+
+var qualityMediaQualityContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityContractServiceClient(grpcConn)
+		req := &pb.MediaQualityContractToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityMediaQualityContractPictureQualityCmd = &cobra.Command{
+	Use:   "media-quality-contract-picture-quality",
+	Short: "MediaQualityContractPictureQualityService operations",
+}
+
+var qualityMediaQualityContractPictureQualityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityContractPictureQualityServiceClient(grpcConn)
+		req := &pb.MediaQualityContractPictureQualityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityMediaQualityContractSoundQualityCmd = &cobra.Command{
+	Use:   "media-quality-contract-sound-quality",
+	Short: "MediaQualityContractSoundQualityService operations",
+}
+
+var qualityMediaQualityContractSoundQualityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityContractSoundQualityServiceClient(grpcConn)
+		req := &pb.MediaQualityContractSoundQualityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var qualityActiveProcessingPictureCmd = &cobra.Command{
 	Use:   "active-processing-picture",
 	Short: "ActiveProcessingPictureService operations",
@@ -1045,6 +1156,25 @@ var qualityActiveProcessingPictureWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityActiveProcessingPictureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActiveProcessingPictureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1191,6 +1321,22 @@ var qualityPictureProfileWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var qualityPictureProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureProfileServiceClient(grpcConn)
+		req := &pb.PictureProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var qualityPictureProfileBuilderCmd = &cobra.Command{
 	Use:   "picture-profile-builder",
 	Short: "PictureProfileBuilderService operations",
@@ -1224,6 +1370,22 @@ var qualityPictureProfileBuilderSetParametersCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetParameters(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityPictureProfileBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPictureProfileBuilderServiceClient(grpcConn)
+		req := &pb.PictureProfileBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1669,6 +1831,22 @@ var qualityMediaQualityManagerUpdateSoundProfileCmd = &cobra.Command{
 	},
 }
 
+var qualityMediaQualityManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityManagerServiceClient(grpcConn)
+		req := &pb.MediaQualityManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var qualityMediaQualityManagerAmbientBacklightCallbackCmd = &cobra.Command{
 	Use:   "media-quality-manager-ambient-backlight-callback",
 	Short: "MediaQualityManagerAmbientBacklightCallbackService operations",
@@ -1686,6 +1864,22 @@ var qualityMediaQualityManagerAmbientBacklightCallbackOnAmbientBacklightEventCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnAmbientBacklightEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityMediaQualityManagerAmbientBacklightCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityManagerAmbientBacklightCallbackServiceClient(grpcConn)
+		req := &pb.MediaQualityManagerAmbientBacklightCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1786,6 +1980,22 @@ var qualityMediaQualityManagerPictureProfileCallbackOnPictureProfileUpdatedCmd =
 	},
 }
 
+var qualityMediaQualityManagerPictureProfileCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityManagerPictureProfileCallbackServiceClient(grpcConn)
+		req := &pb.MediaQualityManagerPictureProfileCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var qualityMediaQualityManagerProfileQueryParamsCmd = &cobra.Command{
 	Use:   "media-quality-manager-profile-query-params",
 	Short: "MediaQualityManagerProfileQueryParamsService operations",
@@ -1838,6 +2048,22 @@ var qualityMediaQualityManagerProfileQueryParamsWriteToParcelCmd = &cobra.Comman
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var qualityMediaQualityManagerProfileQueryParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityManagerProfileQueryParamsServiceClient(grpcConn)
+		req := &pb.MediaQualityManagerProfileQueryParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1938,6 +2164,22 @@ var qualityMediaQualityManagerSoundProfileCallbackOnSoundProfileUpdatedCmd = &co
 	},
 }
 
+var qualityMediaQualityManagerSoundProfileCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaQualityManagerSoundProfileCallbackServiceClient(grpcConn)
+		req := &pb.MediaQualityManagerSoundProfileCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	qualityAmbientBacklightSettingsNewAmbientBacklightSettingsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	qualityAmbientBacklightSettingsNewAmbientBacklightSettingsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2011,10 +2253,12 @@ func init() {
 	qualitySoundProfileWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualitySoundProfileWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	qualitySoundProfileCmd.AddCommand(qualitySoundProfileWriteToParcelCmd)
+	qualitySoundProfileCmd.AddCommand(qualitySoundProfileToStringCmd)
 	qualityCmd.AddCommand(qualitySoundProfileCmd)
 	qualitySoundProfileBuilderCmd.AddCommand(qualitySoundProfileBuilderBuildCmd)
 	qualitySoundProfileBuilderSetParametersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualitySoundProfileBuilderCmd.AddCommand(qualitySoundProfileBuilderSetParametersCmd)
+	qualitySoundProfileBuilderCmd.AddCommand(qualitySoundProfileBuilderToStringCmd)
 	qualityCmd.AddCommand(qualitySoundProfileBuilderCmd)
 	qualityAmbientBacklightEventNewAmbientBacklightEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	qualityAmbientBacklightEventNewAmbientBacklightEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2045,7 +2289,14 @@ func init() {
 	qualityParameterCapabilityWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityParameterCapabilityWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	qualityParameterCapabilityCmd.AddCommand(qualityParameterCapabilityWriteToParcelCmd)
+	qualityParameterCapabilityCmd.AddCommand(qualityParameterCapabilityToStringCmd)
 	qualityCmd.AddCommand(qualityParameterCapabilityCmd)
+	qualityMediaQualityContractCmd.AddCommand(qualityMediaQualityContractToStringCmd)
+	qualityCmd.AddCommand(qualityMediaQualityContractCmd)
+	qualityMediaQualityContractPictureQualityCmd.AddCommand(qualityMediaQualityContractPictureQualityToStringCmd)
+	qualityCmd.AddCommand(qualityMediaQualityContractPictureQualityCmd)
+	qualityMediaQualityContractSoundQualityCmd.AddCommand(qualityMediaQualityContractSoundQualityToStringCmd)
+	qualityCmd.AddCommand(qualityMediaQualityContractSoundQualityCmd)
 	qualityActiveProcessingPictureNewActiveProcessingPictureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	qualityActiveProcessingPictureNewActiveProcessingPictureCmd.Flags().String("arg1", "", "arg1 (string)")
 	qualityActiveProcessingPictureCmd.AddCommand(qualityActiveProcessingPictureNewActiveProcessingPictureCmd)
@@ -2059,6 +2310,8 @@ func init() {
 	qualityActiveProcessingPictureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityActiveProcessingPictureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	qualityActiveProcessingPictureCmd.AddCommand(qualityActiveProcessingPictureWriteToParcelCmd)
+	qualityActiveProcessingPictureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	qualityActiveProcessingPictureCmd.AddCommand(qualityActiveProcessingPictureToStringCmd)
 	qualityCmd.AddCommand(qualityActiveProcessingPictureCmd)
 	qualityPictureProfileCmd.AddCommand(qualityPictureProfileDescribeContentsCmd)
 	qualityPictureProfileCmd.AddCommand(qualityPictureProfileGetInputIdCmd)
@@ -2070,10 +2323,12 @@ func init() {
 	qualityPictureProfileWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityPictureProfileWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	qualityPictureProfileCmd.AddCommand(qualityPictureProfileWriteToParcelCmd)
+	qualityPictureProfileCmd.AddCommand(qualityPictureProfileToStringCmd)
 	qualityCmd.AddCommand(qualityPictureProfileCmd)
 	qualityPictureProfileBuilderCmd.AddCommand(qualityPictureProfileBuilderBuildCmd)
 	qualityPictureProfileBuilderSetParametersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityPictureProfileBuilderCmd.AddCommand(qualityPictureProfileBuilderSetParametersCmd)
+	qualityPictureProfileBuilderCmd.AddCommand(qualityPictureProfileBuilderToStringCmd)
 	qualityCmd.AddCommand(qualityPictureProfileBuilderCmd)
 	qualityMediaQualityManagerCreatePictureProfileCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityMediaQualityManagerCmd.AddCommand(qualityMediaQualityManagerCreatePictureProfileCmd)
@@ -2124,9 +2379,11 @@ func init() {
 	qualityMediaQualityManagerUpdateSoundProfileCmd.Flags().String("arg0", "", "arg0 (string)")
 	qualityMediaQualityManagerUpdateSoundProfileCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	qualityMediaQualityManagerCmd.AddCommand(qualityMediaQualityManagerUpdateSoundProfileCmd)
+	qualityMediaQualityManagerCmd.AddCommand(qualityMediaQualityManagerToStringCmd)
 	qualityCmd.AddCommand(qualityMediaQualityManagerCmd)
 	qualityMediaQualityManagerAmbientBacklightCallbackOnAmbientBacklightEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityMediaQualityManagerAmbientBacklightCallbackCmd.AddCommand(qualityMediaQualityManagerAmbientBacklightCallbackOnAmbientBacklightEventCmd)
+	qualityMediaQualityManagerAmbientBacklightCallbackCmd.AddCommand(qualityMediaQualityManagerAmbientBacklightCallbackToStringCmd)
 	qualityCmd.AddCommand(qualityMediaQualityManagerAmbientBacklightCallbackCmd)
 	qualityMediaQualityManagerPictureProfileCallbackOnErrorCmd.Flags().String("arg0", "", "arg0 (string)")
 	qualityMediaQualityManagerPictureProfileCallbackOnErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2140,12 +2397,14 @@ func init() {
 	qualityMediaQualityManagerPictureProfileCallbackOnPictureProfileUpdatedCmd.Flags().String("arg0", "", "arg0 (string)")
 	qualityMediaQualityManagerPictureProfileCallbackOnPictureProfileUpdatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	qualityMediaQualityManagerPictureProfileCallbackCmd.AddCommand(qualityMediaQualityManagerPictureProfileCallbackOnPictureProfileUpdatedCmd)
+	qualityMediaQualityManagerPictureProfileCallbackCmd.AddCommand(qualityMediaQualityManagerPictureProfileCallbackToStringCmd)
 	qualityCmd.AddCommand(qualityMediaQualityManagerPictureProfileCallbackCmd)
 	qualityMediaQualityManagerProfileQueryParamsCmd.AddCommand(qualityMediaQualityManagerProfileQueryParamsAreParametersIncludedCmd)
 	qualityMediaQualityManagerProfileQueryParamsCmd.AddCommand(qualityMediaQualityManagerProfileQueryParamsDescribeContentsCmd)
 	qualityMediaQualityManagerProfileQueryParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	qualityMediaQualityManagerProfileQueryParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	qualityMediaQualityManagerProfileQueryParamsCmd.AddCommand(qualityMediaQualityManagerProfileQueryParamsWriteToParcelCmd)
+	qualityMediaQualityManagerProfileQueryParamsCmd.AddCommand(qualityMediaQualityManagerProfileQueryParamsToStringCmd)
 	qualityCmd.AddCommand(qualityMediaQualityManagerProfileQueryParamsCmd)
 	qualityMediaQualityManagerSoundProfileCallbackOnErrorCmd.Flags().String("arg0", "", "arg0 (string)")
 	qualityMediaQualityManagerSoundProfileCallbackOnErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2159,6 +2418,7 @@ func init() {
 	qualityMediaQualityManagerSoundProfileCallbackOnSoundProfileUpdatedCmd.Flags().String("arg0", "", "arg0 (string)")
 	qualityMediaQualityManagerSoundProfileCallbackOnSoundProfileUpdatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	qualityMediaQualityManagerSoundProfileCallbackCmd.AddCommand(qualityMediaQualityManagerSoundProfileCallbackOnSoundProfileUpdatedCmd)
+	qualityMediaQualityManagerSoundProfileCallbackCmd.AddCommand(qualityMediaQualityManagerSoundProfileCallbackToStringCmd)
 	qualityCmd.AddCommand(qualityMediaQualityManagerSoundProfileCallbackCmd)
 	rootCmd.AddCommand(qualityCmd)
 }

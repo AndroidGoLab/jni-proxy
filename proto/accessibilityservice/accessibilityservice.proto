@@ -242,6 +242,9 @@ message UnregisterAccessibilityButtonCallbackRequest {
 message UnregisterAccessibilityButtonCallbackResponse {
 }
 
+message AccessibilityButtonControllerToStringRequest {
+}
+
 message OnAvailabilityChangedRequest {
   int64 arg0 = 1;
   bool arg1 = 2;
@@ -255,6 +258,9 @@ message OnClickedRequest {
 }
 
 message OnClickedResponse {
+}
+
+message AccessibilityButtonControllerAccessibilityButtonCallbackToStringRequest {
 }
 
 message NewInputMethodRequest {
@@ -387,6 +393,9 @@ message SetSelectionRequest {
 }
 
 message SetSelectionResponse {
+}
+
+message InputMethodAccessibilityInputConnectionToStringRequest {
 }
 
 message AttachAccessibilityOverlayToDisplayRequest {
@@ -706,6 +715,9 @@ message TakeScreenshotOfWindowRequest {
 message TakeScreenshotOfWindowResponse {
 }
 
+message AccessibilityServiceToStringRequest {
+}
+
 message OnCancelledRequest {
   int64 arg0 = 1;
 }
@@ -718,6 +730,9 @@ message OnCompletedRequest {
 }
 
 message OnCompletedResponse {
+}
+
+message AccessibilityServiceGestureResultCallbackToStringRequest {
 }
 
 message AddListenerRequest {
@@ -821,6 +836,9 @@ message SetScaleResponse {
   bool result = 1;
 }
 
+message AccessibilityServiceMagnificationControllerToStringRequest {
+}
+
 message GetColorSpaceRequest {
 }
 
@@ -840,6 +858,9 @@ message GetTimestampRequest {
 
 message GetTimestampResponse {
   int64 result = 1;
+}
+
+message AccessibilityServiceScreenshotResultToStringRequest {
 }
 
 message AddOnShowModeChangedListenerRequest {
@@ -889,6 +910,9 @@ message SwitchToInputMethodResponse {
   bool result = 1;
 }
 
+message AccessibilityServiceSoftKeyboardControllerToStringRequest {
+}
+
 message OnFailureRequest {
   int32 arg0 = 1;
 }
@@ -901,6 +925,9 @@ message OnSuccessRequest {
 }
 
 message OnSuccessResponse {
+}
+
+message AccessibilityServiceTakeScreenshotCallbackToStringRequest {
 }
 
 message IsGestureDetectionAvailableRequest {
@@ -917,6 +944,9 @@ message UnregisterFingerprintGestureCallbackRequest {
 message UnregisterFingerprintGestureCallbackResponse {
 }
 
+message FingerprintGestureControllerToStringRequest {
+}
+
 message OnGestureDetectedRequest {
   int32 arg0 = 1;
 }
@@ -929,6 +959,9 @@ message OnGestureDetectionAvailabilityChangedRequest {
 }
 
 message OnGestureDetectionAvailabilityChangedResponse {
+}
+
+message FingerprintGestureControllerFingerprintGestureCallbackToStringRequest {
 }
 
 message MagnificationConfigDescribeContentsRequest {
@@ -1003,6 +1036,9 @@ message MagnificationConfigBuilderSetScaleResponse {
   int64 result = 1;
 }
 
+message MagnificationConfigBuilderToStringRequest {
+}
+
 message GetDisplayIdRequest {
 }
 
@@ -1023,6 +1059,9 @@ message GetStrokeCountRequest {
 
 message GetStrokeCountResponse {
   int32 result = 1;
+}
+
+message GestureDescriptionToStringRequest {
 }
 
 message GetMaxGestureDurationRequest {
@@ -1053,6 +1092,9 @@ message SetDisplayIdRequest {
 
 message SetDisplayIdResponse {
   int64 result = 1;
+}
+
+message GestureDescriptionBuilderToStringRequest {
 }
 
 message ContinueStrokeRequest {
@@ -1092,6 +1134,9 @@ message WillContinueRequest {
 
 message WillContinueResponse {
   bool result = 1;
+}
+
+message GestureDescriptionStrokeDescriptionToStringRequest {
 }
 
 message NewAccessibilityGestureEventRequest {
@@ -1187,6 +1232,9 @@ message WriteRequest {
 message WriteResponse {
 }
 
+message BrailleDisplayControllerToStringRequest {
+}
+
 message OnConnectedRequest {
   int64 arg0 = 1;
 }
@@ -1212,6 +1260,9 @@ message OnInputRequest {
 }
 
 message OnInputResponse {
+}
+
+message BrailleDisplayControllerBrailleDisplayCallbackToStringRequest {
 }
 
 message GetMaxPointerCountRequest {
@@ -1281,6 +1332,9 @@ message UnregisterCallbackResponse {
   bool result = 1;
 }
 
+message TouchInteractionControllerToStringRequest {
+}
+
 message StateToStringRequest {
   int32 arg0 = 1;
 }
@@ -1294,6 +1348,9 @@ message OnStateChangedRequest {
 }
 
 message OnStateChangedResponse {
+}
+
+message TouchInteractionControllerCallbackToStringRequest {
 }
 
 service AccessibilityServiceInfoService {
@@ -1329,11 +1386,13 @@ service AccessibilityButtonControllerService {
   rpc IsAccessibilityButtonAvailable (IsAccessibilityButtonAvailableRequest) returns (IsAccessibilityButtonAvailableResponse);
   rpc RegisterAccessibilityButtonCallback (RegisterAccessibilityButtonCallbackRequest) returns (RegisterAccessibilityButtonCallbackResponse);
   rpc UnregisterAccessibilityButtonCallback (UnregisterAccessibilityButtonCallbackRequest) returns (UnregisterAccessibilityButtonCallbackResponse);
+  rpc ToString (AccessibilityButtonControllerToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityButtonControllerAccessibilityButtonCallbackService {
   rpc OnAvailabilityChanged (OnAvailabilityChangedRequest) returns (OnAvailabilityChangedResponse);
   rpc OnClicked (OnClickedRequest) returns (OnClickedResponse);
+  rpc ToString (AccessibilityButtonControllerAccessibilityButtonCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodService {
@@ -1344,6 +1403,7 @@ service InputMethodService {
   rpc OnFinishInput (OnFinishInputRequest) returns (OnFinishInputResponse);
   rpc OnStartInput (OnStartInputRequest) returns (OnStartInputResponse);
   rpc OnUpdateSelection (OnUpdateSelectionRequest) returns (OnUpdateSelectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodAccessibilityInputConnectionService {
@@ -1356,6 +1416,7 @@ service InputMethodAccessibilityInputConnectionService {
   rpc PerformEditorAction (PerformEditorActionRequest) returns (PerformEditorActionResponse);
   rpc SendKeyEvent (SendKeyEventRequest) returns (SendKeyEventResponse);
   rpc SetSelection (SetSelectionRequest) returns (SetSelectionResponse);
+  rpc ToString (InputMethodAccessibilityInputConnectionToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceService {
@@ -1401,11 +1462,13 @@ service AccessibilityServiceService {
   rpc SetTouchExplorationPassthroughRegion (SetTouchExplorationPassthroughRegionRequest) returns (SetTouchExplorationPassthroughRegionResponse);
   rpc TakeScreenshot (TakeScreenshotRequest) returns (TakeScreenshotResponse);
   rpc TakeScreenshotOfWindow (TakeScreenshotOfWindowRequest) returns (TakeScreenshotOfWindowResponse);
+  rpc ToString (AccessibilityServiceToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceGestureResultCallbackService {
   rpc OnCancelled (OnCancelledRequest) returns (OnCancelledResponse);
   rpc OnCompleted (OnCompletedRequest) returns (OnCompletedResponse);
+  rpc ToString (AccessibilityServiceGestureResultCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceMagnificationControllerService {
@@ -1422,12 +1485,14 @@ service AccessibilityServiceMagnificationControllerService {
   rpc SetCenter (SetCenterRequest) returns (SetCenterResponse);
   rpc SetMagnificationConfig (SetMagnificationConfigRequest) returns (SetMagnificationConfigResponse);
   rpc SetScale (SetScaleRequest) returns (SetScaleResponse);
+  rpc ToString (AccessibilityServiceMagnificationControllerToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceScreenshotResultService {
   rpc GetColorSpace (GetColorSpaceRequest) returns (GetColorSpaceResponse);
   rpc GetHardwareBuffer (GetHardwareBufferRequest) returns (GetHardwareBufferResponse);
   rpc GetTimestamp (GetTimestampRequest) returns (GetTimestampResponse);
+  rpc ToString (AccessibilityServiceScreenshotResultToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceSoftKeyboardControllerService {
@@ -1437,21 +1502,25 @@ service AccessibilityServiceSoftKeyboardControllerService {
   rpc SetInputMethodEnabled (SetInputMethodEnabledRequest) returns (SetInputMethodEnabledResponse);
   rpc SetShowMode (SetShowModeRequest) returns (SetShowModeResponse);
   rpc SwitchToInputMethod (SwitchToInputMethodRequest) returns (SwitchToInputMethodResponse);
+  rpc ToString (AccessibilityServiceSoftKeyboardControllerToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityServiceTakeScreenshotCallbackService {
   rpc OnFailure (OnFailureRequest) returns (OnFailureResponse);
   rpc OnSuccess (OnSuccessRequest) returns (OnSuccessResponse);
+  rpc ToString (AccessibilityServiceTakeScreenshotCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service FingerprintGestureControllerService {
   rpc IsGestureDetectionAvailable (IsGestureDetectionAvailableRequest) returns (IsGestureDetectionAvailableResponse);
   rpc UnregisterFingerprintGestureCallback (UnregisterFingerprintGestureCallbackRequest) returns (UnregisterFingerprintGestureCallbackResponse);
+  rpc ToString (FingerprintGestureControllerToStringRequest) returns (ToStringResponse);
 }
 
 service FingerprintGestureControllerFingerprintGestureCallbackService {
   rpc OnGestureDetected (OnGestureDetectedRequest) returns (OnGestureDetectedResponse);
   rpc OnGestureDetectionAvailabilityChanged (OnGestureDetectionAvailabilityChangedRequest) returns (OnGestureDetectionAvailabilityChangedResponse);
+  rpc ToString (FingerprintGestureControllerFingerprintGestureCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service MagnificationConfigService {
@@ -1472,12 +1541,14 @@ service MagnificationConfigBuilderService {
   rpc SetCenterY (SetCenterYRequest) returns (SetCenterYResponse);
   rpc SetMode (SetModeRequest) returns (SetModeResponse);
   rpc SetScale (MagnificationConfigBuilderSetScaleRequest) returns (MagnificationConfigBuilderSetScaleResponse);
+  rpc ToString (MagnificationConfigBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDescriptionService {
   rpc GetDisplayId (GetDisplayIdRequest) returns (GetDisplayIdResponse);
   rpc GetStroke (GetStrokeRequest) returns (GetStrokeResponse);
   rpc GetStrokeCount (GetStrokeCountRequest) returns (GetStrokeCountResponse);
+  rpc ToString (GestureDescriptionToStringRequest) returns (ToStringResponse);
   rpc GetMaxGestureDuration (GetMaxGestureDurationRequest) returns (GetMaxGestureDurationResponse);
   rpc GetMaxStrokeCount (GetMaxStrokeCountRequest) returns (GetMaxStrokeCountResponse);
 }
@@ -1486,6 +1557,7 @@ service GestureDescriptionBuilderService {
   rpc AddStroke (AddStrokeRequest) returns (AddStrokeResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDisplayId (SetDisplayIdRequest) returns (SetDisplayIdResponse);
+  rpc ToString (GestureDescriptionBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service GestureDescriptionStrokeDescriptionService {
@@ -1494,6 +1566,7 @@ service GestureDescriptionStrokeDescriptionService {
   rpc GetPath (GetPathRequest) returns (GetPathResponse);
   rpc GetStartTime (GetStartTimeRequest) returns (GetStartTimeResponse);
   rpc WillContinue (WillContinueRequest) returns (WillContinueResponse);
+  rpc ToString (GestureDescriptionStrokeDescriptionToStringRequest) returns (ToStringResponse);
 }
 
 service AccessibilityGestureEventService {
@@ -1515,6 +1588,7 @@ service BrailleDisplayControllerService {
   rpc Disconnect (DisconnectRequest) returns (DisconnectResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc Write (WriteRequest) returns (WriteResponse);
+  rpc ToString (BrailleDisplayControllerToStringRequest) returns (ToStringResponse);
 }
 
 service BrailleDisplayControllerBrailleDisplayCallbackService {
@@ -1522,6 +1596,7 @@ service BrailleDisplayControllerBrailleDisplayCallbackService {
   rpc OnConnectionFailed (OnConnectionFailedRequest) returns (OnConnectionFailedResponse);
   rpc OnDisconnected (OnDisconnectedRequest) returns (OnDisconnectedResponse);
   rpc OnInput (OnInputRequest) returns (OnInputResponse);
+  rpc ToString (BrailleDisplayControllerBrailleDisplayCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TouchInteractionControllerService {
@@ -1536,10 +1611,12 @@ service TouchInteractionControllerService {
   rpc RequestTouchExploration (RequestTouchExplorationRequest) returns (RequestTouchExplorationResponse);
   rpc UnregisterAllCallbacks (UnregisterAllCallbacksRequest) returns (UnregisterAllCallbacksResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (TouchInteractionControllerToStringRequest) returns (ToStringResponse);
   rpc StateToString (StateToStringRequest) returns (StateToStringResponse);
 }
 
 service TouchInteractionControllerCallbackService {
   rpc OnMotionEvent (OnMotionEventRequest) returns (OnMotionEventResponse);
   rpc OnStateChanged (OnStateChangedRequest) returns (OnStateChangedResponse);
+  rpc ToString (TouchInteractionControllerCallbackToStringRequest) returns (ToStringResponse);
 }

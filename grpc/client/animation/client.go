@@ -35,6 +35,17 @@ func (c *ArgbEvaluatorClient) Evaluate(ctx context.Context, handle int64, arg0 f
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ArgbEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatorListenerAdapterClient wraps the gRPC AnimatorListenerAdapterService client.
 type AnimatorListenerAdapterClient struct {
 	svc pb.AnimatorListenerAdapterServiceClient
@@ -93,6 +104,15 @@ func (c *AnimatorListenerAdapterClient) OnAnimationStart(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimatorListenerAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatorListenerAdapterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ValueAnimatorClient wraps the gRPC ValueAnimatorService client.
@@ -639,6 +659,15 @@ func (c *ValueAnimatorAnimatorUpdateListenerClient) OnAnimationUpdate(ctx contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ValueAnimatorAnimatorUpdateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ValueAnimatorAnimatorUpdateListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ValueAnimatorDurationScaleChangeListenerClient wraps the gRPC ValueAnimatorDurationScaleChangeListenerService client.
 type ValueAnimatorDurationScaleChangeListenerClient struct {
 	svc pb.ValueAnimatorDurationScaleChangeListenerServiceClient
@@ -657,6 +686,36 @@ func (c *ValueAnimatorDurationScaleChangeListenerClient) OnChanged(ctx context.C
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ValueAnimatorDurationScaleChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ValueAnimatorDurationScaleChangeListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TypeEvaluatorClient wraps the gRPC TypeEvaluatorService client.
+type TypeEvaluatorClient struct {
+	svc pb.TypeEvaluatorServiceClient
+}
+
+// NewTypeEvaluatorClient creates a new TypeEvaluator client.
+func NewTypeEvaluatorClient(cc grpc.ClientConnInterface) *TypeEvaluatorClient {
+	return &TypeEvaluatorClient{
+		svc: pb.NewTypeEvaluatorServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TypeEvaluatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TypeEvaluatorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ObjectAnimatorClient wraps the gRPC ObjectAnimatorService client.
@@ -1050,6 +1109,15 @@ func (c *TimeInterpolatorClient) GetInterpolation(ctx context.Context, arg0 floa
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TimeInterpolatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TimeInterpolatorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyframeClient wraps the gRPC KeyframeService client.
 type KeyframeClient struct {
 	svc pb.KeyframeServiceClient
@@ -1145,6 +1213,15 @@ func (c *KeyframeClient) Clone0_1(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Clone0_1(ctx, &pb.KeyframeClone0_1Request{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyframeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyframeToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1258,6 +1335,17 @@ func (c *IntEvaluatorClient) Evaluate3_1(ctx context.Context, handle int64, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *IntEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatorInflaterClient wraps the gRPC AnimatorInflaterService client.
 type AnimatorInflaterClient struct {
 	svc pb.AnimatorInflaterServiceClient
@@ -1268,6 +1356,17 @@ func NewAnimatorInflaterClient(cc grpc.ClientConnInterface) *AnimatorInflaterCli
 	return &AnimatorInflaterClient{
 		svc: pb.NewAnimatorInflaterServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimatorInflaterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LoadAnimator calls the LoadAnimator RPC.
@@ -1555,6 +1654,17 @@ func (c *TimeAnimatorClient) Start(ctx context.Context, handle int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TimeAnimatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TimeAnimatorTimeListenerClient wraps the gRPC TimeAnimatorTimeListenerService client.
 type TimeAnimatorTimeListenerClient struct {
 	svc pb.TimeAnimatorTimeListenerServiceClient
@@ -1575,6 +1685,15 @@ func (c *TimeAnimatorTimeListenerClient) OnTimeUpdate(ctx context.Context, arg0 
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TimeAnimatorTimeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TimeAnimatorTimeListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FloatArrayEvaluatorClient wraps the gRPC FloatArrayEvaluatorService client.
@@ -1613,6 +1732,17 @@ func (c *FloatArrayEvaluatorClient) Evaluate3_1(ctx context.Context, handle int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FloatArrayEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1900,6 +2030,17 @@ func (c *LayoutTransitionClient) ShowChild3_1(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LayoutTransitionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LayoutTransitionTransitionListenerClient wraps the gRPC LayoutTransitionTransitionListenerService client.
 type LayoutTransitionTransitionListenerClient struct {
 	svc pb.LayoutTransitionTransitionListenerServiceClient
@@ -1932,6 +2073,15 @@ func (c *LayoutTransitionTransitionListenerClient) StartTransition(ctx context.C
 		Arg3: arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LayoutTransitionTransitionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LayoutTransitionTransitionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PointFEvaluatorClient wraps the gRPC PointFEvaluatorService client.
@@ -1974,6 +2124,17 @@ func (c *PointFEvaluatorClient) Evaluate3_1(ctx context.Context, handle int64, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PointFEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FloatEvaluatorClient wraps the gRPC FloatEvaluatorService client.
 type FloatEvaluatorClient struct {
 	svc pb.FloatEvaluatorServiceClient
@@ -2010,6 +2171,17 @@ func (c *FloatEvaluatorClient) Evaluate3_1(ctx context.Context, handle int64, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FloatEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2368,6 +2540,15 @@ func (c *AnimatorSetBuilderClient) With(ctx context.Context, arg0 int64) (int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimatorSetBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatorSetBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IntArrayEvaluatorClient wraps the gRPC IntArrayEvaluatorService client.
 type IntArrayEvaluatorClient struct {
 	svc pb.IntArrayEvaluatorServiceClient
@@ -2408,6 +2589,38 @@ func (c *IntArrayEvaluatorClient) Evaluate3_1(ctx context.Context, handle int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *IntArrayEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TypeConverterClient wraps the gRPC TypeConverterService client.
+type TypeConverterClient struct {
+	svc pb.TypeConverterServiceClient
+}
+
+// NewTypeConverterClient creates a new TypeConverter client.
+func NewTypeConverterClient(cc grpc.ClientConnInterface) *TypeConverterClient {
+	return &TypeConverterClient{
+		svc: pb.NewTypeConverterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TypeConverterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TypeConverterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RectEvaluatorClient wraps the gRPC RectEvaluatorService client.
 type RectEvaluatorClient struct {
 	svc pb.RectEvaluatorServiceClient
@@ -2444,6 +2657,17 @@ func (c *RectEvaluatorClient) Evaluate3_1(ctx context.Context, handle int64, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RectEvaluatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2665,6 +2889,15 @@ func (c *AnimatorClient) Clone0_1(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatorAnimatorListenerClient wraps the gRPC AnimatorAnimatorListenerService client.
 type AnimatorAnimatorListenerClient struct {
 	svc pb.AnimatorAnimatorListenerServiceClient
@@ -2709,6 +2942,15 @@ func (c *AnimatorAnimatorListenerClient) OnAnimationStart(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimatorAnimatorListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatorAnimatorListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimatorAnimatorPauseListenerClient wraps the gRPC AnimatorAnimatorPauseListenerService client.
 type AnimatorAnimatorPauseListenerClient struct {
 	svc pb.AnimatorAnimatorPauseListenerServiceClient
@@ -2735,6 +2977,36 @@ func (c *AnimatorAnimatorPauseListenerClient) OnAnimationResume(ctx context.Cont
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimatorAnimatorPauseListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimatorAnimatorPauseListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BidirectionalTypeConverterClient wraps the gRPC BidirectionalTypeConverterService client.
+type BidirectionalTypeConverterClient struct {
+	svc pb.BidirectionalTypeConverterServiceClient
+}
+
+// NewBidirectionalTypeConverterClient creates a new BidirectionalTypeConverter client.
+func NewBidirectionalTypeConverterClient(cc grpc.ClientConnInterface) *BidirectionalTypeConverterClient {
+	return &BidirectionalTypeConverterClient{
+		svc: pb.NewBidirectionalTypeConverterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BidirectionalTypeConverterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BidirectionalTypeConverterToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StateListAnimatorClient wraps the gRPC StateListAnimatorService client.
@@ -2785,6 +3057,17 @@ func (c *StateListAnimatorClient) Clone0_1(ctx context.Context, handle int64) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StateListAnimatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2892,6 +3175,38 @@ func (c *GridLayoutAnimationControllerClient) WillOverlap(ctx context.Context, h
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GridLayoutAnimationControllerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// GridLayoutAnimationControllerAnimationParametersClient wraps the gRPC GridLayoutAnimationControllerAnimationParametersService client.
+type GridLayoutAnimationControllerAnimationParametersClient struct {
+	svc pb.GridLayoutAnimationControllerAnimationParametersServiceClient
+}
+
+// NewGridLayoutAnimationControllerAnimationParametersClient creates a new GridLayoutAnimationControllerAnimationParameters client.
+func NewGridLayoutAnimationControllerAnimationParametersClient(cc grpc.ClientConnInterface) *GridLayoutAnimationControllerAnimationParametersClient {
+	return &GridLayoutAnimationControllerAnimationParametersClient{
+		svc: pb.NewGridLayoutAnimationControllerAnimationParametersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GridLayoutAnimationControllerAnimationParametersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GridLayoutAnimationControllerAnimationParametersToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RotateAnimationClient wraps the gRPC RotateAnimationService client.
 type RotateAnimationClient struct {
 	svc pb.RotateAnimationServiceClient
@@ -2916,6 +3231,17 @@ func (c *RotateAnimationClient) Initialize(ctx context.Context, handle int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RotateAnimationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CycleInterpolatorClient wraps the gRPC CycleInterpolatorService client.
 type CycleInterpolatorClient struct {
 	svc pb.CycleInterpolatorServiceClient
@@ -2936,6 +3262,17 @@ func (c *CycleInterpolatorClient) GetInterpolation(ctx context.Context, handle i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CycleInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3132,6 +3469,17 @@ func (c *SetClient) WillChangeTransformationMatrix(ctx context.Context, handle i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SetClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DecelerateInterpolatorClient wraps the gRPC DecelerateInterpolatorService client.
 type DecelerateInterpolatorClient struct {
 	svc pb.DecelerateInterpolatorServiceClient
@@ -3152,6 +3500,17 @@ func (c *DecelerateInterpolatorClient) GetInterpolation(ctx context.Context, han
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DecelerateInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3291,6 +3650,17 @@ func (c *OvershootInterpolatorClient) GetInterpolation(ctx context.Context, hand
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *OvershootInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UtilsClient wraps the gRPC UtilsService client.
 type UtilsClient struct {
 	svc pb.UtilsServiceClient
@@ -3301,6 +3671,17 @@ func NewUtilsClient(cc grpc.ClientConnInterface) *UtilsClient {
 	return &UtilsClient{
 		svc: pb.NewUtilsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UtilsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CurrentAnimationTimeMillis calls the CurrentAnimationTimeMillis RPC.
@@ -3415,6 +3796,38 @@ func (c *PathInterpolatorClient) GetInterpolation(ctx context.Context, handle in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PathInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BaseInterpolatorClient wraps the gRPC BaseInterpolatorService client.
+type BaseInterpolatorClient struct {
+	svc pb.BaseInterpolatorServiceClient
+}
+
+// NewBaseInterpolatorClient creates a new BaseInterpolator client.
+func NewBaseInterpolatorClient(cc grpc.ClientConnInterface) *BaseInterpolatorClient {
+	return &BaseInterpolatorClient{
+		svc: pb.NewBaseInterpolatorServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BaseInterpolatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BaseInterpolatorToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AlphaAnimationClient wraps the gRPC AlphaAnimationService client.
 type AlphaAnimationClient struct {
 	svc pb.AlphaAnimationServiceClient
@@ -3449,6 +3862,17 @@ func (c *AlphaAnimationClient) WillChangeTransformationMatrix(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AlphaAnimationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BounceInterpolatorClient wraps the gRPC BounceInterpolatorService client.
 type BounceInterpolatorClient struct {
 	svc pb.BounceInterpolatorServiceClient
@@ -3469,6 +3893,17 @@ func (c *BounceInterpolatorClient) GetInterpolation(ctx context.Context, handle 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BounceInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3497,6 +3932,17 @@ func (c *LinearInterpolatorClient) GetInterpolation(ctx context.Context, handle 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LinearInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnticipateOvershootInterpolatorClient wraps the gRPC AnticipateOvershootInterpolatorService client.
 type AnticipateOvershootInterpolatorClient struct {
 	svc pb.AnticipateOvershootInterpolatorServiceClient
@@ -3517,6 +3963,38 @@ func (c *AnticipateOvershootInterpolatorClient) GetInterpolation(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AnticipateOvershootInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InterpolatorClient wraps the gRPC InterpolatorService client.
+type InterpolatorClient struct {
+	svc pb.InterpolatorServiceClient
+}
+
+// NewInterpolatorClient creates a new Interpolator client.
+func NewInterpolatorClient(cc grpc.ClientConnInterface) *InterpolatorClient {
+	return &InterpolatorClient{
+		svc: pb.NewInterpolatorServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InterpolatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InterpolatorToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3545,6 +4023,17 @@ func (c *AnticipateInterpolatorClient) GetInterpolation(ctx context.Context, han
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnticipateInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScaleAnimationClient wraps the gRPC ScaleAnimationService client.
 type ScaleAnimationClient struct {
 	svc pb.ScaleAnimationServiceClient
@@ -3567,6 +4056,17 @@ func (c *ScaleAnimationClient) Initialize(ctx context.Context, handle int64, arg
 		Arg3:   arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScaleAnimationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LayoutAnimationControllerClient wraps the gRPC LayoutAnimationControllerService client.
@@ -3723,6 +4223,38 @@ func (c *LayoutAnimationControllerClient) WillOverlap(ctx context.Context, handl
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LayoutAnimationControllerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// LayoutAnimationControllerAnimationParametersClient wraps the gRPC LayoutAnimationControllerAnimationParametersService client.
+type LayoutAnimationControllerAnimationParametersClient struct {
+	svc pb.LayoutAnimationControllerAnimationParametersServiceClient
+}
+
+// NewLayoutAnimationControllerAnimationParametersClient creates a new LayoutAnimationControllerAnimationParameters client.
+func NewLayoutAnimationControllerAnimationParametersClient(cc grpc.ClientConnInterface) *LayoutAnimationControllerAnimationParametersClient {
+	return &LayoutAnimationControllerAnimationParametersClient{
+		svc: pb.NewLayoutAnimationControllerAnimationParametersServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LayoutAnimationControllerAnimationParametersClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.LayoutAnimationControllerAnimationParametersToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccelerateDecelerateInterpolatorClient wraps the gRPC AccelerateDecelerateInterpolatorService client.
 type AccelerateDecelerateInterpolatorClient struct {
 	svc pb.AccelerateDecelerateInterpolatorServiceClient
@@ -3747,6 +4279,17 @@ func (c *AccelerateDecelerateInterpolatorClient) GetInterpolation(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AccelerateDecelerateInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccelerateInterpolatorClient wraps the gRPC AccelerateInterpolatorService client.
 type AccelerateInterpolatorClient struct {
 	svc pb.AccelerateInterpolatorServiceClient
@@ -3767,6 +4310,17 @@ func (c *AccelerateInterpolatorClient) GetInterpolation(ctx context.Context, han
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AccelerateInterpolatorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4168,6 +4722,15 @@ func (c *AnimationClient) WillChangeTransformationMatrix(ctx context.Context) (b
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimationListenerClient wraps the gRPC AnimationListenerService client.
 type AnimationListenerClient struct {
 	svc pb.AnimationListenerServiceClient
@@ -4204,6 +4767,36 @@ func (c *AnimationListenerClient) OnAnimationStart(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AnimationListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AnimationListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DescriptionClient wraps the gRPC DescriptionService client.
+type DescriptionClient struct {
+	svc pb.DescriptionServiceClient
+}
+
+// NewDescriptionClient creates a new Description client.
+func NewDescriptionClient(cc grpc.ClientConnInterface) *DescriptionClient {
+	return &DescriptionClient{
+		svc: pb.NewDescriptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DescriptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DescriptionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TranslateAnimationClient wraps the gRPC TranslateAnimationService client.
 type TranslateAnimationClient struct {
 	svc pb.TranslateAnimationServiceClient
@@ -4226,4 +4819,15 @@ func (c *TranslateAnimationClient) Initialize(ctx context.Context, handle int64,
 		Arg3:   arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TranslateAnimationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

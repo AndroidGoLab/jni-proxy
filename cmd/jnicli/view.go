@@ -115,6 +115,22 @@ var viewChoreographerRemoveVsyncCallbackCmd = &cobra.Command{
 	},
 }
 
+var viewChoreographerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChoreographerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewChoreographerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -148,6 +164,22 @@ var viewChoreographerFrameCallbackDoFrameCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.DoFrame(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewChoreographerFrameCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChoreographerFrameCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -208,6 +240,22 @@ var viewChoreographerFrameDataGetPreferredFrameTimelineCmd = &cobra.Command{
 	},
 }
 
+var viewChoreographerFrameDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChoreographerFrameDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewChoreographerFrameTimelineCmd = &cobra.Command{
 	Use:   "choreographer-frame-timeline",
 	Short: "ChoreographerFrameTimelineService operations",
@@ -261,6 +309,22 @@ var viewChoreographerFrameTimelineGetVsyncIdCmd = &cobra.Command{
 	},
 }
 
+var viewChoreographerFrameTimelineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChoreographerFrameTimelineServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewChoreographerVsyncCallbackCmd = &cobra.Command{
 	Use:   "choreographer-vsync-callback",
 	Short: "ChoreographerVsyncCallbackService operations",
@@ -278,6 +342,22 @@ var viewChoreographerVsyncCallbackOnVsyncCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnVsync(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewChoreographerVsyncCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChoreographerVsyncCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -753,6 +833,22 @@ var viewTreeObserverUnregisterFrameCommitCallbackCmd = &cobra.Command{
 	},
 }
 
+var viewTreeObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTreeObserverOnDrawListenerCmd = &cobra.Command{
 	Use:   "tree-observer-on-draw-listener",
 	Short: "TreeObserverOnDrawListenerService operations",
@@ -767,6 +863,22 @@ var viewTreeObserverOnDrawListenerOnDrawCmd = &cobra.Command{
 		client := pb.NewTreeObserverOnDrawListenerServiceClient(grpcConn)
 		req := &pb.OnDrawRequest{}
 		resp, err := client.OnDraw(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTreeObserverOnDrawListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnDrawListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -801,6 +913,22 @@ var viewTreeObserverOnGlobalFocusChangeListenerOnGlobalFocusChangedCmd = &cobra.
 	},
 }
 
+var viewTreeObserverOnGlobalFocusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnGlobalFocusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTreeObserverOnGlobalLayoutListenerCmd = &cobra.Command{
 	Use:   "tree-observer-on-global-layout-listener",
 	Short: "TreeObserverOnGlobalLayoutListenerService operations",
@@ -815,6 +943,22 @@ var viewTreeObserverOnGlobalLayoutListenerOnGlobalLayoutCmd = &cobra.Command{
 		client := pb.NewTreeObserverOnGlobalLayoutListenerServiceClient(grpcConn)
 		req := &pb.OnGlobalLayoutRequest{}
 		resp, err := client.OnGlobalLayout(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTreeObserverOnGlobalLayoutListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnGlobalLayoutListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -843,6 +987,22 @@ var viewTreeObserverOnPreDrawListenerOnPreDrawCmd = &cobra.Command{
 	},
 }
 
+var viewTreeObserverOnPreDrawListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnPreDrawListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTreeObserverOnScrollChangedListenerCmd = &cobra.Command{
 	Use:   "tree-observer-on-scroll-changed-listener",
 	Short: "TreeObserverOnScrollChangedListenerService operations",
@@ -857,6 +1017,22 @@ var viewTreeObserverOnScrollChangedListenerOnScrollChangedCmd = &cobra.Command{
 		client := pb.NewTreeObserverOnScrollChangedListenerServiceClient(grpcConn)
 		req := &pb.OnScrollChangedRequest{}
 		resp, err := client.OnScrollChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTreeObserverOnScrollChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnScrollChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -881,6 +1057,22 @@ var viewTreeObserverOnTouchModeChangeListenerOnTouchModeChangedCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.OnTouchModeChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTreeObserverOnTouchModeChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnTouchModeChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -925,6 +1117,22 @@ var viewTreeObserverOnWindowAttachListenerOnWindowDetachedCmd = &cobra.Command{
 	},
 }
 
+var viewTreeObserverOnWindowAttachListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnWindowAttachListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTreeObserverOnWindowFocusChangeListenerCmd = &cobra.Command{
 	Use:   "tree-observer-on-window-focus-change-listener",
 	Short: "TreeObserverOnWindowFocusChangeListenerService operations",
@@ -949,6 +1157,22 @@ var viewTreeObserverOnWindowFocusChangeListenerOnWindowFocusChangedCmd = &cobra.
 	},
 }
 
+var viewTreeObserverOnWindowFocusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnWindowFocusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTreeObserverOnWindowVisibilityChangeListenerCmd = &cobra.Command{
 	Use:   "tree-observer-on-window-visibility-change-listener",
 	Short: "TreeObserverOnWindowVisibilityChangeListenerService operations",
@@ -966,6 +1190,22 @@ var viewTreeObserverOnWindowVisibilityChangeListenerOnWindowVisibilityChangedCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnWindowVisibilityChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTreeObserverOnWindowVisibilityChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTreeObserverOnWindowVisibilityChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1138,6 +1378,25 @@ var viewContextThemeWrapperSetTheme1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTheme1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewContextThemeWrapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextThemeWrapperServiceClient(grpcConn)
+		req := &pb.ContextThemeWrapperToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1330,6 +1589,22 @@ var viewWindowInsetsControllerShowCmd = &cobra.Command{
 	},
 }
 
+var viewWindowInsetsControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowInsetsControllerOnControllableInsetsChangedListenerCmd = &cobra.Command{
 	Use:   "window-insets-controller-on-controllable-insets-changed-listener",
 	Short: "WindowInsetsControllerOnControllableInsetsChangedListenerService operations",
@@ -1350,6 +1625,22 @@ var viewWindowInsetsControllerOnControllableInsetsChangedListenerOnControllableI
 			req.Arg1 = v
 		}
 		resp, err := client.OnControllableInsetsChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewWindowInsetsControllerOnControllableInsetsChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsControllerOnControllableInsetsChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1677,6 +1968,22 @@ var viewLayoutInflaterSetFilterCmd = &cobra.Command{
 	},
 }
 
+var viewLayoutInflaterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutInflaterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewLayoutInflaterFromCmd = &cobra.Command{
 	Use:   "from",
 	Short: "From RPC",
@@ -1726,6 +2033,22 @@ var viewLayoutInflaterFactoryOnCreateViewCmd = &cobra.Command{
 	},
 }
 
+var viewLayoutInflaterFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutInflaterFactoryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewLayoutInflaterFactory2Cmd = &cobra.Command{
 	Use:   "layout-inflater-factory2",
 	Short: "LayoutInflaterFactory2Service operations",
@@ -1759,6 +2082,22 @@ var viewLayoutInflaterFactory2OnCreateViewCmd = &cobra.Command{
 	},
 }
 
+var viewLayoutInflaterFactory2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutInflaterFactory2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewLayoutInflaterFilterCmd = &cobra.Command{
 	Use:   "layout-inflater-filter",
 	Short: "LayoutInflaterFilterService operations",
@@ -1776,6 +2115,22 @@ var viewLayoutInflaterFilterOnLoadClassCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnLoadClass(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewLayoutInflaterFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutInflaterFilterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2170,6 +2525,22 @@ var viewActionModeSetTypeCmd = &cobra.Command{
 	},
 }
 
+var viewActionModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionModeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewActionModeCallbackCmd = &cobra.Command{
 	Use:   "action-mode-callback",
 	Short: "ActionModeCallbackService operations",
@@ -2260,6 +2631,22 @@ var viewActionModeCallbackOnPrepareActionModeCmd = &cobra.Command{
 	},
 }
 
+var viewActionModeCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionModeCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewActionModeCallback2Cmd = &cobra.Command{
 	Use:   "action-mode-callback2",
 	Short: "ActionModeCallback2Service operations",
@@ -2283,6 +2670,22 @@ var viewActionModeCallback2OnGetContentRectCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnGetContentRect(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewActionModeCallback2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionModeCallback2ServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4351,6 +4754,22 @@ var viewMotionEventPointerCoordsSetAxisValueCmd = &cobra.Command{
 	},
 }
 
+var viewMotionEventPointerCoordsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMotionEventPointerCoordsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewMotionEventPointerPropertiesCmd = &cobra.Command{
 	Use:   "motion-event-pointer-properties",
 	Short: "MotionEventPointerPropertiesService operations",
@@ -4419,6 +4838,22 @@ var viewMotionEventPointerPropertiesHashCodeCmd = &cobra.Command{
 		client := pb.NewMotionEventPointerPropertiesServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewMotionEventPointerPropertiesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMotionEventPointerPropertiesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5734,6 +6169,22 @@ var viewKeyEventCallbackOnKeyUpCmd = &cobra.Command{
 	},
 }
 
+var viewKeyEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewKeyEventDispatcherStateCmd = &cobra.Command{
 	Use:   "key-event-dispatcher-state",
 	Short: "KeyEventDispatcherStateService operations",
@@ -5853,6 +6304,22 @@ var viewKeyEventDispatcherStateStartTrackingCmd = &cobra.Command{
 	},
 }
 
+var viewKeyEventDispatcherStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyEventDispatcherStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewAttachedSurfaceControlCmd = &cobra.Command{
 	Use:   "attached-surface-control",
 	Short: "AttachedSurfaceControlService operations",
@@ -5896,6 +6363,22 @@ var viewAttachedSurfaceControlBuildReparentTransactionCmd = &cobra.Command{
 	},
 }
 
+var viewAttachedSurfaceControlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttachedSurfaceControlServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewAttachedSurfaceControlOnBufferTransformHintChangedListenerCmd = &cobra.Command{
 	Use:   "attached-surface-control-on-buffer-transform-hint-changed-listener",
 	Short: "AttachedSurfaceControlOnBufferTransformHintChangedListenerService operations",
@@ -5913,6 +6396,22 @@ var viewAttachedSurfaceControlOnBufferTransformHintChangedListenerOnBufferTransf
 			req.Arg0 = v
 		}
 		resp, err := client.OnBufferTransformHintChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewAttachedSurfaceControlOnBufferTransformHintChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttachedSurfaceControlOnBufferTransformHintChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5963,6 +6462,22 @@ var viewGroupOverlayRemoveCmd = &cobra.Command{
 	},
 }
 
+var viewGroupOverlayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGroupOverlayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewCollapsibleActionViewCmd = &cobra.Command{
 	Use:   "collapsible-action-view",
 	Short: "CollapsibleActionViewService operations",
@@ -5993,6 +6508,22 @@ var viewCollapsibleActionViewOnActionViewExpandedCmd = &cobra.Command{
 		client := pb.NewCollapsibleActionViewServiceClient(grpcConn)
 		req := &pb.OnActionViewExpandedRequest{}
 		resp, err := client.OnActionViewExpanded(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewCollapsibleActionViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollapsibleActionViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6707,6 +7238,22 @@ var viewInputDeviceMotionRangeIsFromSourceCmd = &cobra.Command{
 	},
 }
 
+var viewInputDeviceMotionRangeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputDeviceMotionRangeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewInputDeviceViewBehaviorCmd = &cobra.Command{
 	Use:   "input-device-view-behavior",
 	Short: "InputDeviceViewBehaviorService operations",
@@ -6727,6 +7274,22 @@ var viewInputDeviceViewBehaviorShouldSmoothScrollCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.ShouldSmoothScroll(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewInputDeviceViewBehaviorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputDeviceViewBehaviorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7093,6 +7656,25 @@ var viewScaleGestureDetectorSetStylusScaleEnabledCmd = &cobra.Command{
 	},
 }
 
+var viewScaleGestureDetectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleGestureDetectorServiceClient(grpcConn)
+		req := &pb.ScaleGestureDetectorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewScaleGestureDetectorOnScaleGestureListenerCmd = &cobra.Command{
 	Use:   "scale-gesture-detector-on-scale-gesture-listener",
 	Short: "ScaleGestureDetectorOnScaleGestureListenerService operations",
@@ -7155,6 +7737,22 @@ var viewScaleGestureDetectorOnScaleGestureListenerOnScaleEndCmd = &cobra.Command
 	},
 }
 
+var viewScaleGestureDetectorOnScaleGestureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleGestureDetectorOnScaleGestureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd = &cobra.Command{
 	Use:   "scale-gesture-detector-simple-on-scale-gesture-listener",
 	Short: "ScaleGestureDetectorSimpleOnScaleGestureListenerService operations",
@@ -7210,6 +7808,22 @@ var viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleEndCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.OnScaleEnd(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewScaleGestureDetectorSimpleOnScaleGestureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleGestureDetectorSimpleOnScaleGestureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7310,6 +7924,25 @@ var viewMotionPredictorRecordCmd = &cobra.Command{
 	},
 }
 
+var viewMotionPredictorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMotionPredictorServiceClient(grpcConn)
+		req := &pb.MotionPredictorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewOverlayCmd = &cobra.Command{
 	Use:   "overlay",
 	Short: "OverlayService operations",
@@ -7362,6 +7995,22 @@ var viewOverlayRemoveCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Remove(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewOverlayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7555,6 +8204,22 @@ var viewVerifiedKeyEventWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewVerifiedKeyEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVerifiedKeyEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8092,6 +8757,22 @@ var viewMenuSizeCmd = &cobra.Command{
 	},
 }
 
+var viewMenuToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenuServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewVerifiedMotionEventCmd = &cobra.Command{
 	Use:   "verified-motion-event",
 	Short: "VerifiedMotionEventService operations",
@@ -8285,6 +8966,22 @@ var viewVerifiedMotionEventWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewVerifiedMotionEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVerifiedMotionEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewFrameStatsCmd = &cobra.Command{
 	Use:   "frame-stats",
 	Short: "FrameStatsService operations",
@@ -8366,6 +9063,22 @@ var viewFrameStatsGetStartTimeNanoCmd = &cobra.Command{
 		client := pb.NewFrameStatsServiceClient(grpcConn)
 		req := &pb.GetStartTimeNanoRequest{}
 		resp, err := client.GetStartTimeNano(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewFrameStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFrameStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9453,9 +10166,41 @@ var viewWindowInsetsBuilderSetVisibleCmd = &cobra.Command{
 	},
 }
 
+var viewWindowInsetsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowInsetsSideCmd = &cobra.Command{
 	Use:   "window-insets-side",
 	Short: "WindowInsetsSideService operations",
+}
+
+var viewWindowInsetsSideToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsSideServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewWindowInsetsSideAllCmd = &cobra.Command{
@@ -9477,6 +10222,22 @@ var viewWindowInsetsSideAllCmd = &cobra.Command{
 var viewWindowInsetsTypeCmd = &cobra.Command{
 	Use:   "window-insets-type",
 	Short: "WindowInsetsTypeService operations",
+}
+
+var viewWindowInsetsTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewWindowInsetsTypeCaptionBarCmd = &cobra.Command{
@@ -9726,6 +10487,25 @@ var viewScrollCaptureSessionGetSurfaceCmd = &cobra.Command{
 	},
 }
 
+var viewScrollCaptureSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScrollCaptureSessionServiceClient(grpcConn)
+		req := &pb.ScrollCaptureSessionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewFrameMetricsCmd = &cobra.Command{
 	Use:   "frame-metrics",
 	Short: "FrameMetricsService operations",
@@ -9765,6 +10545,25 @@ var viewFrameMetricsGetMetricCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetMetric(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewFrameMetricsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFrameMetricsServiceClient(grpcConn)
+		req := &pb.FrameMetricsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9907,6 +10706,22 @@ var viewVerifiedInputEventWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewVerifiedInputEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVerifiedInputEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10175,6 +10990,22 @@ var viewKeyCharacterMapWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewKeyCharacterMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyCharacterMapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewKeyCharacterMapDeviceHasKeyCmd = &cobra.Command{
 	Use:   "device-has-key",
 	Short: "DeviceHasKey RPC",
@@ -10247,6 +11078,48 @@ var viewKeyCharacterMapLoadCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Load(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewKeyCharacterMapKeyDataCmd = &cobra.Command{
+	Use:   "key-character-map-key-data",
+	Short: "KeyCharacterMapKeyDataService operations",
+}
+
+var viewKeyCharacterMapKeyDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyCharacterMapKeyDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewKeyCharacterMapUnavailableExceptionCmd = &cobra.Command{
+	Use:   "key-character-map-unavailable-exception",
+	Short: "KeyCharacterMapUnavailableExceptionService operations",
+}
+
+var viewKeyCharacterMapUnavailableExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyCharacterMapUnavailableExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10431,6 +11304,22 @@ var viewWindowInsetsAnimationControllerSetInsetsAndAlphaCmd = &cobra.Command{
 	},
 }
 
+var viewWindowInsetsAnimationControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsAnimationControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewAbsSavedStateCmd = &cobra.Command{
 	Use:   "abs-saved-state",
 	Short: "AbsSavedStateService operations",
@@ -10490,6 +11379,22 @@ var viewAbsSavedStateWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewAbsSavedStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbsSavedStateServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewDebugCmd = &cobra.Command{
 	Use:   "debug",
 	Short: "DebugService operations",
@@ -10504,6 +11409,25 @@ var viewDebugNewDebugCmd = &cobra.Command{
 		client := pb.NewDebugServiceClient(grpcConn)
 		req := &pb.NewDebugRequest{}
 		resp, err := client.NewDebug(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewDebugToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugServiceClient(grpcConn)
+		req := &pb.DebugToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10698,6 +11622,22 @@ var viewDebugCapturedViewPropertyRetrieveReturnCmd = &cobra.Command{
 	},
 }
 
+var viewDebugCapturedViewPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugCapturedViewPropertyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewDebugExportedPropertyCmd = &cobra.Command{
 	Use:   "debug-exported-property",
 	Short: "DebugExportedPropertyService operations",
@@ -10847,6 +11787,22 @@ var viewDebugExportedPropertyResolveIdCmd = &cobra.Command{
 	},
 }
 
+var viewDebugExportedPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugExportedPropertyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewDebugFlagToStringCmd = &cobra.Command{
 	Use:   "debug-flag-to-string",
 	Short: "DebugFlagToStringService operations",
@@ -10916,9 +11872,41 @@ var viewDebugFlagToStringOutputIfCmd = &cobra.Command{
 	},
 }
 
+var viewDebugFlagToStringToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugFlagToStringServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewDebugHierarchyTraceTypeCmd = &cobra.Command{
 	Use:   "debug-hierarchy-trace-type",
 	Short: "DebugHierarchyTraceTypeService operations",
+}
+
+var viewDebugHierarchyTraceTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugHierarchyTraceTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewDebugHierarchyTraceTypeValuesCmd = &cobra.Command{
@@ -10993,9 +11981,41 @@ var viewDebugIntToStringToCmd = &cobra.Command{
 	},
 }
 
+var viewDebugIntToStringToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugIntToStringServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewDebugRecyclerTraceTypeCmd = &cobra.Command{
 	Use:   "debug-recycler-trace-type",
 	Short: "DebugRecyclerTraceTypeService operations",
+}
+
+var viewDebugRecyclerTraceTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDebugRecyclerTraceTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewDebugRecyclerTraceTypeValuesCmd = &cobra.Command{
@@ -11338,6 +12358,22 @@ var viewActionProviderSetVisibilityListenerCmd = &cobra.Command{
 	},
 }
 
+var viewActionProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewActionProviderVisibilityListenerCmd = &cobra.Command{
 	Use:   "action-provider-visibility-listener",
 	Short: "ActionProviderVisibilityListenerService operations",
@@ -11355,6 +12391,22 @@ var viewActionProviderVisibilityListenerOnActionProviderVisibilityChangedCmd = &
 			req.Arg0 = v
 		}
 		resp, err := client.OnActionProviderVisibilityChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewActionProviderVisibilityListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActionProviderVisibilityListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12269,6 +13321,22 @@ var viewParentStartActionModeForChild3_1Cmd = &cobra.Command{
 	},
 }
 
+var viewParentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSubMenuCmd = &cobra.Command{
 	Use:   "sub-menu",
 	Short: "SubMenuService operations",
@@ -12439,9 +13507,41 @@ var viewSubMenuSetIcon1_1Cmd = &cobra.Command{
 	},
 }
 
+var viewSubMenuToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSubMenuServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewAnimationUtilsCmd = &cobra.Command{
 	Use:   "animation-utils",
 	Short: "AnimationUtilsService operations",
+}
+
+var viewAnimationUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimationUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewAnimationUtilsCreateCircularRevealCmd = &cobra.Command{
@@ -12627,6 +13727,25 @@ var viewSurfaceControlViewHostTransferTouchGestureToHostCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.TransferTouchGestureToHost(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewSurfaceControlViewHostToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlViewHostServiceClient(grpcConn)
+		req := &pb.SurfaceControlViewHostToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13500,6 +14619,22 @@ var viewMenuItemSetVisibleCmd = &cobra.Command{
 	},
 }
 
+var viewMenuItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenuItemServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewMenuItemOnActionExpandListenerCmd = &cobra.Command{
 	Use:   "menu-item-on-action-expand-listener",
 	Short: "MenuItemOnActionExpandListenerService operations",
@@ -13543,6 +14678,22 @@ var viewMenuItemOnActionExpandListenerOnMenuItemActionExpandCmd = &cobra.Command
 	},
 }
 
+var viewMenuItemOnActionExpandListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenuItemOnActionExpandListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewMenuItemOnMenuItemClickListenerCmd = &cobra.Command{
 	Use:   "menu-item-on-menu-item-click-listener",
 	Short: "MenuItemOnMenuItemClickListenerService operations",
@@ -13560,6 +14711,22 @@ var viewMenuItemOnMenuItemClickListenerOnMenuItemClickCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnMenuItemClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewMenuItemOnMenuItemClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenuItemOnMenuItemClickListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13917,6 +15084,25 @@ var viewGestureDetectorSetOnDoubleTapListenerCmd = &cobra.Command{
 	},
 }
 
+var viewGestureDetectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDetectorServiceClient(grpcConn)
+		req := &pb.GestureDetectorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewGestureDetectorOnContextClickListenerCmd = &cobra.Command{
 	Use:   "gesture-detector-on-context-click-listener",
 	Short: "GestureDetectorOnContextClickListenerService operations",
@@ -13934,6 +15120,22 @@ var viewGestureDetectorOnContextClickListenerOnContextClickCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnContextClick(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewGestureDetectorOnContextClickListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDetectorOnContextClickListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13996,6 +15198,22 @@ var viewGestureDetectorOnDoubleTapListenerOnSingleTapConfirmedCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.OnSingleTapConfirmed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewGestureDetectorOnDoubleTapListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDetectorOnDoubleTapListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14133,6 +15351,22 @@ var viewGestureDetectorOnGestureListenerOnSingleTapUpCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSingleTapUp(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewGestureDetectorOnGestureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDetectorOnGestureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14353,6 +15587,22 @@ var viewGestureDetectorSimpleOnGestureListenerOnSingleTapUpCmd = &cobra.Command{
 	},
 }
 
+var viewGestureDetectorSimpleOnGestureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureDetectorSimpleOnGestureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewContextMenuCmd = &cobra.Command{
 	Use:   "context-menu",
 	Short: "ContextMenuService operations",
@@ -14462,6 +15712,43 @@ var viewContextMenuSetHeaderViewCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetHeaderView(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewContextMenuToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextMenuServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewContextMenuContextMenuInfoCmd = &cobra.Command{
+	Use:   "context-menu-context-menu-info",
+	Short: "ContextMenuContextMenuInfoService operations",
+}
+
+var viewContextMenuContextMenuInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContextMenuContextMenuInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14619,6 +15906,25 @@ var viewKeyboardShortcutInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewKeyboardShortcutInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardShortcutInfoServiceClient(grpcConn)
+		req := &pb.KeyboardShortcutInfoToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewFocusFinderCmd = &cobra.Command{
 	Use:   "focus-finder",
 	Short: "FocusFinderService operations",
@@ -14723,6 +16029,22 @@ var viewFocusFinderFindNextKeyboardNavigationClusterCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.FindNextKeyboardNavigationCluster(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewFocusFinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFocusFinderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15981,6 +17303,22 @@ var viewStructureSetWebDomainCmd = &cobra.Command{
 	},
 }
 
+var viewStructureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewStructureHtmlInfoCmd = &cobra.Command{
 	Use:   "structure-html-info",
 	Short: "StructureHtmlInfoService operations",
@@ -15995,6 +17333,22 @@ var viewStructureHtmlInfoGetTagCmd = &cobra.Command{
 		client := pb.NewStructureHtmlInfoServiceClient(grpcConn)
 		req := &pb.GetTagRequest{}
 		resp, err := client.GetTag(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewStructureHtmlInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructureHtmlInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16461,6 +17815,22 @@ var viewDisplayCutoutBuilderSetWaterfallInsetsCmd = &cobra.Command{
 	},
 }
 
+var viewDisplayCutoutBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayCutoutBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewGravityCmd = &cobra.Command{
 	Use:   "gravity",
 	Short: "GravityService operations",
@@ -16475,6 +17845,25 @@ var viewGravityNewGravityCmd = &cobra.Command{
 		client := pb.NewGravityServiceClient(grpcConn)
 		req := &pb.NewGravityRequest{}
 		resp, err := client.NewGravity(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewGravityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGravityServiceClient(grpcConn)
+		req := &pb.GravityToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -16843,6 +18232,22 @@ var viewScrollFeedbackProviderOnSnapToItemCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnSnapToItem(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewScrollFeedbackProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScrollFeedbackProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -17559,6 +18964,43 @@ var viewPropertyAnimatorZByCmd = &cobra.Command{
 	},
 }
 
+var viewPropertyAnimatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyAnimatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewHapticFeedbackConstantsCmd = &cobra.Command{
+	Use:   "haptic-feedback-constants",
+	Short: "HapticFeedbackConstantsService operations",
+}
+
+var viewHapticFeedbackConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHapticFeedbackConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSurfaceControlCmd = &cobra.Command{
 	Use:   "surface-control",
 	Short: "SurfaceControlService operations",
@@ -17807,6 +19249,22 @@ var viewSurfaceControlBuilderSetParentCmd = &cobra.Command{
 	},
 }
 
+var viewSurfaceControlBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSurfaceControlJankDataCmd = &cobra.Command{
 	Use:   "surface-control-jank-data",
 	Short: "SurfaceControlJankDataService operations",
@@ -17892,6 +19350,27 @@ var viewSurfaceControlJankDataToStringCmd = &cobra.Command{
 	},
 }
 
+var viewSurfaceControlOnJankDataListenerCmd = &cobra.Command{
+	Use:   "surface-control-on-jank-data-listener",
+	Short: "SurfaceControlOnJankDataListenerService operations",
+}
+
+var viewSurfaceControlOnJankDataListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlOnJankDataListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSurfaceControlOnJankDataListenerRegistrationCmd = &cobra.Command{
 	Use:   "surface-control-on-jank-data-listener-registration",
 	Short: "SurfaceControlOnJankDataListenerRegistrationService operations",
@@ -17925,6 +19404,22 @@ var viewSurfaceControlOnJankDataListenerRegistrationRemoveAfterCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.RemoveAfter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewSurfaceControlOnJankDataListenerRegistrationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlOnJankDataListenerRegistrationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18616,6 +20111,22 @@ var viewSurfaceControlTransactionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewSurfaceControlTransactionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlTransactionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSurfaceControlTransactionCommittedListenerCmd = &cobra.Command{
 	Use:   "surface-control-transaction-committed-listener",
 	Short: "SurfaceControlTransactionCommittedListenerService operations",
@@ -18630,6 +20141,22 @@ var viewSurfaceControlTransactionCommittedListenerOnTransactionCommittedCmd = &c
 		client := pb.NewSurfaceControlTransactionCommittedListenerServiceClient(grpcConn)
 		req := &pb.OnTransactionCommittedRequest{}
 		resp, err := client.OnTransactionCommitted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewSurfaceControlTransactionCommittedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlTransactionCommittedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18667,6 +20194,43 @@ var viewSurfaceControlTransactionStatsGetPresentFenceCmd = &cobra.Command{
 		client := pb.NewSurfaceControlTransactionStatsServiceClient(grpcConn)
 		req := &pb.GetPresentFenceRequest{}
 		resp, err := client.GetPresentFence(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewSurfaceControlTransactionStatsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlTransactionStatsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewSurfaceControlTrustedPresentationThresholdsCmd = &cobra.Command{
+	Use:   "surface-control-trusted-presentation-thresholds",
+	Short: "SurfaceControlTrustedPresentationThresholdsService operations",
+}
+
+var viewSurfaceControlTrustedPresentationThresholdsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlTrustedPresentationThresholdsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19143,6 +20707,25 @@ var viewConfigurationShouldShowMenuShortcutsWhenKeyboardPresentCmd = &cobra.Comm
 			req.Handle = v
 		}
 		resp, err := client.ShouldShowMenuShortcutsWhenKeyboardPresent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationServiceClient(grpcConn)
+		req := &pb.ConfigurationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19967,6 +21550,22 @@ var viewContentInfoBuilderSetSourceCmd = &cobra.Command{
 	},
 }
 
+var viewContentInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewInputEventCmd = &cobra.Command{
 	Use:   "input-event",
 	Short: "InputEventService operations",
@@ -20071,6 +21670,43 @@ var viewInputEventIsFromSourceCmd = &cobra.Command{
 	},
 }
 
+var viewInputEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewPixelCopyCmd = &cobra.Command{
+	Use:   "pixel-copy",
+	Short: "PixelCopyService operations",
+}
+
+var viewPixelCopyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPixelCopyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewPixelCopyOnPixelCopyFinishedListenerCmd = &cobra.Command{
 	Use:   "pixel-copy-on-pixel-copy-finished-listener",
 	Short: "PixelCopyOnPixelCopyFinishedListenerService operations",
@@ -20088,6 +21724,22 @@ var viewPixelCopyOnPixelCopyFinishedListenerOnPixelCopyFinishedCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.OnPixelCopyFinished(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewPixelCopyOnPixelCopyFinishedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPixelCopyOnPixelCopyFinishedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20132,6 +21784,22 @@ var viewPixelCopyRequestGetSourceRectCmd = &cobra.Command{
 	},
 }
 
+var viewPixelCopyRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPixelCopyRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewPixelCopyResultCmd = &cobra.Command{
 	Use:   "pixel-copy-result",
 	Short: "PixelCopyResultService operations",
@@ -20162,6 +21830,22 @@ var viewPixelCopyResultGetStatusCmd = &cobra.Command{
 		client := pb.NewPixelCopyResultServiceClient(grpcConn)
 		req := &pb.GetStatusRequest{}
 		resp, err := client.GetStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewPixelCopyResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPixelCopyResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20678,6 +22362,25 @@ var viewTextureViewUnlockCanvasAndPostCmd = &cobra.Command{
 	},
 }
 
+var viewTextureViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextureViewServiceClient(grpcConn)
+		req := &pb.TextureViewToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTextureViewSurfaceTextureListenerCmd = &cobra.Command{
 	Use:   "texture-view-surface-texture-listener",
 	Short: "TextureViewSurfaceTextureListenerService operations",
@@ -20764,6 +22467,22 @@ var viewTextureViewSurfaceTextureListenerOnSurfaceTextureUpdatedCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.OnSurfaceTextureUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewTextureViewSurfaceTextureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTextureViewSurfaceTextureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23360,6 +25079,22 @@ var viewWindowUnregisterScrollCaptureCallbackCmd = &cobra.Command{
 	},
 }
 
+var viewWindowToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowGetDefaultFeaturesCmd = &cobra.Command{
 	Use:   "get-default-features",
 	Short: "GetDefaultFeatures RPC",
@@ -23830,6 +25565,22 @@ var viewWindowCallbackOnWindowStartingActionMode2_1Cmd = &cobra.Command{
 	},
 }
 
+var viewWindowCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowOnFrameMetricsAvailableListenerCmd = &cobra.Command{
 	Use:   "window-on-frame-metrics-available-listener",
 	Short: "WindowOnFrameMetricsAvailableListenerService operations",
@@ -23860,6 +25611,22 @@ var viewWindowOnFrameMetricsAvailableListenerOnFrameMetricsAvailableCmd = &cobra
 	},
 }
 
+var viewWindowOnFrameMetricsAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowOnFrameMetricsAvailableListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowOnRestrictedCaptionAreaChangedListenerCmd = &cobra.Command{
 	Use:   "window-on-restricted-caption-area-changed-listener",
 	Short: "WindowOnRestrictedCaptionAreaChangedListenerService operations",
@@ -23877,6 +25644,22 @@ var viewWindowOnRestrictedCaptionAreaChangedListenerOnRestrictedCaptionAreaChang
 			req.Arg0 = v
 		}
 		resp, err := client.OnRestrictedCaptionAreaChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewWindowOnRestrictedCaptionAreaChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowOnRestrictedCaptionAreaChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23927,6 +25710,25 @@ var viewSearchEventGetInputDeviceCmd = &cobra.Command{
 	},
 }
 
+var viewSearchEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchEventServiceClient(grpcConn)
+		req := &pb.SearchEventToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewOutlineProviderCmd = &cobra.Command{
 	Use:   "outline-provider",
 	Short: "OutlineProviderService operations",
@@ -23954,9 +25756,41 @@ var viewOutlineProviderGetOutlineCmd = &cobra.Command{
 	},
 }
 
+var viewOutlineProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutlineProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSoundEffectConstantsCmd = &cobra.Command{
 	Use:   "sound-effect-constants",
 	Short: "SoundEffectConstantsService operations",
+}
+
+var viewSoundEffectConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoundEffectConstantsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var viewSoundEffectConstantsGetConstantForFocusDirectionCmd = &cobra.Command{
@@ -24238,6 +26072,25 @@ var viewKeyboardShortcutGroupWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewKeyboardShortcutGroupToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyboardShortcutGroupServiceClient(grpcConn)
+		req := &pb.KeyboardShortcutGroupToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewScrollCaptureCallbackCmd = &cobra.Command{
 	Use:   "scroll-capture-callback",
 	Short: "ScrollCaptureCallbackService operations",
@@ -24280,6 +26133,22 @@ var viewScrollCaptureCallbackOnScrollCaptureStartCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnScrollCaptureStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewScrollCaptureCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScrollCaptureCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24514,6 +26383,22 @@ var viewVelocityTrackerRecycleCmd = &cobra.Command{
 	},
 }
 
+var viewVelocityTrackerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVelocityTrackerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewVelocityTrackerObtainCmd = &cobra.Command{
 	Use:   "obtain",
 	Short: "Obtain RPC",
@@ -24572,6 +26457,25 @@ var viewMenuInflaterInflateCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Inflate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewMenuInflaterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenuInflaterServiceClient(grpcConn)
+		req := &pb.MenuInflaterToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24644,6 +26548,22 @@ var viewOrientationEventListenerOnOrientationChangedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnOrientationChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewOrientationEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOrientationEventListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24751,6 +26671,22 @@ var viewOrientationListenerOnSensorChangedCmd = &cobra.Command{
 	},
 }
 
+var viewOrientationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOrientationListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -24819,6 +26755,22 @@ var viewManagerUpdateViewLayoutCmd = &cobra.Command{
 	},
 }
 
+var viewManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewOnReceiveContentListenerCmd = &cobra.Command{
 	Use:   "on-receive-content-listener",
 	Short: "OnReceiveContentListenerService operations",
@@ -24839,6 +26791,43 @@ var viewOnReceiveContentListenerOnReceiveContentCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnReceiveContent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewOnReceiveContentListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnReceiveContentListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewInputQueueCmd = &cobra.Command{
+	Use:   "input-queue",
+	Short: "InputQueueService operations",
+}
+
+var viewInputQueueToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputQueueServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -24882,6 +26871,22 @@ var viewInputQueueCallbackOnInputQueueDestroyedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnInputQueueDestroyed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewInputQueueCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputQueueCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -25161,6 +27166,22 @@ var viewWindowInsetsAnimationControlListenerOnReadyCmd = &cobra.Command{
 	},
 }
 
+var viewWindowInsetsAnimationControlListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsAnimationControlListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowIdCmd = &cobra.Command{
 	Use:   "window-id",
 	Short: "WindowIdService operations",
@@ -25345,6 +27366,22 @@ var viewWindowIdFocusObserverOnFocusLostCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnFocusLost(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewWindowIdFocusObserverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowIdFocusObserverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -25540,6 +27577,25 @@ var viewWindowInsetsAnimationSetFractionCmd = &cobra.Command{
 	},
 }
 
+var viewWindowInsetsAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsAnimationServiceClient(grpcConn)
+		req := &pb.WindowInsetsAnimationToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewWindowInsetsAnimationBoundsCmd = &cobra.Command{
 	Use:   "window-insets-animation-bounds",
 	Short: "WindowInsetsAnimationBoundsService operations",
@@ -25686,6 +27742,62 @@ var viewWindowInsetsAnimationCallbackOnStartCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewWindowInsetsAnimationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInsetsAnimationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewInflateExceptionCmd = &cobra.Command{
+	Use:   "inflate-exception",
+	Short: "InflateExceptionService operations",
+}
+
+var viewInflateExceptionNewInflateExceptionCmd = &cobra.Command{
+	Use:   "new-inflate-exception",
+	Short: "NewInflateException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInflateExceptionServiceClient(grpcConn)
+		req := &pb.NewInflateExceptionRequest{}
+		resp, err := client.NewInflateException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewInflateExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInflateExceptionServiceClient(grpcConn)
+		req := &pb.InflateExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -25925,6 +28037,25 @@ var viewStubSetVisibilityCmd = &cobra.Command{
 	},
 }
 
+var viewStubToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStubServiceClient(grpcConn)
+		req := &pb.StubToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewStubOnInflateListenerCmd = &cobra.Command{
 	Use:   "stub-on-inflate-listener",
 	Short: "StubOnInflateListenerService operations",
@@ -25945,6 +28076,22 @@ var viewStubOnInflateListenerOnInflateCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnInflate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var viewStubOnInflateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStubOnInflateListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -26182,6 +28329,22 @@ var viewDragAndDropPermissionsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var viewDragAndDropPermissionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDragAndDropPermissionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewTouchDelegateCmd = &cobra.Command{
 	Use:   "touch-delegate",
 	Short: "TouchDelegateService operations",
@@ -26272,6 +28435,25 @@ var viewTouchDelegateOnTouchExplorationHoverEventCmd = &cobra.Command{
 	},
 }
 
+var viewTouchDelegateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTouchDelegateServiceClient(grpcConn)
+		req := &pb.TouchDelegateToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var viewSurfaceControlInputReceiverCmd = &cobra.Command{
 	Use:   "surface-control-input-receiver",
 	Short: "SurfaceControlInputReceiverService operations",
@@ -26296,6 +28478,22 @@ var viewSurfaceControlInputReceiverOnInputEventCmd = &cobra.Command{
 	},
 }
 
+var viewSurfaceControlInputReceiverToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSurfaceControlInputReceiverServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	viewChoreographerPostFrameCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewChoreographerCmd.AddCommand(viewChoreographerPostFrameCallbackCmd)
@@ -26308,21 +28506,26 @@ func init() {
 	viewChoreographerCmd.AddCommand(viewChoreographerRemoveFrameCallbackCmd)
 	viewChoreographerRemoveVsyncCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewChoreographerCmd.AddCommand(viewChoreographerRemoveVsyncCallbackCmd)
+	viewChoreographerCmd.AddCommand(viewChoreographerToStringCmd)
 	viewChoreographerCmd.AddCommand(viewChoreographerGetInstanceCmd)
 	viewCmd.AddCommand(viewChoreographerCmd)
 	viewChoreographerFrameCallbackDoFrameCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewChoreographerFrameCallbackCmd.AddCommand(viewChoreographerFrameCallbackDoFrameCmd)
+	viewChoreographerFrameCallbackCmd.AddCommand(viewChoreographerFrameCallbackToStringCmd)
 	viewCmd.AddCommand(viewChoreographerFrameCallbackCmd)
 	viewChoreographerFrameDataCmd.AddCommand(viewChoreographerFrameDataGetFrameTimeNanosCmd)
 	viewChoreographerFrameDataCmd.AddCommand(viewChoreographerFrameDataGetFrameTimelinesCmd)
 	viewChoreographerFrameDataCmd.AddCommand(viewChoreographerFrameDataGetPreferredFrameTimelineCmd)
+	viewChoreographerFrameDataCmd.AddCommand(viewChoreographerFrameDataToStringCmd)
 	viewCmd.AddCommand(viewChoreographerFrameDataCmd)
 	viewChoreographerFrameTimelineCmd.AddCommand(viewChoreographerFrameTimelineGetDeadlineNanosCmd)
 	viewChoreographerFrameTimelineCmd.AddCommand(viewChoreographerFrameTimelineGetExpectedPresentationTimeNanosCmd)
 	viewChoreographerFrameTimelineCmd.AddCommand(viewChoreographerFrameTimelineGetVsyncIdCmd)
+	viewChoreographerFrameTimelineCmd.AddCommand(viewChoreographerFrameTimelineToStringCmd)
 	viewCmd.AddCommand(viewChoreographerFrameTimelineCmd)
 	viewChoreographerVsyncCallbackOnVsyncCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewChoreographerVsyncCallbackCmd.AddCommand(viewChoreographerVsyncCallbackOnVsyncCmd)
+	viewChoreographerVsyncCallbackCmd.AddCommand(viewChoreographerVsyncCallbackToStringCmd)
 	viewCmd.AddCommand(viewChoreographerVsyncCallbackCmd)
 	viewTreeObserverAddOnDrawListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTreeObserverCmd.AddCommand(viewTreeObserverAddOnDrawListenerCmd)
@@ -26370,30 +28573,40 @@ func init() {
 	viewTreeObserverCmd.AddCommand(viewTreeObserverRemoveOnWindowVisibilityChangeListenerCmd)
 	viewTreeObserverUnregisterFrameCommitCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTreeObserverCmd.AddCommand(viewTreeObserverUnregisterFrameCommitCallbackCmd)
+	viewTreeObserverCmd.AddCommand(viewTreeObserverToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverCmd)
 	viewTreeObserverOnDrawListenerCmd.AddCommand(viewTreeObserverOnDrawListenerOnDrawCmd)
+	viewTreeObserverOnDrawListenerCmd.AddCommand(viewTreeObserverOnDrawListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnDrawListenerCmd)
 	viewTreeObserverOnGlobalFocusChangeListenerOnGlobalFocusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTreeObserverOnGlobalFocusChangeListenerOnGlobalFocusChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewTreeObserverOnGlobalFocusChangeListenerCmd.AddCommand(viewTreeObserverOnGlobalFocusChangeListenerOnGlobalFocusChangedCmd)
+	viewTreeObserverOnGlobalFocusChangeListenerCmd.AddCommand(viewTreeObserverOnGlobalFocusChangeListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnGlobalFocusChangeListenerCmd)
 	viewTreeObserverOnGlobalLayoutListenerCmd.AddCommand(viewTreeObserverOnGlobalLayoutListenerOnGlobalLayoutCmd)
+	viewTreeObserverOnGlobalLayoutListenerCmd.AddCommand(viewTreeObserverOnGlobalLayoutListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnGlobalLayoutListenerCmd)
 	viewTreeObserverOnPreDrawListenerCmd.AddCommand(viewTreeObserverOnPreDrawListenerOnPreDrawCmd)
+	viewTreeObserverOnPreDrawListenerCmd.AddCommand(viewTreeObserverOnPreDrawListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnPreDrawListenerCmd)
 	viewTreeObserverOnScrollChangedListenerCmd.AddCommand(viewTreeObserverOnScrollChangedListenerOnScrollChangedCmd)
+	viewTreeObserverOnScrollChangedListenerCmd.AddCommand(viewTreeObserverOnScrollChangedListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnScrollChangedListenerCmd)
 	viewTreeObserverOnTouchModeChangeListenerOnTouchModeChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewTreeObserverOnTouchModeChangeListenerCmd.AddCommand(viewTreeObserverOnTouchModeChangeListenerOnTouchModeChangedCmd)
+	viewTreeObserverOnTouchModeChangeListenerCmd.AddCommand(viewTreeObserverOnTouchModeChangeListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnTouchModeChangeListenerCmd)
 	viewTreeObserverOnWindowAttachListenerCmd.AddCommand(viewTreeObserverOnWindowAttachListenerOnWindowAttachedCmd)
 	viewTreeObserverOnWindowAttachListenerCmd.AddCommand(viewTreeObserverOnWindowAttachListenerOnWindowDetachedCmd)
+	viewTreeObserverOnWindowAttachListenerCmd.AddCommand(viewTreeObserverOnWindowAttachListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnWindowAttachListenerCmd)
 	viewTreeObserverOnWindowFocusChangeListenerOnWindowFocusChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewTreeObserverOnWindowFocusChangeListenerCmd.AddCommand(viewTreeObserverOnWindowFocusChangeListenerOnWindowFocusChangedCmd)
+	viewTreeObserverOnWindowFocusChangeListenerCmd.AddCommand(viewTreeObserverOnWindowFocusChangeListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnWindowFocusChangeListenerCmd)
 	viewTreeObserverOnWindowVisibilityChangeListenerOnWindowVisibilityChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewTreeObserverOnWindowVisibilityChangeListenerCmd.AddCommand(viewTreeObserverOnWindowVisibilityChangeListenerOnWindowVisibilityChangedCmd)
+	viewTreeObserverOnWindowVisibilityChangeListenerCmd.AddCommand(viewTreeObserverOnWindowVisibilityChangeListenerToStringCmd)
 	viewCmd.AddCommand(viewTreeObserverOnWindowVisibilityChangeListenerCmd)
 	viewContextThemeWrapperNewContextThemeWrapperCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewContextThemeWrapperNewContextThemeWrapperCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -26416,6 +28629,8 @@ func init() {
 	viewContextThemeWrapperSetTheme1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewContextThemeWrapperSetTheme1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewContextThemeWrapperCmd.AddCommand(viewContextThemeWrapperSetTheme1_1Cmd)
+	viewContextThemeWrapperToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewContextThemeWrapperCmd.AddCommand(viewContextThemeWrapperToStringCmd)
 	viewCmd.AddCommand(viewContextThemeWrapperCmd)
 	viewWindowInsetsControllerAddOnControllableInsetsChangedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowInsetsControllerCmd.AddCommand(viewWindowInsetsControllerAddOnControllableInsetsChangedListenerCmd)
@@ -26438,10 +28653,12 @@ func init() {
 	viewWindowInsetsControllerCmd.AddCommand(viewWindowInsetsControllerSetSystemBarsBehaviorCmd)
 	viewWindowInsetsControllerShowCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewWindowInsetsControllerCmd.AddCommand(viewWindowInsetsControllerShowCmd)
+	viewWindowInsetsControllerCmd.AddCommand(viewWindowInsetsControllerToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsControllerCmd)
 	viewWindowInsetsControllerOnControllableInsetsChangedListenerOnControllableInsetsChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowInsetsControllerOnControllableInsetsChangedListenerOnControllableInsetsChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewWindowInsetsControllerOnControllableInsetsChangedListenerCmd.AddCommand(viewWindowInsetsControllerOnControllableInsetsChangedListenerOnControllableInsetsChangedCmd)
+	viewWindowInsetsControllerOnControllableInsetsChangedListenerCmd.AddCommand(viewWindowInsetsControllerOnControllableInsetsChangedListenerToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsControllerOnControllableInsetsChangedListenerCmd)
 	viewLayoutInflaterCloneInContextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewLayoutInflaterCmd.AddCommand(viewLayoutInflaterCloneInContextCmd)
@@ -26483,6 +28700,7 @@ func init() {
 	viewLayoutInflaterCmd.AddCommand(viewLayoutInflaterSetFactory2Cmd)
 	viewLayoutInflaterSetFilterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewLayoutInflaterCmd.AddCommand(viewLayoutInflaterSetFilterCmd)
+	viewLayoutInflaterCmd.AddCommand(viewLayoutInflaterToStringCmd)
 	viewLayoutInflaterFromCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewLayoutInflaterCmd.AddCommand(viewLayoutInflaterFromCmd)
 	viewCmd.AddCommand(viewLayoutInflaterCmd)
@@ -26490,15 +28708,18 @@ func init() {
 	viewLayoutInflaterFactoryOnCreateViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewLayoutInflaterFactoryOnCreateViewCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	viewLayoutInflaterFactoryCmd.AddCommand(viewLayoutInflaterFactoryOnCreateViewCmd)
+	viewLayoutInflaterFactoryCmd.AddCommand(viewLayoutInflaterFactoryToStringCmd)
 	viewCmd.AddCommand(viewLayoutInflaterFactoryCmd)
 	viewLayoutInflaterFactory2OnCreateViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewLayoutInflaterFactory2OnCreateViewCmd.Flags().String("arg1", "", "arg1 (string)")
 	viewLayoutInflaterFactory2OnCreateViewCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	viewLayoutInflaterFactory2OnCreateViewCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	viewLayoutInflaterFactory2Cmd.AddCommand(viewLayoutInflaterFactory2OnCreateViewCmd)
+	viewLayoutInflaterFactory2Cmd.AddCommand(viewLayoutInflaterFactory2ToStringCmd)
 	viewCmd.AddCommand(viewLayoutInflaterFactory2Cmd)
 	viewLayoutInflaterFilterOnLoadClassCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewLayoutInflaterFilterCmd.AddCommand(viewLayoutInflaterFilterOnLoadClassCmd)
+	viewLayoutInflaterFilterCmd.AddCommand(viewLayoutInflaterFilterToStringCmd)
 	viewCmd.AddCommand(viewLayoutInflaterFilterCmd)
 	viewActionModeCmd.AddCommand(viewActionModeFinishCmd)
 	viewActionModeCmd.AddCommand(viewActionModeGetCustomViewCmd)
@@ -26532,6 +28753,7 @@ func init() {
 	viewActionModeCmd.AddCommand(viewActionModeSetTitleOptionalHintCmd)
 	viewActionModeSetTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewActionModeCmd.AddCommand(viewActionModeSetTypeCmd)
+	viewActionModeCmd.AddCommand(viewActionModeToStringCmd)
 	viewCmd.AddCommand(viewActionModeCmd)
 	viewActionModeCallbackOnActionItemClickedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewActionModeCallbackOnActionItemClickedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -26544,11 +28766,13 @@ func init() {
 	viewActionModeCallbackOnPrepareActionModeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewActionModeCallbackOnPrepareActionModeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewActionModeCallbackCmd.AddCommand(viewActionModeCallbackOnPrepareActionModeCmd)
+	viewActionModeCallbackCmd.AddCommand(viewActionModeCallbackToStringCmd)
 	viewCmd.AddCommand(viewActionModeCallbackCmd)
 	viewActionModeCallback2OnGetContentRectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewActionModeCallback2OnGetContentRectCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewActionModeCallback2OnGetContentRectCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	viewActionModeCallback2Cmd.AddCommand(viewActionModeCallback2OnGetContentRectCmd)
+	viewActionModeCallback2Cmd.AddCommand(viewActionModeCallback2ToStringCmd)
 	viewCmd.AddCommand(viewActionModeCallback2Cmd)
 	viewMotionEventAddBatch3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMotionEventAddBatch3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -26810,6 +29034,7 @@ func init() {
 	viewMotionEventPointerCoordsSetAxisValueCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewMotionEventPointerCoordsSetAxisValueCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	viewMotionEventPointerCoordsCmd.AddCommand(viewMotionEventPointerCoordsSetAxisValueCmd)
+	viewMotionEventPointerCoordsCmd.AddCommand(viewMotionEventPointerCoordsToStringCmd)
 	viewCmd.AddCommand(viewMotionEventPointerCoordsCmd)
 	viewMotionEventPointerPropertiesCmd.AddCommand(viewMotionEventPointerPropertiesClearCmd)
 	viewMotionEventPointerPropertiesCopyFromCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -26817,6 +29042,7 @@ func init() {
 	viewMotionEventPointerPropertiesEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMotionEventPointerPropertiesCmd.AddCommand(viewMotionEventPointerPropertiesEqualsCmd)
 	viewMotionEventPointerPropertiesCmd.AddCommand(viewMotionEventPointerPropertiesHashCodeCmd)
+	viewMotionEventPointerPropertiesCmd.AddCommand(viewMotionEventPointerPropertiesToStringCmd)
 	viewCmd.AddCommand(viewMotionEventPointerPropertiesCmd)
 	viewKeyEventNewKeyEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyEventCmd.AddCommand(viewKeyEventNewKeyEventCmd)
@@ -26983,6 +29209,7 @@ func init() {
 	viewKeyEventCallbackOnKeyUpCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewKeyEventCallbackOnKeyUpCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewKeyEventCallbackCmd.AddCommand(viewKeyEventCallbackOnKeyUpCmd)
+	viewKeyEventCallbackCmd.AddCommand(viewKeyEventCallbackToStringCmd)
 	viewCmd.AddCommand(viewKeyEventCallbackCmd)
 	viewKeyEventDispatcherStateHandleUpEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyEventDispatcherStateCmd.AddCommand(viewKeyEventDispatcherStateHandleUpEventCmd)
@@ -26996,22 +29223,27 @@ func init() {
 	viewKeyEventDispatcherStateStartTrackingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyEventDispatcherStateStartTrackingCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewKeyEventDispatcherStateCmd.AddCommand(viewKeyEventDispatcherStateStartTrackingCmd)
+	viewKeyEventDispatcherStateCmd.AddCommand(viewKeyEventDispatcherStateToStringCmd)
 	viewCmd.AddCommand(viewKeyEventDispatcherStateCmd)
 	viewAttachedSurfaceControlApplyTransactionOnDrawCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewAttachedSurfaceControlCmd.AddCommand(viewAttachedSurfaceControlApplyTransactionOnDrawCmd)
 	viewAttachedSurfaceControlBuildReparentTransactionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewAttachedSurfaceControlCmd.AddCommand(viewAttachedSurfaceControlBuildReparentTransactionCmd)
+	viewAttachedSurfaceControlCmd.AddCommand(viewAttachedSurfaceControlToStringCmd)
 	viewCmd.AddCommand(viewAttachedSurfaceControlCmd)
 	viewAttachedSurfaceControlOnBufferTransformHintChangedListenerOnBufferTransformHintChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewAttachedSurfaceControlOnBufferTransformHintChangedListenerCmd.AddCommand(viewAttachedSurfaceControlOnBufferTransformHintChangedListenerOnBufferTransformHintChangedCmd)
+	viewAttachedSurfaceControlOnBufferTransformHintChangedListenerCmd.AddCommand(viewAttachedSurfaceControlOnBufferTransformHintChangedListenerToStringCmd)
 	viewCmd.AddCommand(viewAttachedSurfaceControlOnBufferTransformHintChangedListenerCmd)
 	viewGroupOverlayAddCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGroupOverlayCmd.AddCommand(viewGroupOverlayAddCmd)
 	viewGroupOverlayRemoveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGroupOverlayCmd.AddCommand(viewGroupOverlayRemoveCmd)
+	viewGroupOverlayCmd.AddCommand(viewGroupOverlayToStringCmd)
 	viewCmd.AddCommand(viewGroupOverlayCmd)
 	viewCollapsibleActionViewCmd.AddCommand(viewCollapsibleActionViewOnActionViewCollapsedCmd)
 	viewCollapsibleActionViewCmd.AddCommand(viewCollapsibleActionViewOnActionViewExpandedCmd)
+	viewCollapsibleActionViewCmd.AddCommand(viewCollapsibleActionViewToStringCmd)
 	viewCmd.AddCommand(viewCollapsibleActionViewCmd)
 	viewWindowAnimationFrameStatsCmd.AddCommand(viewWindowAnimationFrameStatsDescribeContentsCmd)
 	viewWindowAnimationFrameStatsCmd.AddCommand(viewWindowAnimationFrameStatsToStringCmd)
@@ -27068,10 +29300,12 @@ func init() {
 	viewInputDeviceMotionRangeCmd.AddCommand(viewInputDeviceMotionRangeGetSourceCmd)
 	viewInputDeviceMotionRangeIsFromSourceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewInputDeviceMotionRangeCmd.AddCommand(viewInputDeviceMotionRangeIsFromSourceCmd)
+	viewInputDeviceMotionRangeCmd.AddCommand(viewInputDeviceMotionRangeToStringCmd)
 	viewCmd.AddCommand(viewInputDeviceMotionRangeCmd)
 	viewInputDeviceViewBehaviorShouldSmoothScrollCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewInputDeviceViewBehaviorShouldSmoothScrollCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewInputDeviceViewBehaviorCmd.AddCommand(viewInputDeviceViewBehaviorShouldSmoothScrollCmd)
+	viewInputDeviceViewBehaviorCmd.AddCommand(viewInputDeviceViewBehaviorToStringCmd)
 	viewCmd.AddCommand(viewInputDeviceViewBehaviorCmd)
 	viewScaleGestureDetectorNewScaleGestureDetectorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScaleGestureDetectorNewScaleGestureDetectorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27113,6 +29347,8 @@ func init() {
 	viewScaleGestureDetectorSetStylusScaleEnabledCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewScaleGestureDetectorSetStylusScaleEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewScaleGestureDetectorCmd.AddCommand(viewScaleGestureDetectorSetStylusScaleEnabledCmd)
+	viewScaleGestureDetectorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewScaleGestureDetectorCmd.AddCommand(viewScaleGestureDetectorToStringCmd)
 	viewCmd.AddCommand(viewScaleGestureDetectorCmd)
 	viewScaleGestureDetectorOnScaleGestureListenerOnScaleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScaleGestureDetectorOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorOnScaleGestureListenerOnScaleCmd)
@@ -27120,6 +29356,7 @@ func init() {
 	viewScaleGestureDetectorOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorOnScaleGestureListenerOnScaleBeginCmd)
 	viewScaleGestureDetectorOnScaleGestureListenerOnScaleEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScaleGestureDetectorOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorOnScaleGestureListenerOnScaleEndCmd)
+	viewScaleGestureDetectorOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorOnScaleGestureListenerToStringCmd)
 	viewCmd.AddCommand(viewScaleGestureDetectorOnScaleGestureListenerCmd)
 	viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleCmd)
@@ -27127,6 +29364,7 @@ func init() {
 	viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleBeginCmd)
 	viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorSimpleOnScaleGestureListenerOnScaleEndCmd)
+	viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd.AddCommand(viewScaleGestureDetectorSimpleOnScaleGestureListenerToStringCmd)
 	viewCmd.AddCommand(viewScaleGestureDetectorSimpleOnScaleGestureListenerCmd)
 	viewMotionPredictorNewMotionPredictorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMotionPredictorCmd.AddCommand(viewMotionPredictorNewMotionPredictorCmd)
@@ -27140,12 +29378,15 @@ func init() {
 	viewMotionPredictorRecordCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewMotionPredictorRecordCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMotionPredictorCmd.AddCommand(viewMotionPredictorRecordCmd)
+	viewMotionPredictorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewMotionPredictorCmd.AddCommand(viewMotionPredictorToStringCmd)
 	viewCmd.AddCommand(viewMotionPredictorCmd)
 	viewOverlayAddCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewOverlayCmd.AddCommand(viewOverlayAddCmd)
 	viewOverlayCmd.AddCommand(viewOverlayClearCmd)
 	viewOverlayRemoveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewOverlayCmd.AddCommand(viewOverlayRemoveCmd)
+	viewOverlayCmd.AddCommand(viewOverlayToStringCmd)
 	viewCmd.AddCommand(viewOverlayCmd)
 	viewVerifiedKeyEventCmd.AddCommand(viewVerifiedKeyEventDescribeContentsCmd)
 	viewVerifiedKeyEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27162,6 +29403,7 @@ func init() {
 	viewVerifiedKeyEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewVerifiedKeyEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewVerifiedKeyEventCmd.AddCommand(viewVerifiedKeyEventWriteToParcelCmd)
+	viewVerifiedKeyEventCmd.AddCommand(viewVerifiedKeyEventToStringCmd)
 	viewCmd.AddCommand(viewVerifiedKeyEventCmd)
 	viewMenuAdd1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewMenuCmd.AddCommand(viewMenuAdd1Cmd)
@@ -27234,6 +29476,7 @@ func init() {
 	viewMenuSetQwertyModeCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewMenuCmd.AddCommand(viewMenuSetQwertyModeCmd)
 	viewMenuCmd.AddCommand(viewMenuSizeCmd)
+	viewMenuCmd.AddCommand(viewMenuToStringCmd)
 	viewCmd.AddCommand(viewMenuCmd)
 	viewVerifiedMotionEventCmd.AddCommand(viewVerifiedMotionEventDescribeContentsCmd)
 	viewVerifiedMotionEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27250,6 +29493,7 @@ func init() {
 	viewVerifiedMotionEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewVerifiedMotionEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewVerifiedMotionEventCmd.AddCommand(viewVerifiedMotionEventWriteToParcelCmd)
+	viewVerifiedMotionEventCmd.AddCommand(viewVerifiedMotionEventToStringCmd)
 	viewCmd.AddCommand(viewVerifiedMotionEventCmd)
 	viewFrameStatsCmd.AddCommand(viewFrameStatsGetEndTimeNanoCmd)
 	viewFrameStatsCmd.AddCommand(viewFrameStatsGetFrameCountCmd)
@@ -27257,6 +29501,7 @@ func init() {
 	viewFrameStatsCmd.AddCommand(viewFrameStatsGetFramePresentedTimeNanoCmd)
 	viewFrameStatsCmd.AddCommand(viewFrameStatsGetRefreshPeriodNanoCmd)
 	viewFrameStatsCmd.AddCommand(viewFrameStatsGetStartTimeNanoCmd)
+	viewFrameStatsCmd.AddCommand(viewFrameStatsToStringCmd)
 	viewCmd.AddCommand(viewFrameStatsCmd)
 	viewWindowInsetsNewWindowInsetsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowInsetsCmd.AddCommand(viewWindowInsetsNewWindowInsetsCmd)
@@ -27386,9 +29631,12 @@ func init() {
 	viewWindowInsetsBuilderSetVisibleCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewWindowInsetsBuilderSetVisibleCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	viewWindowInsetsBuilderCmd.AddCommand(viewWindowInsetsBuilderSetVisibleCmd)
+	viewWindowInsetsBuilderCmd.AddCommand(viewWindowInsetsBuilderToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsBuilderCmd)
+	viewWindowInsetsSideCmd.AddCommand(viewWindowInsetsSideToStringCmd)
 	viewWindowInsetsSideCmd.AddCommand(viewWindowInsetsSideAllCmd)
 	viewCmd.AddCommand(viewWindowInsetsSideCmd)
+	viewWindowInsetsTypeCmd.AddCommand(viewWindowInsetsTypeToStringCmd)
 	viewWindowInsetsTypeCmd.AddCommand(viewWindowInsetsTypeCaptionBarCmd)
 	viewWindowInsetsTypeCmd.AddCommand(viewWindowInsetsTypeDisplayCutoutCmd)
 	viewWindowInsetsTypeCmd.AddCommand(viewWindowInsetsTypeImeCmd)
@@ -27410,12 +29658,16 @@ func init() {
 	viewScrollCaptureSessionCmd.AddCommand(viewScrollCaptureSessionGetScrollBoundsCmd)
 	viewScrollCaptureSessionGetSurfaceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewScrollCaptureSessionCmd.AddCommand(viewScrollCaptureSessionGetSurfaceCmd)
+	viewScrollCaptureSessionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewScrollCaptureSessionCmd.AddCommand(viewScrollCaptureSessionToStringCmd)
 	viewCmd.AddCommand(viewScrollCaptureSessionCmd)
 	viewFrameMetricsNewFrameMetricsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewFrameMetricsCmd.AddCommand(viewFrameMetricsNewFrameMetricsCmd)
 	viewFrameMetricsGetMetricCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewFrameMetricsGetMetricCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewFrameMetricsCmd.AddCommand(viewFrameMetricsGetMetricCmd)
+	viewFrameMetricsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewFrameMetricsCmd.AddCommand(viewFrameMetricsToStringCmd)
 	viewCmd.AddCommand(viewFrameMetricsCmd)
 	viewVerifiedInputEventCmd.AddCommand(viewVerifiedInputEventDescribeContentsCmd)
 	viewVerifiedInputEventEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27428,6 +29680,7 @@ func init() {
 	viewVerifiedInputEventWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewVerifiedInputEventWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewVerifiedInputEventCmd.AddCommand(viewVerifiedInputEventWriteToParcelCmd)
+	viewVerifiedInputEventCmd.AddCommand(viewVerifiedInputEventToStringCmd)
 	viewCmd.AddCommand(viewVerifiedInputEventCmd)
 	viewKeyCharacterMapCmd.AddCommand(viewKeyCharacterMapDescribeContentsCmd)
 	viewKeyCharacterMapEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27458,6 +29711,7 @@ func init() {
 	viewKeyCharacterMapWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyCharacterMapWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewKeyCharacterMapCmd.AddCommand(viewKeyCharacterMapWriteToParcelCmd)
+	viewKeyCharacterMapCmd.AddCommand(viewKeyCharacterMapToStringCmd)
 	viewKeyCharacterMapDeviceHasKeyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewKeyCharacterMapCmd.AddCommand(viewKeyCharacterMapDeviceHasKeyCmd)
 	viewKeyCharacterMapDeviceHasKeysCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27468,6 +29722,10 @@ func init() {
 	viewKeyCharacterMapLoadCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewKeyCharacterMapCmd.AddCommand(viewKeyCharacterMapLoadCmd)
 	viewCmd.AddCommand(viewKeyCharacterMapCmd)
+	viewKeyCharacterMapKeyDataCmd.AddCommand(viewKeyCharacterMapKeyDataToStringCmd)
+	viewCmd.AddCommand(viewKeyCharacterMapKeyDataCmd)
+	viewKeyCharacterMapUnavailableExceptionCmd.AddCommand(viewKeyCharacterMapUnavailableExceptionToStringCmd)
+	viewCmd.AddCommand(viewKeyCharacterMapUnavailableExceptionCmd)
 	viewWindowInsetsAnimationControllerFinishCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewWindowInsetsAnimationControllerCmd.AddCommand(viewWindowInsetsAnimationControllerFinishCmd)
 	viewWindowInsetsAnimationControllerCmd.AddCommand(viewWindowInsetsAnimationControllerGetCurrentAlphaCmd)
@@ -27482,14 +29740,18 @@ func init() {
 	viewWindowInsetsAnimationControllerSetInsetsAndAlphaCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	viewWindowInsetsAnimationControllerSetInsetsAndAlphaCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
 	viewWindowInsetsAnimationControllerCmd.AddCommand(viewWindowInsetsAnimationControllerSetInsetsAndAlphaCmd)
+	viewWindowInsetsAnimationControllerCmd.AddCommand(viewWindowInsetsAnimationControllerToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsAnimationControllerCmd)
 	viewAbsSavedStateCmd.AddCommand(viewAbsSavedStateDescribeContentsCmd)
 	viewAbsSavedStateCmd.AddCommand(viewAbsSavedStateGetSuperStateCmd)
 	viewAbsSavedStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewAbsSavedStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewAbsSavedStateCmd.AddCommand(viewAbsSavedStateWriteToParcelCmd)
+	viewAbsSavedStateCmd.AddCommand(viewAbsSavedStateToStringCmd)
 	viewCmd.AddCommand(viewAbsSavedStateCmd)
 	viewDebugCmd.AddCommand(viewDebugNewDebugCmd)
+	viewDebugToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewDebugCmd.AddCommand(viewDebugToStringCmd)
 	viewDebugDumpCapturedViewCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewDebugDumpCapturedViewCmd.Flags().String("arg0", "", "arg0 (string)")
 	viewDebugDumpCapturedViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -27517,6 +29779,7 @@ func init() {
 	viewDebugCmd.AddCommand(viewDebugTrace3_1Cmd)
 	viewCmd.AddCommand(viewDebugCmd)
 	viewDebugCapturedViewPropertyCmd.AddCommand(viewDebugCapturedViewPropertyRetrieveReturnCmd)
+	viewDebugCapturedViewPropertyCmd.AddCommand(viewDebugCapturedViewPropertyToStringCmd)
 	viewCmd.AddCommand(viewDebugCapturedViewPropertyCmd)
 	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyCategoryCmd)
 	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyDeepExportCmd)
@@ -27527,19 +29790,24 @@ func init() {
 	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyMappingCmd)
 	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyPrefixCmd)
 	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyResolveIdCmd)
+	viewDebugExportedPropertyCmd.AddCommand(viewDebugExportedPropertyToStringCmd)
 	viewCmd.AddCommand(viewDebugExportedPropertyCmd)
 	viewDebugFlagToStringCmd.AddCommand(viewDebugFlagToStringEqualsCmd)
 	viewDebugFlagToStringCmd.AddCommand(viewDebugFlagToStringMaskCmd)
 	viewDebugFlagToStringCmd.AddCommand(viewDebugFlagToStringNameCmd)
 	viewDebugFlagToStringCmd.AddCommand(viewDebugFlagToStringOutputIfCmd)
+	viewDebugFlagToStringCmd.AddCommand(viewDebugFlagToStringToStringCmd)
 	viewCmd.AddCommand(viewDebugFlagToStringCmd)
+	viewDebugHierarchyTraceTypeCmd.AddCommand(viewDebugHierarchyTraceTypeToStringCmd)
 	viewDebugHierarchyTraceTypeCmd.AddCommand(viewDebugHierarchyTraceTypeValuesCmd)
 	viewDebugHierarchyTraceTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	viewDebugHierarchyTraceTypeCmd.AddCommand(viewDebugHierarchyTraceTypeValueOfCmd)
 	viewCmd.AddCommand(viewDebugHierarchyTraceTypeCmd)
 	viewDebugIntToStringCmd.AddCommand(viewDebugIntToStringFromCmd)
 	viewDebugIntToStringCmd.AddCommand(viewDebugIntToStringToCmd)
+	viewDebugIntToStringCmd.AddCommand(viewDebugIntToStringToStringCmd)
 	viewCmd.AddCommand(viewDebugIntToStringCmd)
+	viewDebugRecyclerTraceTypeCmd.AddCommand(viewDebugRecyclerTraceTypeToStringCmd)
 	viewDebugRecyclerTraceTypeCmd.AddCommand(viewDebugRecyclerTraceTypeValuesCmd)
 	viewDebugRecyclerTraceTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	viewDebugRecyclerTraceTypeCmd.AddCommand(viewDebugRecyclerTraceTypeValueOfCmd)
@@ -27574,9 +29842,11 @@ func init() {
 	viewActionProviderCmd.AddCommand(viewActionProviderRefreshVisibilityCmd)
 	viewActionProviderSetVisibilityListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewActionProviderCmd.AddCommand(viewActionProviderSetVisibilityListenerCmd)
+	viewActionProviderCmd.AddCommand(viewActionProviderToStringCmd)
 	viewCmd.AddCommand(viewActionProviderCmd)
 	viewActionProviderVisibilityListenerOnActionProviderVisibilityChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewActionProviderVisibilityListenerCmd.AddCommand(viewActionProviderVisibilityListenerOnActionProviderVisibilityChangedCmd)
+	viewActionProviderVisibilityListenerCmd.AddCommand(viewActionProviderVisibilityListenerToStringCmd)
 	viewCmd.AddCommand(viewActionProviderVisibilityListenerCmd)
 	viewParentBringChildToFrontCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewParentCmd.AddCommand(viewParentBringChildToFrontCmd)
@@ -27688,6 +29958,7 @@ func init() {
 	viewParentStartActionModeForChild3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewParentStartActionModeForChild3_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	viewParentCmd.AddCommand(viewParentStartActionModeForChild3_1Cmd)
+	viewParentCmd.AddCommand(viewParentToStringCmd)
 	viewCmd.AddCommand(viewParentCmd)
 	viewSubMenuCmd.AddCommand(viewSubMenuClearHeaderCmd)
 	viewSubMenuCmd.AddCommand(viewSubMenuGetItemCmd)
@@ -27705,7 +29976,9 @@ func init() {
 	viewSubMenuCmd.AddCommand(viewSubMenuSetIcon1Cmd)
 	viewSubMenuSetIcon1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewSubMenuCmd.AddCommand(viewSubMenuSetIcon1_1Cmd)
+	viewSubMenuCmd.AddCommand(viewSubMenuToStringCmd)
 	viewCmd.AddCommand(viewSubMenuCmd)
+	viewAnimationUtilsCmd.AddCommand(viewAnimationUtilsToStringCmd)
 	viewAnimationUtilsCreateCircularRevealCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewAnimationUtilsCreateCircularRevealCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewAnimationUtilsCreateCircularRevealCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -27734,6 +30007,8 @@ func init() {
 	viewSurfaceControlViewHostCmd.AddCommand(viewSurfaceControlViewHostSetViewCmd)
 	viewSurfaceControlViewHostTransferTouchGestureToHostCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewSurfaceControlViewHostCmd.AddCommand(viewSurfaceControlViewHostTransferTouchGestureToHostCmd)
+	viewSurfaceControlViewHostToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewSurfaceControlViewHostCmd.AddCommand(viewSurfaceControlViewHostToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlViewHostCmd)
 	viewSurfaceControlViewHostSurfacePackageCmd.AddCommand(viewSurfaceControlViewHostSurfacePackageDescribeContentsCmd)
 	viewSurfaceControlViewHostSurfacePackageCmd.AddCommand(viewSurfaceControlViewHostSurfacePackageGetInputTransferTokenCmd)
@@ -27809,14 +30084,17 @@ func init() {
 	viewMenuItemCmd.AddCommand(viewMenuItemSetTitleCondensedCmd)
 	viewMenuItemSetVisibleCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	viewMenuItemCmd.AddCommand(viewMenuItemSetVisibleCmd)
+	viewMenuItemCmd.AddCommand(viewMenuItemToStringCmd)
 	viewCmd.AddCommand(viewMenuItemCmd)
 	viewMenuItemOnActionExpandListenerOnMenuItemActionCollapseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMenuItemOnActionExpandListenerCmd.AddCommand(viewMenuItemOnActionExpandListenerOnMenuItemActionCollapseCmd)
 	viewMenuItemOnActionExpandListenerOnMenuItemActionExpandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMenuItemOnActionExpandListenerCmd.AddCommand(viewMenuItemOnActionExpandListenerOnMenuItemActionExpandCmd)
+	viewMenuItemOnActionExpandListenerCmd.AddCommand(viewMenuItemOnActionExpandListenerToStringCmd)
 	viewCmd.AddCommand(viewMenuItemOnActionExpandListenerCmd)
 	viewMenuItemOnMenuItemClickListenerOnMenuItemClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewMenuItemOnMenuItemClickListenerCmd.AddCommand(viewMenuItemOnMenuItemClickListenerOnMenuItemClickCmd)
+	viewMenuItemOnMenuItemClickListenerCmd.AddCommand(viewMenuItemOnMenuItemClickListenerToStringCmd)
 	viewCmd.AddCommand(viewMenuItemOnMenuItemClickListenerCmd)
 	viewRoundedCornerNewRoundedCornerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewRoundedCornerNewRoundedCornerCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -27863,9 +30141,12 @@ func init() {
 	viewGestureDetectorSetOnDoubleTapListenerCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewGestureDetectorSetOnDoubleTapListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorCmd.AddCommand(viewGestureDetectorSetOnDoubleTapListenerCmd)
+	viewGestureDetectorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewGestureDetectorCmd.AddCommand(viewGestureDetectorToStringCmd)
 	viewCmd.AddCommand(viewGestureDetectorCmd)
 	viewGestureDetectorOnContextClickListenerOnContextClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorOnContextClickListenerCmd.AddCommand(viewGestureDetectorOnContextClickListenerOnContextClickCmd)
+	viewGestureDetectorOnContextClickListenerCmd.AddCommand(viewGestureDetectorOnContextClickListenerToStringCmd)
 	viewCmd.AddCommand(viewGestureDetectorOnContextClickListenerCmd)
 	viewGestureDetectorOnDoubleTapListenerOnDoubleTapCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorOnDoubleTapListenerCmd.AddCommand(viewGestureDetectorOnDoubleTapListenerOnDoubleTapCmd)
@@ -27873,6 +30154,7 @@ func init() {
 	viewGestureDetectorOnDoubleTapListenerCmd.AddCommand(viewGestureDetectorOnDoubleTapListenerOnDoubleTapEventCmd)
 	viewGestureDetectorOnDoubleTapListenerOnSingleTapConfirmedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorOnDoubleTapListenerCmd.AddCommand(viewGestureDetectorOnDoubleTapListenerOnSingleTapConfirmedCmd)
+	viewGestureDetectorOnDoubleTapListenerCmd.AddCommand(viewGestureDetectorOnDoubleTapListenerToStringCmd)
 	viewCmd.AddCommand(viewGestureDetectorOnDoubleTapListenerCmd)
 	viewGestureDetectorOnGestureListenerOnDownCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorOnGestureListenerCmd.AddCommand(viewGestureDetectorOnGestureListenerOnDownCmd)
@@ -27892,6 +30174,7 @@ func init() {
 	viewGestureDetectorOnGestureListenerCmd.AddCommand(viewGestureDetectorOnGestureListenerOnShowPressCmd)
 	viewGestureDetectorOnGestureListenerOnSingleTapUpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorOnGestureListenerCmd.AddCommand(viewGestureDetectorOnGestureListenerOnSingleTapUpCmd)
+	viewGestureDetectorOnGestureListenerCmd.AddCommand(viewGestureDetectorOnGestureListenerToStringCmd)
 	viewCmd.AddCommand(viewGestureDetectorOnGestureListenerCmd)
 	viewGestureDetectorSimpleOnGestureListenerOnContextClickCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorSimpleOnGestureListenerCmd.AddCommand(viewGestureDetectorSimpleOnGestureListenerOnContextClickCmd)
@@ -27919,6 +30202,7 @@ func init() {
 	viewGestureDetectorSimpleOnGestureListenerCmd.AddCommand(viewGestureDetectorSimpleOnGestureListenerOnSingleTapConfirmedCmd)
 	viewGestureDetectorSimpleOnGestureListenerOnSingleTapUpCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewGestureDetectorSimpleOnGestureListenerCmd.AddCommand(viewGestureDetectorSimpleOnGestureListenerOnSingleTapUpCmd)
+	viewGestureDetectorSimpleOnGestureListenerCmd.AddCommand(viewGestureDetectorSimpleOnGestureListenerToStringCmd)
 	viewCmd.AddCommand(viewGestureDetectorSimpleOnGestureListenerCmd)
 	viewContextMenuCmd.AddCommand(viewContextMenuClearHeaderCmd)
 	viewContextMenuSetHeaderIcon1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -27931,7 +30215,10 @@ func init() {
 	viewContextMenuCmd.AddCommand(viewContextMenuSetHeaderTitle1_1Cmd)
 	viewContextMenuSetHeaderViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewContextMenuCmd.AddCommand(viewContextMenuSetHeaderViewCmd)
+	viewContextMenuCmd.AddCommand(viewContextMenuToStringCmd)
 	viewCmd.AddCommand(viewContextMenuCmd)
+	viewContextMenuContextMenuInfoCmd.AddCommand(viewContextMenuContextMenuInfoToStringCmd)
+	viewCmd.AddCommand(viewContextMenuContextMenuInfoCmd)
 	viewKeyboardShortcutInfoNewKeyboardShortcutInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	viewKeyboardShortcutInfoNewKeyboardShortcutInfoCmd.Flags().Uint32("arg1", 0, "arg1 (uint32)")
 	viewKeyboardShortcutInfoNewKeyboardShortcutInfoCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -27950,6 +30237,8 @@ func init() {
 	viewKeyboardShortcutInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyboardShortcutInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewKeyboardShortcutInfoCmd.AddCommand(viewKeyboardShortcutInfoWriteToParcelCmd)
+	viewKeyboardShortcutInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewKeyboardShortcutInfoCmd.AddCommand(viewKeyboardShortcutInfoToStringCmd)
 	viewCmd.AddCommand(viewKeyboardShortcutInfoCmd)
 	viewFocusFinderFindNearestTouchableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewFocusFinderFindNearestTouchableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -27969,6 +30258,7 @@ func init() {
 	viewFocusFinderFindNextKeyboardNavigationClusterCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewFocusFinderFindNextKeyboardNavigationClusterCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	viewFocusFinderCmd.AddCommand(viewFocusFinderFindNextKeyboardNavigationClusterCmd)
+	viewFocusFinderCmd.AddCommand(viewFocusFinderToStringCmd)
 	viewFocusFinderCmd.AddCommand(viewFocusFinderGetInstanceCmd)
 	viewCmd.AddCommand(viewFocusFinderCmd)
 	viewWindowContentFrameStatsCmd.AddCommand(viewWindowContentFrameStatsDescribeContentsCmd)
@@ -28103,8 +30393,10 @@ func init() {
 	viewStructureCmd.AddCommand(viewStructureSetVisibilityCmd)
 	viewStructureSetWebDomainCmd.Flags().String("arg0", "", "arg0 (string)")
 	viewStructureCmd.AddCommand(viewStructureSetWebDomainCmd)
+	viewStructureCmd.AddCommand(viewStructureToStringCmd)
 	viewCmd.AddCommand(viewStructureCmd)
 	viewStructureHtmlInfoCmd.AddCommand(viewStructureHtmlInfoGetTagCmd)
+	viewStructureHtmlInfoCmd.AddCommand(viewStructureHtmlInfoToStringCmd)
 	viewCmd.AddCommand(viewStructureHtmlInfoCmd)
 	viewDisplayCutoutNewDisplayCutoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewDisplayCutoutNewDisplayCutoutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28157,8 +30449,11 @@ func init() {
 	viewDisplayCutoutBuilderCmd.AddCommand(viewDisplayCutoutBuilderSetSafeInsetsCmd)
 	viewDisplayCutoutBuilderSetWaterfallInsetsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewDisplayCutoutBuilderCmd.AddCommand(viewDisplayCutoutBuilderSetWaterfallInsetsCmd)
+	viewDisplayCutoutBuilderCmd.AddCommand(viewDisplayCutoutBuilderToStringCmd)
 	viewCmd.AddCommand(viewDisplayCutoutBuilderCmd)
 	viewGravityCmd.AddCommand(viewGravityNewGravityCmd)
+	viewGravityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewGravityCmd.AddCommand(viewGravityToStringCmd)
 	viewGravityApply5Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewGravityApply5Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewGravityApply5Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -28229,6 +30524,7 @@ func init() {
 	viewScrollFeedbackProviderOnSnapToItemCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewScrollFeedbackProviderOnSnapToItemCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	viewScrollFeedbackProviderCmd.AddCommand(viewScrollFeedbackProviderOnSnapToItemCmd)
+	viewScrollFeedbackProviderCmd.AddCommand(viewScrollFeedbackProviderToStringCmd)
 	viewScrollFeedbackProviderCreateProviderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScrollFeedbackProviderCmd.AddCommand(viewScrollFeedbackProviderCreateProviderCmd)
 	viewCmd.AddCommand(viewScrollFeedbackProviderCmd)
@@ -28300,7 +30596,10 @@ func init() {
 	viewPropertyAnimatorCmd.AddCommand(viewPropertyAnimatorZCmd)
 	viewPropertyAnimatorZByCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	viewPropertyAnimatorCmd.AddCommand(viewPropertyAnimatorZByCmd)
+	viewPropertyAnimatorCmd.AddCommand(viewPropertyAnimatorToStringCmd)
 	viewCmd.AddCommand(viewPropertyAnimatorCmd)
+	viewHapticFeedbackConstantsCmd.AddCommand(viewHapticFeedbackConstantsToStringCmd)
+	viewCmd.AddCommand(viewHapticFeedbackConstantsCmd)
 	viewSurfaceControlCmd.AddCommand(viewSurfaceControlDescribeContentsCmd)
 	viewSurfaceControlCmd.AddCommand(viewSurfaceControlIsValidCmd)
 	viewSurfaceControlReadFromParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -28325,6 +30624,7 @@ func init() {
 	viewSurfaceControlBuilderCmd.AddCommand(viewSurfaceControlBuilderSetOpaqueCmd)
 	viewSurfaceControlBuilderSetParentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSurfaceControlBuilderCmd.AddCommand(viewSurfaceControlBuilderSetParentCmd)
+	viewSurfaceControlBuilderCmd.AddCommand(viewSurfaceControlBuilderToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlBuilderCmd)
 	viewSurfaceControlJankDataCmd.AddCommand(viewSurfaceControlJankDataGetActualAppFrameTimeNanosCmd)
 	viewSurfaceControlJankDataCmd.AddCommand(viewSurfaceControlJankDataGetJankTypeCmd)
@@ -28332,9 +30632,12 @@ func init() {
 	viewSurfaceControlJankDataCmd.AddCommand(viewSurfaceControlJankDataGetVsyncIdCmd)
 	viewSurfaceControlJankDataCmd.AddCommand(viewSurfaceControlJankDataToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlJankDataCmd)
+	viewSurfaceControlOnJankDataListenerCmd.AddCommand(viewSurfaceControlOnJankDataListenerToStringCmd)
+	viewCmd.AddCommand(viewSurfaceControlOnJankDataListenerCmd)
 	viewSurfaceControlOnJankDataListenerRegistrationCmd.AddCommand(viewSurfaceControlOnJankDataListenerRegistrationFlushCmd)
 	viewSurfaceControlOnJankDataListenerRegistrationRemoveAfterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSurfaceControlOnJankDataListenerRegistrationCmd.AddCommand(viewSurfaceControlOnJankDataListenerRegistrationRemoveAfterCmd)
+	viewSurfaceControlOnJankDataListenerRegistrationCmd.AddCommand(viewSurfaceControlOnJankDataListenerRegistrationToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlOnJankDataListenerRegistrationCmd)
 	viewSurfaceControlTransactionAddTransactionCommittedListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSurfaceControlTransactionAddTransactionCommittedListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28428,12 +30731,17 @@ func init() {
 	viewSurfaceControlTransactionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSurfaceControlTransactionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewSurfaceControlTransactionCmd.AddCommand(viewSurfaceControlTransactionWriteToParcelCmd)
+	viewSurfaceControlTransactionCmd.AddCommand(viewSurfaceControlTransactionToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlTransactionCmd)
 	viewSurfaceControlTransactionCommittedListenerCmd.AddCommand(viewSurfaceControlTransactionCommittedListenerOnTransactionCommittedCmd)
+	viewSurfaceControlTransactionCommittedListenerCmd.AddCommand(viewSurfaceControlTransactionCommittedListenerToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlTransactionCommittedListenerCmd)
 	viewSurfaceControlTransactionStatsCmd.AddCommand(viewSurfaceControlTransactionStatsGetLatchTimeNanosCmd)
 	viewSurfaceControlTransactionStatsCmd.AddCommand(viewSurfaceControlTransactionStatsGetPresentFenceCmd)
+	viewSurfaceControlTransactionStatsCmd.AddCommand(viewSurfaceControlTransactionStatsToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlTransactionStatsCmd)
+	viewSurfaceControlTrustedPresentationThresholdsCmd.AddCommand(viewSurfaceControlTrustedPresentationThresholdsToStringCmd)
+	viewCmd.AddCommand(viewSurfaceControlTrustedPresentationThresholdsCmd)
 	viewConfigurationCmd.AddCommand(viewConfigurationNewConfigurationCmd)
 	viewConfigurationGetScaledAmbiguousGestureMultiplierCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewConfigurationCmd.AddCommand(viewConfigurationGetScaledAmbiguousGestureMultiplierCmd)
@@ -28487,6 +30795,8 @@ func init() {
 	viewConfigurationCmd.AddCommand(viewConfigurationHasPermanentMenuKeyCmd)
 	viewConfigurationShouldShowMenuShortcutsWhenKeyboardPresentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewConfigurationCmd.AddCommand(viewConfigurationShouldShowMenuShortcutsWhenKeyboardPresentCmd)
+	viewConfigurationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewConfigurationCmd.AddCommand(viewConfigurationToStringCmd)
 	viewConfigurationGetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewConfigurationGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewConfigurationCmd.AddCommand(viewConfigurationGetCmd)
@@ -28571,6 +30881,7 @@ func init() {
 	viewContentInfoBuilderCmd.AddCommand(viewContentInfoBuilderSetLinkUriCmd)
 	viewContentInfoBuilderSetSourceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewContentInfoBuilderCmd.AddCommand(viewContentInfoBuilderSetSourceCmd)
+	viewContentInfoBuilderCmd.AddCommand(viewContentInfoBuilderToStringCmd)
 	viewCmd.AddCommand(viewContentInfoBuilderCmd)
 	viewInputEventCmd.AddCommand(viewInputEventDescribeContentsCmd)
 	viewInputEventCmd.AddCommand(viewInputEventGetDeviceCmd)
@@ -28579,15 +30890,21 @@ func init() {
 	viewInputEventCmd.AddCommand(viewInputEventGetSourceCmd)
 	viewInputEventIsFromSourceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewInputEventCmd.AddCommand(viewInputEventIsFromSourceCmd)
+	viewInputEventCmd.AddCommand(viewInputEventToStringCmd)
 	viewCmd.AddCommand(viewInputEventCmd)
+	viewPixelCopyCmd.AddCommand(viewPixelCopyToStringCmd)
+	viewCmd.AddCommand(viewPixelCopyCmd)
 	viewPixelCopyOnPixelCopyFinishedListenerOnPixelCopyFinishedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewPixelCopyOnPixelCopyFinishedListenerCmd.AddCommand(viewPixelCopyOnPixelCopyFinishedListenerOnPixelCopyFinishedCmd)
+	viewPixelCopyOnPixelCopyFinishedListenerCmd.AddCommand(viewPixelCopyOnPixelCopyFinishedListenerToStringCmd)
 	viewCmd.AddCommand(viewPixelCopyOnPixelCopyFinishedListenerCmd)
 	viewPixelCopyRequestCmd.AddCommand(viewPixelCopyRequestGetDestinationBitmapCmd)
 	viewPixelCopyRequestCmd.AddCommand(viewPixelCopyRequestGetSourceRectCmd)
+	viewPixelCopyRequestCmd.AddCommand(viewPixelCopyRequestToStringCmd)
 	viewCmd.AddCommand(viewPixelCopyRequestCmd)
 	viewPixelCopyResultCmd.AddCommand(viewPixelCopyResultGetBitmapCmd)
 	viewPixelCopyResultCmd.AddCommand(viewPixelCopyResultGetStatusCmd)
+	viewPixelCopyResultCmd.AddCommand(viewPixelCopyResultToStringCmd)
 	viewCmd.AddCommand(viewPixelCopyResultCmd)
 	viewTextureViewNewTextureViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTextureViewCmd.AddCommand(viewTextureViewNewTextureViewCmd)
@@ -28653,6 +30970,8 @@ func init() {
 	viewTextureViewUnlockCanvasAndPostCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewTextureViewUnlockCanvasAndPostCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTextureViewCmd.AddCommand(viewTextureViewUnlockCanvasAndPostCmd)
+	viewTextureViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewTextureViewCmd.AddCommand(viewTextureViewToStringCmd)
 	viewCmd.AddCommand(viewTextureViewCmd)
 	viewTextureViewSurfaceTextureListenerOnSurfaceTextureAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTextureViewSurfaceTextureListenerOnSurfaceTextureAvailableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -28666,6 +30985,7 @@ func init() {
 	viewTextureViewSurfaceTextureListenerCmd.AddCommand(viewTextureViewSurfaceTextureListenerOnSurfaceTextureSizeChangedCmd)
 	viewTextureViewSurfaceTextureListenerOnSurfaceTextureUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTextureViewSurfaceTextureListenerCmd.AddCommand(viewTextureViewSurfaceTextureListenerOnSurfaceTextureUpdatedCmd)
+	viewTextureViewSurfaceTextureListenerCmd.AddCommand(viewTextureViewSurfaceTextureListenerToStringCmd)
 	viewCmd.AddCommand(viewTextureViewSurfaceTextureListenerCmd)
 	viewWindowAddContentViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowAddContentViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -28926,6 +31246,7 @@ func init() {
 	viewWindowCmd.AddCommand(viewWindowTogglePanelCmd)
 	viewWindowUnregisterScrollCaptureCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowCmd.AddCommand(viewWindowUnregisterScrollCaptureCallbackCmd)
+	viewWindowCmd.AddCommand(viewWindowToStringCmd)
 	viewWindowGetDefaultFeaturesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowCmd.AddCommand(viewWindowGetDefaultFeaturesCmd)
 	viewCmd.AddCommand(viewWindowCmd)
@@ -28978,24 +31299,31 @@ func init() {
 	viewWindowCallbackOnWindowStartingActionMode2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowCallbackOnWindowStartingActionMode2_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewWindowCallbackCmd.AddCommand(viewWindowCallbackOnWindowStartingActionMode2_1Cmd)
+	viewWindowCallbackCmd.AddCommand(viewWindowCallbackToStringCmd)
 	viewCmd.AddCommand(viewWindowCallbackCmd)
 	viewWindowOnFrameMetricsAvailableListenerOnFrameMetricsAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowOnFrameMetricsAvailableListenerOnFrameMetricsAvailableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewWindowOnFrameMetricsAvailableListenerOnFrameMetricsAvailableCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	viewWindowOnFrameMetricsAvailableListenerCmd.AddCommand(viewWindowOnFrameMetricsAvailableListenerOnFrameMetricsAvailableCmd)
+	viewWindowOnFrameMetricsAvailableListenerCmd.AddCommand(viewWindowOnFrameMetricsAvailableListenerToStringCmd)
 	viewCmd.AddCommand(viewWindowOnFrameMetricsAvailableListenerCmd)
 	viewWindowOnRestrictedCaptionAreaChangedListenerOnRestrictedCaptionAreaChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowOnRestrictedCaptionAreaChangedListenerCmd.AddCommand(viewWindowOnRestrictedCaptionAreaChangedListenerOnRestrictedCaptionAreaChangedCmd)
+	viewWindowOnRestrictedCaptionAreaChangedListenerCmd.AddCommand(viewWindowOnRestrictedCaptionAreaChangedListenerToStringCmd)
 	viewCmd.AddCommand(viewWindowOnRestrictedCaptionAreaChangedListenerCmd)
 	viewSearchEventNewSearchEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSearchEventCmd.AddCommand(viewSearchEventNewSearchEventCmd)
 	viewSearchEventGetInputDeviceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewSearchEventCmd.AddCommand(viewSearchEventGetInputDeviceCmd)
+	viewSearchEventToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewSearchEventCmd.AddCommand(viewSearchEventToStringCmd)
 	viewCmd.AddCommand(viewSearchEventCmd)
 	viewOutlineProviderGetOutlineCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewOutlineProviderGetOutlineCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewOutlineProviderCmd.AddCommand(viewOutlineProviderGetOutlineCmd)
+	viewOutlineProviderCmd.AddCommand(viewOutlineProviderToStringCmd)
 	viewCmd.AddCommand(viewOutlineProviderCmd)
+	viewSoundEffectConstantsCmd.AddCommand(viewSoundEffectConstantsToStringCmd)
 	viewSoundEffectConstantsGetConstantForFocusDirectionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewSoundEffectConstantsGetConstantForFocusDirectionCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	viewSoundEffectConstantsCmd.AddCommand(viewSoundEffectConstantsGetConstantForFocusDirectionCmd)
@@ -29027,6 +31355,8 @@ func init() {
 	viewKeyboardShortcutGroupWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewKeyboardShortcutGroupWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewKeyboardShortcutGroupCmd.AddCommand(viewKeyboardShortcutGroupWriteToParcelCmd)
+	viewKeyboardShortcutGroupToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewKeyboardShortcutGroupCmd.AddCommand(viewKeyboardShortcutGroupToStringCmd)
 	viewCmd.AddCommand(viewKeyboardShortcutGroupCmd)
 	viewScrollCaptureCallbackOnScrollCaptureEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScrollCaptureCallbackCmd.AddCommand(viewScrollCaptureCallbackOnScrollCaptureEndCmd)
@@ -29034,6 +31364,7 @@ func init() {
 	viewScrollCaptureCallbackOnScrollCaptureStartCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewScrollCaptureCallbackOnScrollCaptureStartCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	viewScrollCaptureCallbackCmd.AddCommand(viewScrollCaptureCallbackOnScrollCaptureStartCmd)
+	viewScrollCaptureCallbackCmd.AddCommand(viewScrollCaptureCallbackToStringCmd)
 	viewCmd.AddCommand(viewScrollCaptureCallbackCmd)
 	viewVelocityTrackerAddMovementCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewVelocityTrackerCmd.AddCommand(viewVelocityTrackerAddMovementCmd)
@@ -29057,6 +31388,7 @@ func init() {
 	viewVelocityTrackerIsAxisSupportedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewVelocityTrackerCmd.AddCommand(viewVelocityTrackerIsAxisSupportedCmd)
 	viewVelocityTrackerCmd.AddCommand(viewVelocityTrackerRecycleCmd)
+	viewVelocityTrackerCmd.AddCommand(viewVelocityTrackerToStringCmd)
 	viewVelocityTrackerCmd.AddCommand(viewVelocityTrackerObtainCmd)
 	viewCmd.AddCommand(viewVelocityTrackerCmd)
 	viewMenuInflaterNewMenuInflaterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29065,12 +31397,15 @@ func init() {
 	viewMenuInflaterInflateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewMenuInflaterInflateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewMenuInflaterCmd.AddCommand(viewMenuInflaterInflateCmd)
+	viewMenuInflaterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewMenuInflaterCmd.AddCommand(viewMenuInflaterToStringCmd)
 	viewCmd.AddCommand(viewMenuInflaterCmd)
 	viewOrientationEventListenerCmd.AddCommand(viewOrientationEventListenerCanDetectOrientationCmd)
 	viewOrientationEventListenerCmd.AddCommand(viewOrientationEventListenerDisableCmd)
 	viewOrientationEventListenerCmd.AddCommand(viewOrientationEventListenerEnableCmd)
 	viewOrientationEventListenerOnOrientationChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewOrientationEventListenerCmd.AddCommand(viewOrientationEventListenerOnOrientationChangedCmd)
+	viewOrientationEventListenerCmd.AddCommand(viewOrientationEventListenerToStringCmd)
 	viewCmd.AddCommand(viewOrientationEventListenerCmd)
 	viewOrientationListenerCmd.AddCommand(viewOrientationListenerDisableCmd)
 	viewOrientationListenerCmd.AddCommand(viewOrientationListenerEnableCmd)
@@ -29082,6 +31417,7 @@ func init() {
 	viewOrientationListenerOnSensorChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewOrientationListenerOnSensorChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewOrientationListenerCmd.AddCommand(viewOrientationListenerOnSensorChangedCmd)
+	viewOrientationListenerCmd.AddCommand(viewOrientationListenerToStringCmd)
 	viewCmd.AddCommand(viewOrientationListenerCmd)
 	viewManagerAddViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewManagerAddViewCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29091,15 +31427,20 @@ func init() {
 	viewManagerUpdateViewLayoutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewManagerUpdateViewLayoutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewManagerCmd.AddCommand(viewManagerUpdateViewLayoutCmd)
+	viewManagerCmd.AddCommand(viewManagerToStringCmd)
 	viewCmd.AddCommand(viewManagerCmd)
 	viewOnReceiveContentListenerOnReceiveContentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewOnReceiveContentListenerOnReceiveContentCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewOnReceiveContentListenerCmd.AddCommand(viewOnReceiveContentListenerOnReceiveContentCmd)
+	viewOnReceiveContentListenerCmd.AddCommand(viewOnReceiveContentListenerToStringCmd)
 	viewCmd.AddCommand(viewOnReceiveContentListenerCmd)
+	viewInputQueueCmd.AddCommand(viewInputQueueToStringCmd)
+	viewCmd.AddCommand(viewInputQueueCmd)
 	viewInputQueueCallbackOnInputQueueCreatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewInputQueueCallbackCmd.AddCommand(viewInputQueueCallbackOnInputQueueCreatedCmd)
 	viewInputQueueCallbackOnInputQueueDestroyedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewInputQueueCallbackCmd.AddCommand(viewInputQueueCallbackOnInputQueueDestroyedCmd)
+	viewInputQueueCallbackCmd.AddCommand(viewInputQueueCallbackToStringCmd)
 	viewCmd.AddCommand(viewInputQueueCallbackCmd)
 	viewScrollCaptureTargetNewScrollCaptureTargetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewScrollCaptureTargetNewScrollCaptureTargetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29133,6 +31474,7 @@ func init() {
 	viewWindowInsetsAnimationControlListenerOnReadyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowInsetsAnimationControlListenerOnReadyCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewWindowInsetsAnimationControlListenerCmd.AddCommand(viewWindowInsetsAnimationControlListenerOnReadyCmd)
+	viewWindowInsetsAnimationControlListenerCmd.AddCommand(viewWindowInsetsAnimationControlListenerToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsAnimationControlListenerCmd)
 	viewWindowIdCmd.AddCommand(viewWindowIdDescribeContentsCmd)
 	viewWindowIdEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -29152,6 +31494,7 @@ func init() {
 	viewWindowIdFocusObserverCmd.AddCommand(viewWindowIdFocusObserverOnFocusGainedCmd)
 	viewWindowIdFocusObserverOnFocusLostCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowIdFocusObserverCmd.AddCommand(viewWindowIdFocusObserverOnFocusLostCmd)
+	viewWindowIdFocusObserverCmd.AddCommand(viewWindowIdFocusObserverToStringCmd)
 	viewCmd.AddCommand(viewWindowIdFocusObserverCmd)
 	viewWindowInsetsAnimationNewWindowInsetsAnimationCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewWindowInsetsAnimationNewWindowInsetsAnimationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29175,6 +31518,8 @@ func init() {
 	viewWindowInsetsAnimationSetFractionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewWindowInsetsAnimationSetFractionCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	viewWindowInsetsAnimationCmd.AddCommand(viewWindowInsetsAnimationSetFractionCmd)
+	viewWindowInsetsAnimationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewWindowInsetsAnimationCmd.AddCommand(viewWindowInsetsAnimationToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsAnimationCmd)
 	viewWindowInsetsAnimationBoundsCmd.AddCommand(viewWindowInsetsAnimationBoundsGetLowerBoundCmd)
 	viewWindowInsetsAnimationBoundsCmd.AddCommand(viewWindowInsetsAnimationBoundsGetUpperBoundCmd)
@@ -29190,7 +31535,12 @@ func init() {
 	viewWindowInsetsAnimationCallbackOnStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewWindowInsetsAnimationCallbackOnStartCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewWindowInsetsAnimationCallbackCmd.AddCommand(viewWindowInsetsAnimationCallbackOnStartCmd)
+	viewWindowInsetsAnimationCallbackCmd.AddCommand(viewWindowInsetsAnimationCallbackToStringCmd)
 	viewCmd.AddCommand(viewWindowInsetsAnimationCallbackCmd)
+	viewInflateExceptionCmd.AddCommand(viewInflateExceptionNewInflateExceptionCmd)
+	viewInflateExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewInflateExceptionCmd.AddCommand(viewInflateExceptionToStringCmd)
+	viewCmd.AddCommand(viewInflateExceptionCmd)
 	viewStubNewStubCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewStubCmd.AddCommand(viewStubNewStubCmd)
 	viewStubDrawCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -29219,10 +31569,13 @@ func init() {
 	viewStubSetVisibilityCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewStubSetVisibilityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	viewStubCmd.AddCommand(viewStubSetVisibilityCmd)
+	viewStubToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewStubCmd.AddCommand(viewStubToStringCmd)
 	viewCmd.AddCommand(viewStubCmd)
 	viewStubOnInflateListenerOnInflateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewStubOnInflateListenerOnInflateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	viewStubOnInflateListenerCmd.AddCommand(viewStubOnInflateListenerOnInflateCmd)
+	viewStubOnInflateListenerCmd.AddCommand(viewStubOnInflateListenerToStringCmd)
 	viewCmd.AddCommand(viewStubOnInflateListenerCmd)
 	viewDragEventCmd.AddCommand(viewDragEventDescribeContentsCmd)
 	viewDragEventCmd.AddCommand(viewDragEventGetActionCmd)
@@ -29242,6 +31595,7 @@ func init() {
 	viewDragAndDropPermissionsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewDragAndDropPermissionsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	viewDragAndDropPermissionsCmd.AddCommand(viewDragAndDropPermissionsWriteToParcelCmd)
+	viewDragAndDropPermissionsCmd.AddCommand(viewDragAndDropPermissionsToStringCmd)
 	viewCmd.AddCommand(viewDragAndDropPermissionsCmd)
 	viewTouchDelegateNewTouchDelegateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTouchDelegateNewTouchDelegateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -29254,9 +31608,12 @@ func init() {
 	viewTouchDelegateOnTouchExplorationHoverEventCmd.Flags().Int64("handle", 0, "handle (int64)")
 	viewTouchDelegateOnTouchExplorationHoverEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewTouchDelegateCmd.AddCommand(viewTouchDelegateOnTouchExplorationHoverEventCmd)
+	viewTouchDelegateToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	viewTouchDelegateCmd.AddCommand(viewTouchDelegateToStringCmd)
 	viewCmd.AddCommand(viewTouchDelegateCmd)
 	viewSurfaceControlInputReceiverOnInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	viewSurfaceControlInputReceiverCmd.AddCommand(viewSurfaceControlInputReceiverOnInputEventCmd)
+	viewSurfaceControlInputReceiverCmd.AddCommand(viewSurfaceControlInputReceiverToStringCmd)
 	viewCmd.AddCommand(viewSurfaceControlInputReceiverCmd)
 	rootCmd.AddCommand(viewCmd)
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/net"
@@ -142,6 +141,20 @@ func (s *CredentialsServer) GetUid(ctx context.Context, req *pb.GetUidRequest) (
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUidResponse{Result: result}, nil
+}
+
+func (s *CredentialsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Credentials{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LinkPropertiesServer implements pb.LinkPropertiesServiceServer.
@@ -1025,6 +1038,20 @@ func (s *UrlQuerySanitizerServer) Unescape(ctx context.Context, req *pb.Unescape
 	return &pb.UnescapeResponse{Result: result}, nil
 }
 
+func (s *UrlQuerySanitizerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UrlQuerySanitizer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *UrlQuerySanitizerServer) GetAllButNulAndAngleBracketsLegal(ctx context.Context, req *pb.GetAllButNulAndAngleBracketsLegalRequest) (*pb.GetAllButNulAndAngleBracketsLegalResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1289,6 +1316,20 @@ func (s *LocalSocketAddressServer) GetNamespace(ctx context.Context, req *pb.Get
 		}
 	}
 	return &pb.GetNamespaceResponse{Result: handle}, nil
+}
+
+func (s *LocalSocketAddressServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LocalSocketAddress{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LocalSocketServer implements pb.LocalSocketServiceServer.
@@ -1972,6 +2013,20 @@ func (s *TrafficStatsServer) NewTrafficStats(ctx context.Context, req *pb.NewTra
 	return &pb.NewTrafficStatsResponse{Result: handle}, nil
 }
 
+func (s *TrafficStatsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *TrafficStatsServer) ClearThreadStatsTag(ctx context.Context, req *pb.ClearThreadStatsTagRequest) (*pb.ClearThreadStatsTagResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -2539,6 +2594,20 @@ func (s *ConnectivityDiagnosticsManagerServer) UnregisterConnectivityDiagnostics
 	return &pb.UnregisterConnectivityDiagnosticsCallbackResponse{}, nil
 }
 
+func (s *ConnectivityDiagnosticsManagerServer) ToString(ctx context.Context, req *pb.ConnectivityDiagnosticsManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewConnectivityDiagnosticsManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ProxyServer implements pb.ProxyServiceServer.
 type ProxyServer struct {
 	pb.UnimplementedProxyServiceServer
@@ -2559,6 +2628,20 @@ func (s *ProxyServer) NewProxy(ctx context.Context, req *pb.NewProxyRequest) (*p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewProxyResponse{Result: handle}, nil
+}
+
+func (s *ProxyServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Proxy{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ProxyServer) GetDefaultHost(ctx context.Context, req *pb.GetDefaultHostRequest) (*pb.GetDefaultHostResponse, error) {
@@ -3208,6 +3291,20 @@ func (s *ConnectivityManagerServer) UnregisterNetworkCallback1_1(ctx context.Con
 	return &pb.UnregisterNetworkCallback1_1Response{}, nil
 }
 
+func (s *ConnectivityManagerServer) ToString(ctx context.Context, req *pb.ConnectivityManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewConnectivityManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ConnectivityManagerServer) GetProcessDefaultNetwork(ctx context.Context, req *pb.GetProcessDefaultNetworkRequest) (*pb.GetProcessDefaultNetworkResponse, error) {
 	mgr, err := jnipkg.NewConnectivityManager(s.Ctx)
 	if err != nil {
@@ -3394,6 +3491,42 @@ func (s *IpSecAlgorithmServer) GetSupportedAlgorithms(ctx context.Context, req *
 		}
 	}
 	return &pb.GetSupportedAlgorithmsResponse{Result: handle}, nil
+}
+
+// SSLSessionCacheServer implements pb.SSLSessionCacheServiceServer.
+type SSLSessionCacheServer struct {
+	pb.UnimplementedSSLSessionCacheServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SSLSessionCacheServer) NewSSLSessionCache(ctx context.Context, req *pb.NewSSLSessionCacheRequest) (*pb.NewSSLSessionCacheResponse, error) {
+	obj, err := jnipkg.NewSSLSessionCache(s.Ctx.VM, s.Ctx.Obj)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSSLSessionCacheResponse{Result: handle}, nil
+}
+
+func (s *SSLSessionCacheServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SSLSessionCache{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SSLCertificateSocketFactoryServer implements pb.SSLCertificateSocketFactoryServiceServer.
@@ -3690,6 +3823,20 @@ func (s *SSLCertificateSocketFactoryServer) SetUseSessionTickets(ctx context.Con
 	return &pb.SetUseSessionTicketsResponse{}, nil
 }
 
+func (s *SSLCertificateSocketFactoryServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *SSLCertificateSocketFactoryServer) GetDefault1(ctx context.Context, req *pb.GetDefault1Request) (*pb.GetDefault1Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -3901,6 +4048,42 @@ func (s *TetheringInterfaceServer) WriteToParcel(ctx context.Context, req *pb.Wr
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+// ParseExceptionServer implements pb.ParseExceptionServiceServer.
+type ParseExceptionServer struct {
+	pb.UnimplementedParseExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ParseExceptionServer) NewParseException(ctx context.Context, req *pb.NewParseExceptionRequest) (*pb.NewParseExceptionResponse, error) {
+	obj, err := jnipkg.NewParseException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewParseExceptionResponse{Result: handle}, nil
+}
+
+func (s *ParseExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ParseException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // VpnProfileStateServer implements pb.VpnProfileStateServiceServer.
 type VpnProfileStateServer struct {
 	pb.UnimplementedVpnProfileStateServiceServer
@@ -4105,6 +4288,20 @@ func (s *TetheringManagerServer) UnregisterTetheringEventCallback(ctx context.Co
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterTetheringEventCallbackResponse{}, nil
+}
+
+func (s *TetheringManagerServer) ToString(ctx context.Context, req *pb.TetheringManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewTetheringManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // EthernetNetworkSpecifierServer implements pb.EthernetNetworkSpecifierServiceServer.
@@ -4330,6 +4527,20 @@ func (s *LocalServerSocketServer) GetLocalSocketAddress(ctx context.Context, req
 	return &pb.GetLocalSocketAddressResponse{Result: handle}, nil
 }
 
+func (s *LocalServerSocketServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LocalServerSocket{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // IpSecManagerServer implements pb.IpSecManagerServiceServer.
 type IpSecManagerServer struct {
 	pb.UnimplementedIpSecManagerServiceServer
@@ -4505,4 +4716,18 @@ func (s *IpSecManagerServer) RemoveTransportModeTransforms1_2(ctx context.Contex
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveTransportModeTransforms1_2Response{}, nil
+}
+
+func (s *IpSecManagerServer) ToString(ctx context.Context, req *pb.IpSecManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewIpSecManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -49,6 +49,22 @@ var lightsRequestGetLightsCmd = &cobra.Command{
 	},
 }
 
+var lightsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var lightsRequestBuilderCmd = &cobra.Command{
 	Use:   "request-builder",
 	Short: "RequestBuilderService operations",
@@ -104,6 +120,22 @@ var lightsRequestBuilderClearLightCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ClearLight(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var lightsRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -254,6 +286,22 @@ var lightsLightStateBuilderSetPlayerIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPlayerId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var lightsLightStateBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLightStateBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -507,6 +555,22 @@ var lightsManagerOpenSessionCmd = &cobra.Command{
 	},
 }
 
+var lightsManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var lightsManagerLightsSessionCmd = &cobra.Command{
 	Use:   "manager-lights-session",
 	Short: "ManagerLightsSessionService operations",
@@ -547,9 +611,26 @@ var lightsManagerLightsSessionRequestLightsCmd = &cobra.Command{
 	},
 }
 
+var lightsManagerLightsSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerLightsSessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	lightsRequestCmd.AddCommand(lightsRequestGetLightStatesCmd)
 	lightsRequestCmd.AddCommand(lightsRequestGetLightsCmd)
+	lightsRequestCmd.AddCommand(lightsRequestToStringCmd)
 	lightsCmd.AddCommand(lightsRequestCmd)
 	lightsRequestBuilderAddLightCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	lightsRequestBuilderAddLightCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -557,6 +638,7 @@ func init() {
 	lightsRequestBuilderCmd.AddCommand(lightsRequestBuilderBuildCmd)
 	lightsRequestBuilderClearLightCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	lightsRequestBuilderCmd.AddCommand(lightsRequestBuilderClearLightCmd)
+	lightsRequestBuilderCmd.AddCommand(lightsRequestBuilderToStringCmd)
 	lightsCmd.AddCommand(lightsRequestBuilderCmd)
 	lightsLightStateCmd.AddCommand(lightsLightStateDescribeContentsCmd)
 	lightsLightStateCmd.AddCommand(lightsLightStateGetColorCmd)
@@ -571,6 +653,7 @@ func init() {
 	lightsLightStateBuilderCmd.AddCommand(lightsLightStateBuilderSetColorCmd)
 	lightsLightStateBuilderSetPlayerIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	lightsLightStateBuilderCmd.AddCommand(lightsLightStateBuilderSetPlayerIdCmd)
+	lightsLightStateBuilderCmd.AddCommand(lightsLightStateBuilderToStringCmd)
 	lightsCmd.AddCommand(lightsLightStateBuilderCmd)
 	lightsLightCmd.AddCommand(lightsLightDescribeContentsCmd)
 	lightsLightEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -591,10 +674,12 @@ func init() {
 	lightsManagerCmd.AddCommand(lightsManagerGetLightStateCmd)
 	lightsManagerCmd.AddCommand(lightsManagerGetLightsCmd)
 	lightsManagerCmd.AddCommand(lightsManagerOpenSessionCmd)
+	lightsManagerCmd.AddCommand(lightsManagerToStringCmd)
 	lightsCmd.AddCommand(lightsManagerCmd)
 	lightsManagerLightsSessionCmd.AddCommand(lightsManagerLightsSessionCloseCmd)
 	lightsManagerLightsSessionRequestLightsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	lightsManagerLightsSessionCmd.AddCommand(lightsManagerLightsSessionRequestLightsCmd)
+	lightsManagerLightsSessionCmd.AddCommand(lightsManagerLightsSessionToStringCmd)
 	lightsCmd.AddCommand(lightsManagerLightsSessionCmd)
 	rootCmd.AddCommand(lightsCmd)
 }

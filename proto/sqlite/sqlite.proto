@@ -6,6 +6,21 @@ package sqlite;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/sqlite";
 
+message NewSQLiteDiskIOExceptionRequest {
+}
+
+message NewSQLiteDiskIOExceptionResponse {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BindAllArgsAsStringsRequest {
   int64 arg0 = 1;
 }
@@ -63,6 +78,9 @@ message GetUniqueIdRequest {
 
 message GetUniqueIdResponse {
   int32 result = 1;
+}
+
+message SQLiteProgramToStringRequest {
 }
 
 message BeginTransactionRequest {
@@ -541,11 +559,7 @@ message SetVersionRequest {
 message SetVersionResponse {
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
+message SQLiteDatabaseToStringRequest {
 }
 
 message UpdateRequest {
@@ -688,6 +702,9 @@ message NewCursorResponse {
   int64 result = 1;
 }
 
+message SQLiteDatabaseCursorFactoryToStringRequest {
+}
+
 message GetCursorFactoryRequest {
 }
 
@@ -744,6 +761,9 @@ message GetSynchronousModeResponse {
   string result = 1;
 }
 
+message SQLiteDatabaseOpenParamsToStringRequest {
+}
+
 message ExecuteRequest {
 }
 
@@ -783,6 +803,44 @@ message SimpleQueryForStringRequest {
 
 message SimpleQueryForStringResponse {
   string result = 1;
+}
+
+message SQLiteStatementToStringRequest {
+}
+
+message NewSQLiteAbortExceptionRequest {
+}
+
+message NewSQLiteAbortExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteDoneExceptionRequest {
+}
+
+message NewSQLiteDoneExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteBlobTooBigExceptionRequest {
+}
+
+message NewSQLiteBlobTooBigExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteConstraintExceptionRequest {
+}
+
+message NewSQLiteConstraintExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteMisuseExceptionRequest {
+}
+
+message NewSQLiteMisuseExceptionResponse {
+  int64 result = 1;
 }
 
 message GetDatabaseNameRequest {
@@ -874,6 +932,23 @@ message SetWriteAheadLoggingEnabledRequest {
 message SetWriteAheadLoggingEnabledResponse {
 }
 
+message SQLiteOpenHelperToStringRequest {
+}
+
+message NewSQLiteExceptionRequest {
+}
+
+message NewSQLiteExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteReadOnlyDatabaseExceptionRequest {
+}
+
+message NewSQLiteReadOnlyDatabaseExceptionResponse {
+  int64 result = 1;
+}
+
 message OnBeginRequest {
 }
 
@@ -890,6 +965,16 @@ message OnRollbackRequest {
 }
 
 message OnRollbackResponse {
+}
+
+message SQLiteTransactionListenerToStringRequest {
+}
+
+message NewSQLiteOutOfMemoryExceptionRequest {
+}
+
+message NewSQLiteOutOfMemoryExceptionResponse {
+  int64 result = 1;
 }
 
 message CursorClosedRequest {
@@ -927,6 +1012,9 @@ message SetBindArgumentsRequest {
 message SetBindArgumentsResponse {
 }
 
+message SQLiteCursorDriverToStringRequest {
+}
+
 message AcquireReferenceRequest {
 }
 
@@ -949,6 +1037,44 @@ message ReleaseReferenceFromContainerRequest {
 }
 
 message ReleaseReferenceFromContainerResponse {
+}
+
+message SQLiteClosableToStringRequest {
+}
+
+message NewSQLiteTableLockedExceptionRequest {
+}
+
+message NewSQLiteTableLockedExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteCantOpenDatabaseExceptionRequest {
+}
+
+message NewSQLiteCantOpenDatabaseExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteFullExceptionRequest {
+}
+
+message NewSQLiteFullExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteDatabaseLockedExceptionRequest {
+}
+
+message NewSQLiteDatabaseLockedExceptionResponse {
+  int64 result = 1;
+}
+
+message NewSQLiteDatabaseCorruptExceptionRequest {
+}
+
+message NewSQLiteDatabaseCorruptExceptionResponse {
+  int64 result = 1;
 }
 
 message BindBlob2Request {
@@ -1104,6 +1230,26 @@ message StepResponse {
   bool result = 1;
 }
 
+message SQLiteRawStatementToStringRequest {
+}
+
+message NewSQLiteDatatypeMismatchExceptionRequest {
+}
+
+message NewSQLiteDatatypeMismatchExceptionResponse {
+  int64 result = 1;
+}
+
+message SQLiteQueryToStringRequest {
+}
+
+message NewSQLiteAccessPermExceptionRequest {
+}
+
+message NewSQLiteAccessPermExceptionResponse {
+  int64 result = 1;
+}
+
 message NewSQLiteCursorRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -1198,6 +1344,13 @@ message SetWindowRequest {
 }
 
 message SetWindowResponse {
+}
+
+message NewSQLiteBindOrColumnIndexOutOfRangeExceptionRequest {
+}
+
+message NewSQLiteBindOrColumnIndexOutOfRangeExceptionResponse {
+  int64 result = 1;
 }
 
 message NewSQLiteQueryBuilderRequest {
@@ -1465,6 +1618,11 @@ message BuildQueryStringResponse {
   string result = 1;
 }
 
+service SQLiteDiskIOExceptionService {
+  rpc NewSQLiteDiskIOException (NewSQLiteDiskIOExceptionRequest) returns (NewSQLiteDiskIOExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service SQLiteProgramService {
   rpc BindAllArgsAsStrings (BindAllArgsAsStringsRequest) returns (BindAllArgsAsStringsResponse);
   rpc BindBlob (BindBlobRequest) returns (BindBlobResponse);
@@ -1474,6 +1632,7 @@ service SQLiteProgramService {
   rpc BindString (BindStringRequest) returns (BindStringResponse);
   rpc ClearBindings (ClearBindingsRequest) returns (ClearBindingsResponse);
   rpc GetUniqueId (GetUniqueIdRequest) returns (GetUniqueIdResponse);
+  rpc ToString (SQLiteProgramToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteDatabaseService {
@@ -1532,7 +1691,7 @@ service SQLiteDatabaseService {
   rpc SetPageSize (SetPageSizeRequest) returns (SetPageSizeResponse);
   rpc SetTransactionSuccessful (SetTransactionSuccessfulRequest) returns (SetTransactionSuccessfulResponse);
   rpc SetVersion (SetVersionRequest) returns (SetVersionResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SQLiteDatabaseToStringRequest) returns (ToStringResponse);
   rpc Update (UpdateRequest) returns (UpdateResponse);
   rpc UpdateWithOnConflict (UpdateWithOnConflictRequest) returns (UpdateWithOnConflictResponse);
   rpc ValidateSql (ValidateSqlRequest) returns (ValidateSqlResponse);
@@ -1552,6 +1711,7 @@ service SQLiteDatabaseService {
 
 service SQLiteDatabaseCursorFactoryService {
   rpc NewCursor (NewCursorRequest) returns (NewCursorResponse);
+  rpc ToString (SQLiteDatabaseCursorFactoryToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteDatabaseOpenParamsService {
@@ -1563,6 +1723,7 @@ service SQLiteDatabaseOpenParamsService {
   rpc GetLookasideSlotSize (GetLookasideSlotSizeRequest) returns (GetLookasideSlotSizeResponse);
   rpc GetOpenFlags (GetOpenFlagsRequest) returns (GetOpenFlagsResponse);
   rpc GetSynchronousMode (GetSynchronousModeRequest) returns (GetSynchronousModeResponse);
+  rpc ToString (SQLiteDatabaseOpenParamsToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteStatementService {
@@ -1572,6 +1733,31 @@ service SQLiteStatementService {
   rpc SimpleQueryForBlobFileDescriptor (SimpleQueryForBlobFileDescriptorRequest) returns (SimpleQueryForBlobFileDescriptorResponse);
   rpc SimpleQueryForLong (SimpleQueryForLongRequest) returns (SimpleQueryForLongResponse);
   rpc SimpleQueryForString (SimpleQueryForStringRequest) returns (SimpleQueryForStringResponse);
+  rpc ToString (SQLiteStatementToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteAbortExceptionService {
+  rpc NewSQLiteAbortException (NewSQLiteAbortExceptionRequest) returns (NewSQLiteAbortExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteDoneExceptionService {
+  rpc NewSQLiteDoneException (NewSQLiteDoneExceptionRequest) returns (NewSQLiteDoneExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteBlobTooBigExceptionService {
+  rpc NewSQLiteBlobTooBigException (NewSQLiteBlobTooBigExceptionRequest) returns (NewSQLiteBlobTooBigExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteConstraintExceptionService {
+  rpc NewSQLiteConstraintException (NewSQLiteConstraintExceptionRequest) returns (NewSQLiteConstraintExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteMisuseExceptionService {
+  rpc NewSQLiteMisuseException (NewSQLiteMisuseExceptionRequest) returns (NewSQLiteMisuseExceptionResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
@@ -1588,12 +1774,29 @@ service SQLiteOpenHelperService {
   rpc SetLookasideConfig (SetLookasideConfigRequest) returns (SetLookasideConfigResponse);
   rpc SetOpenParams (SetOpenParamsRequest) returns (SetOpenParamsResponse);
   rpc SetWriteAheadLoggingEnabled (SetWriteAheadLoggingEnabledRequest) returns (SetWriteAheadLoggingEnabledResponse);
+  rpc ToString (SQLiteOpenHelperToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteExceptionService {
+  rpc NewSQLiteException (NewSQLiteExceptionRequest) returns (NewSQLiteExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteReadOnlyDatabaseExceptionService {
+  rpc NewSQLiteReadOnlyDatabaseException (NewSQLiteReadOnlyDatabaseExceptionRequest) returns (NewSQLiteReadOnlyDatabaseExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteTransactionListenerService {
   rpc OnBegin (OnBeginRequest) returns (OnBeginResponse);
   rpc OnCommit (OnCommitRequest) returns (OnCommitResponse);
   rpc OnRollback (OnRollbackRequest) returns (OnRollbackResponse);
+  rpc ToString (SQLiteTransactionListenerToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteOutOfMemoryExceptionService {
+  rpc NewSQLiteOutOfMemoryException (NewSQLiteOutOfMemoryExceptionRequest) returns (NewSQLiteOutOfMemoryExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteCursorDriverService {
@@ -1602,6 +1805,7 @@ service SQLiteCursorDriverService {
   rpc CursorRequeried (CursorRequeriedRequest) returns (CursorRequeriedResponse);
   rpc Query (QueryRequest) returns (QueryResponse);
   rpc SetBindArguments (SetBindArgumentsRequest) returns (SetBindArgumentsResponse);
+  rpc ToString (SQLiteCursorDriverToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteClosableService {
@@ -1609,6 +1813,32 @@ service SQLiteClosableService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc ReleaseReference (ReleaseReferenceRequest) returns (ReleaseReferenceResponse);
   rpc ReleaseReferenceFromContainer (ReleaseReferenceFromContainerRequest) returns (ReleaseReferenceFromContainerResponse);
+  rpc ToString (SQLiteClosableToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteTableLockedExceptionService {
+  rpc NewSQLiteTableLockedException (NewSQLiteTableLockedExceptionRequest) returns (NewSQLiteTableLockedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteCantOpenDatabaseExceptionService {
+  rpc NewSQLiteCantOpenDatabaseException (NewSQLiteCantOpenDatabaseExceptionRequest) returns (NewSQLiteCantOpenDatabaseExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteFullExceptionService {
+  rpc NewSQLiteFullException (NewSQLiteFullExceptionRequest) returns (NewSQLiteFullExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteDatabaseLockedExceptionService {
+  rpc NewSQLiteDatabaseLockedException (NewSQLiteDatabaseLockedExceptionRequest) returns (NewSQLiteDatabaseLockedExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteDatabaseCorruptExceptionService {
+  rpc NewSQLiteDatabaseCorruptException (NewSQLiteDatabaseCorruptExceptionRequest) returns (NewSQLiteDatabaseCorruptExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteRawStatementService {
@@ -1637,10 +1867,20 @@ service SQLiteRawStatementService {
   rpc ReadColumnBlob (ReadColumnBlobRequest) returns (ReadColumnBlobResponse);
   rpc Reset (ResetRequest) returns (ResetResponse);
   rpc Step (StepRequest) returns (StepResponse);
+  rpc ToString (SQLiteRawStatementToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteDatatypeMismatchExceptionService {
+  rpc NewSQLiteDatatypeMismatchException (NewSQLiteDatatypeMismatchExceptionRequest) returns (NewSQLiteDatatypeMismatchExceptionResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteQueryService {
+  rpc ToString (SQLiteQueryToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteAccessPermExceptionService {
+  rpc NewSQLiteAccessPermException (NewSQLiteAccessPermExceptionRequest) returns (NewSQLiteAccessPermExceptionResponse);
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
@@ -1657,6 +1897,12 @@ service SQLiteCursorService {
   rpc SetFillWindowForwardOnly (SetFillWindowForwardOnlyRequest) returns (SetFillWindowForwardOnlyResponse);
   rpc SetSelectionArguments (SetSelectionArgumentsRequest) returns (SetSelectionArgumentsResponse);
   rpc SetWindow (SetWindowRequest) returns (SetWindowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service SQLiteBindOrColumnIndexOutOfRangeExceptionService {
+  rpc NewSQLiteBindOrColumnIndexOutOfRangeException (NewSQLiteBindOrColumnIndexOutOfRangeExceptionRequest) returns (NewSQLiteBindOrColumnIndexOutOfRangeExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SQLiteQueryBuilderService {
@@ -1686,6 +1932,7 @@ service SQLiteQueryBuilderService {
   rpc SetStrictGrammar (SetStrictGrammarRequest) returns (SetStrictGrammarResponse);
   rpc SetTables (SetTablesRequest) returns (SetTablesResponse);
   rpc Update (SQLiteQueryBuilderUpdateRequest) returns (UpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc AppendColumns (AppendColumnsRequest) returns (AppendColumnsResponse);
   rpc BuildQueryString (BuildQueryStringRequest) returns (BuildQueryStringResponse);
 }

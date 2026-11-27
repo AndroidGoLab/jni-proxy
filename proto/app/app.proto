@@ -52,6 +52,14 @@ message SetDefaultTab1_1Request {
 message SetDefaultTab1_1Response {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message IsVisibleRequest {
 }
 
@@ -59,11 +67,10 @@ message IsVisibleResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message TaskInfoToStringRequest {
 }
 
-message ToStringResponse {
-  string result = 1;
+message ForegroundServiceTypeExceptionToStringRequest {
 }
 
 message AddOnBackStackChangedListenerRequest {
@@ -257,6 +264,9 @@ message UnregisterFragmentLifecycleCallbacksRequest {
 message UnregisterFragmentLifecycleCallbacksResponse {
 }
 
+message FragmentManagerToStringRequest {
+}
+
 message EnableDebugLoggingRequest {
   bool arg0 = 1;
 }
@@ -304,6 +314,9 @@ message GetNameRequest {
 
 message GetNameResponse {
   string result = 1;
+}
+
+message FragmentManagerBackStackEntryToStringRequest {
 }
 
 message OnFragmentActivityCreatedRequest {
@@ -426,10 +439,16 @@ message OnFragmentViewDestroyedRequest {
 message OnFragmentViewDestroyedResponse {
 }
 
+message FragmentManagerFragmentLifecycleCallbacksToStringRequest {
+}
+
 message OnBackStackChangedRequest {
 }
 
 message OnBackStackChangedResponse {
+}
+
+message FragmentManagerOnBackStackChangedListenerToStringRequest {
 }
 
 message NewProgressDialogRequest {
@@ -692,10 +711,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message WallpaperColorsToStringRequest {
-  int64 handle = 1;
-}
-
 message WriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -797,6 +812,9 @@ message DirectActionWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message DirectActionToStringRequest {
+}
+
 message BuildRequest {
 }
 
@@ -818,6 +836,9 @@ message SetLocusIdRequest {
 
 message SetLocusIdResponse {
   int64 result = 1;
+}
+
+message DirectActionBuilderToStringRequest {
 }
 
 message AddOnMenuVisibilityListenerRequest {
@@ -1252,11 +1273,20 @@ message ShowRequest {
 message ShowResponse {
 }
 
+message ActionBarToStringRequest {
+}
+
+message ActionBarLayoutParamsToStringRequest {
+}
+
 message OnMenuVisibilityChangedRequest {
   bool arg0 = 1;
 }
 
 message OnMenuVisibilityChangedResponse {
+}
+
+message ActionBarOnMenuVisibilityListenerToStringRequest {
 }
 
 message OnNavigationItemSelectedRequest {
@@ -1266,6 +1296,9 @@ message OnNavigationItemSelectedRequest {
 
 message OnNavigationItemSelectedResponse {
   bool result = 1;
+}
+
+message ActionBarOnNavigationListenerToStringRequest {
 }
 
 message GetContentDescriptionRequest {
@@ -1377,6 +1410,9 @@ message SetText1_1Response {
   int64 result = 1;
 }
 
+message ActionBarTabToStringRequest {
+}
+
 message OnTabReselectedRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1401,6 +1437,9 @@ message OnTabUnselectedRequest {
 message OnTabUnselectedResponse {
 }
 
+message ActionBarTabListenerToStringRequest {
+}
+
 message OnCaptureSharedElementSnapshotRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1420,10 +1459,16 @@ message OnCreateSnapshotViewResponse {
   int64 result = 1;
 }
 
+message SharedElementCallbackToStringRequest {
+}
+
 message OnSharedElementsReadyRequest {
 }
 
 message OnSharedElementsReadyResponse {
+}
+
+message SharedElementCallbackOnSharedElementsReadyListenerToStringRequest {
 }
 
 message OnBindRequest {
@@ -1466,6 +1511,9 @@ message SetIntentRedeliveryRequest {
 }
 
 message SetIntentRedeliveryResponse {
+}
+
+message IntentServiceToStringRequest {
 }
 
 message LicationExitInfoDescribeContentsRequest {
@@ -1577,6 +1625,9 @@ message GetUserHandleResponse {
 }
 
 message LicationExitInfoHashCodeRequest {
+}
+
+message LicationExitInfoToStringRequest {
 }
 
 message LicationExitInfoWriteToParcelRequest {
@@ -1699,6 +1750,9 @@ message SetSelectionRequest {
 }
 
 message SetSelectionResponse {
+}
+
+message FragmentManagerNonConfigToStringRequest {
 }
 
 message AttachHostRequest {
@@ -1952,6 +2006,9 @@ message SaveAllStateResponse {
   int64 result = 1;
 }
 
+message FragmentControllerToStringRequest {
+}
+
 message GetApplicationGrammaticalGenderRequest {
 }
 
@@ -1971,6 +2028,9 @@ message SetRequestedApplicationGrammaticalGenderRequest {
 }
 
 message SetRequestedApplicationGrammaticalGenderResponse {
+}
+
+message GrammaticalInflectionManagerToStringRequest {
 }
 
 message Add2Request {
@@ -2216,6 +2276,9 @@ message FragmentTransactionShowResponse {
   int64 result = 1;
 }
 
+message FragmentTransactionToStringRequest {
+}
+
 message NewMediaRouteActionProviderRequest {
   int64 arg0 = 1;
 }
@@ -2453,6 +2516,9 @@ message SearchableInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message SearchableInfoToStringRequest {
+}
+
 message NewNotificationChannelGroupRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -2514,10 +2580,6 @@ message SetDescriptionRequest {
 message SetDescriptionResponse {
 }
 
-message NotificationChannelGroupToStringRequest {
-  int64 handle = 1;
-}
-
 message Clone0_1Request {
   int64 handle = 1;
 }
@@ -2549,10 +2611,6 @@ message GetOpRequest {
 
 message GetOpResponse {
   string result = 1;
-}
-
-message SyncNotedAppOpToStringRequest {
-  int64 handle = 1;
 }
 
 message NewWallpaperInfoRequest {
@@ -2705,10 +2763,6 @@ message SupportsMultipleDisplaysResponse {
   bool result = 1;
 }
 
-message WallpaperInfoToStringRequest {
-  int64 handle = 1;
-}
-
 message PersonDescribeContentsRequest {
 }
 
@@ -2763,6 +2817,9 @@ message PersonWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PersonToStringRequest {
+}
+
 message SetBotRequest {
   bool arg0 = 1;
 }
@@ -2809,6 +2866,9 @@ message SetUriRequest {
 
 message SetUriResponse {
   int64 result = 1;
+}
+
+message PersonBuilderToStringRequest {
 }
 
 message GetGlobalSearchActivityRequest {
@@ -2887,10 +2947,19 @@ message TriggerSearchRequest {
 message TriggerSearchResponse {
 }
 
+message SearchManagerToStringRequest {
+}
+
 message SearchManagerOnCancelListenerOnCancelRequest {
 }
 
+message SearchManagerOnCancelListenerToStringRequest {
+}
+
 message SearchManagerOnDismissListenerOnDismissRequest {
+}
+
+message SearchManagerOnDismissListenerToStringRequest {
 }
 
 message PictureInPictureUiStateDescribeContentsRequest {
@@ -2920,6 +2989,9 @@ message IsTransitioningToPipResponse {
 message PictureInPictureUiStateWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message PictureInPictureUiStateToStringRequest {
 }
 
 message NewListActivityRequest {
@@ -3003,11 +3075,17 @@ message UnregisterOnDestroyedCallbackResponse {
   bool result = 1;
 }
 
+message VoiceInteractorToStringRequest {
+}
+
 message OnAbortResultRequest {
   int64 arg0 = 1;
 }
 
 message OnAbortResultResponse {
+}
+
+message VoiceInteractorAbortVoiceRequestToStringRequest {
 }
 
 message OnCommandResultRequest {
@@ -3018,11 +3096,17 @@ message OnCommandResultRequest {
 message OnCommandResultResponse {
 }
 
+message VoiceInteractorCommandRequestToStringRequest {
+}
+
 message OnCompleteResultRequest {
   int64 arg0 = 1;
 }
 
 message OnCompleteResultResponse {
+}
+
+message VoiceInteractorCompleteVoiceRequestToStringRequest {
 }
 
 message OnConfirmationResultRequest {
@@ -3033,6 +3117,9 @@ message OnConfirmationResultRequest {
 message OnConfirmationResultResponse {
 }
 
+message VoiceInteractorConfirmationRequestToStringRequest {
+}
+
 message OnPickOptionResultRequest {
   bool arg0 = 1;
   int64 arg1 = 2;
@@ -3040,6 +3127,9 @@ message OnPickOptionResultRequest {
 }
 
 message OnPickOptionResultResponse {
+}
+
+message VoiceInteractorPickOptionRequestToStringRequest {
 }
 
 message CountVoicePromptsRequest {
@@ -3065,6 +3155,9 @@ message GetVoicePromptAtRequest {
 
 message GetVoicePromptAtResponse {
   int64 result = 1;
+}
+
+message VoiceInteractorPromptToStringRequest {
 }
 
 message VoiceInteractorPromptWriteToParcelRequest {
@@ -3106,6 +3199,9 @@ message OnDetachedRequest {
 }
 
 message OnDetachedResponse {
+}
+
+message VoiceInteractorRequestToStringRequest {
 }
 
 message NewDialogFragmentRequest {
@@ -4244,10 +4340,6 @@ message SetTypeAndNormalizeResponse {
   int64 result = 1;
 }
 
-message IntentToStringRequest {
-  int64 handle = 1;
-}
-
 message ToURIRequest {
   int64 handle = 1;
 }
@@ -4372,7 +4464,13 @@ message IntentFilterComparisonGetIntentRequest {
 message IntentFilterComparisonHashCodeRequest {
 }
 
+message IntentFilterComparisonToStringRequest {
+}
+
 message IntentShortcutIconResourceDescribeContentsRequest {
+}
+
+message IntentShortcutIconResourceToStringRequest {
 }
 
 message IntentShortcutIconResourceWriteToParcelRequest {
@@ -4430,6 +4528,9 @@ message SetOverrideLocaleConfigRequest {
 }
 
 message SetOverrideLocaleConfigResponse {
+}
+
+message LocaleManagerToStringRequest {
 }
 
 message Clear0Request {
@@ -4770,6 +4871,9 @@ message SuggestDesiredDimensionsRequest {
 message SuggestDesiredDimensionsResponse {
 }
 
+message WallpaperManagerToStringRequest {
+}
+
 message GetInstanceRequest {
   int64 arg0 = 1;
 }
@@ -4784,6 +4888,9 @@ message OnColorsChangedRequest {
 }
 
 message OnColorsChangedResponse {
+}
+
+message WallpaperManagerOnColorsChangedListenerToStringRequest {
 }
 
 message NewExpandableListActivityRequest {
@@ -4889,6 +4996,9 @@ message CanLaunchCaptureContentActivityForNoteRequest {
 
 message CanLaunchCaptureContentActivityForNoteResponse {
   bool result = 1;
+}
+
+message StatusBarManagerToStringRequest {
 }
 
 message NewComponentFactoryRequest {
@@ -5023,6 +5133,9 @@ message OnBreadCrumbClickRequest {
 
 message OnBreadCrumbClickResponse {
   bool result = 1;
+}
+
+message FragmentBreadCrumbsOnBreadCrumbClickListenerToStringRequest {
 }
 
 message NewRemoteActionRequest {
@@ -5184,6 +5297,9 @@ message IsSeamlessResizeEnabledResponse {
   bool result = 1;
 }
 
+message PictureInPictureParamsToStringRequest {
+}
+
 message PictureInPictureParamsWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -5253,6 +5369,12 @@ message PictureInPictureParamsBuilderSetTitleResponse {
   int64 result = 1;
 }
 
+message PictureInPictureParamsBuilderToStringRequest {
+}
+
+message ServiceStartNotAllowedExceptionToStringRequest {
+}
+
 message GetGameModeRequest {
 }
 
@@ -5265,6 +5387,9 @@ message SetGameStateRequest {
 }
 
 message SetGameStateResponse {
+}
+
+message GameManagerToStringRequest {
 }
 
 message NewInstrumentationRequest {
@@ -5890,6 +6015,9 @@ message WaitForActivityWithTimeoutResponse {
   int64 result = 1;
 }
 
+message InstrumentationActivityMonitorToStringRequest {
+}
+
 message GetResultCodeRequest {
 }
 
@@ -5902,6 +6030,9 @@ message GetResultDataRequest {
 
 message GetResultDataResponse {
   int64 result = 1;
+}
+
+message InstrumentationActivityResultToStringRequest {
 }
 
 message NewMissingForegroundServiceTypeExceptionRequest {
@@ -5944,6 +6075,9 @@ message ThrowIfCanceledResponse {
 }
 
 message CancellationSignalOnCancelListenerOnCancelRequest {
+}
+
+message CancellationSignalOnCancelListenerToStringRequest {
 }
 
 message CheckOp3Request {
@@ -6309,6 +6443,9 @@ message UnsafeCheckOpRawNoThrowResponse {
   int32 result = 1;
 }
 
+message OpsManagerToStringRequest {
+}
+
 message PermissionToOpRequest {
   string arg0 = 1;
 }
@@ -6327,12 +6464,18 @@ message OnOpActiveChangedRequest {
 message OnOpActiveChangedResponse {
 }
 
+message OpsManagerOnOpActiveChangedListenerToStringRequest {
+}
+
 message OnOpChangedRequest {
   string arg0 = 1;
   string arg1 = 2;
 }
 
 message OnOpChangedResponse {
+}
+
+message OpsManagerOnOpChangedListenerToStringRequest {
 }
 
 message OnAsyncNotedRequest {
@@ -6354,6 +6497,9 @@ message OnSelfNotedRequest {
 }
 
 message OnSelfNotedResponse {
+}
+
+message OpsManagerOnOpNotedCallbackToStringRequest {
 }
 
 message NewRecoverableSecurityExceptionRequest {
@@ -6537,6 +6683,9 @@ message ToBundleResponse {
   int64 result = 1;
 }
 
+message ActivityOptionsToStringRequest {
+}
+
 message UpdateRequest {
   int64 arg0 = 1;
 }
@@ -6637,6 +6786,9 @@ message OnHasViewRequest {
 
 message OnHasViewResponse {
   bool result = 1;
+}
+
+message FragmentContainerToStringRequest {
 }
 
 message NewBundleRequest {
@@ -7284,12 +7436,18 @@ message OnActivityStoppedRequest {
 message OnActivityStoppedResponse {
 }
 
+message LicationActivityLifecycleCallbacksToStringRequest {
+}
+
 message OnProvideAssistDataRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
 }
 
 message OnProvideAssistDataResponse {
+}
+
+message LicationOnProvideAssistDataListenerToStringRequest {
 }
 
 message NewLocalActivityManagerRequest {
@@ -7377,6 +7535,9 @@ message DoPreloadRequest {
 }
 
 message DoPreloadResponse {
+}
+
+message ZygotePreloadToStringRequest {
 }
 
 message NewNativeActivityRequest {
@@ -7593,6 +7754,9 @@ message RemoteInputWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message RemoteInputToStringRequest {
+}
+
 message AddResultsToIntentRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -7673,6 +7837,9 @@ message SetLabelRequest {
 
 message SetLabelResponse {
   int64 result = 1;
+}
+
+message RemoteInputBuilderToStringRequest {
 }
 
 message ActivityNewActivityRequest {
@@ -9755,6 +9922,9 @@ message OnScreenCapturedRequest {
 message OnScreenCapturedResponse {
 }
 
+message ActivityScreenCaptureCallbackToStringRequest {
+}
+
 message AsyncNotedAppOpDescribeContentsRequest {
 }
 
@@ -9792,6 +9962,9 @@ message GetTimeResponse {
 message AsyncNotedAppOpHashCodeRequest {
 }
 
+message AsyncNotedAppOpToStringRequest {
+}
+
 message AsyncNotedAppOpWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -9804,6 +9977,9 @@ message DestroyLoaderRequest {
 message DestroyLoaderResponse {
 }
 
+message LoaderManagerToStringRequest {
+}
+
 message OnCreateLoaderRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
@@ -9811,6 +9987,9 @@ message OnCreateLoaderRequest {
 
 message OnCreateLoaderResponse {
   int64 result = 1;
+}
+
+message LoaderManagerLoaderCallbacksToStringRequest {
 }
 
 message GetButtonRequest {
@@ -9945,6 +10124,9 @@ message SetView5_1Request {
 }
 
 message SetView5_1Response {
+}
+
+message AlertDialogToStringRequest {
 }
 
 message CreateRequest {
@@ -10209,6 +10391,9 @@ message AlertDialogBuilderShowResponse {
   int64 result = 1;
 }
 
+message AlertDialogBuilderToStringRequest {
+}
+
 message NewAutomaticZenRuleRequest {
   int64 arg0 = 1;
 }
@@ -10353,10 +10538,6 @@ message SetZenPolicyRequest {
 message SetZenPolicyResponse {
 }
 
-message AutomaticZenRuleToStringRequest {
-  int64 handle = 1;
-}
-
 message AutomaticZenRuleBuilderSetConditionIdRequest {
   int64 arg0 = 1;
 }
@@ -10439,6 +10620,9 @@ message AutomaticZenRuleBuilderSetZenPolicyRequest {
 
 message AutomaticZenRuleBuilderSetZenPolicyResponse {
   int64 result = 1;
+}
+
+message AutomaticZenRuleBuilderToStringRequest {
 }
 
 message BindIsolatedService5Request {
@@ -11507,6 +11691,12 @@ message UpdateServiceGroupRequest {
 message UpdateServiceGroupResponse {
 }
 
+message ContextToStringRequest {
+}
+
+message ContextBindServiceFlagsToStringRequest {
+}
+
 message OfRequest {
   int64 arg0 = 1;
 }
@@ -11590,6 +11780,9 @@ message OnDateSetRequest {
 }
 
 message OnDateSetResponse {
+}
+
+message DatePickerDialogOnDateSetListenerToStringRequest {
 }
 
 message NewBackgroundServiceStartNotAllowedExceptionRequest {
@@ -12135,10 +12328,6 @@ message StartIntentSenderForResultRequest {
 message StartIntentSenderForResultResponse {
 }
 
-message FragmentToStringRequest {
-  int64 handle = 1;
-}
-
 message Instantiate2Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -12160,12 +12349,18 @@ message Instantiate3_1Response {
   int64 result = 1;
 }
 
+message FragmentInstantiationExceptionToStringRequest {
+}
+
 message FragmentSavedStateDescribeContentsRequest {
 }
 
 message FragmentSavedStateWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message FragmentSavedStateToStringRequest {
 }
 
 message MakeListItemsRequest {
@@ -12175,12 +12370,21 @@ message MakeListItemsResponse {
   int64 result = 1;
 }
 
+message LauncherActivityToStringRequest {
+}
+
 message CreateIconThumbnailRequest {
   int64 arg0 = 1;
 }
 
 message CreateIconThumbnailResponse {
   int64 result = 1;
+}
+
+message LauncherActivityIconResizerToStringRequest {
+}
+
+message LauncherActivityListItemToStringRequest {
 }
 
 message FragmentHostCallbackOnAttachFragmentRequest {
@@ -12268,6 +12472,9 @@ message OnUseFragmentManagerInflaterFactoryResponse {
   bool result = 1;
 }
 
+message FragmentHostCallbackToStringRequest {
+}
+
 message NewTimePickerDialogRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -12323,6 +12530,9 @@ message OnTimeSetRequest {
 }
 
 message OnTimeSetResponse {
+}
+
+message TimePickerDialogOnTimeSetListenerToStringRequest {
 }
 
 message NewDialogRequest {
@@ -12712,6 +12922,9 @@ message SetWatchHeapLimitRequest {
 message SetWatchHeapLimitResponse {
 }
 
+message ActivityManagerToStringRequest {
+}
+
 message GetMyMemoryStateRequest {
   int64 arg0 = 1;
 }
@@ -12786,6 +12999,9 @@ message ActivityManagerAppTaskStartActivityRequest {
 message ActivityManagerAppTaskStartActivityResponse {
 }
 
+message ActivityManagerAppTaskToStringRequest {
+}
+
 message ActivityManagerMemoryInfoDescribeContentsRequest {
 }
 
@@ -12796,6 +13012,9 @@ message ActivityManagerMemoryInfoReadFromParcelRequest {
 message ActivityManagerMemoryInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ActivityManagerMemoryInfoToStringRequest {
 }
 
 message ActivityManagerProcessErrorStateInfoDescribeContentsRequest {
@@ -12810,6 +13029,9 @@ message ActivityManagerProcessErrorStateInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ActivityManagerProcessErrorStateInfoToStringRequest {
+}
+
 message ActivityManagerRecentTaskInfoDescribeContentsRequest {
 }
 
@@ -12820,6 +13042,9 @@ message ActivityManagerRecentTaskInfoReadFromParcelRequest {
 message ActivityManagerRecentTaskInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ActivityManagerRecentTaskInfoToStringRequest {
 }
 
 message ActivityManagerRunningAppProcessInfoDescribeContentsRequest {
@@ -12834,6 +13059,9 @@ message ActivityManagerRunningAppProcessInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ActivityManagerRunningAppProcessInfoToStringRequest {
+}
+
 message ActivityManagerRunningServiceInfoDescribeContentsRequest {
 }
 
@@ -12846,6 +13074,9 @@ message ActivityManagerRunningServiceInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message ActivityManagerRunningServiceInfoToStringRequest {
+}
+
 message ActivityManagerRunningTaskInfoDescribeContentsRequest {
 }
 
@@ -12856,6 +13087,9 @@ message ActivityManagerRunningTaskInfoReadFromParcelRequest {
 message ActivityManagerRunningTaskInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ActivityManagerRunningTaskInfoToStringRequest {
 }
 
 message ActivityManagerTaskDescriptionDescribeContentsRequest {
@@ -12905,6 +13139,9 @@ message ActivityManagerTaskDescriptionHashCodeRequest {
 
 message ActivityManagerTaskDescriptionReadFromParcelRequest {
   int64 arg0 = 1;
+}
+
+message ActivityManagerTaskDescriptionToStringRequest {
 }
 
 message ActivityManagerTaskDescriptionWriteToParcelRequest {
@@ -13004,11 +13241,17 @@ message SetNightModeRequest {
 message SetNightModeResponse {
 }
 
+message UiModeManagerToStringRequest {
+}
+
 message OnContrastChangedRequest {
   float arg0 = 1;
 }
 
 message OnContrastChangedResponse {
+}
+
+message UiModeManagerContrastChangeListenerToStringRequest {
 }
 
 message ServiceGetApplicationRequest {
@@ -13126,6 +13369,9 @@ message StopSelfResultResponse {
   bool result = 1;
 }
 
+message ServiceToStringRequest {
+}
+
 message CheckContentUriPermissionRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -13150,6 +13396,9 @@ message GetUidResponse {
 }
 
 message ComponentCallerHashCodeRequest {
+}
+
+message ComponentCallerToStringRequest {
 }
 
 message PendingIntentDescribeContentsRequest {
@@ -13261,6 +13510,9 @@ message Send1_3Request {
 message Send1_3Response {
 }
 
+message PendingIntentToStringRequest {
+}
+
 message PendingIntentWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -13361,6 +13613,9 @@ message WritePendingIntentOrNullToParcelRequest {
 message WritePendingIntentOrNullToParcelResponse {
 }
 
+message PendingIntentCanceledExceptionToStringRequest {
+}
+
 message OnSendFinishedRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -13370,6 +13625,9 @@ message OnSendFinishedRequest {
 }
 
 message OnSendFinishedResponse {
+}
+
+message PendingIntentOnFinishedToStringRequest {
 }
 
 message LicationStartInfoDescribeContentsRequest {
@@ -13423,6 +13681,9 @@ message WasForceStoppedResponse {
 message LicationStartInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message LicationStartInfoToStringRequest {
 }
 
 message AddNextIntentRequest {
@@ -13511,8 +13772,18 @@ message StartActivities1_1Request {
 message StartActivities1_1Response {
 }
 
+message TaskStackBuilderToStringRequest {
+}
+
 message TaskStackBuilderCreateRequest {
   int64 arg0 = 1;
+}
+
+message NewAliasActivityRequest {
+}
+
+message NewAliasActivityResponse {
+  int64 result = 1;
 }
 
 message AdoptShellPermissionIdentity0Request {
@@ -13738,6 +14009,9 @@ message TakeScreenshot1_1Response {
   int64 result = 1;
 }
 
+message UiAutomationToStringRequest {
+}
+
 message UiAutomationWaitForIdleRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -13751,11 +14025,17 @@ message AcceptResponse {
   bool result = 1;
 }
 
+message UiAutomationAccessibilityEventFilterToStringRequest {
+}
+
 message OnAccessibilityEventRequest {
   int64 arg0 = 1;
 }
 
 message OnAccessibilityEventResponse {
+}
+
+message UiAutomationOnAccessibilityEventListenerToStringRequest {
 }
 
 message NewAuthenticationRequiredExceptionRequest {
@@ -13831,6 +14111,9 @@ message SetDeliveryGroupPolicyResponse {
   int64 result = 1;
 }
 
+message BroadcastOptionsToStringRequest {
+}
+
 message FromBundleRequest {
   int64 arg0 = 1;
 }
@@ -13873,6 +14156,9 @@ message LicationErrorReportAnrInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LicationErrorReportAnrInfoToStringRequest {
+}
+
 message LicationErrorReportBatteryInfoDumpRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -13881,6 +14167,9 @@ message LicationErrorReportBatteryInfoDumpRequest {
 message LicationErrorReportBatteryInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message LicationErrorReportBatteryInfoToStringRequest {
 }
 
 message LicationErrorReportCrashInfoDumpRequest {
@@ -13893,6 +14182,9 @@ message LicationErrorReportCrashInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LicationErrorReportCrashInfoToStringRequest {
+}
+
 message LicationErrorReportRunningServiceInfoDumpRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -13903,6 +14195,9 @@ message LicationErrorReportRunningServiceInfoWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message LicationErrorReportRunningServiceInfoToStringRequest {
+}
+
 service TabActivityService {
   rpc NewTabActivity (NewTabActivityRequest) returns (NewTabActivityResponse);
   rpc GetTabHost (GetTabHostRequest) returns (GetTabHostResponse);
@@ -13910,11 +14205,16 @@ service TabActivityService {
   rpc OnContentChanged (OnContentChangedRequest) returns (OnContentChangedResponse);
   rpc SetDefaultTab1 (SetDefaultTab1Request) returns (SetDefaultTab1Response);
   rpc SetDefaultTab1_1 (SetDefaultTab1_1Request) returns (SetDefaultTab1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TaskInfoService {
   rpc IsVisible (IsVisibleRequest) returns (IsVisibleResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (TaskInfoToStringRequest) returns (ToStringResponse);
+}
+
+service ForegroundServiceTypeExceptionService {
+  rpc ToString (ForegroundServiceTypeExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentManagerService {
@@ -13943,6 +14243,7 @@ service FragmentManagerService {
   rpc RemoveOnBackStackChangedListener (RemoveOnBackStackChangedListenerRequest) returns (RemoveOnBackStackChangedListenerResponse);
   rpc SaveFragmentInstanceState (SaveFragmentInstanceStateRequest) returns (SaveFragmentInstanceStateResponse);
   rpc UnregisterFragmentLifecycleCallbacks (UnregisterFragmentLifecycleCallbacksRequest) returns (UnregisterFragmentLifecycleCallbacksResponse);
+  rpc ToString (FragmentManagerToStringRequest) returns (ToStringResponse);
   rpc EnableDebugLogging (EnableDebugLoggingRequest) returns (EnableDebugLoggingResponse);
 }
 
@@ -13953,6 +14254,7 @@ service FragmentManagerBackStackEntryService {
   rpc GetBreadCrumbTitleRes (GetBreadCrumbTitleResRequest) returns (GetBreadCrumbTitleResResponse);
   rpc GetId (GetIdRequest) returns (GetIdResponse);
   rpc GetName (GetNameRequest) returns (GetNameResponse);
+  rpc ToString (FragmentManagerBackStackEntryToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentManagerFragmentLifecycleCallbacksService {
@@ -13970,10 +14272,12 @@ service FragmentManagerFragmentLifecycleCallbacksService {
   rpc OnFragmentStopped (OnFragmentStoppedRequest) returns (OnFragmentStoppedResponse);
   rpc OnFragmentViewCreated (OnFragmentViewCreatedRequest) returns (OnFragmentViewCreatedResponse);
   rpc OnFragmentViewDestroyed (OnFragmentViewDestroyedRequest) returns (OnFragmentViewDestroyedResponse);
+  rpc ToString (FragmentManagerFragmentLifecycleCallbacksToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentManagerOnBackStackChangedListenerService {
   rpc OnBackStackChanged (OnBackStackChangedRequest) returns (OnBackStackChangedResponse);
+  rpc ToString (FragmentManagerOnBackStackChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ProgressDialogService {
@@ -13995,6 +14299,7 @@ service ProgressDialogService {
   rpc SetProgressPercentFormat (SetProgressPercentFormatRequest) returns (SetProgressPercentFormatResponse);
   rpc SetProgressStyle (SetProgressStyleRequest) returns (SetProgressStyleResponse);
   rpc SetSecondaryProgress (SetSecondaryProgressRequest) returns (SetSecondaryProgressResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Show3 (Show3Request) returns (Show3Response);
   rpc Show4_1 (Show4_1Request) returns (Show4_1Response);
   rpc Show5_2 (Show5_2Request) returns (Show5_2Response);
@@ -14010,7 +14315,7 @@ service WallpaperColorsService {
   rpc GetSecondaryColor (GetSecondaryColorRequest) returns (GetSecondaryColorResponse);
   rpc GetTertiaryColor (GetTertiaryColorRequest) returns (GetTertiaryColorResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (WallpaperColorsToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc FromBitmap (FromBitmapRequest) returns (FromBitmapResponse);
   rpc FromDrawable (FromDrawableRequest) returns (FromDrawableResponse);
@@ -14023,6 +14328,7 @@ service LocaleConfigService {
   rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
   rpc GetSupportedLocales (GetSupportedLocalesRequest) returns (GetSupportedLocalesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc FromContextIgnoringOverride (FromContextIgnoringOverrideRequest) returns (FromContextIgnoringOverrideResponse);
 }
 
@@ -14034,12 +14340,14 @@ service DirectActionService {
   rpc GetLocusId (GetLocusIdRequest) returns (GetLocusIdResponse);
   rpc HashCode (DirectActionHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (DirectActionWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (DirectActionToStringRequest) returns (ToStringResponse);
 }
 
 service DirectActionBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
   rpc SetLocusId (SetLocusIdRequest) returns (SetLocusIdResponse);
+  rpc ToString (DirectActionBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ActionBarService {
@@ -14104,14 +14412,21 @@ service ActionBarService {
   rpc SetTitle1 (SetTitle1Request) returns (SetTitle1Response);
   rpc SetTitle1_1 (SetTitle1_1Request) returns (SetTitle1_1Response);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ActionBarToStringRequest) returns (ToStringResponse);
+}
+
+service ActionBarLayoutParamsService {
+  rpc ToString (ActionBarLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service ActionBarOnMenuVisibilityListenerService {
   rpc OnMenuVisibilityChanged (OnMenuVisibilityChangedRequest) returns (OnMenuVisibilityChangedResponse);
+  rpc ToString (ActionBarOnMenuVisibilityListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ActionBarOnNavigationListenerService {
   rpc OnNavigationItemSelected (OnNavigationItemSelectedRequest) returns (OnNavigationItemSelectedResponse);
+  rpc ToString (ActionBarOnNavigationListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ActionBarTabService {
@@ -14132,21 +14447,25 @@ service ActionBarTabService {
   rpc SetTag (SetTagRequest) returns (SetTagResponse);
   rpc SetText1 (SetText1Request) returns (SetText1Response);
   rpc SetText1_1 (SetText1_1Request) returns (SetText1_1Response);
+  rpc ToString (ActionBarTabToStringRequest) returns (ToStringResponse);
 }
 
 service ActionBarTabListenerService {
   rpc OnTabReselected (OnTabReselectedRequest) returns (OnTabReselectedResponse);
   rpc OnTabSelected (OnTabSelectedRequest) returns (OnTabSelectedResponse);
   rpc OnTabUnselected (OnTabUnselectedRequest) returns (OnTabUnselectedResponse);
+  rpc ToString (ActionBarTabListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SharedElementCallbackService {
   rpc OnCaptureSharedElementSnapshot (OnCaptureSharedElementSnapshotRequest) returns (OnCaptureSharedElementSnapshotResponse);
   rpc OnCreateSnapshotView (OnCreateSnapshotViewRequest) returns (OnCreateSnapshotViewResponse);
+  rpc ToString (SharedElementCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service SharedElementCallbackOnSharedElementsReadyListenerService {
   rpc OnSharedElementsReady (OnSharedElementsReadyRequest) returns (OnSharedElementsReadyResponse);
+  rpc ToString (SharedElementCallbackOnSharedElementsReadyListenerToStringRequest) returns (ToStringResponse);
 }
 
 service IntentServiceService {
@@ -14156,6 +14475,7 @@ service IntentServiceService {
   rpc OnStart (IntentServiceOnStartRequest) returns (OnStartResponse);
   rpc OnStartCommand (OnStartCommandRequest) returns (OnStartCommandResponse);
   rpc SetIntentRedelivery (SetIntentRedeliveryRequest) returns (SetIntentRedeliveryResponse);
+  rpc ToString (IntentServiceToStringRequest) returns (ToStringResponse);
 }
 
 service LicationExitInfoService {
@@ -14177,7 +14497,7 @@ service LicationExitInfoService {
   rpc GetTraceInputStream (GetTraceInputStreamRequest) returns (GetTraceInputStreamResponse);
   rpc GetUserHandle (GetUserHandleRequest) returns (GetUserHandleResponse);
   rpc HashCode (LicationExitInfoHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LicationExitInfoToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (LicationExitInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -14196,6 +14516,11 @@ service ListFragmentService {
   rpc SetListShown (SetListShownRequest) returns (SetListShownResponse);
   rpc SetListShownNoAnimation (SetListShownNoAnimationRequest) returns (SetListShownNoAnimationResponse);
   rpc SetSelection (SetSelectionRequest) returns (SetSelectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service FragmentManagerNonConfigService {
+  rpc ToString (FragmentManagerNonConfigToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentControllerService {
@@ -14235,12 +14560,14 @@ service FragmentControllerService {
   rpc RetainNestedNonConfig (RetainNestedNonConfigRequest) returns (RetainNestedNonConfigResponse);
   rpc RetainNonConfig (RetainNonConfigRequest) returns (RetainNonConfigResponse);
   rpc SaveAllState (SaveAllStateRequest) returns (SaveAllStateResponse);
+  rpc ToString (FragmentControllerToStringRequest) returns (ToStringResponse);
 }
 
 service GrammaticalInflectionManagerService {
   rpc GetApplicationGrammaticalGender (GetApplicationGrammaticalGenderRequest) returns (GetApplicationGrammaticalGenderResponse);
   rpc GetSystemGrammaticalGender (GetSystemGrammaticalGenderRequest) returns (GetSystemGrammaticalGenderResponse);
   rpc SetRequestedApplicationGrammaticalGender (SetRequestedApplicationGrammaticalGenderRequest) returns (SetRequestedApplicationGrammaticalGenderResponse);
+  rpc ToString (GrammaticalInflectionManagerToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentTransactionService {
@@ -14274,6 +14601,7 @@ service FragmentTransactionService {
   rpc SetTransition (SetTransitionRequest) returns (SetTransitionResponse);
   rpc SetTransitionStyle (SetTransitionStyleRequest) returns (SetTransitionStyleResponse);
   rpc Show (FragmentTransactionShowRequest) returns (FragmentTransactionShowResponse);
+  rpc ToString (FragmentTransactionToStringRequest) returns (ToStringResponse);
 }
 
 service MediaRouteActionProviderService {
@@ -14285,6 +14613,7 @@ service MediaRouteActionProviderService {
   rpc OverridesItemVisibility (OverridesItemVisibilityRequest) returns (OverridesItemVisibilityResponse);
   rpc SetExtendedSettingsClickListener (SetExtendedSettingsClickListenerRequest) returns (SetExtendedSettingsClickListenerResponse);
   rpc SetRouteTypes (SetRouteTypesRequest) returns (SetRouteTypesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchableInfoService {
@@ -14314,6 +14643,7 @@ service SearchableInfoService {
   rpc ShouldRewriteQueryFromData (ShouldRewriteQueryFromDataRequest) returns (ShouldRewriteQueryFromDataResponse);
   rpc ShouldRewriteQueryFromText (ShouldRewriteQueryFromTextRequest) returns (ShouldRewriteQueryFromTextResponse);
   rpc WriteToParcel (SearchableInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SearchableInfoToStringRequest) returns (ToStringResponse);
 }
 
 service NotificationChannelGroupService {
@@ -14328,7 +14658,7 @@ service NotificationChannelGroupService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsBlocked (IsBlockedRequest) returns (IsBlockedResponse);
   rpc SetDescription (SetDescriptionRequest) returns (SetDescriptionResponse);
-  rpc ToString (NotificationChannelGroupToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
 }
@@ -14340,7 +14670,7 @@ service SyncNotedAppOpService {
   rpc GetAttributionTag (GetAttributionTagRequest) returns (GetAttributionTagResponse);
   rpc GetOp (GetOpRequest) returns (GetOpResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (SyncNotedAppOpToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -14364,7 +14694,7 @@ service WallpaperInfoService {
   rpc LoadThumbnail (LoadThumbnailRequest) returns (LoadThumbnailResponse);
   rpc ShouldUseDefaultUnfoldTransition (ShouldUseDefaultUnfoldTransitionRequest) returns (ShouldUseDefaultUnfoldTransitionResponse);
   rpc SupportsMultipleDisplays (SupportsMultipleDisplaysRequest) returns (SupportsMultipleDisplaysResponse);
-  rpc ToString (WallpaperInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -14380,6 +14710,7 @@ service PersonService {
   rpc IsImportant (IsImportantRequest) returns (IsImportantResponse);
   rpc ToBuilder (ToBuilderRequest) returns (ToBuilderResponse);
   rpc WriteToParcel (PersonWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PersonToStringRequest) returns (ToStringResponse);
 }
 
 service PersonBuilderService {
@@ -14390,6 +14721,7 @@ service PersonBuilderService {
   rpc SetKey (SetKeyRequest) returns (SetKeyResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
   rpc SetUri (SetUriRequest) returns (SetUriResponse);
+  rpc ToString (PersonBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service SearchManagerService {
@@ -14403,14 +14735,17 @@ service SearchManagerService {
   rpc StartSearch (StartSearchRequest) returns (StartSearchResponse);
   rpc StopSearch (StopSearchRequest) returns (StopSearchResponse);
   rpc TriggerSearch (TriggerSearchRequest) returns (TriggerSearchResponse);
+  rpc ToString (SearchManagerToStringRequest) returns (ToStringResponse);
 }
 
 service SearchManagerOnCancelListenerService {
   rpc OnCancel (SearchManagerOnCancelListenerOnCancelRequest) returns (OnCancelResponse);
+  rpc ToString (SearchManagerOnCancelListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SearchManagerOnDismissListenerService {
   rpc OnDismiss (SearchManagerOnDismissListenerOnDismissRequest) returns (OnDismissResponse);
+  rpc ToString (SearchManagerOnDismissListenerToStringRequest) returns (ToStringResponse);
 }
 
 service PictureInPictureUiStateService {
@@ -14420,6 +14755,7 @@ service PictureInPictureUiStateService {
   rpc IsStashed (IsStashedRequest) returns (IsStashedResponse);
   rpc IsTransitioningToPip (IsTransitioningToPipRequest) returns (IsTransitioningToPipResponse);
   rpc WriteToParcel (PictureInPictureUiStateWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PictureInPictureUiStateToStringRequest) returns (ToStringResponse);
 }
 
 service ListActivityService {
@@ -14431,12 +14767,14 @@ service ListActivityService {
   rpc OnContentChanged (OnContentChangedRequest) returns (OnContentChangedResponse);
   rpc SetListAdapter (SetListAdapterRequest) returns (SetListAdapterResponse);
   rpc SetSelection (SetSelectionRequest) returns (SetSelectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StartForegroundCalledOnStoppedServiceExceptionService {
   rpc NewStartForegroundCalledOnStoppedServiceException (NewStartForegroundCalledOnStoppedServiceExceptionRequest) returns (NewStartForegroundCalledOnStoppedServiceExceptionResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorService {
@@ -14450,26 +14788,32 @@ service VoiceInteractorService {
   rpc SubmitRequest2_1 (SubmitRequest2_1Request) returns (SubmitRequest2_1Response);
   rpc SupportsCommands (SupportsCommandsRequest) returns (SupportsCommandsResponse);
   rpc UnregisterOnDestroyedCallback (UnregisterOnDestroyedCallbackRequest) returns (UnregisterOnDestroyedCallbackResponse);
+  rpc ToString (VoiceInteractorToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorAbortVoiceRequestService {
   rpc OnAbortResult (OnAbortResultRequest) returns (OnAbortResultResponse);
+  rpc ToString (VoiceInteractorAbortVoiceRequestToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorCommandRequestService {
   rpc OnCommandResult (OnCommandResultRequest) returns (OnCommandResultResponse);
+  rpc ToString (VoiceInteractorCommandRequestToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorCompleteVoiceRequestService {
   rpc OnCompleteResult (OnCompleteResultRequest) returns (OnCompleteResultResponse);
+  rpc ToString (VoiceInteractorCompleteVoiceRequestToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorConfirmationRequestService {
   rpc OnConfirmationResult (OnConfirmationResultRequest) returns (OnConfirmationResultResponse);
+  rpc ToString (VoiceInteractorConfirmationRequestToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorPickOptionRequestService {
   rpc OnPickOptionResult (OnPickOptionResultRequest) returns (OnPickOptionResultResponse);
+  rpc ToString (VoiceInteractorPickOptionRequestToStringRequest) returns (ToStringResponse);
 }
 
 service VoiceInteractorPromptService {
@@ -14477,7 +14821,7 @@ service VoiceInteractorPromptService {
   rpc DescribeContents (VoiceInteractorPromptDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetVisualPrompt (GetVisualPromptRequest) returns (GetVisualPromptResponse);
   rpc GetVoicePromptAt (GetVoicePromptAtRequest) returns (GetVoicePromptAtResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (VoiceInteractorPromptToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (VoiceInteractorPromptWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -14489,7 +14833,7 @@ service VoiceInteractorRequestService {
   rpc OnAttached (OnAttachedRequest) returns (OnAttachedResponse);
   rpc OnCancel (VoiceInteractorRequestOnCancelRequest) returns (OnCancelResponse);
   rpc OnDetached (OnDetachedRequest) returns (OnDetachedResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (VoiceInteractorRequestToStringRequest) returns (ToStringResponse);
 }
 
 service DialogFragmentService {
@@ -14518,6 +14862,7 @@ service DialogFragmentService {
   rpc SetStyle (SetStyleRequest) returns (SetStyleResponse);
   rpc Show2 (Show2Request) returns (Show2Response);
   rpc Show2_1 (Show2_1Request) returns (Show2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IntentService {
@@ -14629,7 +14974,7 @@ service IntentService {
   rpc SetSourceBounds (SetSourceBoundsRequest) returns (SetSourceBoundsResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
   rpc SetTypeAndNormalize (SetTypeAndNormalizeRequest) returns (SetTypeAndNormalizeResponse);
-  rpc ToString (IntentToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ToURI (ToURIRequest) returns (ToURIResponse);
   rpc ToUri (ToUriRequest) returns (ToUriResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
@@ -14649,11 +14994,12 @@ service IntentFilterComparisonService {
   rpc Equals (IntentFilterComparisonEqualsRequest) returns (EqualsResponse);
   rpc GetIntent (IntentFilterComparisonGetIntentRequest) returns (GetIntentResponse);
   rpc HashCode (IntentFilterComparisonHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (IntentFilterComparisonToStringRequest) returns (ToStringResponse);
 }
 
 service IntentShortcutIconResourceService {
   rpc DescribeContents (IntentShortcutIconResourceDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (IntentShortcutIconResourceToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (IntentShortcutIconResourceWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc FromContext (FromContextRequest) returns (FromContextResponse);
 }
@@ -14665,6 +15011,7 @@ service LocaleManagerService {
   rpc GetSystemLocales (GetSystemLocalesRequest) returns (GetSystemLocalesResponse);
   rpc SetApplicationLocales (SetApplicationLocalesRequest) returns (SetApplicationLocalesResponse);
   rpc SetOverrideLocaleConfig (SetOverrideLocaleConfigRequest) returns (SetOverrideLocaleConfigResponse);
+  rpc ToString (LocaleManagerToStringRequest) returns (ToStringResponse);
 }
 
 service WallpaperManagerService {
@@ -14710,11 +15057,13 @@ service WallpaperManagerService {
   rpc SetWallpaperOffsetSteps (SetWallpaperOffsetStepsRequest) returns (SetWallpaperOffsetStepsResponse);
   rpc SetWallpaperOffsets (SetWallpaperOffsetsRequest) returns (SetWallpaperOffsetsResponse);
   rpc SuggestDesiredDimensions (SuggestDesiredDimensionsRequest) returns (SuggestDesiredDimensionsResponse);
+  rpc ToString (WallpaperManagerToStringRequest) returns (ToStringResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
 }
 
 service WallpaperManagerOnColorsChangedListenerService {
   rpc OnColorsChanged (OnColorsChangedRequest) returns (OnColorsChangedResponse);
+  rpc ToString (WallpaperManagerOnColorsChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListActivityService {
@@ -14731,10 +15080,12 @@ service ExpandableListActivityService {
   rpc SetListAdapter (SetListAdapterRequest) returns (SetListAdapterResponse);
   rpc SetSelectedChild (SetSelectedChildRequest) returns (SetSelectedChildResponse);
   rpc SetSelectedGroup (SetSelectedGroupRequest) returns (SetSelectedGroupResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StatusBarManagerService {
   rpc CanLaunchCaptureContentActivityForNote (CanLaunchCaptureContentActivityForNoteRequest) returns (CanLaunchCaptureContentActivityForNoteResponse);
+  rpc ToString (StatusBarManagerToStringRequest) returns (ToStringResponse);
 }
 
 service ComponentFactoryService {
@@ -14745,6 +15096,7 @@ service ComponentFactoryService {
   rpc InstantiateProvider (InstantiateProviderRequest) returns (InstantiateProviderResponse);
   rpc InstantiateReceiver (InstantiateReceiverRequest) returns (InstantiateReceiverResponse);
   rpc InstantiateService (InstantiateServiceRequest) returns (InstantiateServiceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentBreadCrumbsService {
@@ -14755,10 +15107,12 @@ service FragmentBreadCrumbsService {
   rpc SetOnBreadCrumbClickListener (SetOnBreadCrumbClickListenerRequest) returns (SetOnBreadCrumbClickListenerResponse);
   rpc SetParentTitle (SetParentTitleRequest) returns (SetParentTitleResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentBreadCrumbsOnBreadCrumbClickListenerService {
   rpc OnBreadCrumbClick (OnBreadCrumbClickRequest) returns (OnBreadCrumbClickResponse);
+  rpc ToString (FragmentBreadCrumbsOnBreadCrumbClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteActionService {
@@ -14778,18 +15132,21 @@ service RemoteActionService {
   rpc ShouldShowIcon (ShouldShowIconRequest) returns (ShouldShowIconResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityGroupService {
   rpc NewActivityGroup (NewActivityGroupRequest) returns (NewActivityGroupResponse);
   rpc GetCurrentActivity (GetCurrentActivityRequest) returns (GetCurrentActivityResponse);
   rpc GetLocalActivityManager (GetLocalActivityManagerRequest) returns (GetLocalActivityManagerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InvalidForegroundServiceTypeExceptionService {
   rpc NewInvalidForegroundServiceTypeException (NewInvalidForegroundServiceTypeExceptionRequest) returns (NewInvalidForegroundServiceTypeExceptionResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PictureInPictureParamsService {
@@ -14805,7 +15162,7 @@ service PictureInPictureParamsService {
   rpc HashCode (PictureInPictureParamsHashCodeRequest) returns (HashCodeResponse);
   rpc IsAutoEnterEnabled (IsAutoEnterEnabledRequest) returns (IsAutoEnterEnabledResponse);
   rpc IsSeamlessResizeEnabled (IsSeamlessResizeEnabledRequest) returns (IsSeamlessResizeEnabledResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (PictureInPictureParamsToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (PictureInPictureParamsWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -14819,11 +15176,17 @@ service PictureInPictureParamsBuilderService {
   rpc SetSourceRectHint (SetSourceRectHintRequest) returns (SetSourceRectHintResponse);
   rpc SetSubtitle (SetSubtitleRequest) returns (SetSubtitleResponse);
   rpc SetTitle (PictureInPictureParamsBuilderSetTitleRequest) returns (PictureInPictureParamsBuilderSetTitleResponse);
+  rpc ToString (PictureInPictureParamsBuilderToStringRequest) returns (ToStringResponse);
+}
+
+service ServiceStartNotAllowedExceptionService {
+  rpc ToString (ServiceStartNotAllowedExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service GameManagerService {
   rpc GetGameMode (GetGameModeRequest) returns (GetGameModeResponse);
   rpc SetGameState (SetGameStateRequest) returns (SetGameStateResponse);
+  rpc ToString (GameManagerToStringRequest) returns (ToStringResponse);
 }
 
 service InstrumentationService {
@@ -14896,6 +15259,7 @@ service InstrumentationService {
   rpc WaitForIdleSync (WaitForIdleSyncRequest) returns (WaitForIdleSyncResponse);
   rpc WaitForMonitor (WaitForMonitorRequest) returns (WaitForMonitorResponse);
   rpc WaitForMonitorWithTimeout (WaitForMonitorWithTimeoutRequest) returns (WaitForMonitorWithTimeoutResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InstrumentationActivityMonitorService {
@@ -14907,17 +15271,20 @@ service InstrumentationActivityMonitorService {
   rpc OnStartActivity (OnStartActivityRequest) returns (OnStartActivityResponse);
   rpc WaitForActivity (WaitForActivityRequest) returns (WaitForActivityResponse);
   rpc WaitForActivityWithTimeout (WaitForActivityWithTimeoutRequest) returns (WaitForActivityWithTimeoutResponse);
+  rpc ToString (InstrumentationActivityMonitorToStringRequest) returns (ToStringResponse);
 }
 
 service InstrumentationActivityResultService {
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc GetResultData (GetResultDataRequest) returns (GetResultDataResponse);
+  rpc ToString (InstrumentationActivityResultToStringRequest) returns (ToStringResponse);
 }
 
 service MissingForegroundServiceTypeExceptionService {
   rpc NewMissingForegroundServiceTypeException (NewMissingForegroundServiceTypeExceptionRequest) returns (NewMissingForegroundServiceTypeExceptionResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CancellationSignalService {
@@ -14926,10 +15293,12 @@ service CancellationSignalService {
   rpc IsCanceled (IsCanceledRequest) returns (IsCanceledResponse);
   rpc SetOnCancelListener (CancellationSignalSetOnCancelListenerRequest) returns (SetOnCancelListenerResponse);
   rpc ThrowIfCanceled (ThrowIfCanceledRequest) returns (ThrowIfCanceledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CancellationSignalOnCancelListenerService {
   rpc OnCancel (CancellationSignalOnCancelListenerOnCancelRequest) returns (OnCancelResponse);
+  rpc ToString (CancellationSignalOnCancelListenerToStringRequest) returns (ToStringResponse);
 }
 
 service OpsManagerService {
@@ -14969,21 +15338,25 @@ service OpsManagerService {
   rpc UnsafeCheckOpNoThrow (UnsafeCheckOpNoThrowRequest) returns (UnsafeCheckOpNoThrowResponse);
   rpc UnsafeCheckOpRaw (UnsafeCheckOpRawRequest) returns (UnsafeCheckOpRawResponse);
   rpc UnsafeCheckOpRawNoThrow (UnsafeCheckOpRawNoThrowRequest) returns (UnsafeCheckOpRawNoThrowResponse);
+  rpc ToString (OpsManagerToStringRequest) returns (ToStringResponse);
   rpc PermissionToOp (PermissionToOpRequest) returns (PermissionToOpResponse);
 }
 
 service OpsManagerOnOpActiveChangedListenerService {
   rpc OnOpActiveChanged (OnOpActiveChangedRequest) returns (OnOpActiveChangedResponse);
+  rpc ToString (OpsManagerOnOpActiveChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service OpsManagerOnOpChangedListenerService {
   rpc OnOpChanged (OnOpChangedRequest) returns (OnOpChangedResponse);
+  rpc ToString (OpsManagerOnOpChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service OpsManagerOnOpNotedCallbackService {
   rpc OnAsyncNoted (OnAsyncNotedRequest) returns (OnAsyncNotedResponse);
   rpc OnNoted (OnNotedRequest) returns (OnNotedResponse);
   rpc OnSelfNoted (OnSelfNotedRequest) returns (OnSelfNotedResponse);
+  rpc ToString (OpsManagerOnOpNotedCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service RecoverableSecurityExceptionService {
@@ -14992,6 +15365,7 @@ service RecoverableSecurityExceptionService {
   rpc GetUserAction (GetUserActionRequest) returns (GetUserActionResponse);
   rpc GetUserMessage (GetUserMessageRequest) returns (GetUserMessageResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityOptionsService {
@@ -15016,7 +15390,7 @@ service ActivityOptionsService {
   rpc SetShareIdentityEnabled (SetShareIdentityEnabledRequest) returns (SetShareIdentityEnabledResponse);
   rpc SetSplashScreenStyle (SetSplashScreenStyleRequest) returns (SetSplashScreenStyleResponse);
   rpc ToBundle (ToBundleRequest) returns (ToBundleResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ActivityOptionsToStringRequest) returns (ToStringResponse);
   rpc Update (UpdateRequest) returns (UpdateResponse);
   rpc MakeBasic (MakeBasicRequest) returns (MakeBasicResponse);
   rpc MakeClipRevealAnimation (MakeClipRevealAnimationRequest) returns (MakeClipRevealAnimationResponse);
@@ -15031,6 +15405,7 @@ service ActivityOptionsService {
 
 service FragmentContainerService {
   rpc OnHasView (OnHasViewRequest) returns (OnHasViewResponse);
+  rpc ToString (FragmentContainerToStringRequest) returns (ToStringResponse);
 }
 
 service BundleService {
@@ -15087,6 +15462,7 @@ service BundleService {
   rpc Remove (BundleRemoveRequest) returns (BundleRemoveResponse);
   rpc SetClassLoader (SetClassLoaderRequest) returns (SetClassLoaderResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaRouteButtonService {
@@ -15101,12 +15477,14 @@ service MediaRouteButtonService {
   rpc SetRouteTypes (SetRouteTypesRequest) returns (SetRouteTypesResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
   rpc ShowDialog (ShowDialogRequest) returns (ShowDialogResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ForegroundServiceStartNotAllowedExceptionService {
   rpc NewForegroundServiceStartNotAllowedException (NewForegroundServiceStartNotAllowedExceptionRequest) returns (NewForegroundServiceStartNotAllowedExceptionResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LicationService {
@@ -15122,6 +15500,7 @@ service LicationService {
   rpc UnregisterActivityLifecycleCallbacks (UnregisterActivityLifecycleCallbacksRequest) returns (UnregisterActivityLifecycleCallbacksResponse);
   rpc UnregisterComponentCallbacks (UnregisterComponentCallbacksRequest) returns (UnregisterComponentCallbacksResponse);
   rpc UnregisterOnProvideAssistDataListener (UnregisterOnProvideAssistDataListenerRequest) returns (UnregisterOnProvideAssistDataListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetProcessName (LicationGetProcessNameRequest) returns (GetProcessNameResponse);
 }
 
@@ -15133,10 +15512,12 @@ service LicationActivityLifecycleCallbacksService {
   rpc OnActivitySaveInstanceState (OnActivitySaveInstanceStateRequest) returns (OnActivitySaveInstanceStateResponse);
   rpc OnActivityStarted (OnActivityStartedRequest) returns (OnActivityStartedResponse);
   rpc OnActivityStopped (OnActivityStoppedRequest) returns (OnActivityStoppedResponse);
+  rpc ToString (LicationActivityLifecycleCallbacksToStringRequest) returns (ToStringResponse);
 }
 
 service LicationOnProvideAssistDataListenerService {
   rpc OnProvideAssistData (OnProvideAssistDataRequest) returns (OnProvideAssistDataResponse);
+  rpc ToString (LicationOnProvideAssistDataListenerToStringRequest) returns (ToStringResponse);
 }
 
 service LocalActivityManagerService {
@@ -15153,10 +15534,12 @@ service LocalActivityManagerService {
   rpc RemoveAllActivities (RemoveAllActivitiesRequest) returns (RemoveAllActivitiesResponse);
   rpc SaveInstanceState (SaveInstanceStateRequest) returns (SaveInstanceStateResponse);
   rpc StartActivity (StartActivityRequest) returns (StartActivityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ZygotePreloadService {
   rpc DoPreload (DoPreloadRequest) returns (DoPreloadResponse);
+  rpc ToString (ZygotePreloadToStringRequest) returns (ToStringResponse);
 }
 
 service NativeActivityService {
@@ -15171,6 +15554,7 @@ service NativeActivityService {
   rpc SurfaceCreated (SurfaceCreatedRequest) returns (SurfaceCreatedResponse);
   rpc SurfaceDestroyed (SurfaceDestroyedRequest) returns (SurfaceDestroyedResponse);
   rpc SurfaceRedrawNeeded (SurfaceRedrawNeededRequest) returns (SurfaceRedrawNeededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PresentationService {
@@ -15180,6 +15564,7 @@ service PresentationService {
   rpc OnDisplayChanged (OnDisplayChangedRequest) returns (OnDisplayChangedResponse);
   rpc OnDisplayRemoved (OnDisplayRemovedRequest) returns (OnDisplayRemovedResponse);
   rpc Show (PresentationShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GameStateService {
@@ -15190,6 +15575,7 @@ service GameStateService {
   rpc GetQuality (GetQualityRequest) returns (GetQualityResponse);
   rpc IsLoading (IsLoadingRequest) returns (IsLoadingResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteInputService {
@@ -15203,6 +15589,7 @@ service RemoteInputService {
   rpc GetResultKey (GetResultKeyRequest) returns (GetResultKeyResponse);
   rpc IsDataOnly (IsDataOnlyRequest) returns (IsDataOnlyResponse);
   rpc WriteToParcel (RemoteInputWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (RemoteInputToStringRequest) returns (ToStringResponse);
   rpc AddResultsToIntent (AddResultsToIntentRequest) returns (AddResultsToIntentResponse);
   rpc GetResultsFromIntent (GetResultsFromIntentRequest) returns (GetResultsFromIntentResponse);
   rpc GetResultsSource (GetResultsSourceRequest) returns (GetResultsSourceResponse);
@@ -15218,6 +15605,7 @@ service RemoteInputBuilderService {
   rpc SetChoices (SetChoicesRequest) returns (SetChoicesResponse);
   rpc SetEditChoicesBeforeSending (SetEditChoicesBeforeSendingRequest) returns (SetEditChoicesBeforeSendingResponse);
   rpc SetLabel (SetLabelRequest) returns (SetLabelResponse);
+  rpc ToString (RemoteInputBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityService {
@@ -15483,10 +15871,12 @@ service ActivityService {
   rpc UnregisterComponentCallbacks (UnregisterComponentCallbacksRequest) returns (UnregisterComponentCallbacksResponse);
   rpc UnregisterForContextMenu (UnregisterForContextMenuRequest) returns (UnregisterForContextMenuResponse);
   rpc UnregisterScreenCaptureCallback (UnregisterScreenCaptureCallbackRequest) returns (UnregisterScreenCaptureCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityScreenCaptureCallbackService {
   rpc OnScreenCaptured (OnScreenCapturedRequest) returns (OnScreenCapturedResponse);
+  rpc ToString (ActivityScreenCaptureCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncNotedAppOpService {
@@ -15498,18 +15888,20 @@ service AsyncNotedAppOpService {
   rpc GetOp (AsyncNotedAppOpGetOpRequest) returns (GetOpResponse);
   rpc GetTime (GetTimeRequest) returns (GetTimeResponse);
   rpc HashCode (AsyncNotedAppOpHashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (AsyncNotedAppOpToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (AsyncNotedAppOpWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service LoaderManagerService {
   rpc DestroyLoader (DestroyLoaderRequest) returns (DestroyLoaderResponse);
   rpc Dump (DumpRequest) returns (DumpResponse);
+  rpc ToString (LoaderManagerToStringRequest) returns (ToStringResponse);
   rpc EnableDebugLogging (EnableDebugLoggingRequest) returns (EnableDebugLoggingResponse);
 }
 
 service LoaderManagerLoaderCallbacksService {
   rpc OnCreateLoader (OnCreateLoaderRequest) returns (OnCreateLoaderResponse);
+  rpc ToString (LoaderManagerLoaderCallbacksToStringRequest) returns (ToStringResponse);
 }
 
 service AlertDialogService {
@@ -15534,6 +15926,7 @@ service AlertDialogService {
   rpc SetTitle (AlertDialogSetTitleRequest) returns (SetTitleResponse);
   rpc SetView1 (SetView1Request) returns (SetView1Response);
   rpc SetView5_1 (SetView5_1Request) returns (SetView5_1Response);
+  rpc ToString (AlertDialogToStringRequest) returns (ToStringResponse);
 }
 
 service AlertDialogBuilderService {
@@ -15573,6 +15966,7 @@ service AlertDialogBuilderService {
   rpc SetView1 (SetView1Request) returns (AlertDialogBuilderSetView1Response);
   rpc SetView1_1 (SetView1_1Request) returns (SetView1_1Response);
   rpc Show (ShowRequest) returns (AlertDialogBuilderShowResponse);
+  rpc ToString (AlertDialogBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service AutomaticZenRuleService {
@@ -15600,7 +15994,7 @@ service AutomaticZenRuleService {
   rpc SetInterruptionFilter (SetInterruptionFilterRequest) returns (SetInterruptionFilterResponse);
   rpc SetName (AutomaticZenRuleSetNameRequest) returns (AutomaticZenRuleSetNameResponse);
   rpc SetZenPolicy (SetZenPolicyRequest) returns (SetZenPolicyResponse);
-  rpc ToString (AutomaticZenRuleToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -15618,6 +16012,7 @@ service AutomaticZenRuleBuilderService {
   rpc SetTriggerDescription (SetTriggerDescriptionRequest) returns (SetTriggerDescriptionResponse);
   rpc SetType (AutomaticZenRuleBuilderSetTypeRequest) returns (SetTypeResponse);
   rpc SetZenPolicy (AutomaticZenRuleBuilderSetZenPolicyRequest) returns (AutomaticZenRuleBuilderSetZenPolicyResponse);
+  rpc ToString (AutomaticZenRuleBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ContextService {
@@ -15758,9 +16153,11 @@ service ContextService {
   rpc UnregisterDeviceIdChangeListener (UnregisterDeviceIdChangeListenerRequest) returns (UnregisterDeviceIdChangeListenerResponse);
   rpc UnregisterReceiver (UnregisterReceiverRequest) returns (UnregisterReceiverResponse);
   rpc UpdateServiceGroup (UpdateServiceGroupRequest) returns (UpdateServiceGroupResponse);
+  rpc ToString (ContextToStringRequest) returns (ToStringResponse);
 }
 
 service ContextBindServiceFlagsService {
+  rpc ToString (ContextBindServiceFlagsToStringRequest) returns (ToStringResponse);
   rpc Of (OfRequest) returns (OfResponse);
 }
 
@@ -15773,16 +16170,19 @@ service DatePickerDialogService {
   rpc OnSaveInstanceState (DatePickerDialogOnSaveInstanceStateRequest) returns (DatePickerDialogOnSaveInstanceStateResponse);
   rpc SetOnDateSetListener (SetOnDateSetListenerRequest) returns (SetOnDateSetListenerResponse);
   rpc UpdateDate (UpdateDateRequest) returns (UpdateDateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DatePickerDialogOnDateSetListenerService {
   rpc OnDateSet (OnDateSetRequest) returns (OnDateSetResponse);
+  rpc ToString (DatePickerDialogOnDateSetListenerToStringRequest) returns (ToStringResponse);
 }
 
 service BackgroundServiceStartNotAllowedExceptionService {
   rpc NewBackgroundServiceStartNotAllowedException (NewBackgroundServiceStartNotAllowedExceptionRequest) returns (NewBackgroundServiceStartNotAllowedExceptionResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentService {
@@ -15891,25 +16291,36 @@ service FragmentService {
   rpc StartActivityForResult3_1 (StartActivityForResult3_1Request) returns (StartActivityForResult3_1Response);
   rpc StartIntentSenderForResult (StartIntentSenderForResultRequest) returns (StartIntentSenderForResultResponse);
   rpc StartPostponedEnterTransition (StartPostponedEnterTransitionRequest) returns (StartPostponedEnterTransitionResponse);
-  rpc ToString (FragmentToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc UnregisterForContextMenu (UnregisterForContextMenuRequest) returns (UnregisterForContextMenuResponse);
   rpc Instantiate2 (Instantiate2Request) returns (Instantiate2Response);
   rpc Instantiate3_1 (Instantiate3_1Request) returns (Instantiate3_1Response);
 }
 
+service FragmentInstantiationExceptionService {
+  rpc ToString (FragmentInstantiationExceptionToStringRequest) returns (ToStringResponse);
+}
+
 service FragmentSavedStateService {
   rpc DescribeContents (FragmentSavedStateDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (FragmentSavedStateWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (FragmentSavedStateToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherActivityService {
   rpc MakeListItems (MakeListItemsRequest) returns (MakeListItemsResponse);
   rpc SetTitle1 (SetTitle1Request) returns (SetTitle1Response);
   rpc SetTitle1_1 (SetTitle1_1Request) returns (SetTitle1_1Response);
+  rpc ToString (LauncherActivityToStringRequest) returns (ToStringResponse);
 }
 
 service LauncherActivityIconResizerService {
   rpc CreateIconThumbnail (CreateIconThumbnailRequest) returns (CreateIconThumbnailResponse);
+  rpc ToString (LauncherActivityIconResizerToStringRequest) returns (ToStringResponse);
+}
+
+service LauncherActivityListItemService {
+  rpc ToString (LauncherActivityListItemToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentHostCallbackService {
@@ -15925,6 +16336,7 @@ service FragmentHostCallbackService {
   rpc OnStartActivityFromFragment (OnStartActivityFromFragmentRequest) returns (OnStartActivityFromFragmentResponse);
   rpc OnStartIntentSenderFromFragment (OnStartIntentSenderFromFragmentRequest) returns (OnStartIntentSenderFromFragmentResponse);
   rpc OnUseFragmentManagerInflaterFactory (OnUseFragmentManagerInflaterFactoryRequest) returns (OnUseFragmentManagerInflaterFactoryResponse);
+  rpc ToString (FragmentHostCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TimePickerDialogService {
@@ -15935,10 +16347,12 @@ service TimePickerDialogService {
   rpc OnTimeChanged (OnTimeChangedRequest) returns (OnTimeChangedResponse);
   rpc Show (TimePickerDialogShowRequest) returns (ShowResponse);
   rpc UpdateTime (UpdateTimeRequest) returns (UpdateTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimePickerDialogOnTimeSetListenerService {
   rpc OnTimeSet (OnTimeSetRequest) returns (OnTimeSetResponse);
+  rpc ToString (TimePickerDialogOnTimeSetListenerToStringRequest) returns (ToStringResponse);
 }
 
 service DialogService {
@@ -16027,6 +16441,7 @@ service DialogService {
   rpc Show (DialogShowRequest) returns (ShowResponse);
   rpc TakeKeyEvents (TakeKeyEventsRequest) returns (TakeKeyEventsResponse);
   rpc UnregisterForContextMenu (UnregisterForContextMenuRequest) returns (UnregisterForContextMenuResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerService {
@@ -16064,6 +16479,7 @@ service ActivityManagerService {
   rpc RestartPackage (RestartPackageRequest) returns (RestartPackageResponse);
   rpc SetProcessStateSummary (SetProcessStateSummaryRequest) returns (SetProcessStateSummaryResponse);
   rpc SetWatchHeapLimit (SetWatchHeapLimitRequest) returns (SetWatchHeapLimitResponse);
+  rpc ToString (ActivityManagerToStringRequest) returns (ToStringResponse);
   rpc GetMyMemoryState (GetMyMemoryStateRequest) returns (GetMyMemoryStateResponse);
   rpc IsLowMemoryKillReportSupported (IsLowMemoryKillReportSupportedRequest) returns (IsLowMemoryKillReportSupportedResponse);
   rpc IsRunningInTestHarness (IsRunningInTestHarnessRequest) returns (IsRunningInTestHarnessResponse);
@@ -16078,42 +16494,49 @@ service ActivityManagerAppTaskService {
   rpc MoveToFront (MoveToFrontRequest) returns (MoveToFrontResponse);
   rpc SetExcludeFromRecents (SetExcludeFromRecentsRequest) returns (SetExcludeFromRecentsResponse);
   rpc StartActivity (ActivityManagerAppTaskStartActivityRequest) returns (ActivityManagerAppTaskStartActivityResponse);
+  rpc ToString (ActivityManagerAppTaskToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerMemoryInfoService {
   rpc DescribeContents (ActivityManagerMemoryInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerMemoryInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerMemoryInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerMemoryInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerProcessErrorStateInfoService {
   rpc DescribeContents (ActivityManagerProcessErrorStateInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerProcessErrorStateInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerProcessErrorStateInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerProcessErrorStateInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerRecentTaskInfoService {
   rpc DescribeContents (ActivityManagerRecentTaskInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerRecentTaskInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerRecentTaskInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerRecentTaskInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerRunningAppProcessInfoService {
   rpc DescribeContents (ActivityManagerRunningAppProcessInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerRunningAppProcessInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerRunningAppProcessInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerRunningAppProcessInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerRunningServiceInfoService {
   rpc DescribeContents (ActivityManagerRunningServiceInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerRunningServiceInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerRunningServiceInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerRunningServiceInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerRunningTaskInfoService {
   rpc DescribeContents (ActivityManagerRunningTaskInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc ReadFromParcel (ActivityManagerRunningTaskInfoReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (ActivityManagerRunningTaskInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ActivityManagerRunningTaskInfoToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityManagerTaskDescriptionService {
@@ -16127,7 +16550,7 @@ service ActivityManagerTaskDescriptionService {
   rpc GetStatusBarColor (GetStatusBarColorRequest) returns (GetStatusBarColorResponse);
   rpc HashCode (ActivityManagerTaskDescriptionHashCodeRequest) returns (HashCodeResponse);
   rpc ReadFromParcel (ActivityManagerTaskDescriptionReadFromParcelRequest) returns (ReadFromParcelResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ActivityManagerTaskDescriptionToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ActivityManagerTaskDescriptionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -16145,10 +16568,12 @@ service UiModeManagerService {
   rpc SetCustomNightModeEnd (SetCustomNightModeEndRequest) returns (SetCustomNightModeEndResponse);
   rpc SetCustomNightModeStart (SetCustomNightModeStartRequest) returns (SetCustomNightModeStartResponse);
   rpc SetNightMode (SetNightModeRequest) returns (SetNightModeResponse);
+  rpc ToString (UiModeManagerToStringRequest) returns (ToStringResponse);
 }
 
 service UiModeManagerContrastChangeListenerService {
   rpc OnContrastChanged (OnContrastChangedRequest) returns (OnContrastChangedResponse);
+  rpc ToString (UiModeManagerContrastChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceService {
@@ -16174,6 +16599,7 @@ service ServiceService {
   rpc StopSelf0 (StopSelf0Request) returns (StopSelf0Response);
   rpc StopSelf1_1 (StopSelf1_1Request) returns (StopSelf1_1Response);
   rpc StopSelfResult (StopSelfResultRequest) returns (StopSelfResultResponse);
+  rpc ToString (ServiceToStringRequest) returns (ToStringResponse);
 }
 
 service ComponentCallerService {
@@ -16182,6 +16608,7 @@ service ComponentCallerService {
   rpc GetPackage (ComponentCallerGetPackageRequest) returns (GetPackageResponse);
   rpc GetUid (GetUidRequest) returns (GetUidResponse);
   rpc HashCode (ComponentCallerHashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ComponentCallerToStringRequest) returns (ToStringResponse);
 }
 
 service PendingIntentService {
@@ -16203,7 +16630,7 @@ service PendingIntentService {
   rpc Send3_1 (Send3_1Request) returns (Send3_1Response);
   rpc Send1_2 (Send1_2Request) returns (Send1_2Response);
   rpc Send1_3 (Send1_3Request) returns (Send1_3Response);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (PendingIntentToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (PendingIntentWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc GetActivities4 (GetActivities4Request) returns (GetActivities4Response);
   rpc GetActivities5_1 (GetActivities5_1Request) returns (GetActivities5_1Response);
@@ -16216,8 +16643,13 @@ service PendingIntentService {
   rpc WritePendingIntentOrNullToParcel (WritePendingIntentOrNullToParcelRequest) returns (WritePendingIntentOrNullToParcelResponse);
 }
 
+service PendingIntentCanceledExceptionService {
+  rpc ToString (PendingIntentCanceledExceptionToStringRequest) returns (ToStringResponse);
+}
+
 service PendingIntentOnFinishedService {
   rpc OnSendFinished (OnSendFinishedRequest) returns (OnSendFinishedResponse);
+  rpc ToString (PendingIntentOnFinishedToStringRequest) returns (ToStringResponse);
 }
 
 service LicationStartInfoService {
@@ -16237,6 +16669,7 @@ service LicationStartInfoService {
   rpc HashCode (LicationStartInfoHashCodeRequest) returns (HashCodeResponse);
   rpc WasForceStopped (WasForceStoppedRequest) returns (WasForceStoppedResponse);
   rpc WriteToParcel (LicationStartInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LicationStartInfoToStringRequest) returns (ToStringResponse);
 }
 
 service TaskStackBuilderService {
@@ -16251,7 +16684,13 @@ service TaskStackBuilderService {
   rpc GetPendingIntent3_1 (GetPendingIntent3_1Request) returns (GetPendingIntent3_1Response);
   rpc StartActivities0 (StartActivities0Request) returns (StartActivities0Response);
   rpc StartActivities1_1 (StartActivities1_1Request) returns (StartActivities1_1Response);
+  rpc ToString (TaskStackBuilderToStringRequest) returns (ToStringResponse);
   rpc Create (TaskStackBuilderCreateRequest) returns (CreateResponse);
+}
+
+service AliasActivityService {
+  rpc NewAliasActivity (NewAliasActivityRequest) returns (NewAliasActivityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UiAutomationService {
@@ -16285,16 +16724,18 @@ service UiAutomationService {
   rpc SetServiceInfo (SetServiceInfoRequest) returns (SetServiceInfoResponse);
   rpc TakeScreenshot0 (TakeScreenshot0Request) returns (TakeScreenshot0Response);
   rpc TakeScreenshot1_1 (TakeScreenshot1_1Request) returns (TakeScreenshot1_1Response);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (UiAutomationToStringRequest) returns (ToStringResponse);
   rpc WaitForIdle (UiAutomationWaitForIdleRequest) returns (WaitForIdleResponse);
 }
 
 service UiAutomationAccessibilityEventFilterService {
   rpc Accept (AcceptRequest) returns (AcceptResponse);
+  rpc ToString (UiAutomationAccessibilityEventFilterToStringRequest) returns (ToStringResponse);
 }
 
 service UiAutomationOnAccessibilityEventListenerService {
   rpc OnAccessibilityEvent (OnAccessibilityEventRequest) returns (OnAccessibilityEventResponse);
+  rpc ToString (UiAutomationOnAccessibilityEventListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AuthenticationRequiredExceptionService {
@@ -16302,6 +16743,7 @@ service AuthenticationRequiredExceptionService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetUserAction (GetUserActionRequest) returns (GetUserActionResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BroadcastOptionsService {
@@ -16317,6 +16759,7 @@ service BroadcastOptionsService {
   rpc SetDeliveryGroupPolicy (SetDeliveryGroupPolicyRequest) returns (SetDeliveryGroupPolicyResponse);
   rpc SetShareIdentityEnabled (SetShareIdentityEnabledRequest) returns (SetShareIdentityEnabledResponse);
   rpc ToBundle (ToBundleRequest) returns (ToBundleResponse);
+  rpc ToString (BroadcastOptionsToStringRequest) returns (ToStringResponse);
   rpc FromBundle (FromBundleRequest) returns (FromBundleResponse);
   rpc MakeBasic (MakeBasicRequest) returns (MakeBasicResponse);
 }
@@ -16327,25 +16770,30 @@ service LicationErrorReportService {
   rpc Dump (LicationErrorReportDumpRequest) returns (DumpResponse);
   rpc ReadFromParcel (ReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetErrorReportReceiver (GetErrorReportReceiverRequest) returns (GetErrorReportReceiverResponse);
 }
 
 service LicationErrorReportAnrInfoService {
   rpc Dump (LicationErrorReportAnrInfoDumpRequest) returns (DumpResponse);
   rpc WriteToParcel (LicationErrorReportAnrInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LicationErrorReportAnrInfoToStringRequest) returns (ToStringResponse);
 }
 
 service LicationErrorReportBatteryInfoService {
   rpc Dump (LicationErrorReportBatteryInfoDumpRequest) returns (DumpResponse);
   rpc WriteToParcel (LicationErrorReportBatteryInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LicationErrorReportBatteryInfoToStringRequest) returns (ToStringResponse);
 }
 
 service LicationErrorReportCrashInfoService {
   rpc Dump (LicationErrorReportCrashInfoDumpRequest) returns (DumpResponse);
   rpc WriteToParcel (LicationErrorReportCrashInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LicationErrorReportCrashInfoToStringRequest) returns (ToStringResponse);
 }
 
 service LicationErrorReportRunningServiceInfoService {
   rpc Dump (LicationErrorReportRunningServiceInfoDumpRequest) returns (DumpResponse);
   rpc WriteToParcel (LicationErrorReportRunningServiceInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (LicationErrorReportRunningServiceInfoToStringRequest) returns (ToStringResponse);
 }

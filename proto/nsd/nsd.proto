@@ -272,6 +272,9 @@ message UnregisterServiceInfoCallbackRequest {
 message UnregisterServiceInfoCallbackResponse {
 }
 
+message ManagerToStringRequest {
+}
+
 message OnDiscoveryStartedRequest {
   string arg0 = 1;
 }
@@ -316,6 +319,9 @@ message OnStopDiscoveryFailedRequest {
 message OnStopDiscoveryFailedResponse {
 }
 
+message ManagerDiscoveryListenerToStringRequest {
+}
+
 message OnRegistrationFailedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -346,6 +352,9 @@ message OnUnregistrationFailedRequest {
 message OnUnregistrationFailedResponse {
 }
 
+message ManagerRegistrationListenerToStringRequest {
+}
+
 message OnResolveFailedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -359,6 +368,9 @@ message OnServiceResolvedRequest {
 }
 
 message OnServiceResolvedResponse {
+}
+
+message ManagerResolveListenerToStringRequest {
 }
 
 message OnServiceInfoCallbackRegistrationFailedRequest {
@@ -382,6 +394,9 @@ message OnServiceUpdatedRequest {
 }
 
 message OnServiceUpdatedResponse {
+}
+
+message ManagerServiceInfoCallbackToStringRequest {
 }
 
 message DiscoveryRequestDescribeContentsRequest {
@@ -446,6 +461,9 @@ message SetSubtypeResponse {
   int64 result = 1;
 }
 
+message DiscoveryRequestBuilderToStringRequest {
+}
+
 message AdvertisingRequestDescribeContentsRequest {
 }
 
@@ -494,6 +512,12 @@ message SetProtocolTypeResponse {
   int64 result = 1;
 }
 
+message AdvertisingRequestBuilderToStringRequest {
+}
+
+message WifiP2pUpnpServiceRequestToStringRequest {
+}
+
 message NewInstance0Request {
 }
 
@@ -534,6 +558,10 @@ message WifiP2pServiceRequestHashCodeRequest {
   int64 handle = 1;
 }
 
+message WifiP2pServiceRequestToStringRequest {
+  int64 handle = 1;
+}
+
 message NewInstance1Request {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -570,9 +598,6 @@ message GetServiceSpecificInfoResponse {
   int64 result = 1;
 }
 
-message WifiP2pUsdBasedServiceResponseToStringRequest {
-}
-
 message WifiP2pUsdBasedServiceResponseWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -584,6 +609,10 @@ message NewWifiP2pServiceInfoRequest {
 
 message NewWifiP2pServiceInfoResponse {
   int64 result = 1;
+}
+
+message WifiP2pServiceInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message NewWifiP2pUsdBasedServiceConfigRequest {
@@ -636,6 +665,9 @@ message NewInstance2_2Request {
 
 message NewInstance2_2Response {
   int64 result = 1;
+}
+
+message ServiceInfoToStringRequest {
 }
 
 message ServiceInfoDescribeContentsRequest {
@@ -708,9 +740,6 @@ message SetSubtypesRequest {
 message SetSubtypesResponse {
 }
 
-message ServiceInfoToStringRequest {
-}
-
 message ServiceInfoWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -754,6 +783,7 @@ service ManagerService {
   rpc StopServiceResolution (StopServiceResolutionRequest) returns (StopServiceResolutionResponse);
   rpc UnregisterService (UnregisterServiceRequest) returns (UnregisterServiceResponse);
   rpc UnregisterServiceInfoCallback (UnregisterServiceInfoCallbackRequest) returns (UnregisterServiceInfoCallbackResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerDiscoveryListenerService {
@@ -763,6 +793,7 @@ service ManagerDiscoveryListenerService {
   rpc OnServiceLost (OnServiceLostRequest) returns (OnServiceLostResponse);
   rpc OnStartDiscoveryFailed (OnStartDiscoveryFailedRequest) returns (OnStartDiscoveryFailedResponse);
   rpc OnStopDiscoveryFailed (OnStopDiscoveryFailedRequest) returns (OnStopDiscoveryFailedResponse);
+  rpc ToString (ManagerDiscoveryListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerRegistrationListenerService {
@@ -770,11 +801,13 @@ service ManagerRegistrationListenerService {
   rpc OnServiceRegistered (OnServiceRegisteredRequest) returns (OnServiceRegisteredResponse);
   rpc OnServiceUnregistered (OnServiceUnregisteredRequest) returns (OnServiceUnregisteredResponse);
   rpc OnUnregistrationFailed (OnUnregistrationFailedRequest) returns (OnUnregistrationFailedResponse);
+  rpc ToString (ManagerRegistrationListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerResolveListenerService {
   rpc OnResolveFailed (OnResolveFailedRequest) returns (OnResolveFailedResponse);
   rpc OnServiceResolved (OnServiceResolvedRequest) returns (OnServiceResolvedResponse);
+  rpc ToString (ManagerResolveListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerServiceInfoCallbackService {
@@ -782,6 +815,7 @@ service ManagerServiceInfoCallbackService {
   rpc OnServiceInfoCallbackUnregistered (OnServiceInfoCallbackUnregisteredRequest) returns (OnServiceInfoCallbackUnregisteredResponse);
   rpc OnServiceLost (ManagerServiceInfoCallbackOnServiceLostRequest) returns (OnServiceLostResponse);
   rpc OnServiceUpdated (OnServiceUpdatedRequest) returns (OnServiceUpdatedResponse);
+  rpc ToString (ManagerServiceInfoCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service DiscoveryRequestService {
@@ -799,6 +833,7 @@ service DiscoveryRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetNetwork (DiscoveryRequestBuilderSetNetworkRequest) returns (DiscoveryRequestBuilderSetNetworkResponse);
   rpc SetSubtype (SetSubtypeRequest) returns (SetSubtypeResponse);
+  rpc ToString (DiscoveryRequestBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertisingRequestService {
@@ -816,9 +851,11 @@ service AdvertisingRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFlags (SetFlagsRequest) returns (SetFlagsResponse);
   rpc SetProtocolType (SetProtocolTypeRequest) returns (SetProtocolTypeResponse);
+  rpc ToString (AdvertisingRequestBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pUpnpServiceRequestService {
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
   rpc NewInstance0 (NewInstance0Request) returns (NewInstance0Response);
   rpc NewInstance1_1 (NewInstance1_1Request) returns (NewInstance1_1Response);
 }
@@ -830,6 +867,7 @@ service WifiP2pServiceRequestService {
   rpc GetWifiP2pUsdBasedServiceConfig (GetWifiP2pUsdBasedServiceConfigRequest) returns (GetWifiP2pUsdBasedServiceConfigResponse);
   rpc HashCode (WifiP2pServiceRequestHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (WifiP2pServiceRequestToStringRequest) returns (ToStringResponse);
   rpc NewInstance1 (NewInstance1Request) returns (NewInstance1Response);
   rpc NewInstance2_1 (NewInstance2_1Request) returns (NewInstance2_1Response);
 }
@@ -838,7 +876,7 @@ service WifiP2pUsdBasedServiceResponseService {
   rpc DescribeContents (WifiP2pUsdBasedServiceResponseDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetServiceProtocolType (GetServiceProtocolTypeRequest) returns (GetServiceProtocolTypeResponse);
   rpc GetServiceSpecificInfo (GetServiceSpecificInfoRequest) returns (GetServiceSpecificInfoResponse);
-  rpc ToString (WifiP2pUsdBasedServiceResponseToStringRequest) returns (ToStringResponse);
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WifiP2pUsdBasedServiceResponseWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -849,6 +887,7 @@ service WifiP2pServiceInfoService {
   rpc GetWifiP2pUsdBasedServiceConfig (GetWifiP2pUsdBasedServiceConfigRequest) returns (GetWifiP2pUsdBasedServiceConfigResponse);
   rpc HashCode (WifiP2pServiceRequestHashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (WifiP2pServiceInfoToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pUsdBasedServiceConfigService {
@@ -866,10 +905,20 @@ service WifiP2pUsdBasedServiceConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetServiceProtocolType (SetServiceProtocolTypeRequest) returns (SetServiceProtocolTypeResponse);
   rpc SetServiceSpecificInfo (SetServiceSpecificInfoRequest) returns (SetServiceSpecificInfoResponse);
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
+}
+
+service WifiP2pUpnpServiceInfoService {
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
 }
 
 service WifiP2pDnsSdServiceRequestService {
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
   rpc NewInstance0 (NewInstance0Request) returns (NewInstance0Response);
   rpc NewInstance1_1 (NewInstance1_1Request) returns (NewInstance1_1Response);
   rpc NewInstance2_2 (NewInstance2_2Request) returns (NewInstance2_2Response);
+}
+
+service WifiP2pDnsSdServiceInfoService {
+  rpc ToString (WifiP2pUpnpServiceRequestToStringRequest) returns (ToStringResponse);
 }

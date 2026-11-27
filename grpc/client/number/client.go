@@ -83,6 +83,15 @@ func (c *LocalizedNumberFormatterClient) WithoutLocale(ctx context.Context) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LocalizedNumberFormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScientificNotationClient wraps the gRPC ScientificNotationService client.
 type ScientificNotationClient struct {
 	svc pb.ScientificNotationServiceClient
@@ -113,6 +122,15 @@ func (c *ScientificNotationClient) WithMinExponentDigits(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ScientificNotationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -151,6 +169,36 @@ func (c *UnlocalizedNumberRangeFormatterClient) Locale1_1(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UnlocalizedNumberRangeFormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SimpleNotationClient wraps the gRPC SimpleNotationService client.
+type SimpleNotationClient struct {
+	svc pb.SimpleNotationServiceClient
+}
+
+// NewSimpleNotationClient creates a new SimpleNotation client.
+func NewSimpleNotationClient(cc grpc.ClientConnInterface) *SimpleNotationClient {
+	return &SimpleNotationClient{
+		svc: pb.NewSimpleNotationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SimpleNotationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IntegerWidthClient wraps the gRPC IntegerWidthService client.
 type IntegerWidthClient struct {
 	svc pb.IntegerWidthServiceClient
@@ -170,6 +218,15 @@ func (c *IntegerWidthClient) TruncateAt(ctx context.Context, arg0 int32) (int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IntegerWidthClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -204,6 +261,15 @@ func (c *PrecisionClient) TrailingZeroDisplay(ctx context.Context, arg0 int64) (
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PrecisionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -450,6 +516,15 @@ func NewRangeFormatterClient(cc grpc.ClientConnInterface) *RangeFormatterClient 
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *RangeFormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // With calls the With RPC.
 func (c *RangeFormatterClient) With(ctx context.Context) (int64, error) {
 	resp, err := c.svc.With(ctx, &pb.WithRequest{})
@@ -493,6 +568,15 @@ func NewRangeFormatterRangeCollapseClient(cc grpc.ClientConnInterface) *RangeFor
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *RangeFormatterRangeCollapseClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *RangeFormatterRangeCollapseClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -525,6 +609,15 @@ func NewRangeFormatterRangeIdentityFallbackClient(cc grpc.ClientConnInterface) *
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *RangeFormatterRangeIdentityFallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *RangeFormatterRangeIdentityFallbackClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -555,6 +648,15 @@ func NewRangeFormatterRangeIdentityResultClient(cc grpc.ClientConnInterface) *Ra
 	return &RangeFormatterRangeIdentityResultClient{
 		svc: pb.NewRangeFormatterRangeIdentityResultServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RangeFormatterRangeIdentityResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -605,6 +707,15 @@ func (c *RangeFormatterSettingsClient) HashCode(ctx context.Context) (int32, err
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RangeFormatterSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -662,6 +773,15 @@ func (c *LocalizedNumberRangeFormatterClient) WithoutLocale(ctx context.Context)
 	resp, err := c.svc.WithoutLocale(ctx, &pb.WithoutLocaleRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LocalizedNumberRangeFormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -818,6 +938,15 @@ func (c *FormatterSettingsClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FormatterSettingsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CurrencyPrecisionClient wraps the gRPC CurrencyPrecisionService client.
 type CurrencyPrecisionClient struct {
 	svc pb.CurrencyPrecisionServiceClient
@@ -841,6 +970,15 @@ func (c *CurrencyPrecisionClient) WithCurrency(ctx context.Context, arg0 int64) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CurrencyPrecisionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NotationClient wraps the gRPC NotationService client.
 type NotationClient struct {
 	svc pb.NotationServiceClient
@@ -851,6 +989,15 @@ func NewNotationClient(cc grpc.ClientConnInterface) *NotationClient {
 	return &NotationClient{
 		svc: pb.NewNotationServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *NotationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CompactLong calls the CompactLong RPC.
@@ -908,6 +1055,15 @@ func NewScaleClient(cc grpc.ClientConnInterface) *ScaleClient {
 	return &ScaleClient{
 		svc: pb.NewScaleServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ScaleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ByBigDecimal calls the ByBigDecimal RPC.
@@ -998,6 +1154,15 @@ func (c *UnlocalizedNumberFormatterClient) Locale1_1(ctx context.Context, arg0 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *UnlocalizedNumberFormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FormatterClient wraps the gRPC FormatterService client.
 type FormatterClient struct {
 	svc pb.FormatterServiceClient
@@ -1008,6 +1173,15 @@ func NewFormatterClient(cc grpc.ClientConnInterface) *FormatterClient {
 	return &FormatterClient{
 		svc: pb.NewFormatterServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FormatterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // With calls the With RPC.
@@ -1053,6 +1227,15 @@ func NewFormatterDecimalSeparatorDisplayClient(cc grpc.ClientConnInterface) *For
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *FormatterDecimalSeparatorDisplayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *FormatterDecimalSeparatorDisplayClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1083,6 +1266,15 @@ func NewFormatterGroupingStrategyClient(cc grpc.ClientConnInterface) *FormatterG
 	return &FormatterGroupingStrategyClient{
 		svc: pb.NewFormatterGroupingStrategyServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FormatterGroupingStrategyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1117,6 +1309,15 @@ func NewFormatterRoundingPriorityClient(cc grpc.ClientConnInterface) *FormatterR
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *FormatterRoundingPriorityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *FormatterRoundingPriorityClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1147,6 +1348,15 @@ func NewFormatterSignDisplayClient(cc grpc.ClientConnInterface) *FormatterSignDi
 	return &FormatterSignDisplayClient{
 		svc: pb.NewFormatterSignDisplayServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *FormatterSignDisplayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -1181,6 +1391,15 @@ func NewFormatterTrailingZeroDisplayClient(cc grpc.ClientConnInterface) *Formatt
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *FormatterTrailingZeroDisplayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *FormatterTrailingZeroDisplayClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1213,6 +1432,15 @@ func NewFormatterUnitWidthClient(cc grpc.ClientConnInterface) *FormatterUnitWidt
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *FormatterUnitWidthClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *FormatterUnitWidthClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1229,6 +1457,27 @@ func (c *FormatterUnitWidthClient) ValueOf(ctx context.Context, arg0 string) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// CompactNotationClient wraps the gRPC CompactNotationService client.
+type CompactNotationClient struct {
+	svc pb.CompactNotationServiceClient
+}
+
+// NewCompactNotationClient creates a new CompactNotation client.
+func NewCompactNotationClient(cc grpc.ClientConnInterface) *CompactNotationClient {
+	return &CompactNotationClient{
+		svc: pb.NewCompactNotationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CompactNotationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1276,6 +1525,15 @@ func (c *FractionPrecisionClient) WithSignificantDigits(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FractionPrecisionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

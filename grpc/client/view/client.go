@@ -62,6 +62,15 @@ func (c *ChoreographerClient) RemoveVsyncCallback(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChoreographerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *ChoreographerClient) GetInstance(ctx context.Context) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{})
@@ -89,6 +98,15 @@ func (c *ChoreographerFrameCallbackClient) DoFrame(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ChoreographerFrameCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ChoreographerFrameDataClient wraps the gRPC ChoreographerFrameDataService client.
@@ -126,6 +144,15 @@ func (c *ChoreographerFrameDataClient) GetPreferredFrameTimeline(ctx context.Con
 	resp, err := c.svc.GetPreferredFrameTimeline(ctx, &pb.GetPreferredFrameTimelineRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChoreographerFrameDataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -169,6 +196,15 @@ func (c *ChoreographerFrameTimelineClient) GetVsyncId(ctx context.Context) (int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChoreographerFrameTimelineClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChoreographerVsyncCallbackClient wraps the gRPC ChoreographerVsyncCallbackService client.
 type ChoreographerVsyncCallbackClient struct {
 	svc pb.ChoreographerVsyncCallbackServiceClient
@@ -187,6 +223,15 @@ func (c *ChoreographerVsyncCallbackClient) OnVsync(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ChoreographerVsyncCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TreeObserverClient wraps the gRPC TreeObserverService client.
@@ -402,6 +447,15 @@ func (c *TreeObserverClient) UnregisterFrameCommitCallback(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TreeObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TreeObserverOnDrawListenerClient wraps the gRPC TreeObserverOnDrawListenerService client.
 type TreeObserverOnDrawListenerClient struct {
 	svc pb.TreeObserverOnDrawListenerServiceClient
@@ -418,6 +472,15 @@ func NewTreeObserverOnDrawListenerClient(cc grpc.ClientConnInterface) *TreeObser
 func (c *TreeObserverOnDrawListenerClient) OnDraw(ctx context.Context) error {
 	_, err := c.svc.OnDraw(ctx, &pb.OnDrawRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnDrawListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TreeObserverOnGlobalFocusChangeListenerClient wraps the gRPC TreeObserverOnGlobalFocusChangeListenerService client.
@@ -441,6 +504,15 @@ func (c *TreeObserverOnGlobalFocusChangeListenerClient) OnGlobalFocusChanged(ctx
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnGlobalFocusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TreeObserverOnGlobalLayoutListenerClient wraps the gRPC TreeObserverOnGlobalLayoutListenerService client.
 type TreeObserverOnGlobalLayoutListenerClient struct {
 	svc pb.TreeObserverOnGlobalLayoutListenerServiceClient
@@ -457,6 +529,15 @@ func NewTreeObserverOnGlobalLayoutListenerClient(cc grpc.ClientConnInterface) *T
 func (c *TreeObserverOnGlobalLayoutListenerClient) OnGlobalLayout(ctx context.Context) error {
 	_, err := c.svc.OnGlobalLayout(ctx, &pb.OnGlobalLayoutRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnGlobalLayoutListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TreeObserverOnPreDrawListenerClient wraps the gRPC TreeObserverOnPreDrawListenerService client.
@@ -480,6 +561,15 @@ func (c *TreeObserverOnPreDrawListenerClient) OnPreDraw(ctx context.Context) (bo
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnPreDrawListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TreeObserverOnScrollChangedListenerClient wraps the gRPC TreeObserverOnScrollChangedListenerService client.
 type TreeObserverOnScrollChangedListenerClient struct {
 	svc pb.TreeObserverOnScrollChangedListenerServiceClient
@@ -496,6 +586,15 @@ func NewTreeObserverOnScrollChangedListenerClient(cc grpc.ClientConnInterface) *
 func (c *TreeObserverOnScrollChangedListenerClient) OnScrollChanged(ctx context.Context) error {
 	_, err := c.svc.OnScrollChanged(ctx, &pb.OnScrollChangedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnScrollChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TreeObserverOnTouchModeChangeListenerClient wraps the gRPC TreeObserverOnTouchModeChangeListenerService client.
@@ -516,6 +615,15 @@ func (c *TreeObserverOnTouchModeChangeListenerClient) OnTouchModeChanged(ctx con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnTouchModeChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TreeObserverOnWindowAttachListenerClient wraps the gRPC TreeObserverOnWindowAttachListenerService client.
@@ -542,6 +650,15 @@ func (c *TreeObserverOnWindowAttachListenerClient) OnWindowDetached(ctx context.
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnWindowAttachListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TreeObserverOnWindowFocusChangeListenerClient wraps the gRPC TreeObserverOnWindowFocusChangeListenerService client.
 type TreeObserverOnWindowFocusChangeListenerClient struct {
 	svc pb.TreeObserverOnWindowFocusChangeListenerServiceClient
@@ -562,6 +679,15 @@ func (c *TreeObserverOnWindowFocusChangeListenerClient) OnWindowFocusChanged(ctx
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnWindowFocusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TreeObserverOnWindowVisibilityChangeListenerClient wraps the gRPC TreeObserverOnWindowVisibilityChangeListenerService client.
 type TreeObserverOnWindowVisibilityChangeListenerClient struct {
 	svc pb.TreeObserverOnWindowVisibilityChangeListenerServiceClient
@@ -580,6 +706,15 @@ func (c *TreeObserverOnWindowVisibilityChangeListenerClient) OnWindowVisibilityC
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TreeObserverOnWindowVisibilityChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ContextThemeWrapperClient wraps the gRPC ContextThemeWrapperService client.
@@ -664,6 +799,17 @@ func (c *ContextThemeWrapperClient) SetTheme1_1(ctx context.Context, handle int6
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextThemeWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ContextThemeWrapperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowInsetsControllerClient wraps the gRPC WindowInsetsControllerService client.
@@ -757,6 +903,15 @@ func (c *WindowInsetsControllerClient) Show(ctx context.Context, arg0 int32) err
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowInsetsControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowInsetsControllerOnControllableInsetsChangedListenerClient wraps the gRPC WindowInsetsControllerOnControllableInsetsChangedListenerService client.
 type WindowInsetsControllerOnControllableInsetsChangedListenerClient struct {
 	svc pb.WindowInsetsControllerOnControllableInsetsChangedListenerServiceClient
@@ -776,6 +931,15 @@ func (c *WindowInsetsControllerOnControllableInsetsChangedListenerClient) OnCont
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowInsetsControllerOnControllableInsetsChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LayoutInflaterClient wraps the gRPC LayoutInflaterService client.
@@ -952,6 +1116,15 @@ func (c *LayoutInflaterClient) SetFilter(ctx context.Context, arg0 int64) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *LayoutInflaterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // From calls the From RPC.
 func (c *LayoutInflaterClient) From(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.From(ctx, &pb.FromRequest{
@@ -988,6 +1161,15 @@ func (c *LayoutInflaterFactoryClient) OnCreateView(ctx context.Context, arg0 str
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LayoutInflaterFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LayoutInflaterFactory2Client wraps the gRPC LayoutInflaterFactory2Service client.
 type LayoutInflaterFactory2Client struct {
 	svc pb.LayoutInflaterFactory2ServiceClient
@@ -1014,6 +1196,15 @@ func (c *LayoutInflaterFactory2Client) OnCreateView(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LayoutInflaterFactory2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LayoutInflaterFilterClient wraps the gRPC LayoutInflaterFilterService client.
 type LayoutInflaterFilterClient struct {
 	svc pb.LayoutInflaterFilterServiceClient
@@ -1033,6 +1224,15 @@ func (c *LayoutInflaterFilterClient) OnLoadClass(ctx context.Context, arg0 int64
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LayoutInflaterFilterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1228,6 +1428,15 @@ func (c *ActionModeClient) SetType(ctx context.Context, arg0 int32) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ActionModeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActionModeCallbackClient wraps the gRPC ActionModeCallbackService client.
 type ActionModeCallbackClient struct {
 	svc pb.ActionModeCallbackServiceClient
@@ -1284,6 +1493,15 @@ func (c *ActionModeCallbackClient) OnPrepareActionMode(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ActionModeCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActionModeCallback2Client wraps the gRPC ActionModeCallback2Service client.
 type ActionModeCallback2Client struct {
 	svc pb.ActionModeCallback2ServiceClient
@@ -1304,6 +1522,15 @@ func (c *ActionModeCallback2Client) OnGetContentRect(ctx context.Context, arg0 i
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ActionModeCallback2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MotionEventClient wraps the gRPC MotionEventService client.
@@ -2390,6 +2617,15 @@ func (c *MotionEventPointerCoordsClient) SetAxisValue(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MotionEventPointerCoordsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MotionEventPointerPropertiesClient wraps the gRPC MotionEventPointerPropertiesService client.
 type MotionEventPointerPropertiesClient struct {
 	svc pb.MotionEventPointerPropertiesServiceClient
@@ -2432,6 +2668,15 @@ func (c *MotionEventPointerPropertiesClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MotionEventPointerPropertiesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3162,6 +3407,15 @@ func (c *KeyEventCallbackClient) OnKeyUp(ctx context.Context, arg0 int32, arg1 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyEventCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyEventDispatcherStateClient wraps the gRPC KeyEventDispatcherStateService client.
 type KeyEventDispatcherStateClient struct {
 	svc pb.KeyEventDispatcherStateServiceClient
@@ -3224,6 +3478,15 @@ func (c *KeyEventDispatcherStateClient) StartTracking(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyEventDispatcherStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttachedSurfaceControlClient wraps the gRPC AttachedSurfaceControlService client.
 type AttachedSurfaceControlClient struct {
 	svc pb.AttachedSurfaceControlServiceClient
@@ -3258,6 +3521,15 @@ func (c *AttachedSurfaceControlClient) BuildReparentTransaction(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AttachedSurfaceControlClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttachedSurfaceControlOnBufferTransformHintChangedListenerClient wraps the gRPC AttachedSurfaceControlOnBufferTransformHintChangedListenerService client.
 type AttachedSurfaceControlOnBufferTransformHintChangedListenerClient struct {
 	svc pb.AttachedSurfaceControlOnBufferTransformHintChangedListenerServiceClient
@@ -3276,6 +3548,15 @@ func (c *AttachedSurfaceControlOnBufferTransformHintChangedListenerClient) OnBuf
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AttachedSurfaceControlOnBufferTransformHintChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GroupOverlayClient wraps the gRPC GroupOverlayService client.
@@ -3306,6 +3587,15 @@ func (c *GroupOverlayClient) Remove(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GroupOverlayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CollapsibleActionViewClient wraps the gRPC CollapsibleActionViewService client.
 type CollapsibleActionViewClient struct {
 	svc pb.CollapsibleActionViewServiceClient
@@ -3328,6 +3618,15 @@ func (c *CollapsibleActionViewClient) OnActionViewCollapsed(ctx context.Context)
 func (c *CollapsibleActionViewClient) OnActionViewExpanded(ctx context.Context) error {
 	_, err := c.svc.OnActionViewExpanded(ctx, &pb.OnActionViewExpandedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CollapsibleActionViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowAnimationFrameStatsClient wraps the gRPC WindowAnimationFrameStatsService client.
@@ -3750,6 +4049,15 @@ func (c *InputDeviceMotionRangeClient) IsFromSource(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InputDeviceMotionRangeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputDeviceViewBehaviorClient wraps the gRPC InputDeviceViewBehaviorService client.
 type InputDeviceViewBehaviorClient struct {
 	svc pb.InputDeviceViewBehaviorServiceClient
@@ -3770,6 +4078,15 @@ func (c *InputDeviceViewBehaviorClient) ShouldSmoothScroll(ctx context.Context, 
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InputDeviceViewBehaviorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3970,6 +4287,17 @@ func (c *ScaleGestureDetectorClient) SetStylusScaleEnabled(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScaleGestureDetectorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScaleGestureDetectorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScaleGestureDetectorOnScaleGestureListenerClient wraps the gRPC ScaleGestureDetectorOnScaleGestureListenerService client.
 type ScaleGestureDetectorOnScaleGestureListenerClient struct {
 	svc pb.ScaleGestureDetectorOnScaleGestureListenerServiceClient
@@ -4012,6 +4340,15 @@ func (c *ScaleGestureDetectorOnScaleGestureListenerClient) OnScaleEnd(ctx contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ScaleGestureDetectorOnScaleGestureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScaleGestureDetectorSimpleOnScaleGestureListenerClient wraps the gRPC ScaleGestureDetectorSimpleOnScaleGestureListenerService client.
 type ScaleGestureDetectorSimpleOnScaleGestureListenerClient struct {
 	svc pb.ScaleGestureDetectorSimpleOnScaleGestureListenerServiceClient
@@ -4052,6 +4389,15 @@ func (c *ScaleGestureDetectorSimpleOnScaleGestureListenerClient) OnScaleEnd(ctx 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScaleGestureDetectorSimpleOnScaleGestureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MotionPredictorClient wraps the gRPC MotionPredictorService client.
@@ -4100,6 +4446,17 @@ func (c *MotionPredictorClient) Record(ctx context.Context, handle int64, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MotionPredictorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MotionPredictorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OverlayClient wraps the gRPC OverlayService client.
 type OverlayClient struct {
 	svc pb.OverlayServiceClient
@@ -4132,6 +4489,15 @@ func (c *OverlayClient) Remove(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OverlayClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // VerifiedKeyEventClient wraps the gRPC VerifiedKeyEventService client.
@@ -4247,6 +4613,15 @@ func (c *VerifiedKeyEventClient) WriteToParcel(ctx context.Context, arg0 int64, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VerifiedKeyEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MenuClient wraps the gRPC MenuService client.
@@ -4520,6 +4895,15 @@ func (c *MenuClient) Size(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MenuClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VerifiedMotionEventClient wraps the gRPC VerifiedMotionEventService client.
 type VerifiedMotionEventClient struct {
 	svc pb.VerifiedMotionEventServiceClient
@@ -4635,6 +5019,15 @@ func (c *VerifiedMotionEventClient) WriteToParcel(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VerifiedMotionEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FrameStatsClient wraps the gRPC FrameStatsService client.
 type FrameStatsClient struct {
 	svc pb.FrameStatsServiceClient
@@ -4690,6 +5083,15 @@ func (c *FrameStatsClient) GetStartTimeNano(ctx context.Context) (int64, error) 
 	resp, err := c.svc.GetStartTimeNano(ctx, &pb.GetStartTimeNanoRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FrameStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5310,6 +5712,15 @@ func (c *WindowInsetsBuilderClient) SetVisible(ctx context.Context, arg0 int32, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowInsetsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowInsetsSideClient wraps the gRPC WindowInsetsSideService client.
 type WindowInsetsSideClient struct {
 	svc pb.WindowInsetsSideServiceClient
@@ -5320,6 +5731,15 @@ func NewWindowInsetsSideClient(cc grpc.ClientConnInterface) *WindowInsetsSideCli
 	return &WindowInsetsSideClient{
 		svc: pb.NewWindowInsetsSideServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowInsetsSideClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // All calls the All RPC.
@@ -5341,6 +5761,15 @@ func NewWindowInsetsTypeClient(cc grpc.ClientConnInterface) *WindowInsetsTypeCli
 	return &WindowInsetsTypeClient{
 		svc: pb.NewWindowInsetsTypeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowInsetsTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CaptionBar calls the CaptionBar RPC.
@@ -5478,6 +5907,17 @@ func (c *ScrollCaptureSessionClient) GetSurface(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScrollCaptureSessionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ScrollCaptureSessionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FrameMetricsClient wraps the gRPC FrameMetricsService client.
 type FrameMetricsClient struct {
 	svc pb.FrameMetricsServiceClient
@@ -5498,6 +5938,17 @@ func (c *FrameMetricsClient) GetMetric(ctx context.Context, handle int64, arg0 i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FrameMetricsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FrameMetricsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5586,6 +6037,15 @@ func (c *VerifiedInputEventClient) WriteToParcel(ctx context.Context, arg0 int64
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *VerifiedInputEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // KeyCharacterMapClient wraps the gRPC KeyCharacterMapService client.
@@ -5740,6 +6200,15 @@ func (c *KeyCharacterMapClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyCharacterMapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceHasKey calls the DeviceHasKey RPC.
 func (c *KeyCharacterMapClient) DeviceHasKey(ctx context.Context, arg0 int32) (bool, error) {
 	resp, err := c.svc.DeviceHasKey(ctx, &pb.DeviceHasKeyRequest{
@@ -5781,6 +6250,48 @@ func (c *KeyCharacterMapClient) Load(ctx context.Context, arg0 int32) (int64, er
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyCharacterMapKeyDataClient wraps the gRPC KeyCharacterMapKeyDataService client.
+type KeyCharacterMapKeyDataClient struct {
+	svc pb.KeyCharacterMapKeyDataServiceClient
+}
+
+// NewKeyCharacterMapKeyDataClient creates a new KeyCharacterMapKeyData client.
+func NewKeyCharacterMapKeyDataClient(cc grpc.ClientConnInterface) *KeyCharacterMapKeyDataClient {
+	return &KeyCharacterMapKeyDataClient{
+		svc: pb.NewKeyCharacterMapKeyDataServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyCharacterMapKeyDataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// KeyCharacterMapUnavailableExceptionClient wraps the gRPC KeyCharacterMapUnavailableExceptionService client.
+type KeyCharacterMapUnavailableExceptionClient struct {
+	svc pb.KeyCharacterMapUnavailableExceptionServiceClient
+}
+
+// NewKeyCharacterMapUnavailableExceptionClient creates a new KeyCharacterMapUnavailableException client.
+func NewKeyCharacterMapUnavailableExceptionClient(cc grpc.ClientConnInterface) *KeyCharacterMapUnavailableExceptionClient {
+	return &KeyCharacterMapUnavailableExceptionClient{
+		svc: pb.NewKeyCharacterMapUnavailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *KeyCharacterMapUnavailableExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5887,6 +6398,15 @@ func (c *WindowInsetsAnimationControllerClient) SetInsetsAndAlpha(ctx context.Co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowInsetsAnimationControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AbsSavedStateClient wraps the gRPC AbsSavedStateService client.
 type AbsSavedStateClient struct {
 	svc pb.AbsSavedStateServiceClient
@@ -5926,6 +6446,15 @@ func (c *AbsSavedStateClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AbsSavedStateClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DebugClient wraps the gRPC DebugService client.
 type DebugClient struct {
 	svc pb.DebugServiceClient
@@ -5936,6 +6465,17 @@ func NewDebugClient(cc grpc.ClientConnInterface) *DebugClient {
 	return &DebugClient{
 		svc: pb.NewDebugServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DebugClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DebugToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DumpCapturedView calls the DumpCapturedView RPC.
@@ -6022,6 +6562,15 @@ func (c *DebugCapturedViewPropertyClient) RetrieveReturn(ctx context.Context) (b
 	resp, err := c.svc.RetrieveReturn(ctx, &pb.RetrieveReturnRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DebugCapturedViewPropertyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6119,6 +6668,15 @@ func (c *DebugExportedPropertyClient) ResolveId(ctx context.Context) (bool, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DebugExportedPropertyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DebugFlagToStringClient wraps the gRPC DebugFlagToStringService client.
 type DebugFlagToStringClient struct {
 	svc pb.DebugFlagToStringServiceClient
@@ -6167,6 +6725,15 @@ func (c *DebugFlagToStringClient) OutputIf(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DebugFlagToStringClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DebugHierarchyTraceTypeClient wraps the gRPC DebugHierarchyTraceTypeService client.
 type DebugHierarchyTraceTypeClient struct {
 	svc pb.DebugHierarchyTraceTypeServiceClient
@@ -6177,6 +6744,15 @@ func NewDebugHierarchyTraceTypeClient(cc grpc.ClientConnInterface) *DebugHierarc
 	return &DebugHierarchyTraceTypeClient{
 		svc: pb.NewDebugHierarchyTraceTypeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DebugHierarchyTraceTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -6229,6 +6805,15 @@ func (c *DebugIntToStringClient) To(ctx context.Context) (string, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DebugIntToStringClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DebugRecyclerTraceTypeClient wraps the gRPC DebugRecyclerTraceTypeService client.
 type DebugRecyclerTraceTypeClient struct {
 	svc pb.DebugRecyclerTraceTypeServiceClient
@@ -6239,6 +6824,15 @@ func NewDebugRecyclerTraceTypeClient(cc grpc.ClientConnInterface) *DebugRecycler
 	return &DebugRecyclerTraceTypeClient{
 		svc: pb.NewDebugRecyclerTraceTypeServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DebugRecyclerTraceTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Values calls the Values RPC.
@@ -6438,6 +7032,15 @@ func (c *ActionProviderClient) SetVisibilityListener(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ActionProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActionProviderVisibilityListenerClient wraps the gRPC ActionProviderVisibilityListenerService client.
 type ActionProviderVisibilityListenerClient struct {
 	svc pb.ActionProviderVisibilityListenerServiceClient
@@ -6456,6 +7059,15 @@ func (c *ActionProviderVisibilityListenerClient) OnActionProviderVisibilityChang
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ActionProviderVisibilityListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ParentClient wraps the gRPC ParentService client.
@@ -6908,6 +7520,15 @@ func (c *ParentClient) StartActionModeForChild3_1(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ParentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SubMenuClient wraps the gRPC SubMenuService client.
 type SubMenuClient struct {
 	svc pb.SubMenuServiceClient
@@ -7012,6 +7633,15 @@ func (c *SubMenuClient) SetIcon1_1(ctx context.Context, arg0 int32) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SubMenuClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AnimationUtilsClient wraps the gRPC AnimationUtilsService client.
 type AnimationUtilsClient struct {
 	svc pb.AnimationUtilsServiceClient
@@ -7022,6 +7652,15 @@ func NewAnimationUtilsClient(cc grpc.ClientConnInterface) *AnimationUtilsClient 
 	return &AnimationUtilsClient{
 		svc: pb.NewAnimationUtilsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AnimationUtilsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateCircularReveal calls the CreateCircularReveal RPC.
@@ -7109,6 +7748,17 @@ func (c *SurfaceControlViewHostClient) TransferTouchGestureToHost(ctx context.Co
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlViewHostClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SurfaceControlViewHostToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7609,6 +8259,15 @@ func (c *MenuItemClient) SetVisible(ctx context.Context, arg0 bool) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MenuItemClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MenuItemOnActionExpandListenerClient wraps the gRPC MenuItemOnActionExpandListenerService client.
 type MenuItemOnActionExpandListenerClient struct {
 	svc pb.MenuItemOnActionExpandListenerServiceClient
@@ -7643,6 +8302,15 @@ func (c *MenuItemOnActionExpandListenerClient) OnMenuItemActionExpand(ctx contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MenuItemOnActionExpandListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MenuItemOnMenuItemClickListenerClient wraps the gRPC MenuItemOnMenuItemClickListenerService client.
 type MenuItemOnMenuItemClickListenerClient struct {
 	svc pb.MenuItemOnMenuItemClickListenerServiceClient
@@ -7662,6 +8330,15 @@ func (c *MenuItemOnMenuItemClickListenerClient) OnMenuItemClick(ctx context.Cont
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MenuItemOnMenuItemClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7840,6 +8517,17 @@ func (c *GestureDetectorClient) SetOnDoubleTapListener(ctx context.Context, hand
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GestureDetectorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GestureDetectorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GestureDetectorOnContextClickListenerClient wraps the gRPC GestureDetectorOnContextClickListenerService client.
 type GestureDetectorOnContextClickListenerClient struct {
 	svc pb.GestureDetectorOnContextClickListenerServiceClient
@@ -7859,6 +8547,15 @@ func (c *GestureDetectorOnContextClickListenerClient) OnContextClick(ctx context
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureDetectorOnContextClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7904,6 +8601,15 @@ func (c *GestureDetectorOnDoubleTapListenerClient) OnSingleTapConfirmed(ctx cont
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureDetectorOnDoubleTapListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7982,6 +8688,15 @@ func (c *GestureDetectorOnGestureListenerClient) OnSingleTapUp(ctx context.Conte
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureDetectorOnGestureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8108,6 +8823,15 @@ func (c *GestureDetectorSimpleOnGestureListenerClient) OnSingleTapUp(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GestureDetectorSimpleOnGestureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContextMenuClient wraps the gRPC ContextMenuService client.
 type ContextMenuClient struct {
 	svc pb.ContextMenuServiceClient
@@ -8177,6 +8901,36 @@ func (c *ContextMenuClient) SetHeaderView(ctx context.Context, arg0 int64) (int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextMenuClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ContextMenuContextMenuInfoClient wraps the gRPC ContextMenuContextMenuInfoService client.
+type ContextMenuContextMenuInfoClient struct {
+	svc pb.ContextMenuContextMenuInfoServiceClient
+}
+
+// NewContextMenuContextMenuInfoClient creates a new ContextMenuContextMenuInfo client.
+func NewContextMenuContextMenuInfoClient(cc grpc.ClientConnInterface) *ContextMenuContextMenuInfoClient {
+	return &ContextMenuContextMenuInfoClient{
+		svc: pb.NewContextMenuContextMenuInfoServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextMenuContextMenuInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8258,6 +9012,17 @@ func (c *KeyboardShortcutInfoClient) WriteToParcel(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyboardShortcutInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyboardShortcutInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FocusFinderClient wraps the gRPC FocusFinderService client.
 type FocusFinderClient struct {
 	svc pb.FocusFinderServiceClient
@@ -8320,6 +9085,15 @@ func (c *FocusFinderClient) FindNextKeyboardNavigationCluster(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FocusFinderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8910,6 +9684,15 @@ func (c *StructureClient) SetWebDomain(ctx context.Context, arg0 string) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StructureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StructureHtmlInfoClient wraps the gRPC StructureHtmlInfoService client.
 type StructureHtmlInfoClient struct {
 	svc pb.StructureHtmlInfoServiceClient
@@ -8925,6 +9708,15 @@ func NewStructureHtmlInfoClient(cc grpc.ClientConnInterface) *StructureHtmlInfoC
 // GetTag calls the GetTag RPC.
 func (c *StructureHtmlInfoClient) GetTag(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetTag(ctx, &pb.GetTagRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StructureHtmlInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -9196,6 +9988,15 @@ func (c *DisplayCutoutBuilderClient) SetWaterfallInsets(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DisplayCutoutBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GravityClient wraps the gRPC GravityService client.
 type GravityClient struct {
 	svc pb.GravityServiceClient
@@ -9206,6 +10007,17 @@ func NewGravityClient(cc grpc.ClientConnInterface) *GravityClient {
 	return &GravityClient{
 		svc: pb.NewGravityServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GravityClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GravityToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Apply5 calls the Apply5 RPC.
@@ -9368,6 +10180,15 @@ func (c *ScrollFeedbackProviderClient) OnSnapToItem(ctx context.Context, arg0 in
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScrollFeedbackProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateProvider calls the CreateProvider RPC.
@@ -9782,6 +10603,36 @@ func (c *PropertyAnimatorClient) ZBy(ctx context.Context, arg0 float32) (int64, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PropertyAnimatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// HapticFeedbackConstantsClient wraps the gRPC HapticFeedbackConstantsService client.
+type HapticFeedbackConstantsClient struct {
+	svc pb.HapticFeedbackConstantsServiceClient
+}
+
+// NewHapticFeedbackConstantsClient creates a new HapticFeedbackConstants client.
+func NewHapticFeedbackConstantsClient(cc grpc.ClientConnInterface) *HapticFeedbackConstantsClient {
+	return &HapticFeedbackConstantsClient{
+		svc: pb.NewHapticFeedbackConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *HapticFeedbackConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceControlClient wraps the gRPC SurfaceControlService client.
 type SurfaceControlClient struct {
 	svc pb.SurfaceControlServiceClient
@@ -9932,6 +10783,15 @@ func (c *SurfaceControlBuilderClient) SetParent(ctx context.Context, arg0 int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceControlBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceControlJankDataClient wraps the gRPC SurfaceControlJankDataService client.
 type SurfaceControlJankDataClient struct {
 	svc pb.SurfaceControlJankDataServiceClient
@@ -9989,6 +10849,27 @@ func (c *SurfaceControlJankDataClient) ToString(ctx context.Context) (string, er
 	return resp.GetResult(), nil
 }
 
+// SurfaceControlOnJankDataListenerClient wraps the gRPC SurfaceControlOnJankDataListenerService client.
+type SurfaceControlOnJankDataListenerClient struct {
+	svc pb.SurfaceControlOnJankDataListenerServiceClient
+}
+
+// NewSurfaceControlOnJankDataListenerClient creates a new SurfaceControlOnJankDataListener client.
+func NewSurfaceControlOnJankDataListenerClient(cc grpc.ClientConnInterface) *SurfaceControlOnJankDataListenerClient {
+	return &SurfaceControlOnJankDataListenerClient{
+		svc: pb.NewSurfaceControlOnJankDataListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlOnJankDataListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceControlOnJankDataListenerRegistrationClient wraps the gRPC SurfaceControlOnJankDataListenerRegistrationService client.
 type SurfaceControlOnJankDataListenerRegistrationClient struct {
 	svc pb.SurfaceControlOnJankDataListenerRegistrationServiceClient
@@ -10013,6 +10894,15 @@ func (c *SurfaceControlOnJankDataListenerRegistrationClient) RemoveAfter(ctx con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlOnJankDataListenerRegistrationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SurfaceControlTransactionClient wraps the gRPC SurfaceControlTransactionService client.
@@ -10386,6 +11276,15 @@ func (c *SurfaceControlTransactionClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceControlTransactionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceControlTransactionCommittedListenerClient wraps the gRPC SurfaceControlTransactionCommittedListenerService client.
 type SurfaceControlTransactionCommittedListenerClient struct {
 	svc pb.SurfaceControlTransactionCommittedListenerServiceClient
@@ -10402,6 +11301,15 @@ func NewSurfaceControlTransactionCommittedListenerClient(cc grpc.ClientConnInter
 func (c *SurfaceControlTransactionCommittedListenerClient) OnTransactionCommitted(ctx context.Context) error {
 	_, err := c.svc.OnTransactionCommitted(ctx, &pb.OnTransactionCommittedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlTransactionCommittedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SurfaceControlTransactionStatsClient wraps the gRPC SurfaceControlTransactionStatsService client.
@@ -10430,6 +11338,36 @@ func (c *SurfaceControlTransactionStatsClient) GetPresentFence(ctx context.Conte
 	resp, err := c.svc.GetPresentFence(ctx, &pb.GetPresentFenceRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlTransactionStatsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SurfaceControlTrustedPresentationThresholdsClient wraps the gRPC SurfaceControlTrustedPresentationThresholdsService client.
+type SurfaceControlTrustedPresentationThresholdsClient struct {
+	svc pb.SurfaceControlTrustedPresentationThresholdsServiceClient
+}
+
+// NewSurfaceControlTrustedPresentationThresholdsClient creates a new SurfaceControlTrustedPresentationThresholds client.
+func NewSurfaceControlTrustedPresentationThresholdsClient(cc grpc.ClientConnInterface) *SurfaceControlTrustedPresentationThresholdsClient {
+	return &SurfaceControlTrustedPresentationThresholdsClient{
+		svc: pb.NewSurfaceControlTrustedPresentationThresholdsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlTrustedPresentationThresholdsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -10701,6 +11639,17 @@ func (c *ConfigurationClient) ShouldShowMenuShortcutsWhenKeyboardPresent(ctx con
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ConfigurationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ConfigurationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -11186,6 +12135,15 @@ func (c *ContentInfoBuilderClient) SetSource(ctx context.Context, arg0 int32) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputEventClient wraps the gRPC InputEventService client.
 type InputEventClient struct {
 	svc pb.InputEventServiceClient
@@ -11254,6 +12212,36 @@ func (c *InputEventClient) IsFromSource(ctx context.Context, arg0 int32) (bool, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InputEventClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PixelCopyClient wraps the gRPC PixelCopyService client.
+type PixelCopyClient struct {
+	svc pb.PixelCopyServiceClient
+}
+
+// NewPixelCopyClient creates a new PixelCopy client.
+func NewPixelCopyClient(cc grpc.ClientConnInterface) *PixelCopyClient {
+	return &PixelCopyClient{
+		svc: pb.NewPixelCopyServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PixelCopyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PixelCopyOnPixelCopyFinishedListenerClient wraps the gRPC PixelCopyOnPixelCopyFinishedListenerService client.
 type PixelCopyOnPixelCopyFinishedListenerClient struct {
 	svc pb.PixelCopyOnPixelCopyFinishedListenerServiceClient
@@ -11272,6 +12260,15 @@ func (c *PixelCopyOnPixelCopyFinishedListenerClient) OnPixelCopyFinished(ctx con
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PixelCopyOnPixelCopyFinishedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PixelCopyRequestClient wraps the gRPC PixelCopyRequestService client.
@@ -11304,6 +12301,15 @@ func (c *PixelCopyRequestClient) GetSourceRect(ctx context.Context) (int64, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PixelCopyRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PixelCopyResultClient wraps the gRPC PixelCopyResultService client.
 type PixelCopyResultClient struct {
 	svc pb.PixelCopyResultServiceClient
@@ -11330,6 +12336,15 @@ func (c *PixelCopyResultClient) GetStatus(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetStatus(ctx, &pb.GetStatusRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PixelCopyResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -11582,6 +12597,17 @@ func (c *TextureViewClient) UnlockCanvasAndPost(ctx context.Context, handle int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextureViewClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextureViewToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextureViewSurfaceTextureListenerClient wraps the gRPC TextureViewSurfaceTextureListenerService client.
 type TextureViewSurfaceTextureListenerClient struct {
 	svc pb.TextureViewSurfaceTextureListenerServiceClient
@@ -11631,6 +12657,15 @@ func (c *TextureViewSurfaceTextureListenerClient) OnSurfaceTextureUpdated(ctx co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextureViewSurfaceTextureListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowClient wraps the gRPC WindowService client.
@@ -12857,6 +13892,15 @@ func (c *WindowClient) UnregisterScrollCaptureCallback(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDefaultFeatures calls the GetDefaultFeatures RPC.
 func (c *WindowClient) GetDefaultFeatures(ctx context.Context, arg0 int64) (int32, error) {
 	resp, err := c.svc.GetDefaultFeatures(ctx, &pb.GetDefaultFeaturesRequest{
@@ -13108,6 +14152,15 @@ func (c *WindowCallbackClient) OnWindowStartingActionMode2_1(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowOnFrameMetricsAvailableListenerClient wraps the gRPC WindowOnFrameMetricsAvailableListenerService client.
 type WindowOnFrameMetricsAvailableListenerClient struct {
 	svc pb.WindowOnFrameMetricsAvailableListenerServiceClient
@@ -13130,6 +14183,15 @@ func (c *WindowOnFrameMetricsAvailableListenerClient) OnFrameMetricsAvailable(ct
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowOnFrameMetricsAvailableListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowOnRestrictedCaptionAreaChangedListenerClient wraps the gRPC WindowOnRestrictedCaptionAreaChangedListenerService client.
 type WindowOnRestrictedCaptionAreaChangedListenerClient struct {
 	svc pb.WindowOnRestrictedCaptionAreaChangedListenerServiceClient
@@ -13148,6 +14210,15 @@ func (c *WindowOnRestrictedCaptionAreaChangedListenerClient) OnRestrictedCaption
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowOnRestrictedCaptionAreaChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SearchEventClient wraps the gRPC SearchEventService client.
@@ -13173,6 +14244,17 @@ func (c *SearchEventClient) GetInputDevice(ctx context.Context, handle int64) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchEventClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SearchEventToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OutlineProviderClient wraps the gRPC OutlineProviderService client.
 type OutlineProviderClient struct {
 	svc pb.OutlineProviderServiceClient
@@ -13194,6 +14276,15 @@ func (c *OutlineProviderClient) GetOutline(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OutlineProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SoundEffectConstantsClient wraps the gRPC SoundEffectConstantsService client.
 type SoundEffectConstantsClient struct {
 	svc pb.SoundEffectConstantsServiceClient
@@ -13204,6 +14295,15 @@ func NewSoundEffectConstantsClient(cc grpc.ClientConnInterface) *SoundEffectCons
 	return &SoundEffectConstantsClient{
 		svc: pb.NewSoundEffectConstantsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SoundEffectConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetConstantForFocusDirection calls the GetConstantForFocusDirection RPC.
@@ -13361,6 +14461,17 @@ func (c *KeyboardShortcutGroupClient) WriteToParcel(ctx context.Context, handle 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyboardShortcutGroupClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyboardShortcutGroupToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ScrollCaptureCallbackClient wraps the gRPC ScrollCaptureCallbackService client.
 type ScrollCaptureCallbackClient struct {
 	svc pb.ScrollCaptureCallbackServiceClient
@@ -13389,6 +14500,15 @@ func (c *ScrollCaptureCallbackClient) OnScrollCaptureStart(ctx context.Context, 
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ScrollCaptureCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // VelocityTrackerClient wraps the gRPC VelocityTrackerService client.
@@ -13514,6 +14634,15 @@ func (c *VelocityTrackerClient) Recycle(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *VelocityTrackerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Obtain calls the Obtain RPC.
 func (c *VelocityTrackerClient) Obtain(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Obtain(ctx, &pb.ObtainRequest{})
@@ -13543,6 +14672,17 @@ func (c *MenuInflaterClient) Inflate(ctx context.Context, handle int64, arg0 int
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MenuInflaterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MenuInflaterToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // OrientationEventListenerClient wraps the gRPC OrientationEventListenerService client.
@@ -13584,6 +14724,15 @@ func (c *OrientationEventListenerClient) OnOrientationChanged(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OrientationEventListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // OrientationListenerClient wraps the gRPC OrientationListenerService client.
@@ -13636,6 +14785,15 @@ func (c *OrientationListenerClient) OnSensorChanged(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OrientationListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -13674,6 +14832,15 @@ func (c *ManagerClient) UpdateViewLayout(ctx context.Context, arg0 int64, arg1 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OnReceiveContentListenerClient wraps the gRPC OnReceiveContentListenerService client.
 type OnReceiveContentListenerClient struct {
 	svc pb.OnReceiveContentListenerServiceClient
@@ -13694,6 +14861,36 @@ func (c *OnReceiveContentListenerClient) OnReceiveContent(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OnReceiveContentListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InputQueueClient wraps the gRPC InputQueueService client.
+type InputQueueClient struct {
+	svc pb.InputQueueServiceClient
+}
+
+// NewInputQueueClient creates a new InputQueue client.
+func NewInputQueueClient(cc grpc.ClientConnInterface) *InputQueueClient {
+	return &InputQueueClient{
+		svc: pb.NewInputQueueServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InputQueueClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -13724,6 +14921,15 @@ func (c *InputQueueCallbackClient) OnInputQueueDestroyed(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputQueueCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ScrollCaptureTargetClient wraps the gRPC ScrollCaptureTargetService client.
@@ -13869,6 +15075,15 @@ func (c *WindowInsetsAnimationControlListenerClient) OnReady(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowInsetsAnimationControlListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowIdClient wraps the gRPC WindowIdService client.
 type WindowIdClient struct {
 	svc pb.WindowIdServiceClient
@@ -13981,6 +15196,15 @@ func (c *WindowIdFocusObserverClient) OnFocusLost(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WindowIdFocusObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WindowInsetsAnimationClient wraps the gRPC WindowInsetsAnimationService client.
 type WindowInsetsAnimationClient struct {
 	svc pb.WindowInsetsAnimationServiceClient
@@ -14075,6 +15299,17 @@ func (c *WindowInsetsAnimationClient) SetFraction(ctx context.Context, handle in
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowInsetsAnimationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WindowInsetsAnimationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowInsetsAnimationBoundsClient wraps the gRPC WindowInsetsAnimationBoundsService client.
@@ -14172,6 +15407,38 @@ func (c *WindowInsetsAnimationCallbackClient) OnStart(ctx context.Context, arg0 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WindowInsetsAnimationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InflateExceptionClient wraps the gRPC InflateExceptionService client.
+type InflateExceptionClient struct {
+	svc pb.InflateExceptionServiceClient
+}
+
+// NewInflateExceptionClient creates a new InflateException client.
+func NewInflateExceptionClient(cc grpc.ClientConnInterface) *InflateExceptionClient {
+	return &InflateExceptionClient{
+		svc: pb.NewInflateExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InflateExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InflateExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -14286,6 +15553,17 @@ func (c *StubClient) SetVisibility(ctx context.Context, handle int64, arg0 int32
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *StubClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StubToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StubOnInflateListenerClient wraps the gRPC StubOnInflateListenerService client.
 type StubOnInflateListenerClient struct {
 	svc pb.StubOnInflateListenerServiceClient
@@ -14305,6 +15583,15 @@ func (c *StubOnInflateListenerClient) OnInflate(ctx context.Context, arg0 int64,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StubOnInflateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DragEventClient wraps the gRPC DragEventService client.
@@ -14445,6 +15732,15 @@ func (c *DragAndDropPermissionsClient) WriteToParcel(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DragAndDropPermissionsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TouchDelegateClient wraps the gRPC TouchDelegateService client.
 type TouchDelegateClient struct {
 	svc pb.TouchDelegateServiceClient
@@ -14492,6 +15788,17 @@ func (c *TouchDelegateClient) OnTouchExplorationHoverEvent(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TouchDelegateClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TouchDelegateToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SurfaceControlInputReceiverClient wraps the gRPC SurfaceControlInputReceiverService client.
 type SurfaceControlInputReceiverClient struct {
 	svc pb.SurfaceControlInputReceiverServiceClient
@@ -14511,6 +15818,15 @@ func (c *SurfaceControlInputReceiverClient) OnInputEvent(ctx context.Context, ar
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SurfaceControlInputReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

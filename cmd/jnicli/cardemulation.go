@@ -96,6 +96,22 @@ var cardemulationHostNfcFServiceSendResponsePacketCmd = &cobra.Command{
 	},
 }
 
+var cardemulationHostNfcFServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHostNfcFServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var cardemulationNfcFCardEmulationCmd = &cobra.Command{
 	Use:   "nfc-f-card-emulation",
 	Short: "NfcFCardEmulationService operations",
@@ -243,6 +259,22 @@ var cardemulationNfcFCardEmulationUnregisterSystemCodeForServiceCmd = &cobra.Com
 	},
 }
 
+var cardemulationNfcFCardEmulationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNfcFCardEmulationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var cardemulationHostApduServiceCmd = &cobra.Command{
 	Use:   "host-apdu-service",
 	Short: "HostApduServiceService operations",
@@ -336,6 +368,22 @@ var cardemulationHostApduServiceSendResponseApduCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SendResponseApdu(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var cardemulationHostApduServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHostApduServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -809,6 +857,43 @@ var cardemulationCardEmulationUnsetPreferredServiceCmd = &cobra.Command{
 	},
 }
 
+var cardemulationCardEmulationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCardEmulationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var cardemulationCardEmulationNfcEventCallbackCmd = &cobra.Command{
+	Use:   "card-emulation-nfc-event-callback",
+	Short: "CardEmulationNfcEventCallbackService operations",
+}
+
+var cardemulationCardEmulationNfcEventCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCardEmulationNfcEventCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var cardemulationOffHostApduServiceCmd = &cobra.Command{
 	Use:   "off-host-apdu-service",
 	Short: "OffHostApduServiceService operations",
@@ -826,6 +911,22 @@ var cardemulationOffHostApduServiceOnBindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnBind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var cardemulationOffHostApduServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOffHostApduServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -982,6 +1083,7 @@ func init() {
 	cardemulationHostNfcFServiceCmd.AddCommand(cardemulationHostNfcFServiceProcessNfcFPacketCmd)
 	cardemulationHostNfcFServiceSendResponsePacketCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationHostNfcFServiceCmd.AddCommand(cardemulationHostNfcFServiceSendResponsePacketCmd)
+	cardemulationHostNfcFServiceCmd.AddCommand(cardemulationHostNfcFServiceToStringCmd)
 	cardemulationCmd.AddCommand(cardemulationHostNfcFServiceCmd)
 	cardemulationNfcFCardEmulationDisableServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationNfcFCardEmulationCmd.AddCommand(cardemulationNfcFCardEmulationDisableServiceCmd)
@@ -1000,6 +1102,7 @@ func init() {
 	cardemulationNfcFCardEmulationCmd.AddCommand(cardemulationNfcFCardEmulationSetNfcid2ForServiceCmd)
 	cardemulationNfcFCardEmulationUnregisterSystemCodeForServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationNfcFCardEmulationCmd.AddCommand(cardemulationNfcFCardEmulationUnregisterSystemCodeForServiceCmd)
+	cardemulationNfcFCardEmulationCmd.AddCommand(cardemulationNfcFCardEmulationToStringCmd)
 	cardemulationCmd.AddCommand(cardemulationNfcFCardEmulationCmd)
 	cardemulationHostApduServiceCmd.AddCommand(cardemulationHostApduServiceNotifyUnhandledCmd)
 	cardemulationHostApduServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1011,6 +1114,7 @@ func init() {
 	cardemulationHostApduServiceCmd.AddCommand(cardemulationHostApduServiceProcessCommandApduCmd)
 	cardemulationHostApduServiceSendResponseApduCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationHostApduServiceCmd.AddCommand(cardemulationHostApduServiceSendResponseApduCmd)
+	cardemulationHostApduServiceCmd.AddCommand(cardemulationHostApduServiceToStringCmd)
 	cardemulationCmd.AddCommand(cardemulationHostApduServiceCmd)
 	cardemulationCardEmulationCategoryAllowsForegroundPreferenceCmd.Flags().String("arg0", "", "arg0 (string)")
 	cardemulationCardEmulationCmd.AddCommand(cardemulationCardEmulationCategoryAllowsForegroundPreferenceCmd)
@@ -1066,9 +1170,13 @@ func init() {
 	cardemulationCardEmulationCmd.AddCommand(cardemulationCardEmulationUnsetOffHostForServiceCmd)
 	cardemulationCardEmulationUnsetPreferredServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationCardEmulationCmd.AddCommand(cardemulationCardEmulationUnsetPreferredServiceCmd)
+	cardemulationCardEmulationCmd.AddCommand(cardemulationCardEmulationToStringCmd)
 	cardemulationCmd.AddCommand(cardemulationCardEmulationCmd)
+	cardemulationCardEmulationNfcEventCallbackCmd.AddCommand(cardemulationCardEmulationNfcEventCallbackToStringCmd)
+	cardemulationCmd.AddCommand(cardemulationCardEmulationNfcEventCallbackCmd)
 	cardemulationOffHostApduServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cardemulationOffHostApduServiceCmd.AddCommand(cardemulationOffHostApduServiceOnBindCmd)
+	cardemulationOffHostApduServiceCmd.AddCommand(cardemulationOffHostApduServiceToStringCmd)
 	cardemulationCmd.AddCommand(cardemulationOffHostApduServiceCmd)
 	cardemulationPollingFrameCmd.AddCommand(cardemulationPollingFrameDescribeContentsCmd)
 	cardemulationPollingFrameCmd.AddCommand(cardemulationPollingFrameGetDataCmd)

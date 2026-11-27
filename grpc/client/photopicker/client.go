@@ -35,6 +35,15 @@ func (c *EmbeddedPhotoPickerProviderClient) OpenSession(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EmbeddedPhotoPickerProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EmbeddedPhotoPickerFeatureInfoClient wraps the gRPC EmbeddedPhotoPickerFeatureInfoService client.
 type EmbeddedPhotoPickerFeatureInfoClient struct {
 	svc pb.EmbeddedPhotoPickerFeatureInfoServiceClient
@@ -193,6 +202,15 @@ func (c *EmbeddedPhotoPickerFeatureInfoBuilderClient) SetThemeNightMode(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EmbeddedPhotoPickerFeatureInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EmbeddedPhotoPickerSessionClient wraps the gRPC EmbeddedPhotoPickerSessionService client.
 type EmbeddedPhotoPickerSessionClient struct {
 	svc pb.EmbeddedPhotoPickerSessionServiceClient
@@ -253,6 +271,15 @@ func (c *EmbeddedPhotoPickerSessionClient) NotifyVisibilityChanged(ctx context.C
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EmbeddedPhotoPickerSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EmbeddedPhotoPickerProviderFactoryClient wraps the gRPC EmbeddedPhotoPickerProviderFactoryService client.
 type EmbeddedPhotoPickerProviderFactoryClient struct {
 	svc pb.EmbeddedPhotoPickerProviderFactoryServiceClient
@@ -263,6 +290,15 @@ func NewEmbeddedPhotoPickerProviderFactoryClient(cc grpc.ClientConnInterface) *E
 	return &EmbeddedPhotoPickerProviderFactoryClient{
 		svc: pb.NewEmbeddedPhotoPickerProviderFactoryServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EmbeddedPhotoPickerProviderFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Create calls the Create RPC.
@@ -308,4 +344,13 @@ func (c *EmbeddedPhotoPickerClientClient) OnSessionOpened(ctx context.Context, a
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EmbeddedPhotoPickerClientClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

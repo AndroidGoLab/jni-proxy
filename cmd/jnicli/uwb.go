@@ -197,6 +197,22 @@ var uwbComplexChannelBuilderSetPreambleIndexCmd = &cobra.Command{
 	},
 }
 
+var uwbComplexChannelBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComplexChannelBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var uwbAddressCmd = &cobra.Command{
 	Use:   "address",
 	Short: "AddressService operations",
@@ -731,6 +747,22 @@ var uwbRangingParamsBuilderSetSubSessionKeyInfoCmd = &cobra.Command{
 	},
 }
 
+var uwbRangingParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRangingParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var uwbRangingCapabilitiesCmd = &cobra.Command{
 	Use:   "ranging-capabilities",
 	Short: "RangingCapabilitiesService operations",
@@ -999,6 +1031,7 @@ func init() {
 	uwbComplexChannelBuilderCmd.AddCommand(uwbComplexChannelBuilderSetChannelCmd)
 	uwbComplexChannelBuilderSetPreambleIndexCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	uwbComplexChannelBuilderCmd.AddCommand(uwbComplexChannelBuilderSetPreambleIndexCmd)
+	uwbComplexChannelBuilderCmd.AddCommand(uwbComplexChannelBuilderToStringCmd)
 	uwbCmd.AddCommand(uwbComplexChannelBuilderCmd)
 	uwbAddressCmd.AddCommand(uwbAddressDescribeContentsCmd)
 	uwbAddressEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1045,6 +1078,7 @@ func init() {
 	uwbRangingParamsBuilderCmd.AddCommand(uwbRangingParamsBuilderSetSubSessionIdCmd)
 	uwbRangingParamsBuilderSetSubSessionKeyInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	uwbRangingParamsBuilderCmd.AddCommand(uwbRangingParamsBuilderSetSubSessionKeyInfoCmd)
+	uwbRangingParamsBuilderCmd.AddCommand(uwbRangingParamsBuilderToStringCmd)
 	uwbCmd.AddCommand(uwbRangingParamsBuilderCmd)
 	uwbRangingCapabilitiesCmd.AddCommand(uwbRangingCapabilitiesDescribeContentsCmd)
 	uwbRangingCapabilitiesCmd.AddCommand(uwbRangingCapabilitiesGetMinimumRangingIntervalCmd)

@@ -644,6 +644,22 @@ var leScanFilterBuilderSetServiceUuid2_1Cmd = &cobra.Command{
 	},
 }
 
+var leScanFilterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanFilterBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leBluetoothLeScannerCmd = &cobra.Command{
 	Use:   "bluetooth-le-scanner",
 	Short: "BluetoothLeScannerService operations",
@@ -725,6 +741,22 @@ var leBluetoothLeScannerStopScan1_1Cmd = &cobra.Command{
 	},
 }
 
+var leBluetoothLeScannerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothLeScannerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leAdvertiseCallbackCmd = &cobra.Command{
 	Use:   "advertise-callback",
 	Short: "AdvertiseCallbackService operations",
@@ -761,6 +793,22 @@ var leAdvertiseCallbackOnStartSuccessCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnStartSuccess(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var leAdvertiseCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertiseCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1355,6 +1403,22 @@ var leAdvertisingSetCallbackOnScanResponseDataSetCmd = &cobra.Command{
 	},
 }
 
+var leAdvertisingSetCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertisingSetCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leScanResultCmd = &cobra.Command{
 	Use:   "scan-result",
 	Short: "ScanResultService operations",
@@ -1890,6 +1954,22 @@ var leBluetoothLeAdvertiserStopAdvertisingSetCmd = &cobra.Command{
 	},
 }
 
+var leBluetoothLeAdvertiserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBluetoothLeAdvertiserServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leAdvertiseDataCmd = &cobra.Command{
 	Use:   "advertise-data",
 	Short: "AdvertiseDataService operations",
@@ -2240,6 +2320,22 @@ var leAdvertiseDataBuilderSetIncludeTxPowerLevelCmd = &cobra.Command{
 	},
 }
 
+var leAdvertiseDataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertiseDataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leScanCallbackCmd = &cobra.Command{
 	Use:   "scan-callback",
 	Short: "ScanCallbackService operations",
@@ -2279,6 +2375,22 @@ var leScanCallbackOnScanResultCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnScanResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var leScanCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2361,6 +2473,22 @@ var lePeriodicAdvertisingParametersWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var lePeriodicAdvertisingParametersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPeriodicAdvertisingParametersServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var lePeriodicAdvertisingParametersBuilderCmd = &cobra.Command{
 	Use:   "periodic-advertising-parameters-builder",
 	Short: "PeriodicAdvertisingParametersBuilderService operations",
@@ -2413,6 +2541,22 @@ var lePeriodicAdvertisingParametersBuilderSetIntervalCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetInterval(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var lePeriodicAdvertisingParametersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPeriodicAdvertisingParametersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2652,6 +2796,25 @@ var leTransportBlockWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var leTransportBlockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransportBlockServiceClient(grpcConn)
+		req := &pb.TransportBlockToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leAdvertisingSetCmd = &cobra.Command{
 	Use:   "advertising-set",
 	Short: "AdvertisingSetService operations",
@@ -2789,6 +2952,22 @@ var leAdvertisingSetSetScanResponseDataCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetScanResponseData(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var leAdvertisingSetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertisingSetServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3051,6 +3230,22 @@ var leAdvertiseSettingsBuilderSetTxPowerLevelCmd = &cobra.Command{
 	},
 }
 
+var leAdvertiseSettingsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertiseSettingsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var leScanSettingsCmd = &cobra.Command{
 	Use:   "scan-settings",
 	Short: "ScanSettingsService operations",
@@ -3183,6 +3378,22 @@ var leScanSettingsWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var leScanSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3337,6 +3548,22 @@ var leScanSettingsBuilderSetScanModeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetScanMode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var leScanSettingsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanSettingsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3774,6 +4001,22 @@ var leAdvertisingSetParametersBuilderSetTxPowerLevelCmd = &cobra.Command{
 	},
 }
 
+var leAdvertisingSetParametersBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdvertisingSetParametersBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	leScanFilterCmd.AddCommand(leScanFilterDescribeContentsCmd)
 	leScanFilterEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -3836,6 +4079,7 @@ func init() {
 	leScanFilterBuilderSetServiceUuid2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leScanFilterBuilderSetServiceUuid2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	leScanFilterBuilderCmd.AddCommand(leScanFilterBuilderSetServiceUuid2_1Cmd)
+	leScanFilterBuilderCmd.AddCommand(leScanFilterBuilderToStringCmd)
 	leCmd.AddCommand(leScanFilterBuilderCmd)
 	leBluetoothLeScannerFlushPendingScanResultsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leBluetoothLeScannerCmd.AddCommand(leBluetoothLeScannerFlushPendingScanResultsCmd)
@@ -3845,11 +4089,13 @@ func init() {
 	leBluetoothLeScannerCmd.AddCommand(leBluetoothLeScannerStopScan1Cmd)
 	leBluetoothLeScannerStopScan1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leBluetoothLeScannerCmd.AddCommand(leBluetoothLeScannerStopScan1_1Cmd)
+	leBluetoothLeScannerCmd.AddCommand(leBluetoothLeScannerToStringCmd)
 	leCmd.AddCommand(leBluetoothLeScannerCmd)
 	leAdvertiseCallbackOnStartFailureCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leAdvertiseCallbackCmd.AddCommand(leAdvertiseCallbackOnStartFailureCmd)
 	leAdvertiseCallbackOnStartSuccessCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leAdvertiseCallbackCmd.AddCommand(leAdvertiseCallbackOnStartSuccessCmd)
+	leAdvertiseCallbackCmd.AddCommand(leAdvertiseCallbackToStringCmd)
 	leCmd.AddCommand(leAdvertiseCallbackCmd)
 	leTransportDiscoveryDataNewTransportDiscoveryDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leTransportDiscoveryDataCmd.AddCommand(leTransportDiscoveryDataNewTransportDiscoveryDataCmd)
@@ -3918,6 +4164,7 @@ func init() {
 	leAdvertisingSetCallbackOnScanResponseDataSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leAdvertisingSetCallbackOnScanResponseDataSetCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	leAdvertisingSetCallbackCmd.AddCommand(leAdvertisingSetCallbackOnScanResponseDataSetCmd)
+	leAdvertisingSetCallbackCmd.AddCommand(leAdvertisingSetCallbackToStringCmd)
 	leCmd.AddCommand(leAdvertisingSetCallbackCmd)
 	leScanResultNewScanResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leScanResultNewScanResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3991,6 +4238,7 @@ func init() {
 	leBluetoothLeAdvertiserCmd.AddCommand(leBluetoothLeAdvertiserStopAdvertisingCmd)
 	leBluetoothLeAdvertiserStopAdvertisingSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leBluetoothLeAdvertiserCmd.AddCommand(leBluetoothLeAdvertiserStopAdvertisingSetCmd)
+	leBluetoothLeAdvertiserCmd.AddCommand(leBluetoothLeAdvertiserToStringCmd)
 	leCmd.AddCommand(leBluetoothLeAdvertiserCmd)
 	leAdvertiseDataCmd.AddCommand(leAdvertiseDataDescribeContentsCmd)
 	leAdvertiseDataEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -4024,12 +4272,14 @@ func init() {
 	leAdvertiseDataBuilderCmd.AddCommand(leAdvertiseDataBuilderSetIncludeDeviceNameCmd)
 	leAdvertiseDataBuilderSetIncludeTxPowerLevelCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	leAdvertiseDataBuilderCmd.AddCommand(leAdvertiseDataBuilderSetIncludeTxPowerLevelCmd)
+	leAdvertiseDataBuilderCmd.AddCommand(leAdvertiseDataBuilderToStringCmd)
 	leCmd.AddCommand(leAdvertiseDataBuilderCmd)
 	leScanCallbackOnScanFailedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leScanCallbackCmd.AddCommand(leScanCallbackOnScanFailedCmd)
 	leScanCallbackOnScanResultCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leScanCallbackOnScanResultCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	leScanCallbackCmd.AddCommand(leScanCallbackOnScanResultCmd)
+	leScanCallbackCmd.AddCommand(leScanCallbackToStringCmd)
 	leCmd.AddCommand(leScanCallbackCmd)
 	lePeriodicAdvertisingParametersCmd.AddCommand(lePeriodicAdvertisingParametersDescribeContentsCmd)
 	lePeriodicAdvertisingParametersCmd.AddCommand(lePeriodicAdvertisingParametersGetIncludeTxPowerCmd)
@@ -4037,12 +4287,14 @@ func init() {
 	lePeriodicAdvertisingParametersWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	lePeriodicAdvertisingParametersWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	lePeriodicAdvertisingParametersCmd.AddCommand(lePeriodicAdvertisingParametersWriteToParcelCmd)
+	lePeriodicAdvertisingParametersCmd.AddCommand(lePeriodicAdvertisingParametersToStringCmd)
 	leCmd.AddCommand(lePeriodicAdvertisingParametersCmd)
 	lePeriodicAdvertisingParametersBuilderCmd.AddCommand(lePeriodicAdvertisingParametersBuilderBuildCmd)
 	lePeriodicAdvertisingParametersBuilderSetIncludeTxPowerCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	lePeriodicAdvertisingParametersBuilderCmd.AddCommand(lePeriodicAdvertisingParametersBuilderSetIncludeTxPowerCmd)
 	lePeriodicAdvertisingParametersBuilderSetIntervalCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	lePeriodicAdvertisingParametersBuilderCmd.AddCommand(lePeriodicAdvertisingParametersBuilderSetIntervalCmd)
+	lePeriodicAdvertisingParametersBuilderCmd.AddCommand(lePeriodicAdvertisingParametersBuilderToStringCmd)
 	leCmd.AddCommand(lePeriodicAdvertisingParametersBuilderCmd)
 	leTransportBlockNewTransportBlockCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leTransportBlockNewTransportBlockCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4072,6 +4324,8 @@ func init() {
 	leTransportBlockWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leTransportBlockWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	leTransportBlockCmd.AddCommand(leTransportBlockWriteToParcelCmd)
+	leTransportBlockToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	leTransportBlockCmd.AddCommand(leTransportBlockToStringCmd)
 	leCmd.AddCommand(leTransportBlockCmd)
 	leAdvertisingSetEnableAdvertisingCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	leAdvertisingSetEnableAdvertisingCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4089,6 +4343,7 @@ func init() {
 	leAdvertisingSetCmd.AddCommand(leAdvertisingSetSetPeriodicAdvertisingParametersCmd)
 	leAdvertisingSetSetScanResponseDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leAdvertisingSetCmd.AddCommand(leAdvertisingSetSetScanResponseDataCmd)
+	leAdvertisingSetCmd.AddCommand(leAdvertisingSetToStringCmd)
 	leCmd.AddCommand(leAdvertisingSetCmd)
 	leAdvertiseSettingsCmd.AddCommand(leAdvertiseSettingsDescribeContentsCmd)
 	leAdvertiseSettingsCmd.AddCommand(leAdvertiseSettingsGetModeCmd)
@@ -4112,6 +4367,7 @@ func init() {
 	leAdvertiseSettingsBuilderCmd.AddCommand(leAdvertiseSettingsBuilderSetTimeoutCmd)
 	leAdvertiseSettingsBuilderSetTxPowerLevelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leAdvertiseSettingsBuilderCmd.AddCommand(leAdvertiseSettingsBuilderSetTxPowerLevelCmd)
+	leAdvertiseSettingsBuilderCmd.AddCommand(leAdvertiseSettingsBuilderToStringCmd)
 	leCmd.AddCommand(leAdvertiseSettingsBuilderCmd)
 	leScanSettingsCmd.AddCommand(leScanSettingsDescribeContentsCmd)
 	leScanSettingsCmd.AddCommand(leScanSettingsGetCallbackTypeCmd)
@@ -4123,6 +4379,7 @@ func init() {
 	leScanSettingsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	leScanSettingsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	leScanSettingsCmd.AddCommand(leScanSettingsWriteToParcelCmd)
+	leScanSettingsCmd.AddCommand(leScanSettingsToStringCmd)
 	leCmd.AddCommand(leScanSettingsCmd)
 	leScanSettingsBuilderCmd.AddCommand(leScanSettingsBuilderBuildCmd)
 	leScanSettingsBuilderSetCallbackTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -4139,6 +4396,7 @@ func init() {
 	leScanSettingsBuilderCmd.AddCommand(leScanSettingsBuilderSetReportDelayCmd)
 	leScanSettingsBuilderSetScanModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leScanSettingsBuilderCmd.AddCommand(leScanSettingsBuilderSetScanModeCmd)
+	leScanSettingsBuilderCmd.AddCommand(leScanSettingsBuilderToStringCmd)
 	leCmd.AddCommand(leScanSettingsBuilderCmd)
 	leAdvertisingSetParametersCmd.AddCommand(leAdvertisingSetParametersDescribeContentsCmd)
 	leAdvertisingSetParametersCmd.AddCommand(leAdvertisingSetParametersGetIntervalCmd)
@@ -4177,6 +4435,7 @@ func init() {
 	leAdvertisingSetParametersBuilderCmd.AddCommand(leAdvertisingSetParametersBuilderSetSecondaryPhyCmd)
 	leAdvertisingSetParametersBuilderSetTxPowerLevelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	leAdvertisingSetParametersBuilderCmd.AddCommand(leAdvertisingSetParametersBuilderSetTxPowerLevelCmd)
+	leAdvertisingSetParametersBuilderCmd.AddCommand(leAdvertisingSetParametersBuilderToStringCmd)
 	leCmd.AddCommand(leAdvertisingSetParametersBuilderCmd)
 	rootCmd.AddCommand(leCmd)
 }

@@ -79,6 +79,13 @@ message Clone0_1Response {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewRoundRectShapeRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -133,6 +140,10 @@ message Clone0_3Response {
   int64 result = 1;
 }
 
+message RoundRectShapeToStringRequest {
+  int64 handle = 1;
+}
+
 message NewRectShapeRequest {
 }
 
@@ -165,6 +176,10 @@ message RectShapeHashCodeRequest {
 }
 
 message RectShapeClone0_1Request {
+  int64 handle = 1;
+}
+
+message RectShapeToStringRequest {
   int64 handle = 1;
 }
 
@@ -221,6 +236,10 @@ message ArcShapeClone0_1Request {
   int64 handle = 1;
 }
 
+message ArcShapeToStringRequest {
+  int64 handle = 1;
+}
+
 message NewOvalShapeRequest {
 }
 
@@ -244,6 +263,10 @@ message OvalShapeGetOutlineRequest {
 }
 
 message OvalShapeClone0_1Request {
+  int64 handle = 1;
+}
+
+message OvalShapeToStringRequest {
   int64 handle = 1;
 }
 
@@ -280,6 +303,10 @@ message PathShapeClone0_1Request {
   int64 handle = 1;
 }
 
+message PathShapeToStringRequest {
+  int64 handle = 1;
+}
+
 service ShapeService {
   rpc Clone0 (Clone0Request) returns (Clone0Response);
   rpc Draw (DrawRequest) returns (DrawResponse);
@@ -291,6 +318,7 @@ service ShapeService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc Resize (ResizeRequest) returns (ResizeResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RoundRectShapeService {
@@ -303,6 +331,7 @@ service RoundRectShapeService {
   rpc Clone0_1 (RoundRectShapeClone0_1Request) returns (Clone0_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
   rpc Clone0_3 (Clone0_3Request) returns (Clone0_3Response);
+  rpc ToString (RoundRectShapeToStringRequest) returns (ToStringResponse);
 }
 
 service RectShapeService {
@@ -314,6 +343,7 @@ service RectShapeService {
   rpc HashCode (RectShapeHashCodeRequest) returns (HashCodeResponse);
   rpc Clone0_1 (RectShapeClone0_1Request) returns (Clone0_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
+  rpc ToString (RectShapeToStringRequest) returns (ToStringResponse);
 }
 
 service ArcShapeService {
@@ -328,6 +358,7 @@ service ArcShapeService {
   rpc Clone0_1 (ArcShapeClone0_1Request) returns (Clone0_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
   rpc Clone0_3 (Clone0_3Request) returns (Clone0_3Response);
+  rpc ToString (ArcShapeToStringRequest) returns (ToStringResponse);
 }
 
 service OvalShapeService {
@@ -338,6 +369,7 @@ service OvalShapeService {
   rpc Clone0_1 (OvalShapeClone0_1Request) returns (Clone0_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
   rpc Clone0_3 (Clone0_3Request) returns (Clone0_3Response);
+  rpc ToString (OvalShapeToStringRequest) returns (ToStringResponse);
 }
 
 service PathShapeService {
@@ -348,4 +380,5 @@ service PathShapeService {
   rpc HashCode (PathShapeHashCodeRequest) returns (HashCodeResponse);
   rpc Clone0_1 (PathShapeClone0_1Request) returns (Clone0_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
+  rpc ToString (PathShapeToStringRequest) returns (ToStringResponse);
 }

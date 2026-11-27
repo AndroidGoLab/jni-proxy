@@ -295,6 +295,22 @@ var cameraManagerUnregisterTorchCallbackCmd = &cobra.Command{
 	},
 }
 
+var cameraManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var cameraManagerAvailabilityCallbackCmd = &cobra.Command{
 	Use:   "manager-availability-callback",
 	Short: "ManagerAvailabilityCallbackService operations",
@@ -398,6 +414,22 @@ var cameraManagerAvailabilityCallbackOnPhysicalCameraUnavailableCmd = &cobra.Com
 	},
 }
 
+var cameraManagerAvailabilityCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAvailabilityCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var cameraManagerTorchCallbackCmd = &cobra.Command{
 	Use:   "manager-torch-callback",
 	Short: "ManagerTorchCallbackService operations",
@@ -466,6 +498,22 @@ var cameraManagerTorchCallbackOnTorchStrengthLevelChangedCmd = &cobra.Command{
 	},
 }
 
+var cameraManagerTorchCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerTorchCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	cameraManagerGetCameraCharacteristicsCmd.Flags().String("arg0", "", "arg0 (string)")
 	cameraManagerCmd.AddCommand(cameraManagerGetCameraCharacteristicsCmd)
@@ -499,6 +547,7 @@ func init() {
 	cameraManagerCmd.AddCommand(cameraManagerUnregisterAvailabilityCallbackCmd)
 	cameraManagerUnregisterTorchCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	cameraManagerCmd.AddCommand(cameraManagerUnregisterTorchCallbackCmd)
+	cameraManagerCmd.AddCommand(cameraManagerToStringCmd)
 	cameraCmd.AddCommand(cameraManagerCmd)
 	cameraManagerAvailabilityCallbackCmd.AddCommand(cameraManagerAvailabilityCallbackOnCameraAccessPrioritiesChangedCmd)
 	cameraManagerAvailabilityCallbackOnCameraAvailableCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -511,6 +560,7 @@ func init() {
 	cameraManagerAvailabilityCallbackOnPhysicalCameraUnavailableCmd.Flags().String("arg0", "", "arg0 (string)")
 	cameraManagerAvailabilityCallbackOnPhysicalCameraUnavailableCmd.Flags().String("arg1", "", "arg1 (string)")
 	cameraManagerAvailabilityCallbackCmd.AddCommand(cameraManagerAvailabilityCallbackOnPhysicalCameraUnavailableCmd)
+	cameraManagerAvailabilityCallbackCmd.AddCommand(cameraManagerAvailabilityCallbackToStringCmd)
 	cameraCmd.AddCommand(cameraManagerAvailabilityCallbackCmd)
 	cameraManagerTorchCallbackOnTorchModeChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	cameraManagerTorchCallbackOnTorchModeChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -520,6 +570,7 @@ func init() {
 	cameraManagerTorchCallbackOnTorchStrengthLevelChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	cameraManagerTorchCallbackOnTorchStrengthLevelChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	cameraManagerTorchCallbackCmd.AddCommand(cameraManagerTorchCallbackOnTorchStrengthLevelChangedCmd)
+	cameraManagerTorchCallbackCmd.AddCommand(cameraManagerTorchCallbackToStringCmd)
 	cameraCmd.AddCommand(cameraManagerTorchCallbackCmd)
 	rootCmd.AddCommand(cameraCmd)
 }

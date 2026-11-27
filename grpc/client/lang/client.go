@@ -9,6 +9,69 @@ import (
 	"google.golang.org/grpc"
 )
 
+// UCharacterEnumsClient wraps the gRPC UCharacterEnumsService client.
+type UCharacterEnumsClient struct {
+	svc pb.UCharacterEnumsServiceClient
+}
+
+// NewUCharacterEnumsClient creates a new UCharacterEnums client.
+func NewUCharacterEnumsClient(cc grpc.ClientConnInterface) *UCharacterEnumsClient {
+	return &UCharacterEnumsClient{
+		svc: pb.NewUCharacterEnumsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterEnumsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterEnumsECharacterCategoryClient wraps the gRPC UCharacterEnumsECharacterCategoryService client.
+type UCharacterEnumsECharacterCategoryClient struct {
+	svc pb.UCharacterEnumsECharacterCategoryServiceClient
+}
+
+// NewUCharacterEnumsECharacterCategoryClient creates a new UCharacterEnumsECharacterCategory client.
+func NewUCharacterEnumsECharacterCategoryClient(cc grpc.ClientConnInterface) *UCharacterEnumsECharacterCategoryClient {
+	return &UCharacterEnumsECharacterCategoryClient{
+		svc: pb.NewUCharacterEnumsECharacterCategoryServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterEnumsECharacterCategoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterEnumsECharacterDirectionClient wraps the gRPC UCharacterEnumsECharacterDirectionService client.
+type UCharacterEnumsECharacterDirectionClient struct {
+	svc pb.UCharacterEnumsECharacterDirectionServiceClient
+}
+
+// NewUCharacterEnumsECharacterDirectionClient creates a new UCharacterEnumsECharacterDirection client.
+func NewUCharacterEnumsECharacterDirectionClient(cc grpc.ClientConnInterface) *UCharacterEnumsECharacterDirectionClient {
+	return &UCharacterEnumsECharacterDirectionClient{
+		svc: pb.NewUCharacterEnumsECharacterDirectionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterEnumsECharacterDirectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UCharacterCategoryClient wraps the gRPC UCharacterCategoryService client.
 type UCharacterCategoryClient struct {
 	svc pb.UCharacterCategoryServiceClient
@@ -23,7 +86,7 @@ func NewUCharacterCategoryClient(cc grpc.ClientConnInterface) *UCharacterCategor
 
 // ToString calls the ToString RPC.
 func (c *UCharacterCategoryClient) ToString(ctx context.Context, arg0 int32) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.UCharacterCategoryToStringRequest{
 		Arg0: arg0,
 	})
 	if err != nil {
@@ -42,6 +105,15 @@ func NewUScriptClient(cc grpc.ClientConnInterface) *UScriptClient {
 	return &UScriptClient{
 		svc: pb.NewUScriptServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UScriptClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BreaksBetweenLetters calls the BreaksBetweenLetters RPC.
@@ -212,6 +284,15 @@ func NewUScriptScriptUsageClient(cc grpc.ClientConnInterface) *UScriptScriptUsag
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *UScriptScriptUsageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *UScriptScriptUsageClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -232,6 +313,48 @@ func (c *UScriptScriptUsageClient) ValueOf(ctx context.Context, arg0 string) (in
 	return resp.GetResult(), nil
 }
 
+// UPropertyClient wraps the gRPC UPropertyService client.
+type UPropertyClient struct {
+	svc pb.UPropertyServiceClient
+}
+
+// NewUPropertyClient creates a new UProperty client.
+func NewUPropertyClient(cc grpc.ClientConnInterface) *UPropertyClient {
+	return &UPropertyClient{
+		svc: pb.NewUPropertyServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UPropertyClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UPropertyNameChoiceClient wraps the gRPC UPropertyNameChoiceService client.
+type UPropertyNameChoiceClient struct {
+	svc pb.UPropertyNameChoiceServiceClient
+}
+
+// NewUPropertyNameChoiceClient creates a new UPropertyNameChoice client.
+func NewUPropertyNameChoiceClient(cc grpc.ClientConnInterface) *UPropertyNameChoiceClient {
+	return &UPropertyNameChoiceClient{
+		svc: pb.NewUPropertyNameChoiceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UPropertyNameChoiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UCharacterDirectionClient wraps the gRPC UCharacterDirectionService client.
 type UCharacterDirectionClient struct {
 	svc pb.UCharacterDirectionServiceClient
@@ -246,7 +369,7 @@ func NewUCharacterDirectionClient(cc grpc.ClientConnInterface) *UCharacterDirect
 
 // ToString calls the ToString RPC.
 func (c *UCharacterDirectionClient) ToString(ctx context.Context, arg0 int32) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.UCharacterDirectionToStringRequest{
 		Arg0: arg0,
 	})
 	if err != nil {
@@ -1326,7 +1449,7 @@ func (c *UCharacterClient) ToLowerCase2_3(ctx context.Context, arg0 int64, arg1 
 
 // ToString calls the ToString RPC.
 func (c *UCharacterClient) ToString(ctx context.Context, arg0 int32) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.UCharacterToStringRequest{
 		Arg0: arg0,
 	})
 	if err != nil {
@@ -1458,6 +1581,258 @@ func (c *UCharacterClient) ToUpperCase2_3(ctx context.Context, arg0 int64, arg1 
 	return resp.GetResult(), nil
 }
 
+// UCharacterBidiPairedBracketTypeClient wraps the gRPC UCharacterBidiPairedBracketTypeService client.
+type UCharacterBidiPairedBracketTypeClient struct {
+	svc pb.UCharacterBidiPairedBracketTypeServiceClient
+}
+
+// NewUCharacterBidiPairedBracketTypeClient creates a new UCharacterBidiPairedBracketType client.
+func NewUCharacterBidiPairedBracketTypeClient(cc grpc.ClientConnInterface) *UCharacterBidiPairedBracketTypeClient {
+	return &UCharacterBidiPairedBracketTypeClient{
+		svc: pb.NewUCharacterBidiPairedBracketTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterBidiPairedBracketTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterDecompositionTypeClient wraps the gRPC UCharacterDecompositionTypeService client.
+type UCharacterDecompositionTypeClient struct {
+	svc pb.UCharacterDecompositionTypeServiceClient
+}
+
+// NewUCharacterDecompositionTypeClient creates a new UCharacterDecompositionType client.
+func NewUCharacterDecompositionTypeClient(cc grpc.ClientConnInterface) *UCharacterDecompositionTypeClient {
+	return &UCharacterDecompositionTypeClient{
+		svc: pb.NewUCharacterDecompositionTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterDecompositionTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterEastAsianWidthClient wraps the gRPC UCharacterEastAsianWidthService client.
+type UCharacterEastAsianWidthClient struct {
+	svc pb.UCharacterEastAsianWidthServiceClient
+}
+
+// NewUCharacterEastAsianWidthClient creates a new UCharacterEastAsianWidth client.
+func NewUCharacterEastAsianWidthClient(cc grpc.ClientConnInterface) *UCharacterEastAsianWidthClient {
+	return &UCharacterEastAsianWidthClient{
+		svc: pb.NewUCharacterEastAsianWidthServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterEastAsianWidthClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterGraphemeClusterBreakClient wraps the gRPC UCharacterGraphemeClusterBreakService client.
+type UCharacterGraphemeClusterBreakClient struct {
+	svc pb.UCharacterGraphemeClusterBreakServiceClient
+}
+
+// NewUCharacterGraphemeClusterBreakClient creates a new UCharacterGraphemeClusterBreak client.
+func NewUCharacterGraphemeClusterBreakClient(cc grpc.ClientConnInterface) *UCharacterGraphemeClusterBreakClient {
+	return &UCharacterGraphemeClusterBreakClient{
+		svc: pb.NewUCharacterGraphemeClusterBreakServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterGraphemeClusterBreakClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterHangulSyllableTypeClient wraps the gRPC UCharacterHangulSyllableTypeService client.
+type UCharacterHangulSyllableTypeClient struct {
+	svc pb.UCharacterHangulSyllableTypeServiceClient
+}
+
+// NewUCharacterHangulSyllableTypeClient creates a new UCharacterHangulSyllableType client.
+func NewUCharacterHangulSyllableTypeClient(cc grpc.ClientConnInterface) *UCharacterHangulSyllableTypeClient {
+	return &UCharacterHangulSyllableTypeClient{
+		svc: pb.NewUCharacterHangulSyllableTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterHangulSyllableTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterIndicPositionalCategoryClient wraps the gRPC UCharacterIndicPositionalCategoryService client.
+type UCharacterIndicPositionalCategoryClient struct {
+	svc pb.UCharacterIndicPositionalCategoryServiceClient
+}
+
+// NewUCharacterIndicPositionalCategoryClient creates a new UCharacterIndicPositionalCategory client.
+func NewUCharacterIndicPositionalCategoryClient(cc grpc.ClientConnInterface) *UCharacterIndicPositionalCategoryClient {
+	return &UCharacterIndicPositionalCategoryClient{
+		svc: pb.NewUCharacterIndicPositionalCategoryServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterIndicPositionalCategoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterIndicSyllabicCategoryClient wraps the gRPC UCharacterIndicSyllabicCategoryService client.
+type UCharacterIndicSyllabicCategoryClient struct {
+	svc pb.UCharacterIndicSyllabicCategoryServiceClient
+}
+
+// NewUCharacterIndicSyllabicCategoryClient creates a new UCharacterIndicSyllabicCategory client.
+func NewUCharacterIndicSyllabicCategoryClient(cc grpc.ClientConnInterface) *UCharacterIndicSyllabicCategoryClient {
+	return &UCharacterIndicSyllabicCategoryClient{
+		svc: pb.NewUCharacterIndicSyllabicCategoryServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterIndicSyllabicCategoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterJoiningGroupClient wraps the gRPC UCharacterJoiningGroupService client.
+type UCharacterJoiningGroupClient struct {
+	svc pb.UCharacterJoiningGroupServiceClient
+}
+
+// NewUCharacterJoiningGroupClient creates a new UCharacterJoiningGroup client.
+func NewUCharacterJoiningGroupClient(cc grpc.ClientConnInterface) *UCharacterJoiningGroupClient {
+	return &UCharacterJoiningGroupClient{
+		svc: pb.NewUCharacterJoiningGroupServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterJoiningGroupClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterJoiningTypeClient wraps the gRPC UCharacterJoiningTypeService client.
+type UCharacterJoiningTypeClient struct {
+	svc pb.UCharacterJoiningTypeServiceClient
+}
+
+// NewUCharacterJoiningTypeClient creates a new UCharacterJoiningType client.
+func NewUCharacterJoiningTypeClient(cc grpc.ClientConnInterface) *UCharacterJoiningTypeClient {
+	return &UCharacterJoiningTypeClient{
+		svc: pb.NewUCharacterJoiningTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterJoiningTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterLineBreakClient wraps the gRPC UCharacterLineBreakService client.
+type UCharacterLineBreakClient struct {
+	svc pb.UCharacterLineBreakServiceClient
+}
+
+// NewUCharacterLineBreakClient creates a new UCharacterLineBreak client.
+func NewUCharacterLineBreakClient(cc grpc.ClientConnInterface) *UCharacterLineBreakClient {
+	return &UCharacterLineBreakClient{
+		svc: pb.NewUCharacterLineBreakServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterLineBreakClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterNumericTypeClient wraps the gRPC UCharacterNumericTypeService client.
+type UCharacterNumericTypeClient struct {
+	svc pb.UCharacterNumericTypeServiceClient
+}
+
+// NewUCharacterNumericTypeClient creates a new UCharacterNumericType client.
+func NewUCharacterNumericTypeClient(cc grpc.ClientConnInterface) *UCharacterNumericTypeClient {
+	return &UCharacterNumericTypeClient{
+		svc: pb.NewUCharacterNumericTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterNumericTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterSentenceBreakClient wraps the gRPC UCharacterSentenceBreakService client.
+type UCharacterSentenceBreakClient struct {
+	svc pb.UCharacterSentenceBreakServiceClient
+}
+
+// NewUCharacterSentenceBreakClient creates a new UCharacterSentenceBreak client.
+func NewUCharacterSentenceBreakClient(cc grpc.ClientConnInterface) *UCharacterSentenceBreakClient {
+	return &UCharacterSentenceBreakClient{
+		svc: pb.NewUCharacterSentenceBreakServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterSentenceBreakClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UCharacterUnicodeBlockClient wraps the gRPC UCharacterUnicodeBlockService client.
 type UCharacterUnicodeBlockClient struct {
 	svc pb.UCharacterUnicodeBlockServiceClient
@@ -1475,6 +1850,15 @@ func (c *UCharacterUnicodeBlockClient) GetID(ctx context.Context) (int32, error)
 	resp, err := c.svc.GetID(ctx, &pb.GetIDRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterUnicodeBlockClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1508,6 +1892,48 @@ func (c *UCharacterUnicodeBlockClient) Of(ctx context.Context, arg0 int32) (int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterVerticalOrientationClient wraps the gRPC UCharacterVerticalOrientationService client.
+type UCharacterVerticalOrientationClient struct {
+	svc pb.UCharacterVerticalOrientationServiceClient
+}
+
+// NewUCharacterVerticalOrientationClient creates a new UCharacterVerticalOrientation client.
+func NewUCharacterVerticalOrientationClient(cc grpc.ClientConnInterface) *UCharacterVerticalOrientationClient {
+	return &UCharacterVerticalOrientationClient{
+		svc: pb.NewUCharacterVerticalOrientationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterVerticalOrientationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UCharacterWordBreakClient wraps the gRPC UCharacterWordBreakService client.
+type UCharacterWordBreakClient struct {
+	svc pb.UCharacterWordBreakServiceClient
+}
+
+// NewUCharacterWordBreakClient creates a new UCharacterWordBreak client.
+func NewUCharacterWordBreakClient(cc grpc.ClientConnInterface) *UCharacterWordBreakClient {
+	return &UCharacterWordBreakClient{
+		svc: pb.NewUCharacterWordBreakServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UCharacterWordBreakClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

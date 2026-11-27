@@ -314,6 +314,25 @@ var quicksettingsTileServiceUnlockAndRunCmd = &cobra.Command{
 	},
 }
 
+var quicksettingsTileServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTileServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var quicksettingsTileServiceRequestListeningStateCmd = &cobra.Command{
 	Use:   "request-listening-state",
 	Short: "RequestListeningState RPC",
@@ -643,6 +662,22 @@ var quicksettingsTileWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var quicksettingsTileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTileServiceClient(grpcConn)
+		req := &pb.TileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	quicksettingsTileServiceCmd.AddCommand(quicksettingsTileServiceNewTileServiceCmd)
 	quicksettingsTileServiceGetQsTileCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -678,6 +713,8 @@ func init() {
 	quicksettingsTileServiceUnlockAndRunCmd.Flags().Int64("handle", 0, "handle (int64)")
 	quicksettingsTileServiceUnlockAndRunCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quicksettingsTileServiceCmd.AddCommand(quicksettingsTileServiceUnlockAndRunCmd)
+	quicksettingsTileServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	quicksettingsTileServiceCmd.AddCommand(quicksettingsTileServiceToStringCmd)
 	quicksettingsTileServiceRequestListeningStateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	quicksettingsTileServiceRequestListeningStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quicksettingsTileServiceRequestListeningStateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -709,6 +746,7 @@ func init() {
 	quicksettingsTileWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	quicksettingsTileWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	quicksettingsTileCmd.AddCommand(quicksettingsTileWriteToParcelCmd)
+	quicksettingsTileCmd.AddCommand(quicksettingsTileToStringCmd)
 	quicksettingsCmd.AddCommand(quicksettingsTileCmd)
 	rootCmd.AddCommand(quicksettingsCmd)
 }

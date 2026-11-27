@@ -333,6 +333,15 @@ func (c *AccessibilityButtonControllerClient) UnregisterAccessibilityButtonCallb
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AccessibilityButtonControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityButtonControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessibilityButtonControllerAccessibilityButtonCallbackClient wraps the gRPC AccessibilityButtonControllerAccessibilityButtonCallbackService client.
 type AccessibilityButtonControllerAccessibilityButtonCallbackClient struct {
 	svc pb.AccessibilityButtonControllerAccessibilityButtonCallbackServiceClient
@@ -360,6 +369,15 @@ func (c *AccessibilityButtonControllerAccessibilityButtonCallbackClient) OnClick
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessibilityButtonControllerAccessibilityButtonCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityButtonControllerAccessibilityButtonCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputMethodClient wraps the gRPC InputMethodService client.
@@ -437,6 +455,17 @@ func (c *InputMethodClient) OnUpdateSelection(ctx context.Context, handle int64,
 		Arg5:   arg5,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputMethodAccessibilityInputConnectionClient wraps the gRPC InputMethodAccessibilityInputConnectionService client.
@@ -533,6 +562,15 @@ func (c *InputMethodAccessibilityInputConnectionClient) SetSelection(ctx context
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodAccessibilityInputConnectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputMethodAccessibilityInputConnectionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AccessibilityServiceClient wraps the gRPC AccessibilityServiceService client.
@@ -945,6 +983,15 @@ func (c *AccessibilityServiceClient) TakeScreenshotOfWindow(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessibilityServiceGestureResultCallbackClient wraps the gRPC AccessibilityServiceGestureResultCallbackService client.
 type AccessibilityServiceGestureResultCallbackClient struct {
 	svc pb.AccessibilityServiceGestureResultCallbackServiceClient
@@ -971,6 +1018,15 @@ func (c *AccessibilityServiceGestureResultCallbackClient) OnCompleted(ctx contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceGestureResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceGestureResultCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AccessibilityServiceMagnificationControllerClient wraps the gRPC AccessibilityServiceMagnificationControllerService client.
@@ -1117,6 +1173,15 @@ func (c *AccessibilityServiceMagnificationControllerClient) SetScale(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceMagnificationControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceMagnificationControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessibilityServiceScreenshotResultClient wraps the gRPC AccessibilityServiceScreenshotResultService client.
 type AccessibilityServiceScreenshotResultClient struct {
 	svc pb.AccessibilityServiceScreenshotResultServiceClient
@@ -1152,6 +1217,15 @@ func (c *AccessibilityServiceScreenshotResultClient) GetTimestamp(ctx context.Co
 	resp, err := c.svc.GetTimestamp(ctx, &pb.GetTimestampRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceScreenshotResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceScreenshotResultToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1230,6 +1304,15 @@ func (c *AccessibilityServiceSoftKeyboardControllerClient) SwitchToInputMethod(c
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceSoftKeyboardControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceSoftKeyboardControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessibilityServiceTakeScreenshotCallbackClient wraps the gRPC AccessibilityServiceTakeScreenshotCallbackService client.
 type AccessibilityServiceTakeScreenshotCallbackClient struct {
 	svc pb.AccessibilityServiceTakeScreenshotCallbackServiceClient
@@ -1256,6 +1339,15 @@ func (c *AccessibilityServiceTakeScreenshotCallbackClient) OnSuccess(ctx context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessibilityServiceTakeScreenshotCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessibilityServiceTakeScreenshotCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FingerprintGestureControllerClient wraps the gRPC FingerprintGestureControllerService client.
@@ -1287,6 +1379,15 @@ func (c *FingerprintGestureControllerClient) UnregisterFingerprintGestureCallbac
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *FingerprintGestureControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FingerprintGestureControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FingerprintGestureControllerFingerprintGestureCallbackClient wraps the gRPC FingerprintGestureControllerFingerprintGestureCallbackService client.
 type FingerprintGestureControllerFingerprintGestureCallbackClient struct {
 	svc pb.FingerprintGestureControllerFingerprintGestureCallbackServiceClient
@@ -1313,6 +1414,15 @@ func (c *FingerprintGestureControllerFingerprintGestureCallbackClient) OnGesture
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *FingerprintGestureControllerFingerprintGestureCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FingerprintGestureControllerFingerprintGestureCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MagnificationConfigClient wraps the gRPC MagnificationConfigService client.
@@ -1475,6 +1585,15 @@ func (c *MagnificationConfigBuilderClient) SetScale(ctx context.Context, arg0 fl
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MagnificationConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MagnificationConfigBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GestureDescriptionClient wraps the gRPC GestureDescriptionService client.
 type GestureDescriptionClient struct {
 	svc pb.GestureDescriptionServiceClient
@@ -1512,6 +1631,15 @@ func (c *GestureDescriptionClient) GetStrokeCount(ctx context.Context) (int32, e
 	resp, err := c.svc.GetStrokeCount(ctx, &pb.GetStrokeCountRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureDescriptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GestureDescriptionToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1577,6 +1705,15 @@ func (c *GestureDescriptionBuilderClient) SetDisplayId(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GestureDescriptionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GestureDescriptionBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GestureDescriptionStrokeDescriptionClient wraps the gRPC GestureDescriptionStrokeDescriptionService client.
 type GestureDescriptionStrokeDescriptionClient struct {
 	svc pb.GestureDescriptionStrokeDescriptionServiceClient
@@ -1635,6 +1772,15 @@ func (c *GestureDescriptionStrokeDescriptionClient) WillContinue(ctx context.Con
 	resp, err := c.svc.WillContinue(ctx, &pb.WillContinueRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GestureDescriptionStrokeDescriptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GestureDescriptionStrokeDescriptionToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1801,6 +1947,15 @@ func (c *BrailleDisplayControllerClient) Write(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BrailleDisplayControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BrailleDisplayControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BrailleDisplayControllerBrailleDisplayCallbackClient wraps the gRPC BrailleDisplayControllerBrailleDisplayCallbackService client.
 type BrailleDisplayControllerBrailleDisplayCallbackClient struct {
 	svc pb.BrailleDisplayControllerBrailleDisplayCallbackServiceClient
@@ -1841,6 +1996,15 @@ func (c *BrailleDisplayControllerBrailleDisplayCallbackClient) OnInput(ctx conte
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BrailleDisplayControllerBrailleDisplayCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BrailleDisplayControllerBrailleDisplayCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TouchInteractionControllerClient wraps the gRPC TouchInteractionControllerService client.
@@ -1940,6 +2104,15 @@ func (c *TouchInteractionControllerClient) UnregisterCallback(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TouchInteractionControllerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TouchInteractionControllerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StateToString calls the StateToString RPC.
 func (c *TouchInteractionControllerClient) StateToString(ctx context.Context, arg0 int32) (string, error) {
 	resp, err := c.svc.StateToString(ctx, &pb.StateToStringRequest{
@@ -1977,4 +2150,13 @@ func (c *TouchInteractionControllerCallbackClient) OnStateChanged(ctx context.Co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TouchInteractionControllerCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TouchInteractionControllerCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

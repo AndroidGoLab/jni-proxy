@@ -47,6 +47,17 @@ func (c *QwertyKeyListenerClient) OnKeyDown(ctx context.Context, handle int64, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *QwertyKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *QwertyKeyListenerClient) GetInstance(ctx context.Context, handle int64, arg0 bool, arg1 int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{
@@ -239,6 +250,17 @@ func (c *BaseMovementMethodClient) PreviousParagraph(ctx context.Context, handle
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BaseMovementMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SingleLineTransformationMethodClient wraps the gRPC SingleLineTransformationMethodService client.
 type SingleLineTransformationMethodClient struct {
 	svc pb.SingleLineTransformationMethodServiceClient
@@ -249,6 +271,17 @@ func NewSingleLineTransformationMethodClient(cc grpc.ClientConnInterface) *Singl
 	return &SingleLineTransformationMethodClient{
 		svc: pb.NewSingleLineTransformationMethodServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SingleLineTransformationMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetInstance calls the GetInstance RPC.
@@ -296,6 +329,15 @@ func (c *ReplacementTransformationMethodClient) OnFocusChanged(ctx context.Conte
 		Arg4: arg4,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ReplacementTransformationMethodClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ReplacementTransformationMethodToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // BaseKeyListenerClient wraps the gRPC BaseKeyListenerService client.
@@ -365,6 +407,15 @@ func (c *BaseKeyListenerClient) OnKeyOther(ctx context.Context, arg0 int64, arg1
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BaseKeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BaseKeyListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TransformationMethodClient wraps the gRPC TransformationMethodService client.
 type TransformationMethodClient struct {
 	svc pb.TransformationMethodServiceClient
@@ -399,6 +450,15 @@ func (c *TransformationMethodClient) OnFocusChanged(ctx context.Context, arg0 in
 		Arg4: arg4,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TransformationMethodClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TransformationMethodToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MetaKeyKeyListenerClient wraps the gRPC MetaKeyKeyListenerService client.
@@ -459,6 +519,15 @@ func (c *MetaKeyKeyListenerClient) OnKeyUp(ctx context.Context, arg0 int64, arg1
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MetaKeyKeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MetaKeyKeyListenerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -702,6 +771,17 @@ func (c *PasswordTransformationMethodClient) OnTextChanged(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PasswordTransformationMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *PasswordTransformationMethodClient) GetInstance(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.PasswordTransformationMethodGetInstanceRequest{
@@ -797,6 +877,17 @@ func (c *ArrowKeyMovementMethodClient) PreviousParagraph(ctx context.Context, ha
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ArrowKeyMovementMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *ArrowKeyMovementMethodClient) GetInstance(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.ArrowKeyMovementMethodGetInstanceRequest{
@@ -827,6 +918,17 @@ func (c *DateTimeKeyListenerClient) GetInputType(ctx context.Context, handle int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DateTimeKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -891,6 +993,17 @@ func (c *ScrollingMovementMethodClient) OnTouchEvent(ctx context.Context, handle
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ScrollingMovementMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *ScrollingMovementMethodClient) GetInstance(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.ScrollingMovementMethodGetInstanceRequest{
@@ -921,6 +1034,17 @@ func (c *TimeKeyListenerClient) GetInputType(ctx context.Context, handle int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TimeKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -986,6 +1110,15 @@ func (c *NumberKeyListenerClient) OnKeyDown(ctx context.Context, arg0 int64, arg
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NumberKeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.NumberKeyListenerToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1110,6 +1243,15 @@ func (c *MovementMethodClient) OnTrackballEvent(ctx context.Context, arg0 int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MovementMethodClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MovementMethodToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyListenerClient wraps the gRPC KeyListenerService client.
 type KeyListenerClient struct {
 	svc pb.KeyListenerServiceClient
@@ -1182,6 +1324,15 @@ func (c *KeyListenerClient) OnKeyUp(ctx context.Context, arg0 int64, arg1 int64,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CharacterPickerDialogClient wraps the gRPC CharacterPickerDialogService client.
 type CharacterPickerDialogClient struct {
 	svc pb.CharacterPickerDialogServiceClient
@@ -1213,6 +1364,17 @@ func (c *CharacterPickerDialogClient) OnItemClick(ctx context.Context, handle in
 		Arg3:   arg3,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CharacterPickerDialogClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextKeyListenerClient wraps the gRPC TextKeyListenerService client.
@@ -1328,6 +1490,17 @@ func (c *TextKeyListenerClient) Release(ctx context.Context, handle int64) error
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Clear calls the Clear RPC.
 func (c *TextKeyListenerClient) Clear(ctx context.Context, handle int64, arg0 int64) error {
 	_, err := c.svc.Clear(ctx, &pb.ClearRequest{
@@ -1387,6 +1560,15 @@ func NewTextKeyListenerCapitalizeClient(cc grpc.ClientConnInterface) *TextKeyLis
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *TextKeyListenerCapitalizeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextKeyListenerCapitalizeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Values calls the Values RPC.
 func (c *TextKeyListenerCapitalizeClient) Values(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Values(ctx, &pb.ValuesRequest{})
@@ -1426,6 +1608,17 @@ func (c *DateKeyListenerClient) GetInputType(ctx context.Context, handle int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DateKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1472,6 +1665,17 @@ func (c *DialerKeyListenerClient) GetInputType(ctx context.Context, handle int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DialerKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1563,6 +1767,17 @@ func (c *MultiTapKeyListenerClient) OnSpanRemoved(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MultiTapKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *MultiTapKeyListenerClient) GetInstance(ctx context.Context, handle int64, arg0 bool, arg1 int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.GetInstanceRequest{
@@ -1586,6 +1801,15 @@ func NewTouchClient(cc grpc.ClientConnInterface) *TouchClient {
 	return &TouchClient{
 		svc: pb.NewTouchServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TouchClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TouchToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetInitialScrollX calls the GetInitialScrollX RPC.
@@ -1672,6 +1896,17 @@ func (c *DigitsKeyListenerClient) GetInputType(ctx context.Context, handle int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DigitsKeyListenerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1796,6 +2031,17 @@ func (c *LinkMovementMethodClient) OnTouchEvent(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LinkMovementMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetInstance calls the GetInstance RPC.
 func (c *LinkMovementMethodClient) GetInstance(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetInstance(ctx, &pb.LinkMovementMethodGetInstanceRequest{
@@ -1817,6 +2063,17 @@ func NewHideReturnsTransformationMethodClient(cc grpc.ClientConnInterface) *Hide
 	return &HideReturnsTransformationMethodClient{
 		svc: pb.NewHideReturnsTransformationMethodServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *HideReturnsTransformationMethodClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetInstance calls the GetInstance RPC.

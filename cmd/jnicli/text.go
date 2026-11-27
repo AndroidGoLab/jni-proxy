@@ -270,6 +270,22 @@ var textLineBreakConfigBuilderSetLineBreakWordStyleCmd = &cobra.Command{
 	},
 }
 
+var textLineBreakConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBreakConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textMeasuredTextCmd = &cobra.Command{
 	Use:   "measured-text",
 	Short: "MeasuredTextService operations",
@@ -359,6 +375,22 @@ var textMeasuredTextGetWidthCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.GetWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textMeasuredTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasuredTextServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -522,9 +554,41 @@ var textMeasuredTextBuilderSetComputeLayoutCmd = &cobra.Command{
 	},
 }
 
+var textMeasuredTextBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasuredTextBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textRunShaperCmd = &cobra.Command{
 	Use:   "run-shaper",
 	Short: "RunShaperService operations",
+}
+
+var textRunShaperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRunShaperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textRunShaperShapeTextRun9Cmd = &cobra.Command{
@@ -947,6 +1011,22 @@ var textLineBreakerComputeLineBreaksCmd = &cobra.Command{
 	},
 }
 
+var textLineBreakerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBreakerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLineBreakerBuilderCmd = &cobra.Command{
 	Use:   "line-breaker-builder",
 	Short: "LineBreakerBuilderService operations",
@@ -1056,6 +1136,22 @@ var textLineBreakerBuilderSetUseBoundsForWidthCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetUseBoundsForWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textLineBreakerBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBreakerBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1204,6 +1300,22 @@ var textLineBreakerParagraphConstraintsSetWidthCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetWidth(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textLineBreakerParagraphConstraintsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBreakerParagraphConstraintsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1365,6 +1477,22 @@ var textLineBreakerResultHasLineTabCmd = &cobra.Command{
 	},
 }
 
+var textLineBreakerResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLineBreakerResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUnicodeSetIteratorCmd = &cobra.Command{
 	Use:   "unicode-set-iterator",
 	Short: "UnicodeSetIteratorService operations",
@@ -1496,6 +1624,25 @@ var textUnicodeSetIteratorSkipToStringsCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.SkipToStrings(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textUnicodeSetIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetIteratorServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2510,6 +2657,25 @@ var textBidiWriteReorderedCmd = &cobra.Command{
 	},
 }
 
+var textBidiToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidiServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textBidiGetBaseDirectionCmd = &cobra.Command{
 	Use:   "get-base-direction",
 	Short: "GetBaseDirection RPC",
@@ -2857,6 +3023,22 @@ var textTimeZoneNamesGetTimeZoneDisplayNameCmd = &cobra.Command{
 	},
 }
 
+var textTimeZoneNamesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneNamesServiceClient(grpcConn)
+		req := &pb.TimeZoneNamesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTimeZoneNamesGetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -2919,6 +3101,22 @@ var textTimeZoneNamesNameTypeCmd = &cobra.Command{
 	Short: "TimeZoneNamesNameTypeService operations",
 }
 
+var textTimeZoneNamesNameTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneNamesNameTypeServiceClient(grpcConn)
+		req := &pb.TimeZoneNamesNameTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTimeZoneNamesNameTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -2968,6 +3166,22 @@ var textNormalizerCloneCmd = &cobra.Command{
 		client := pb.NewNormalizerServiceClient(grpcConn)
 		req := &pb.CloneRequest{}
 		resp, err := client.Clone(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textNormalizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNormalizerServiceClient(grpcConn)
+		req := &pb.NormalizerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3105,6 +3319,27 @@ var textNormalizerCompare3_4Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Compare3_4(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textNormalizerQuickCheckResultCmd = &cobra.Command{
+	Use:   "normalizer-quick-check-result",
+	Short: "NormalizerQuickCheckResultService operations",
+}
+
+var textNormalizerQuickCheckResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNormalizerQuickCheckResultServiceClient(grpcConn)
+		req := &pb.NormalizerQuickCheckResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3369,6 +3604,22 @@ var textRelativeDateTimeFormatterGetNumberFormatCmd = &cobra.Command{
 	},
 }
 
+var textRelativeDateTimeFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textRelativeDateTimeFormatterGetInstance0Cmd = &cobra.Command{
 	Use:   "get-instance0",
 	Short: "GetInstance0 RPC",
@@ -3500,6 +3751,22 @@ var textRelativeDateTimeFormatterAbsoluteUnitCmd = &cobra.Command{
 	Short: "RelativeDateTimeFormatterAbsoluteUnitService operations",
 }
 
+var textRelativeDateTimeFormatterAbsoluteUnitToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterAbsoluteUnitServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterAbsoluteUnitToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textRelativeDateTimeFormatterAbsoluteUnitValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -3538,6 +3805,22 @@ var textRelativeDateTimeFormatterAbsoluteUnitValueOfCmd = &cobra.Command{
 var textRelativeDateTimeFormatterDirectionCmd = &cobra.Command{
 	Use:   "relative-date-time-formatter-direction",
 	Short: "RelativeDateTimeFormatterDirectionService operations",
+}
+
+var textRelativeDateTimeFormatterDirectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterDirectionServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterDirectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textRelativeDateTimeFormatterDirectionValuesCmd = &cobra.Command{
@@ -3679,7 +3962,7 @@ var textRelativeDateTimeFormatterFormattedRelativeDateTimeToStringCmd = &cobra.C
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewRelativeDateTimeFormatterFormattedRelativeDateTimeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.RelativeDateTimeFormatterFormattedRelativeDateTimeToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3691,6 +3974,22 @@ var textRelativeDateTimeFormatterFormattedRelativeDateTimeToStringCmd = &cobra.C
 var textRelativeDateTimeFormatterRelativeDateTimeUnitCmd = &cobra.Command{
 	Use:   "relative-date-time-formatter-relative-date-time-unit",
 	Short: "RelativeDateTimeFormatterRelativeDateTimeUnitService operations",
+}
+
+var textRelativeDateTimeFormatterRelativeDateTimeUnitToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterRelativeDateTimeUnitServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterRelativeDateTimeUnitToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textRelativeDateTimeFormatterRelativeDateTimeUnitValuesCmd = &cobra.Command{
@@ -3733,6 +4032,22 @@ var textRelativeDateTimeFormatterRelativeUnitCmd = &cobra.Command{
 	Short: "RelativeDateTimeFormatterRelativeUnitService operations",
 }
 
+var textRelativeDateTimeFormatterRelativeUnitToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterRelativeUnitServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterRelativeUnitToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textRelativeDateTimeFormatterRelativeUnitValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -3771,6 +4086,22 @@ var textRelativeDateTimeFormatterRelativeUnitValueOfCmd = &cobra.Command{
 var textRelativeDateTimeFormatterStyleCmd = &cobra.Command{
 	Use:   "relative-date-time-formatter-style",
 	Short: "RelativeDateTimeFormatterStyleService operations",
+}
+
+var textRelativeDateTimeFormatterStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRelativeDateTimeFormatterStyleServiceClient(grpcConn)
+		req := &pb.RelativeDateTimeFormatterStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textRelativeDateTimeFormatterStyleValuesCmd = &cobra.Command{
@@ -4293,6 +4624,22 @@ var textDateFormatSetTimeZoneCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTimeZone(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDateFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatServiceClient(grpcConn)
+		req := &pb.DateFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5097,6 +5444,22 @@ var textDateFormatBooleanAttributeCmd = &cobra.Command{
 	Short: "DateFormatBooleanAttributeService operations",
 }
 
+var textDateFormatBooleanAttributeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatBooleanAttributeServiceClient(grpcConn)
+		req := &pb.DateFormatBooleanAttributeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateFormatBooleanAttributeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -5153,6 +5516,22 @@ var textDateFormatFieldGetCalendarFieldCmd = &cobra.Command{
 	},
 }
 
+var textDateFormatFieldToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatFieldServiceClient(grpcConn)
+		req := &pb.DateFormatFieldToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateFormatFieldOfCalendarFieldCmd = &cobra.Command{
 	Use:   "of-calendar-field",
 	Short: "OfCalendarField RPC",
@@ -5175,6 +5554,22 @@ var textDateFormatFieldOfCalendarFieldCmd = &cobra.Command{
 var textDateFormatHourCycleCmd = &cobra.Command{
 	Use:   "date-format-hour-cycle",
 	Short: "DateFormatHourCycleService operations",
+}
+
+var textDateFormatHourCycleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatHourCycleServiceClient(grpcConn)
+		req := &pb.DateFormatHourCycleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textDateFormatHourCycleValuesCmd = &cobra.Command{
@@ -5995,6 +6390,22 @@ var textNumberFormatSetRoundingModeCmd = &cobra.Command{
 	},
 }
 
+var textNumberFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNumberFormatServiceClient(grpcConn)
+		req := &pb.NumberFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textNumberFormatGetAvailableLocalesCmd = &cobra.Command{
 	Use:   "get-available-locales",
 	Short: "GetAvailableLocales RPC",
@@ -6398,6 +6809,27 @@ var textNumberFormatGetScientificInstance1_2Cmd = &cobra.Command{
 	},
 }
 
+var textNumberFormatFieldCmd = &cobra.Command{
+	Use:   "number-format-field",
+	Short: "NumberFormatFieldService operations",
+}
+
+var textNumberFormatFieldToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNumberFormatFieldServiceClient(grpcConn)
+		req := &pb.NumberFormatFieldToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUnicodeFilterCmd = &cobra.Command{
 	Use:   "unicode-filter",
 	Short: "UnicodeFilterService operations",
@@ -6443,6 +6875,22 @@ var textUnicodeFilterMatchesCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.Matches(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textUnicodeFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeFilterServiceClient(grpcConn)
+		req := &pb.UnicodeFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8142,7 +8590,7 @@ var textUnicodeSetToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUnicodeSetServiceClient(grpcConn)
-		req := &pb.UnicodeSetToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -8263,6 +8711,22 @@ var textUnicodeSetComparisonStyleCmd = &cobra.Command{
 	Short: "UnicodeSetComparisonStyleService operations",
 }
 
+var textUnicodeSetComparisonStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetComparisonStyleServiceClient(grpcConn)
+		req := &pb.UnicodeSetComparisonStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUnicodeSetComparisonStyleValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -8310,7 +8774,7 @@ var textUnicodeSetEntryRangeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewUnicodeSetEntryRangeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.UnicodeSetEntryRangeToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -8322,6 +8786,22 @@ var textUnicodeSetEntryRangeToStringCmd = &cobra.Command{
 var textUnicodeSetSpanConditionCmd = &cobra.Command{
 	Use:   "unicode-set-span-condition",
 	Short: "UnicodeSetSpanConditionService operations",
+}
+
+var textUnicodeSetSpanConditionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetSpanConditionServiceClient(grpcConn)
+		req := &pb.UnicodeSetSpanConditionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textUnicodeSetSpanConditionValuesCmd = &cobra.Command{
@@ -8449,6 +8929,25 @@ var textNumberingSystemIsAlgorithmicCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.IsAlgorithmic(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textNumberingSystemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNumberingSystemServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9184,6 +9683,22 @@ var textTimeZoneFormatCloneAsThawed0_1Cmd = &cobra.Command{
 	},
 }
 
+var textTimeZoneFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneFormatServiceClient(grpcConn)
+		req := &pb.TimeZoneFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTimeZoneFormatGetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -9227,6 +9742,22 @@ var textTimeZoneFormatGMTOffsetPatternTypeCmd = &cobra.Command{
 	Short: "TimeZoneFormatGMTOffsetPatternTypeService operations",
 }
 
+var textTimeZoneFormatGMTOffsetPatternTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneFormatGMTOffsetPatternTypeServiceClient(grpcConn)
+		req := &pb.TimeZoneFormatGMTOffsetPatternTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTimeZoneFormatGMTOffsetPatternTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -9265,6 +9796,22 @@ var textTimeZoneFormatGMTOffsetPatternTypeValueOfCmd = &cobra.Command{
 var textTimeZoneFormatParseOptionCmd = &cobra.Command{
 	Use:   "time-zone-format-parse-option",
 	Short: "TimeZoneFormatParseOptionService operations",
+}
+
+var textTimeZoneFormatParseOptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneFormatParseOptionServiceClient(grpcConn)
+		req := &pb.TimeZoneFormatParseOptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textTimeZoneFormatParseOptionValuesCmd = &cobra.Command{
@@ -9307,6 +9854,22 @@ var textTimeZoneFormatStyleCmd = &cobra.Command{
 	Short: "TimeZoneFormatStyleService operations",
 }
 
+var textTimeZoneFormatStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneFormatStyleServiceClient(grpcConn)
+		req := &pb.TimeZoneFormatStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTimeZoneFormatStyleValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -9345,6 +9908,22 @@ var textTimeZoneFormatStyleValueOfCmd = &cobra.Command{
 var textTimeZoneFormatTimeTypeCmd = &cobra.Command{
 	Use:   "time-zone-format-time-type",
 	Short: "TimeZoneFormatTimeTypeService operations",
+}
+
+var textTimeZoneFormatTimeTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeZoneFormatTimeTypeServiceClient(grpcConn)
+		req := &pb.TimeZoneFormatTimeTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textTimeZoneFormatTimeTypeValuesCmd = &cobra.Command{
@@ -9660,6 +10239,22 @@ var textBreakIteratorSetText1_2Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetText1_2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textBreakIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBreakIteratorServiceClient(grpcConn)
+		req := &pb.BreakIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10005,6 +10600,22 @@ var textSymbolTableParseReferenceCmd = &cobra.Command{
 	},
 }
 
+var textSymbolTableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSymbolTableServiceClient(grpcConn)
+		req := &pb.SymbolTableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textFormattedValueCmd = &cobra.Command{
 	Use:   "formatted-value",
 	Short: "FormattedValueService operations",
@@ -10052,7 +10663,7 @@ var textFormattedValueToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFormattedValueServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.FormattedValueToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -10372,6 +10983,22 @@ var textUCharacterIteratorSetToStartCmd = &cobra.Command{
 	},
 }
 
+var textUCharacterIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUCharacterIteratorServiceClient(grpcConn)
+		req := &pb.UCharacterIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUCharacterIteratorGetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -10509,6 +11136,22 @@ var textScientificNumberFormatterFormatCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Format(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textScientificNumberFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScientificNumberFormatterServiceClient(grpcConn)
+		req := &pb.ScientificNumberFormatterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10853,6 +11496,22 @@ var textLocaleDisplayNamesVariantDisplayNameCmd = &cobra.Command{
 	},
 }
 
+var textLocaleDisplayNamesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleDisplayNamesServiceClient(grpcConn)
+		req := &pb.LocaleDisplayNamesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLocaleDisplayNamesGetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -10962,6 +11621,22 @@ var textLocaleDisplayNamesDialectHandlingCmd = &cobra.Command{
 	Short: "LocaleDisplayNamesDialectHandlingService operations",
 }
 
+var textLocaleDisplayNamesDialectHandlingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLocaleDisplayNamesDialectHandlingServiceClient(grpcConn)
+		req := &pb.LocaleDisplayNamesDialectHandlingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLocaleDisplayNamesDialectHandlingValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -11044,7 +11719,7 @@ var textLocaleDisplayNamesUiListItemToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLocaleDisplayNamesUiListItemServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LocaleDisplayNamesUiListItemToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -11418,9 +12093,44 @@ var textUnicodeSetSpannerTrim3_2Cmd = &cobra.Command{
 	},
 }
 
+var textUnicodeSetSpannerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetSpannerServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUnicodeSetSpannerCountMethodCmd = &cobra.Command{
 	Use:   "unicode-set-spanner-count-method",
 	Short: "UnicodeSetSpannerCountMethodService operations",
+}
+
+var textUnicodeSetSpannerCountMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetSpannerCountMethodServiceClient(grpcConn)
+		req := &pb.UnicodeSetSpannerCountMethodToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textUnicodeSetSpannerCountMethodValuesCmd = &cobra.Command{
@@ -11461,6 +12171,22 @@ var textUnicodeSetSpannerCountMethodValueOfCmd = &cobra.Command{
 var textUnicodeSetSpannerTrimOptionCmd = &cobra.Command{
 	Use:   "unicode-set-spanner-trim-option",
 	Short: "UnicodeSetSpannerTrimOptionService operations",
+}
+
+var textUnicodeSetSpannerTrimOptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeSetSpannerTrimOptionServiceClient(grpcConn)
+		req := &pb.UnicodeSetSpannerTrimOptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textUnicodeSetSpannerTrimOptionValuesCmd = &cobra.Command{
@@ -11907,6 +12633,25 @@ var textAlphabeticIndexSetUnderflowLabelCmd = &cobra.Command{
 	},
 }
 
+var textAlphabeticIndexToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlphabeticIndexServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textAlphabeticIndexBucketCmd = &cobra.Command{
 	Use:   "alphabetic-index-bucket",
 	Short: "AlphabeticIndexBucketService operations",
@@ -11983,7 +12728,7 @@ var textAlphabeticIndexBucketToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAlphabeticIndexBucketServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.AlphabeticIndexBucketToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -12067,6 +12812,22 @@ var textAlphabeticIndexImmutableIndexIteratorCmd = &cobra.Command{
 	},
 }
 
+var textAlphabeticIndexImmutableIndexToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlphabeticIndexImmutableIndexServiceClient(grpcConn)
+		req := &pb.AlphabeticIndexImmutableIndexToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textAlphabeticIndexRecordCmd = &cobra.Command{
 	Use:   "alphabetic-index-record",
 	Short: "AlphabeticIndexRecordService operations",
@@ -12095,7 +12856,7 @@ var textAlphabeticIndexRecordToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAlphabeticIndexRecordServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.AlphabeticIndexRecordToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -12300,7 +13061,7 @@ var textPluralRulesToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPluralRulesServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PluralRulesToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -12434,6 +13195,22 @@ var textPluralRulesPluralTypeCmd = &cobra.Command{
 	Short: "PluralRulesPluralTypeService operations",
 }
 
+var textPluralRulesPluralTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPluralRulesPluralTypeServiceClient(grpcConn)
+		req := &pb.PluralRulesPluralTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textPluralRulesPluralTypeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -12506,6 +13283,22 @@ var textDisplayContextValueCmd = &cobra.Command{
 	},
 }
 
+var textDisplayContextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayContextServiceClient(grpcConn)
+		req := &pb.DisplayContextToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDisplayContextValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -12544,6 +13337,22 @@ var textDisplayContextValueOfCmd = &cobra.Command{
 var textDisplayContextTypeSvcCmd = &cobra.Command{
 	Use:   "display-context-type",
 	Short: "DisplayContextTypeService operations",
+}
+
+var textDisplayContextTypeSvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayContextTypeServiceClient(grpcConn)
+		req := &pb.DisplayContextTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textDisplayContextTypeSvcValuesCmd = &cobra.Command{
@@ -12675,7 +13484,7 @@ var textStringPrepParseExceptionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewStringPrepParseExceptionServiceClient(grpcConn)
-		req := &pb.StringPrepParseExceptionToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -13142,6 +13951,25 @@ var textSimpleDateFormatToPatternCmd = &cobra.Command{
 	},
 }
 
+var textSimpleDateFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSimpleDateFormatServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateIntervalFormatCmd = &cobra.Command{
 	Use:   "date-interval-format",
 	Short: "DateIntervalFormatService operations",
@@ -13396,6 +14224,22 @@ var textDateIntervalFormatSetTimeZoneCmd = &cobra.Command{
 	},
 }
 
+var textDateIntervalFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateIntervalFormatServiceClient(grpcConn)
+		req := &pb.DateIntervalFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateIntervalFormatGetInstance1Cmd = &cobra.Command{
 	Use:   "get-instance1",
 	Short: "GetInstance1 RPC",
@@ -13635,7 +14479,7 @@ var textDateIntervalFormatFormattedDateIntervalToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDateIntervalFormatFormattedDateIntervalServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DateIntervalFormatFormattedDateIntervalToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -13724,6 +14568,25 @@ var textBidiClassifierSetContextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetContext(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textBidiClassifierToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidiClassifierServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -14156,6 +15019,22 @@ var textCollatorCloneAsThawed0_1Cmd = &cobra.Command{
 	},
 }
 
+var textCollatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollatorServiceClient(grpcConn)
+		req := &pb.CollatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textCollatorGetAvailableLocalesCmd = &cobra.Command{
 	Use:   "get-available-locales",
 	Short: "GetAvailableLocales RPC",
@@ -14443,6 +15322,27 @@ var textCollatorGetKeywordsCmd = &cobra.Command{
 		client := pb.NewCollatorServiceClient(grpcConn)
 		req := &pb.GetKeywordsRequest{}
 		resp, err := client.GetKeywords(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCollatorReorderCodesCmd = &cobra.Command{
+	Use:   "collator-reorder-codes",
+	Short: "CollatorReorderCodesService operations",
+}
+
+var textCollatorReorderCodesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollatorReorderCodesServiceClient(grpcConn)
+		req := &pb.CollatorReorderCodesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15017,7 +15917,7 @@ var textMessagePatternToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMessagePatternServiceClient(grpcConn)
-		req := &pb.MessagePatternToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -15094,6 +15994,22 @@ var textMessagePatternApostropheModeCmd = &cobra.Command{
 	Short: "MessagePatternApostropheModeService operations",
 }
 
+var textMessagePatternApostropheModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagePatternApostropheModeServiceClient(grpcConn)
+		req := &pb.MessagePatternApostropheModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textMessagePatternApostropheModeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -15143,6 +16059,22 @@ var textMessagePatternArgTypeHasPluralStyleCmd = &cobra.Command{
 		client := pb.NewMessagePatternArgTypeServiceClient(grpcConn)
 		req := &pb.HasPluralStyleRequest{}
 		resp, err := client.HasPluralStyle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textMessagePatternArgTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagePatternArgTypeServiceClient(grpcConn)
+		req := &pb.MessagePatternArgTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15328,7 +16260,28 @@ var textMessagePatternPartToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMessagePatternPartServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.MessagePatternPartToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textUFormatCmd = &cobra.Command{
+	Use:   "u-format",
+	Short: "UFormatService operations",
+}
+
+var textUFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUFormatServiceClient(grpcConn)
+		req := &pb.UFormatToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -15463,6 +16416,22 @@ var textDisplayOptionsGetSubstituteHandlingCmd = &cobra.Command{
 		client := pb.NewDisplayOptionsServiceClient(grpcConn)
 		req := &pb.GetSubstituteHandlingRequest{}
 		resp, err := client.GetSubstituteHandling(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDisplayOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsServiceClient(grpcConn)
+		req := &pb.DisplayOptionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15640,9 +16609,41 @@ var textDisplayOptionsBuilderSvcSetSubstituteHandlingCmd = &cobra.Command{
 	},
 }
 
+var textDisplayOptionsBuilderSvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsBuilderServiceClient(grpcConn)
+		req := &pb.DisplayOptionsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDisplayOptionsCapitalizationCmd = &cobra.Command{
 	Use:   "display-options-capitalization",
 	Short: "DisplayOptionsCapitalizationService operations",
+}
+
+var textDisplayOptionsCapitalizationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsCapitalizationServiceClient(grpcConn)
+		req := &pb.DisplayOptionsCapitalizationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textDisplayOptionsCapitalizationValuesCmd = &cobra.Command{
@@ -15683,6 +16684,22 @@ var textDisplayOptionsCapitalizationValueOfCmd = &cobra.Command{
 var textDisplayOptionsDisplayLengthCmd = &cobra.Command{
 	Use:   "display-options-display-length",
 	Short: "DisplayOptionsDisplayLengthService operations",
+}
+
+var textDisplayOptionsDisplayLengthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsDisplayLengthServiceClient(grpcConn)
+		req := &pb.DisplayOptionsDisplayLengthToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textDisplayOptionsDisplayLengthValuesCmd = &cobra.Command{
@@ -15734,6 +16751,22 @@ var textDisplayOptionsGrammaticalCaseGetIdentifierCmd = &cobra.Command{
 		client := pb.NewDisplayOptionsGrammaticalCaseServiceClient(grpcConn)
 		req := &pb.GetIdentifierRequest{}
 		resp, err := client.GetIdentifier(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDisplayOptionsGrammaticalCaseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsGrammaticalCaseServiceClient(grpcConn)
+		req := &pb.DisplayOptionsGrammaticalCaseToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15800,6 +16833,22 @@ var textDisplayOptionsNameStyleCmd = &cobra.Command{
 	Short: "DisplayOptionsNameStyleService operations",
 }
 
+var textDisplayOptionsNameStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsNameStyleServiceClient(grpcConn)
+		req := &pb.DisplayOptionsNameStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDisplayOptionsNameStyleValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -15849,6 +16898,22 @@ var textDisplayOptionsNounClassGetIdentifierCmd = &cobra.Command{
 		client := pb.NewDisplayOptionsNounClassServiceClient(grpcConn)
 		req := &pb.GetIdentifierRequest{}
 		resp, err := client.GetIdentifier(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDisplayOptionsNounClassToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsNounClassServiceClient(grpcConn)
+		req := &pb.DisplayOptionsNounClassToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -15931,6 +16996,22 @@ var textDisplayOptionsPluralCategoryGetIdentifierCmd = &cobra.Command{
 	},
 }
 
+var textDisplayOptionsPluralCategoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsPluralCategoryServiceClient(grpcConn)
+		req := &pb.DisplayOptionsPluralCategoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDisplayOptionsPluralCategoryValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -15988,6 +17069,22 @@ var textDisplayOptionsPluralCategoryFromIdentifierCmd = &cobra.Command{
 var textDisplayOptionsSubstituteHandlingCmd = &cobra.Command{
 	Use:   "display-options-substitute-handling",
 	Short: "DisplayOptionsSubstituteHandlingService operations",
+}
+
+var textDisplayOptionsSubstituteHandlingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDisplayOptionsSubstituteHandlingServiceClient(grpcConn)
+		req := &pb.DisplayOptionsSubstituteHandlingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textDisplayOptionsSubstituteHandlingValuesCmd = &cobra.Command{
@@ -16273,6 +17370,22 @@ var textMeasureFormatParseObject2_1Cmd = &cobra.Command{
 	},
 }
 
+var textMeasureFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasureFormatServiceClient(grpcConn)
+		req := &pb.MeasureFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textMeasureFormatGetCurrencyFormat0Cmd = &cobra.Command{
 	Use:   "get-currency-format0",
 	Short: "GetCurrencyFormat0 RPC",
@@ -16424,6 +17537,22 @@ var textMeasureFormatGetInstance3_3Cmd = &cobra.Command{
 var textMeasureFormatFormatWidthCmd = &cobra.Command{
 	Use:   "measure-format-format-width",
 	Short: "MeasureFormatFormatWidthService operations",
+}
+
+var textMeasureFormatFormatWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMeasureFormatFormatWidthServiceClient(grpcConn)
+		req := &pb.MeasureFormatFormatWidthToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textMeasureFormatFormatWidthValuesCmd = &cobra.Command{
@@ -16693,6 +17822,25 @@ var textStringSearchSetTargetCmd = &cobra.Command{
 	},
 }
 
+var textStringSearchToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStringSearchServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSelectFormatCmd = &cobra.Command{
 	Use:   "select-format",
 	Short: "SelectFormatService operations",
@@ -16881,7 +18029,7 @@ var textSelectFormatToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSelectFormatServiceClient(grpcConn)
-		req := &pb.SelectFormatToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -17105,6 +18253,46 @@ var textCollationKeyCompareTo1_1Cmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.CompareTo1_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCollationKeyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollationKeyServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCollationKeyBoundModeCmd = &cobra.Command{
+	Use:   "collation-key-bound-mode",
+	Short: "CollationKeyBoundModeService operations",
+}
+
+var textCollationKeyBoundModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollationKeyBoundModeServiceClient(grpcConn)
+		req := &pb.CollationKeyBoundModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -18133,6 +19321,25 @@ var textRuleBasedCollatorCloneAsThawed0_2Cmd = &cobra.Command{
 	},
 }
 
+var textRuleBasedCollatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRuleBasedCollatorServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDecimalFormatCmd = &cobra.Command{
 	Use:   "decimal-format",
 	Short: "DecimalFormatService operations",
@@ -18461,7 +19668,7 @@ var textDecimalFormatToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDecimalFormatServiceClient(grpcConn)
-		req := &pb.DecimalFormatToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -18727,7 +19934,7 @@ var textPluralFormatToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPluralFormatServiceClient(grpcConn)
-		req := &pb.PluralFormatToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -18916,6 +20123,22 @@ var textReplaceableReplace3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Replace3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textReplaceableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewReplaceableServiceClient(grpcConn)
+		req := &pb.ReplaceableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -19269,9 +20492,41 @@ var textSearchIteratorSetTargetCmd = &cobra.Command{
 	},
 }
 
+var textSearchIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchIteratorServiceClient(grpcConn)
+		req := &pb.SearchIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSearchIteratorElementComparisonTypeCmd = &cobra.Command{
 	Use:   "search-iterator-element-comparison-type",
 	Short: "SearchIteratorElementComparisonTypeService operations",
+}
+
+var textSearchIteratorElementComparisonTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSearchIteratorElementComparisonTypeServiceClient(grpcConn)
+		req := &pb.SearchIteratorElementComparisonTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textSearchIteratorElementComparisonTypeValuesCmd = &cobra.Command{
@@ -20065,6 +21320,25 @@ var textDateFormatSymbolsSetZoneStringsCmd = &cobra.Command{
 	},
 }
 
+var textDateFormatSymbolsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateFormatSymbolsServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateFormatSymbolsGetAvailableLocalesCmd = &cobra.Command{
 	Use:   "get-available-locales",
 	Short: "GetAvailableLocales RPC",
@@ -20346,6 +21620,22 @@ var textCollationElementIteratorSetText1_2Cmd = &cobra.Command{
 	},
 }
 
+var textCollationElementIteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCollationElementIteratorServiceClient(grpcConn)
+		req := &pb.CollationElementIteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textCollationElementIteratorPrimaryOrderCmd = &cobra.Command{
 	Use:   "primary-order",
 	Short: "PrimaryOrder RPC",
@@ -20527,7 +21817,7 @@ var textBidiRunToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewBidiRunServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.BidiRunToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -20550,6 +21840,22 @@ var textCaseMapOmitUnchangedTextCmd = &cobra.Command{
 		client := pb.NewCaseMapServiceClient(grpcConn)
 		req := &pb.OmitUnchangedTextRequest{}
 		resp, err := client.OmitUnchangedText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCaseMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaseMapServiceClient(grpcConn)
+		req := &pb.CaseMapToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20693,6 +21999,22 @@ var textCaseMapFoldSvcOmitUnchangedText0_1Cmd = &cobra.Command{
 	},
 }
 
+var textCaseMapFoldSvcToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaseMapFoldServiceClient(grpcConn)
+		req := &pb.CaseMapFoldToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textCaseMapLowerCmd = &cobra.Command{
 	Use:   "case-map-lower",
 	Short: "CaseMapLowerService operations",
@@ -20745,6 +22067,22 @@ var textCaseMapLowerOmitUnchangedText0_1Cmd = &cobra.Command{
 		client := pb.NewCaseMapLowerServiceClient(grpcConn)
 		req := &pb.OmitUnchangedText0_1Request{}
 		resp, err := client.OmitUnchangedText0_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCaseMapLowerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaseMapLowerServiceClient(grpcConn)
+		req := &pb.CaseMapLowerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -20894,6 +22232,22 @@ var textCaseMapTitleOmitUnchangedText0_1Cmd = &cobra.Command{
 	},
 }
 
+var textCaseMapTitleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaseMapTitleServiceClient(grpcConn)
+		req := &pb.CaseMapTitleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textCaseMapUpperCmd = &cobra.Command{
 	Use:   "case-map-upper",
 	Short: "CaseMapUpperService operations",
@@ -20946,6 +22300,22 @@ var textCaseMapUpperOmitUnchangedText0_1Cmd = &cobra.Command{
 		client := pb.NewCaseMapUpperServiceClient(grpcConn)
 		req := &pb.OmitUnchangedText0_1Request{}
 		resp, err := client.OmitUnchangedText0_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCaseMapUpperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCaseMapUpperServiceClient(grpcConn)
+		req := &pb.CaseMapUpperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21008,6 +22378,22 @@ var textListFormatterGetPatternForNumItemsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetPatternForNumItems(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textListFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListFormatterServiceClient(grpcConn)
+		req := &pb.ListFormatterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -21223,7 +22609,7 @@ var textListFormatterFormattedListToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewListFormatterFormattedListServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ListFormatterFormattedListToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -21235,6 +22621,22 @@ var textListFormatterFormattedListToStringCmd = &cobra.Command{
 var textListFormatterTypeCmd = &cobra.Command{
 	Use:   "list-formatter-type",
 	Short: "ListFormatterTypeService operations",
+}
+
+var textListFormatterTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListFormatterTypeServiceClient(grpcConn)
+		req := &pb.ListFormatterTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textListFormatterTypeValuesCmd = &cobra.Command{
@@ -21275,6 +22677,22 @@ var textListFormatterTypeValueOfCmd = &cobra.Command{
 var textListFormatterWidthCmd = &cobra.Command{
 	Use:   "list-formatter-width",
 	Short: "ListFormatterWidthService operations",
+}
+
+var textListFormatterWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewListFormatterWidthServiceClient(grpcConn)
+		req := &pb.ListFormatterWidthToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textListFormatterWidthValuesCmd = &cobra.Command{
@@ -21417,6 +22835,22 @@ var textIDNANameToUnicodeCmd = &cobra.Command{
 	},
 }
 
+var textIDNAToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIDNAServiceClient(grpcConn)
+		req := &pb.IDNAToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textIDNAGetUTS46InstanceCmd = &cobra.Command{
 	Use:   "get-uts46instance",
 	Short: "GetUTS46Instance RPC",
@@ -21439,6 +22873,22 @@ var textIDNAGetUTS46InstanceCmd = &cobra.Command{
 var textIDNAErrorCmd = &cobra.Command{
 	Use:   "idna-error",
 	Short: "IDNAErrorService operations",
+}
+
+var textIDNAErrorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIDNAErrorServiceClient(grpcConn)
+		req := &pb.IDNAErrorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textIDNAErrorValuesCmd = &cobra.Command{
@@ -21522,6 +22972,22 @@ var textIDNAInfoIsTransitionalDifferentCmd = &cobra.Command{
 		client := pb.NewIDNAInfoServiceClient(grpcConn)
 		req := &pb.IsTransitionalDifferentRequest{}
 		resp, err := client.IsTransitionalDifferent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textIDNAInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIDNAInfoServiceClient(grpcConn)
+		req := &pb.IDNAInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22012,6 +23478,22 @@ var textDateTimePatternGeneratorCloneAsThawed0_1Cmd = &cobra.Command{
 	},
 }
 
+var textDateTimePatternGeneratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateTimePatternGeneratorServiceClient(grpcConn)
+		req := &pb.DateTimePatternGeneratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateTimePatternGeneratorGetEmptyInstanceCmd = &cobra.Command{
 	Use:   "get-empty-instance",
 	Short: "GetEmptyInstance RPC",
@@ -22087,6 +23569,22 @@ var textDateTimePatternGeneratorDisplayWidthCmd = &cobra.Command{
 	Short: "DateTimePatternGeneratorDisplayWidthService operations",
 }
 
+var textDateTimePatternGeneratorDisplayWidthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateTimePatternGeneratorDisplayWidthServiceClient(grpcConn)
+		req := &pb.DateTimePatternGeneratorDisplayWidthToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateTimePatternGeneratorDisplayWidthValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -22115,6 +23613,27 @@ var textDateTimePatternGeneratorDisplayWidthValueOfCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ValueOf(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDateTimePatternGeneratorPatternInfoCmd = &cobra.Command{
+	Use:   "date-time-pattern-generator-pattern-info",
+	Short: "DateTimePatternGeneratorPatternInfoService operations",
+}
+
+var textDateTimePatternGeneratorPatternInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateTimePatternGeneratorPatternInfoServiceClient(grpcConn)
+		req := &pb.DateTimePatternGeneratorPatternInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22740,6 +24259,25 @@ var textMessageFormatUsesNamedArgumentsCmd = &cobra.Command{
 	},
 }
 
+var textMessageFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageFormatServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textMessageFormatAutoQuoteApostropheCmd = &cobra.Command{
 	Use:   "auto-quote-apostrophe",
 	Short: "AutoQuoteApostrophe RPC",
@@ -22780,6 +24318,27 @@ var textMessageFormatFormat2_2Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Format2_2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textMessageFormatFieldCmd = &cobra.Command{
+	Use:   "message-format-field",
+	Short: "MessageFormatFieldService operations",
+}
+
+var textMessageFormatFieldToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessageFormatFieldServiceClient(grpcConn)
+		req := &pb.MessageFormatFieldToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -22870,6 +24429,22 @@ var textUnicodeMatcherToPatternCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.ToPattern(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textUnicodeMatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUnicodeMatcherServiceClient(grpcConn)
+		req := &pb.UnicodeMatcherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23080,6 +24655,25 @@ var textCurrencyPluralInfoSetPluralRulesCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPluralRules(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textCurrencyPluralInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCurrencyPluralInfoServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -23455,6 +25049,22 @@ var textNormalizer2SpanQuickCheckYesCmd = &cobra.Command{
 	},
 }
 
+var textNormalizer2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNormalizer2ServiceClient(grpcConn)
+		req := &pb.Normalizer2ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textNormalizer2GetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -23581,6 +25191,22 @@ var textNormalizer2ModeCmd = &cobra.Command{
 	Short: "Normalizer2ModeService operations",
 }
 
+var textNormalizer2ModeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNormalizer2ModeServiceClient(grpcConn)
+		req := &pb.Normalizer2ModeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textNormalizer2ModeValuesCmd = &cobra.Command{
 	Use:   "values",
 	Short: "Values RPC",
@@ -23665,6 +25291,22 @@ var textCompactDecimalFormatParseCurrencyCmd = &cobra.Command{
 	},
 }
 
+var textCompactDecimalFormatToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCompactDecimalFormatServiceClient(grpcConn)
+		req := &pb.CompactDecimalFormatToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textCompactDecimalFormatGetInstance2Cmd = &cobra.Command{
 	Use:   "get-instance2",
 	Short: "GetInstance2 RPC",
@@ -23712,6 +25354,22 @@ var textCompactDecimalFormatGetInstance2_1Cmd = &cobra.Command{
 var textCompactDecimalFormatCompactStyleCmd = &cobra.Command{
 	Use:   "compact-decimal-format-compact-style",
 	Short: "CompactDecimalFormatCompactStyleService operations",
+}
+
+var textCompactDecimalFormatCompactStyleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCompactDecimalFormatCompactStyleServiceClient(grpcConn)
+		req := &pb.CompactDecimalFormatCompactStyleToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textCompactDecimalFormatCompactStyleValuesCmd = &cobra.Command{
@@ -24041,6 +25699,25 @@ var textDateIntervalInfoCloneAsThawed0_1Cmd = &cobra.Command{
 	},
 }
 
+var textDateIntervalInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDateIntervalInfoServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDateIntervalInfoPatternInfoCmd = &cobra.Command{
 	Use:   "date-interval-info-pattern-info",
 	Short: "DateIntervalInfoPatternInfoService operations",
@@ -24136,7 +25813,7 @@ var textDateIntervalInfoPatternInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDateIntervalInfoPatternInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DateIntervalInfoPatternInfoToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -24390,6 +26067,25 @@ var textEditsResetCmd = &cobra.Command{
 	},
 }
 
+var textEditsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditsServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textEditsIteratorCmd = &cobra.Command{
 	Use:   "edits-iterator",
 	Short: "EditsIteratorService operations",
@@ -24590,7 +26286,7 @@ var textEditsIteratorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewEditsIteratorServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.EditsIteratorToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -25979,6 +27675,25 @@ var textDecimalFormatSymbolsSetZeroDigitCmd = &cobra.Command{
 	},
 }
 
+var textDecimalFormatSymbolsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDecimalFormatSymbolsServiceClient(grpcConn)
+		req := &pb.UnicodeSetIteratorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDecimalFormatSymbolsForNumberingSystem2Cmd = &cobra.Command{
 	Use:   "for-numbering-system2",
 	Short: "ForNumberingSystem2 RPC",
@@ -26372,7 +28087,7 @@ var textConstrainedFieldPositionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewConstrainedFieldPositionServiceClient(grpcConn)
-		req := &pb.ConstrainedFieldPositionToStringRequest{}
+		req := &pb.UnicodeSetIteratorToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -26721,6 +28436,22 @@ var textTransliteratorTransliterate1_5Cmd = &cobra.Command{
 	},
 }
 
+var textTransliteratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTransliteratorServiceClient(grpcConn)
+		req := &pb.TransliteratorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textTransliteratorCreateFromRulesCmd = &cobra.Command{
 	Use:   "create-from-rules",
 	Short: "CreateFromRules RPC",
@@ -26989,7 +28720,7 @@ var textTransliteratorPositionToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewTransliteratorPositionServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.TransliteratorPositionToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -27609,6 +29340,25 @@ var textBoringLayoutReplaceOrMake10_2Cmd = &cobra.Command{
 	},
 }
 
+var textBoringLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBoringLayoutServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textBoringLayoutIsBoring2Cmd = &cobra.Command{
 	Use:   "is-boring2",
 	Short: "IsBoring2 RPC",
@@ -27862,7 +29612,7 @@ var textBoringLayoutMetricsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewBoringLayoutMetricsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.BoringLayoutMetricsToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -28184,6 +29934,25 @@ var textDynamicLayoutGetTopPaddingCmd = &cobra.Command{
 	},
 }
 
+var textDynamicLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDynamicLayoutServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDynamicLayoutBuilderCmd = &cobra.Command{
 	Use:   "dynamic-layout-builder",
 	Short: "DynamicLayoutBuilderService operations",
@@ -28493,6 +30262,22 @@ var textDynamicLayoutBuilderSetUseLineSpacingFromFallbacksCmd = &cobra.Command{
 	},
 }
 
+var textDynamicLayoutBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDynamicLayoutBuilderServiceClient(grpcConn)
+		req := &pb.DynamicLayoutBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textDynamicLayoutBuilderObtainCmd = &cobra.Command{
 	Use:   "obtain",
 	Short: "Obtain RPC",
@@ -28598,9 +30383,41 @@ var textWatcherOnTextChangedCmd = &cobra.Command{
 	},
 }
 
+var textWatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWatcherServiceClient(grpcConn)
+		req := &pb.WatcherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textHtmlCmd = &cobra.Command{
 	Use:   "html",
 	Short: "HtmlService operations",
+}
+
+var textHtmlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHtmlServiceClient(grpcConn)
+		req := &pb.HtmlToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textHtmlEscapeHtmlCmd = &cobra.Command{
@@ -28728,6 +30545,22 @@ var textHtmlImageGetterGetDrawableCmd = &cobra.Command{
 	},
 }
 
+var textHtmlImageGetterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHtmlImageGetterServiceClient(grpcConn)
+		req := &pb.HtmlImageGetterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textHtmlTagHandlerCmd = &cobra.Command{
 	Use:   "html-tag-handler",
 	Short: "HtmlTagHandlerService operations",
@@ -28754,6 +30587,22 @@ var textHtmlTagHandlerHandleTagCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.HandleTag(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textHtmlTagHandlerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHtmlTagHandlerServiceClient(grpcConn)
+		req := &pb.HtmlTagHandlerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -28809,6 +30658,22 @@ var textDirectionHeuristicIsRtl3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.IsRtl3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDirectionHeuristicToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDirectionHeuristicServiceClient(grpcConn)
+		req := &pb.DirectionHeuristicToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -28924,6 +30789,67 @@ var textWordSegmentFinderPreviousStartBoundaryCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.PreviousStartBoundary(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textWordSegmentFinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWordSegmentFinderServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textNoCopySpanCmd = &cobra.Command{
+	Use:   "no-copy-span",
+	Short: "NoCopySpanService operations",
+}
+
+var textNoCopySpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoCopySpanServiceClient(grpcConn)
+		req := &pb.NoCopySpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textNoCopySpanConcreteCmd = &cobra.Command{
+	Use:   "no-copy-span-concrete",
+	Short: "NoCopySpanConcreteService operations",
+}
+
+var textNoCopySpanConcreteToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoCopySpanConcreteServiceClient(grpcConn)
+		req := &pb.NoCopySpanConcreteToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -29240,6 +31166,25 @@ var textStaticLayoutGetTopPaddingCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetTopPadding(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textStaticLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaticLayoutServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -29597,6 +31542,22 @@ var textStaticLayoutBuilderSetUseLineSpacingFromFallbacksCmd = &cobra.Command{
 	},
 }
 
+var textStaticLayoutBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaticLayoutBuilderServiceClient(grpcConn)
+		req := &pb.StaticLayoutBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textStaticLayoutBuilderObtainCmd = &cobra.Command{
 	Use:   "obtain",
 	Short: "Obtain RPC",
@@ -29631,6 +31592,22 @@ var textStaticLayoutBuilderObtainCmd = &cobra.Command{
 var textAutoTextCmd = &cobra.Command{
 	Use:   "auto-text",
 	Short: "AutoTextService operations",
+}
+
+var textAutoTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAutoTextServiceClient(grpcConn)
+		req := &pb.AutoTextToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textAutoTextGetCmd = &cobra.Command{
@@ -29943,6 +31920,22 @@ var textEditableSetFiltersCmd = &cobra.Command{
 	},
 }
 
+var textEditableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditableServiceClient(grpcConn)
+		req := &pb.EditableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textEditableFactoryCmd = &cobra.Command{
 	Use:   "editable-factory",
 	Short: "EditableFactoryService operations",
@@ -29960,6 +31953,22 @@ var textEditableFactoryNewEditableCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.NewEditable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textEditableFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEditableFactoryServiceClient(grpcConn)
+		req := &pb.EditableFactoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -30246,7 +32255,7 @@ var textSpannedStringToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSpannedStringServiceClient(grpcConn)
-		req := &pb.SpannedStringToStringRequest{}
+		req := &pb.BoringLayoutToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -30367,6 +32376,22 @@ var textSpannedNextSpanTransitionCmd = &cobra.Command{
 	},
 }
 
+var textSpannedToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpannedServiceClient(grpcConn)
+		req := &pb.SpannedToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSegmentFinderCmd = &cobra.Command{
 	Use:   "segment-finder",
 	Short: "SegmentFinderService operations",
@@ -30448,6 +32473,22 @@ var textSegmentFinderPreviousStartBoundaryCmd = &cobra.Command{
 	},
 }
 
+var textSegmentFinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSegmentFinderServiceClient(grpcConn)
+		req := &pb.SegmentFinderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSegmentFinderPrescribedSegmentFinderCmd = &cobra.Command{
 	Use:   "segment-finder-prescribed-segment-finder",
 	Short: "SegmentFinderPrescribedSegmentFinderService operations",
@@ -30522,6 +32563,22 @@ var textSegmentFinderPrescribedSegmentFinderPreviousStartBoundaryCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.PreviousStartBoundary(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textSegmentFinderPrescribedSegmentFinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSegmentFinderPrescribedSegmentFinderServiceClient(grpcConn)
+		req := &pb.SegmentFinderPrescribedSegmentFinderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -30780,6 +32837,22 @@ var textBidiFormatterUnicodeWrap2_7Cmd = &cobra.Command{
 	},
 }
 
+var textBidiFormatterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidiFormatterServiceClient(grpcConn)
+		req := &pb.BidiFormatterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textBidiFormatterGetInstance0Cmd = &cobra.Command{
 	Use:   "get-instance0",
 	Short: "GetInstance0 RPC",
@@ -30886,6 +32959,22 @@ var textBidiFormatterBuilderStereoResetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.StereoReset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textBidiFormatterBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidiFormatterBuilderServiceClient(grpcConn)
+		req := &pb.BidiFormatterBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -31002,6 +33091,22 @@ var textLoginFilterOnStopCmd = &cobra.Command{
 	},
 }
 
+var textLoginFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoginFilterServiceClient(grpcConn)
+		req := &pb.LoginFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLoginFilterPasswordFilterGMailCmd = &cobra.Command{
 	Use:   "login-filter-password-filter-g-mail",
 	Short: "LoginFilterPasswordFilterGMailService operations",
@@ -31019,6 +33124,22 @@ var textLoginFilterPasswordFilterGMailIsAllowedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsAllowed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textLoginFilterPasswordFilterGMailToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoginFilterPasswordFilterGMailServiceClient(grpcConn)
+		req := &pb.LoginFilterPasswordFilterGMailToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -31050,6 +33171,22 @@ var textLoginFilterUsernameFilterGMailIsAllowedCmd = &cobra.Command{
 	},
 }
 
+var textLoginFilterUsernameFilterGMailToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoginFilterUsernameFilterGMailServiceClient(grpcConn)
+		req := &pb.LoginFilterUsernameFilterGMailToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLoginFilterUsernameFilterGenericCmd = &cobra.Command{
 	Use:   "login-filter-username-filter-generic",
 	Short: "LoginFilterUsernameFilterGenericService operations",
@@ -31074,9 +33211,41 @@ var textLoginFilterUsernameFilterGenericIsAllowedCmd = &cobra.Command{
 	},
 }
 
+var textLoginFilterUsernameFilterGenericToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoginFilterUsernameFilterGenericServiceClient(grpcConn)
+		req := &pb.LoginFilterUsernameFilterGenericToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textShaperCmd = &cobra.Command{
 	Use:   "shaper",
 	Short: "ShaperService operations",
+}
+
+var textShaperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShaperServiceClient(grpcConn)
+		req := &pb.ShaperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textShaperShapeTextCmd = &cobra.Command{
@@ -31146,6 +33315,62 @@ var textShaperGlyphsConsumerAcceptCmd = &cobra.Command{
 	},
 }
 
+var textShaperGlyphsConsumerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShaperGlyphsConsumerServiceClient(grpcConn)
+		req := &pb.ShaperGlyphsConsumerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDirectionHeuristicsCmd = &cobra.Command{
+	Use:   "direction-heuristics",
+	Short: "DirectionHeuristicsService operations",
+}
+
+var textDirectionHeuristicsNewDirectionHeuristicsCmd = &cobra.Command{
+	Use:   "new-direction-heuristics",
+	Short: "NewDirectionHeuristics RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDirectionHeuristicsServiceClient(grpcConn)
+		req := &pb.NewDirectionHeuristicsRequest{}
+		resp, err := client.NewDirectionHeuristics(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textDirectionHeuristicsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDirectionHeuristicsServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textAndroidCharacterCmd = &cobra.Command{
 	Use:   "android-character",
 	Short: "AndroidCharacterService operations",
@@ -31160,6 +33385,25 @@ var textAndroidCharacterNewAndroidCharacterCmd = &cobra.Command{
 		client := pb.NewAndroidCharacterServiceClient(grpcConn)
 		req := &pb.NewAndroidCharacterRequest{}
 		resp, err := client.NewAndroidCharacter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textAndroidCharacterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAndroidCharacterServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -31350,6 +33594,22 @@ var textSpannableSetSpanCmd = &cobra.Command{
 	},
 }
 
+var textSpannableToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpannableServiceClient(grpcConn)
+		req := &pb.SpannableToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSpannableFactoryCmd = &cobra.Command{
 	Use:   "spannable-factory",
 	Short: "SpannableFactoryService operations",
@@ -31367,6 +33627,22 @@ var textSpannableFactoryNewSpannableCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.NewSpannable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textSpannableFactoryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpannableFactoryServiceClient(grpcConn)
+		req := &pb.SpannableFactoryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -32651,6 +34927,22 @@ var textLayoutIsRtlCharAtCmd = &cobra.Command{
 	},
 }
 
+var textLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutServiceClient(grpcConn)
+		req := &pb.LayoutToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLayoutGetDesiredWidth2Cmd = &cobra.Command{
 	Use:   "get-desired-width2",
 	Short: "GetDesiredWidth2 RPC",
@@ -32704,6 +34996,22 @@ var textLayoutGetDesiredWidth4_1Cmd = &cobra.Command{
 var textLayoutAlignmentCmd = &cobra.Command{
 	Use:   "layout-alignment",
 	Short: "LayoutAlignmentService operations",
+}
+
+var textLayoutAlignmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutAlignmentServiceClient(grpcConn)
+		req := &pb.LayoutAlignmentToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textLayoutAlignmentValuesCmd = &cobra.Command{
@@ -33104,6 +35412,43 @@ var textLayoutBuilderSetUseBoundsForWidthCmd = &cobra.Command{
 	},
 }
 
+var textLayoutBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutBuilderServiceClient(grpcConn)
+		req := &pb.LayoutBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textLayoutDirectionsCmd = &cobra.Command{
+	Use:   "layout-directions",
+	Short: "LayoutDirectionsService operations",
+}
+
+var textLayoutDirectionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutDirectionsServiceClient(grpcConn)
+		req := &pb.LayoutDirectionsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textLayoutTextInclusionStrategyCmd = &cobra.Command{
 	Use:   "layout-text-inclusion-strategy",
 	Short: "LayoutTextInclusionStrategyService operations",
@@ -33131,9 +35476,41 @@ var textLayoutTextInclusionStrategyIsSegmentInsideCmd = &cobra.Command{
 	},
 }
 
+var textLayoutTextInclusionStrategyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutTextInclusionStrategyServiceClient(grpcConn)
+		req := &pb.LayoutTextInclusionStrategyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textSelectionCmd = &cobra.Command{
 	Use:   "selection",
 	Short: "SelectionService operations",
+}
+
+var textSelectionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSelectionServiceClient(grpcConn)
+		req := &pb.SelectionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textSelectionExtendDownCmd = &cobra.Command{
@@ -33943,7 +36320,7 @@ var textSpannableStringToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSpannableStringServiceClient(grpcConn)
-		req := &pb.SpannableStringToStringRequest{}
+		req := &pb.BoringLayoutToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -33980,6 +36357,22 @@ var textSpannableStringValueOfCmd = &cobra.Command{
 var textUtilsCmd = &cobra.Command{
 	Use:   "utils",
 	Short: "UtilsService operations",
+}
+
+var textUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsServiceClient(grpcConn)
+		req := &pb.UtilsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textUtilsCommaEllipsizeCmd = &cobra.Command{
@@ -34948,6 +37341,22 @@ var textUtilsEllipsizeCallbackEllipsizedCmd = &cobra.Command{
 	},
 }
 
+var textUtilsEllipsizeCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsEllipsizeCallbackServiceClient(grpcConn)
+		req := &pb.UtilsEllipsizeCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUtilsSimpleStringSplitterCmd = &cobra.Command{
 	Use:   "utils-simple-string-splitter",
 	Short: "UtilsSimpleStringSplitterService operations",
@@ -35052,6 +37461,22 @@ var textUtilsSimpleStringSplitterNext0_1Cmd = &cobra.Command{
 	},
 }
 
+var textUtilsSimpleStringSplitterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsSimpleStringSplitterServiceClient(grpcConn)
+		req := &pb.UtilsSimpleStringSplitterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUtilsStringSplitterCmd = &cobra.Command{
 	Use:   "utils-string-splitter",
 	Short: "UtilsStringSplitterService operations",
@@ -35076,9 +37501,41 @@ var textUtilsStringSplitterSetStringCmd = &cobra.Command{
 	},
 }
 
+var textUtilsStringSplitterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsStringSplitterServiceClient(grpcConn)
+		req := &pb.UtilsStringSplitterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textUtilsTruncateAtCmd = &cobra.Command{
 	Use:   "utils-truncate-at",
 	Short: "UtilsTruncateAtService operations",
+}
+
+var textUtilsTruncateAtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsTruncateAtServiceClient(grpcConn)
+		req := &pb.UtilsTruncateAtToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textUtilsTruncateAtValuesCmd = &cobra.Command{
@@ -35171,6 +37628,25 @@ var textPaintSetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Set(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textPaintToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPaintServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -35275,7 +37751,7 @@ var textAlteredCharSequenceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAlteredCharSequenceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.AlteredCharSequenceToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -35345,6 +37821,22 @@ var textGetCharsGetCharsCmd = &cobra.Command{
 	},
 }
 
+var textGetCharsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGetCharsServiceClient(grpcConn)
+		req := &pb.GetCharsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textClipboardManagerCmd = &cobra.Command{
 	Use:   "clipboard-manager",
 	Short: "ClipboardManagerService operations",
@@ -35394,6 +37886,22 @@ var textClipboardManagerSetTextCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetText(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textClipboardManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClipboardManagerServiceClient(grpcConn)
+		req := &pb.ClipboardManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -36092,7 +38600,7 @@ var textSpannableStringBuilderToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSpannableStringBuilderServiceClient(grpcConn)
-		req := &pb.SpannableStringBuilderToStringRequest{}
+		req := &pb.BoringLayoutToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -36753,7 +39261,7 @@ var textPrecomputedTextToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPrecomputedTextServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PrecomputedTextToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -36911,7 +39419,7 @@ var textPrecomputedTextParamsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewPrecomputedTextParamsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.PrecomputedTextParamsToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -37035,6 +39543,25 @@ var textGraphemeClusterSegmentFinderPreviousStartBoundaryCmd = &cobra.Command{
 	},
 }
 
+var textGraphemeClusterSegmentFinderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGraphemeClusterSegmentFinderServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textInputFilterCmd = &cobra.Command{
 	Use:   "input-filter",
 	Short: "InputFilterService operations",
@@ -37074,6 +39601,22 @@ var textInputFilterFilterCmd = &cobra.Command{
 	},
 }
 
+var textInputFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputFilterServiceClient(grpcConn)
+		req := &pb.InputFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textInputFilterAllCapsCmd = &cobra.Command{
 	Use:   "input-filter-all-caps",
 	Short: "InputFilterAllCapsService operations",
@@ -37106,6 +39649,22 @@ var textInputFilterAllCapsFilterCmd = &cobra.Command{
 			req.Arg5 = v
 		}
 		resp, err := client.Filter(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textInputFilterAllCapsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputFilterAllCapsServiceClient(grpcConn)
+		req := &pb.InputFilterAllCapsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -37161,6 +39720,22 @@ var textInputFilterLengthFilterGetMaxCmd = &cobra.Command{
 		client := pb.NewInputFilterLengthFilterServiceClient(grpcConn)
 		req := &pb.GetMaxRequest{}
 		resp, err := client.GetMax(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textInputFilterLengthFilterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputFilterLengthFilterServiceClient(grpcConn)
+		req := &pb.InputFilterLengthFilterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -37263,6 +39838,22 @@ var textSpanWatcherOnSpanRemovedCmd = &cobra.Command{
 	},
 }
 
+var textSpanWatcherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpanWatcherServiceClient(grpcConn)
+		req := &pb.SpanWatcherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textHighlightsCmd = &cobra.Command{
 	Use:   "highlights",
 	Short: "HighlightsService operations",
@@ -37315,6 +39906,22 @@ var textHighlightsGetSizeCmd = &cobra.Command{
 		client := pb.NewHighlightsServiceClient(grpcConn)
 		req := &pb.HighlightsGetSizeRequest{}
 		resp, err := client.GetSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textHighlightsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHighlightsServiceClient(grpcConn)
+		req := &pb.HighlightsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -37390,9 +39997,41 @@ var textHighlightsBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var textHighlightsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHighlightsBuilderServiceClient(grpcConn)
+		req := &pb.HighlightsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var textEmojiConsistencyCmd = &cobra.Command{
 	Use:   "emoji-consistency",
 	Short: "EmojiConsistencyService operations",
+}
+
+var textEmojiConsistencyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEmojiConsistencyServiceClient(grpcConn)
+		req := &pb.EmojiConsistencyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var textEmojiConsistencyGetEmojiConsistencySetCmd = &cobra.Command{
@@ -37425,6 +40064,43 @@ var textParcelableSpanGetSpanTypeIdCmd = &cobra.Command{
 		client := pb.NewParcelableSpanServiceClient(grpcConn)
 		req := &pb.GetSpanTypeIdRequest{}
 		resp, err := client.GetSpanTypeId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textParcelableSpanToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewParcelableSpanServiceClient(grpcConn)
+		req := &pb.ParcelableSpanToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var textInputTypeCmd = &cobra.Command{
+	Use:   "input-type",
+	Short: "InputTypeService operations",
+}
+
+var textInputTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputTypeServiceClient(grpcConn)
+		req := &pb.InputTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -37557,6 +40233,25 @@ var textAnnotationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var textAnnotationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnnotationServiceClient(grpcConn)
+		req := &pb.BoringLayoutToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	textLineBreakConfigCmd.AddCommand(textLineBreakConfigDescribeContentsCmd)
 	textLineBreakConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -37581,6 +40276,7 @@ func init() {
 	textLineBreakConfigBuilderCmd.AddCommand(textLineBreakConfigBuilderSetLineBreakStyleCmd)
 	textLineBreakConfigBuilderSetLineBreakWordStyleCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textLineBreakConfigBuilderCmd.AddCommand(textLineBreakConfigBuilderSetLineBreakWordStyleCmd)
+	textLineBreakConfigBuilderCmd.AddCommand(textLineBreakConfigBuilderToStringCmd)
 	textCmd.AddCommand(textLineBreakConfigBuilderCmd)
 	textMeasuredTextGetBoundsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textMeasuredTextGetBoundsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -37595,6 +40291,7 @@ func init() {
 	textMeasuredTextGetWidthCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textMeasuredTextGetWidthCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textMeasuredTextCmd.AddCommand(textMeasuredTextGetWidthCmd)
+	textMeasuredTextCmd.AddCommand(textMeasuredTextToStringCmd)
 	textCmd.AddCommand(textMeasuredTextCmd)
 	textMeasuredTextBuilderAppendReplacementRunCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textMeasuredTextBuilderAppendReplacementRunCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -37616,7 +40313,9 @@ func init() {
 	textMeasuredTextBuilderCmd.AddCommand(textMeasuredTextBuilderSetComputeHyphenation1_1Cmd)
 	textMeasuredTextBuilderSetComputeLayoutCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textMeasuredTextBuilderCmd.AddCommand(textMeasuredTextBuilderSetComputeLayoutCmd)
+	textMeasuredTextBuilderCmd.AddCommand(textMeasuredTextBuilderToStringCmd)
 	textCmd.AddCommand(textMeasuredTextBuilderCmd)
+	textRunShaperCmd.AddCommand(textRunShaperToStringCmd)
 	textRunShaperShapeTextRun9Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textRunShaperShapeTextRun9Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textRunShaperShapeTextRun9Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -37669,6 +40368,7 @@ func init() {
 	textLineBreakerComputeLineBreaksCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textLineBreakerComputeLineBreaksCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textLineBreakerCmd.AddCommand(textLineBreakerComputeLineBreaksCmd)
+	textLineBreakerCmd.AddCommand(textLineBreakerToStringCmd)
 	textCmd.AddCommand(textLineBreakerCmd)
 	textLineBreakerBuilderCmd.AddCommand(textLineBreakerBuilderBuildCmd)
 	textLineBreakerBuilderSetBreakStrategyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -37681,6 +40381,7 @@ func init() {
 	textLineBreakerBuilderCmd.AddCommand(textLineBreakerBuilderSetJustificationModeCmd)
 	textLineBreakerBuilderSetUseBoundsForWidthCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textLineBreakerBuilderCmd.AddCommand(textLineBreakerBuilderSetUseBoundsForWidthCmd)
+	textLineBreakerBuilderCmd.AddCommand(textLineBreakerBuilderToStringCmd)
 	textCmd.AddCommand(textLineBreakerBuilderCmd)
 	textLineBreakerParagraphConstraintsCmd.AddCommand(textLineBreakerParagraphConstraintsGetDefaultTabStopCmd)
 	textLineBreakerParagraphConstraintsCmd.AddCommand(textLineBreakerParagraphConstraintsGetFirstWidthCmd)
@@ -37695,6 +40396,7 @@ func init() {
 	textLineBreakerParagraphConstraintsCmd.AddCommand(textLineBreakerParagraphConstraintsSetTabStopsCmd)
 	textLineBreakerParagraphConstraintsSetWidthCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	textLineBreakerParagraphConstraintsCmd.AddCommand(textLineBreakerParagraphConstraintsSetWidthCmd)
+	textLineBreakerParagraphConstraintsCmd.AddCommand(textLineBreakerParagraphConstraintsToStringCmd)
 	textCmd.AddCommand(textLineBreakerParagraphConstraintsCmd)
 	textLineBreakerResultGetEndLineHyphenEditCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textLineBreakerResultCmd.AddCommand(textLineBreakerResultGetEndLineHyphenEditCmd)
@@ -37711,6 +40413,7 @@ func init() {
 	textLineBreakerResultCmd.AddCommand(textLineBreakerResultGetStartLineHyphenEditCmd)
 	textLineBreakerResultHasLineTabCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textLineBreakerResultCmd.AddCommand(textLineBreakerResultHasLineTabCmd)
+	textLineBreakerResultCmd.AddCommand(textLineBreakerResultToStringCmd)
 	textCmd.AddCommand(textLineBreakerResultCmd)
 	textUnicodeSetIteratorCmd.AddCommand(textUnicodeSetIteratorNewUnicodeSetIteratorCmd)
 	textUnicodeSetIteratorGetStringCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -37726,6 +40429,8 @@ func init() {
 	textUnicodeSetIteratorCmd.AddCommand(textUnicodeSetIteratorReset1_1Cmd)
 	textUnicodeSetIteratorSkipToStringsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textUnicodeSetIteratorCmd.AddCommand(textUnicodeSetIteratorSkipToStringsCmd)
+	textUnicodeSetIteratorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textUnicodeSetIteratorCmd.AddCommand(textUnicodeSetIteratorToStringCmd)
 	textCmd.AddCommand(textUnicodeSetIteratorCmd)
 	textBidiCmd.AddCommand(textBidiNewBidiCmd)
 	textBidiBaseIsLeftToRightCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -37853,6 +40558,8 @@ func init() {
 	textBidiWriteReorderedCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textBidiWriteReorderedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textBidiCmd.AddCommand(textBidiWriteReorderedCmd)
+	textBidiToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textBidiCmd.AddCommand(textBidiToStringCmd)
 	textBidiGetBaseDirectionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textBidiGetBaseDirectionCmd.Flags().String("arg0", "", "arg0 (string)")
 	textBidiCmd.AddCommand(textBidiGetBaseDirectionCmd)
@@ -37903,6 +40610,7 @@ func init() {
 	textTimeZoneNamesGetTimeZoneDisplayNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneNamesGetTimeZoneDisplayNameCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textTimeZoneNamesCmd.AddCommand(textTimeZoneNamesGetTimeZoneDisplayNameCmd)
+	textTimeZoneNamesCmd.AddCommand(textTimeZoneNamesToStringCmd)
 	textTimeZoneNamesGetInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textTimeZoneNamesCmd.AddCommand(textTimeZoneNamesGetInstance1Cmd)
 	textTimeZoneNamesGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -37910,11 +40618,13 @@ func init() {
 	textTimeZoneNamesGetTZDBInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textTimeZoneNamesCmd.AddCommand(textTimeZoneNamesGetTZDBInstanceCmd)
 	textCmd.AddCommand(textTimeZoneNamesCmd)
+	textTimeZoneNamesNameTypeCmd.AddCommand(textTimeZoneNamesNameTypeToStringCmd)
 	textTimeZoneNamesNameTypeCmd.AddCommand(textTimeZoneNamesNameTypeValuesCmd)
 	textTimeZoneNamesNameTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneNamesNameTypeCmd.AddCommand(textTimeZoneNamesNameTypeValueOfCmd)
 	textCmd.AddCommand(textTimeZoneNamesNameTypeCmd)
 	textNormalizerCmd.AddCommand(textNormalizerCloneCmd)
+	textNormalizerCmd.AddCommand(textNormalizerToStringCmd)
 	textNormalizerCompare3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textNormalizerCompare3Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textNormalizerCompare3Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -37940,6 +40650,8 @@ func init() {
 	textNormalizerCompare3_4Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textNormalizerCmd.AddCommand(textNormalizerCompare3_4Cmd)
 	textCmd.AddCommand(textNormalizerCmd)
+	textNormalizerQuickCheckResultCmd.AddCommand(textNormalizerQuickCheckResultToStringCmd)
+	textCmd.AddCommand(textNormalizerQuickCheckResultCmd)
 	textRelativeDateTimeFormatterCombineDateAndTimeCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterCombineDateAndTimeCmd.Flags().String("arg1", "", "arg1 (string)")
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterCombineDateAndTimeCmd)
@@ -37972,6 +40684,7 @@ func init() {
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetCapitalizationContextCmd)
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetFormatStyleCmd)
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetNumberFormatCmd)
+	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterToStringCmd)
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetInstance0Cmd)
 	textRelativeDateTimeFormatterGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetInstance1_1Cmd)
@@ -37989,10 +40702,12 @@ func init() {
 	textRelativeDateTimeFormatterGetInstance2_5Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textRelativeDateTimeFormatterCmd.AddCommand(textRelativeDateTimeFormatterGetInstance2_5Cmd)
 	textCmd.AddCommand(textRelativeDateTimeFormatterCmd)
+	textRelativeDateTimeFormatterAbsoluteUnitCmd.AddCommand(textRelativeDateTimeFormatterAbsoluteUnitToStringCmd)
 	textRelativeDateTimeFormatterAbsoluteUnitCmd.AddCommand(textRelativeDateTimeFormatterAbsoluteUnitValuesCmd)
 	textRelativeDateTimeFormatterAbsoluteUnitValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterAbsoluteUnitCmd.AddCommand(textRelativeDateTimeFormatterAbsoluteUnitValueOfCmd)
 	textCmd.AddCommand(textRelativeDateTimeFormatterAbsoluteUnitCmd)
+	textRelativeDateTimeFormatterDirectionCmd.AddCommand(textRelativeDateTimeFormatterDirectionToStringCmd)
 	textRelativeDateTimeFormatterDirectionCmd.AddCommand(textRelativeDateTimeFormatterDirectionValuesCmd)
 	textRelativeDateTimeFormatterDirectionValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterDirectionCmd.AddCommand(textRelativeDateTimeFormatterDirectionValueOfCmd)
@@ -38008,14 +40723,17 @@ func init() {
 	textRelativeDateTimeFormatterFormattedRelativeDateTimeCmd.AddCommand(textRelativeDateTimeFormatterFormattedRelativeDateTimeToCharacterIteratorCmd)
 	textRelativeDateTimeFormatterFormattedRelativeDateTimeCmd.AddCommand(textRelativeDateTimeFormatterFormattedRelativeDateTimeToStringCmd)
 	textCmd.AddCommand(textRelativeDateTimeFormatterFormattedRelativeDateTimeCmd)
+	textRelativeDateTimeFormatterRelativeDateTimeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeDateTimeUnitToStringCmd)
 	textRelativeDateTimeFormatterRelativeDateTimeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeDateTimeUnitValuesCmd)
 	textRelativeDateTimeFormatterRelativeDateTimeUnitValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterRelativeDateTimeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeDateTimeUnitValueOfCmd)
 	textCmd.AddCommand(textRelativeDateTimeFormatterRelativeDateTimeUnitCmd)
+	textRelativeDateTimeFormatterRelativeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeUnitToStringCmd)
 	textRelativeDateTimeFormatterRelativeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeUnitValuesCmd)
 	textRelativeDateTimeFormatterRelativeUnitValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterRelativeUnitCmd.AddCommand(textRelativeDateTimeFormatterRelativeUnitValueOfCmd)
 	textCmd.AddCommand(textRelativeDateTimeFormatterRelativeUnitCmd)
+	textRelativeDateTimeFormatterStyleCmd.AddCommand(textRelativeDateTimeFormatterStyleToStringCmd)
 	textRelativeDateTimeFormatterStyleCmd.AddCommand(textRelativeDateTimeFormatterStyleValuesCmd)
 	textRelativeDateTimeFormatterStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRelativeDateTimeFormatterStyleCmd.AddCommand(textRelativeDateTimeFormatterStyleValueOfCmd)
@@ -38074,6 +40792,7 @@ func init() {
 	textDateFormatCmd.AddCommand(textDateFormatSetNumberFormatCmd)
 	textDateFormatSetTimeZoneCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateFormatCmd.AddCommand(textDateFormatSetTimeZoneCmd)
+	textDateFormatCmd.AddCommand(textDateFormatToStringCmd)
 	textDateFormatCmd.AddCommand(textDateFormatGetAvailableLocalesCmd)
 	textDateFormatCmd.AddCommand(textDateFormatGetDateInstance0Cmd)
 	textDateFormatGetDateInstance2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -38183,14 +40902,17 @@ func init() {
 	textDateFormatGetTimeInstance2_6Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textDateFormatCmd.AddCommand(textDateFormatGetTimeInstance2_6Cmd)
 	textCmd.AddCommand(textDateFormatCmd)
+	textDateFormatBooleanAttributeCmd.AddCommand(textDateFormatBooleanAttributeToStringCmd)
 	textDateFormatBooleanAttributeCmd.AddCommand(textDateFormatBooleanAttributeValuesCmd)
 	textDateFormatBooleanAttributeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDateFormatBooleanAttributeCmd.AddCommand(textDateFormatBooleanAttributeValueOfCmd)
 	textCmd.AddCommand(textDateFormatBooleanAttributeCmd)
 	textDateFormatFieldCmd.AddCommand(textDateFormatFieldGetCalendarFieldCmd)
+	textDateFormatFieldCmd.AddCommand(textDateFormatFieldToStringCmd)
 	textDateFormatFieldOfCalendarFieldCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textDateFormatFieldCmd.AddCommand(textDateFormatFieldOfCalendarFieldCmd)
 	textCmd.AddCommand(textDateFormatFieldCmd)
+	textDateFormatHourCycleCmd.AddCommand(textDateFormatHourCycleToStringCmd)
 	textDateFormatHourCycleCmd.AddCommand(textDateFormatHourCycleValuesCmd)
 	textDateFormatHourCycleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDateFormatHourCycleCmd.AddCommand(textDateFormatHourCycleValueOfCmd)
@@ -38281,6 +41003,7 @@ func init() {
 	textNumberFormatCmd.AddCommand(textNumberFormatSetParseStrictCmd)
 	textNumberFormatSetRoundingModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textNumberFormatCmd.AddCommand(textNumberFormatSetRoundingModeCmd)
+	textNumberFormatCmd.AddCommand(textNumberFormatToStringCmd)
 	textNumberFormatCmd.AddCommand(textNumberFormatGetAvailableLocalesCmd)
 	textNumberFormatCmd.AddCommand(textNumberFormatGetCurrencyInstance0Cmd)
 	textNumberFormatGetCurrencyInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -38321,6 +41044,8 @@ func init() {
 	textNumberFormatGetScientificInstance1_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textNumberFormatCmd.AddCommand(textNumberFormatGetScientificInstance1_2Cmd)
 	textCmd.AddCommand(textNumberFormatCmd)
+	textNumberFormatFieldCmd.AddCommand(textNumberFormatFieldToStringCmd)
+	textCmd.AddCommand(textNumberFormatFieldCmd)
 	textUnicodeFilterContainsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textUnicodeFilterCmd.AddCommand(textUnicodeFilterContainsCmd)
 	textUnicodeFilterMatchesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -38328,6 +41053,7 @@ func init() {
 	textUnicodeFilterMatchesCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textUnicodeFilterMatchesCmd.Flags().Bool("arg3", false, "arg3 (bool)")
 	textUnicodeFilterCmd.AddCommand(textUnicodeFilterMatchesCmd)
+	textUnicodeFilterCmd.AddCommand(textUnicodeFilterToStringCmd)
 	textCmd.AddCommand(textUnicodeFilterCmd)
 	textUnicodeSetCmd.AddCommand(textUnicodeSetNewUnicodeSetCmd)
 	textUnicodeSet_generatePattern2Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -38580,12 +41306,14 @@ func init() {
 	textUnicodeSetFromAllCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUnicodeSetCmd.AddCommand(textUnicodeSetFromAllCmd)
 	textCmd.AddCommand(textUnicodeSetCmd)
+	textUnicodeSetComparisonStyleCmd.AddCommand(textUnicodeSetComparisonStyleToStringCmd)
 	textUnicodeSetComparisonStyleCmd.AddCommand(textUnicodeSetComparisonStyleValuesCmd)
 	textUnicodeSetComparisonStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUnicodeSetComparisonStyleCmd.AddCommand(textUnicodeSetComparisonStyleValueOfCmd)
 	textCmd.AddCommand(textUnicodeSetComparisonStyleCmd)
 	textUnicodeSetEntryRangeCmd.AddCommand(textUnicodeSetEntryRangeToStringCmd)
 	textCmd.AddCommand(textUnicodeSetEntryRangeCmd)
+	textUnicodeSetSpanConditionCmd.AddCommand(textUnicodeSetSpanConditionToStringCmd)
 	textUnicodeSetSpanConditionCmd.AddCommand(textUnicodeSetSpanConditionValuesCmd)
 	textUnicodeSetSpanConditionValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUnicodeSetSpanConditionCmd.AddCommand(textUnicodeSetSpanConditionValueOfCmd)
@@ -38599,6 +41327,8 @@ func init() {
 	textNumberingSystemCmd.AddCommand(textNumberingSystemGetRadixCmd)
 	textNumberingSystemIsAlgorithmicCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textNumberingSystemCmd.AddCommand(textNumberingSystemIsAlgorithmicCmd)
+	textNumberingSystemToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textNumberingSystemCmd.AddCommand(textNumberingSystemToStringCmd)
 	textNumberingSystemGetAvailableNamesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textNumberingSystemCmd.AddCommand(textNumberingSystemGetAvailableNamesCmd)
 	textNumberingSystemGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -38685,23 +41415,28 @@ func init() {
 	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatSetTimeZoneNamesCmd)
 	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatFreeze0_1Cmd)
 	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatCloneAsThawed0_1Cmd)
+	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatToStringCmd)
 	textTimeZoneFormatGetInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatGetInstance1Cmd)
 	textTimeZoneFormatGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textTimeZoneFormatCmd.AddCommand(textTimeZoneFormatGetInstance1_1Cmd)
 	textCmd.AddCommand(textTimeZoneFormatCmd)
+	textTimeZoneFormatGMTOffsetPatternTypeCmd.AddCommand(textTimeZoneFormatGMTOffsetPatternTypeToStringCmd)
 	textTimeZoneFormatGMTOffsetPatternTypeCmd.AddCommand(textTimeZoneFormatGMTOffsetPatternTypeValuesCmd)
 	textTimeZoneFormatGMTOffsetPatternTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneFormatGMTOffsetPatternTypeCmd.AddCommand(textTimeZoneFormatGMTOffsetPatternTypeValueOfCmd)
 	textCmd.AddCommand(textTimeZoneFormatGMTOffsetPatternTypeCmd)
+	textTimeZoneFormatParseOptionCmd.AddCommand(textTimeZoneFormatParseOptionToStringCmd)
 	textTimeZoneFormatParseOptionCmd.AddCommand(textTimeZoneFormatParseOptionValuesCmd)
 	textTimeZoneFormatParseOptionValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneFormatParseOptionCmd.AddCommand(textTimeZoneFormatParseOptionValueOfCmd)
 	textCmd.AddCommand(textTimeZoneFormatParseOptionCmd)
+	textTimeZoneFormatStyleCmd.AddCommand(textTimeZoneFormatStyleToStringCmd)
 	textTimeZoneFormatStyleCmd.AddCommand(textTimeZoneFormatStyleValuesCmd)
 	textTimeZoneFormatStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneFormatStyleCmd.AddCommand(textTimeZoneFormatStyleValueOfCmd)
 	textCmd.AddCommand(textTimeZoneFormatStyleCmd)
+	textTimeZoneFormatTimeTypeCmd.AddCommand(textTimeZoneFormatTimeTypeToStringCmd)
 	textTimeZoneFormatTimeTypeCmd.AddCommand(textTimeZoneFormatTimeTypeValuesCmd)
 	textTimeZoneFormatTimeTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTimeZoneFormatTimeTypeCmd.AddCommand(textTimeZoneFormatTimeTypeValueOfCmd)
@@ -38730,6 +41465,7 @@ func init() {
 	textBreakIteratorCmd.AddCommand(textBreakIteratorSetText1_1Cmd)
 	textBreakIteratorSetText1_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textBreakIteratorCmd.AddCommand(textBreakIteratorSetText1_2Cmd)
+	textBreakIteratorCmd.AddCommand(textBreakIteratorToStringCmd)
 	textBreakIteratorCmd.AddCommand(textBreakIteratorGetCharacterInstance0Cmd)
 	textBreakIteratorGetCharacterInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textBreakIteratorCmd.AddCommand(textBreakIteratorGetCharacterInstance1_1Cmd)
@@ -38764,6 +41500,7 @@ func init() {
 	textSymbolTableParseReferenceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textSymbolTableParseReferenceCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textSymbolTableCmd.AddCommand(textSymbolTableParseReferenceCmd)
+	textSymbolTableCmd.AddCommand(textSymbolTableToStringCmd)
 	textCmd.AddCommand(textSymbolTableCmd)
 	textFormattedValueNextPositionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textFormattedValueCmd.AddCommand(textFormattedValueNextPositionCmd)
@@ -38794,6 +41531,7 @@ func init() {
 	textUCharacterIteratorCmd.AddCommand(textUCharacterIteratorSetIndexCmd)
 	textUCharacterIteratorCmd.AddCommand(textUCharacterIteratorSetToLimitCmd)
 	textUCharacterIteratorCmd.AddCommand(textUCharacterIteratorSetToStartCmd)
+	textUCharacterIteratorCmd.AddCommand(textUCharacterIteratorToStringCmd)
 	textUCharacterIteratorGetInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textUCharacterIteratorCmd.AddCommand(textUCharacterIteratorGetInstance1Cmd)
 	textUCharacterIteratorGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -38811,6 +41549,7 @@ func init() {
 	textCmd.AddCommand(textUCharacterIteratorCmd)
 	textScientificNumberFormatterFormatCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textScientificNumberFormatterCmd.AddCommand(textScientificNumberFormatterFormatCmd)
+	textScientificNumberFormatterCmd.AddCommand(textScientificNumberFormatterToStringCmd)
 	textScientificNumberFormatterGetMarkupInstance3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textScientificNumberFormatterGetMarkupInstance3Cmd.Flags().String("arg1", "", "arg1 (string)")
 	textScientificNumberFormatterGetMarkupInstance3Cmd.Flags().String("arg2", "", "arg2 (string)")
@@ -38849,6 +41588,7 @@ func init() {
 	textLocaleDisplayNamesCmd.AddCommand(textLocaleDisplayNamesScriptDisplayName1_1Cmd)
 	textLocaleDisplayNamesVariantDisplayNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	textLocaleDisplayNamesCmd.AddCommand(textLocaleDisplayNamesVariantDisplayNameCmd)
+	textLocaleDisplayNamesCmd.AddCommand(textLocaleDisplayNamesToStringCmd)
 	textLocaleDisplayNamesGetInstance1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textLocaleDisplayNamesCmd.AddCommand(textLocaleDisplayNamesGetInstance1Cmd)
 	textLocaleDisplayNamesGetInstance2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -38863,6 +41603,7 @@ func init() {
 	textLocaleDisplayNamesGetInstance2_4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textLocaleDisplayNamesCmd.AddCommand(textLocaleDisplayNamesGetInstance2_4Cmd)
 	textCmd.AddCommand(textLocaleDisplayNamesCmd)
+	textLocaleDisplayNamesDialectHandlingCmd.AddCommand(textLocaleDisplayNamesDialectHandlingToStringCmd)
 	textLocaleDisplayNamesDialectHandlingCmd.AddCommand(textLocaleDisplayNamesDialectHandlingValuesCmd)
 	textLocaleDisplayNamesDialectHandlingValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textLocaleDisplayNamesDialectHandlingCmd.AddCommand(textLocaleDisplayNamesDialectHandlingValueOfCmd)
@@ -38927,11 +41668,15 @@ func init() {
 	textUnicodeSetSpannerTrim3_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textUnicodeSetSpannerTrim3_2Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textUnicodeSetSpannerCmd.AddCommand(textUnicodeSetSpannerTrim3_2Cmd)
+	textUnicodeSetSpannerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textUnicodeSetSpannerCmd.AddCommand(textUnicodeSetSpannerToStringCmd)
 	textCmd.AddCommand(textUnicodeSetSpannerCmd)
+	textUnicodeSetSpannerCountMethodCmd.AddCommand(textUnicodeSetSpannerCountMethodToStringCmd)
 	textUnicodeSetSpannerCountMethodCmd.AddCommand(textUnicodeSetSpannerCountMethodValuesCmd)
 	textUnicodeSetSpannerCountMethodValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUnicodeSetSpannerCountMethodCmd.AddCommand(textUnicodeSetSpannerCountMethodValueOfCmd)
 	textCmd.AddCommand(textUnicodeSetSpannerCountMethodCmd)
+	textUnicodeSetSpannerTrimOptionCmd.AddCommand(textUnicodeSetSpannerTrimOptionToStringCmd)
 	textUnicodeSetSpannerTrimOptionCmd.AddCommand(textUnicodeSetSpannerTrimOptionValuesCmd)
 	textUnicodeSetSpannerTrimOptionValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUnicodeSetSpannerTrimOptionCmd.AddCommand(textUnicodeSetSpannerTrimOptionValueOfCmd)
@@ -38984,6 +41729,8 @@ func init() {
 	textAlphabeticIndexSetUnderflowLabelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textAlphabeticIndexSetUnderflowLabelCmd.Flags().String("arg0", "", "arg0 (string)")
 	textAlphabeticIndexCmd.AddCommand(textAlphabeticIndexSetUnderflowLabelCmd)
+	textAlphabeticIndexToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textAlphabeticIndexCmd.AddCommand(textAlphabeticIndexToStringCmd)
 	textCmd.AddCommand(textAlphabeticIndexCmd)
 	textAlphabeticIndexBucketCmd.AddCommand(textAlphabeticIndexBucketGetLabelCmd)
 	textAlphabeticIndexBucketCmd.AddCommand(textAlphabeticIndexBucketGetLabelTypeCmd)
@@ -38997,6 +41744,7 @@ func init() {
 	textAlphabeticIndexImmutableIndexGetBucketIndexCmd.Flags().String("arg0", "", "arg0 (string)")
 	textAlphabeticIndexImmutableIndexCmd.AddCommand(textAlphabeticIndexImmutableIndexGetBucketIndexCmd)
 	textAlphabeticIndexImmutableIndexCmd.AddCommand(textAlphabeticIndexImmutableIndexIteratorCmd)
+	textAlphabeticIndexImmutableIndexCmd.AddCommand(textAlphabeticIndexImmutableIndexToStringCmd)
 	textCmd.AddCommand(textAlphabeticIndexImmutableIndexCmd)
 	textAlphabeticIndexRecordCmd.AddCommand(textAlphabeticIndexRecordGetNameCmd)
 	textAlphabeticIndexRecordCmd.AddCommand(textAlphabeticIndexRecordToStringCmd)
@@ -39035,16 +41783,19 @@ func init() {
 	textPluralRulesParseDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	textPluralRulesCmd.AddCommand(textPluralRulesParseDescriptionCmd)
 	textCmd.AddCommand(textPluralRulesCmd)
+	textPluralRulesPluralTypeCmd.AddCommand(textPluralRulesPluralTypeToStringCmd)
 	textPluralRulesPluralTypeCmd.AddCommand(textPluralRulesPluralTypeValuesCmd)
 	textPluralRulesPluralTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textPluralRulesPluralTypeCmd.AddCommand(textPluralRulesPluralTypeValueOfCmd)
 	textCmd.AddCommand(textPluralRulesPluralTypeCmd)
 	textDisplayContextCmd.AddCommand(textDisplayContextTypeCmd)
 	textDisplayContextCmd.AddCommand(textDisplayContextValueCmd)
+	textDisplayContextCmd.AddCommand(textDisplayContextToStringCmd)
 	textDisplayContextCmd.AddCommand(textDisplayContextValuesCmd)
 	textDisplayContextValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayContextCmd.AddCommand(textDisplayContextValueOfCmd)
 	textCmd.AddCommand(textDisplayContextCmd)
+	textDisplayContextTypeSvcCmd.AddCommand(textDisplayContextTypeSvcToStringCmd)
 	textDisplayContextTypeSvcCmd.AddCommand(textDisplayContextTypeSvcValuesCmd)
 	textDisplayContextTypeSvcValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayContextTypeSvcCmd.AddCommand(textDisplayContextTypeSvcValueOfCmd)
@@ -39121,6 +41872,8 @@ func init() {
 	textSimpleDateFormatCmd.AddCommand(textSimpleDateFormatToLocalizedPatternCmd)
 	textSimpleDateFormatToPatternCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textSimpleDateFormatCmd.AddCommand(textSimpleDateFormatToPatternCmd)
+	textSimpleDateFormatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textSimpleDateFormatCmd.AddCommand(textSimpleDateFormatToStringCmd)
 	textCmd.AddCommand(textSimpleDateFormatCmd)
 	textDateIntervalFormatFormat4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateIntervalFormatFormat4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -39153,6 +41906,7 @@ func init() {
 	textDateIntervalFormatCmd.AddCommand(textDateIntervalFormatSetDateIntervalInfoCmd)
 	textDateIntervalFormatSetTimeZoneCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateIntervalFormatCmd.AddCommand(textDateIntervalFormatSetTimeZoneCmd)
+	textDateIntervalFormatCmd.AddCommand(textDateIntervalFormatToStringCmd)
 	textDateIntervalFormatGetInstance1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textDateIntervalFormatCmd.AddCommand(textDateIntervalFormatGetInstance1Cmd)
 	textDateIntervalFormatGetInstance2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
@@ -39194,6 +41948,8 @@ func init() {
 	textBidiClassifierSetContextCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textBidiClassifierSetContextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textBidiClassifierCmd.AddCommand(textBidiClassifierSetContextCmd)
+	textBidiClassifierToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textBidiClassifierCmd.AddCommand(textBidiClassifierToStringCmd)
 	textCmd.AddCommand(textBidiClassifierCmd)
 	textCollatorCmd.AddCommand(textCollatorCloneCmd)
 	textCollatorCmd.AddCommand(textCollatorCloneAsThawed0Cmd)
@@ -39231,6 +41987,7 @@ func init() {
 	textCollatorCmd.AddCommand(textCollatorSetStrengthCmd)
 	textCollatorCmd.AddCommand(textCollatorFreeze0_1Cmd)
 	textCollatorCmd.AddCommand(textCollatorCloneAsThawed0_1Cmd)
+	textCollatorCmd.AddCommand(textCollatorToStringCmd)
 	textCollatorCmd.AddCommand(textCollatorGetAvailableLocalesCmd)
 	textCollatorCmd.AddCommand(textCollatorGetAvailableULocalesCmd)
 	textCollatorGetDisplayName1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -39265,6 +42022,8 @@ func init() {
 	textCollatorCmd.AddCommand(textCollatorGetKeywordValuesForLocaleCmd)
 	textCollatorCmd.AddCommand(textCollatorGetKeywordsCmd)
 	textCmd.AddCommand(textCollatorCmd)
+	textCollatorReorderCodesCmd.AddCommand(textCollatorReorderCodesToStringCmd)
+	textCmd.AddCommand(textCollatorReorderCodesCmd)
 	textMessagePatternCmd.AddCommand(textMessagePatternNewMessagePatternCmd)
 	textMessagePatternAutoQuoteApostropheDeepCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textMessagePatternCmd.AddCommand(textMessagePatternAutoQuoteApostropheDeepCmd)
@@ -39343,11 +42102,13 @@ func init() {
 	textMessagePatternValidateArgumentNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMessagePatternCmd.AddCommand(textMessagePatternValidateArgumentNameCmd)
 	textCmd.AddCommand(textMessagePatternCmd)
+	textMessagePatternApostropheModeCmd.AddCommand(textMessagePatternApostropheModeToStringCmd)
 	textMessagePatternApostropheModeCmd.AddCommand(textMessagePatternApostropheModeValuesCmd)
 	textMessagePatternApostropheModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMessagePatternApostropheModeCmd.AddCommand(textMessagePatternApostropheModeValueOfCmd)
 	textCmd.AddCommand(textMessagePatternApostropheModeCmd)
 	textMessagePatternArgTypeCmd.AddCommand(textMessagePatternArgTypeHasPluralStyleCmd)
+	textMessagePatternArgTypeCmd.AddCommand(textMessagePatternArgTypeToStringCmd)
 	textMessagePatternArgTypeCmd.AddCommand(textMessagePatternArgTypeValuesCmd)
 	textMessagePatternArgTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMessagePatternArgTypeCmd.AddCommand(textMessagePatternArgTypeValueOfCmd)
@@ -39363,6 +42124,8 @@ func init() {
 	textMessagePatternPartCmd.AddCommand(textMessagePatternPartHashCodeCmd)
 	textMessagePatternPartCmd.AddCommand(textMessagePatternPartToStringCmd)
 	textCmd.AddCommand(textMessagePatternPartCmd)
+	textUFormatCmd.AddCommand(textUFormatToStringCmd)
+	textCmd.AddCommand(textUFormatCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsCopyToBuilderCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsGetCapitalizationCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsGetDisplayLengthCmd)
@@ -39371,6 +42134,7 @@ func init() {
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsGetNounClassCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsGetPluralCategoryCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsGetSubstituteHandlingCmd)
+	textDisplayOptionsCmd.AddCommand(textDisplayOptionsToStringCmd)
 	textDisplayOptionsCmd.AddCommand(textDisplayOptionsBuilderCmd)
 	textCmd.AddCommand(textDisplayOptionsCmd)
 	textDisplayOptionsBuilderSvcCmd.AddCommand(textDisplayOptionsBuilderSvcBuildCmd)
@@ -39388,27 +42152,33 @@ func init() {
 	textDisplayOptionsBuilderSvcCmd.AddCommand(textDisplayOptionsBuilderSvcSetPluralCategoryCmd)
 	textDisplayOptionsBuilderSvcSetSubstituteHandlingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDisplayOptionsBuilderSvcCmd.AddCommand(textDisplayOptionsBuilderSvcSetSubstituteHandlingCmd)
+	textDisplayOptionsBuilderSvcCmd.AddCommand(textDisplayOptionsBuilderSvcToStringCmd)
 	textCmd.AddCommand(textDisplayOptionsBuilderSvcCmd)
+	textDisplayOptionsCapitalizationCmd.AddCommand(textDisplayOptionsCapitalizationToStringCmd)
 	textDisplayOptionsCapitalizationCmd.AddCommand(textDisplayOptionsCapitalizationValuesCmd)
 	textDisplayOptionsCapitalizationValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsCapitalizationCmd.AddCommand(textDisplayOptionsCapitalizationValueOfCmd)
 	textCmd.AddCommand(textDisplayOptionsCapitalizationCmd)
+	textDisplayOptionsDisplayLengthCmd.AddCommand(textDisplayOptionsDisplayLengthToStringCmd)
 	textDisplayOptionsDisplayLengthCmd.AddCommand(textDisplayOptionsDisplayLengthValuesCmd)
 	textDisplayOptionsDisplayLengthValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsDisplayLengthCmd.AddCommand(textDisplayOptionsDisplayLengthValueOfCmd)
 	textCmd.AddCommand(textDisplayOptionsDisplayLengthCmd)
 	textDisplayOptionsGrammaticalCaseCmd.AddCommand(textDisplayOptionsGrammaticalCaseGetIdentifierCmd)
+	textDisplayOptionsGrammaticalCaseCmd.AddCommand(textDisplayOptionsGrammaticalCaseToStringCmd)
 	textDisplayOptionsGrammaticalCaseCmd.AddCommand(textDisplayOptionsGrammaticalCaseValuesCmd)
 	textDisplayOptionsGrammaticalCaseValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsGrammaticalCaseCmd.AddCommand(textDisplayOptionsGrammaticalCaseValueOfCmd)
 	textDisplayOptionsGrammaticalCaseFromIdentifierCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsGrammaticalCaseCmd.AddCommand(textDisplayOptionsGrammaticalCaseFromIdentifierCmd)
 	textCmd.AddCommand(textDisplayOptionsGrammaticalCaseCmd)
+	textDisplayOptionsNameStyleCmd.AddCommand(textDisplayOptionsNameStyleToStringCmd)
 	textDisplayOptionsNameStyleCmd.AddCommand(textDisplayOptionsNameStyleValuesCmd)
 	textDisplayOptionsNameStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsNameStyleCmd.AddCommand(textDisplayOptionsNameStyleValueOfCmd)
 	textCmd.AddCommand(textDisplayOptionsNameStyleCmd)
 	textDisplayOptionsNounClassCmd.AddCommand(textDisplayOptionsNounClassGetIdentifierCmd)
+	textDisplayOptionsNounClassCmd.AddCommand(textDisplayOptionsNounClassToStringCmd)
 	textDisplayOptionsNounClassCmd.AddCommand(textDisplayOptionsNounClassValuesCmd)
 	textDisplayOptionsNounClassValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsNounClassCmd.AddCommand(textDisplayOptionsNounClassValueOfCmd)
@@ -39416,12 +42186,14 @@ func init() {
 	textDisplayOptionsNounClassCmd.AddCommand(textDisplayOptionsNounClassFromIdentifierCmd)
 	textCmd.AddCommand(textDisplayOptionsNounClassCmd)
 	textDisplayOptionsPluralCategoryCmd.AddCommand(textDisplayOptionsPluralCategoryGetIdentifierCmd)
+	textDisplayOptionsPluralCategoryCmd.AddCommand(textDisplayOptionsPluralCategoryToStringCmd)
 	textDisplayOptionsPluralCategoryCmd.AddCommand(textDisplayOptionsPluralCategoryValuesCmd)
 	textDisplayOptionsPluralCategoryValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsPluralCategoryCmd.AddCommand(textDisplayOptionsPluralCategoryValueOfCmd)
 	textDisplayOptionsPluralCategoryFromIdentifierCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsPluralCategoryCmd.AddCommand(textDisplayOptionsPluralCategoryFromIdentifierCmd)
 	textCmd.AddCommand(textDisplayOptionsPluralCategoryCmd)
+	textDisplayOptionsSubstituteHandlingCmd.AddCommand(textDisplayOptionsSubstituteHandlingToStringCmd)
 	textDisplayOptionsSubstituteHandlingCmd.AddCommand(textDisplayOptionsSubstituteHandlingValuesCmd)
 	textDisplayOptionsSubstituteHandlingValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDisplayOptionsSubstituteHandlingCmd.AddCommand(textDisplayOptionsSubstituteHandlingValueOfCmd)
@@ -39455,6 +42227,7 @@ func init() {
 	textMeasureFormatParseObject2_1Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textMeasureFormatParseObject2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textMeasureFormatCmd.AddCommand(textMeasureFormatParseObject2_1Cmd)
+	textMeasureFormatCmd.AddCommand(textMeasureFormatToStringCmd)
 	textMeasureFormatCmd.AddCommand(textMeasureFormatGetCurrencyFormat0Cmd)
 	textMeasureFormatGetCurrencyFormat1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textMeasureFormatCmd.AddCommand(textMeasureFormatGetCurrencyFormat1_1Cmd)
@@ -39475,6 +42248,7 @@ func init() {
 	textMeasureFormatGetInstance3_3Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textMeasureFormatCmd.AddCommand(textMeasureFormatGetInstance3_3Cmd)
 	textCmd.AddCommand(textMeasureFormatCmd)
+	textMeasureFormatFormatWidthCmd.AddCommand(textMeasureFormatFormatWidthToStringCmd)
 	textMeasureFormatFormatWidthCmd.AddCommand(textMeasureFormatFormatWidthValuesCmd)
 	textMeasureFormatFormatWidthValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMeasureFormatFormatWidthCmd.AddCommand(textMeasureFormatFormatWidthValueOfCmd)
@@ -39507,6 +42281,8 @@ func init() {
 	textStringSearchSetTargetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textStringSearchSetTargetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textStringSearchCmd.AddCommand(textStringSearchSetTargetCmd)
+	textStringSearchToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textStringSearchCmd.AddCommand(textStringSearchToStringCmd)
 	textCmd.AddCommand(textStringSearchCmd)
 	textSelectFormatNewSelectFormatCmd.Flags().String("arg0", "", "arg0 (string)")
 	textSelectFormatCmd.AddCommand(textSelectFormatNewSelectFormatCmd)
@@ -39563,7 +42339,11 @@ func init() {
 	textCollationKeyCompareTo1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textCollationKeyCompareTo1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textCollationKeyCmd.AddCommand(textCollationKeyCompareTo1_1Cmd)
+	textCollationKeyToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textCollationKeyCmd.AddCommand(textCollationKeyToStringCmd)
 	textCmd.AddCommand(textCollationKeyCmd)
+	textCollationKeyBoundModeCmd.AddCommand(textCollationKeyBoundModeToStringCmd)
+	textCmd.AddCommand(textCollationKeyBoundModeCmd)
 	textRuleBasedCollatorNewRuleBasedCollatorCmd.Flags().String("arg0", "", "arg0 (string)")
 	textRuleBasedCollatorCmd.AddCommand(textRuleBasedCollatorNewRuleBasedCollatorCmd)
 	textRuleBasedCollatorCloneCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -39686,6 +42466,8 @@ func init() {
 	textRuleBasedCollatorCmd.AddCommand(textRuleBasedCollatorFreeze0_1Cmd)
 	textRuleBasedCollatorCloneAsThawed0_2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textRuleBasedCollatorCmd.AddCommand(textRuleBasedCollatorCloneAsThawed0_2Cmd)
+	textRuleBasedCollatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textRuleBasedCollatorCmd.AddCommand(textRuleBasedCollatorToStringCmd)
 	textCmd.AddCommand(textRuleBasedCollatorCmd)
 	textDecimalFormatCmd.AddCommand(textDecimalFormatNewDecimalFormatCmd)
 	textDecimalFormatCloneCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -39800,6 +42582,7 @@ func init() {
 	textReplaceableReplace3_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textReplaceableReplace3_1Cmd.Flags().String("arg2", "", "arg2 (string)")
 	textReplaceableCmd.AddCommand(textReplaceableReplace3_1Cmd)
+	textReplaceableCmd.AddCommand(textReplaceableToStringCmd)
 	textCmd.AddCommand(textReplaceableCmd)
 	textSearchIteratorCmd.AddCommand(textSearchIteratorFirstCmd)
 	textSearchIteratorFollowingCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -39828,7 +42611,9 @@ func init() {
 	textSearchIteratorCmd.AddCommand(textSearchIteratorSetOverlappingCmd)
 	textSearchIteratorSetTargetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textSearchIteratorCmd.AddCommand(textSearchIteratorSetTargetCmd)
+	textSearchIteratorCmd.AddCommand(textSearchIteratorToStringCmd)
 	textCmd.AddCommand(textSearchIteratorCmd)
+	textSearchIteratorElementComparisonTypeCmd.AddCommand(textSearchIteratorElementComparisonTypeToStringCmd)
 	textSearchIteratorElementComparisonTypeCmd.AddCommand(textSearchIteratorElementComparisonTypeValuesCmd)
 	textSearchIteratorElementComparisonTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textSearchIteratorElementComparisonTypeCmd.AddCommand(textSearchIteratorElementComparisonTypeValueOfCmd)
@@ -39936,6 +42721,8 @@ func init() {
 	textDateFormatSymbolsSetZoneStringsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDateFormatSymbolsSetZoneStringsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateFormatSymbolsCmd.AddCommand(textDateFormatSymbolsSetZoneStringsCmd)
+	textDateFormatSymbolsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textDateFormatSymbolsCmd.AddCommand(textDateFormatSymbolsToStringCmd)
 	textDateFormatSymbolsGetAvailableLocalesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDateFormatSymbolsCmd.AddCommand(textDateFormatSymbolsGetAvailableLocalesCmd)
 	textDateFormatSymbolsGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -39964,6 +42751,7 @@ func init() {
 	textCollationElementIteratorCmd.AddCommand(textCollationElementIteratorSetText1_1Cmd)
 	textCollationElementIteratorSetText1_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textCollationElementIteratorCmd.AddCommand(textCollationElementIteratorSetText1_2Cmd)
+	textCollationElementIteratorCmd.AddCommand(textCollationElementIteratorToStringCmd)
 	textCollationElementIteratorPrimaryOrderCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textCollationElementIteratorCmd.AddCommand(textCollationElementIteratorPrimaryOrderCmd)
 	textCollationElementIteratorSecondaryOrderCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -39981,6 +42769,7 @@ func init() {
 	textBidiRunCmd.AddCommand(textBidiRunToStringCmd)
 	textCmd.AddCommand(textBidiRunCmd)
 	textCaseMapCmd.AddCommand(textCaseMapOmitUnchangedTextCmd)
+	textCaseMapCmd.AddCommand(textCaseMapToStringCmd)
 	textCaseMapCmd.AddCommand(textCaseMapFoldCmd)
 	textCaseMapCmd.AddCommand(textCaseMapToLowerCmd)
 	textCaseMapCmd.AddCommand(textCaseMapToTitleCmd)
@@ -39991,12 +42780,14 @@ func init() {
 	textCaseMapFoldSvcCmd.AddCommand(textCaseMapFoldSvcOmitUnchangedText0Cmd)
 	textCaseMapFoldSvcCmd.AddCommand(textCaseMapFoldSvcTurkicCmd)
 	textCaseMapFoldSvcCmd.AddCommand(textCaseMapFoldSvcOmitUnchangedText0_1Cmd)
+	textCaseMapFoldSvcCmd.AddCommand(textCaseMapFoldSvcToStringCmd)
 	textCmd.AddCommand(textCaseMapFoldSvcCmd)
 	textCaseMapLowerApplyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textCaseMapLowerApplyCmd.Flags().String("arg1", "", "arg1 (string)")
 	textCaseMapLowerCmd.AddCommand(textCaseMapLowerApplyCmd)
 	textCaseMapLowerCmd.AddCommand(textCaseMapLowerOmitUnchangedText0Cmd)
 	textCaseMapLowerCmd.AddCommand(textCaseMapLowerOmitUnchangedText0_1Cmd)
+	textCaseMapLowerCmd.AddCommand(textCaseMapLowerToStringCmd)
 	textCmd.AddCommand(textCaseMapLowerCmd)
 	textCaseMapTitleCmd.AddCommand(textCaseMapTitleAdjustToCasedCmd)
 	textCaseMapTitleApplyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -40009,12 +42800,14 @@ func init() {
 	textCaseMapTitleCmd.AddCommand(textCaseMapTitleSentencesCmd)
 	textCaseMapTitleCmd.AddCommand(textCaseMapTitleWholeStringCmd)
 	textCaseMapTitleCmd.AddCommand(textCaseMapTitleOmitUnchangedText0_1Cmd)
+	textCaseMapTitleCmd.AddCommand(textCaseMapTitleToStringCmd)
 	textCmd.AddCommand(textCaseMapTitleCmd)
 	textCaseMapUpperApplyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textCaseMapUpperApplyCmd.Flags().String("arg1", "", "arg1 (string)")
 	textCaseMapUpperCmd.AddCommand(textCaseMapUpperApplyCmd)
 	textCaseMapUpperCmd.AddCommand(textCaseMapUpperOmitUnchangedText0Cmd)
 	textCaseMapUpperCmd.AddCommand(textCaseMapUpperOmitUnchangedText0_1Cmd)
+	textCaseMapUpperCmd.AddCommand(textCaseMapUpperToStringCmd)
 	textCmd.AddCommand(textCaseMapUpperCmd)
 	textListFormatterFormatCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textListFormatterCmd.AddCommand(textListFormatterFormatCmd)
@@ -40022,6 +42815,7 @@ func init() {
 	textListFormatterCmd.AddCommand(textListFormatterFormatToValueCmd)
 	textListFormatterGetPatternForNumItemsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textListFormatterCmd.AddCommand(textListFormatterGetPatternForNumItemsCmd)
+	textListFormatterCmd.AddCommand(textListFormatterToStringCmd)
 	textListFormatterCmd.AddCommand(textListFormatterGetInstance0Cmd)
 	textListFormatterGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textListFormatterCmd.AddCommand(textListFormatterGetInstance1_1Cmd)
@@ -40047,10 +42841,12 @@ func init() {
 	textListFormatterFormattedListCmd.AddCommand(textListFormatterFormattedListToCharacterIteratorCmd)
 	textListFormatterFormattedListCmd.AddCommand(textListFormatterFormattedListToStringCmd)
 	textCmd.AddCommand(textListFormatterFormattedListCmd)
+	textListFormatterTypeCmd.AddCommand(textListFormatterTypeToStringCmd)
 	textListFormatterTypeCmd.AddCommand(textListFormatterTypeValuesCmd)
 	textListFormatterTypeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textListFormatterTypeCmd.AddCommand(textListFormatterTypeValueOfCmd)
 	textCmd.AddCommand(textListFormatterTypeCmd)
+	textListFormatterWidthCmd.AddCommand(textListFormatterWidthToStringCmd)
 	textListFormatterWidthCmd.AddCommand(textListFormatterWidthValuesCmd)
 	textListFormatterWidthValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textListFormatterWidthCmd.AddCommand(textListFormatterWidthValueOfCmd)
@@ -40071,9 +42867,11 @@ func init() {
 	textIDNANameToUnicodeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textIDNANameToUnicodeCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textIDNACmd.AddCommand(textIDNANameToUnicodeCmd)
+	textIDNACmd.AddCommand(textIDNAToStringCmd)
 	textIDNAGetUTS46InstanceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textIDNACmd.AddCommand(textIDNAGetUTS46InstanceCmd)
 	textCmd.AddCommand(textIDNACmd)
+	textIDNAErrorCmd.AddCommand(textIDNAErrorToStringCmd)
 	textIDNAErrorCmd.AddCommand(textIDNAErrorValuesCmd)
 	textIDNAErrorValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textIDNAErrorCmd.AddCommand(textIDNAErrorValueOfCmd)
@@ -40081,6 +42879,7 @@ func init() {
 	textIDNAInfoCmd.AddCommand(textIDNAInfoGetErrorsCmd)
 	textIDNAInfoCmd.AddCommand(textIDNAInfoHasErrorsCmd)
 	textIDNAInfoCmd.AddCommand(textIDNAInfoIsTransitionalDifferentCmd)
+	textIDNAInfoCmd.AddCommand(textIDNAInfoToStringCmd)
 	textCmd.AddCommand(textIDNAInfoCmd)
 	textDateTimePatternGeneratorAddPatternCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDateTimePatternGeneratorAddPatternCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -40133,6 +42932,7 @@ func init() {
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorSetDecimalCmd)
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorFreeze0_1Cmd)
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorCloneAsThawed0_1Cmd)
+	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorToStringCmd)
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorGetEmptyInstanceCmd)
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorGetInstance0Cmd)
 	textDateTimePatternGeneratorGetInstance1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -40140,10 +42940,13 @@ func init() {
 	textDateTimePatternGeneratorGetInstance1_2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateTimePatternGeneratorCmd.AddCommand(textDateTimePatternGeneratorGetInstance1_2Cmd)
 	textCmd.AddCommand(textDateTimePatternGeneratorCmd)
+	textDateTimePatternGeneratorDisplayWidthCmd.AddCommand(textDateTimePatternGeneratorDisplayWidthToStringCmd)
 	textDateTimePatternGeneratorDisplayWidthCmd.AddCommand(textDateTimePatternGeneratorDisplayWidthValuesCmd)
 	textDateTimePatternGeneratorDisplayWidthValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDateTimePatternGeneratorDisplayWidthCmd.AddCommand(textDateTimePatternGeneratorDisplayWidthValueOfCmd)
 	textCmd.AddCommand(textDateTimePatternGeneratorDisplayWidthCmd)
+	textDateTimePatternGeneratorPatternInfoCmd.AddCommand(textDateTimePatternGeneratorPatternInfoToStringCmd)
+	textCmd.AddCommand(textDateTimePatternGeneratorPatternInfoCmd)
 	textMessageFormatNewMessageFormatCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMessageFormatCmd.AddCommand(textMessageFormatNewMessageFormatCmd)
 	textMessageFormatApplyPattern1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -40227,6 +43030,8 @@ func init() {
 	textMessageFormatCmd.AddCommand(textMessageFormatToPatternCmd)
 	textMessageFormatUsesNamedArgumentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textMessageFormatCmd.AddCommand(textMessageFormatUsesNamedArgumentsCmd)
+	textMessageFormatToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textMessageFormatCmd.AddCommand(textMessageFormatToStringCmd)
 	textMessageFormatAutoQuoteApostropheCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textMessageFormatAutoQuoteApostropheCmd.Flags().String("arg0", "", "arg0 (string)")
 	textMessageFormatCmd.AddCommand(textMessageFormatAutoQuoteApostropheCmd)
@@ -40235,6 +43040,8 @@ func init() {
 	textMessageFormatFormat2_2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textMessageFormatCmd.AddCommand(textMessageFormatFormat2_2Cmd)
 	textCmd.AddCommand(textMessageFormatCmd)
+	textMessageFormatFieldCmd.AddCommand(textMessageFormatFieldToStringCmd)
+	textCmd.AddCommand(textMessageFormatFieldCmd)
 	textUnicodeMatcherAddMatchSetToCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textUnicodeMatcherCmd.AddCommand(textUnicodeMatcherAddMatchSetToCmd)
 	textUnicodeMatcherMatchesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -40246,6 +43053,7 @@ func init() {
 	textUnicodeMatcherCmd.AddCommand(textUnicodeMatcherMatchesIndexValueCmd)
 	textUnicodeMatcherToPatternCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textUnicodeMatcherCmd.AddCommand(textUnicodeMatcherToPatternCmd)
+	textUnicodeMatcherCmd.AddCommand(textUnicodeMatcherToStringCmd)
 	textCmd.AddCommand(textUnicodeMatcherCmd)
 	textCurrencyPluralInfoCmd.AddCommand(textCurrencyPluralInfoNewCurrencyPluralInfoCmd)
 	textCurrencyPluralInfoCloneCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -40272,6 +43080,8 @@ func init() {
 	textCurrencyPluralInfoSetPluralRulesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textCurrencyPluralInfoSetPluralRulesCmd.Flags().String("arg0", "", "arg0 (string)")
 	textCurrencyPluralInfoCmd.AddCommand(textCurrencyPluralInfoSetPluralRulesCmd)
+	textCurrencyPluralInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textCurrencyPluralInfoCmd.AddCommand(textCurrencyPluralInfoToStringCmd)
 	textCurrencyPluralInfoGetInstance0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textCurrencyPluralInfoCmd.AddCommand(textCurrencyPluralInfoGetInstance0Cmd)
 	textCurrencyPluralInfoGetInstance1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -40316,6 +43126,7 @@ func init() {
 	textNormalizer2Cmd.AddCommand(textNormalizer2QuickCheckCmd)
 	textNormalizer2SpanQuickCheckYesCmd.Flags().String("arg0", "", "arg0 (string)")
 	textNormalizer2Cmd.AddCommand(textNormalizer2SpanQuickCheckYesCmd)
+	textNormalizer2Cmd.AddCommand(textNormalizer2ToStringCmd)
 	textNormalizer2GetInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textNormalizer2GetInstanceCmd.Flags().String("arg1", "", "arg1 (string)")
 	textNormalizer2GetInstanceCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -40327,6 +43138,7 @@ func init() {
 	textNormalizer2Cmd.AddCommand(textNormalizer2GetNFKCSimpleCasefoldInstanceCmd)
 	textNormalizer2Cmd.AddCommand(textNormalizer2GetNFKDInstanceCmd)
 	textCmd.AddCommand(textNormalizer2Cmd)
+	textNormalizer2ModeCmd.AddCommand(textNormalizer2ModeToStringCmd)
 	textNormalizer2ModeCmd.AddCommand(textNormalizer2ModeValuesCmd)
 	textNormalizer2ModeValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textNormalizer2ModeCmd.AddCommand(textNormalizer2ModeValueOfCmd)
@@ -40337,6 +43149,7 @@ func init() {
 	textCompactDecimalFormatParseCurrencyCmd.Flags().String("arg0", "", "arg0 (string)")
 	textCompactDecimalFormatParseCurrencyCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textCompactDecimalFormatCmd.AddCommand(textCompactDecimalFormatParseCurrencyCmd)
+	textCompactDecimalFormatCmd.AddCommand(textCompactDecimalFormatToStringCmd)
 	textCompactDecimalFormatGetInstance2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textCompactDecimalFormatGetInstance2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textCompactDecimalFormatCmd.AddCommand(textCompactDecimalFormatGetInstance2Cmd)
@@ -40344,6 +43157,7 @@ func init() {
 	textCompactDecimalFormatGetInstance2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textCompactDecimalFormatCmd.AddCommand(textCompactDecimalFormatGetInstance2_1Cmd)
 	textCmd.AddCommand(textCompactDecimalFormatCmd)
+	textCompactDecimalFormatCompactStyleCmd.AddCommand(textCompactDecimalFormatCompactStyleToStringCmd)
 	textCompactDecimalFormatCompactStyleCmd.AddCommand(textCompactDecimalFormatCompactStyleValuesCmd)
 	textCompactDecimalFormatCompactStyleValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textCompactDecimalFormatCompactStyleCmd.AddCommand(textCompactDecimalFormatCompactStyleValueOfCmd)
@@ -40383,6 +43197,8 @@ func init() {
 	textDateIntervalInfoCmd.AddCommand(textDateIntervalInfoFreeze0_1Cmd)
 	textDateIntervalInfoCloneAsThawed0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDateIntervalInfoCmd.AddCommand(textDateIntervalInfoCloneAsThawed0_1Cmd)
+	textDateIntervalInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textDateIntervalInfoCmd.AddCommand(textDateIntervalInfoToStringCmd)
 	textCmd.AddCommand(textDateIntervalInfoCmd)
 	textDateIntervalInfoPatternInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDateIntervalInfoPatternInfoCmd.AddCommand(textDateIntervalInfoPatternInfoEqualsCmd)
@@ -40420,6 +43236,8 @@ func init() {
 	textEditsCmd.AddCommand(textEditsNumberOfChangesCmd)
 	textEditsResetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textEditsCmd.AddCommand(textEditsResetCmd)
+	textEditsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textEditsCmd.AddCommand(textEditsToStringCmd)
 	textCmd.AddCommand(textEditsCmd)
 	textEditsIteratorCmd.AddCommand(textEditsIteratorDestinationIndexCmd)
 	textEditsIteratorDestinationIndexFromSourceIndexCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -40606,6 +43424,8 @@ func init() {
 	textDecimalFormatSymbolsSetZeroDigitCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDecimalFormatSymbolsSetZeroDigitCmd.Flags().Uint32("arg0", 0, "arg0 (uint32)")
 	textDecimalFormatSymbolsCmd.AddCommand(textDecimalFormatSymbolsSetZeroDigitCmd)
+	textDecimalFormatSymbolsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textDecimalFormatSymbolsCmd.AddCommand(textDecimalFormatSymbolsToStringCmd)
 	textDecimalFormatSymbolsForNumberingSystem2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDecimalFormatSymbolsForNumberingSystem2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDecimalFormatSymbolsForNumberingSystem2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -40696,6 +43516,7 @@ func init() {
 	textTransliteratorCmd.AddCommand(textTransliteratorTransliterate3_4Cmd)
 	textTransliteratorTransliterate1_5Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textTransliteratorCmd.AddCommand(textTransliteratorTransliterate1_5Cmd)
+	textTransliteratorCmd.AddCommand(textTransliteratorToStringCmd)
 	textTransliteratorCreateFromRulesCmd.Flags().String("arg0", "", "arg0 (string)")
 	textTransliteratorCreateFromRulesCmd.Flags().String("arg1", "", "arg1 (string)")
 	textTransliteratorCreateFromRulesCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -40826,6 +43647,8 @@ func init() {
 	textBoringLayoutReplaceOrMake10_2Cmd.Flags().Int64("arg8", 0, "arg8 (int64)")
 	textBoringLayoutReplaceOrMake10_2Cmd.Flags().Int32("arg9", 0, "arg9 (int32)")
 	textBoringLayoutCmd.AddCommand(textBoringLayoutReplaceOrMake10_2Cmd)
+	textBoringLayoutToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textBoringLayoutCmd.AddCommand(textBoringLayoutToStringCmd)
 	textBoringLayoutIsBoring2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	textBoringLayoutIsBoring2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textBoringLayoutIsBoring2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -40921,6 +43744,8 @@ func init() {
 	textDynamicLayoutCmd.AddCommand(textDynamicLayoutGetParagraphDirectionCmd)
 	textDynamicLayoutGetTopPaddingCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textDynamicLayoutCmd.AddCommand(textDynamicLayoutGetTopPaddingCmd)
+	textDynamicLayoutToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textDynamicLayoutCmd.AddCommand(textDynamicLayoutToStringCmd)
 	textCmd.AddCommand(textDynamicLayoutCmd)
 	textDynamicLayoutBuilderCmd.AddCommand(textDynamicLayoutBuilderBuildCmd)
 	textDynamicLayoutBuilderSetAlignmentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -40954,6 +43779,7 @@ func init() {
 	textDynamicLayoutBuilderCmd.AddCommand(textDynamicLayoutBuilderSetUseBoundsForWidthCmd)
 	textDynamicLayoutBuilderSetUseLineSpacingFromFallbacksCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textDynamicLayoutBuilderCmd.AddCommand(textDynamicLayoutBuilderSetUseLineSpacingFromFallbacksCmd)
+	textDynamicLayoutBuilderCmd.AddCommand(textDynamicLayoutBuilderToStringCmd)
 	textDynamicLayoutBuilderObtainCmd.Flags().String("arg0", "", "arg0 (string)")
 	textDynamicLayoutBuilderObtainCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textDynamicLayoutBuilderObtainCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -40971,7 +43797,9 @@ func init() {
 	textWatcherOnTextChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textWatcherOnTextChangedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	textWatcherCmd.AddCommand(textWatcherOnTextChangedCmd)
+	textWatcherCmd.AddCommand(textWatcherToStringCmd)
 	textCmd.AddCommand(textWatcherCmd)
+	textHtmlCmd.AddCommand(textHtmlToStringCmd)
 	textHtmlEscapeHtmlCmd.Flags().String("arg0", "", "arg0 (string)")
 	textHtmlCmd.AddCommand(textHtmlEscapeHtmlCmd)
 	textHtmlFromHtml1Cmd.Flags().String("arg0", "", "arg0 (string)")
@@ -40987,12 +43815,14 @@ func init() {
 	textCmd.AddCommand(textHtmlCmd)
 	textHtmlImageGetterGetDrawableCmd.Flags().String("arg0", "", "arg0 (string)")
 	textHtmlImageGetterCmd.AddCommand(textHtmlImageGetterGetDrawableCmd)
+	textHtmlImageGetterCmd.AddCommand(textHtmlImageGetterToStringCmd)
 	textCmd.AddCommand(textHtmlImageGetterCmd)
 	textHtmlTagHandlerHandleTagCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textHtmlTagHandlerHandleTagCmd.Flags().String("arg1", "", "arg1 (string)")
 	textHtmlTagHandlerHandleTagCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textHtmlTagHandlerHandleTagCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	textHtmlTagHandlerCmd.AddCommand(textHtmlTagHandlerHandleTagCmd)
+	textHtmlTagHandlerCmd.AddCommand(textHtmlTagHandlerToStringCmd)
 	textCmd.AddCommand(textHtmlTagHandlerCmd)
 	textDirectionHeuristicIsRtl3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textDirectionHeuristicIsRtl3Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -41002,6 +43832,7 @@ func init() {
 	textDirectionHeuristicIsRtl3_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textDirectionHeuristicIsRtl3_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textDirectionHeuristicCmd.AddCommand(textDirectionHeuristicIsRtl3_1Cmd)
+	textDirectionHeuristicCmd.AddCommand(textDirectionHeuristicToStringCmd)
 	textCmd.AddCommand(textDirectionHeuristicCmd)
 	textWordSegmentFinderNewWordSegmentFinderCmd.Flags().String("arg0", "", "arg0 (string)")
 	textWordSegmentFinderNewWordSegmentFinderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -41018,7 +43849,13 @@ func init() {
 	textWordSegmentFinderPreviousStartBoundaryCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textWordSegmentFinderPreviousStartBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textWordSegmentFinderCmd.AddCommand(textWordSegmentFinderPreviousStartBoundaryCmd)
+	textWordSegmentFinderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textWordSegmentFinderCmd.AddCommand(textWordSegmentFinderToStringCmd)
 	textCmd.AddCommand(textWordSegmentFinderCmd)
+	textNoCopySpanCmd.AddCommand(textNoCopySpanToStringCmd)
+	textCmd.AddCommand(textNoCopySpanCmd)
+	textNoCopySpanConcreteCmd.AddCommand(textNoCopySpanConcreteToStringCmd)
+	textCmd.AddCommand(textNoCopySpanConcreteCmd)
 	textStaticLayoutNewStaticLayoutCmd.Flags().String("arg0", "", "arg0 (string)")
 	textStaticLayoutNewStaticLayoutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textStaticLayoutNewStaticLayoutCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -41062,6 +43899,8 @@ func init() {
 	textStaticLayoutCmd.AddCommand(textStaticLayoutGetParagraphDirectionCmd)
 	textStaticLayoutGetTopPaddingCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textStaticLayoutCmd.AddCommand(textStaticLayoutGetTopPaddingCmd)
+	textStaticLayoutToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textStaticLayoutCmd.AddCommand(textStaticLayoutToStringCmd)
 	textCmd.AddCommand(textStaticLayoutCmd)
 	textStaticLayoutBuilderCmd.AddCommand(textStaticLayoutBuilderBuildCmd)
 	textStaticLayoutBuilderSetAlignmentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -41100,6 +43939,7 @@ func init() {
 	textStaticLayoutBuilderCmd.AddCommand(textStaticLayoutBuilderSetUseBoundsForWidthCmd)
 	textStaticLayoutBuilderSetUseLineSpacingFromFallbacksCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textStaticLayoutBuilderCmd.AddCommand(textStaticLayoutBuilderSetUseLineSpacingFromFallbacksCmd)
+	textStaticLayoutBuilderCmd.AddCommand(textStaticLayoutBuilderToStringCmd)
 	textStaticLayoutBuilderObtainCmd.Flags().String("arg0", "", "arg0 (string)")
 	textStaticLayoutBuilderObtainCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textStaticLayoutBuilderObtainCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -41107,6 +43947,7 @@ func init() {
 	textStaticLayoutBuilderObtainCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	textStaticLayoutBuilderCmd.AddCommand(textStaticLayoutBuilderObtainCmd)
 	textCmd.AddCommand(textStaticLayoutBuilderCmd)
+	textAutoTextCmd.AddCommand(textAutoTextToStringCmd)
 	textAutoTextGetCmd.Flags().String("arg0", "", "arg0 (string)")
 	textAutoTextGetCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textAutoTextGetCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -41149,9 +43990,11 @@ func init() {
 	textEditableCmd.AddCommand(textEditableReplace5_1Cmd)
 	textEditableSetFiltersCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textEditableCmd.AddCommand(textEditableSetFiltersCmd)
+	textEditableCmd.AddCommand(textEditableToStringCmd)
 	textCmd.AddCommand(textEditableCmd)
 	textEditableFactoryNewEditableCmd.Flags().String("arg0", "", "arg0 (string)")
 	textEditableFactoryCmd.AddCommand(textEditableFactoryNewEditableCmd)
+	textEditableFactoryCmd.AddCommand(textEditableFactoryToStringCmd)
 	textEditableFactoryCmd.AddCommand(textEditableFactoryGetInstanceCmd)
 	textCmd.AddCommand(textEditableFactoryCmd)
 	textSpannedStringNewSpannedStringCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -41206,6 +44049,7 @@ func init() {
 	textSpannedNextSpanTransitionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textSpannedNextSpanTransitionCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textSpannedCmd.AddCommand(textSpannedNextSpanTransitionCmd)
+	textSpannedCmd.AddCommand(textSpannedToStringCmd)
 	textCmd.AddCommand(textSpannedCmd)
 	textSegmentFinderNextEndBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textSegmentFinderCmd.AddCommand(textSegmentFinderNextEndBoundaryCmd)
@@ -41215,6 +44059,7 @@ func init() {
 	textSegmentFinderCmd.AddCommand(textSegmentFinderPreviousEndBoundaryCmd)
 	textSegmentFinderPreviousStartBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textSegmentFinderCmd.AddCommand(textSegmentFinderPreviousStartBoundaryCmd)
+	textSegmentFinderCmd.AddCommand(textSegmentFinderToStringCmd)
 	textCmd.AddCommand(textSegmentFinderCmd)
 	textSegmentFinderPrescribedSegmentFinderNextEndBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textSegmentFinderPrescribedSegmentFinderCmd.AddCommand(textSegmentFinderPrescribedSegmentFinderNextEndBoundaryCmd)
@@ -41224,6 +44069,7 @@ func init() {
 	textSegmentFinderPrescribedSegmentFinderCmd.AddCommand(textSegmentFinderPrescribedSegmentFinderPreviousEndBoundaryCmd)
 	textSegmentFinderPrescribedSegmentFinderPreviousStartBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textSegmentFinderPrescribedSegmentFinderCmd.AddCommand(textSegmentFinderPrescribedSegmentFinderPreviousStartBoundaryCmd)
+	textSegmentFinderPrescribedSegmentFinderCmd.AddCommand(textSegmentFinderPrescribedSegmentFinderToStringCmd)
 	textCmd.AddCommand(textSegmentFinderPrescribedSegmentFinderCmd)
 	textBidiFormatterCmd.AddCommand(textBidiFormatterGetStereoResetCmd)
 	textBidiFormatterIsRtl1Cmd.Flags().String("arg0", "", "arg0 (string)")
@@ -41255,6 +44101,7 @@ func init() {
 	textBidiFormatterUnicodeWrap2_7Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textBidiFormatterUnicodeWrap2_7Cmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	textBidiFormatterCmd.AddCommand(textBidiFormatterUnicodeWrap2_7Cmd)
+	textBidiFormatterCmd.AddCommand(textBidiFormatterToStringCmd)
 	textBidiFormatterCmd.AddCommand(textBidiFormatterGetInstance0Cmd)
 	textBidiFormatterGetInstance1_1Cmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textBidiFormatterCmd.AddCommand(textBidiFormatterGetInstance1_1Cmd)
@@ -41266,6 +44113,7 @@ func init() {
 	textBidiFormatterBuilderCmd.AddCommand(textBidiFormatterBuilderSetTextDirectionHeuristicCmd)
 	textBidiFormatterBuilderStereoResetCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textBidiFormatterBuilderCmd.AddCommand(textBidiFormatterBuilderStereoResetCmd)
+	textBidiFormatterBuilderCmd.AddCommand(textBidiFormatterBuilderToStringCmd)
 	textCmd.AddCommand(textBidiFormatterBuilderCmd)
 	textLoginFilterFilterCmd.Flags().String("arg0", "", "arg0 (string)")
 	textLoginFilterFilterCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -41280,16 +44128,21 @@ func init() {
 	textLoginFilterCmd.AddCommand(textLoginFilterOnInvalidCharacterCmd)
 	textLoginFilterCmd.AddCommand(textLoginFilterOnStartCmd)
 	textLoginFilterCmd.AddCommand(textLoginFilterOnStopCmd)
+	textLoginFilterCmd.AddCommand(textLoginFilterToStringCmd)
 	textCmd.AddCommand(textLoginFilterCmd)
 	textLoginFilterPasswordFilterGMailIsAllowedCmd.Flags().Uint32("arg0", 0, "arg0 (uint32)")
 	textLoginFilterPasswordFilterGMailCmd.AddCommand(textLoginFilterPasswordFilterGMailIsAllowedCmd)
+	textLoginFilterPasswordFilterGMailCmd.AddCommand(textLoginFilterPasswordFilterGMailToStringCmd)
 	textCmd.AddCommand(textLoginFilterPasswordFilterGMailCmd)
 	textLoginFilterUsernameFilterGMailIsAllowedCmd.Flags().Uint32("arg0", 0, "arg0 (uint32)")
 	textLoginFilterUsernameFilterGMailCmd.AddCommand(textLoginFilterUsernameFilterGMailIsAllowedCmd)
+	textLoginFilterUsernameFilterGMailCmd.AddCommand(textLoginFilterUsernameFilterGMailToStringCmd)
 	textCmd.AddCommand(textLoginFilterUsernameFilterGMailCmd)
 	textLoginFilterUsernameFilterGenericIsAllowedCmd.Flags().Uint32("arg0", 0, "arg0 (uint32)")
 	textLoginFilterUsernameFilterGenericCmd.AddCommand(textLoginFilterUsernameFilterGenericIsAllowedCmd)
+	textLoginFilterUsernameFilterGenericCmd.AddCommand(textLoginFilterUsernameFilterGenericToStringCmd)
 	textCmd.AddCommand(textLoginFilterUsernameFilterGenericCmd)
+	textShaperCmd.AddCommand(textShaperToStringCmd)
 	textShaperShapeTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	textShaperShapeTextCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textShaperShapeTextCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -41303,8 +44156,15 @@ func init() {
 	textShaperGlyphsConsumerAcceptCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textShaperGlyphsConsumerAcceptCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	textShaperGlyphsConsumerCmd.AddCommand(textShaperGlyphsConsumerAcceptCmd)
+	textShaperGlyphsConsumerCmd.AddCommand(textShaperGlyphsConsumerToStringCmd)
 	textCmd.AddCommand(textShaperGlyphsConsumerCmd)
+	textDirectionHeuristicsCmd.AddCommand(textDirectionHeuristicsNewDirectionHeuristicsCmd)
+	textDirectionHeuristicsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textDirectionHeuristicsCmd.AddCommand(textDirectionHeuristicsToStringCmd)
+	textCmd.AddCommand(textDirectionHeuristicsCmd)
 	textAndroidCharacterCmd.AddCommand(textAndroidCharacterNewAndroidCharacterCmd)
+	textAndroidCharacterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textAndroidCharacterCmd.AddCommand(textAndroidCharacterToStringCmd)
 	textAndroidCharacterGetDirectionalitiesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textAndroidCharacterGetDirectionalitiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textAndroidCharacterGetDirectionalitiesCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -41335,9 +44195,11 @@ func init() {
 	textSpannableSetSpanCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textSpannableSetSpanCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	textSpannableCmd.AddCommand(textSpannableSetSpanCmd)
+	textSpannableCmd.AddCommand(textSpannableToStringCmd)
 	textCmd.AddCommand(textSpannableCmd)
 	textSpannableFactoryNewSpannableCmd.Flags().String("arg0", "", "arg0 (string)")
 	textSpannableFactoryCmd.AddCommand(textSpannableFactoryNewSpannableCmd)
+	textSpannableFactoryCmd.AddCommand(textSpannableFactoryToStringCmd)
 	textSpannableFactoryCmd.AddCommand(textSpannableFactoryGetInstanceCmd)
 	textCmd.AddCommand(textSpannableFactoryCmd)
 	textLayoutCmd.AddCommand(textLayoutComputeDrawingBoundingBoxCmd)
@@ -41464,6 +44326,7 @@ func init() {
 	textLayoutCmd.AddCommand(textLayoutIsFontPaddingIncludedCmd)
 	textLayoutIsRtlCharAtCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textLayoutCmd.AddCommand(textLayoutIsRtlCharAtCmd)
+	textLayoutCmd.AddCommand(textLayoutToStringCmd)
 	textLayoutGetDesiredWidth2Cmd.Flags().String("arg0", "", "arg0 (string)")
 	textLayoutGetDesiredWidth2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textLayoutCmd.AddCommand(textLayoutGetDesiredWidth2Cmd)
@@ -41473,6 +44336,7 @@ func init() {
 	textLayoutGetDesiredWidth4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	textLayoutCmd.AddCommand(textLayoutGetDesiredWidth4_1Cmd)
 	textCmd.AddCommand(textLayoutCmd)
+	textLayoutAlignmentCmd.AddCommand(textLayoutAlignmentToStringCmd)
 	textLayoutAlignmentCmd.AddCommand(textLayoutAlignmentValuesCmd)
 	textLayoutAlignmentValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textLayoutAlignmentCmd.AddCommand(textLayoutAlignmentValueOfCmd)
@@ -41514,11 +44378,16 @@ func init() {
 	textLayoutBuilderCmd.AddCommand(textLayoutBuilderSetTextDirectionHeuristicCmd)
 	textLayoutBuilderSetUseBoundsForWidthCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	textLayoutBuilderCmd.AddCommand(textLayoutBuilderSetUseBoundsForWidthCmd)
+	textLayoutBuilderCmd.AddCommand(textLayoutBuilderToStringCmd)
 	textCmd.AddCommand(textLayoutBuilderCmd)
+	textLayoutDirectionsCmd.AddCommand(textLayoutDirectionsToStringCmd)
+	textCmd.AddCommand(textLayoutDirectionsCmd)
 	textLayoutTextInclusionStrategyIsSegmentInsideCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textLayoutTextInclusionStrategyIsSegmentInsideCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textLayoutTextInclusionStrategyCmd.AddCommand(textLayoutTextInclusionStrategyIsSegmentInsideCmd)
+	textLayoutTextInclusionStrategyCmd.AddCommand(textLayoutTextInclusionStrategyToStringCmd)
 	textCmd.AddCommand(textLayoutTextInclusionStrategyCmd)
+	textSelectionCmd.AddCommand(textSelectionToStringCmd)
 	textSelectionExtendDownCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textSelectionExtendDownCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textSelectionCmd.AddCommand(textSelectionExtendDownCmd)
@@ -41635,6 +44504,7 @@ func init() {
 	textSpannableStringValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textSpannableStringCmd.AddCommand(textSpannableStringValueOfCmd)
 	textCmd.AddCommand(textSpannableStringCmd)
+	textUtilsCmd.AddCommand(textUtilsToStringCmd)
 	textUtilsCommaEllipsizeCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUtilsCommaEllipsizeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textUtilsCommaEllipsizeCmd.Flags().Float32("arg2", 0, "arg2 (float32)")
@@ -41783,6 +44653,7 @@ func init() {
 	textUtilsEllipsizeCallbackEllipsizedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textUtilsEllipsizeCallbackEllipsizedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textUtilsEllipsizeCallbackCmd.AddCommand(textUtilsEllipsizeCallbackEllipsizedCmd)
+	textUtilsEllipsizeCallbackCmd.AddCommand(textUtilsEllipsizeCallbackToStringCmd)
 	textCmd.AddCommand(textUtilsEllipsizeCallbackCmd)
 	textUtilsSimpleStringSplitterCmd.AddCommand(textUtilsSimpleStringSplitterHasNextCmd)
 	textUtilsSimpleStringSplitterCmd.AddCommand(textUtilsSimpleStringSplitterIteratorCmd)
@@ -41791,10 +44662,13 @@ func init() {
 	textUtilsSimpleStringSplitterSetStringCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUtilsSimpleStringSplitterCmd.AddCommand(textUtilsSimpleStringSplitterSetStringCmd)
 	textUtilsSimpleStringSplitterCmd.AddCommand(textUtilsSimpleStringSplitterNext0_1Cmd)
+	textUtilsSimpleStringSplitterCmd.AddCommand(textUtilsSimpleStringSplitterToStringCmd)
 	textCmd.AddCommand(textUtilsSimpleStringSplitterCmd)
 	textUtilsStringSplitterSetStringCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUtilsStringSplitterCmd.AddCommand(textUtilsStringSplitterSetStringCmd)
+	textUtilsStringSplitterCmd.AddCommand(textUtilsStringSplitterToStringCmd)
 	textCmd.AddCommand(textUtilsStringSplitterCmd)
+	textUtilsTruncateAtCmd.AddCommand(textUtilsTruncateAtToStringCmd)
 	textUtilsTruncateAtCmd.AddCommand(textUtilsTruncateAtValuesCmd)
 	textUtilsTruncateAtValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	textUtilsTruncateAtCmd.AddCommand(textUtilsTruncateAtValueOfCmd)
@@ -41805,6 +44679,8 @@ func init() {
 	textPaintSetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textPaintSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textPaintCmd.AddCommand(textPaintSetCmd)
+	textPaintToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textPaintCmd.AddCommand(textPaintToStringCmd)
 	textCmd.AddCommand(textPaintCmd)
 	textAlteredCharSequenceCharAtCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textAlteredCharSequenceCmd.AddCommand(textAlteredCharSequenceCharAtCmd)
@@ -41829,11 +44705,13 @@ func init() {
 	textGetCharsGetCharsCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	textGetCharsGetCharsCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	textGetCharsCmd.AddCommand(textGetCharsGetCharsCmd)
+	textGetCharsCmd.AddCommand(textGetCharsToStringCmd)
 	textCmd.AddCommand(textGetCharsCmd)
 	textClipboardManagerCmd.AddCommand(textClipboardManagerGetTextCmd)
 	textClipboardManagerCmd.AddCommand(textClipboardManagerHasTextCmd)
 	textClipboardManagerSetTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	textClipboardManagerCmd.AddCommand(textClipboardManagerSetTextCmd)
+	textClipboardManagerCmd.AddCommand(textClipboardManagerToStringCmd)
 	textCmd.AddCommand(textClipboardManagerCmd)
 	textSpannableStringBuilderCmd.AddCommand(textSpannableStringBuilderNewSpannableStringBuilderCmd)
 	textSpannableStringBuilderAppend1Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -42064,6 +44942,8 @@ func init() {
 	textGraphemeClusterSegmentFinderPreviousStartBoundaryCmd.Flags().Int64("handle", 0, "handle (int64)")
 	textGraphemeClusterSegmentFinderPreviousStartBoundaryCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textGraphemeClusterSegmentFinderCmd.AddCommand(textGraphemeClusterSegmentFinderPreviousStartBoundaryCmd)
+	textGraphemeClusterSegmentFinderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textGraphemeClusterSegmentFinderCmd.AddCommand(textGraphemeClusterSegmentFinderToStringCmd)
 	textCmd.AddCommand(textGraphemeClusterSegmentFinderCmd)
 	textInputFilterFilterCmd.Flags().String("arg0", "", "arg0 (string)")
 	textInputFilterFilterCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -42072,6 +44952,7 @@ func init() {
 	textInputFilterFilterCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	textInputFilterFilterCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	textInputFilterCmd.AddCommand(textInputFilterFilterCmd)
+	textInputFilterCmd.AddCommand(textInputFilterToStringCmd)
 	textCmd.AddCommand(textInputFilterCmd)
 	textInputFilterAllCapsFilterCmd.Flags().String("arg0", "", "arg0 (string)")
 	textInputFilterAllCapsFilterCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -42080,6 +44961,7 @@ func init() {
 	textInputFilterAllCapsFilterCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	textInputFilterAllCapsFilterCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	textInputFilterAllCapsCmd.AddCommand(textInputFilterAllCapsFilterCmd)
+	textInputFilterAllCapsCmd.AddCommand(textInputFilterAllCapsToStringCmd)
 	textCmd.AddCommand(textInputFilterAllCapsCmd)
 	textInputFilterLengthFilterFilterCmd.Flags().String("arg0", "", "arg0 (string)")
 	textInputFilterLengthFilterFilterCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -42089,6 +44971,7 @@ func init() {
 	textInputFilterLengthFilterFilterCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	textInputFilterLengthFilterCmd.AddCommand(textInputFilterLengthFilterFilterCmd)
 	textInputFilterLengthFilterCmd.AddCommand(textInputFilterLengthFilterGetMaxCmd)
+	textInputFilterLengthFilterCmd.AddCommand(textInputFilterLengthFilterToStringCmd)
 	textCmd.AddCommand(textInputFilterLengthFilterCmd)
 	textSpanWatcherOnSpanAddedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textSpanWatcherOnSpanAddedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -42107,12 +44990,14 @@ func init() {
 	textSpanWatcherOnSpanRemovedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	textSpanWatcherOnSpanRemovedCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	textSpanWatcherCmd.AddCommand(textSpanWatcherOnSpanRemovedCmd)
+	textSpanWatcherCmd.AddCommand(textSpanWatcherToStringCmd)
 	textCmd.AddCommand(textSpanWatcherCmd)
 	textHighlightsGetPaintCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textHighlightsCmd.AddCommand(textHighlightsGetPaintCmd)
 	textHighlightsGetRangesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	textHighlightsCmd.AddCommand(textHighlightsGetRangesCmd)
 	textHighlightsCmd.AddCommand(textHighlightsGetSizeCmd)
+	textHighlightsCmd.AddCommand(textHighlightsToStringCmd)
 	textCmd.AddCommand(textHighlightsCmd)
 	textHighlightsBuilderAddRangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textHighlightsBuilderAddRangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -42122,11 +45007,16 @@ func init() {
 	textHighlightsBuilderAddRangesCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	textHighlightsBuilderCmd.AddCommand(textHighlightsBuilderAddRangesCmd)
 	textHighlightsBuilderCmd.AddCommand(textHighlightsBuilderBuildCmd)
+	textHighlightsBuilderCmd.AddCommand(textHighlightsBuilderToStringCmd)
 	textCmd.AddCommand(textHighlightsBuilderCmd)
+	textEmojiConsistencyCmd.AddCommand(textEmojiConsistencyToStringCmd)
 	textEmojiConsistencyCmd.AddCommand(textEmojiConsistencyGetEmojiConsistencySetCmd)
 	textCmd.AddCommand(textEmojiConsistencyCmd)
 	textParcelableSpanCmd.AddCommand(textParcelableSpanGetSpanTypeIdCmd)
+	textParcelableSpanCmd.AddCommand(textParcelableSpanToStringCmd)
 	textCmd.AddCommand(textParcelableSpanCmd)
+	textInputTypeCmd.AddCommand(textInputTypeToStringCmd)
+	textCmd.AddCommand(textInputTypeCmd)
 	textAnnotationNewAnnotationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textAnnotationCmd.AddCommand(textAnnotationNewAnnotationCmd)
 	textAnnotationDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -42141,6 +45031,8 @@ func init() {
 	textAnnotationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	textAnnotationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	textAnnotationCmd.AddCommand(textAnnotationWriteToParcelCmd)
+	textAnnotationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	textAnnotationCmd.AddCommand(textAnnotationToStringCmd)
 	textCmd.AddCommand(textAnnotationCmd)
 	rootCmd.AddCommand(textCmd)
 }

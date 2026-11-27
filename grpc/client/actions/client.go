@@ -43,6 +43,17 @@ func (c *BooleanActionClient) GetNewState(ctx context.Context, handle int64) (bo
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BooleanActionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ControlActionClient wraps the gRPC ControlActionService client.
 type ControlActionClient struct {
 	svc pb.ControlActionServiceClient
@@ -76,6 +87,15 @@ func (c *ControlActionClient) GetChallengeValue(ctx context.Context) (string, er
 // GetTemplateId calls the GetTemplateId RPC.
 func (c *ControlActionClient) GetTemplateId(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetTemplateId(ctx, &pb.GetTemplateIdRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ControlActionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ControlActionToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -136,6 +156,17 @@ func (c *FloatActionClient) GetNewValue(ctx context.Context, handle int64) (floa
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FloatActionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CommandActionClient wraps the gRPC CommandActionService client.
 type CommandActionClient struct {
 	svc pb.CommandActionServiceClient
@@ -155,6 +186,17 @@ func (c *CommandActionClient) GetActionType(ctx context.Context, handle int64) (
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CommandActionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -189,6 +231,17 @@ func (c *ModeActionClient) GetNewMode(ctx context.Context, handle int64) (int32,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ModeActionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

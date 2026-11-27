@@ -329,6 +329,17 @@ func NewTerClient(cc grpc.ClientConnInterface) *TerClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *TerClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FormatFileSize calls the FormatFileSize RPC.
 func (c *TerClient) FormatFileSize(ctx context.Context, handle int64, arg0 int64, arg1 int64) (string, error) {
 	resp, err := c.svc.FormatFileSize(ctx, &pb.FormatFileSizeRequest{
@@ -377,6 +388,17 @@ func NewDateFormatClient(cc grpc.ClientConnInterface) *DateFormatClient {
 	return &DateFormatClient{
 		svc: pb.NewDateFormatServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DateFormatClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Format2 calls the Format2 RPC.
@@ -513,6 +535,17 @@ func NewDateUtilsClient(cc grpc.ClientConnInterface) *DateUtilsClient {
 	return &DateUtilsClient{
 		svc: pb.NewDateUtilsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DateUtilsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FormatDateRange5 calls the FormatDateRange5 RPC.

@@ -21,6 +21,15 @@ func NewOsConstantsClient(cc grpc.ClientConnInterface) *OsConstantsClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *OsConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // S_ISBLK calls the S_ISBLK RPC.
 func (c *OsConstantsClient) S_ISBLK(ctx context.Context, arg0 int32) (bool, error) {
 	resp, err := c.svc.S_ISBLK(ctx, &pb.S_ISBLKRequest{
@@ -242,6 +251,17 @@ func (c *ErrnoExceptionClient) RethrowAsSocketException(ctx context.Context, han
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ErrnoExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ErrnoExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StructPollfdClient wraps the gRPC StructPollfdService client.
 type StructPollfdClient struct {
 	svc pb.StructPollfdServiceClient
@@ -256,7 +276,7 @@ func NewStructPollfdClient(cc grpc.ClientConnInterface) *StructPollfdClient {
 
 // ToString calls the ToString RPC.
 func (c *StructPollfdClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.StructPollfdToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -279,7 +299,7 @@ func NewInt64RefClient(cc grpc.ClientConnInterface) *Int64RefClient {
 
 // ToString calls the ToString RPC.
 func (c *Int64RefClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.Int64RefToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -331,7 +351,7 @@ func (c *StructTimevalClient) ToMillis(ctx context.Context) (int64, error) {
 
 // ToString calls the ToString RPC.
 func (c *StructTimevalClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.StructTimevalToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -345,6 +365,29 @@ func (c *StructTimevalClient) FromMillis(ctx context.Context, arg0 int64) (int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// StructCmsghdrClient wraps the gRPC StructCmsghdrService client.
+type StructCmsghdrClient struct {
+	svc pb.StructCmsghdrServiceClient
+}
+
+// NewStructCmsghdrClient creates a new StructCmsghdr client.
+func NewStructCmsghdrClient(cc grpc.ClientConnInterface) *StructCmsghdrClient {
+	return &StructCmsghdrClient{
+		svc: pb.NewStructCmsghdrServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StructCmsghdrClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StructCmsghdrToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -363,7 +406,7 @@ func NewStructUtsnameClient(cc grpc.ClientConnInterface) *StructUtsnameClient {
 
 // ToString calls the ToString RPC.
 func (c *StructUtsnameClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.StructUtsnameToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -421,7 +464,7 @@ func (c *StructTimespecClient) HashCode(ctx context.Context, handle int64) (int3
 
 // ToString calls the ToString RPC.
 func (c *StructTimespecClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.StructTimespecToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -452,6 +495,15 @@ func NewOsClient(cc grpc.ClientConnInterface) *OsClient {
 	return &OsClient{
 		svc: pb.NewOsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Accept calls the Accept RPC.
@@ -1525,6 +1577,15 @@ func NewCleanerClient(cc grpc.ClientConnInterface) *CleanerClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *CleanerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Cleaner calls the Cleaner RPC.
 func (c *CleanerClient) Cleaner(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Cleaner(ctx, &pb.CleanerRequest{})
@@ -1568,6 +1629,17 @@ func (c *VmSocketAddressClient) GetSvmPort(ctx context.Context, handle int64) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *VmSocketAddressClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VmSocketAddressToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StructStatVfsClient wraps the gRPC StructStatVfsService client.
 type StructStatVfsClient struct {
 	svc pb.StructStatVfsServiceClient
@@ -1582,7 +1654,30 @@ func NewStructStatVfsClient(cc grpc.ClientConnInterface) *StructStatVfsClient {
 
 // ToString calls the ToString RPC.
 func (c *StructStatVfsClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.StructStatVfsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// StructMsghdrClient wraps the gRPC StructMsghdrService client.
+type StructMsghdrClient struct {
+	svc pb.StructMsghdrServiceClient
+}
+
+// NewStructMsghdrClient creates a new StructMsghdr client.
+func NewStructMsghdrClient(cc grpc.ClientConnInterface) *StructMsghdrClient {
+	return &StructMsghdrClient{
+		svc: pb.NewStructMsghdrServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *StructMsghdrClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StructMsghdrToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1605,7 +1700,7 @@ func NewStructStatClient(cc grpc.ClientConnInterface) *StructStatClient {
 
 // ToString calls the ToString RPC.
 func (c *StructStatClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.StructStatToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {

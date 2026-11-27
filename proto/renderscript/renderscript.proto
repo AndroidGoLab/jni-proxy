@@ -6,6 +6,21 @@ package renderscript;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/renderscript";
 
+message NewFloat4Request {
+}
+
+message NewFloat4Response {
+  int64 result = 1;
+}
+
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message ForEach2Request {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -37,12 +52,22 @@ message SetLUTRequest {
 message SetLUTResponse {
 }
 
+message ScriptIntrinsic3DLUTToStringRequest {
+}
+
 message CreateRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
 }
 
 message CreateResponse {
+  int64 result = 1;
+}
+
+message NewByte3Request {
+}
+
+message NewByte3Response {
   int64 result = 1;
 }
 
@@ -81,6 +106,9 @@ message SetZRequest {
 message SetZResponse {
 }
 
+message AllocationAdapterToStringRequest {
+}
+
 message Create1DRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -106,6 +134,20 @@ message CreateTypedRequest {
 }
 
 message CreateTypedResponse {
+  int64 result = 1;
+}
+
+message NewDouble3Request {
+}
+
+message NewDouble3Response {
+  int64 result = 1;
+}
+
+message NewShort2Request {
+}
+
+message NewShort2Response {
   int64 result = 1;
 }
 
@@ -143,6 +185,9 @@ message SetInputRequest {
 }
 
 message SetInputResponse {
+}
+
+message ScriptIntrinsicConvolve5x5ToStringRequest {
 }
 
 message SetAdd1Request {
@@ -192,6 +237,9 @@ message SetYUVtoRGBRequest {
 }
 
 message SetYUVtoRGBResponse {
+}
+
+message ScriptIntrinsicColorMatrixToStringRequest {
 }
 
 message Create1Request {
@@ -244,6 +292,9 @@ message GetWrapTRequest {
 
 message GetWrapTResponse {
   int64 result = 1;
+}
+
+message SamplerToStringRequest {
 }
 
 message CLAMP_LINEARRequest {
@@ -356,6 +407,12 @@ message SetWrapTRequest {
 message SetWrapTResponse {
 }
 
+message SamplerBuilderToStringRequest {
+}
+
+message SamplerValueToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -408,6 +465,9 @@ message SetOutputRequest {
 }
 
 message SetOutputResponse {
+}
+
+message ScriptIntrinsicHistogramToStringRequest {
 }
 
 message NewMatrix3fRequest {
@@ -578,6 +638,35 @@ message TransposeRequest {
 message TransposeResponse {
 }
 
+message NewFloat3Request {
+}
+
+message NewFloat3Response {
+  int64 result = 1;
+}
+
+message NewShort4Request {
+}
+
+message NewShort4Response {
+  int64 result = 1;
+}
+
+message NewByte4Request {
+}
+
+message NewByte4Response {
+  int64 result = 1;
+}
+
+message NewRSIllegalArgumentExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewRSIllegalArgumentExceptionResponse {
+  int64 result = 1;
+}
+
 message ForEach_bicubic1Request {
   int64 arg0 = 1;
 }
@@ -600,8 +689,18 @@ message GetKernelID_bicubicResponse {
   int64 result = 1;
 }
 
+message ScriptIntrinsicResizeToStringRequest {
+}
+
 message ScriptIntrinsicResizeCreateRequest {
   int64 arg0 = 1;
+}
+
+message NewLong3Request {
+}
+
+message NewLong3Response {
+  int64 result = 1;
 }
 
 message GetCountRequest {
@@ -658,6 +757,9 @@ message HasMipmapsRequest {
 
 message HasMipmapsResponse {
   bool result = 1;
+}
+
+message TypeToStringRequest {
 }
 
 message CreateXRequest {
@@ -732,6 +834,12 @@ message TypeBuilderSetZResponse {
   int64 result = 1;
 }
 
+message TypeBuilderToStringRequest {
+}
+
+message TypeCubemapFaceToStringRequest {
+}
+
 message DestroyRequest {
 }
 
@@ -765,6 +873,9 @@ message SetNameRequest {
 }
 
 message SetNameResponse {
+}
+
+message BaseObjToStringRequest {
 }
 
 message NewMatrix4fRequest {
@@ -1521,6 +1632,9 @@ message SyncAllRequest {
 message SyncAllResponse {
 }
 
+message AllocationToStringRequest {
+}
+
 message CreateAllocationsRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1685,11 +1799,55 @@ message CreateTyped3_2Response {
   int64 result = 1;
 }
 
+message AllocationMipmapControlToStringRequest {
+}
+
 message OnBufferAvailableRequest {
   int64 arg0 = 1;
 }
 
 message OnBufferAvailableResponse {
+}
+
+message AllocationOnBufferAvailableListenerToStringRequest {
+}
+
+message NewInt3Request {
+}
+
+message NewInt3Response {
+  int64 result = 1;
+}
+
+message NewDouble2Request {
+}
+
+message NewDouble2Response {
+  int64 result = 1;
+}
+
+message NewLong4Request {
+}
+
+message NewLong4Response {
+  int64 result = 1;
+}
+
+message NewInt4Request {
+}
+
+message NewInt4Response {
+  int64 result = 1;
+}
+
+message NewShort3Request {
+}
+
+message NewShort3Response {
+  int64 result = 1;
+}
+
+message ScriptIntrinsicConvolve3x3ToStringRequest {
 }
 
 message NewFieldPackerRequest {
@@ -2331,6 +2489,21 @@ message SubalignRequest {
 message SubalignResponse {
 }
 
+message NewByte2Request {
+}
+
+message NewByte2Response {
+  int64 result = 1;
+}
+
+message NewRSRuntimeExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewRSRuntimeExceptionResponse {
+  int64 result = 1;
+}
+
 message ContextDumpRequest {
 }
 
@@ -2379,6 +2552,9 @@ message SetPriorityRequest {
 message SetPriorityResponse {
 }
 
+message RenderScriptToStringRequest {
+}
+
 message Create3_2Request {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -2413,10 +2589,48 @@ message ReleaseAllContextsRequest {
 message ReleaseAllContextsResponse {
 }
 
+message RenderScriptContextTypeToStringRequest {
+}
+
+message RenderScriptPriorityToStringRequest {
+}
+
 message RunRequest {
 }
 
 message RunResponse {
+}
+
+message RenderScriptRSErrorHandlerToStringRequest {
+}
+
+message RenderScriptRSMessageHandlerToStringRequest {
+}
+
+message NewRSDriverExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewRSDriverExceptionResponse {
+  int64 result = 1;
+}
+
+message NewRSInvalidStateExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewRSInvalidStateExceptionResponse {
+  int64 result = 1;
+}
+
+message NewDouble4Request {
+}
+
+message NewDouble4Response {
+  int64 result = 1;
+}
+
+message ScriptCToStringRequest {
 }
 
 message SetRadiusRequest {
@@ -2424,6 +2638,9 @@ message SetRadiusRequest {
 }
 
 message SetRadiusResponse {
+}
+
+message ScriptIntrinsicBlurToStringRequest {
 }
 
 message SetAlphaRequest {
@@ -2456,6 +2673,9 @@ message SetRedRequest {
 }
 
 message SetRedResponse {
+}
+
+message ScriptIntrinsicLUTToStringRequest {
 }
 
 message NewMatrix2fRequest {
@@ -2492,6 +2712,9 @@ message ForEachRequest {
 }
 
 message ForEachResponse {
+}
+
+message ScriptIntrinsicYuvToRGBToStringRequest {
 }
 
 message GetDataKindRequest {
@@ -2567,6 +2790,9 @@ message IsComplexRequest {
 
 message IsComplexResponse {
   bool result = 1;
+}
+
+message ElementToStringRequest {
 }
 
 message ALLOCATIONRequest {
@@ -3145,6 +3371,22 @@ message Add3_1Response {
 }
 
 message ElementBuilderCreateRequest {
+}
+
+message ElementBuilderToStringRequest {
+}
+
+message ElementDataKindToStringRequest {
+}
+
+message ElementDataTypeToStringRequest {
+}
+
+message NewLong2Request {
+}
+
+message NewLong2Response {
+  int64 result = 1;
 }
 
 message BNNMRequest {
@@ -4396,6 +4638,9 @@ message ZTRSVRequest {
 message ZTRSVResponse {
 }
 
+message ScriptIntrinsicBLASToStringRequest {
+}
+
 message ScriptIntrinsicBLASCreateRequest {
   int64 arg0 = 1;
 }
@@ -4529,6 +4774,12 @@ message SetVar2_7Request {
 message SetVar2_7Response {
 }
 
+message ScriptToStringRequest {
+}
+
+message ScriptBuilderToStringRequest {
+}
+
 message GetAllocationRequest {
 }
 
@@ -4540,6 +4791,18 @@ message UpdateAllocationRequest {
 }
 
 message UpdateAllocationResponse {
+}
+
+message ScriptFieldBaseToStringRequest {
+}
+
+message ScriptFieldIDToStringRequest {
+}
+
+message ScriptInvokeIDToStringRequest {
+}
+
+message ScriptKernelIDToStringRequest {
 }
 
 message GetXEndRequest {
@@ -4611,6 +4874,9 @@ message ScriptLaunchOptionsSetZResponse {
   int64 result = 1;
 }
 
+message ScriptLaunchOptionsToStringRequest {
+}
+
 message Execute0Request {
 }
 
@@ -4633,6 +4899,12 @@ message ScriptGroupSetInputRequest {
 message ScriptGroupSetOutputRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
+}
+
+message ScriptGroupToStringRequest {
+}
+
+message ScriptGroupBindingToStringRequest {
 }
 
 message AddConnection3Request {
@@ -4666,6 +4938,9 @@ message AddKernelResponse {
 message ScriptGroupBuilderCreateRequest {
 }
 
+message ScriptGroupBuilderToStringRequest {
+}
+
 message AddInputRequest {
 }
 
@@ -4693,6 +4968,9 @@ message ScriptGroupBuilder2CreateRequest {
   int64 arg1 = 2;
 }
 
+message ScriptGroupBuilder2ToStringRequest {
+}
+
 message GetGlobalRequest {
   int64 arg0 = 1;
 }
@@ -4705,6 +4983,22 @@ message GetReturnRequest {
 }
 
 message GetReturnResponse {
+  int64 result = 1;
+}
+
+message ScriptGroupClosureToStringRequest {
+}
+
+message ScriptGroupFutureToStringRequest {
+}
+
+message ScriptGroupInputToStringRequest {
+}
+
+message NewFloat2Request {
+}
+
+message NewFloat2Response {
   int64 result = 1;
 }
 
@@ -5068,12 +5362,36 @@ message GetKernelIDXorResponse {
   int64 result = 1;
 }
 
+message ScriptIntrinsicBlendToStringRequest {
+}
+
+message ScriptIntrinsicToStringRequest {
+}
+
+message NewInt2Request {
+}
+
+message NewInt2Response {
+  int64 result = 1;
+}
+
+service Float4Service {
+  rpc NewFloat4 (NewFloat4Request) returns (NewFloat4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service ScriptIntrinsic3DLUTService {
   rpc ForEach2 (ForEach2Request) returns (ForEach2Response);
   rpc ForEach3_1 (ForEach3_1Request) returns (ForEach3_1Response);
   rpc GetKernelID (GetKernelIDRequest) returns (GetKernelIDResponse);
   rpc SetLUT (SetLUTRequest) returns (SetLUTResponse);
+  rpc ToString (ScriptIntrinsic3DLUTToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
+}
+
+service Byte3Service {
+  rpc NewByte3 (NewByte3Request) returns (NewByte3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AllocationAdapterService {
@@ -5082,9 +5400,20 @@ service AllocationAdapterService {
   rpc SetX (SetXRequest) returns (SetXResponse);
   rpc SetY (SetYRequest) returns (SetYResponse);
   rpc SetZ (SetZRequest) returns (SetZResponse);
+  rpc ToString (AllocationAdapterToStringRequest) returns (ToStringResponse);
   rpc Create1D (Create1DRequest) returns (Create1DResponse);
   rpc Create2D (Create2DRequest) returns (Create2DResponse);
   rpc CreateTyped (CreateTypedRequest) returns (CreateTypedResponse);
+}
+
+service Double3Service {
+  rpc NewDouble3 (NewDouble3Request) returns (NewDouble3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Short2Service {
+  rpc NewShort2 (NewShort2Request) returns (NewShort2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicConvolve5x5Service {
@@ -5094,6 +5423,7 @@ service ScriptIntrinsicConvolve5x5Service {
   rpc GetKernelID (GetKernelIDRequest) returns (GetKernelIDResponse);
   rpc SetCoefficients (SetCoefficientsRequest) returns (SetCoefficientsResponse);
   rpc SetInput (SetInputRequest) returns (SetInputResponse);
+  rpc ToString (ScriptIntrinsicConvolve5x5ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5108,6 +5438,7 @@ service ScriptIntrinsicColorMatrixService {
   rpc SetGreyscale (SetGreyscaleRequest) returns (SetGreyscaleResponse);
   rpc SetRGBtoYUV (SetRGBtoYUVRequest) returns (SetRGBtoYUVResponse);
   rpc SetYUVtoRGB (SetYUVtoRGBRequest) returns (SetYUVtoRGBResponse);
+  rpc ToString (ScriptIntrinsicColorMatrixToStringRequest) returns (ToStringResponse);
   rpc Create1 (Create1Request) returns (Create1Response);
   rpc Create2_1 (Create2_1Request) returns (Create2_1Response);
 }
@@ -5118,6 +5449,7 @@ service SamplerService {
   rpc GetMinification (GetMinificationRequest) returns (GetMinificationResponse);
   rpc GetWrapS (GetWrapSRequest) returns (GetWrapSResponse);
   rpc GetWrapT (GetWrapTRequest) returns (GetWrapTResponse);
+  rpc ToString (SamplerToStringRequest) returns (ToStringResponse);
   rpc CLAMP_LINEAR (CLAMP_LINEARRequest) returns (CLAMP_LINEARResponse);
   rpc CLAMP_LINEAR_MIP_LINEAR (CLAMP_LINEAR_MIP_LINEARRequest) returns (CLAMP_LINEAR_MIP_LINEARResponse);
   rpc CLAMP_NEAREST (CLAMP_NEARESTRequest) returns (CLAMP_NEARESTResponse);
@@ -5136,9 +5468,11 @@ service SamplerBuilderService {
   rpc SetMinification (SetMinificationRequest) returns (SetMinificationResponse);
   rpc SetWrapS (SetWrapSRequest) returns (SetWrapSResponse);
   rpc SetWrapT (SetWrapTRequest) returns (SetWrapTResponse);
+  rpc ToString (SamplerBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service SamplerValueService {
+  rpc ToString (SamplerValueToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5152,6 +5486,7 @@ service ScriptIntrinsicHistogramService {
   rpc GetKernelID_Separate (GetKernelID_SeparateRequest) returns (GetKernelID_SeparateResponse);
   rpc SetDotCoefficients (SetDotCoefficientsRequest) returns (SetDotCoefficientsResponse);
   rpc SetOutput (SetOutputRequest) returns (SetOutputResponse);
+  rpc ToString (ScriptIntrinsicHistogramToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5175,6 +5510,27 @@ service Matrix3fService {
   rpc Set (SetRequest) returns (SetResponse);
   rpc Translate (TranslateRequest) returns (TranslateResponse);
   rpc Transpose (TransposeRequest) returns (TransposeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Float3Service {
+  rpc NewFloat3 (NewFloat3Request) returns (NewFloat3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Short4Service {
+  rpc NewShort4 (NewShort4Request) returns (NewShort4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Byte4Service {
+  rpc NewByte4 (NewByte4Request) returns (NewByte4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RSIllegalArgumentExceptionService {
+  rpc NewRSIllegalArgumentException (NewRSIllegalArgumentExceptionRequest) returns (NewRSIllegalArgumentExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicResizeService {
@@ -5183,7 +5539,13 @@ service ScriptIntrinsicResizeService {
   rpc GetFieldID_Input (GetFieldID_InputRequest) returns (GetFieldID_InputResponse);
   rpc GetKernelID_bicubic (GetKernelID_bicubicRequest) returns (GetKernelID_bicubicResponse);
   rpc SetInput (SetInputRequest) returns (SetInputResponse);
+  rpc ToString (ScriptIntrinsicResizeToStringRequest) returns (ToStringResponse);
   rpc Create (ScriptIntrinsicResizeCreateRequest) returns (CreateResponse);
+}
+
+service Long3Service {
+  rpc NewLong3 (NewLong3Request) returns (NewLong3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TypeService {
@@ -5195,6 +5557,7 @@ service TypeService {
   rpc GetZ (GetZRequest) returns (GetZResponse);
   rpc HasFaces (HasFacesRequest) returns (HasFacesResponse);
   rpc HasMipmaps (HasMipmapsRequest) returns (HasMipmapsResponse);
+  rpc ToString (TypeToStringRequest) returns (ToStringResponse);
   rpc CreateX (CreateXRequest) returns (CreateXResponse);
   rpc CreateXY (CreateXYRequest) returns (CreateXYResponse);
   rpc CreateXYZ (CreateXYZRequest) returns (CreateXYZResponse);
@@ -5208,9 +5571,11 @@ service TypeBuilderService {
   rpc SetY (SetYRequest) returns (TypeBuilderSetYResponse);
   rpc SetYuvFormat (SetYuvFormatRequest) returns (SetYuvFormatResponse);
   rpc SetZ (SetZRequest) returns (TypeBuilderSetZResponse);
+  rpc ToString (TypeBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TypeCubemapFaceService {
+  rpc ToString (TypeCubemapFaceToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -5221,6 +5586,7 @@ service BaseObjService {
   rpc GetName (GetNameRequest) returns (GetNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc SetName (SetNameRequest) returns (SetNameResponse);
+  rpc ToString (BaseObjToStringRequest) returns (ToStringResponse);
 }
 
 service Matrix4fService {
@@ -5246,6 +5612,7 @@ service Matrix4fService {
   rpc Set (SetRequest) returns (SetResponse);
   rpc Translate (Matrix4fTranslateRequest) returns (TranslateResponse);
   rpc Transpose (TransposeRequest) returns (TransposeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AllocationService {
@@ -5323,6 +5690,7 @@ service AllocationService {
   rpc SetOnBufferAvailableListener (SetOnBufferAvailableListenerRequest) returns (SetOnBufferAvailableListenerResponse);
   rpc SetSurface (SetSurfaceRequest) returns (SetSurfaceResponse);
   rpc SyncAll (SyncAllRequest) returns (SyncAllResponse);
+  rpc ToString (AllocationToStringRequest) returns (ToStringResponse);
   rpc CreateAllocations (CreateAllocationsRequest) returns (CreateAllocationsResponse);
   rpc CreateCubemapFromBitmap2 (CreateCubemapFromBitmap2Request) returns (CreateCubemapFromBitmap2Response);
   rpc CreateCubemapFromBitmap4_1 (CreateCubemapFromBitmap4_1Request) returns (CreateCubemapFromBitmap4_1Response);
@@ -5341,12 +5709,39 @@ service AllocationService {
 }
 
 service AllocationMipmapControlService {
+  rpc ToString (AllocationMipmapControlToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service AllocationOnBufferAvailableListenerService {
   rpc OnBufferAvailable (OnBufferAvailableRequest) returns (OnBufferAvailableResponse);
+  rpc ToString (AllocationOnBufferAvailableListenerToStringRequest) returns (ToStringResponse);
+}
+
+service Int3Service {
+  rpc NewInt3 (NewInt3Request) returns (NewInt3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Double2Service {
+  rpc NewDouble2 (NewDouble2Request) returns (NewDouble2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Long4Service {
+  rpc NewLong4 (NewLong4Request) returns (NewLong4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Int4Service {
+  rpc NewInt4 (NewInt4Request) returns (NewInt4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Short3Service {
+  rpc NewShort3 (NewShort3Request) returns (NewShort3Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicConvolve3x3Service {
@@ -5356,6 +5751,7 @@ service ScriptIntrinsicConvolve3x3Service {
   rpc GetKernelID (GetKernelIDRequest) returns (GetKernelIDResponse);
   rpc SetCoefficients (SetCoefficientsRequest) returns (SetCoefficientsResponse);
   rpc SetInput (SetInputRequest) returns (SetInputResponse);
+  rpc ToString (ScriptIntrinsicConvolve3x3ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5440,6 +5836,17 @@ service FieldPackerService {
   rpc SubShort3 (SubShort3Request) returns (SubShort3Response);
   rpc SubShort4 (SubShort4Request) returns (SubShort4Response);
   rpc Subalign (SubalignRequest) returns (SubalignResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Byte2Service {
+  rpc NewByte2 (NewByte2Request) returns (NewByte2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RSRuntimeExceptionService {
+  rpc NewRSRuntimeException (NewRSRuntimeExceptionRequest) returns (NewRSRuntimeExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RenderScriptService {
@@ -5451,6 +5858,7 @@ service RenderScriptService {
   rpc GetMessageHandler (GetMessageHandlerRequest) returns (GetMessageHandlerResponse);
   rpc SendMessage (SendMessageRequest) returns (SendMessageResponse);
   rpc SetPriority (SetPriorityRequest) returns (SetPriorityResponse);
+  rpc ToString (RenderScriptToStringRequest) returns (ToStringResponse);
   rpc Create1 (Create1Request) returns (Create1Response);
   rpc Create2_1 (Create2_1Request) returns (Create2_1Response);
   rpc Create3_2 (Create3_2Request) returns (Create3_2Response);
@@ -5460,21 +5868,44 @@ service RenderScriptService {
 }
 
 service RenderScriptContextTypeService {
+  rpc ToString (RenderScriptContextTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service RenderScriptPriorityService {
+  rpc ToString (RenderScriptPriorityToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service RenderScriptRSErrorHandlerService {
   rpc Run (RunRequest) returns (RunResponse);
+  rpc ToString (RenderScriptRSErrorHandlerToStringRequest) returns (ToStringResponse);
 }
 
 service RenderScriptRSMessageHandlerService {
   rpc Run (RunRequest) returns (RunResponse);
+  rpc ToString (RenderScriptRSMessageHandlerToStringRequest) returns (ToStringResponse);
+}
+
+service RSDriverExceptionService {
+  rpc NewRSDriverException (NewRSDriverExceptionRequest) returns (NewRSDriverExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RSInvalidStateExceptionService {
+  rpc NewRSInvalidStateException (NewRSInvalidStateExceptionRequest) returns (NewRSInvalidStateExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service Double4Service {
+  rpc NewDouble4 (NewDouble4Request) returns (NewDouble4Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptCService {
+  rpc ToString (ScriptCToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicBlurService {
@@ -5484,6 +5915,7 @@ service ScriptIntrinsicBlurService {
   rpc GetKernelID (GetKernelIDRequest) returns (GetKernelIDResponse);
   rpc SetInput (SetInputRequest) returns (SetInputResponse);
   rpc SetRadius (SetRadiusRequest) returns (SetRadiusResponse);
+  rpc ToString (ScriptIntrinsicBlurToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5496,6 +5928,7 @@ service ScriptIntrinsicLUTService {
   rpc SetBlue (SetBlueRequest) returns (SetBlueResponse);
   rpc SetGreen (SetGreenRequest) returns (SetGreenResponse);
   rpc SetRed (SetRedRequest) returns (SetRedResponse);
+  rpc ToString (ScriptIntrinsicLUTToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5513,6 +5946,7 @@ service Matrix2fService {
   rpc Scale (Matrix2fScaleRequest) returns (ScaleResponse);
   rpc Set (SetRequest) returns (SetResponse);
   rpc Transpose (TransposeRequest) returns (TransposeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicYuvToRGBService {
@@ -5520,6 +5954,7 @@ service ScriptIntrinsicYuvToRGBService {
   rpc GetFieldID_Input (GetFieldID_InputRequest) returns (GetFieldID_InputResponse);
   rpc GetKernelID (GetKernelIDRequest) returns (GetKernelIDResponse);
   rpc SetInput (SetInputRequest) returns (SetInputResponse);
+  rpc ToString (ScriptIntrinsicYuvToRGBToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5535,6 +5970,7 @@ service ElementService {
   rpc GetVectorSize (GetVectorSizeRequest) returns (GetVectorSizeResponse);
   rpc IsCompatible (IsCompatibleRequest) returns (IsCompatibleResponse);
   rpc IsComplex (IsComplexRequest) returns (IsComplexResponse);
+  rpc ToString (ElementToStringRequest) returns (ToStringResponse);
   rpc ALLOCATION (ALLOCATIONRequest) returns (ALLOCATIONResponse);
   rpc A_8 (A_8Request) returns (A_8Response);
   rpc BOOLEAN (BOOLEANRequest) returns (BOOLEANResponse);
@@ -5610,16 +6046,24 @@ service ElementBuilderService {
   rpc Add2 (Add2Request) returns (Add2Response);
   rpc Add3_1 (Add3_1Request) returns (Add3_1Response);
   rpc Create (ElementBuilderCreateRequest) returns (CreateResponse);
+  rpc ToString (ElementBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ElementDataKindService {
+  rpc ToString (ElementDataKindToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service ElementDataTypeService {
+  rpc ToString (ElementDataTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
+}
+
+service Long2Service {
+  rpc NewLong2 (NewLong2Request) returns (NewLong2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicBLASService {
@@ -5720,6 +6164,7 @@ service ScriptIntrinsicBLASService {
   rpc ZTRMV (ZTRMVRequest) returns (ZTRMVResponse);
   rpc ZTRSM (ZTRSMRequest) returns (ZTRSMResponse);
   rpc ZTRSV (ZTRSVRequest) returns (ZTRSVResponse);
+  rpc ToString (ScriptIntrinsicBLASToStringRequest) returns (ToStringResponse);
   rpc Create (ScriptIntrinsicBLASCreateRequest) returns (CreateResponse);
 }
 
@@ -5740,6 +6185,11 @@ service ScriptService {
   rpc SetVar2_5 (SetVar2_5Request) returns (SetVar2_5Response);
   rpc SetVar2_6 (SetVar2_6Request) returns (SetVar2_6Response);
   rpc SetVar2_7 (SetVar2_7Request) returns (SetVar2_7Response);
+  rpc ToString (ScriptToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptBuilderService {
+  rpc ToString (ScriptBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptFieldBaseService {
@@ -5747,6 +6197,19 @@ service ScriptFieldBaseService {
   rpc GetElement (GetElementRequest) returns (GetElementResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc UpdateAllocation (UpdateAllocationRequest) returns (UpdateAllocationResponse);
+  rpc ToString (ScriptFieldBaseToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptFieldIDService {
+  rpc ToString (ScriptFieldIDToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptInvokeIDService {
+  rpc ToString (ScriptInvokeIDToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptKernelIDService {
+  rpc ToString (ScriptKernelIDToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptLaunchOptionsService {
@@ -5759,6 +6222,7 @@ service ScriptLaunchOptionsService {
   rpc SetX (ScriptLaunchOptionsSetXRequest) returns (ScriptLaunchOptionsSetXResponse);
   rpc SetY (ScriptLaunchOptionsSetYRequest) returns (ScriptLaunchOptionsSetYResponse);
   rpc SetZ (ScriptLaunchOptionsSetZRequest) returns (ScriptLaunchOptionsSetZResponse);
+  rpc ToString (ScriptLaunchOptionsToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptGroupService {
@@ -5767,6 +6231,11 @@ service ScriptGroupService {
   rpc Execute1_1 (Execute1_1Request) returns (Execute1_1Response);
   rpc SetInput (ScriptGroupSetInputRequest) returns (SetInputResponse);
   rpc SetOutput (ScriptGroupSetOutputRequest) returns (SetOutputResponse);
+  rpc ToString (ScriptGroupToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptGroupBindingService {
+  rpc ToString (ScriptGroupBindingToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptGroupBuilderService {
@@ -5774,6 +6243,7 @@ service ScriptGroupBuilderService {
   rpc AddConnection3_1 (AddConnection3_1Request) returns (AddConnection3_1Response);
   rpc AddKernel (AddKernelRequest) returns (AddKernelResponse);
   rpc Create (ScriptGroupBuilderCreateRequest) returns (CreateResponse);
+  rpc ToString (ScriptGroupBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptGroupBuilder2Service {
@@ -5781,12 +6251,27 @@ service ScriptGroupBuilder2Service {
   rpc AddInvoke (AddInvokeRequest) returns (AddInvokeResponse);
   rpc AddKernel (ScriptGroupBuilder2AddKernelRequest) returns (AddKernelResponse);
   rpc Create (ScriptGroupBuilder2CreateRequest) returns (CreateResponse);
+  rpc ToString (ScriptGroupBuilder2ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptGroupClosureService {
   rpc Destroy (DestroyRequest) returns (DestroyResponse);
   rpc GetGlobal (GetGlobalRequest) returns (GetGlobalResponse);
   rpc GetReturn (GetReturnRequest) returns (GetReturnResponse);
+  rpc ToString (ScriptGroupClosureToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptGroupFutureService {
+  rpc ToString (ScriptGroupFutureToStringRequest) returns (ToStringResponse);
+}
+
+service ScriptGroupInputService {
+  rpc ToString (ScriptGroupInputToStringRequest) returns (ToStringResponse);
+}
+
+service Float2Service {
+  rpc NewFloat2 (NewFloat2Request) returns (NewFloat2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScriptIntrinsicBlendService {
@@ -5835,5 +6320,15 @@ service ScriptIntrinsicBlendService {
   rpc GetKernelIDSrcOver (GetKernelIDSrcOverRequest) returns (GetKernelIDSrcOverResponse);
   rpc GetKernelIDSubtract (GetKernelIDSubtractRequest) returns (GetKernelIDSubtractResponse);
   rpc GetKernelIDXor (GetKernelIDXorRequest) returns (GetKernelIDXorResponse);
+  rpc ToString (ScriptIntrinsicBlendToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
+}
+
+service ScriptIntrinsicService {
+  rpc ToString (ScriptIntrinsicToStringRequest) returns (ToStringResponse);
+}
+
+service Int2Service {
+  rpc NewInt2 (NewInt2Request) returns (NewInt2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/widget"
@@ -216,6 +215,20 @@ func (s *ZoomButtonsControllerServer) SetZoomSpeed(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetZoomSpeedResponse{}, nil
+}
+
+func (s *ZoomButtonsControllerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ZoomButtonsController{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SimpleCursorAdapterServer implements pb.SimpleCursorAdapterServiceServer.
@@ -435,6 +448,20 @@ func (s *SimpleCursorAdapterServer) SwapCursor(ctx context.Context, req *pb.Swap
 		}
 	}
 	return &pb.SwapCursorResponse{Result: handle}, nil
+}
+
+func (s *SimpleCursorAdapterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SimpleCursorAdapter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RadioGroupServer implements pb.RadioGroupServiceServer.
@@ -691,6 +718,20 @@ func (s *RadioGroupServer) GenerateLayoutParams1_2(ctx context.Context, req *pb.
 		}
 	}
 	return &pb.GenerateLayoutParams1_2Response{Result: handle}, nil
+}
+
+func (s *RadioGroupServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RadioGroup{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CalendarViewServer implements pb.CalendarViewServiceServer.
@@ -1164,6 +1205,20 @@ func (s *CalendarViewServer) SetWeekSeparatorLineColor(ctx context.Context, req 
 	return &pb.SetWeekSeparatorLineColorResponse{}, nil
 }
 
+func (s *CalendarViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CalendarView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EditTextServer implements pb.EditTextServiceServer.
 type EditTextServer struct {
 	pb.UnimplementedEditTextServiceServer
@@ -1400,6 +1455,20 @@ func (s *EditTextServer) GetText0_1(ctx context.Context, req *pb.GetText0_1Reque
 		}
 	}
 	return &pb.GetText0_1Response{Result: handle}, nil
+}
+
+func (s *EditTextServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EditText{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ExpandableListViewServer implements pb.ExpandableListViewServiceServer.
@@ -1926,6 +1995,20 @@ func (s *ExpandableListViewServer) GetAdapter0_1(ctx context.Context, req *pb.Ge
 	return &pb.GetAdapter0_1Response{Result: handle}, nil
 }
 
+func (s *ExpandableListViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExpandableListView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ExpandableListViewServer) GetPackedPositionChild(ctx context.Context, req *pb.GetPackedPositionChildRequest) (*pb.GetPackedPositionChildResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -2206,6 +2289,20 @@ func (s *RelativeLayoutServer) GenerateLayoutParams1_1(ctx context.Context, req 
 		}
 	}
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
+}
+
+func (s *RelativeLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RelativeLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ImageViewServer implements pb.ImageViewServiceServer.
@@ -2979,6 +3076,20 @@ func (s *ImageViewServer) SetVisibility(ctx context.Context, req *pb.SetVisibili
 	return &pb.SetVisibilityResponse{}, nil
 }
 
+func (s *ImageViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ImageView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SpinnerServer implements pb.SpinnerServiceServer.
 type SpinnerServer struct {
 	pb.UnimplementedSpinnerServiceServer
@@ -3419,6 +3530,20 @@ func (s *SpinnerServer) SetAdapter1_1(ctx context.Context, req *pb.SetAdapter1_1
 	return &pb.SetAdapter1_1Response{}, nil
 }
 
+func (s *SpinnerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Spinner{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PopupMenuServer implements pb.PopupMenuServiceServer.
 type PopupMenuServer struct {
 	pb.UnimplementedPopupMenuServiceServer
@@ -3613,6 +3738,20 @@ func (s *PopupMenuServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.Sh
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowResponse{}, nil
+}
+
+func (s *PopupMenuServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PopupMenu{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // GridViewServer implements pb.GridViewServiceServer.
@@ -4027,6 +4166,20 @@ func (s *GridViewServer) GetAdapter0_1(ctx context.Context, req *pb.GetAdapter0_
 		}
 	}
 	return &pb.GetAdapter0_1Response{Result: handle}, nil
+}
+
+func (s *GridViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GridView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ScrollViewServer implements pb.ScrollViewServiceServer.
@@ -4598,6 +4751,20 @@ func (s *ScrollViewServer) SmoothScrollTo(ctx context.Context, req *pb.SmoothScr
 	return &pb.SmoothScrollToResponse{}, nil
 }
 
+func (s *ScrollViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScrollView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ZoomButtonServer implements pb.ZoomButtonServiceServer.
 type ZoomButtonServer struct {
 	pb.UnimplementedZoomButtonServiceServer
@@ -4723,6 +4890,20 @@ func (s *ZoomButtonServer) SetZoomSpeed(ctx context.Context, req *pb.SetZoomSpee
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetZoomSpeedResponse{}, nil
+}
+
+func (s *ZoomButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ZoomButton{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AdapterViewFlipperServer implements pb.AdapterViewFlipperServiceServer.
@@ -4914,6 +5095,20 @@ func (s *AdapterViewFlipperServer) StopFlipping(ctx context.Context, req *pb.Sto
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopFlippingResponse{}, nil
+}
+
+func (s *AdapterViewFlipperServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AdapterViewFlipper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MagnifierServer implements pb.MagnifierServiceServer.
@@ -5210,6 +5405,20 @@ func (s *MagnifierServer) Update(ctx context.Context, req *pb.UpdateRequest) (*p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateResponse{}, nil
+}
+
+func (s *MagnifierServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Magnifier{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TextViewServer implements pb.TextViewServiceServer.
@@ -9795,6 +10004,20 @@ func (s *TextViewServer) ShowContextMenu2_1(ctx context.Context, req *pb.TextVie
 	return &pb.ShowContextMenu2_1Response{Result: result}, nil
 }
 
+func (s *TextViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // OverScrollerServer implements pb.OverScrollerServiceServer.
 type OverScrollerServer struct {
 	pb.UnimplementedOverScrollerServiceServer
@@ -10088,6 +10311,20 @@ func (s *OverScrollerServer) StartScroll5_1(ctx context.Context, req *pb.StartSc
 	return &pb.StartScroll5_1Response{}, nil
 }
 
+func (s *OverScrollerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.OverScroller{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // QuickContactBadgeServer implements pb.QuickContactBadgeServiceServer.
 type QuickContactBadgeServer struct {
 	pb.UnimplementedQuickContactBadgeServiceServer
@@ -10289,6 +10526,20 @@ func (s *QuickContactBadgeServer) SetPrioritizedMimeType(ctx context.Context, re
 	return &pb.SetPrioritizedMimeTypeResponse{}, nil
 }
 
+func (s *QuickContactBadgeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.QuickContactBadge{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ShareActionProviderServer implements pb.ShareActionProviderServiceServer.
 type ShareActionProviderServer struct {
 	pb.UnimplementedShareActionProviderServiceServer
@@ -10400,6 +10651,20 @@ func (s *ShareActionProviderServer) SetShareIntent(ctx context.Context, req *pb.
 	return &pb.SetShareIntentResponse{}, nil
 }
 
+func (s *ShareActionProviderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ShareActionProvider{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TextSwitcherServer implements pb.TextSwitcherServiceServer.
 type TextSwitcherServer struct {
 	pb.UnimplementedTextSwitcherServiceServer
@@ -10482,6 +10747,20 @@ func (s *TextSwitcherServer) SetText(ctx context.Context, req *pb.TextSwitcherSe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTextResponse{}, nil
+}
+
+func (s *TextSwitcherServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextSwitcher{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AlphabetIndexerServer implements pb.AlphabetIndexerServiceServer.
@@ -10594,6 +10873,20 @@ func (s *AlphabetIndexerServer) SetCursor(ctx context.Context, req *pb.SetCursor
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCursorResponse{}, nil
+}
+
+func (s *AlphabetIndexerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AlphabetIndexer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ToggleButtonServer implements pb.ToggleButtonServiceServer.
@@ -10753,6 +11046,20 @@ func (s *ToggleButtonServer) SetTextOn(ctx context.Context, req *pb.SetTextOnReq
 	return &pb.SetTextOnResponse{}, nil
 }
 
+func (s *ToggleButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ToggleButton{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // CheckBoxServer implements pb.CheckBoxServiceServer.
 type CheckBoxServer struct {
 	pb.UnimplementedCheckBoxServiceServer
@@ -10796,6 +11103,20 @@ func (s *CheckBoxServer) GetAccessibilityClassName(ctx context.Context, req *pb.
 		}
 	}
 	return &pb.GetAccessibilityClassNameResponse{Result: handle}, nil
+}
+
+func (s *CheckBoxServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CheckBox{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TextClockServer implements pb.TextClockServiceServer.
@@ -10957,6 +11278,20 @@ func (s *TextClockServer) SetTimeZone(ctx context.Context, req *pb.SetTimeZoneRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeZoneResponse{}, nil
+}
+
+func (s *TextClockServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextClock{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ProgressBarServer implements pb.ProgressBarServiceServer.
@@ -11855,6 +12190,20 @@ func (s *ProgressBarServer) SetStateDescription(ctx context.Context, req *pb.Set
 	return &pb.SetStateDescriptionResponse{}, nil
 }
 
+func (s *ProgressBarServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ProgressBar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DialerFilterServer implements pb.DialerFilterServiceServer.
 type DialerFilterServer struct {
 	pb.UnimplementedDialerFilterServiceServer
@@ -12091,6 +12440,20 @@ func (s *DialerFilterServer) SetMode(ctx context.Context, req *pb.SetModeRequest
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetModeResponse{}, nil
+}
+
+func (s *DialerFilterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DialerFilter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ListPopupWindowServer implements pb.ListPopupWindowServiceServer.
@@ -12852,6 +13215,20 @@ func (s *ListPopupWindowServer) Show(ctx context.Context, req *pb.ShowRequest) (
 	return &pb.ShowResponse{}, nil
 }
 
+func (s *ListPopupWindowServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ListPopupWindow{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DatePickerServer implements pb.DatePickerServiceServer.
 type DatePickerServer struct {
 	pb.UnimplementedDatePickerServiceServer
@@ -13226,6 +13603,20 @@ func (s *DatePickerServer) UpdateDate(ctx context.Context, req *pb.UpdateDateReq
 	return &pb.UpdateDateResponse{}, nil
 }
 
+func (s *DatePickerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DatePicker{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ViewAnimatorServer implements pb.ViewAnimatorServiceServer.
 type ViewAnimatorServer struct {
 	pb.UnimplementedViewAnimatorServiceServer
@@ -13577,6 +13968,20 @@ func (s *ViewAnimatorServer) ShowPrevious(ctx context.Context, req *pb.ShowPrevi
 	return &pb.ShowPreviousResponse{}, nil
 }
 
+func (s *ViewAnimatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ViewAnimator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ArrayAdapterServer implements pb.ArrayAdapterServiceServer.
 type ArrayAdapterServer struct {
 	pb.UnimplementedArrayAdapterServiceServer
@@ -13841,6 +14246,20 @@ func (s *ArrayAdapterServer) SetNotifyOnChange(ctx context.Context, req *pb.SetN
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNotifyOnChangeResponse{}, nil
+}
+
+func (s *ArrayAdapterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArrayAdapter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *ArrayAdapterServer) CreateFromResource(ctx context.Context, req *pb.CreateFromResourceRequest) (*pb.CreateFromResourceResponse, error) {
@@ -14174,6 +14593,20 @@ func (s *HeaderViewListAdapterServer) UnregisterDataSetObserver(ctx context.Cont
 	return &pb.UnregisterDataSetObserverResponse{}, nil
 }
 
+func (s *HeaderViewListAdapterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HeaderViewListAdapter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SimpleAdapterServer implements pb.SimpleAdapterServiceServer.
 type SimpleAdapterServer struct {
 	pb.UnimplementedSimpleAdapterServiceServer
@@ -14440,6 +14873,20 @@ func (s *SimpleAdapterServer) SetViewText(ctx context.Context, req *pb.SetViewTe
 	return &pb.SetViewTextResponse{}, nil
 }
 
+func (s *SimpleAdapterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SimpleAdapter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // MultiAutoCompleteTextViewServer implements pb.MultiAutoCompleteTextViewServiceServer.
 type MultiAutoCompleteTextViewServer struct {
 	pb.UnimplementedMultiAutoCompleteTextViewServiceServer
@@ -14523,6 +14970,20 @@ func (s *MultiAutoCompleteTextViewServer) SetTokenizer(ctx context.Context, req 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTokenizerResponse{}, nil
+}
+
+func (s *MultiAutoCompleteTextViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MultiAutoCompleteTextView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AnalogClockServer implements pb.AnalogClockServiceServer.
@@ -14927,6 +15388,20 @@ func (s *AnalogClockServer) SetTimeZone(ctx context.Context, req *pb.SetTimeZone
 	return &pb.SetTimeZoneResponse{}, nil
 }
 
+func (s *AnalogClockServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnalogClock{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EdgeEffectServer implements pb.EdgeEffectServiceServer.
 type EdgeEffectServer struct {
 	pb.UnimplementedEdgeEffectServiceServer
@@ -15158,6 +15633,20 @@ func (s *EdgeEffectServer) SetSize(ctx context.Context, req *pb.EdgeEffectSetSiz
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EdgeEffectSetSizeResponse{}, nil
+}
+
+func (s *EdgeEffectServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EdgeEffect{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // NumberPickerServer implements pb.NumberPickerServiceServer.
@@ -15646,6 +16135,20 @@ func (s *NumberPickerServer) SetWrapSelectorWheel(ctx context.Context, req *pb.S
 	return &pb.SetWrapSelectorWheelResponse{}, nil
 }
 
+func (s *NumberPickerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NumberPicker{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // GalleryServer implements pb.GalleryServiceServer.
 type GalleryServer struct {
 	pb.UnimplementedGalleryServiceServer
@@ -15984,6 +16487,20 @@ func (s *GalleryServer) ShowContextMenuForChild3_1(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowContextMenuForChild3_1Response{Result: result}, nil
+}
+
+func (s *GalleryServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Gallery{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TabWidgetServer implements pb.TabWidgetServiceServer.
@@ -16346,6 +16863,20 @@ func (s *TabWidgetServer) SetStripEnabled(ctx context.Context, req *pb.SetStripE
 	return &pb.SetStripEnabledResponse{}, nil
 }
 
+func (s *TabWidgetServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TabWidget{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TabHostServer implements pb.TabHostServiceServer.
 type TabHostServer struct {
 	pb.UnimplementedTabHostServiceServer
@@ -16663,6 +17194,20 @@ func (s *TabHostServer) Setup1_1(ctx context.Context, req *pb.Setup1_1Request) (
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Setup1_1Response{}, nil
+}
+
+func (s *TabHostServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TabHost{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TimePickerServer implements pb.TimePickerServiceServer.
@@ -16994,6 +17539,20 @@ func (s *TimePickerServer) ValidateInput(ctx context.Context, req *pb.ValidateIn
 	return &pb.ValidateInputResponse{Result: result}, nil
 }
 
+func (s *TimePickerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TimePicker{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FrameLayoutServer implements pb.FrameLayoutServiceServer.
 type FrameLayoutServer struct {
 	pb.UnimplementedFrameLayoutServiceServer
@@ -17153,6 +17712,20 @@ func (s *FrameLayoutServer) GenerateLayoutParams1_1(ctx context.Context, req *pb
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
 }
 
+func (s *FrameLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FrameLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ButtonServer implements pb.ButtonServiceServer.
 type ButtonServer struct {
 	pb.UnimplementedButtonServiceServer
@@ -17219,6 +17792,20 @@ func (s *ButtonServer) OnResolvePointerIcon(ctx context.Context, req *pb.OnResol
 		}
 	}
 	return &pb.OnResolvePointerIconResponse{Result: handle}, nil
+}
+
+func (s *ButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Button{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StackViewServer implements pb.StackViewServiceServer.
@@ -17345,6 +17932,20 @@ func (s *StackViewServer) ShowPrevious(ctx context.Context, req *pb.ShowPrevious
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowPreviousResponse{}, nil
+}
+
+func (s *StackViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StackView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ActionMenuViewServer implements pb.ActionMenuViewServiceServer.
@@ -17618,6 +18219,20 @@ func (s *ActionMenuViewServer) GenerateLayoutParams1_2(ctx context.Context, req 
 	return &pb.GenerateLayoutParams1_2Response{Result: handle}, nil
 }
 
+func (s *ActionMenuViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ActionMenuView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TwoLineListItemServer implements pb.TwoLineListItemServiceServer.
 type TwoLineListItemServer struct {
 	pb.UnimplementedTwoLineListItemServiceServer
@@ -17707,6 +18322,20 @@ func (s *TwoLineListItemServer) GetText2(ctx context.Context, req *pb.GetText2Re
 		}
 	}
 	return &pb.GetText2Response{Result: handle}, nil
+}
+
+func (s *TwoLineListItemServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TwoLineListItem{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TableRowServer implements pb.TableRowServiceServer.
@@ -17871,6 +18500,20 @@ func (s *TableRowServer) GenerateLayoutParams1_2(ctx context.Context, req *pb.Ge
 		}
 	}
 	return &pb.GenerateLayoutParams1_2Response{Result: handle}, nil
+}
+
+func (s *TableRowServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TableRow{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // GridLayoutServer implements pb.GridLayoutServiceServer.
@@ -18192,6 +18835,20 @@ func (s *GridLayoutServer) GenerateLayoutParams1_1(ctx context.Context, req *pb.
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
 }
 
+func (s *GridLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GridLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *GridLayoutServer) Spec1(ctx context.Context, req *pb.Spec1Request) (*pb.Spec1Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -18458,6 +19115,20 @@ func (s *ImageSwitcherServer) SetImageURI(ctx context.Context, req *pb.SetImageU
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetImageURIResponse{}, nil
+}
+
+func (s *ImageSwitcherServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ImageSwitcher{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CheckedTextViewServer implements pb.CheckedTextViewServiceServer.
@@ -18790,6 +19461,20 @@ func (s *CheckedTextViewServer) Toggle(ctx context.Context, req *pb.CheckedTextV
 	return &pb.ToggleResponse{}, nil
 }
 
+func (s *CheckedTextViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CheckedTextView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ScrollerServer implements pb.ScrollerServiceServer.
 type ScrollerServer struct {
 	pb.UnimplementedScrollerServiceServer
@@ -19081,6 +19766,20 @@ func (s *ScrollerServer) TimePassed(ctx context.Context, req *pb.TimePassedReque
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TimePassedResponse{Result: result}, nil
+}
+
+func (s *ScrollerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Scroller{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SwitchServer implements pb.SwitchServiceServer.
@@ -19834,6 +20533,20 @@ func (s *SwitchServer) Toggle(ctx context.Context, req *pb.SwitchToggleRequest) 
 	return &pb.ToggleResponse{}, nil
 }
 
+func (s *SwitchServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Switch{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SlidingDrawerServer implements pb.SlidingDrawerServiceServer.
 type SlidingDrawerServer struct {
 	pb.UnimplementedSlidingDrawerServiceServer
@@ -20122,6 +20835,20 @@ func (s *SlidingDrawerServer) Unlock(ctx context.Context, req *pb.UnlockRequest)
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnlockResponse{}, nil
+}
+
+func (s *SlidingDrawerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SlidingDrawer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RemoteViewsServer implements pb.RemoteViewsServiceServer.
@@ -21390,6 +22117,20 @@ func (s *RemoteViewsServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Reques
 	return &pb.Clone0_1Response{Result: handle}, nil
 }
 
+func (s *RemoteViewsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RemoteViews{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ChronometerServer implements pb.ChronometerServiceServer.
 type ChronometerServer struct {
 	pb.UnimplementedChronometerServiceServer
@@ -21613,6 +22354,20 @@ func (s *ChronometerServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopResponse{}, nil
+}
+
+func (s *ChronometerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Chronometer{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // PopupWindowServer implements pb.PopupWindowServiceServer.
@@ -22539,6 +23294,20 @@ func (s *PopupWindowServer) Update5_5(ctx context.Context, req *pb.Update5_5Requ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Update5_5Response{}, nil
+}
+
+func (s *PopupWindowServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PopupWindow{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ToolbarServer implements pb.ToolbarServiceServer.
@@ -23600,6 +24369,20 @@ func (s *ToolbarServer) GenerateLayoutParams1_1(ctx context.Context, req *pb.Gen
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
 }
 
+func (s *ToolbarServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Toolbar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ZoomControlsServer implements pb.ZoomControlsServiceServer.
 type ZoomControlsServer struct {
 	pb.UnimplementedZoomControlsServiceServer
@@ -23762,6 +24545,20 @@ func (s *ZoomControlsServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowResponse{}, nil
+}
+
+func (s *ZoomControlsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ZoomControls{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LinearLayoutServer implements pb.LinearLayoutServiceServer.
@@ -24172,6 +24969,20 @@ func (s *LinearLayoutServer) GenerateLayoutParams1_1(ctx context.Context, req *p
 		}
 	}
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
+}
+
+func (s *LinearLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LinearLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SearchViewServer implements pb.SearchViewServiceServer.
@@ -24688,6 +25499,20 @@ func (s *SearchViewServer) SetSuggestionsAdapter(ctx context.Context, req *pb.Se
 	return &pb.SetSuggestionsAdapterResponse{}, nil
 }
 
+func (s *SearchViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SearchView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RadioButtonServer implements pb.RadioButtonServiceServer.
 type RadioButtonServer struct {
 	pb.UnimplementedRadioButtonServiceServer
@@ -24757,6 +25582,20 @@ func (s *RadioButtonServer) Toggle(ctx context.Context, req *pb.RadioButtonToggl
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToggleResponse{}, nil
+}
+
+func (s *RadioButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RadioButton{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TableLayoutServer implements pb.TableLayoutServiceServer.
@@ -25086,6 +25925,20 @@ func (s *TableLayoutServer) GenerateLayoutParams1_2(ctx context.Context, req *pb
 	return &pb.GenerateLayoutParams1_2Response{Result: handle}, nil
 }
 
+func (s *TableLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TableLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SpaceServer implements pb.SpaceServiceServer.
 type SpaceServer struct {
 	pb.UnimplementedSpaceServiceServer
@@ -25119,6 +25972,20 @@ func (s *SpaceServer) Draw(ctx context.Context, req *pb.DrawRequest) (*pb.DrawRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
+}
+
+func (s *SpaceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Space{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RatingBarServer implements pb.RatingBarServiceServer.
@@ -25308,6 +26175,20 @@ func (s *RatingBarServer) SetStepSize(ctx context.Context, req *pb.SetStepSizeRe
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStepSizeResponse{}, nil
+}
+
+func (s *RatingBarServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RatingBar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MediaControllerServer implements pb.MediaControllerServiceServer.
@@ -25515,6 +26396,20 @@ func (s *MediaControllerServer) Show1_1(ctx context.Context, req *pb.Show1_1Requ
 	return &pb.Show1_1Response{}, nil
 }
 
+func (s *MediaControllerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ViewSwitcherServer implements pb.ViewSwitcherServiceServer.
 type ViewSwitcherServer struct {
 	pb.UnimplementedViewSwitcherServiceServer
@@ -25620,6 +26515,20 @@ func (s *ViewSwitcherServer) SetFactory(ctx context.Context, req *pb.SetFactoryR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFactoryResponse{}, nil
+}
+
+func (s *ViewSwitcherServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ViewSwitcher{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SimpleExpandableListAdapterServer implements pb.SimpleExpandableListAdapterServiceServer.
@@ -25866,6 +26775,20 @@ func (s *SimpleExpandableListAdapterServer) NewGroupView(ctx context.Context, re
 	return &pb.NewGroupViewResponse{Result: handle}, nil
 }
 
+func (s *SimpleExpandableListAdapterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SimpleExpandableListAdapter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AbsoluteLayoutServer implements pb.AbsoluteLayoutServiceServer.
 type AbsoluteLayoutServer struct {
 	pb.UnimplementedAbsoluteLayoutServiceServer
@@ -25923,6 +26846,20 @@ func (s *AbsoluteLayoutServer) ShouldDelayChildPressedState(ctx context.Context,
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDelayChildPressedStateResponse{Result: result}, nil
+}
+
+func (s *AbsoluteLayoutServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AbsoluteLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AutoCompleteTextViewServer implements pb.AutoCompleteTextViewServiceServer.
@@ -26688,6 +27625,20 @@ func (s *AutoCompleteTextViewServer) ShowDropDown(ctx context.Context, req *pb.S
 	return &pb.ShowDropDownResponse{}, nil
 }
 
+func (s *AutoCompleteTextViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AutoCompleteTextView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // VideoViewServer implements pb.VideoViewServiceServer.
 type VideoViewServer struct {
 	pb.UnimplementedVideoViewServiceServer
@@ -27122,6 +28073,20 @@ func (s *VideoViewServer) Suspend(ctx context.Context, req *pb.SuspendRequest) (
 	return &pb.SuspendResponse{}, nil
 }
 
+func (s *VideoViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.VideoView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DigitalClockServer implements pb.DigitalClockServiceServer.
 type DigitalClockServer struct {
 	pb.UnimplementedDigitalClockServiceServer
@@ -27165,6 +28130,20 @@ func (s *DigitalClockServer) GetAccessibilityClassName(ctx context.Context, req 
 		}
 	}
 	return &pb.GetAccessibilityClassNameResponse{Result: handle}, nil
+}
+
+func (s *DigitalClockServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DigitalClock{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // HorizontalScrollViewServer implements pb.HorizontalScrollViewServiceServer.
@@ -27654,6 +28633,20 @@ func (s *HorizontalScrollViewServer) SmoothScrollTo(ctx context.Context, req *pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SmoothScrollToResponse{}, nil
+}
+
+func (s *HorizontalScrollViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HorizontalScrollView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ListViewServer implements pb.ListViewServiceServer.
@@ -28309,6 +29302,20 @@ func (s *ListViewServer) GetAdapter0_1(ctx context.Context, req *pb.GetAdapter0_
 	return &pb.GetAdapter0_1Response{Result: handle}, nil
 }
 
+func (s *ListViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ListView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SeekBarServer implements pb.SeekBarServiceServer.
 type SeekBarServer struct {
 	pb.UnimplementedSeekBarServiceServer
@@ -28365,6 +29372,20 @@ func (s *SeekBarServer) SetOnSeekBarChangeListener(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnSeekBarChangeListenerResponse{}, nil
+}
+
+func (s *SeekBarServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SeekBar{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ImageButtonServer implements pb.ImageButtonServiceServer.
@@ -28433,6 +29454,20 @@ func (s *ImageButtonServer) OnResolvePointerIcon(ctx context.Context, req *pb.On
 		}
 	}
 	return &pb.OnResolvePointerIconResponse{Result: handle}, nil
+}
+
+func (s *ImageButtonServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ImageButton{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ViewFlipperServer implements pb.ViewFlipperServiceServer.
@@ -28572,4 +29607,18 @@ func (s *ViewFlipperServer) StopFlipping(ctx context.Context, req *pb.StopFlippi
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopFlippingResponse{}, nil
+}
+
+func (s *ViewFlipperServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ViewFlipper{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/carrier"
@@ -193,7 +192,7 @@ func (s *IdentifierServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *IdentifierServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *IdentifierServer) ToString(ctx context.Context, req *pb.IdentifierToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -263,6 +262,20 @@ func (s *MessagingClientServiceServer) OnBind(ctx context.Context, req *pb.Messa
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
+}
+
+func (s *MessagingClientServiceServer) ToString(ctx context.Context, req *pb.MessagingClientServiceToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MessagingClientService{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MessagePduServer implements pb.MessagePduServiceServer.
@@ -335,4 +348,18 @@ func (s *MessagePduServer) WriteToParcel(ctx context.Context, req *pb.WriteToPar
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *MessagePduServer) ToString(ctx context.Context, req *pb.MessagePduToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MessagePdu{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

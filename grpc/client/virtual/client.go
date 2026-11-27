@@ -150,3 +150,33 @@ func (c *DeviceManagerClient) UnregisterVirtualDeviceListener(ctx context.Contex
 	})
 	return err
 }
+
+// ToString calls the ToString RPC.
+func (c *DeviceManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DeviceManagerVirtualDeviceListenerClient wraps the gRPC DeviceManagerVirtualDeviceListenerService client.
+type DeviceManagerVirtualDeviceListenerClient struct {
+	svc pb.DeviceManagerVirtualDeviceListenerServiceClient
+}
+
+// NewDeviceManagerVirtualDeviceListenerClient creates a new DeviceManagerVirtualDeviceListener client.
+func NewDeviceManagerVirtualDeviceListenerClient(cc grpc.ClientConnInterface) *DeviceManagerVirtualDeviceListenerClient {
+	return &DeviceManagerVirtualDeviceListenerClient{
+		svc: pb.NewDeviceManagerVirtualDeviceListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceManagerVirtualDeviceListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

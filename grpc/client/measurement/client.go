@@ -77,6 +77,15 @@ func (c *WebSourceParamsClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebSourceParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebSourceParamsBuilderClient wraps the gRPC WebSourceParamsBuilderService client.
 type WebSourceParamsBuilderClient struct {
 	svc pb.WebSourceParamsBuilderServiceClient
@@ -105,6 +114,15 @@ func (c *WebSourceParamsBuilderClient) SetDebugKeyAllowed(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebSourceParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -175,6 +193,15 @@ func (c *DeletionRequestClient) GetStart(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeletionRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeletionRequestBuilderClient wraps the gRPC DeletionRequestBuilderService client.
 type DeletionRequestBuilderClient struct {
 	svc pb.DeletionRequestBuilderServiceClient
@@ -236,6 +263,15 @@ func (c *DeletionRequestBuilderClient) SetStart(ctx context.Context, arg0 int64)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeletionRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -308,6 +344,15 @@ func (c *WebTriggerParamsClient) WriteToParcel(ctx context.Context, arg0 int64, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebTriggerParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebTriggerParamsBuilderClient wraps the gRPC WebTriggerParamsBuilderService client.
 type WebTriggerParamsBuilderClient struct {
 	svc pb.WebTriggerParamsBuilderServiceClient
@@ -336,6 +381,15 @@ func (c *WebTriggerParamsBuilderClient) SetDebugKeyAllowed(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebTriggerParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -408,6 +462,15 @@ func (c *WebTriggerRegistrationRequestClient) WriteToParcel(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebTriggerRegistrationRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebTriggerRegistrationRequestBuilderClient wraps the gRPC WebTriggerRegistrationRequestBuilderService client.
 type WebTriggerRegistrationRequestBuilderClient struct {
 	svc pb.WebTriggerRegistrationRequestBuilderServiceClient
@@ -429,6 +492,15 @@ func (c *WebTriggerRegistrationRequestBuilderClient) Build(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WebTriggerRegistrationRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -439,6 +511,15 @@ func NewManagerClient(cc grpc.ClientConnInterface) *ManagerClient {
 	return &ManagerClient{
 		svc: pb.NewManagerServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // Get calls the Get RPC.
@@ -556,6 +637,15 @@ func (c *WebSourceRegistrationRequestClient) WriteToParcel(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *WebSourceRegistrationRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WebSourceRegistrationRequestBuilderClient wraps the gRPC WebSourceRegistrationRequestBuilderService client.
 type WebSourceRegistrationRequestBuilderClient struct {
 	svc pb.WebSourceRegistrationRequestBuilderServiceClient
@@ -617,6 +707,15 @@ func (c *WebSourceRegistrationRequestBuilderClient) SetWebDestination(ctx contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WebSourceRegistrationRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -689,6 +788,15 @@ func (c *SourceRegistrationRequestClient) WriteToParcel(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SourceRegistrationRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SourceRegistrationRequestBuilderClient wraps the gRPC SourceRegistrationRequestBuilderService client.
 type SourceRegistrationRequestBuilderClient struct {
 	svc pb.SourceRegistrationRequestBuilderServiceClient
@@ -717,6 +825,15 @@ func (c *SourceRegistrationRequestBuilderClient) SetInputEvent(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SourceRegistrationRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -17,6 +17,22 @@ var gestureUtilsCmd = &cobra.Command{
 	Short: "UtilsService operations",
 }
 
+var gestureUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gestureUtilsComputeOrientedBoundingBoxCmd = &cobra.Command{
 	Use:   "compute-oriented-bounding-box",
 	Short: "ComputeOrientedBoundingBox RPC",
@@ -345,6 +361,22 @@ var gestureLibrarySetSequenceTypeCmd = &cobra.Command{
 	},
 }
 
+var gestureLibraryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLibraryServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gesturePredictionCmd = &cobra.Command{
 	Use:   "prediction",
 	Short: "PredictionService operations",
@@ -408,6 +440,25 @@ var gesturePointCloneCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Clone(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gesturePointToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPointServiceClient(grpcConn)
+		req := &pb.PointToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -543,9 +594,44 @@ var gestureStrokeToPathCmd = &cobra.Command{
 	},
 }
 
+var gestureStrokeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStrokeServiceClient(grpcConn)
+		req := &pb.StrokeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gestureLibrariesCmd = &cobra.Command{
 	Use:   "libraries",
 	Short: "LibrariesService operations",
+}
+
+var gestureLibrariesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLibrariesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var gestureLibrariesFromFile1Cmd = &cobra.Command{
@@ -1578,6 +1664,25 @@ var gestureOverlayViewSetUncertainGestureColorCmd = &cobra.Command{
 	},
 }
 
+var gestureOverlayViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayViewServiceClient(grpcConn)
+		req := &pb.OverlayViewToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gestureOverlayViewOnGestureListenerCmd = &cobra.Command{
 	Use:   "overlay-view-on-gesture-listener",
 	Short: "OverlayViewOnGestureListenerService operations",
@@ -1671,6 +1776,22 @@ var gestureOverlayViewOnGestureListenerOnGestureStartedCmd = &cobra.Command{
 	},
 }
 
+var gestureOverlayViewOnGestureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayViewOnGestureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var gestureOverlayViewOnGesturePerformedListenerCmd = &cobra.Command{
 	Use:   "overlay-view-on-gesture-performed-listener",
 	Short: "OverlayViewOnGesturePerformedListenerService operations",
@@ -1691,6 +1812,22 @@ var gestureOverlayViewOnGesturePerformedListenerOnGesturePerformedCmd = &cobra.C
 			req.Arg1 = v
 		}
 		resp, err := client.OnGesturePerformed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gestureOverlayViewOnGesturePerformedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayViewOnGesturePerformedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1734,6 +1871,22 @@ var gestureOverlayViewOnGesturingListenerOnGesturingStartedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnGesturingStarted(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gestureOverlayViewOnGesturingListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayViewOnGesturingListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2085,6 +2238,46 @@ var gestureStoreSetSequenceTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSequenceType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gestureStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreServiceClient(grpcConn)
+		req := &pb.StoreToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var gestureOrientedBoundingBoxCmd = &cobra.Command{
+	Use:   "oriented-bounding-box",
+	Short: "OrientedBoundingBoxService operations",
+}
+
+var gestureOrientedBoundingBoxToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOrientedBoundingBoxServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2464,7 +2657,27 @@ var gestureGestureWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var gestureGestureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGestureServiceClient(grpcConn)
+		req := &pb.GestureToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	gestureUtilsCmd.AddCommand(gestureUtilsToStringCmd)
 	gestureUtilsComputeOrientedBoundingBoxCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureUtilsCmd.AddCommand(gestureUtilsComputeOrientedBoundingBoxCmd)
 	gestureUtilsSpatialSampling2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2500,6 +2713,7 @@ func init() {
 	gestureLibraryCmd.AddCommand(gestureLibrarySetOrientationStyleCmd)
 	gestureLibrarySetSequenceTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	gestureLibraryCmd.AddCommand(gestureLibrarySetSequenceTypeCmd)
+	gestureLibraryCmd.AddCommand(gestureLibraryToStringCmd)
 	gestureCmd.AddCommand(gestureLibraryCmd)
 	gesturePredictionCmd.AddCommand(gesturePredictionToStringCmd)
 	gestureCmd.AddCommand(gesturePredictionCmd)
@@ -2509,6 +2723,8 @@ func init() {
 	gesturePointCmd.AddCommand(gesturePointNewPointCmd)
 	gesturePointCloneCmd.Flags().Int64("handle", 0, "handle (int64)")
 	gesturePointCmd.AddCommand(gesturePointCloneCmd)
+	gesturePointToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gesturePointCmd.AddCommand(gesturePointToStringCmd)
 	gestureCmd.AddCommand(gesturePointCmd)
 	gestureStrokeNewStrokeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureStrokeCmd.AddCommand(gestureStrokeNewStrokeCmd)
@@ -2525,7 +2741,10 @@ func init() {
 	gestureStrokeToPathCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	gestureStrokeToPathCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	gestureStrokeCmd.AddCommand(gestureStrokeToPathCmd)
+	gestureStrokeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gestureStrokeCmd.AddCommand(gestureStrokeToStringCmd)
 	gestureCmd.AddCommand(gestureStrokeCmd)
+	gestureLibrariesCmd.AddCommand(gestureLibrariesToStringCmd)
 	gestureLibrariesFromFile1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureLibrariesCmd.AddCommand(gestureLibrariesFromFile1Cmd)
 	gestureLibrariesFromFile1_1Cmd.Flags().String("arg0", "", "arg0 (string)")
@@ -2652,6 +2871,8 @@ func init() {
 	gestureOverlayViewSetUncertainGestureColorCmd.Flags().Int64("handle", 0, "handle (int64)")
 	gestureOverlayViewSetUncertainGestureColorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	gestureOverlayViewCmd.AddCommand(gestureOverlayViewSetUncertainGestureColorCmd)
+	gestureOverlayViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gestureOverlayViewCmd.AddCommand(gestureOverlayViewToStringCmd)
 	gestureCmd.AddCommand(gestureOverlayViewCmd)
 	gestureOverlayViewOnGestureListenerOnGestureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureOverlayViewOnGestureListenerOnGestureCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2665,15 +2886,18 @@ func init() {
 	gestureOverlayViewOnGestureListenerOnGestureStartedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureOverlayViewOnGestureListenerOnGestureStartedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	gestureOverlayViewOnGestureListenerCmd.AddCommand(gestureOverlayViewOnGestureListenerOnGestureStartedCmd)
+	gestureOverlayViewOnGestureListenerCmd.AddCommand(gestureOverlayViewOnGestureListenerToStringCmd)
 	gestureCmd.AddCommand(gestureOverlayViewOnGestureListenerCmd)
 	gestureOverlayViewOnGesturePerformedListenerOnGesturePerformedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureOverlayViewOnGesturePerformedListenerOnGesturePerformedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	gestureOverlayViewOnGesturePerformedListenerCmd.AddCommand(gestureOverlayViewOnGesturePerformedListenerOnGesturePerformedCmd)
+	gestureOverlayViewOnGesturePerformedListenerCmd.AddCommand(gestureOverlayViewOnGesturePerformedListenerToStringCmd)
 	gestureCmd.AddCommand(gestureOverlayViewOnGesturePerformedListenerCmd)
 	gestureOverlayViewOnGesturingListenerOnGesturingEndedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureOverlayViewOnGesturingListenerCmd.AddCommand(gestureOverlayViewOnGesturingListenerOnGesturingEndedCmd)
 	gestureOverlayViewOnGesturingListenerOnGesturingStartedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureOverlayViewOnGesturingListenerCmd.AddCommand(gestureOverlayViewOnGesturingListenerOnGesturingStartedCmd)
+	gestureOverlayViewOnGesturingListenerCmd.AddCommand(gestureOverlayViewOnGesturingListenerToStringCmd)
 	gestureCmd.AddCommand(gestureOverlayViewOnGesturingListenerCmd)
 	gestureStoreCmd.AddCommand(gestureStoreNewStoreCmd)
 	gestureStoreAddGestureCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -2721,7 +2945,11 @@ func init() {
 	gestureStoreSetSequenceTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	gestureStoreSetSequenceTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	gestureStoreCmd.AddCommand(gestureStoreSetSequenceTypeCmd)
+	gestureStoreToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gestureStoreCmd.AddCommand(gestureStoreToStringCmd)
 	gestureCmd.AddCommand(gestureStoreCmd)
+	gestureOrientedBoundingBoxCmd.AddCommand(gestureOrientedBoundingBoxToStringCmd)
+	gestureCmd.AddCommand(gestureOrientedBoundingBoxCmd)
 	gestureGestureCmd.AddCommand(gestureGestureNewGestureCmd)
 	gestureGestureAddStrokeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	gestureGestureAddStrokeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2775,6 +3003,8 @@ func init() {
 	gestureGestureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	gestureGestureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	gestureGestureCmd.AddCommand(gestureGestureWriteToParcelCmd)
+	gestureGestureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	gestureGestureCmd.AddCommand(gestureGestureToStringCmd)
 	gestureCmd.AddCommand(gestureGestureCmd)
 	rootCmd.AddCommand(gestureCmd)
 }

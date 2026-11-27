@@ -21,6 +21,15 @@ func NewContractClient(cc grpc.ClientConnInterface) *ContractClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *ContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BuildChildDocumentsUri calls the BuildChildDocumentsUri RPC.
 func (c *ContractClient) BuildChildDocumentsUri(ctx context.Context, arg0 string, arg1 string) (int64, error) {
 	resp, err := c.svc.BuildChildDocumentsUri(ctx, &pb.BuildChildDocumentsUriRequest{
@@ -372,6 +381,27 @@ func (c *ContractClient) RenameDocument(ctx context.Context, arg0 int64, arg1 in
 	return resp.GetResult(), nil
 }
 
+// ContractDocumentClient wraps the gRPC ContractDocumentService client.
+type ContractDocumentClient struct {
+	svc pb.ContractDocumentServiceClient
+}
+
+// NewContractDocumentClient creates a new ContractDocument client.
+func NewContractDocumentClient(cc grpc.ClientConnInterface) *ContractDocumentClient {
+	return &ContractDocumentClient{
+		svc: pb.NewContractDocumentServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContractDocumentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContractPathClient wraps the gRPC ContractPathService client.
 type ContractPathClient struct {
 	svc pb.ContractPathServiceClient
@@ -447,4 +477,25 @@ func (c *ContractPathClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ContractRootClient wraps the gRPC ContractRootService client.
+type ContractRootClient struct {
+	svc pb.ContractRootServiceClient
+}
+
+// NewContractRootClient creates a new ContractRoot client.
+func NewContractRootClient(cc grpc.ClientConnInterface) *ContractRootClient {
+	return &ContractRootClient{
+		svc: pb.NewContractRootServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ContractRootClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

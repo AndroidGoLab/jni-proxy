@@ -21,6 +21,15 @@ func NewAudioCodecClient(cc grpc.ClientConnInterface) *AudioCodecClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioCodecClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetCodec calls the GetCodec RPC.
 func (c *AudioCodecClient) GetCodec(ctx context.Context, arg0 int32, arg1 string, arg2 string) (int64, error) {
 	resp, err := c.svc.GetCodec(ctx, &pb.GetCodecRequest{
@@ -101,6 +110,17 @@ func (c *AudioGroupClient) SetMode(ctx context.Context, handle int64, arg0 int32
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioGroupClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioGroupToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AudioStreamClient wraps the gRPC AudioStreamService client.
@@ -184,6 +204,17 @@ func (c *AudioStreamClient) SetDtmfType(ctx context.Context, handle int64, arg0 
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioStreamClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AudioStreamToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StreamClient wraps the gRPC StreamService client.
@@ -273,4 +304,13 @@ func (c *StreamClient) SetMode(ctx context.Context, arg0 int32) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StreamClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

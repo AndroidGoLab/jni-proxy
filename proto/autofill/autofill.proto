@@ -6,6 +6,13 @@ package autofill;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/autofill";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewLuhnChecksumValidatorRequest {
   int64 arg0 = 1;
 }
@@ -22,12 +29,8 @@ message DescribeContentsResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
+message LuhnChecksumValidatorToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -40,9 +43,6 @@ message WriteToParcelResponse {
 }
 
 message BatchUpdatesDescribeContentsRequest {
-}
-
-message BatchUpdatesToStringRequest {
 }
 
 message BatchUpdatesWriteToParcelRequest {
@@ -82,9 +82,6 @@ message OnErrorResponse {
 }
 
 message SaveInfoDescribeContentsRequest {
-}
-
-message SaveInfoToStringRequest {
 }
 
 message SaveInfoWriteToParcelRequest {
@@ -218,10 +215,11 @@ message NewDateTransformationResponse {
   int64 result = 1;
 }
 
-message ImageTransformationDescribeContentsRequest {
+message DateTransformationToStringRequest {
+  int64 handle = 1;
 }
 
-message ImageTransformationToStringRequest {
+message ImageTransformationDescribeContentsRequest {
 }
 
 message ImageTransformationWriteToParcelRequest {
@@ -315,9 +313,6 @@ message OnSessionDestroyedResponse {
 message CharSequenceTransformationDescribeContentsRequest {
 }
 
-message CharSequenceTransformationToStringRequest {
-}
-
 message CharSequenceTransformationWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -375,10 +370,11 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message FillResponseDescribeContentsRequest {
+message SavedDatasetsInfoToStringRequest {
+  int64 handle = 1;
 }
 
-message FillResponseToStringRequest {
+message FillResponseDescribeContentsRequest {
 }
 
 message FillResponseWriteToParcelRequest {
@@ -581,9 +577,6 @@ message GetStructureResponse {
   int64 result = 1;
 }
 
-message FillContextToStringRequest {
-}
-
 message FillContextWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -636,6 +629,10 @@ message IsPinnedResponse {
   bool result = 1;
 }
 
+message InlinePresentationToStringRequest {
+  int64 handle = 1;
+}
+
 message CreateTooltipPresentationRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -652,6 +649,10 @@ message NewDateValueSanitizerRequest {
 
 message NewDateValueSanitizerResponse {
   int64 result = 1;
+}
+
+message DateValueSanitizerToStringRequest {
+  int64 handle = 1;
 }
 
 message FillRequestDescribeContentsRequest {
@@ -692,18 +693,12 @@ message GetInlineSuggestionsRequestResponse {
   int64 result = 1;
 }
 
-message FillRequestToStringRequest {
-}
-
 message FillRequestWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
 }
 
 message DatasetDescribeContentsRequest {
-}
-
-message DatasetToStringRequest {
 }
 
 message DatasetWriteToParcelRequest {
@@ -875,9 +870,6 @@ message GetSessionIdResponse {
   int32 result = 1;
 }
 
-message FillEventHistoryToStringRequest {
-}
-
 message FillEventHistoryWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -932,13 +924,7 @@ message GetUiTypeResponse {
   int32 result = 1;
 }
 
-message FillEventHistoryEventToStringRequest {
-}
-
 message VisibilitySetterActionDescribeContentsRequest {
-}
-
-message VisibilitySetterActionToStringRequest {
 }
 
 message VisibilitySetterActionWriteToParcelRequest {
@@ -1093,10 +1079,11 @@ message NewTextValueSanitizerResponse {
   int64 result = 1;
 }
 
-message CustomDescriptionDescribeContentsRequest {
+message TextValueSanitizerToStringRequest {
+  int64 handle = 1;
 }
 
-message CustomDescriptionToStringRequest {
+message CustomDescriptionDescribeContentsRequest {
 }
 
 message CustomDescriptionWriteToParcelRequest {
@@ -1138,9 +1125,6 @@ message GetMatchesResponse {
   int64 result = 1;
 }
 
-message FieldClassificationToStringRequest {
-}
-
 message GetCategoryIdRequest {
 }
 
@@ -1155,9 +1139,6 @@ message GetScoreResponse {
   float result = 1;
 }
 
-message FieldClassificationMatchToStringRequest {
-}
-
 message NewRegexValidatorRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1165,6 +1146,10 @@ message NewRegexValidatorRequest {
 
 message NewRegexValidatorResponse {
   int64 result = 1;
+}
+
+message RegexValidatorToStringRequest {
+  int64 handle = 1;
 }
 
 message UserDataDescribeContentsRequest {
@@ -1187,9 +1172,6 @@ message GetFieldClassificationAlgorithmForCategoryResponse {
 
 message UserDataGetIdResponse {
   string result = 1;
-}
-
-message UserDataToStringRequest {
 }
 
 message UserDataWriteToParcelRequest {
@@ -1547,9 +1529,6 @@ message IsVirtualResponse {
   bool result = 1;
 }
 
-message IdToStringRequest {
-}
-
 message IdWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1652,16 +1631,20 @@ message ForToggleResponse {
   int64 result = 1;
 }
 
+service SanitizerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service LuhnChecksumValidatorService {
   rpc NewLuhnChecksumValidator (NewLuhnChecksumValidatorRequest) returns (NewLuhnChecksumValidatorResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LuhnChecksumValidatorToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service BatchUpdatesService {
   rpc DescribeContents (BatchUpdatesDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (BatchUpdatesToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (BatchUpdatesWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1669,15 +1652,17 @@ service BatchUpdatesBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc TransformChild (TransformChildRequest) returns (TransformChildResponse);
   rpc UpdateTemplate (UpdateTemplateRequest) returns (UpdateTemplateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SavedDatasetsInfoCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SaveInfoService {
   rpc DescribeContents (SaveInfoDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (SaveInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (SaveInfoWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1692,6 +1677,7 @@ service SaveInfoBuilderService {
   rpc SetPositiveAction (SetPositiveActionRequest) returns (SetPositiveActionResponse);
   rpc SetTriggerId (SetTriggerIdRequest) returns (SetTriggerIdResponse);
   rpc SetValidator (SetValidatorRequest) returns (SetValidatorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SaveRequestService {
@@ -1700,23 +1686,25 @@ service SaveRequestService {
   rpc GetDatasetIds (GetDatasetIdsRequest) returns (GetDatasetIdsResponse);
   rpc GetFillContexts (GetFillContextsRequest) returns (GetFillContextsResponse);
   rpc WriteToParcel (SaveRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FillCallbackService {
   rpc OnFailure (OnFailureRequest) returns (OnFailureResponse);
   rpc OnSuccess (OnSuccessRequest) returns (OnSuccessResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DateTransformationService {
   rpc NewDateTransformation (NewDateTransformationRequest) returns (NewDateTransformationResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DateTransformationToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service ImageTransformationService {
   rpc DescribeContents (ImageTransformationDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ImageTransformationToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ImageTransformationWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1724,6 +1712,11 @@ service ImageTransformationBuilderService {
   rpc AddOption2 (AddOption2Request) returns (AddOption2Response);
   rpc AddOption3_1 (AddOption3_1Request) returns (AddOption3_1Response);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TransformationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceService {
@@ -1736,17 +1729,19 @@ service ServiceService {
   rpc OnSaveRequest (OnSaveRequestRequest) returns (OnSaveRequestResponse);
   rpc OnSavedDatasetsInfoRequest (OnSavedDatasetsInfoRequestRequest) returns (OnSavedDatasetsInfoRequestResponse);
   rpc OnSessionDestroyed (OnSessionDestroyedRequest) returns (OnSessionDestroyedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CharSequenceTransformationService {
   rpc DescribeContents (CharSequenceTransformationDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (CharSequenceTransformationToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CharSequenceTransformationWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service CharSequenceTransformationBuilderService {
   rpc AddField (AddFieldRequest) returns (AddFieldResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SavedDatasetsInfoService {
@@ -1755,12 +1750,12 @@ service SavedDatasetsInfoService {
   rpc GetCount (GetCountRequest) returns (GetCountResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SavedDatasetsInfoToStringRequest) returns (ToStringResponse);
 }
 
 service FillResponseService {
   rpc DescribeContents (FillResponseDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (FillResponseToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (FillResponseWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1787,6 +1782,7 @@ service FillResponseBuilderService {
   rpc SetShowFillDialogIcon (SetShowFillDialogIconRequest) returns (SetShowFillDialogIconResponse);
   rpc SetShowSaveDialogIcon (SetShowSaveDialogIconRequest) returns (SetShowSaveDialogIconResponse);
   rpc SetUserData (SetUserDataRequest) returns (SetUserDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FillContextService {
@@ -1794,7 +1790,7 @@ service FillContextService {
   rpc GetFocusedId (GetFocusedIdRequest) returns (GetFocusedIdResponse);
   rpc GetRequestId (GetRequestIdRequest) returns (GetRequestIdResponse);
   rpc GetStructure (GetStructureRequest) returns (GetStructureResponse);
-  rpc ToString (FillContextToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (FillContextWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1802,6 +1798,7 @@ service SaveCallbackService {
   rpc OnFailure (OnFailureRequest) returns (OnFailureResponse);
   rpc OnSuccess0 (OnSuccess0Request) returns (OnSuccess0Response);
   rpc OnSuccess1_1 (OnSuccess1_1Request) returns (OnSuccess1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InlinePresentationService {
@@ -1812,7 +1809,7 @@ service InlinePresentationService {
   rpc GetSlice (GetSliceRequest) returns (GetSliceResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsPinned (IsPinnedRequest) returns (IsPinnedResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (InlinePresentationToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc CreateTooltipPresentation (CreateTooltipPresentationRequest) returns (CreateTooltipPresentationResponse);
 }
@@ -1820,7 +1817,7 @@ service InlinePresentationService {
 service DateValueSanitizerService {
   rpc NewDateValueSanitizer (NewDateValueSanitizerRequest) returns (NewDateValueSanitizerResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (DateValueSanitizerToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1833,13 +1830,13 @@ service FillRequestService {
   rpc GetHints (GetHintsRequest) returns (GetHintsResponse);
   rpc GetId (GetIdRequest) returns (GetIdResponse);
   rpc GetInlineSuggestionsRequest (GetInlineSuggestionsRequestRequest) returns (GetInlineSuggestionsRequestResponse);
-  rpc ToString (FillRequestToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (FillRequestWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service DatasetService {
   rpc DescribeContents (DatasetDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (DatasetToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (DatasetWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1860,6 +1857,7 @@ service DatasetBuilderService {
   rpc SetValue4_5 (SetValue4_5Request) returns (SetValue4_5Response);
   rpc SetValue5_6 (SetValue5_6Request) returns (SetValue5_6Response);
   rpc SetValue6_7 (SetValue6_7Request) returns (SetValue6_7Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FillEventHistoryService {
@@ -1867,7 +1865,7 @@ service FillEventHistoryService {
   rpc GetClientState (GetClientStateRequest) returns (GetClientStateResponse);
   rpc GetEvents (GetEventsRequest) returns (GetEventsResponse);
   rpc GetSessionId (GetSessionIdRequest) returns (GetSessionIdResponse);
-  rpc ToString (FillEventHistoryToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (FillEventHistoryWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1881,21 +1879,23 @@ service FillEventHistoryEventService {
   rpc GetShownDatasetIds (GetShownDatasetIdsRequest) returns (GetShownDatasetIdsResponse);
   rpc GetType (FillEventHistoryEventGetTypeRequest) returns (FillEventHistoryEventGetTypeResponse);
   rpc GetUiType (GetUiTypeRequest) returns (GetUiTypeResponse);
-  rpc ToString (FillEventHistoryEventToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VisibilitySetterActionService {
   rpc DescribeContents (VisibilitySetterActionDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (VisibilitySetterActionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (VisibilitySetterActionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service VisibilitySetterActionBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ValidatorsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc And (AndRequest) returns (AndResponse);
   rpc Not (NotRequest) returns (NotResponse);
   rpc Or (OrRequest) returns (OrResponse);
@@ -1906,6 +1906,7 @@ service PresentationsService {
   rpc GetInlinePresentation (GetInlinePresentationRequest) returns (GetInlinePresentationResponse);
   rpc GetInlineTooltipPresentation (GetInlineTooltipPresentationRequest) returns (GetInlineTooltipPresentationResponse);
   rpc GetMenuPresentation (GetMenuPresentationRequest) returns (GetMenuPresentationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PresentationsBuilderService {
@@ -1914,12 +1915,14 @@ service PresentationsBuilderService {
   rpc SetInlinePresentation (SetInlinePresentationRequest) returns (SetInlinePresentationResponse);
   rpc SetInlineTooltipPresentation (SetInlineTooltipPresentationRequest) returns (SetInlineTooltipPresentationResponse);
   rpc SetMenuPresentation (SetMenuPresentationRequest) returns (SetMenuPresentationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FieldService {
   rpc GetFilter (GetFilterRequest) returns (GetFilterResponse);
   rpc GetPresentations (GetPresentationsRequest) returns (GetPresentationsResponse);
   rpc GetValue (GetValueRequest) returns (GetValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FieldBuilderService {
@@ -1927,18 +1930,19 @@ service FieldBuilderService {
   rpc SetFilter (SetFilterRequest) returns (SetFilterResponse);
   rpc SetPresentations (SetPresentationsRequest) returns (SetPresentationsResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextValueSanitizerService {
   rpc NewTextValueSanitizer (NewTextValueSanitizerRequest) returns (NewTextValueSanitizerResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (TextValueSanitizerToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service CustomDescriptionService {
   rpc DescribeContents (CustomDescriptionDescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (CustomDescriptionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (CustomDescriptionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1947,23 +1951,28 @@ service CustomDescriptionBuilderService {
   rpc AddOnClickAction (AddOnClickActionRequest) returns (AddOnClickActionResponse);
   rpc BatchUpdate (BatchUpdateRequest) returns (BatchUpdateResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service OnClickActionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FieldClassificationService {
   rpc GetMatches (GetMatchesRequest) returns (GetMatchesResponse);
-  rpc ToString (FieldClassificationToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FieldClassificationMatchService {
   rpc GetCategoryId (GetCategoryIdRequest) returns (GetCategoryIdResponse);
   rpc GetScore (GetScoreRequest) returns (GetScoreResponse);
-  rpc ToString (FieldClassificationMatchToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RegexValidatorService {
   rpc NewRegexValidator (NewRegexValidatorRequest) returns (NewRegexValidatorResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (RegexValidatorToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -1972,7 +1981,7 @@ service UserDataService {
   rpc GetFieldClassificationAlgorithm (GetFieldClassificationAlgorithmRequest) returns (GetFieldClassificationAlgorithmResponse);
   rpc GetFieldClassificationAlgorithmForCategory (GetFieldClassificationAlgorithmForCategoryRequest) returns (GetFieldClassificationAlgorithmForCategoryResponse);
   rpc GetId (GetIdRequest) returns (UserDataGetIdResponse);
-  rpc ToString (UserDataToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (UserDataWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc GetMaxCategoryCount (GetMaxCategoryCountRequest) returns (GetMaxCategoryCountResponse);
   rpc GetMaxFieldClassificationIdsSize (GetMaxFieldClassificationIdsSizeRequest) returns (GetMaxFieldClassificationIdsSizeResponse);
@@ -1986,6 +1995,11 @@ service UserDataBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFieldClassificationAlgorithm (SetFieldClassificationAlgorithmRequest) returns (SetFieldClassificationAlgorithmResponse);
   rpc SetFieldClassificationAlgorithmForCategory (SetFieldClassificationAlgorithmForCategoryRequest) returns (SetFieldClassificationAlgorithmForCategoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ValidatorService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -2019,20 +2033,24 @@ service ManagerService {
   rpc ShowAutofillDialog1 (ShowAutofillDialog1Request) returns (ShowAutofillDialog1Response);
   rpc ShowAutofillDialog2_1 (ShowAutofillDialog2_1Request) returns (ShowAutofillDialog2_1Response);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAutofillCallbackService {
   rpc OnAutofillEvent2 (OnAutofillEvent2Request) returns (OnAutofillEvent2Response);
   rpc OnAutofillEvent3_1 (OnAutofillEvent3_1Request) returns (OnAutofillEvent3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualViewFillInfoService {
   rpc GetAutofillHints (GetAutofillHintsRequest) returns (GetAutofillHintsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualViewFillInfoBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAutofillHints (SetAutofillHintsRequest) returns (SetAutofillHintsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IdService {
@@ -2044,7 +2062,7 @@ service IdService {
   rpc HashCode (IdHashCodeRequest) returns (HashCodeResponse);
   rpc IsInAutofillSession (IsInAutofillSessionRequest) returns (IsInAutofillSessionResponse);
   rpc IsVirtual (IsVirtualRequest) returns (IsVirtualResponse);
-  rpc ToString (IdToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (IdWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
@@ -2061,7 +2079,7 @@ service ValueService {
   rpc IsList (IsListRequest) returns (IsListResponse);
   rpc IsText (IsTextRequest) returns (IsTextResponse);
   rpc IsToggle (IsToggleRequest) returns (IsToggleResponse);
-  rpc ToString (IdToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (IdWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc ForDate (ForDateRequest) returns (ForDateResponse);
   rpc ForList (ForListRequest) returns (ForListResponse);

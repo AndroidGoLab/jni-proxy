@@ -36,6 +36,22 @@ var satelliteStateChangeListenerOnEnabledStateChangedCmd = &cobra.Command{
 	},
 }
 
+var satelliteStateChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStateChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var satelliteManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -82,15 +98,33 @@ var satelliteManagerUnregisterStateChangeListenerCmd = &cobra.Command{
 	},
 }
 
+var satelliteManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	satelliteStateChangeListenerOnEnabledStateChangedCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	satelliteStateChangeListenerCmd.AddCommand(satelliteStateChangeListenerOnEnabledStateChangedCmd)
+	satelliteStateChangeListenerCmd.AddCommand(satelliteStateChangeListenerToStringCmd)
 	satelliteCmd.AddCommand(satelliteStateChangeListenerCmd)
 	satelliteManagerRegisterStateChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	satelliteManagerRegisterStateChangeListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	satelliteManagerCmd.AddCommand(satelliteManagerRegisterStateChangeListenerCmd)
 	satelliteManagerUnregisterStateChangeListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	satelliteManagerCmd.AddCommand(satelliteManagerUnregisterStateChangeListenerCmd)
+	satelliteManagerCmd.AddCommand(satelliteManagerToStringCmd)
 	satelliteCmd.AddCommand(satelliteManagerCmd)
 	rootCmd.AddCommand(satelliteCmd)
 }

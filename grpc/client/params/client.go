@@ -77,6 +77,17 @@ func (c *MultiResolutionStreamInfoClient) HashCode(ctx context.Context, handle i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MultiResolutionStreamInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MandatoryStreamCombinationClient wraps the gRPC MandatoryStreamCombinationService client.
 type MandatoryStreamCombinationClient struct {
 	svc pb.MandatoryStreamCombinationServiceClient
@@ -132,6 +143,15 @@ func (c *MandatoryStreamCombinationClient) IsReprocessable(ctx context.Context) 
 	resp, err := c.svc.IsReprocessable(ctx, &pb.IsReprocessableRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MandatoryStreamCombinationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MandatoryStreamCombinationToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -236,6 +256,15 @@ func (c *MandatoryStreamCombinationMandatoryStreamInformationClient) IsUltraHigh
 	resp, err := c.svc.IsUltraHighResolution(ctx, &pb.IsUltraHighResolutionRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MandatoryStreamCombinationMandatoryStreamInformationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MandatoryStreamCombinationMandatoryStreamInformationToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -523,6 +552,17 @@ func (c *DynamicRangeProfilesClient) IsExtraLatencyPresent(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DynamicRangeProfilesClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CapabilityClient wraps the gRPC CapabilityService client.
 type CapabilityClient struct {
 	svc pb.CapabilityServiceClient
@@ -706,6 +746,17 @@ func (c *ExtensionSessionConfigurationClient) SetPostviewOutputConfiguration(ctx
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ExtensionSessionConfigurationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceStateSensorOrientationMapClient wraps the gRPC DeviceStateSensorOrientationMapService client.
 type DeviceStateSensorOrientationMapClient struct {
 	svc pb.DeviceStateSensorOrientationMapServiceClient
@@ -749,6 +800,15 @@ func (c *DeviceStateSensorOrientationMapClient) HashCode(ctx context.Context) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceStateSensorOrientationMapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DeviceStateSensorOrientationMapToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceStateSensorOrientationMapBuilderClient wraps the gRPC DeviceStateSensorOrientationMapBuilderService client.
 type DeviceStateSensorOrientationMapBuilderClient struct {
 	svc pb.DeviceStateSensorOrientationMapBuilderServiceClient
@@ -778,6 +838,15 @@ func (c *DeviceStateSensorOrientationMapBuilderClient) Build(ctx context.Context
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceStateSensorOrientationMapBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DeviceStateSensorOrientationMapBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -987,6 +1056,17 @@ func (c *ColorSpaceProfilesClient) GetSupportedImageFormatsForColorSpace(ctx con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ColorSpaceProfilesClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1266,6 +1346,17 @@ func (c *OutputConfigurationClient) WriteToParcel(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OutputConfigurationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateInstancesForMultiResolutionOutput calls the CreateInstancesForMultiResolutionOutput RPC.
 func (c *OutputConfigurationClient) CreateInstancesForMultiResolutionOutput(ctx context.Context, handle int64, arg0 int64) (int64, error) {
 	resp, err := c.svc.CreateInstancesForMultiResolutionOutput(ctx, &pb.CreateInstancesForMultiResolutionOutputRequest{
@@ -1456,6 +1547,17 @@ func (c *SessionConfigurationClient) WriteToParcel(ctx context.Context, handle i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigurationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FaceClient wraps the gRPC FaceService client.
 type FaceClient struct {
 	svc pb.FaceServiceClient
@@ -1614,6 +1716,15 @@ func (c *FaceBuilderClient) SetScore(ctx context.Context, arg0 int32) (int64, er
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FaceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FaceBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2304,6 +2415,15 @@ func (c *RecommendedStreamConfigurationMapClient) IsOutputSupportedFor1_1(ctx co
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RecommendedStreamConfigurationMapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.RecommendedStreamConfigurationMapToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

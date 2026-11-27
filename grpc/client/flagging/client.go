@@ -33,6 +33,15 @@ func (c *AconfigPackageClient) GetBooleanFlagValue(ctx context.Context, arg0 str
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AconfigPackageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Load calls the Load RPC.
 func (c *AconfigPackageClient) Load(ctx context.Context, arg0 string) (int64, error) {
 	resp, err := c.svc.Load(ctx, &pb.LoadRequest{
@@ -70,6 +79,17 @@ func (c *AconfigStorageReadExceptionClient) GetErrorCode(ctx context.Context, ha
 // GetMessage calls the GetMessage RPC.
 func (c *AconfigStorageReadExceptionClient) GetMessage(ctx context.Context, handle int64) (string, error) {
 	resp, err := c.svc.GetMessage(ctx, &pb.GetMessageRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AconfigStorageReadExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AconfigStorageReadExceptionToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {

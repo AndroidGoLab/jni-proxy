@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/drawable"
@@ -86,6 +85,20 @@ func (s *LevelListDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 		}
 	}
 	return &pb.MutateResponse{Result: handle}, nil
+}
+
+func (s *LevelListDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LevelListDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LayerDrawableServer implements pb.LayerDrawableServiceServer.
@@ -1133,6 +1146,20 @@ func (s *LayerDrawableServer) UnscheduleDrawable(ctx context.Context, req *pb.Un
 	return &pb.UnscheduleDrawableResponse{}, nil
 }
 
+func (s *LayerDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LayerDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // VectorDrawableServer implements pb.VectorDrawableServiceServer.
 type VectorDrawableServer struct {
 	pb.UnimplementedVectorDrawableServiceServer
@@ -1475,6 +1502,20 @@ func (s *VectorDrawableServer) SetTintList(ctx context.Context, req *pb.SetTintL
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTintListResponse{}, nil
+}
+
+func (s *VectorDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.VectorDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ContainerServer implements pb.ContainerServiceServer.
@@ -2035,6 +2076,20 @@ func (s *ContainerServer) UnscheduleDrawable(ctx context.Context, req *pb.Unsche
 	return &pb.UnscheduleDrawableResponse{}, nil
 }
 
+func (s *ContainerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Container{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StateListDrawableServer implements pb.StateListDrawableServiceServer.
 type StateListDrawableServer struct {
 	pb.UnimplementedStateListDrawableServiceServer
@@ -2219,6 +2274,20 @@ func (s *StateListDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 		}
 	}
 	return &pb.MutateResponse{Result: handle}, nil
+}
+
+func (s *StateListDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StateListDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ShapeDrawableServer implements pb.ShapeDrawableServiceServer.
@@ -2665,6 +2734,20 @@ func (s *ShapeDrawableServer) SetTintList(ctx context.Context, req *pb.SetTintLi
 	return &pb.SetTintListResponse{}, nil
 }
 
+func (s *ShapeDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ShapeDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ColorStateListDrawableServer implements pb.ColorStateListDrawableServiceServer.
 type ColorStateListDrawableServer struct {
 	pb.UnimplementedColorStateListDrawableServiceServer
@@ -3029,6 +3112,20 @@ func (s *ColorStateListDrawableServer) UnscheduleDrawable(ctx context.Context, r
 	return &pb.UnscheduleDrawableResponse{}, nil
 }
 
+func (s *ColorStateListDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ColorStateListDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PictureDrawableServer implements pb.PictureDrawableServiceServer.
 type PictureDrawableServer struct {
 	pb.UnimplementedPictureDrawableServiceServer
@@ -3166,6 +3263,20 @@ func (s *PictureDrawableServer) SetPicture(ctx context.Context, req *pb.SetPictu
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPictureResponse{}, nil
+}
+
+func (s *PictureDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PictureDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AdaptiveIconDrawableServer implements pb.AdaptiveIconDrawableServiceServer.
@@ -3752,6 +3863,20 @@ func (s *AdaptiveIconDrawableServer) UnscheduleDrawable(ctx context.Context, req
 	return &pb.UnscheduleDrawableResponse{}, nil
 }
 
+func (s *AdaptiveIconDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AdaptiveIconDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *AdaptiveIconDrawableServer) GetExtraInsetFraction(ctx context.Context, req *pb.GetExtraInsetFractionRequest) (*pb.GetExtraInsetFractionResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -4070,6 +4195,20 @@ func (s *ColorDrawableServer) SetTintList(ctx context.Context, req *pb.SetTintLi
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTintListResponse{}, nil
+}
+
+func (s *ColorDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ColorDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AnimatedVectorDrawableServer implements pb.AnimatedVectorDrawableServiceServer.
@@ -4535,6 +4674,20 @@ func (s *AnimatedVectorDrawableServer) UnregisterAnimationCallback(ctx context.C
 	return &pb.UnregisterAnimationCallbackResponse{Result: result}, nil
 }
 
+func (s *AnimatedVectorDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnimatedVectorDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ClipDrawableServer implements pb.ClipDrawableServiceServer.
 type ClipDrawableServer struct {
 	pb.UnimplementedClipDrawableServiceServer
@@ -4610,6 +4763,20 @@ func (s *ClipDrawableServer) Inflate(ctx context.Context, req *pb.InflateRequest
 	return &pb.InflateResponse{}, nil
 }
 
+func (s *ClipDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ClipDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PaintDrawableServer implements pb.PaintDrawableServiceServer.
 type PaintDrawableServer struct {
 	pb.UnimplementedPaintDrawableServiceServer
@@ -4656,6 +4823,20 @@ func (s *PaintDrawableServer) SetCornerRadius(ctx context.Context, req *pb.SetCo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCornerRadiusResponse{}, nil
+}
+
+func (s *PaintDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PaintDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // GradientDrawableServer implements pb.GradientDrawableServiceServer.
@@ -5547,6 +5728,20 @@ func (s *GradientDrawableServer) SetUseLevel(ctx context.Context, req *pb.SetUse
 	return &pb.SetUseLevelResponse{}, nil
 }
 
+func (s *GradientDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.GradientDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BitmapDrawableServer implements pb.BitmapDrawableServiceServer.
 type BitmapDrawableServer struct {
 	pb.UnimplementedBitmapDrawableServiceServer
@@ -6208,6 +6403,20 @@ func (s *BitmapDrawableServer) SetTintList(ctx context.Context, req *pb.SetTintL
 	return &pb.SetTintListResponse{}, nil
 }
 
+func (s *BitmapDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BitmapDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TransitionDrawableServer implements pb.TransitionDrawableServiceServer.
 type TransitionDrawableServer struct {
 	pb.UnimplementedTransitionDrawableServiceServer
@@ -6307,6 +6516,20 @@ func (s *TransitionDrawableServer) StartTransition(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartTransitionResponse{}, nil
+}
+
+func (s *TransitionDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TransitionDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RippleDrawableServer implements pb.RippleDrawableServiceServer.
@@ -6704,6 +6927,20 @@ func (s *RippleDrawableServer) SetVisible(ctx context.Context, req *pb.SetVisibl
 	return &pb.SetVisibleResponse{Result: result}, nil
 }
 
+func (s *RippleDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RippleDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ScaleDrawableServer implements pb.ScaleDrawableServiceServer.
 type ScaleDrawableServer struct {
 	pb.UnimplementedScaleDrawableServiceServer
@@ -6777,6 +7014,20 @@ func (s *ScaleDrawableServer) Inflate(ctx context.Context, req *pb.InflateReques
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InflateResponse{}, nil
+}
+
+func (s *ScaleDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScaleDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RotateDrawableServer implements pb.RotateDrawableServiceServer.
@@ -7002,6 +7253,20 @@ func (s *RotateDrawableServer) SetToDegrees(ctx context.Context, req *pb.SetToDe
 	return &pb.SetToDegreesResponse{}, nil
 }
 
+func (s *RotateDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RotateDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // InsetDrawableServer implements pb.InsetDrawableServiceServer.
 type InsetDrawableServer struct {
 	pb.UnimplementedInsetDrawableServiceServer
@@ -7140,6 +7405,20 @@ func (s *InsetDrawableServer) Inflate(ctx context.Context, req *pb.InflateReques
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InflateResponse{}, nil
+}
+
+func (s *InsetDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InsetDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // NinePatchDrawableServer implements pb.NinePatchDrawableServiceServer.
@@ -7615,6 +7894,20 @@ func (s *NinePatchDrawableServer) SetTintList(ctx context.Context, req *pb.SetTi
 	return &pb.SetTintListResponse{}, nil
 }
 
+func (s *NinePatchDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NinePatchDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AnimationDrawableServer implements pb.AnimationDrawableServiceServer.
 type AnimationDrawableServer struct {
 	pb.UnimplementedAnimationDrawableServiceServer
@@ -7844,6 +8137,20 @@ func (s *AnimationDrawableServer) UnscheduleSelf(ctx context.Context, req *pb.An
 	return &pb.UnscheduleSelfResponse{}, nil
 }
 
+func (s *AnimationDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnimationDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AnimatedStateListDrawableServer implements pb.AnimatedStateListDrawableServiceServer.
 type AnimatedStateListDrawableServer struct {
 	pb.UnimplementedAnimatedStateListDrawableServiceServer
@@ -7967,6 +8274,20 @@ func (s *AnimatedStateListDrawableServer) SetVisible(ctx context.Context, req *p
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVisibleResponse{Result: result}, nil
+}
+
+func (s *AnimatedStateListDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnimatedStateListDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AnimatedImageDrawableServer implements pb.AnimatedImageDrawableServiceServer.
@@ -8295,4 +8616,18 @@ func (s *AnimatedImageDrawableServer) UnregisterAnimationCallback(ctx context.Co
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAnimationCallbackResponse{Result: result}, nil
+}
+
+func (s *AnimatedImageDrawableServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnimatedImageDrawable{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

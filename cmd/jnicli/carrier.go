@@ -118,6 +118,22 @@ var carrierServiceOnLoadConfig2_1Cmd = &cobra.Command{
 	},
 }
 
+var carrierServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var carrierMessagingServiceCmd = &cobra.Command{
 	Use:   "messaging-service",
 	Short: "MessagingServiceService operations",
@@ -135,6 +151,43 @@ var carrierMessagingServiceOnBindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnBind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var carrierMessagingServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var carrierMessagingServiceResultCallbackCmd = &cobra.Command{
+	Use:   "messaging-service-result-callback",
+	Short: "MessagingServiceResultCallbackService operations",
+}
+
+var carrierMessagingServiceResultCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingServiceResultCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -179,6 +232,22 @@ var carrierMessagingServiceSendMmsResultGetSendStatusCmd = &cobra.Command{
 	},
 }
 
+var carrierMessagingServiceSendMmsResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingServiceSendMmsResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var carrierMessagingServiceSendMultipartSmsResultCmd = &cobra.Command{
 	Use:   "messaging-service-send-multipart-sms-result",
 	Short: "MessagingServiceSendMultipartSmsResultService operations",
@@ -216,6 +285,22 @@ var carrierMessagingServiceSendMultipartSmsResultGetSendStatusCmd = &cobra.Comma
 	},
 }
 
+var carrierMessagingServiceSendMultipartSmsResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingServiceSendMultipartSmsResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var carrierMessagingServiceSendSmsResultCmd = &cobra.Command{
 	Use:   "messaging-service-send-sms-result",
 	Short: "MessagingServiceSendSmsResultService operations",
@@ -246,6 +331,22 @@ var carrierMessagingServiceSendSmsResultGetSendStatusCmd = &cobra.Command{
 		client := pb.NewMessagingServiceSendSmsResultServiceClient(grpcConn)
 		req := &pb.GetSendStatusRequest{}
 		resp, err := client.GetSendStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var carrierMessagingServiceSendSmsResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingServiceSendSmsResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -502,7 +603,7 @@ var carrierIdentifierToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewIdentifierServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.IdentifierToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -575,6 +676,25 @@ var carrierMessagingClientServiceOnBindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnBind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var carrierMessagingClientServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagingClientServiceServiceClient(grpcConn)
+		req := &pb.MessagingClientServiceToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -669,6 +789,25 @@ var carrierMessagePduWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var carrierMessagePduToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMessagePduServiceClient(grpcConn)
+		req := &pb.MessagePduToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	carrierServiceNotifyCarrierNetworkChange1Cmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	carrierServiceCmd.AddCommand(carrierServiceNotifyCarrierNetworkChange1Cmd)
@@ -682,18 +821,25 @@ func init() {
 	carrierServiceOnLoadConfig2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	carrierServiceOnLoadConfig2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	carrierServiceCmd.AddCommand(carrierServiceOnLoadConfig2_1Cmd)
+	carrierServiceCmd.AddCommand(carrierServiceToStringCmd)
 	carrierCmd.AddCommand(carrierServiceCmd)
 	carrierMessagingServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	carrierMessagingServiceCmd.AddCommand(carrierMessagingServiceOnBindCmd)
+	carrierMessagingServiceCmd.AddCommand(carrierMessagingServiceToStringCmd)
 	carrierCmd.AddCommand(carrierMessagingServiceCmd)
+	carrierMessagingServiceResultCallbackCmd.AddCommand(carrierMessagingServiceResultCallbackToStringCmd)
+	carrierCmd.AddCommand(carrierMessagingServiceResultCallbackCmd)
 	carrierMessagingServiceSendMmsResultCmd.AddCommand(carrierMessagingServiceSendMmsResultGetSendConfPduCmd)
 	carrierMessagingServiceSendMmsResultCmd.AddCommand(carrierMessagingServiceSendMmsResultGetSendStatusCmd)
+	carrierMessagingServiceSendMmsResultCmd.AddCommand(carrierMessagingServiceSendMmsResultToStringCmd)
 	carrierCmd.AddCommand(carrierMessagingServiceSendMmsResultCmd)
 	carrierMessagingServiceSendMultipartSmsResultCmd.AddCommand(carrierMessagingServiceSendMultipartSmsResultGetMessageRefsCmd)
 	carrierMessagingServiceSendMultipartSmsResultCmd.AddCommand(carrierMessagingServiceSendMultipartSmsResultGetSendStatusCmd)
+	carrierMessagingServiceSendMultipartSmsResultCmd.AddCommand(carrierMessagingServiceSendMultipartSmsResultToStringCmd)
 	carrierCmd.AddCommand(carrierMessagingServiceSendMultipartSmsResultCmd)
 	carrierMessagingServiceSendSmsResultCmd.AddCommand(carrierMessagingServiceSendSmsResultGetMessageRefCmd)
 	carrierMessagingServiceSendSmsResultCmd.AddCommand(carrierMessagingServiceSendSmsResultGetSendStatusCmd)
+	carrierMessagingServiceSendSmsResultCmd.AddCommand(carrierMessagingServiceSendSmsResultToStringCmd)
 	carrierCmd.AddCommand(carrierMessagingServiceSendSmsResultCmd)
 	carrierIdentifierNewIdentifierCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	carrierIdentifierNewIdentifierCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -733,6 +879,8 @@ func init() {
 	carrierMessagingClientServiceOnBindCmd.Flags().Int64("handle", 0, "handle (int64)")
 	carrierMessagingClientServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	carrierMessagingClientServiceCmd.AddCommand(carrierMessagingClientServiceOnBindCmd)
+	carrierMessagingClientServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	carrierMessagingClientServiceCmd.AddCommand(carrierMessagingClientServiceToStringCmd)
 	carrierCmd.AddCommand(carrierMessagingClientServiceCmd)
 	carrierMessagePduNewMessagePduCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	carrierMessagePduCmd.AddCommand(carrierMessagePduNewMessagePduCmd)
@@ -744,6 +892,8 @@ func init() {
 	carrierMessagePduWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	carrierMessagePduWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	carrierMessagePduCmd.AddCommand(carrierMessagePduWriteToParcelCmd)
+	carrierMessagePduToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	carrierMessagePduCmd.AddCommand(carrierMessagePduToStringCmd)
 	carrierCmd.AddCommand(carrierMessagePduCmd)
 	rootCmd.AddCommand(carrierCmd)
 }

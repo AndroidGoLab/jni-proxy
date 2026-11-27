@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/speech"
@@ -868,6 +867,20 @@ func (s *TextToSpeechServer) SynthesizeToFile4_1(ctx context.Context, req *pb.Sy
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SynthesizeToFile4_1Response{Result: result}, nil
+}
+
+func (s *TextToSpeechServer) ToString(ctx context.Context, req *pb.TextToSpeechToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextToSpeech{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *TextToSpeechServer) GetMaxSpeechInputLength(ctx context.Context, req *pb.GetMaxSpeechInputLengthRequest) (*pb.GetMaxSpeechInputLengthResponse, error) {

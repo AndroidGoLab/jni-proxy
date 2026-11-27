@@ -150,6 +150,7 @@ service ResponderRangingConfigService {
 service ResponderRangingConfigBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetRawRangingDevice (SetRawRangingDeviceRequest) returns (SetRawRangingDeviceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InitiatorRangingConfigService {
@@ -162,6 +163,7 @@ service InitiatorRangingConfigService {
 service InitiatorRangingConfigBuilderService {
   rpc AddRawRangingDevice (AddRawRangingDeviceRequest) returns (AddRawRangingDeviceResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RangingDeviceService {
@@ -182,4 +184,5 @@ service RangingDeviceBuilderService {
   rpc SetRangingDevice (SetRangingDeviceRequest) returns (SetRangingDeviceResponse);
   rpc SetRttRangingParams (SetRttRangingParamsRequest) returns (SetRttRangingParamsResponse);
   rpc SetUwbRangingParams (SetUwbRangingParamsRequest) returns (SetUwbRangingParamsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -146,6 +146,25 @@ var accountsAccountAuthenticatorResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var accountsAccountAuthenticatorResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccountAuthenticatorResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accountsAuthenticatorDescriptionCmd = &cobra.Command{
 	Use:   "authenticator-description",
 	Short: "AuthenticatorDescriptionService operations",
@@ -311,6 +330,46 @@ var accountsAuthenticatorDescriptionNewKeyCmd = &cobra.Command{
 	},
 }
 
+var accountsAuthenticatorExceptionCmd = &cobra.Command{
+	Use:   "authenticator-exception",
+	Short: "AuthenticatorExceptionService operations",
+}
+
+var accountsAuthenticatorExceptionNewAuthenticatorExceptionCmd = &cobra.Command{
+	Use:   "new-authenticator-exception",
+	Short: "NewAuthenticatorException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAuthenticatorExceptionServiceClient(grpcConn)
+		req := &pb.NewAuthenticatorExceptionRequest{}
+		resp, err := client.NewAuthenticatorException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsAuthenticatorExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAuthenticatorExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accountsAccountManagerFutureCmd = &cobra.Command{
 	Use:   "account-manager-future",
 	Short: "AccountManagerFutureService operations",
@@ -360,6 +419,62 @@ var accountsAccountManagerFutureIsDoneCmd = &cobra.Command{
 		client := pb.NewAccountManagerFutureServiceClient(grpcConn)
 		req := &pb.IsDoneRequest{}
 		resp, err := client.IsDone(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsAccountManagerFutureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccountManagerFutureServiceClient(grpcConn)
+		req := &pb.AccountManagerFutureToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsNetworkErrorExceptionCmd = &cobra.Command{
+	Use:   "network-error-exception",
+	Short: "NetworkErrorExceptionService operations",
+}
+
+var accountsNetworkErrorExceptionNewNetworkErrorExceptionCmd = &cobra.Command{
+	Use:   "new-network-error-exception",
+	Short: "NewNetworkErrorException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkErrorExceptionServiceClient(grpcConn)
+		req := &pb.NewNetworkErrorExceptionRequest{}
+		resp, err := client.NewNetworkErrorException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsNetworkErrorExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkErrorExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -422,6 +537,25 @@ var accountsAccountAuthenticatorActivitySetAccountAuthenticatorResultCmd = &cobr
 			req.Arg0 = v
 		}
 		resp, err := client.SetAccountAuthenticatorResult(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsAccountAuthenticatorActivityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccountAuthenticatorActivityServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -984,6 +1118,22 @@ var accountsAccountManagerSetUserDataCmd = &cobra.Command{
 	},
 }
 
+var accountsAccountManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccountManagerServiceClient(grpcConn)
+		req := &pb.AccountManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var accountsAccountManagerGetCmd = &cobra.Command{
 	Use:   "get",
 	Short: "Get RPC",
@@ -996,6 +1146,27 @@ var accountsAccountManagerGetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Get(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsAccountManagerCallbackCmd = &cobra.Command{
+	Use:   "account-manager-callback",
+	Short: "AccountManagerCallbackService operations",
+}
+
+var accountsAccountManagerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccountManagerCallbackServiceClient(grpcConn)
+		req := &pb.AccountManagerCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1020,6 +1191,22 @@ var accountsOnAccountsUpdateListenerOnAccountsUpdatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAccountsUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsOnAccountsUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOnAccountsUpdateListenerServiceClient(grpcConn)
+		req := &pb.OnAccountsUpdateListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1404,6 +1591,102 @@ var accountsAbstractAccountAuthenticatorUpdateCredentialsCmd = &cobra.Command{
 	},
 }
 
+var accountsAbstractAccountAuthenticatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAbstractAccountAuthenticatorServiceClient(grpcConn)
+		req := &pb.AbstractAccountAuthenticatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsExceptionCmd = &cobra.Command{
+	Use:   "exception",
+	Short: "ExceptionService operations",
+}
+
+var accountsExceptionNewExceptionCmd = &cobra.Command{
+	Use:   "new-exception",
+	Short: "NewException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.NewExceptionRequest{}
+		resp, err := client.NewException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsOperationCanceledExceptionCmd = &cobra.Command{
+	Use:   "operation-canceled-exception",
+	Short: "OperationCanceledExceptionService operations",
+}
+
+var accountsOperationCanceledExceptionNewOperationCanceledExceptionCmd = &cobra.Command{
+	Use:   "new-operation-canceled-exception",
+	Short: "NewOperationCanceledException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOperationCanceledExceptionServiceClient(grpcConn)
+		req := &pb.NewOperationCanceledExceptionRequest{}
+		resp, err := client.NewOperationCanceledException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var accountsOperationCanceledExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOperationCanceledExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	accountsAccountAuthenticatorResponseNewAccountAuthenticatorResponseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAccountAuthenticatorResponseCmd.AddCommand(accountsAccountAuthenticatorResponseNewAccountAuthenticatorResponseCmd)
@@ -1422,6 +1705,8 @@ func init() {
 	accountsAccountAuthenticatorResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAccountAuthenticatorResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	accountsAccountAuthenticatorResponseCmd.AddCommand(accountsAccountAuthenticatorResponseWriteToParcelCmd)
+	accountsAccountAuthenticatorResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsAccountAuthenticatorResponseCmd.AddCommand(accountsAccountAuthenticatorResponseToStringCmd)
 	accountsCmd.AddCommand(accountsAccountAuthenticatorResponseCmd)
 	accountsAuthenticatorDescriptionNewAuthenticatorDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	accountsAuthenticatorDescriptionNewAuthenticatorDescriptionCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1447,17 +1732,28 @@ func init() {
 	accountsAuthenticatorDescriptionNewKeyCmd.Flags().String("arg0", "", "arg0 (string)")
 	accountsAuthenticatorDescriptionCmd.AddCommand(accountsAuthenticatorDescriptionNewKeyCmd)
 	accountsCmd.AddCommand(accountsAuthenticatorDescriptionCmd)
+	accountsAuthenticatorExceptionCmd.AddCommand(accountsAuthenticatorExceptionNewAuthenticatorExceptionCmd)
+	accountsAuthenticatorExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsAuthenticatorExceptionCmd.AddCommand(accountsAuthenticatorExceptionToStringCmd)
+	accountsCmd.AddCommand(accountsAuthenticatorExceptionCmd)
 	accountsAccountManagerFutureCancelCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	accountsAccountManagerFutureCmd.AddCommand(accountsAccountManagerFutureCancelCmd)
 	accountsAccountManagerFutureCmd.AddCommand(accountsAccountManagerFutureIsCancelledCmd)
 	accountsAccountManagerFutureCmd.AddCommand(accountsAccountManagerFutureIsDoneCmd)
+	accountsAccountManagerFutureCmd.AddCommand(accountsAccountManagerFutureToStringCmd)
 	accountsCmd.AddCommand(accountsAccountManagerFutureCmd)
+	accountsNetworkErrorExceptionCmd.AddCommand(accountsNetworkErrorExceptionNewNetworkErrorExceptionCmd)
+	accountsNetworkErrorExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsNetworkErrorExceptionCmd.AddCommand(accountsNetworkErrorExceptionToStringCmd)
+	accountsCmd.AddCommand(accountsNetworkErrorExceptionCmd)
 	accountsAccountAuthenticatorActivityCmd.AddCommand(accountsAccountAuthenticatorActivityNewAccountAuthenticatorActivityCmd)
 	accountsAccountAuthenticatorActivityFinishCmd.Flags().Int64("handle", 0, "handle (int64)")
 	accountsAccountAuthenticatorActivityCmd.AddCommand(accountsAccountAuthenticatorActivityFinishCmd)
 	accountsAccountAuthenticatorActivitySetAccountAuthenticatorResultCmd.Flags().Int64("handle", 0, "handle (int64)")
 	accountsAccountAuthenticatorActivitySetAccountAuthenticatorResultCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAccountAuthenticatorActivityCmd.AddCommand(accountsAccountAuthenticatorActivitySetAccountAuthenticatorResultCmd)
+	accountsAccountAuthenticatorActivityToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsAccountAuthenticatorActivityCmd.AddCommand(accountsAccountAuthenticatorActivityToStringCmd)
 	accountsCmd.AddCommand(accountsAccountAuthenticatorActivityCmd)
 	accountsAccountNewAccountCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAccountCmd.AddCommand(accountsAccountNewAccountCmd)
@@ -1529,11 +1825,15 @@ func init() {
 	accountsAccountManagerSetUserDataCmd.Flags().String("arg1", "", "arg1 (string)")
 	accountsAccountManagerSetUserDataCmd.Flags().String("arg2", "", "arg2 (string)")
 	accountsAccountManagerCmd.AddCommand(accountsAccountManagerSetUserDataCmd)
+	accountsAccountManagerCmd.AddCommand(accountsAccountManagerToStringCmd)
 	accountsAccountManagerGetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAccountManagerCmd.AddCommand(accountsAccountManagerGetCmd)
 	accountsCmd.AddCommand(accountsAccountManagerCmd)
+	accountsAccountManagerCallbackCmd.AddCommand(accountsAccountManagerCallbackToStringCmd)
+	accountsCmd.AddCommand(accountsAccountManagerCallbackCmd)
 	accountsOnAccountsUpdateListenerOnAccountsUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsOnAccountsUpdateListenerCmd.AddCommand(accountsOnAccountsUpdateListenerOnAccountsUpdatedCmd)
+	accountsOnAccountsUpdateListenerCmd.AddCommand(accountsOnAccountsUpdateListenerToStringCmd)
 	accountsCmd.AddCommand(accountsOnAccountsUpdateListenerCmd)
 	accountsAbstractAccountAuthenticatorAddAccountCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	accountsAbstractAccountAuthenticatorAddAccountCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1594,6 +1894,15 @@ func init() {
 	accountsAbstractAccountAuthenticatorUpdateCredentialsCmd.Flags().String("arg2", "", "arg2 (string)")
 	accountsAbstractAccountAuthenticatorUpdateCredentialsCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	accountsAbstractAccountAuthenticatorCmd.AddCommand(accountsAbstractAccountAuthenticatorUpdateCredentialsCmd)
+	accountsAbstractAccountAuthenticatorCmd.AddCommand(accountsAbstractAccountAuthenticatorToStringCmd)
 	accountsCmd.AddCommand(accountsAbstractAccountAuthenticatorCmd)
+	accountsExceptionCmd.AddCommand(accountsExceptionNewExceptionCmd)
+	accountsExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsExceptionCmd.AddCommand(accountsExceptionToStringCmd)
+	accountsCmd.AddCommand(accountsExceptionCmd)
+	accountsOperationCanceledExceptionCmd.AddCommand(accountsOperationCanceledExceptionNewOperationCanceledExceptionCmd)
+	accountsOperationCanceledExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	accountsOperationCanceledExceptionCmd.AddCommand(accountsOperationCanceledExceptionToStringCmd)
+	accountsCmd.AddCommand(accountsOperationCanceledExceptionCmd)
 	rootCmd.AddCommand(accountsCmd)
 }

@@ -885,6 +885,10 @@ message TransportBlockWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message TransportBlockToStringRequest {
+  int64 handle = 1;
+}
+
 message EnableAdvertisingRequest {
   bool arg0 = 1;
   int32 arg1 = 2;
@@ -1209,6 +1213,7 @@ service ScanFilterBuilderService {
   rpc SetServiceSolicitationUuid2_1 (SetServiceSolicitationUuid2_1Request) returns (SetServiceSolicitationUuid2_1Response);
   rpc SetServiceUuid1 (SetServiceUuid1Request) returns (SetServiceUuid1Response);
   rpc SetServiceUuid2_1 (SetServiceUuid2_1Request) returns (SetServiceUuid2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BluetoothLeScannerService {
@@ -1216,11 +1221,13 @@ service BluetoothLeScannerService {
   rpc StartScan (StartScanRequest) returns (StartScanResponse);
   rpc StopScan1 (StopScan1Request) returns (StopScan1Response);
   rpc StopScan1_1 (StopScan1_1Request) returns (StopScan1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertiseCallbackService {
   rpc OnStartFailure (OnStartFailureRequest) returns (OnStartFailureResponse);
   rpc OnStartSuccess (OnStartSuccessRequest) returns (OnStartSuccessResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransportDiscoveryDataService {
@@ -1259,6 +1266,7 @@ service AdvertisingSetCallbackService {
   rpc OnPeriodicAdvertisingEnabled (OnPeriodicAdvertisingEnabledRequest) returns (OnPeriodicAdvertisingEnabledResponse);
   rpc OnPeriodicAdvertisingParametersUpdated (OnPeriodicAdvertisingParametersUpdatedRequest) returns (OnPeriodicAdvertisingParametersUpdatedResponse);
   rpc OnScanResponseDataSet (OnScanResponseDataSetRequest) returns (OnScanResponseDataSetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScanResultService {
@@ -1289,6 +1297,7 @@ service BluetoothLeAdvertiserService {
   rpc StartAdvertisingSet8_1 (StartAdvertisingSet8_1Request) returns (StartAdvertisingSet8_1Response);
   rpc StopAdvertising (StopAdvertisingRequest) returns (StopAdvertisingResponse);
   rpc StopAdvertisingSet (StopAdvertisingSetRequest) returns (StopAdvertisingSetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertiseDataService {
@@ -1314,11 +1323,13 @@ service AdvertiseDataBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetIncludeDeviceName (SetIncludeDeviceNameRequest) returns (SetIncludeDeviceNameResponse);
   rpc SetIncludeTxPowerLevel (SetIncludeTxPowerLevelRequest) returns (SetIncludeTxPowerLevelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScanCallbackService {
   rpc OnScanFailed (OnScanFailedRequest) returns (OnScanFailedResponse);
   rpc OnScanResult (OnScanResultRequest) returns (OnScanResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PeriodicAdvertisingParametersService {
@@ -1326,12 +1337,14 @@ service PeriodicAdvertisingParametersService {
   rpc GetIncludeTxPower (GetIncludeTxPowerRequest) returns (GetIncludeTxPowerResponse);
   rpc GetInterval (GetIntervalRequest) returns (GetIntervalResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PeriodicAdvertisingParametersBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetIncludeTxPower (SetIncludeTxPowerRequest) returns (SetIncludeTxPowerResponse);
   rpc SetInterval (SetIntervalRequest) returns (SetIntervalResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransportBlockService {
@@ -1346,6 +1359,7 @@ service TransportBlockService {
   rpc ToByteArray (ToByteArrayRequest) returns (ToByteArrayResponse);
   rpc TotalBytes (TotalBytesRequest) returns (TotalBytesResponse);
   rpc WriteToParcel (TransportBlockWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (TransportBlockToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertisingSetService {
@@ -1356,6 +1370,7 @@ service AdvertisingSetService {
   rpc SetPeriodicAdvertisingEnabled (SetPeriodicAdvertisingEnabledRequest) returns (SetPeriodicAdvertisingEnabledResponse);
   rpc SetPeriodicAdvertisingParameters (SetPeriodicAdvertisingParametersRequest) returns (SetPeriodicAdvertisingParametersResponse);
   rpc SetScanResponseData (SetScanResponseDataRequest) returns (SetScanResponseDataResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertiseSettingsService {
@@ -1376,6 +1391,7 @@ service AdvertiseSettingsBuilderService {
   rpc SetDiscoverable (SetDiscoverableRequest) returns (SetDiscoverableResponse);
   rpc SetTimeout (SetTimeoutRequest) returns (SetTimeoutResponse);
   rpc SetTxPowerLevel (SetTxPowerLevelRequest) returns (SetTxPowerLevelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScanSettingsService {
@@ -1387,6 +1403,7 @@ service ScanSettingsService {
   rpc GetScanMode (GetScanModeRequest) returns (GetScanModeResponse);
   rpc GetScanResultType (GetScanResultTypeRequest) returns (GetScanResultTypeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScanSettingsBuilderService {
@@ -1398,6 +1415,7 @@ service ScanSettingsBuilderService {
   rpc SetPhy (SetPhyRequest) returns (SetPhyResponse);
   rpc SetReportDelay (SetReportDelayRequest) returns (SetReportDelayResponse);
   rpc SetScanMode (SetScanModeRequest) returns (SetScanModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdvertisingSetParametersService {
@@ -1428,4 +1446,5 @@ service AdvertisingSetParametersBuilderService {
   rpc SetScannable (SetScannableRequest) returns (SetScannableResponse);
   rpc SetSecondaryPhy (SetSecondaryPhyRequest) returns (SetSecondaryPhyResponse);
   rpc SetTxPowerLevel (SetTxPowerLevelRequest) returns (SetTxPowerLevelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

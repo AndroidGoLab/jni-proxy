@@ -130,6 +130,15 @@ func (c *GnssNavigationMessageCallbackClient) OnStatusChanged(ctx context.Contex
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssNavigationMessageCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AddressClient wraps the gRPC AddressService client.
 type AddressClient struct {
 	svc pb.AddressServiceClient
@@ -596,6 +605,15 @@ func (c *ListenerClient) OnLocationChanged(ctx context.Context, arg0 int64) erro
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProviderClient wraps the gRPC ProviderService client.
 type ProviderClient struct {
 	svc pb.ProviderServiceClient
@@ -705,6 +723,15 @@ func (c *ProviderClient) SupportsSpeed(ctx context.Context) (bool, error) {
 	resp, err := c.svc.SupportsSpeed(ctx, &pb.SupportsSpeedRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1047,6 +1074,17 @@ func (c *GeocoderClient) GetFromLocationName7_3(ctx context.Context, handle int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GeocoderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.GeocoderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsPresent calls the IsPresent RPC.
 func (c *GeocoderClient) IsPresent(ctx context.Context, handle int64) (bool, error) {
 	resp, err := c.svc.IsPresent(ctx, &pb.IsPresentRequest{
@@ -1054,6 +1092,27 @@ func (c *GeocoderClient) IsPresent(ctx context.Context, handle int64) (bool, err
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// GeocoderGeocodeListenerClient wraps the gRPC GeocoderGeocodeListenerService client.
+type GeocoderGeocodeListenerClient struct {
+	svc pb.GeocoderGeocodeListenerServiceClient
+}
+
+// NewGeocoderGeocodeListenerClient creates a new GeocoderGeocodeListener client.
+func NewGeocoderGeocodeListenerClient(cc grpc.ClientConnInterface) *GeocoderGeocodeListenerClient {
+	return &GeocoderGeocodeListenerClient{
+		svc: pb.NewGeocoderGeocodeListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GeocoderGeocodeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1077,6 +1136,15 @@ func (c *OnNmeaMessageListenerClient) OnNmeaMessage(ctx context.Context, arg0 st
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OnNmeaMessageListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GnssMeasurementRequestClient wraps the gRPC GnssMeasurementRequestService client.
@@ -1195,6 +1263,15 @@ func (c *GnssMeasurementRequestBuilderClient) SetIntervalMillis(ctx context.Cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GnssMeasurementRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1857,6 +1934,15 @@ func (c *ManagerClient) UnregisterGnssStatusCallback(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GpsSatelliteClient wraps the gRPC GpsSatelliteService client.
 type GpsSatelliteClient struct {
 	svc pb.GpsSatelliteServiceClient
@@ -1928,6 +2014,15 @@ func (c *GpsSatelliteClient) UsedInFix(ctx context.Context) (bool, error) {
 	resp, err := c.svc.UsedInFix(ctx, &pb.UsedInFixRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GpsSatelliteClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2810,6 +2905,15 @@ func (c *GnssMeasurementsEventBuilderClient) SetIsFullTracking(ctx context.Conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssMeasurementsEventBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GnssMeasurementsEventCallbackClient wraps the gRPC GnssMeasurementsEventCallbackService client.
 type GnssMeasurementsEventCallbackClient struct {
 	svc pb.GnssMeasurementsEventCallbackServiceClient
@@ -2836,6 +2940,15 @@ func (c *GnssMeasurementsEventCallbackClient) OnStatusChanged(ctx context.Contex
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GnssMeasurementsEventCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GpsStatusClient wraps the gRPC GpsStatusService client.
@@ -2877,6 +2990,15 @@ func (c *GpsStatusClient) GetTimeToFirstFix(ctx context.Context) (int32, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GpsStatusClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *GpsStatusClient) Create(ctx context.Context, arg0 int64, arg1 int32) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -2909,6 +3031,15 @@ func (c *GpsStatusListenerClient) OnGpsStatusChanged(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GpsStatusListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GpsStatusNmeaListenerClient wraps the gRPC GpsStatusNmeaListenerService client.
 type GpsStatusNmeaListenerClient struct {
 	svc pb.GpsStatusNmeaListenerServiceClient
@@ -2928,6 +3059,15 @@ func (c *GpsStatusNmeaListenerClient) OnNmeaReceived(ctx context.Context, arg0 i
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GpsStatusNmeaListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GnssAutomaticGainControlClient wraps the gRPC GnssAutomaticGainControlService client.
@@ -3066,6 +3206,15 @@ func (c *GnssAutomaticGainControlBuilderClient) SetLevelDb(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GnssAutomaticGainControlBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3503,6 +3652,36 @@ func (c *GnssAntennaInfoBuilderClient) SetSignalGainCorrections(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssAntennaInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// GnssAntennaInfoListenerClient wraps the gRPC GnssAntennaInfoListenerService client.
+type GnssAntennaInfoListenerClient struct {
+	svc pb.GnssAntennaInfoListenerServiceClient
+}
+
+// NewGnssAntennaInfoListenerClient creates a new GnssAntennaInfoListener client.
+func NewGnssAntennaInfoListenerClient(cc grpc.ClientConnInterface) *GnssAntennaInfoListenerClient {
+	return &GnssAntennaInfoListenerClient{
+		svc: pb.NewGnssAntennaInfoListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *GnssAntennaInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GnssAntennaInfoPhaseCenterOffsetClient wraps the gRPC GnssAntennaInfoPhaseCenterOffsetService client.
 type GnssAntennaInfoPhaseCenterOffsetClient struct {
 	svc pb.GnssAntennaInfoPhaseCenterOffsetServiceClient
@@ -3902,6 +4081,15 @@ func (c *GnssStatusClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssStatusClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GnssStatusBuilderClient wraps the gRPC GnssStatusBuilderService client.
 type GnssStatusBuilderClient struct {
 	svc pb.GnssStatusBuilderServiceClient
@@ -3954,6 +4142,15 @@ func (c *GnssStatusBuilderClient) ClearSatellites(ctx context.Context) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssStatusBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GnssStatusCallbackClient wraps the gRPC GnssStatusCallbackService client.
 type GnssStatusCallbackClient struct {
 	svc pb.GnssStatusCallbackServiceClient
@@ -3992,6 +4189,15 @@ func (c *GnssStatusCallbackClient) OnStarted(ctx context.Context) error {
 func (c *GnssStatusCallbackClient) OnStopped(ctx context.Context) error {
 	_, err := c.svc.OnStopped(ctx, &pb.OnStoppedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *GnssStatusCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SettingInjectorServiceClient wraps the gRPC SettingInjectorServiceService client.
@@ -4035,6 +4241,15 @@ func (c *SettingInjectorServiceClient) OnStartCommand(ctx context.Context, arg0 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SettingInjectorServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5116,6 +5331,15 @@ func (c *GnssCapabilitiesBuilderClient) SetHasSingleShotFix(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *GnssCapabilitiesBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RequestClient wraps the gRPC RequestService client.
 type RequestClient struct {
 	svc pb.RequestServiceClient
@@ -5341,6 +5565,15 @@ func (c *RequestBuilderClient) SetQuality(ctx context.Context, arg0 int32) (int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

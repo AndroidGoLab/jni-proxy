@@ -7,16 +7,52 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/exceptions"
+	jnipkg "github.com/AndroidGoLab/jni/adservices/exceptions"
 	"github.com/AndroidGoLab/jni/app"
-	jnipkg "github.com/AndroidGoLab/jni/app/appsearch/exceptions"
-	jnipkg2 "github.com/AndroidGoLab/jni/net/ipsec/ike/exceptions"
+	jnipkg2 "github.com/AndroidGoLab/jni/app/appsearch/exceptions"
+	jnipkg3 "github.com/AndroidGoLab/jni/net/ipsec/ike/exceptions"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// AdServicesExceptionServer implements pb.AdServicesExceptionServiceServer.
+type AdServicesExceptionServer struct {
+	pb.UnimplementedAdServicesExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AdServicesExceptionServer) NewAdServicesException(ctx context.Context, req *pb.NewAdServicesExceptionRequest) (*pb.NewAdServicesExceptionResponse, error) {
+	obj, err := jnipkg.NewAdServicesException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAdServicesExceptionResponse{Result: handle}, nil
+}
+
+func (s *AdServicesExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AdServicesException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // AppSearchExceptionServer implements pb.AppSearchExceptionServiceServer.
 type AppSearchExceptionServer struct {
@@ -26,7 +62,7 @@ type AppSearchExceptionServer struct {
 }
 
 func (s *AppSearchExceptionServer) NewAppSearchException(ctx context.Context, req *pb.NewAppSearchExceptionRequest) (*pb.NewAppSearchExceptionResponse, error) {
-	obj, err := jnipkg.NewAppSearchException(s.Ctx.VM, req.GetArg0())
+	obj, err := jnipkg2.NewAppSearchException(s.Ctx.VM, req.GetArg0())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -45,13 +81,27 @@ func (s *AppSearchExceptionServer) GetResultCode(ctx context.Context, req *pb.Ge
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg.AppSearchException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg2.AppSearchException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetResultCode()
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResultCodeResponse{Result: result}, nil
+}
+
+func (s *AppSearchExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AppSearchException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InvalidSelectorsExceptionServer implements pb.InvalidSelectorsExceptionServiceServer.
@@ -62,7 +112,7 @@ type InvalidSelectorsExceptionServer struct {
 }
 
 func (s *InvalidSelectorsExceptionServer) NewInvalidSelectorsException(ctx context.Context, req *pb.NewInvalidSelectorsExceptionRequest) (*pb.NewInvalidSelectorsExceptionResponse, error) {
-	obj, err := jnipkg2.NewInvalidSelectorsException(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg3.NewInvalidSelectorsException(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -81,7 +131,7 @@ func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(ctx context.Context
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.InvalidSelectorsException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.InvalidSelectorsException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetIpSecPacketInfo()
 	if err != nil {
@@ -104,13 +154,27 @@ func (s *InvalidSelectorsExceptionServer) GetIpSecSpi(ctx context.Context, req *
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.InvalidSelectorsException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.InvalidSelectorsException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetIpSecSpi()
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIpSecSpiResponse{Result: result}, nil
+}
+
+func (s *InvalidSelectorsExceptionServer) ToString(ctx context.Context, req *pb.InvalidSelectorsExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.InvalidSelectorsException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // InvalidKeExceptionServer implements pb.InvalidKeExceptionServiceServer.
@@ -121,7 +185,7 @@ type InvalidKeExceptionServer struct {
 }
 
 func (s *InvalidKeExceptionServer) NewInvalidKeException(ctx context.Context, req *pb.NewInvalidKeExceptionRequest) (*pb.NewInvalidKeExceptionResponse, error) {
-	obj, err := jnipkg2.NewInvalidKeException(s.Ctx.VM, req.GetArg0())
+	obj, err := jnipkg3.NewInvalidKeException(s.Ctx.VM, req.GetArg0())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -140,13 +204,27 @@ func (s *InvalidKeExceptionServer) GetDhGroup(ctx context.Context, req *pb.GetDh
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.InvalidKeException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.InvalidKeException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetDhGroup()
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDhGroupResponse{Result: result}, nil
+}
+
+func (s *InvalidKeExceptionServer) ToString(ctx context.Context, req *pb.InvalidKeExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.InvalidKeException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // IkeNetworkLostExceptionServer implements pb.IkeNetworkLostExceptionServiceServer.
@@ -157,7 +235,7 @@ type IkeNetworkLostExceptionServer struct {
 }
 
 func (s *IkeNetworkLostExceptionServer) NewIkeNetworkLostException(ctx context.Context, req *pb.NewIkeNetworkLostExceptionRequest) (*pb.NewIkeNetworkLostExceptionResponse, error) {
-	obj, err := jnipkg2.NewIkeNetworkLostException(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg3.NewIkeNetworkLostException(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -176,7 +254,7 @@ func (s *IkeNetworkLostExceptionServer) GetNetwork(ctx context.Context, req *pb.
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.IkeNetworkLostException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.IkeNetworkLostException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetNetwork()
 	if err != nil {
@@ -194,6 +272,20 @@ func (s *IkeNetworkLostExceptionServer) GetNetwork(ctx context.Context, req *pb.
 	return &pb.GetNetworkResponse{Result: handle}, nil
 }
 
+func (s *IkeNetworkLostExceptionServer) ToString(ctx context.Context, req *pb.IkeNetworkLostExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.IkeNetworkLostException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // InvalidMajorVersionExceptionServer implements pb.InvalidMajorVersionExceptionServiceServer.
 type InvalidMajorVersionExceptionServer struct {
 	pb.UnimplementedInvalidMajorVersionExceptionServiceServer
@@ -202,7 +294,7 @@ type InvalidMajorVersionExceptionServer struct {
 }
 
 func (s *InvalidMajorVersionExceptionServer) NewInvalidMajorVersionException(ctx context.Context, req *pb.NewInvalidMajorVersionExceptionRequest) (*pb.NewInvalidMajorVersionExceptionResponse, error) {
-	obj, err := jnipkg2.NewInvalidMajorVersionException(s.Ctx.VM, int8(req.GetArg0()))
+	obj, err := jnipkg3.NewInvalidMajorVersionException(s.Ctx.VM, int8(req.GetArg0()))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -221,13 +313,63 @@ func (s *InvalidMajorVersionExceptionServer) GetMajorVersion(ctx context.Context
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.InvalidMajorVersionException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.InvalidMajorVersionException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetMajorVersion()
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMajorVersionResponse{Result: uint32(result)}, nil
+}
+
+func (s *InvalidMajorVersionExceptionServer) ToString(ctx context.Context, req *pb.InvalidMajorVersionExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.InvalidMajorVersionException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// IkeInternalExceptionServer implements pb.IkeInternalExceptionServiceServer.
+type IkeInternalExceptionServer struct {
+	pb.UnimplementedIkeInternalExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *IkeInternalExceptionServer) NewIkeInternalException(ctx context.Context, req *pb.NewIkeInternalExceptionRequest) (*pb.NewIkeInternalExceptionResponse, error) {
+	obj, err := jnipkg3.NewIkeInternalException(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewIkeInternalExceptionResponse{Result: handle}, nil
+}
+
+func (s *IkeInternalExceptionServer) ToString(ctx context.Context, req *pb.IkeInternalExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.IkeInternalException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // IkeIOExceptionServer implements pb.IkeIOExceptionServiceServer.
@@ -238,7 +380,7 @@ type IkeIOExceptionServer struct {
 }
 
 func (s *IkeIOExceptionServer) NewIkeIOException(ctx context.Context, req *pb.NewIkeIOExceptionRequest) (*pb.NewIkeIOExceptionResponse, error) {
-	obj, err := jnipkg2.NewIkeIOException(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg3.NewIkeIOException(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -257,7 +399,7 @@ func (s *IkeIOExceptionServer) GetCause0(ctx context.Context, req *pb.GetCause0R
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.IkeIOException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.IkeIOException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetCause0()
 	if err != nil {
@@ -280,7 +422,7 @@ func (s *IkeIOExceptionServer) GetCause0_1(ctx context.Context, req *pb.GetCause
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
-	mgr := &jnipkg2.IkeIOException{VM: s.Ctx.VM, Obj: rawObj}
+	mgr := &jnipkg3.IkeIOException{VM: s.Ctx.VM, Obj: rawObj}
 
 	result, err := mgr.GetCause0_1()
 	if err != nil {
@@ -296,4 +438,54 @@ func (s *IkeIOExceptionServer) GetCause0_1(ctx context.Context, req *pb.GetCause
 		}
 	}
 	return &pb.GetCause0_1Response{Result: handle}, nil
+}
+
+func (s *IkeIOExceptionServer) ToString(ctx context.Context, req *pb.IkeIOExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.IkeIOException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// IkeTimeoutExceptionServer implements pb.IkeTimeoutExceptionServiceServer.
+type IkeTimeoutExceptionServer struct {
+	pb.UnimplementedIkeTimeoutExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *IkeTimeoutExceptionServer) NewIkeTimeoutException(ctx context.Context, req *pb.NewIkeTimeoutExceptionRequest) (*pb.NewIkeTimeoutExceptionResponse, error) {
+	obj, err := jnipkg3.NewIkeTimeoutException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewIkeTimeoutExceptionResponse{Result: handle}, nil
+}
+
+func (s *IkeTimeoutExceptionServer) ToString(ctx context.Context, req *pb.IkeTimeoutExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg3.IkeTimeoutException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

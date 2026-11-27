@@ -393,6 +393,10 @@ message OnIdentityChangedRequest {
 message OnIdentityChangedResponse {
 }
 
+message IdentityChangedListenerToStringRequest {
+  int64 handle = 1;
+}
+
 message UpdateSubscribeRequest {
   int64 arg0 = 1;
 }
@@ -452,6 +456,10 @@ message ParcelablePeerHandleWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message ParcelablePeerHandleToStringRequest {
+  int64 handle = 1;
 }
 
 message WifiAwareSessionCreateNetworkSpecifierOpenRequest {
@@ -584,6 +592,10 @@ message ResourcesWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message ResourcesToStringRequest {
+  int64 handle = 1;
 }
 
 message NewDiscoverySessionCallbackRequest {
@@ -741,6 +753,10 @@ message OnSubscribeStartedRequest {
 message OnSubscribeStartedResponse {
 }
 
+message DiscoverySessionCallbackToStringRequest {
+  int64 handle = 1;
+}
+
 message NewAttachCallbackRequest {
 }
 
@@ -768,6 +784,10 @@ message OnAwareSessionTerminatedRequest {
 }
 
 message OnAwareSessionTerminatedResponse {
+}
+
+message AttachCallbackToStringRequest {
+  int64 handle = 1;
 }
 
 message GetChannelBandwidthRequest {
@@ -958,6 +978,7 @@ service SubscribeConfigBuilderService {
   rpc SetSubscribeType (SetSubscribeTypeRequest) returns (SetSubscribeTypeResponse);
   rpc SetTerminateNotificationEnabled (SetTerminateNotificationEnabledRequest) returns (SetTerminateNotificationEnabledResponse);
   rpc SetTtlSec (SetTtlSecRequest) returns (SetTtlSecResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareManagerService {
@@ -970,6 +991,7 @@ service WifiAwareManagerService {
   rpc RemovePairedDevice (RemovePairedDeviceRequest) returns (RemovePairedDeviceResponse);
   rpc ResetPairedDevices (ResetPairedDevicesRequest) returns (ResetPairedDevicesResponse);
   rpc SetOpportunisticModeEnabled (SetOpportunisticModeEnabledRequest) returns (SetOpportunisticModeEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DiscoverySessionService {
@@ -981,6 +1003,7 @@ service DiscoverySessionService {
   rpc InitiatePairingRequest (InitiatePairingRequestRequest) returns (InitiatePairingRequestResponse);
   rpc RejectPairingRequest (RejectPairingRequestRequest) returns (RejectPairingRequestResponse);
   rpc SendMessage (SendMessageRequest) returns (SendMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareNetworkSpecifierService {
@@ -1003,6 +1026,7 @@ service WifiAwareNetworkSpecifierBuilderService {
   rpc SetPort (SetPortRequest) returns (SetPortResponse);
   rpc SetPskPassphrase (SetPskPassphraseRequest) returns (SetPskPassphraseResponse);
   rpc SetTransportProtocol (SetTransportProtocolRequest) returns (SetTransportProtocolResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PublishConfigService {
@@ -1028,21 +1052,25 @@ service PublishConfigBuilderService {
   rpc SetServiceSpecificInfo (SetServiceSpecificInfoRequest) returns (SetServiceSpecificInfoResponse);
   rpc SetTerminateNotificationEnabled (SetTerminateNotificationEnabledRequest) returns (SetTerminateNotificationEnabledResponse);
   rpc SetTtlSec (SetTtlSecRequest) returns (SetTtlSecResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IdentityChangedListenerService {
   rpc NewIdentityChangedListener (NewIdentityChangedListenerRequest) returns (NewIdentityChangedListenerResponse);
   rpc OnClusterIdChanged (OnClusterIdChangedRequest) returns (OnClusterIdChangedResponse);
   rpc OnIdentityChanged (OnIdentityChangedRequest) returns (OnIdentityChangedResponse);
+  rpc ToString (IdentityChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service PeerHandleService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SubscribeDiscoverySessionService {
   rpc UpdateSubscribe (UpdateSubscribeRequest) returns (UpdateSubscribeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareDataPathSecurityConfigService {
@@ -1062,22 +1090,26 @@ service WifiAwareDataPathSecurityConfigBuilderService {
   rpc SetPmk (SetPmkRequest) returns (SetPmkResponse);
   rpc SetPmkId (SetPmkIdRequest) returns (SetPmkIdResponse);
   rpc SetPskPassphrase (SetPskPassphraseRequest) returns (SetPskPassphraseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ParcelablePeerHandleService {
   rpc NewParcelablePeerHandle (NewParcelablePeerHandleRequest) returns (NewParcelablePeerHandleResponse);
   rpc DescribeContents (ParcelablePeerHandleDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (ParcelablePeerHandleWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ParcelablePeerHandleToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc CreateNetworkSpecifierOpen (WifiAwareSessionCreateNetworkSpecifierOpenRequest) returns (CreateNetworkSpecifierOpenResponse);
   rpc CreateNetworkSpecifierPassphrase (WifiAwareSessionCreateNetworkSpecifierPassphraseRequest) returns (CreateNetworkSpecifierPassphraseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PublishDiscoverySessionService {
   rpc UpdatePublish (UpdatePublishRequest) returns (UpdatePublishResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceDiscoveryInfoService {
@@ -1088,6 +1120,7 @@ service ServiceDiscoveryInfoService {
   rpc GetPeerHandle (GetPeerHandleRequest) returns (GetPeerHandleResponse);
   rpc GetScid (GetScidRequest) returns (GetScidResponse);
   rpc GetServiceSpecificInfo (GetServiceSpecificInfoRequest) returns (GetServiceSpecificInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareNetworkInfoService {
@@ -1109,6 +1142,7 @@ service ResourcesService {
   rpc GetAvailablePublishSessionsCount (GetAvailablePublishSessionsCountRequest) returns (GetAvailablePublishSessionsCountResponse);
   rpc GetAvailableSubscribeSessionsCount (GetAvailableSubscribeSessionsCountRequest) returns (GetAvailableSubscribeSessionsCountResponse);
   rpc WriteToParcel (ResourcesWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ResourcesToStringRequest) returns (ToStringResponse);
 }
 
 service DiscoverySessionCallbackService {
@@ -1131,6 +1165,7 @@ service DiscoverySessionCallbackService {
   rpc OnSessionConfigUpdated (OnSessionConfigUpdatedRequest) returns (OnSessionConfigUpdatedResponse);
   rpc OnSessionTerminated (OnSessionTerminatedRequest) returns (OnSessionTerminatedResponse);
   rpc OnSubscribeStarted (OnSubscribeStartedRequest) returns (OnSubscribeStartedResponse);
+  rpc ToString (DiscoverySessionCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service AttachCallbackService {
@@ -1138,6 +1173,7 @@ service AttachCallbackService {
   rpc OnAttachFailed (OnAttachFailedRequest) returns (OnAttachFailedResponse);
   rpc OnAttached (OnAttachedRequest) returns (OnAttachedResponse);
   rpc OnAwareSessionTerminated (OnAwareSessionTerminatedRequest) returns (OnAwareSessionTerminatedResponse);
+  rpc ToString (AttachCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service WifiAwareChannelInfoService {
@@ -1166,6 +1202,7 @@ service CharacteristicsService {
   rpc IsInstantCommunicationModeSupported (IsInstantCommunicationModeSupportedRequest) returns (IsInstantCommunicationModeSupportedResponse);
   rpc IsSuspensionSupported (IsSuspensionSupportedRequest) returns (IsSuspensionSupportedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PairingConfigService {
@@ -1178,6 +1215,7 @@ service PairingConfigService {
   rpc IsPairingSetupEnabled (IsPairingSetupEnabledRequest) returns (IsPairingSetupEnabledResponse);
   rpc IsPairingVerificationEnabled (IsPairingVerificationEnabledRequest) returns (IsPairingVerificationEnabledResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PairingConfigBuilderService {
@@ -1187,4 +1225,5 @@ service PairingConfigBuilderService {
   rpc SetPairingSetupEnabled (SetPairingSetupEnabledRequest) returns (SetPairingSetupEnabledResponse);
   rpc SetPairingVerificationEnabled (SetPairingVerificationEnabledRequest) returns (SetPairingVerificationEnabledResponse);
   rpc SetSupportedCipherSuites (SetSupportedCipherSuitesRequest) returns (SetSupportedCipherSuitesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

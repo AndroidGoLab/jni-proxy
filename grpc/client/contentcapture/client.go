@@ -74,6 +74,15 @@ func (c *ContentCaptureManagerClient) ShareData(ctx context.Context, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentCaptureManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContentCaptureSessionClient wraps the gRPC ContentCaptureSessionService client.
 type ContentCaptureSessionClient struct {
 	svc pb.ContentCaptureSessionServiceClient
@@ -413,6 +422,15 @@ func (c *DataShareWriteAdapterClient) OnWrite(ctx context.Context, arg0 int64) e
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DataShareWriteAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContentCaptureContextClient wraps the gRPC ContentCaptureContextService client.
 type ContentCaptureContextClient struct {
 	svc pb.ContentCaptureContextServiceClient
@@ -513,6 +531,15 @@ func (c *ContentCaptureContextBuilderClient) SetExtras(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentCaptureContextBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataRemovalRequestClient wraps the gRPC DataRemovalRequestService client.
 type DataRemovalRequestClient struct {
 	svc pb.DataRemovalRequestServiceClient
@@ -570,6 +597,15 @@ func (c *DataRemovalRequestClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DataRemovalRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataRemovalRequestBuilderClient wraps the gRPC DataRemovalRequestBuilderService client.
 type DataRemovalRequestBuilderClient struct {
 	svc pb.DataRemovalRequestBuilderServiceClient
@@ -612,6 +648,15 @@ func (c *DataRemovalRequestBuilderClient) ForEverything(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DataRemovalRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataRemovalRequestLocusIdRequestClient wraps the gRPC DataRemovalRequestLocusIdRequestService client.
 type DataRemovalRequestLocusIdRequestClient struct {
 	svc pb.DataRemovalRequestLocusIdRequestServiceClient
@@ -638,6 +683,15 @@ func (c *DataRemovalRequestLocusIdRequestClient) GetLocusId(ctx context.Context)
 	resp, err := c.svc.GetLocusId(ctx, &pb.DataRemovalRequestLocusIdRequestGetLocusIdRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DataRemovalRequestLocusIdRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

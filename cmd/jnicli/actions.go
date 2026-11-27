@@ -77,6 +77,25 @@ var actionsBooleanActionGetNewStateCmd = &cobra.Command{
 	},
 }
 
+var actionsBooleanActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBooleanActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var actionsControlActionCmd = &cobra.Command{
 	Use:   "control-action",
 	Short: "ControlActionService operations",
@@ -123,6 +142,22 @@ var actionsControlActionGetTemplateIdCmd = &cobra.Command{
 		client := pb.NewControlActionServiceClient(grpcConn)
 		req := &pb.GetTemplateIdRequest{}
 		resp, err := client.GetTemplateId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var actionsControlActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewControlActionServiceClient(grpcConn)
+		req := &pb.ControlActionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -230,6 +265,25 @@ var actionsFloatActionGetNewValueCmd = &cobra.Command{
 	},
 }
 
+var actionsFloatActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloatActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var actionsCommandActionCmd = &cobra.Command{
 	Use:   "command-action",
 	Short: "CommandActionService operations",
@@ -266,6 +320,25 @@ var actionsCommandActionGetActionTypeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetActionType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var actionsCommandActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCommandActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -338,6 +411,25 @@ var actionsModeActionGetNewModeCmd = &cobra.Command{
 	},
 }
 
+var actionsModeActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewModeActionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	actionsBooleanActionNewBooleanActionCmd.Flags().String("arg0", "", "arg0 (string)")
 	actionsBooleanActionNewBooleanActionCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -346,10 +438,13 @@ func init() {
 	actionsBooleanActionCmd.AddCommand(actionsBooleanActionGetActionTypeCmd)
 	actionsBooleanActionGetNewStateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	actionsBooleanActionCmd.AddCommand(actionsBooleanActionGetNewStateCmd)
+	actionsBooleanActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	actionsBooleanActionCmd.AddCommand(actionsBooleanActionToStringCmd)
 	actionsCmd.AddCommand(actionsBooleanActionCmd)
 	actionsControlActionCmd.AddCommand(actionsControlActionGetActionTypeCmd)
 	actionsControlActionCmd.AddCommand(actionsControlActionGetChallengeValueCmd)
 	actionsControlActionCmd.AddCommand(actionsControlActionGetTemplateIdCmd)
+	actionsControlActionCmd.AddCommand(actionsControlActionToStringCmd)
 	actionsControlActionCmd.AddCommand(actionsControlActionGetErrorActionCmd)
 	actionsControlActionIsValidResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	actionsControlActionCmd.AddCommand(actionsControlActionIsValidResponseCmd)
@@ -361,11 +456,15 @@ func init() {
 	actionsFloatActionCmd.AddCommand(actionsFloatActionGetActionTypeCmd)
 	actionsFloatActionGetNewValueCmd.Flags().Int64("handle", 0, "handle (int64)")
 	actionsFloatActionCmd.AddCommand(actionsFloatActionGetNewValueCmd)
+	actionsFloatActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	actionsFloatActionCmd.AddCommand(actionsFloatActionToStringCmd)
 	actionsCmd.AddCommand(actionsFloatActionCmd)
 	actionsCommandActionNewCommandActionCmd.Flags().String("arg0", "", "arg0 (string)")
 	actionsCommandActionCmd.AddCommand(actionsCommandActionNewCommandActionCmd)
 	actionsCommandActionGetActionTypeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	actionsCommandActionCmd.AddCommand(actionsCommandActionGetActionTypeCmd)
+	actionsCommandActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	actionsCommandActionCmd.AddCommand(actionsCommandActionToStringCmd)
 	actionsCmd.AddCommand(actionsCommandActionCmd)
 	actionsModeActionNewModeActionCmd.Flags().String("arg0", "", "arg0 (string)")
 	actionsModeActionNewModeActionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -374,6 +473,8 @@ func init() {
 	actionsModeActionCmd.AddCommand(actionsModeActionGetActionTypeCmd)
 	actionsModeActionGetNewModeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	actionsModeActionCmd.AddCommand(actionsModeActionGetNewModeCmd)
+	actionsModeActionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	actionsModeActionCmd.AddCommand(actionsModeActionToStringCmd)
 	actionsCmd.AddCommand(actionsModeActionCmd)
 	rootCmd.AddCommand(actionsCmd)
 }

@@ -135,6 +135,9 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ConfigParserToStringRequest {
+}
+
 message ParsePasspointConfigRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -164,5 +167,6 @@ service PasspointConfigurationService {
 }
 
 service ConfigParserService {
+  rpc ToString (ConfigParserToStringRequest) returns (ToStringResponse);
   rpc ParsePasspointConfig (ParsePasspointConfigRequest) returns (ParsePasspointConfigResponse);
 }

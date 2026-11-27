@@ -488,6 +488,57 @@ func (c *ProviderClient) Update4_1(ctx context.Context, arg0 int64, arg1 int64, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ProviderCallingIdentityClient wraps the gRPC ProviderCallingIdentityService client.
+type ProviderCallingIdentityClient struct {
+	svc pb.ProviderCallingIdentityServiceClient
+}
+
+// NewProviderCallingIdentityClient creates a new ProviderCallingIdentity client.
+func NewProviderCallingIdentityClient(cc grpc.ClientConnInterface) *ProviderCallingIdentityClient {
+	return &ProviderCallingIdentityClient{
+		svc: pb.NewProviderCallingIdentityServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ProviderCallingIdentityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ProviderPipeDataWriterClient wraps the gRPC ProviderPipeDataWriterService client.
+type ProviderPipeDataWriterClient struct {
+	svc pb.ProviderPipeDataWriterServiceClient
+}
+
+// NewProviderPipeDataWriterClient creates a new ProviderPipeDataWriter client.
+func NewProviderPipeDataWriterClient(cc grpc.ClientConnInterface) *ProviderPipeDataWriterClient {
+	return &ProviderPipeDataWriterClient{
+		svc: pb.NewProviderPipeDataWriterServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ProviderPipeDataWriterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ProviderResultClient wraps the gRPC ProviderResultService client.
 type ProviderResultClient struct {
 	svc pb.ProviderResultServiceClient
@@ -513,7 +564,7 @@ func (c *ProviderResultClient) DescribeContents(ctx context.Context, handle int6
 
 // ToString calls the ToString RPC.
 func (c *ProviderResultClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ProviderResultToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -722,6 +773,17 @@ func (c *CursorLoaderClient) DeliverResult1_1(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CursorLoaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CursorLoaderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ComponentNameClient wraps the gRPC ComponentNameService client.
 type ComponentNameClient struct {
 	svc pb.ComponentNameServiceClient
@@ -859,7 +921,7 @@ func (c *ComponentNameClient) ToShortString(ctx context.Context, handle int64) (
 
 // ToString calls the ToString RPC.
 func (c *ComponentNameClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ComponentNameToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1299,7 +1361,7 @@ func (c *ValuesClient) Size(ctx context.Context, handle int64) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *ValuesClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ValuesToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1421,7 +1483,7 @@ func (c *SyncAdapterTypeClient) SupportsUploading(ctx context.Context, handle in
 
 // ToString calls the ToString RPC.
 func (c *SyncAdapterTypeClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SyncAdapterTypeToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -1535,7 +1597,7 @@ func (c *UriRelativeFilterClient) MatchData(ctx context.Context, handle int64, a
 
 // ToString calls the ToString RPC.
 func (c *UriRelativeFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.UriRelativeFilterToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2129,6 +2191,17 @@ func (c *IntentFilterClient) WriteToXml(ctx context.Context, handle int64, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *IntentFilterClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.IntentFilterToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Create calls the Create RPC.
 func (c *IntentFilterClient) Create(ctx context.Context, handle int64, arg0 string, arg1 string) (int64, error) {
 	resp, err := c.svc.Create(ctx, &pb.CreateRequest{
@@ -2190,6 +2263,57 @@ func (c *IntentFilterAuthorityEntryClient) Match(ctx context.Context, arg0 int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IntentFilterAuthorityEntryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IntentFilterMalformedMimeTypeExceptionClient wraps the gRPC IntentFilterMalformedMimeTypeExceptionService client.
+type IntentFilterMalformedMimeTypeExceptionClient struct {
+	svc pb.IntentFilterMalformedMimeTypeExceptionServiceClient
+}
+
+// NewIntentFilterMalformedMimeTypeExceptionClient creates a new IntentFilterMalformedMimeTypeException client.
+func NewIntentFilterMalformedMimeTypeExceptionClient(cc grpc.ClientConnInterface) *IntentFilterMalformedMimeTypeExceptionClient {
+	return &IntentFilterMalformedMimeTypeExceptionClient{
+		svc: pb.NewIntentFilterMalformedMimeTypeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IntentFilterMalformedMimeTypeExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// QuickViewConstantsClient wraps the gRPC QuickViewConstantsService client.
+type QuickViewConstantsClient struct {
+	svc pb.QuickViewConstantsServiceClient
+}
+
+// NewQuickViewConstantsClient creates a new QuickViewConstants client.
+func NewQuickViewConstantsClient(cc grpc.ClientConnInterface) *QuickViewConstantsClient {
+	return &QuickViewConstantsClient{
+		svc: pb.NewQuickViewConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *QuickViewConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2272,6 +2396,15 @@ func (c *RestrictionsManagerClient) RequestPermission(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RestrictionsManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SyncInfoClient wraps the gRPC SyncInfoService client.
 type SyncInfoClient struct {
 	svc pb.SyncInfoServiceClient
@@ -2300,6 +2433,15 @@ func (c *SyncInfoClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ClipDescriptionClient wraps the gRPC ClipDescriptionService client.
@@ -2450,7 +2592,7 @@ func (c *ClipDescriptionClient) SetExtras(ctx context.Context, handle int64, arg
 
 // ToString calls the ToString RPC.
 func (c *ClipDescriptionClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.ClipDescriptionToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2503,6 +2645,17 @@ func (c *MutableContextWrapperClient) SetBaseContext(ctx context.Context, handle
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MutableContextWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MutableContextWrapperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EntityClient wraps the gRPC EntityService client.
 type EntityClient struct {
 	svc pb.EntityServiceClient
@@ -2549,9 +2702,30 @@ func (c *EntityClient) GetSubValues(ctx context.Context, handle int64) (int64, e
 
 // ToString calls the ToString RPC.
 func (c *EntityClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.EntityToStringRequest{
 		Handle: handle,
 	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// EntityNamedContentValuesClient wraps the gRPC EntityNamedContentValuesService client.
+type EntityNamedContentValuesClient struct {
+	svc pb.EntityNamedContentValuesServiceClient
+}
+
+// NewEntityNamedContentValuesClient creates a new EntityNamedContentValues client.
+func NewEntityNamedContentValuesClient(cc grpc.ClientConnInterface) *EntityNamedContentValuesClient {
+	return &EntityNamedContentValuesClient{
+		svc: pb.NewEntityNamedContentValuesServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EntityNamedContentValuesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2595,7 +2769,7 @@ func (c *PeriodicSyncClient) Equals(ctx context.Context, handle int64, arg0 int6
 
 // ToString calls the ToString RPC.
 func (c *PeriodicSyncClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.PeriodicSyncToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2632,6 +2806,15 @@ func (c *ComponentCallbacks2Client) OnTrimMemory(ctx context.Context, arg0 int32
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ComponentCallbacks2Client) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LoaderClient wraps the gRPC LoaderService client.
@@ -2809,7 +2992,7 @@ func (c *LoaderClient) TakeContentChanged(ctx context.Context, handle int64) (bo
 
 // ToString calls the ToString RPC.
 func (c *LoaderClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.LoaderToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2845,6 +3028,57 @@ func (c *LoaderForceLoadContentObserverClient) OnChange(ctx context.Context, arg
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *LoaderForceLoadContentObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// LoaderOnLoadCanceledListenerClient wraps the gRPC LoaderOnLoadCanceledListenerService client.
+type LoaderOnLoadCanceledListenerClient struct {
+	svc pb.LoaderOnLoadCanceledListenerServiceClient
+}
+
+// NewLoaderOnLoadCanceledListenerClient creates a new LoaderOnLoadCanceledListener client.
+func NewLoaderOnLoadCanceledListenerClient(cc grpc.ClientConnInterface) *LoaderOnLoadCanceledListenerClient {
+	return &LoaderOnLoadCanceledListenerClient{
+		svc: pb.NewLoaderOnLoadCanceledListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LoaderOnLoadCanceledListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// LoaderOnLoadCompleteListenerClient wraps the gRPC LoaderOnLoadCompleteListenerService client.
+type LoaderOnLoadCompleteListenerClient struct {
+	svc pb.LoaderOnLoadCompleteListenerServiceClient
+}
+
+// NewLoaderOnLoadCompleteListenerClient creates a new LoaderOnLoadCompleteListener client.
+func NewLoaderOnLoadCompleteListenerClient(cc grpc.ClientConnInterface) *LoaderOnLoadCompleteListenerClient {
+	return &LoaderOnLoadCompleteListenerClient{
+		svc: pb.NewLoaderOnLoadCompleteListenerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *LoaderOnLoadCompleteListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // LocusIdClient wraps the gRPC LocusIdService client.
@@ -2906,7 +3140,7 @@ func (c *LocusIdClient) HashCode(ctx context.Context, handle int64) (int32, erro
 
 // ToString calls the ToString RPC.
 func (c *LocusIdClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.LocusIdToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -3013,7 +3247,7 @@ func (c *SyncResultClient) ToDebugString(ctx context.Context, handle int64) (str
 
 // ToString calls the ToString RPC.
 func (c *SyncResultClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SyncResultToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -3059,6 +3293,17 @@ func (c *QueryMapClient) SetKeepUpdated(ctx context.Context, handle int64, arg0 
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *QueryMapClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.QueryMapToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // IntentSenderClient wraps the gRPC IntentSenderService client.
@@ -3154,7 +3399,7 @@ func (c *IntentSenderClient) SendIntent(ctx context.Context, arg0 int64, arg1 in
 
 // ToString calls the ToString RPC.
 func (c *IntentSenderClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.IntentSenderToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -3214,6 +3459,36 @@ func (c *IntentSenderOnFinishedClient) OnSendFinished(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *IntentSenderOnFinishedClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IntentSenderSendIntentExceptionClient wraps the gRPC IntentSenderSendIntentExceptionService client.
+type IntentSenderSendIntentExceptionClient struct {
+	svc pb.IntentSenderSendIntentExceptionServiceClient
+}
+
+// NewIntentSenderSendIntentExceptionClient creates a new IntentSenderSendIntentException client.
+func NewIntentSenderSendIntentExceptionClient(cc grpc.ClientConnInterface) *IntentSenderSendIntentExceptionClient {
+	return &IntentSenderSendIntentExceptionClient{
+		svc: pb.NewIntentSenderSendIntentExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IntentSenderSendIntentExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UriMatcherClient wraps the gRPC UriMatcherService client.
 type UriMatcherClient struct {
 	svc pb.UriMatcherServiceClient
@@ -3245,6 +3520,40 @@ func (c *UriMatcherClient) Match(ctx context.Context, handle int64, arg0 int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UriMatcherClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UriMatcherToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ReceiverCallNotAllowedExceptionClient wraps the gRPC ReceiverCallNotAllowedExceptionService client.
+type ReceiverCallNotAllowedExceptionClient struct {
+	svc pb.ReceiverCallNotAllowedExceptionServiceClient
+}
+
+// NewReceiverCallNotAllowedExceptionClient creates a new ReceiverCallNotAllowedException client.
+func NewReceiverCallNotAllowedExceptionClient(cc grpc.ClientConnInterface) *ReceiverCallNotAllowedExceptionClient {
+	return &ReceiverCallNotAllowedExceptionClient{
+		svc: pb.NewReceiverCallNotAllowedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ReceiverCallNotAllowedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ReceiverCallNotAllowedExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3342,6 +3651,17 @@ func (c *SearchRecentSuggestionsProviderClient) Update(ctx context.Context, hand
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SearchRecentSuggestionsProviderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SearchRecentSuggestionsProviderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UrisClient wraps the gRPC UrisService client.
 type UrisClient struct {
 	svc pb.UrisServiceClient
@@ -3352,6 +3672,17 @@ func NewUrisClient(cc grpc.ClientConnInterface) *UrisClient {
 	return &UrisClient{
 		svc: pb.NewUrisServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UrisClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.UrisToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AppendId calls the AppendId RPC.
@@ -3428,6 +3759,15 @@ func (c *DialogInterfaceClient) Dismiss(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DialogInterfaceOnCancelListenerClient wraps the gRPC DialogInterfaceOnCancelListenerService client.
 type DialogInterfaceOnCancelListenerClient struct {
 	svc pb.DialogInterfaceOnCancelListenerServiceClient
@@ -3446,6 +3786,15 @@ func (c *DialogInterfaceOnCancelListenerClient) OnCancel(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnCancelListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DialogInterfaceOnClickListenerClient wraps the gRPC DialogInterfaceOnClickListenerService client.
@@ -3469,6 +3818,15 @@ func (c *DialogInterfaceOnClickListenerClient) OnClick(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DialogInterfaceOnDismissListenerClient wraps the gRPC DialogInterfaceOnDismissListenerService client.
 type DialogInterfaceOnDismissListenerClient struct {
 	svc pb.DialogInterfaceOnDismissListenerServiceClient
@@ -3487,6 +3845,15 @@ func (c *DialogInterfaceOnDismissListenerClient) OnDismiss(ctx context.Context, 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnDismissListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // DialogInterfaceOnKeyListenerClient wraps the gRPC DialogInterfaceOnKeyListenerService client.
@@ -3514,6 +3881,15 @@ func (c *DialogInterfaceOnKeyListenerClient) OnKey(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnKeyListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DialogInterfaceOnMultiChoiceClickListenerClient wraps the gRPC DialogInterfaceOnMultiChoiceClickListenerService client.
 type DialogInterfaceOnMultiChoiceClickListenerClient struct {
 	svc pb.DialogInterfaceOnMultiChoiceClickListenerServiceClient
@@ -3536,6 +3912,15 @@ func (c *DialogInterfaceOnMultiChoiceClickListenerClient) OnClick(ctx context.Co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnMultiChoiceClickListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DialogInterfaceOnShowListenerClient wraps the gRPC DialogInterfaceOnShowListenerService client.
 type DialogInterfaceOnShowListenerClient struct {
 	svc pb.DialogInterfaceOnShowListenerServiceClient
@@ -3554,6 +3939,15 @@ func (c *DialogInterfaceOnShowListenerClient) OnShow(ctx context.Context, arg0 i
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DialogInterfaceOnShowListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AbstractThreadedSyncAdapterClient wraps the gRPC AbstractThreadedSyncAdapterService client.
@@ -3628,6 +4022,15 @@ func (c *AbstractThreadedSyncAdapterClient) OnUnsyncableAccount(ctx context.Cont
 	resp, err := c.svc.OnUnsyncableAccount(ctx, &pb.OnUnsyncableAccountRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AbstractThreadedSyncAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3911,7 +4314,7 @@ func (c *RestrictionEntryClient) SetType(ctx context.Context, handle int64, arg0
 
 // ToString calls the ToString RPC.
 func (c *RestrictionEntryClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.RestrictionEntryToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -3985,6 +4388,15 @@ func (c *SyncContextClient) OnFinished(ctx context.Context, arg0 int64) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SyncContextClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UriPermissionClient wraps the gRPC UriPermissionService client.
 type UriPermissionClient struct {
 	svc pb.UriPermissionServiceClient
@@ -4044,7 +4456,7 @@ func (c *UriPermissionClient) IsWritePermission(ctx context.Context) (bool, erro
 
 // ToString calls the ToString RPC.
 func (c *UriPermissionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.UriPermissionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -5515,6 +5927,17 @@ func (c *ContextWrapperClient) UpdateServiceGroup(ctx context.Context, handle in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContextWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ContextWrapperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttributionSourceClient wraps the gRPC AttributionSourceService client.
 type AttributionSourceClient struct {
 	svc pb.AttributionSourceServiceClient
@@ -5638,7 +6061,7 @@ func (c *AttributionSourceClient) IsTrusted(ctx context.Context, arg0 int64) (bo
 
 // ToString calls the ToString RPC.
 func (c *AttributionSourceClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.AttributionSourceToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -5735,6 +6158,15 @@ func (c *AttributionSourceBuilderClient) SetPid(ctx context.Context, arg0 int32)
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AttributionSourceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6085,6 +6517,15 @@ func (c *ProviderClientClient) Update4_1(ctx context.Context, arg0 int64, arg1 i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProviderClientClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OperationApplicationExceptionClient wraps the gRPC OperationApplicationExceptionService client.
 type OperationApplicationExceptionClient struct {
 	svc pb.OperationApplicationExceptionServiceClient
@@ -6104,6 +6545,17 @@ func (c *OperationApplicationExceptionClient) GetNumSuccessfulYieldPoints(ctx co
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OperationApplicationExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.OperationApplicationExceptionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6761,6 +7213,17 @@ func (c *ResourcesClient) UpdateConfiguration(ctx context.Context, handle int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ResourcesClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ResourcesToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetAttributeSetSourceResId calls the GetAttributeSetSourceResId RPC.
 func (c *ResourcesClient) GetAttributeSetSourceResId(ctx context.Context, handle int64, arg0 int64) (int32, error) {
 	resp, err := c.svc.GetAttributeSetSourceResId(ctx, &pb.GetAttributeSetSourceResIdRequest{
@@ -6792,6 +7255,27 @@ func (c *ResourcesClient) RegisterResourcePaths(ctx context.Context, handle int6
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ResourcesNotFoundExceptionClient wraps the gRPC ResourcesNotFoundExceptionService client.
+type ResourcesNotFoundExceptionClient struct {
+	svc pb.ResourcesNotFoundExceptionServiceClient
+}
+
+// NewResourcesNotFoundExceptionClient creates a new ResourcesNotFoundException client.
+func NewResourcesNotFoundExceptionClient(cc grpc.ClientConnInterface) *ResourcesNotFoundExceptionClient {
+	return &ResourcesNotFoundExceptionClient{
+		svc: pb.NewResourcesNotFoundExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ResourcesNotFoundExceptionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ResourcesThemeClient wraps the gRPC ResourcesThemeService client.
@@ -6964,7 +7448,30 @@ func (c *ResourcesThemeClient) SetTo(ctx context.Context, arg0 int64) error {
 
 // ToString calls the ToString RPC.
 func (c *ResourcesThemeClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ResourcesThemeToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ActivityNotFoundExceptionClient wraps the gRPC ActivityNotFoundExceptionService client.
+type ActivityNotFoundExceptionClient struct {
+	svc pb.ActivityNotFoundExceptionServiceClient
+}
+
+// NewActivityNotFoundExceptionClient creates a new ActivityNotFoundException client.
+func NewActivityNotFoundExceptionClient(cc grpc.ClientConnInterface) *ActivityNotFoundExceptionClient {
+	return &ActivityNotFoundExceptionClient{
+		svc: pb.NewActivityNotFoundExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ActivityNotFoundExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ActivityNotFoundExceptionToStringRequest{
+		Handle: handle,
+	})
 	if err != nil {
 		return "", err
 	}
@@ -7049,6 +7556,36 @@ func (c *AsyncQueryHandlerClient) StartUpdate(ctx context.Context, arg0 int32, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AsyncQueryHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AsyncQueryHandlerWorkerArgsClient wraps the gRPC AsyncQueryHandlerWorkerArgsService client.
+type AsyncQueryHandlerWorkerArgsClient struct {
+	svc pb.AsyncQueryHandlerWorkerArgsServiceClient
+}
+
+// NewAsyncQueryHandlerWorkerArgsClient creates a new AsyncQueryHandlerWorkerArgs client.
+func NewAsyncQueryHandlerWorkerArgsClient(cc grpc.ClientConnInterface) *AsyncQueryHandlerWorkerArgsClient {
+	return &AsyncQueryHandlerWorkerArgsClient{
+		svc: pb.NewAsyncQueryHandlerWorkerArgsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AsyncQueryHandlerWorkerArgsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AsyncQueryHandlerWorkerHandlerClient wraps the gRPC AsyncQueryHandlerWorkerHandlerService client.
 type AsyncQueryHandlerWorkerHandlerClient struct {
 	svc pb.AsyncQueryHandlerWorkerHandlerServiceClient
@@ -7067,6 +7604,15 @@ func (c *AsyncQueryHandlerWorkerHandlerClient) HandleMessage(ctx context.Context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AsyncQueryHandlerWorkerHandlerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AsyncTaskLoaderClient wraps the gRPC AsyncTaskLoaderService client.
@@ -7113,6 +7659,15 @@ func (c *AsyncTaskLoaderClient) SetUpdateThrottle(ctx context.Context, arg0 int6
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AsyncTaskLoaderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // UriRelativeFilterGroupClient wraps the gRPC UriRelativeFilterGroupService client.
@@ -7195,7 +7750,7 @@ func (c *UriRelativeFilterGroupClient) MatchData(ctx context.Context, handle int
 
 // ToString calls the ToString RPC.
 func (c *UriRelativeFilterGroupClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.UriRelativeFilterGroupToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -7228,6 +7783,15 @@ func (c *EntityIteratorClient) Reset(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EntityIteratorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SyncRequestClient wraps the gRPC SyncRequestService client.
 type SyncRequestClient struct {
 	svc pb.SyncRequestServiceClient
@@ -7256,6 +7820,15 @@ func (c *SyncRequestClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SyncRequestBuilderClient wraps the gRPC SyncRequestBuilderService client.
@@ -7407,6 +7980,15 @@ func (c *SyncRequestBuilderClient) SyncPeriodic(ctx context.Context, arg0 int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7573,7 +8155,7 @@ func (c *ProviderOperationClient) ResolveValueBackReferences(ctx context.Context
 
 // ToString calls the ToString RPC.
 func (c *ProviderOperationClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ProviderOperationToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -7844,6 +8426,15 @@ func (c *ProviderOperationBuilderClient) WithYieldAllowed(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ProviderOperationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ComponentCallbacksClient wraps the gRPC ComponentCallbacksService client.
 type ComponentCallbacksClient struct {
 	svc pb.ComponentCallbacksServiceClient
@@ -7868,6 +8459,15 @@ func (c *ComponentCallbacksClient) OnConfigurationChanged(ctx context.Context, a
 func (c *ComponentCallbacksClient) OnLowMemory(ctx context.Context) error {
 	_, err := c.svc.OnLowMemory(ctx, &pb.OnLowMemoryRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ComponentCallbacksClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SyncStatsClient wraps the gRPC SyncStatsService client.
@@ -7903,7 +8503,7 @@ func (c *SyncStatsClient) DescribeContents(ctx context.Context, handle int64) (i
 
 // ToString calls the ToString RPC.
 func (c *SyncStatsClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.SyncStatsToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -8109,6 +8709,15 @@ func (c *BroadcastReceiverClient) SetResultExtras(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BroadcastReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BroadcastReceiverPendingResultClient wraps the gRPC BroadcastReceiverPendingResultService client.
 type BroadcastReceiverPendingResultClient struct {
 	svc pb.BroadcastReceiverPendingResultServiceClient
@@ -8211,6 +8820,15 @@ func (c *BroadcastReceiverPendingResultClient) SetResultExtras(ctx context.Conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BroadcastReceiverPendingResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SyncStatusObserverClient wraps the gRPC SyncStatusObserverService client.
 type SyncStatusObserverClient struct {
 	svc pb.SyncStatusObserverServiceClient
@@ -8229,6 +8847,15 @@ func (c *SyncStatusObserverClient) OnStatusChanged(ctx context.Context, arg0 int
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SyncStatusObserverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceConnectionClient wraps the gRPC ServiceConnectionService client.
@@ -8258,6 +8885,15 @@ func (c *ServiceConnectionClient) OnServiceDisconnected(ctx context.Context, arg
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceConnectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ContextParamsClient wraps the gRPC ContextParamsService client.
@@ -8295,6 +8931,15 @@ func (c *ContextParamsClient) ShouldRegisterAttributionSource(ctx context.Contex
 	resp, err := c.svc.ShouldRegisterAttributionSource(ctx, &pb.ShouldRegisterAttributionSourceRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8349,6 +8994,15 @@ func (c *ContextParamsBuilderClient) SetShouldRegisterAttributionSource(ctx cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -8408,6 +9062,17 @@ func (c *PdfPageLinkContentClient) WriteToParcel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PdfPageLinkContentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PdfPageLinkContentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PdfPageImageContentClient wraps the gRPC PdfPageImageContentService client.
 type PdfPageImageContentClient struct {
 	svc pb.PdfPageImageContentServiceClient
@@ -8450,6 +9115,17 @@ func (c *PdfPageImageContentClient) WriteToParcel(ctx context.Context, handle in
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PdfPageImageContentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PdfPageLinkContentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PdfPageTextContentClient wraps the gRPC PdfPageTextContentService client.
@@ -8507,6 +9183,17 @@ func (c *PdfPageTextContentClient) WriteToParcel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PdfPageTextContentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PdfPageLinkContentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PdfPageGotoLinkContentClient wraps the gRPC PdfPageGotoLinkContentService client.
 type PdfPageGotoLinkContentClient struct {
 	svc pb.PdfPageGotoLinkContentServiceClient
@@ -8560,6 +9247,17 @@ func (c *PdfPageGotoLinkContentClient) WriteToParcel(ctx context.Context, handle
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PdfPageGotoLinkContentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PdfPageLinkContentToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PdfPageGotoLinkContentDestinationClient wraps the gRPC PdfPageGotoLinkContentDestinationService client.
@@ -8626,4 +9324,13 @@ func (c *PdfPageGotoLinkContentDestinationClient) WriteToParcel(ctx context.Cont
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PdfPageGotoLinkContentDestinationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PdfPageGotoLinkContentDestinationToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

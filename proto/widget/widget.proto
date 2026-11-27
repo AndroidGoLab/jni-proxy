@@ -112,6 +112,14 @@ message SetZoomSpeedRequest {
 message SetZoomSpeedResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnVisibilityChangedRequest {
   bool arg0 = 1;
 }
@@ -124,6 +132,9 @@ message OnZoomRequest {
 }
 
 message OnZoomResponse {
+}
+
+message ZoomButtonsControllerOnZoomListenerToStringRequest {
 }
 
 message NewSimpleCursorAdapterRequest {
@@ -246,6 +257,9 @@ message SimpleCursorAdapterCursorToStringConverterConvertToStringRequest {
   int64 arg0 = 1;
 }
 
+message SimpleCursorAdapterCursorToStringConverterToStringRequest {
+}
+
 message SetViewValueRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -254,6 +268,9 @@ message SetViewValueRequest {
 
 message SetViewValueResponse {
   bool result = 1;
+}
+
+message SimpleCursorAdapterViewBinderToStringRequest {
 }
 
 message NewRadioGroupRequest {
@@ -380,12 +397,18 @@ message GenerateLayoutParams1_2Response {
   int64 result = 1;
 }
 
+message RadioGroupLayoutParamsToStringRequest {
+}
+
 message OnCheckedChangedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
 }
 
 message OnCheckedChangedResponse {
+}
+
+message RadioGroupOnCheckedChangeListenerToStringRequest {
 }
 
 message NewCalendarViewRequest {
@@ -654,6 +677,9 @@ message OnSelectedDayChangeRequest {
 }
 
 message OnSelectedDayChangeResponse {
+}
+
+message CalendarViewOnDateChangeListenerToStringRequest {
 }
 
 message NewEditTextRequest {
@@ -1109,6 +1135,9 @@ message GetPackedPositionTypeResponse {
   int32 result = 1;
 }
 
+message ExpandableListViewExpandableListContextMenuInfoToStringRequest {
+}
+
 message OnChildClickRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -1119,6 +1148,9 @@ message OnChildClickRequest {
 
 message OnChildClickResponse {
   bool result = 1;
+}
+
+message ExpandableListViewOnChildClickListenerToStringRequest {
 }
 
 message OnGroupClickRequest {
@@ -1132,6 +1164,9 @@ message OnGroupClickResponse {
   bool result = 1;
 }
 
+message ExpandableListViewOnGroupClickListenerToStringRequest {
+}
+
 message OnGroupCollapseRequest {
   int32 arg0 = 1;
 }
@@ -1139,11 +1174,17 @@ message OnGroupCollapseRequest {
 message OnGroupCollapseResponse {
 }
 
+message ExpandableListViewOnGroupCollapseListenerToStringRequest {
+}
+
 message OnGroupExpandRequest {
   int32 arg0 = 1;
 }
 
 message OnGroupExpandResponse {
+}
+
+message ExpandableListViewOnGroupExpandListenerToStringRequest {
 }
 
 message NewRelativeLayoutRequest {
@@ -1275,6 +1316,9 @@ message ResolveLayoutDirectionRequest {
 }
 
 message ResolveLayoutDirectionResponse {
+}
+
+message RelativeLayoutLayoutParamsToStringRequest {
 }
 
 message NewImageViewRequest {
@@ -1663,6 +1707,9 @@ message SetVisibilityRequest {
 message SetVisibilityResponse {
 }
 
+message ImageViewScaleTypeToStringRequest {
+}
+
 message ValuesRequest {
 }
 
@@ -1920,12 +1967,18 @@ message OnDismissRequest {
 message OnDismissResponse {
 }
 
+message PopupMenuOnDismissListenerToStringRequest {
+}
+
 message OnMenuItemClickRequest {
   int64 arg0 = 1;
 }
 
 message OnMenuItemClickResponse {
   bool result = 1;
+}
+
+message PopupMenuOnMenuItemClickListenerToStringRequest {
 }
 
 message AbsSpinnerAutofillRequest {
@@ -1995,6 +2048,9 @@ message AbsSpinnerSetAdapter1_1Request {
 }
 
 message AbsSpinnerGetAdapter0_1Request {
+}
+
+message AbsSpinnerToStringRequest {
 }
 
 message NewGridViewRequest {
@@ -3254,6 +3310,12 @@ message AbsListViewGenerateLayoutParams1_1Request {
   int64 arg0 = 1;
 }
 
+message AbsListViewToStringRequest {
+}
+
+message AbsListViewLayoutParamsToStringRequest {
+}
+
 message OnItemCheckedStateChangedRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -3262,6 +3324,9 @@ message OnItemCheckedStateChangedRequest {
 }
 
 message OnItemCheckedStateChangedResponse {
+}
+
+message AbsListViewMultiChoiceModeListenerToStringRequest {
 }
 
 message OnScrollRequest {
@@ -3282,6 +3347,9 @@ message OnScrollStateChangedRequest {
 message OnScrollStateChangedResponse {
 }
 
+message AbsListViewOnScrollListenerToStringRequest {
+}
+
 message OnMovedToScrapHeapRequest {
   int64 arg0 = 1;
 }
@@ -3289,11 +3357,17 @@ message OnMovedToScrapHeapRequest {
 message OnMovedToScrapHeapResponse {
 }
 
+message AbsListViewRecyclerListenerToStringRequest {
+}
+
 message AdjustListItemSelectionBoundsRequest {
   int64 arg0 = 1;
 }
 
 message AdjustListItemSelectionBoundsResponse {
+}
+
+message AbsListViewSelectionBoundsAdjusterToStringRequest {
 }
 
 message NewAdapterViewFlipperRequest {
@@ -3426,6 +3500,9 @@ message SetViewResourceRequest {
 }
 
 message SetViewResourceResponse {
+}
+
+message ResourceCursorAdapterToStringRequest {
 }
 
 message NewMagnifierRequest {
@@ -3649,6 +3726,9 @@ message SetSourceBoundsRequest {
 
 message SetSourceBoundsResponse {
   int64 result = 1;
+}
+
+message MagnifierBuilderToStringRequest {
 }
 
 message NewTextViewRequest {
@@ -5902,6 +5982,9 @@ message TextViewShowContextMenu2_1Request {
   float arg1 = 3;
 }
 
+message TextViewBufferTypeToStringRequest {
+}
+
 message TextViewOnEditorActionListenerOnEditorActionRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -5912,11 +5995,10 @@ message TextViewOnEditorActionListenerOnEditorActionResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message TextViewOnEditorActionListenerToStringRequest {
 }
 
-message ToStringResponse {
-  string result = 1;
+message TextViewSavedStateToStringRequest {
 }
 
 message WriteToParcelRequest {
@@ -5934,6 +6016,9 @@ message AdvanceResponse {
 }
 
 message AdvanceableFyiWillBeAdvancedByHostKThxRequest {
+}
+
+message AdvanceableToStringRequest {
 }
 
 message NewOverScrollerRequest {
@@ -6155,6 +6240,9 @@ message NewGroupViewResponse {
   int64 result = 1;
 }
 
+message ResourceCursorTreeAdapterToStringRequest {
+}
+
 message NewQuickContactBadgeRequest {
   int64 arg0 = 1;
 }
@@ -6316,6 +6404,9 @@ message OnShareTargetSelectedRequest {
 
 message OnShareTargetSelectedResponse {
   bool result = 1;
+}
+
+message ShareActionProviderOnShareTargetSelectedListenerToStringRequest {
 }
 
 message NewTextSwitcherRequest {
@@ -6484,12 +6575,24 @@ message Filter2_1Request {
 message Filter2_1Response {
 }
 
+message FilterToStringRequest {
+}
+
+message FilterFilterListenerToStringRequest {
+}
+
+message FilterFilterResultsToStringRequest {
+}
+
 message RunQueryRequest {
   string arg0 = 1;
 }
 
 message RunQueryResponse {
   int64 result = 1;
+}
+
+message FilterQueryProviderToStringRequest {
 }
 
 message SectionIndexerGetPositionForSectionRequest {
@@ -6501,6 +6604,9 @@ message SectionIndexerGetSectionForPositionRequest {
 }
 
 message SectionIndexerGetSectionsRequest {
+}
+
+message SectionIndexerToStringRequest {
 }
 
 message NewCheckBoxRequest {
@@ -6542,6 +6648,9 @@ message GetGroupTypeCountResponse {
   int32 result = 1;
 }
 
+message HeterogeneousExpandableListToStringRequest {
+}
+
 message AreAllItemsEnabledRequest {
 }
 
@@ -6557,11 +6666,17 @@ message IsEnabledResponse {
   bool result = 1;
 }
 
+message ListAdapterToStringRequest {
+}
+
 message GetWrappedAdapterRequest {
 }
 
 message GetWrappedAdapterResponse {
   int64 result = 1;
+}
+
+message WrapperListAdapterToStringRequest {
 }
 
 message NewTextClockRequest {
@@ -6811,6 +6926,9 @@ message SetTickMarkTintModeRequest {
 }
 
 message SetTickMarkTintModeResponse {
+}
+
+message AbsSeekBarToStringRequest {
 }
 
 message NewProgressBarRequest {
@@ -7131,6 +7249,9 @@ message GetDropDownViewThemeRequest {
 
 message GetDropDownViewThemeResponse {
   int64 result = 1;
+}
+
+message ThemedSpinnerAdapterToStringRequest {
 }
 
 message NewDialerFilterRequest {
@@ -7640,6 +7761,9 @@ message OnDateChangedRequest {
 message OnDateChangedResponse {
 }
 
+message DatePickerOnDateChangedListenerToStringRequest {
+}
+
 message NewViewAnimatorRequest {
   int64 arg0 = 1;
 }
@@ -7954,6 +8078,21 @@ message AdapterViewSetSelectionRequest {
   int32 arg0 = 1;
 }
 
+message AdapterViewToStringRequest {
+}
+
+message AdapterViewAdapterContextMenuInfoToStringRequest {
+}
+
+message AdapterViewOnItemClickListenerToStringRequest {
+}
+
+message AdapterViewOnItemLongClickListenerToStringRequest {
+}
+
+message AdapterViewOnItemSelectedListenerToStringRequest {
+}
+
 message NewArrayAdapterRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -8078,6 +8217,9 @@ message CreateFromResourceResponse {
 }
 
 message FilterableGetFilterRequest {
+}
+
+message FilterableToStringRequest {
 }
 
 message NewHeaderViewListAdapterRequest {
@@ -8253,6 +8395,9 @@ message SimpleAdapterViewBinderSetViewValueRequest {
   string arg2 = 3;
 }
 
+message SimpleAdapterViewBinderToStringRequest {
+}
+
 message NewMultiAutoCompleteTextViewRequest {
   int64 arg0 = 1;
 }
@@ -8308,6 +8453,12 @@ message TerminateTokenRequest {
 
 message TerminateTokenResponse {
   int64 result = 1;
+}
+
+message MultiAutoCompleteTextViewCommaTokenizerToStringRequest {
+}
+
+message MultiAutoCompleteTextViewTokenizerToStringRequest {
 }
 
 message NewAnalogClockRequest {
@@ -8610,9 +8761,15 @@ message ToggleRequest {
 message ToggleResponse {
 }
 
+message CompoundButtonToStringRequest {
+}
+
 message CompoundButtonOnCheckedChangeListenerOnCheckedChangedRequest {
   int64 arg0 = 1;
   bool arg1 = 2;
+}
+
+message CompoundButtonOnCheckedChangeListenerToStringRequest {
 }
 
 message CursorAdapterBindViewRequest {
@@ -8689,6 +8846,9 @@ message SetFilterQueryProviderResponse {
 
 message CursorAdapterSwapCursorRequest {
   int64 arg0 = 1;
+}
+
+message CursorAdapterToStringRequest {
 }
 
 message NewEdgeEffectRequest {
@@ -9005,12 +9165,18 @@ message FormatResponse {
   string result = 1;
 }
 
+message NumberPickerFormatterToStringRequest {
+}
+
 message OnScrollStateChangeRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
 }
 
 message OnScrollStateChangeResponse {
+}
+
+message NumberPickerOnScrollListenerToStringRequest {
 }
 
 message OnValueChangeRequest {
@@ -9020,6 +9186,9 @@ message OnValueChangeRequest {
 }
 
 message OnValueChangeResponse {
+}
+
+message NumberPickerOnValueChangeListenerToStringRequest {
 }
 
 message GetChildRequest {
@@ -9148,6 +9317,9 @@ message ExpandableListAdapterUnregisterDataSetObserverRequest {
   int64 arg0 = 1;
 }
 
+message ExpandableListAdapterToStringRequest {
+}
+
 message BaseAdapterGetAutofillOptionsRequest {
 }
 
@@ -9192,6 +9364,9 @@ message SetAutofillOptionsResponse {
 
 message BaseAdapterUnregisterDataSetObserverRequest {
   int64 arg0 = 1;
+}
+
+message BaseAdapterToStringRequest {
 }
 
 message NewGalleryRequest {
@@ -9329,6 +9504,9 @@ message GalleryShowContextMenuForChild3_1Request {
   int64 arg0 = 2;
   float arg1 = 3;
   float arg2 = 4;
+}
+
+message GalleryLayoutParamsToStringRequest {
 }
 
 message NewTabWidgetRequest {
@@ -9517,6 +9695,9 @@ message AdapterUnregisterDataSetObserverRequest {
   int64 arg0 = 1;
 }
 
+message AdapterToStringRequest {
+}
+
 message NewTabHostRequest {
   int64 arg0 = 1;
 }
@@ -9640,12 +9821,18 @@ message OnTabChangedRequest {
 message OnTabChangedResponse {
 }
 
+message TabHostOnTabChangeListenerToStringRequest {
+}
+
 message CreateTabContentRequest {
   string arg0 = 1;
 }
 
 message CreateTabContentResponse {
   int64 result = 1;
+}
+
+message TabHostTabContentFactoryToStringRequest {
 }
 
 message GetTagRequest {
@@ -9702,6 +9889,9 @@ message SetIndicator2_2Request {
 
 message SetIndicator2_2Response {
   int64 result = 1;
+}
+
+message TabHostTabSpecToStringRequest {
 }
 
 message NewTimePickerRequest {
@@ -9821,6 +10011,9 @@ message OnTimeChangedRequest {
 message OnTimeChangedResponse {
 }
 
+message TimePickerOnTimeChangedListenerToStringRequest {
+}
+
 message NewFrameLayoutRequest {
   int64 arg0 = 1;
 }
@@ -9861,6 +10054,9 @@ message SetMeasureAllChildrenRequest {
 message SetMeasureAllChildrenResponse {
 }
 
+message FrameLayoutLayoutParamsToStringRequest {
+}
+
 message NewButtonRequest {
   int64 arg0 = 1;
 }
@@ -9871,6 +10067,9 @@ message NewButtonResponse {
 
 message CheckableSetCheckedRequest {
   bool arg0 = 1;
+}
+
+message CheckableToStringRequest {
 }
 
 message NewStackViewRequest {
@@ -9971,6 +10170,12 @@ message ShowOverflowMenuResponse {
   bool result = 1;
 }
 
+message ActionMenuViewLayoutParamsToStringRequest {
+}
+
+message ActionMenuViewOnMenuItemClickListenerToStringRequest {
+}
+
 message NewTwoLineListItemRequest {
   int64 arg0 = 1;
 }
@@ -10018,6 +10223,9 @@ message GetVirtualChildCountRequest {
 
 message GetVirtualChildCountResponse {
   int32 result = 1;
+}
+
+message TableRowLayoutParamsToStringRequest {
 }
 
 message NewGridLayoutRequest {
@@ -10240,6 +10448,9 @@ message Spec3_7Response {
   int64 result = 1;
 }
 
+message GridLayoutAlignmentToStringRequest {
+}
+
 message EqualsRequest {
   int64 arg0 = 1;
 }
@@ -10257,6 +10468,12 @@ message HashCodeResponse {
 
 message GridLayoutLayoutParamsSetGravityRequest {
   int32 arg0 = 1;
+}
+
+message GridLayoutLayoutParamsToStringRequest {
+}
+
+message GridLayoutSpecToStringRequest {
 }
 
 message NewImageSwitcherRequest {
@@ -10803,10 +11020,16 @@ message OnDrawerClosedRequest {
 message OnDrawerClosedResponse {
 }
 
+message SlidingDrawerOnDrawerCloseListenerToStringRequest {
+}
+
 message OnDrawerOpenedRequest {
 }
 
 message OnDrawerOpenedResponse {
+}
+
+message SlidingDrawerOnDrawerOpenListenerToStringRequest {
 }
 
 message OnScrollEndedRequest {
@@ -10819,6 +11042,9 @@ message OnScrollStartedRequest {
 }
 
 message OnScrollStartedResponse {
+}
+
+message SlidingDrawerOnDrawerScrollListenerToStringRequest {
 }
 
 message NewRemoteViewsRequest {
@@ -11687,6 +11913,12 @@ message Clone0_1Response {
   int64 result = 1;
 }
 
+message RemoteViewsActionExceptionToStringRequest {
+}
+
+message RemoteViewsDrawInstructionsToStringRequest {
+}
+
 message GetSupportedVersionRequest {
 }
 
@@ -11722,6 +11954,9 @@ message RemoteViewsRemoteCollectionItemsGetViewTypeCountRequest {
 message RemoteViewsRemoteCollectionItemsHasStableIdsRequest {
 }
 
+message RemoteViewsRemoteCollectionItemsToStringRequest {
+}
+
 message AddSharedElementRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -11729,6 +11964,9 @@ message AddSharedElementRequest {
 
 message AddSharedElementResponse {
   int64 result = 1;
+}
+
+message RemoteViewsRemoteResponseToStringRequest {
 }
 
 message FromFillInIntentRequest {
@@ -11747,6 +11985,9 @@ message FromPendingIntentResponse {
   int64 result = 1;
 }
 
+message RemoteViewsRemoteViewToStringRequest {
+}
+
 message GetOutlineRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -11762,6 +12003,9 @@ message GetRadiusResponse {
   float result = 1;
 }
 
+message RemoteViewsRemoteViewOutlineProviderToStringRequest {
+}
+
 message BaseExpandableListAdapterIsEmptyRequest {
 }
 
@@ -11774,6 +12018,9 @@ message BaseExpandableListAdapterRegisterDataSetObserverRequest {
 
 message BaseExpandableListAdapterUnregisterDataSetObserverRequest {
   int64 arg0 = 1;
+}
+
+message BaseExpandableListAdapterToStringRequest {
 }
 
 message NewChronometerRequest {
@@ -11885,6 +12132,9 @@ message OnChronometerTickRequest {
 message OnChronometerTickResponse {
 }
 
+message ChronometerOnChronometerTickListenerToStringRequest {
+}
+
 message SimpleCursorTreeAdapterGetViewBinderRequest {
 }
 
@@ -11897,10 +12147,19 @@ message SimpleCursorTreeAdapterSetViewTextRequest {
   string arg1 = 2;
 }
 
+message SimpleCursorTreeAdapterToStringRequest {
+}
+
+message SimpleCursorTreeAdapterViewBinderToStringRequest {
+}
+
 message SpinnerAdapterGetDropDownViewRequest {
   int32 arg0 = 1;
   int64 arg1 = 2;
   int64 arg2 = 3;
+}
+
+message SpinnerAdapterToStringRequest {
 }
 
 message NewPopupWindowRequest {
@@ -12283,6 +12542,9 @@ message Update5_5Response {
 }
 
 message PopupWindowOnDismissListenerOnDismissRequest {
+}
+
+message PopupWindowOnDismissListenerToStringRequest {
 }
 
 message NewToolbarRequest {
@@ -12739,6 +13001,12 @@ message SetTitleTextColorRequest {
 message SetTitleTextColorResponse {
 }
 
+message ToolbarLayoutParamsToStringRequest {
+}
+
+message ToolbarOnMenuItemClickListenerToStringRequest {
+}
+
 message OnBindRequest {
   int64 arg0 = 1;
 }
@@ -12753,6 +13021,9 @@ message OnGetViewFactoryRequest {
 
 message OnGetViewFactoryResponse {
   int64 result = 1;
+}
+
+message RemoteViewsServiceToStringRequest {
 }
 
 message RemoteViewsServiceRemoteViewsFactoryGetItemIdRequest {
@@ -12796,6 +13067,9 @@ message OnDestroyRequest {
 }
 
 message OnDestroyResponse {
+}
+
+message RemoteViewsServiceRemoteViewsFactoryToStringRequest {
 }
 
 message NewZoomControlsRequest {
@@ -12971,6 +13245,9 @@ message SetWeightSumRequest {
 }
 
 message SetWeightSumResponse {
+}
+
+message LinearLayoutLayoutParamsToStringRequest {
 }
 
 message NewSearchViewRequest {
@@ -13193,6 +13470,9 @@ message OnCloseResponse {
   bool result = 1;
 }
 
+message SearchViewOnCloseListenerToStringRequest {
+}
+
 message OnQueryTextChangeRequest {
   string arg0 = 1;
 }
@@ -13209,6 +13489,9 @@ message OnQueryTextSubmitResponse {
   bool result = 1;
 }
 
+message SearchViewOnQueryTextListenerToStringRequest {
+}
+
 message OnSuggestionClickRequest {
   int32 arg0 = 1;
 }
@@ -13223,6 +13506,9 @@ message OnSuggestionSelectRequest {
 
 message OnSuggestionSelectResponse {
   bool result = 1;
+}
+
+message SearchViewOnSuggestionListenerToStringRequest {
 }
 
 message NewRadioButtonRequest {
@@ -13331,6 +13617,9 @@ message SetStretchAllColumnsRequest {
 message SetStretchAllColumnsResponse {
 }
 
+message TableLayoutLayoutParamsToStringRequest {
+}
+
 message NewSpaceRequest {
   int64 arg0 = 1;
 }
@@ -13436,6 +13725,9 @@ message OnRatingChangedRequest {
 message OnRatingChangedResponse {
 }
 
+message RatingBarOnRatingBarChangeListenerToStringRequest {
+}
+
 message AdapterViewAnimatorFyiWillBeAdvancedByHostKThxRequest {
 }
 
@@ -13529,6 +13821,9 @@ message AdapterViewAnimatorShowNextRequest {
 }
 
 message AdapterViewAnimatorShowPreviousRequest {
+}
+
+message AdapterViewAnimatorToStringRequest {
 }
 
 message NewMediaControllerRequest {
@@ -13646,6 +13941,9 @@ message SeekToResponse {
 message MediaControllerMediaPlayerControlStartRequest {
 }
 
+message MediaControllerMediaPlayerControlToStringRequest {
+}
+
 message NewViewSwitcherRequest {
   int64 arg0 = 1;
 }
@@ -13682,6 +13980,9 @@ message MakeViewRequest {
 
 message MakeViewResponse {
   int64 result = 1;
+}
+
+message ViewSwitcherViewFactoryToStringRequest {
 }
 
 message NewSimpleExpandableListAdapterRequest {
@@ -13774,6 +14075,9 @@ message NewAbsoluteLayoutRequest {
 
 message NewAbsoluteLayoutResponse {
   int64 result = 1;
+}
+
+message AbsoluteLayoutLayoutParamsToStringRequest {
 }
 
 message NewAutoCompleteTextViewRequest {
@@ -14000,6 +14304,9 @@ message ShowDropDownResponse {
 message AutoCompleteTextViewOnDismissListenerOnDismissRequest {
 }
 
+message AutoCompleteTextViewOnDismissListenerToStringRequest {
+}
+
 message FixTextRequest {
   string arg0 = 1;
 }
@@ -14014,6 +14321,9 @@ message IsValidRequest {
 
 message IsValidResponse {
   bool result = 1;
+}
+
+message AutoCompleteTextViewValidatorToStringRequest {
 }
 
 message NewVideoViewRequest {
@@ -14247,6 +14557,9 @@ message GetChild2_1Request {
 
 message GetChild2_1Response {
   int64 result = 1;
+}
+
+message CursorTreeAdapterToStringRequest {
 }
 
 message NewDigitalClockRequest {
@@ -14507,6 +14820,9 @@ message SetSelectionAfterHeaderViewRequest {
 message SetSelectionAfterHeaderViewResponse {
 }
 
+message ListViewFixedViewInfoToStringRequest {
+}
+
 message NewSeekBarRequest {
   int64 arg0 = 1;
 }
@@ -14546,6 +14862,9 @@ message OnStopTrackingTouchRequest {
 message OnStopTrackingTouchResponse {
 }
 
+message SeekBarOnSeekBarChangeListenerToStringRequest {
+}
+
 message NewImageButtonRequest {
   int64 arg0 = 1;
 }
@@ -14576,11 +14895,13 @@ service ZoomButtonsControllerService {
   rpc SetZoomInEnabled (SetZoomInEnabledRequest) returns (SetZoomInEnabledResponse);
   rpc SetZoomOutEnabled (SetZoomOutEnabledRequest) returns (SetZoomOutEnabledResponse);
   rpc SetZoomSpeed (SetZoomSpeedRequest) returns (SetZoomSpeedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ZoomButtonsControllerOnZoomListenerService {
   rpc OnVisibilityChanged (OnVisibilityChangedRequest) returns (OnVisibilityChangedResponse);
   rpc OnZoom (OnZoomRequest) returns (OnZoomResponse);
+  rpc ToString (ZoomButtonsControllerOnZoomListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleCursorAdapterService {
@@ -14597,14 +14918,17 @@ service SimpleCursorAdapterService {
   rpc SetViewImage (SetViewImageRequest) returns (SetViewImageResponse);
   rpc SetViewText (SetViewTextRequest) returns (SetViewTextResponse);
   rpc SwapCursor (SwapCursorRequest) returns (SwapCursorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleCursorAdapterCursorToStringConverterService {
   rpc ConvertToString (SimpleCursorAdapterCursorToStringConverterConvertToStringRequest) returns (ConvertToStringResponse);
+  rpc ToString (SimpleCursorAdapterCursorToStringConverterToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleCursorAdapterViewBinderService {
   rpc SetViewValue (SetViewValueRequest) returns (SetViewValueResponse);
+  rpc ToString (SimpleCursorAdapterViewBinderToStringRequest) returns (ToStringResponse);
 }
 
 service RadioGroupService {
@@ -14623,10 +14947,16 @@ service RadioGroupService {
   rpc SetOnHierarchyChangeListener (SetOnHierarchyChangeListenerRequest) returns (SetOnHierarchyChangeListenerResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
   rpc GenerateLayoutParams1_2 (GenerateLayoutParams1_2Request) returns (GenerateLayoutParams1_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RadioGroupLayoutParamsService {
+  rpc ToString (RadioGroupLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service RadioGroupOnCheckedChangeListenerService {
   rpc OnCheckedChanged (OnCheckedChangedRequest) returns (OnCheckedChangedResponse);
+  rpc ToString (RadioGroupOnCheckedChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service CalendarViewService {
@@ -14663,10 +14993,12 @@ service CalendarViewService {
   rpc SetWeekDayTextAppearance (SetWeekDayTextAppearanceRequest) returns (SetWeekDayTextAppearanceResponse);
   rpc SetWeekNumberColor (SetWeekNumberColorRequest) returns (SetWeekNumberColorResponse);
   rpc SetWeekSeparatorLineColor (SetWeekSeparatorLineColorRequest) returns (SetWeekSeparatorLineColorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CalendarViewOnDateChangeListenerService {
   rpc OnSelectedDayChange (OnSelectedDayChangeRequest) returns (OnSelectedDayChangeResponse);
+  rpc ToString (CalendarViewOnDateChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service EditTextService {
@@ -14685,6 +15017,7 @@ service EditTextService {
   rpc SetStyleShortcutsEnabled (SetStyleShortcutsEnabledRequest) returns (SetStyleShortcutsEnabledResponse);
   rpc SetText (SetTextRequest) returns (SetTextResponse);
   rpc GetText0_1 (GetText0_1Request) returns (GetText0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListViewService {
@@ -14723,6 +15056,7 @@ service ExpandableListViewService {
   rpc SetSelectedGroup (SetSelectedGroupRequest) returns (SetSelectedGroupResponse);
   rpc SetAdapter1_2 (SetAdapter1_2Request) returns (SetAdapter1_2Response);
   rpc GetAdapter0_1 (GetAdapter0_1Request) returns (GetAdapter0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetPackedPositionChild (GetPackedPositionChildRequest) returns (GetPackedPositionChildResponse);
   rpc GetPackedPositionForChild (GetPackedPositionForChildRequest) returns (GetPackedPositionForChildResponse);
   rpc GetPackedPositionForGroup (GetPackedPositionForGroupRequest) returns (GetPackedPositionForGroupResponse);
@@ -14730,20 +15064,28 @@ service ExpandableListViewService {
   rpc GetPackedPositionType (GetPackedPositionTypeRequest) returns (GetPackedPositionTypeResponse);
 }
 
+service ExpandableListViewExpandableListContextMenuInfoService {
+  rpc ToString (ExpandableListViewExpandableListContextMenuInfoToStringRequest) returns (ToStringResponse);
+}
+
 service ExpandableListViewOnChildClickListenerService {
   rpc OnChildClick (OnChildClickRequest) returns (OnChildClickResponse);
+  rpc ToString (ExpandableListViewOnChildClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListViewOnGroupClickListenerService {
   rpc OnGroupClick (OnGroupClickRequest) returns (OnGroupClickResponse);
+  rpc ToString (ExpandableListViewOnGroupClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListViewOnGroupCollapseListenerService {
   rpc OnGroupCollapse (OnGroupCollapseRequest) returns (OnGroupCollapseResponse);
+  rpc ToString (ExpandableListViewOnGroupCollapseListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListViewOnGroupExpandListenerService {
   rpc OnGroupExpand (OnGroupExpandRequest) returns (OnGroupExpandResponse);
+  rpc ToString (ExpandableListViewOnGroupExpandListenerToStringRequest) returns (ToStringResponse);
 }
 
 service RelativeLayoutService {
@@ -14760,6 +15102,7 @@ service RelativeLayoutService {
   rpc SetVerticalGravity (SetVerticalGravityRequest) returns (SetVerticalGravityResponse);
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RelativeLayoutLayoutParamsService {
@@ -14770,6 +15113,7 @@ service RelativeLayoutLayoutParamsService {
   rpc GetRules (GetRulesRequest) returns (GetRulesResponse);
   rpc RemoveRule (RemoveRuleRequest) returns (RemoveRuleResponse);
   rpc ResolveLayoutDirection (ResolveLayoutDirectionRequest) returns (ResolveLayoutDirectionResponse);
+  rpc ToString (RelativeLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service ImageViewService {
@@ -14824,9 +15168,11 @@ service ImageViewService {
   rpc SetScaleType (SetScaleTypeRequest) returns (SetScaleTypeResponse);
   rpc SetSelected (SetSelectedRequest) returns (SetSelectedResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ImageViewScaleTypeService {
+  rpc ToString (ImageViewScaleTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
@@ -14860,6 +15206,7 @@ service SpinnerService {
   rpc SetPrompt (SetPromptRequest) returns (SetPromptResponse);
   rpc SetPromptId (SetPromptIdRequest) returns (SetPromptIdResponse);
   rpc SetAdapter1_1 (SetAdapter1_1Request) returns (SetAdapter1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PopupMenuService {
@@ -14875,14 +15222,17 @@ service PopupMenuService {
   rpc SetOnDismissListener (SetOnDismissListenerRequest) returns (SetOnDismissListenerResponse);
   rpc SetOnMenuItemClickListener (SetOnMenuItemClickListenerRequest) returns (SetOnMenuItemClickListenerResponse);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PopupMenuOnDismissListenerService {
   rpc OnDismiss (OnDismissRequest) returns (OnDismissResponse);
+  rpc ToString (PopupMenuOnDismissListenerToStringRequest) returns (ToStringResponse);
 }
 
 service PopupMenuOnMenuItemClickListenerService {
   rpc OnMenuItemClick (OnMenuItemClickRequest) returns (OnMenuItemClickResponse);
+  rpc ToString (PopupMenuOnMenuItemClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AbsSpinnerService {
@@ -14902,6 +15252,7 @@ service AbsSpinnerService {
   rpc SetSelection2_1 (AbsSpinnerSetSelection2_1Request) returns (SetSelection2_1Response);
   rpc SetAdapter1_1 (AbsSpinnerSetAdapter1_1Request) returns (SetAdapter1_1Response);
   rpc GetAdapter0_1 (AbsSpinnerGetAdapter0_1Request) returns (GetAdapter0_1Response);
+  rpc ToString (AbsSpinnerToStringRequest) returns (ToStringResponse);
 }
 
 service GridViewService {
@@ -14933,6 +15284,7 @@ service GridViewService {
   rpc SmoothScrollToPosition (SmoothScrollToPositionRequest) returns (SmoothScrollToPositionResponse);
   rpc SetAdapter1_1 (SetAdapter1_1Request) returns (SetAdapter1_1Response);
   rpc GetAdapter0_1 (GetAdapter0_1Request) returns (GetAdapter0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScrollViewService {
@@ -14977,6 +15329,7 @@ service ScrollViewService {
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
   rpc SmoothScrollBy (SmoothScrollByRequest) returns (SmoothScrollByResponse);
   rpc SmoothScrollTo (SmoothScrollToRequest) returns (SmoothScrollToResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ZoomButtonService {
@@ -14988,6 +15341,7 @@ service ZoomButtonService {
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc SetEnabled (SetEnabledRequest) returns (SetEnabledResponse);
   rpc SetZoomSpeed (SetZoomSpeedRequest) returns (SetZoomSpeedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbsListViewService {
@@ -15107,23 +15461,32 @@ service AbsListViewService {
   rpc VerifyDrawable (VerifyDrawableRequest) returns (VerifyDrawableResponse);
   rpc SetAdapter1_1 (AbsListViewSetAdapter1_1Request) returns (SetAdapter1_1Response);
   rpc GenerateLayoutParams1_1 (AbsListViewGenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (AbsListViewToStringRequest) returns (ToStringResponse);
+}
+
+service AbsListViewLayoutParamsService {
+  rpc ToString (AbsListViewLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service AbsListViewMultiChoiceModeListenerService {
   rpc OnItemCheckedStateChanged (OnItemCheckedStateChangedRequest) returns (OnItemCheckedStateChangedResponse);
+  rpc ToString (AbsListViewMultiChoiceModeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AbsListViewOnScrollListenerService {
   rpc OnScroll (OnScrollRequest) returns (OnScrollResponse);
   rpc OnScrollStateChanged (OnScrollStateChangedRequest) returns (OnScrollStateChangedResponse);
+  rpc ToString (AbsListViewOnScrollListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AbsListViewRecyclerListenerService {
   rpc OnMovedToScrapHeap (OnMovedToScrapHeapRequest) returns (OnMovedToScrapHeapResponse);
+  rpc ToString (AbsListViewRecyclerListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AbsListViewSelectionBoundsAdjusterService {
   rpc AdjustListItemSelectionBounds (AdjustListItemSelectionBoundsRequest) returns (AdjustListItemSelectionBoundsResponse);
+  rpc ToString (AbsListViewSelectionBoundsAdjusterToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterViewFlipperService {
@@ -15140,6 +15503,7 @@ service AdapterViewFlipperService {
   rpc ShowPrevious (ShowPreviousRequest) returns (ShowPreviousResponse);
   rpc StartFlipping (StartFlippingRequest) returns (StartFlippingResponse);
   rpc StopFlipping (StopFlippingRequest) returns (StopFlippingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResourceCursorAdapterService {
@@ -15148,6 +15512,7 @@ service ResourceCursorAdapterService {
   rpc SetDropDownViewResource (SetDropDownViewResourceRequest) returns (SetDropDownViewResourceResponse);
   rpc SetDropDownViewTheme (SetDropDownViewThemeRequest) returns (SetDropDownViewThemeResponse);
   rpc SetViewResource (SetViewResourceRequest) returns (SetViewResourceResponse);
+  rpc ToString (ResourceCursorAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service MagnifierService {
@@ -15170,6 +15535,7 @@ service MagnifierService {
   rpc Show2 (Show2Request) returns (Show2Response);
   rpc Show4_1 (Show4_1Request) returns (Show4_1Response);
   rpc Update (UpdateRequest) returns (UpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MagnifierBuilderService {
@@ -15182,6 +15548,7 @@ service MagnifierBuilderService {
   rpc SetOverlay (SetOverlayRequest) returns (SetOverlayResponse);
   rpc SetSize (SetSizeRequest) returns (SetSizeResponse);
   rpc SetSourceBounds (SetSourceBoundsRequest) returns (SetSourceBoundsResponse);
+  rpc ToString (MagnifierBuilderToStringRequest) returns (ToStringResponse);
 }
 
 service TextViewService {
@@ -15493,25 +15860,29 @@ service TextViewService {
   rpc SetWidth (SetWidthRequest) returns (SetWidthResponse);
   rpc ShowContextMenu0 (TextViewShowContextMenu0Request) returns (ShowContextMenu0Response);
   rpc ShowContextMenu2_1 (TextViewShowContextMenu2_1Request) returns (ShowContextMenu2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextViewBufferTypeService {
+  rpc ToString (TextViewBufferTypeToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
 service TextViewOnEditorActionListenerService {
   rpc OnEditorAction (TextViewOnEditorActionListenerOnEditorActionRequest) returns (TextViewOnEditorActionListenerOnEditorActionResponse);
+  rpc ToString (TextViewOnEditorActionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TextViewSavedStateService {
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (TextViewSavedStateToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service AdvanceableService {
   rpc Advance (AdvanceRequest) returns (AdvanceResponse);
   rpc FyiWillBeAdvancedByHostKThx (AdvanceableFyiWillBeAdvancedByHostKThxRequest) returns (FyiWillBeAdvancedByHostKThxResponse);
+  rpc ToString (AdvanceableToStringRequest) returns (ToStringResponse);
 }
 
 service OverScrollerService {
@@ -15536,11 +15907,13 @@ service OverScrollerService {
   rpc SpringBack (SpringBackRequest) returns (SpringBackResponse);
   rpc StartScroll4 (StartScroll4Request) returns (StartScroll4Response);
   rpc StartScroll5_1 (StartScroll5_1Request) returns (StartScroll5_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResourceCursorTreeAdapterService {
   rpc NewChildView (NewChildViewRequest) returns (NewChildViewResponse);
   rpc NewGroupView (NewGroupViewRequest) returns (NewGroupViewResponse);
+  rpc ToString (ResourceCursorTreeAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service QuickContactBadgeService {
@@ -15558,6 +15931,7 @@ service QuickContactBadgeService {
   rpc SetMode (SetModeRequest) returns (SetModeResponse);
   rpc SetOverlay (QuickContactBadgeSetOverlayRequest) returns (QuickContactBadgeSetOverlayResponse);
   rpc SetPrioritizedMimeType (SetPrioritizedMimeTypeRequest) returns (SetPrioritizedMimeTypeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ShareActionProviderService {
@@ -15568,10 +15942,12 @@ service ShareActionProviderService {
   rpc SetOnShareTargetSelectedListener (SetOnShareTargetSelectedListenerRequest) returns (SetOnShareTargetSelectedListenerResponse);
   rpc SetShareHistoryFileName (SetShareHistoryFileNameRequest) returns (SetShareHistoryFileNameResponse);
   rpc SetShareIntent (SetShareIntentRequest) returns (SetShareIntentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ShareActionProviderOnShareTargetSelectedListenerService {
   rpc OnShareTargetSelected (OnShareTargetSelectedRequest) returns (OnShareTargetSelectedResponse);
+  rpc ToString (ShareActionProviderOnShareTargetSelectedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TextSwitcherService {
@@ -15580,6 +15956,7 @@ service TextSwitcherService {
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc SetCurrentText (SetCurrentTextRequest) returns (SetCurrentTextResponse);
   rpc SetText (TextSwitcherSetTextRequest) returns (SetTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AlphabetIndexerService {
@@ -15590,6 +15967,7 @@ service AlphabetIndexerService {
   rpc OnChanged (OnChangedRequest) returns (OnChangedResponse);
   rpc OnInvalidated (OnInvalidatedRequest) returns (OnInvalidatedResponse);
   rpc SetCursor (SetCursorRequest) returns (SetCursorResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ToggleButtonService {
@@ -15602,31 +15980,41 @@ service ToggleButtonService {
   rpc SetChecked (SetCheckedRequest) returns (SetCheckedResponse);
   rpc SetTextOff (SetTextOffRequest) returns (SetTextOffResponse);
   rpc SetTextOn (SetTextOnRequest) returns (SetTextOnResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FilterService {
   rpc ConvertResultToString (ConvertResultToStringRequest) returns (ConvertResultToStringResponse);
   rpc Filter1 (Filter1Request) returns (Filter1Response);
   rpc Filter2_1 (Filter2_1Request) returns (Filter2_1Response);
+  rpc ToString (FilterToStringRequest) returns (ToStringResponse);
 }
 
 service FilterFilterListenerService {
   rpc OnFilterComplete (OnFilterCompleteRequest) returns (OnFilterCompleteResponse);
+  rpc ToString (FilterFilterListenerToStringRequest) returns (ToStringResponse);
+}
+
+service FilterFilterResultsService {
+  rpc ToString (FilterFilterResultsToStringRequest) returns (ToStringResponse);
 }
 
 service FilterQueryProviderService {
   rpc RunQuery (RunQueryRequest) returns (RunQueryResponse);
+  rpc ToString (FilterQueryProviderToStringRequest) returns (ToStringResponse);
 }
 
 service SectionIndexerService {
   rpc GetPositionForSection (SectionIndexerGetPositionForSectionRequest) returns (GetPositionForSectionResponse);
   rpc GetSectionForPosition (SectionIndexerGetSectionForPositionRequest) returns (GetSectionForPositionResponse);
   rpc GetSections (SectionIndexerGetSectionsRequest) returns (GetSectionsResponse);
+  rpc ToString (SectionIndexerToStringRequest) returns (ToStringResponse);
 }
 
 service CheckBoxService {
   rpc NewCheckBox (NewCheckBoxRequest) returns (NewCheckBoxResponse);
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HeterogeneousExpandableListService {
@@ -15634,15 +16022,18 @@ service HeterogeneousExpandableListService {
   rpc GetChildTypeCount (GetChildTypeCountRequest) returns (GetChildTypeCountResponse);
   rpc GetGroupType (GetGroupTypeRequest) returns (GetGroupTypeResponse);
   rpc GetGroupTypeCount (GetGroupTypeCountRequest) returns (GetGroupTypeCountResponse);
+  rpc ToString (HeterogeneousExpandableListToStringRequest) returns (ToStringResponse);
 }
 
 service ListAdapterService {
   rpc AreAllItemsEnabled (AreAllItemsEnabledRequest) returns (AreAllItemsEnabledResponse);
   rpc IsEnabled (IsEnabledRequest) returns (IsEnabledResponse);
+  rpc ToString (ListAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service WrapperListAdapterService {
   rpc GetWrappedAdapter (GetWrappedAdapterRequest) returns (GetWrappedAdapterResponse);
+  rpc ToString (WrapperListAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service TextClockService {
@@ -15656,6 +16047,7 @@ service TextClockService {
   rpc SetFormat12Hour (SetFormat12HourRequest) returns (SetFormat12HourResponse);
   rpc SetFormat24Hour (SetFormat24HourRequest) returns (SetFormat24HourResponse);
   rpc SetTimeZone (SetTimeZoneRequest) returns (SetTimeZoneResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbsSeekBarService {
@@ -15687,6 +16079,7 @@ service AbsSeekBarService {
   rpc SetTickMarkTintBlendMode (SetTickMarkTintBlendModeRequest) returns (SetTickMarkTintBlendModeResponse);
   rpc SetTickMarkTintList (SetTickMarkTintListRequest) returns (SetTickMarkTintListResponse);
   rpc SetTickMarkTintMode (SetTickMarkTintModeRequest) returns (SetTickMarkTintModeResponse);
+  rpc ToString (AbsSeekBarToStringRequest) returns (ToStringResponse);
 }
 
 service ProgressBarService {
@@ -15744,11 +16137,13 @@ service ProgressBarService {
   rpc SetSecondaryProgressTintList (SetSecondaryProgressTintListRequest) returns (SetSecondaryProgressTintListResponse);
   rpc SetSecondaryProgressTintMode (SetSecondaryProgressTintModeRequest) returns (SetSecondaryProgressTintModeResponse);
   rpc SetStateDescription (SetStateDescriptionRequest) returns (SetStateDescriptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ThemedSpinnerAdapterService {
   rpc GetDropDownViewTheme (GetDropDownViewThemeRequest) returns (GetDropDownViewThemeResponse);
   rpc SetDropDownViewTheme (SetDropDownViewThemeRequest) returns (SetDropDownViewThemeResponse);
+  rpc ToString (ThemedSpinnerAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service DialerFilterService {
@@ -15767,6 +16162,7 @@ service DialerFilterService {
   rpc SetFilterWatcher (SetFilterWatcherRequest) returns (SetFilterWatcherResponse);
   rpc SetLettersWatcher (SetLettersWatcherRequest) returns (SetLettersWatcherResponse);
   rpc SetMode (SetModeRequest) returns (SetModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListPopupWindowService {
@@ -15821,6 +16217,7 @@ service ListPopupWindowService {
   rpc SetWidth (SetWidthRequest) returns (SetWidthResponse);
   rpc SetWindowLayoutType (SetWindowLayoutTypeRequest) returns (SetWindowLayoutTypeResponse);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DatePickerService {
@@ -15849,10 +16246,12 @@ service DatePickerService {
   rpc SetOnDateChangedListener (SetOnDateChangedListenerRequest) returns (SetOnDateChangedListenerResponse);
   rpc SetSpinnersShown (SetSpinnersShownRequest) returns (SetSpinnersShownResponse);
   rpc UpdateDate (UpdateDateRequest) returns (UpdateDateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DatePickerOnDateChangedListenerService {
   rpc OnDateChanged (OnDateChangedRequest) returns (OnDateChangedResponse);
+  rpc ToString (DatePickerOnDateChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ViewAnimatorService {
@@ -15879,6 +16278,7 @@ service ViewAnimatorService {
   rpc SetOutAnimation1_1 (SetOutAnimation1_1Request) returns (SetOutAnimation1_1Response);
   rpc ShowNext (ShowNextRequest) returns (ShowNextResponse);
   rpc ShowPrevious (ShowPreviousRequest) returns (ShowPreviousResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterViewService {
@@ -15914,6 +16314,23 @@ service AdapterViewService {
   rpc SetOnItemLongClickListener (SetOnItemLongClickListenerRequest) returns (SetOnItemLongClickListenerResponse);
   rpc SetOnItemSelectedListener (AdapterViewSetOnItemSelectedListenerRequest) returns (SetOnItemSelectedListenerResponse);
   rpc SetSelection (AdapterViewSetSelectionRequest) returns (SetSelectionResponse);
+  rpc ToString (AdapterViewToStringRequest) returns (ToStringResponse);
+}
+
+service AdapterViewAdapterContextMenuInfoService {
+  rpc ToString (AdapterViewAdapterContextMenuInfoToStringRequest) returns (ToStringResponse);
+}
+
+service AdapterViewOnItemClickListenerService {
+  rpc ToString (AdapterViewOnItemClickListenerToStringRequest) returns (ToStringResponse);
+}
+
+service AdapterViewOnItemLongClickListenerService {
+  rpc ToString (AdapterViewOnItemLongClickListenerToStringRequest) returns (ToStringResponse);
+}
+
+service AdapterViewOnItemSelectedListenerService {
+  rpc ToString (AdapterViewOnItemSelectedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ArrayAdapterService {
@@ -15932,11 +16349,13 @@ service ArrayAdapterService {
   rpc SetDropDownViewResource (ArrayAdapterSetDropDownViewResourceRequest) returns (SetDropDownViewResourceResponse);
   rpc SetDropDownViewTheme (ArrayAdapterSetDropDownViewThemeRequest) returns (SetDropDownViewThemeResponse);
   rpc SetNotifyOnChange (SetNotifyOnChangeRequest) returns (SetNotifyOnChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateFromResource (CreateFromResourceRequest) returns (CreateFromResourceResponse);
 }
 
 service FilterableService {
   rpc GetFilter (FilterableGetFilterRequest) returns (GetFilterResponse);
+  rpc ToString (FilterableToStringRequest) returns (ToStringResponse);
 }
 
 service HeaderViewListAdapterService {
@@ -15959,6 +16378,7 @@ service HeaderViewListAdapterService {
   rpc RemoveFooter (RemoveFooterRequest) returns (RemoveFooterResponse);
   rpc RemoveHeader (RemoveHeaderRequest) returns (RemoveHeaderResponse);
   rpc UnregisterDataSetObserver (UnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleAdapterService {
@@ -15977,10 +16397,12 @@ service SimpleAdapterService {
   rpc SetViewImage2 (SetViewImage2Request) returns (SetViewImage2Response);
   rpc SetViewImage2_1 (SetViewImage2_1Request) returns (SetViewImage2_1Response);
   rpc SetViewText (SetViewTextRequest) returns (SetViewTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleAdapterViewBinderService {
   rpc SetViewValue (SimpleAdapterViewBinderSetViewValueRequest) returns (SetViewValueResponse);
+  rpc ToString (SimpleAdapterViewBinderToStringRequest) returns (ToStringResponse);
 }
 
 service MultiAutoCompleteTextViewService {
@@ -15989,18 +16411,21 @@ service MultiAutoCompleteTextViewService {
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc PerformValidation (PerformValidationRequest) returns (PerformValidationResponse);
   rpc SetTokenizer (SetTokenizerRequest) returns (SetTokenizerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MultiAutoCompleteTextViewCommaTokenizerService {
   rpc FindTokenEnd (FindTokenEndRequest) returns (FindTokenEndResponse);
   rpc FindTokenStart (FindTokenStartRequest) returns (FindTokenStartResponse);
   rpc TerminateToken (TerminateTokenRequest) returns (TerminateTokenResponse);
+  rpc ToString (MultiAutoCompleteTextViewCommaTokenizerToStringRequest) returns (ToStringResponse);
 }
 
 service MultiAutoCompleteTextViewTokenizerService {
   rpc FindTokenEnd (FindTokenEndRequest) returns (FindTokenEndResponse);
   rpc FindTokenStart (FindTokenStartRequest) returns (FindTokenStartResponse);
   rpc TerminateToken (TerminateTokenRequest) returns (TerminateTokenResponse);
+  rpc ToString (MultiAutoCompleteTextViewTokenizerToStringRequest) returns (ToStringResponse);
 }
 
 service AnalogClockService {
@@ -16028,6 +16453,7 @@ service AnalogClockService {
   rpc SetSecondHandTintBlendMode (SetSecondHandTintBlendModeRequest) returns (SetSecondHandTintBlendModeResponse);
   rpc SetSecondHandTintList (SetSecondHandTintListRequest) returns (SetSecondHandTintListResponse);
   rpc SetTimeZone (SetTimeZoneRequest) returns (SetTimeZoneResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CompoundButtonService {
@@ -16057,10 +16483,12 @@ service CompoundButtonService {
   rpc SetOnCheckedChangeListener (CompoundButtonSetOnCheckedChangeListenerRequest) returns (SetOnCheckedChangeListenerResponse);
   rpc SetStateDescription (CompoundButtonSetStateDescriptionRequest) returns (SetStateDescriptionResponse);
   rpc Toggle (ToggleRequest) returns (ToggleResponse);
+  rpc ToString (CompoundButtonToStringRequest) returns (ToStringResponse);
 }
 
 service CompoundButtonOnCheckedChangeListenerService {
   rpc OnCheckedChanged (CompoundButtonOnCheckedChangeListenerOnCheckedChangedRequest) returns (OnCheckedChangedResponse);
+  rpc ToString (CompoundButtonOnCheckedChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service CursorAdapterService {
@@ -16083,6 +16511,7 @@ service CursorAdapterService {
   rpc SetDropDownViewTheme (SetDropDownViewThemeRequest) returns (SetDropDownViewThemeResponse);
   rpc SetFilterQueryProvider (SetFilterQueryProviderRequest) returns (SetFilterQueryProviderResponse);
   rpc SwapCursor (CursorAdapterSwapCursorRequest) returns (SwapCursorResponse);
+  rpc ToString (CursorAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service EdgeEffectService {
@@ -16102,6 +16531,7 @@ service EdgeEffectService {
   rpc SetBlendMode (SetBlendModeRequest) returns (SetBlendModeResponse);
   rpc SetColor (SetColorRequest) returns (SetColorResponse);
   rpc SetSize (EdgeEffectSetSizeRequest) returns (EdgeEffectSetSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NumberPickerService {
@@ -16139,18 +16569,22 @@ service NumberPickerService {
   rpc SetTextSize (SetTextSizeRequest) returns (SetTextSizeResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
   rpc SetWrapSelectorWheel (SetWrapSelectorWheelRequest) returns (SetWrapSelectorWheelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NumberPickerFormatterService {
   rpc Format (FormatRequest) returns (FormatResponse);
+  rpc ToString (NumberPickerFormatterToStringRequest) returns (ToStringResponse);
 }
 
 service NumberPickerOnScrollListenerService {
   rpc OnScrollStateChange (OnScrollStateChangeRequest) returns (OnScrollStateChangeResponse);
+  rpc ToString (NumberPickerOnScrollListenerToStringRequest) returns (ToStringResponse);
 }
 
 service NumberPickerOnValueChangeListenerService {
   rpc OnValueChange (OnValueChangeRequest) returns (OnValueChangeResponse);
+  rpc ToString (NumberPickerOnValueChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ExpandableListAdapterService {
@@ -16172,6 +16606,7 @@ service ExpandableListAdapterService {
   rpc OnGroupExpanded (OnGroupExpandedRequest) returns (OnGroupExpandedResponse);
   rpc RegisterDataSetObserver (ExpandableListAdapterRegisterDataSetObserverRequest) returns (RegisterDataSetObserverResponse);
   rpc UnregisterDataSetObserver (ExpandableListAdapterUnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (ExpandableListAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service BaseAdapterService {
@@ -16188,6 +16623,7 @@ service BaseAdapterService {
   rpc RegisterDataSetObserver (BaseAdapterRegisterDataSetObserverRequest) returns (RegisterDataSetObserverResponse);
   rpc SetAutofillOptions (SetAutofillOptionsRequest) returns (SetAutofillOptionsResponse);
   rpc UnregisterDataSetObserver (BaseAdapterUnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (BaseAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service GalleryService {
@@ -16214,6 +16650,11 @@ service GalleryService {
   rpc ShowContextMenu2_1 (GalleryShowContextMenu2_1Request) returns (ShowContextMenu2_1Response);
   rpc ShowContextMenuForChild1 (GalleryShowContextMenuForChild1Request) returns (ShowContextMenuForChild1Response);
   rpc ShowContextMenuForChild3_1 (GalleryShowContextMenuForChild3_1Request) returns (ShowContextMenuForChild3_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service GalleryLayoutParamsService {
+  rpc ToString (GalleryLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service TabWidgetService {
@@ -16240,6 +16681,7 @@ service TabWidgetService {
   rpc SetRightStripDrawable1 (SetRightStripDrawable1Request) returns (SetRightStripDrawable1Response);
   rpc SetRightStripDrawable1_1 (SetRightStripDrawable1_1Request) returns (SetRightStripDrawable1_1Response);
   rpc SetStripEnabled (SetStripEnabledRequest) returns (SetStripEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterService {
@@ -16253,6 +16695,7 @@ service AdapterService {
   rpc IsEmpty (AdapterIsEmptyRequest) returns (IsEmptyResponse);
   rpc RegisterDataSetObserver (AdapterRegisterDataSetObserverRequest) returns (RegisterDataSetObserverResponse);
   rpc UnregisterDataSetObserver (AdapterUnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (AdapterToStringRequest) returns (ToStringResponse);
 }
 
 service TabHostService {
@@ -16275,14 +16718,17 @@ service TabHostService {
   rpc SetOnTabChangedListener (SetOnTabChangedListenerRequest) returns (SetOnTabChangedListenerResponse);
   rpc Setup0 (Setup0Request) returns (Setup0Response);
   rpc Setup1_1 (Setup1_1Request) returns (Setup1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TabHostOnTabChangeListenerService {
   rpc OnTabChanged (OnTabChangedRequest) returns (OnTabChangedResponse);
+  rpc ToString (TabHostOnTabChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TabHostTabContentFactoryService {
   rpc CreateTabContent (CreateTabContentRequest) returns (CreateTabContentResponse);
+  rpc ToString (TabHostTabContentFactoryToStringRequest) returns (ToStringResponse);
 }
 
 service TabHostTabSpecService {
@@ -16293,6 +16739,7 @@ service TabHostTabSpecService {
   rpc SetIndicator1 (SetIndicator1Request) returns (SetIndicator1Response);
   rpc SetIndicator1_1 (SetIndicator1_1Request) returns (SetIndicator1_1Response);
   rpc SetIndicator2_2 (SetIndicator2_2Request) returns (SetIndicator2_2Response);
+  rpc ToString (TabHostTabSpecToStringRequest) returns (ToStringResponse);
 }
 
 service TimePickerService {
@@ -16317,10 +16764,12 @@ service TimePickerService {
   rpc SetMinute (SetMinuteRequest) returns (SetMinuteResponse);
   rpc SetOnTimeChangedListener (SetOnTimeChangedListenerRequest) returns (SetOnTimeChangedListenerResponse);
   rpc ValidateInput (ValidateInputRequest) returns (ValidateInputResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TimePickerOnTimeChangedListenerService {
   rpc OnTimeChanged (OnTimeChangedRequest) returns (OnTimeChangedResponse);
+  rpc ToString (TimePickerOnTimeChangedListenerToStringRequest) returns (ToStringResponse);
 }
 
 service FrameLayoutService {
@@ -16333,18 +16782,25 @@ service FrameLayoutService {
   rpc SetMeasureAllChildren (SetMeasureAllChildrenRequest) returns (SetMeasureAllChildrenResponse);
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service FrameLayoutLayoutParamsService {
+  rpc ToString (FrameLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service ButtonService {
   rpc NewButton (NewButtonRequest) returns (NewButtonResponse);
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc OnResolvePointerIcon (OnResolvePointerIconRequest) returns (OnResolvePointerIconResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CheckableService {
   rpc IsChecked (IsCheckedRequest) returns (IsCheckedResponse);
   rpc SetChecked (CheckableSetCheckedRequest) returns (SetCheckedResponse);
   rpc Toggle (ToggleRequest) returns (ToggleResponse);
+  rpc ToString (CheckableToStringRequest) returns (ToStringResponse);
 }
 
 service StackViewService {
@@ -16356,6 +16812,7 @@ service StackViewService {
   rpc OnTouchEvent (OnTouchEventRequest) returns (OnTouchEventResponse);
   rpc ShowNext (ShowNextRequest) returns (ShowNextResponse);
   rpc ShowPrevious (ShowPreviousRequest) returns (ShowPreviousResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActionMenuViewService {
@@ -16375,10 +16832,16 @@ service ActionMenuViewService {
   rpc ShowOverflowMenu (ShowOverflowMenuRequest) returns (ShowOverflowMenuResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
   rpc GenerateLayoutParams1_2 (GenerateLayoutParams1_2Request) returns (GenerateLayoutParams1_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ActionMenuViewLayoutParamsService {
+  rpc ToString (ActionMenuViewLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service ActionMenuViewOnMenuItemClickListenerService {
   rpc OnMenuItemClick (OnMenuItemClickRequest) returns (OnMenuItemClickResponse);
+  rpc ToString (ActionMenuViewOnMenuItemClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service TwoLineListItemService {
@@ -16386,6 +16849,7 @@ service TwoLineListItemService {
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc GetText1 (GetText1Request) returns (GetText1Response);
   rpc GetText2 (GetText2Request) returns (GetText2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TableRowService {
@@ -16397,6 +16861,11 @@ service TableRowService {
   rpc SetOnHierarchyChangeListener (SetOnHierarchyChangeListenerRequest) returns (SetOnHierarchyChangeListenerResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
   rpc GenerateLayoutParams1_2 (GenerateLayoutParams1_2Request) returns (GenerateLayoutParams1_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TableRowLayoutParamsService {
+  rpc ToString (TableRowLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service GridLayoutService {
@@ -16421,6 +16890,7 @@ service GridLayoutService {
   rpc SetRowOrderPreserved (SetRowOrderPreservedRequest) returns (SetRowOrderPreservedResponse);
   rpc SetUseDefaultMargins (SetUseDefaultMarginsRequest) returns (SetUseDefaultMarginsResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Spec1 (Spec1Request) returns (Spec1Response);
   rpc Spec2_1 (Spec2_1Request) returns (Spec2_1Response);
   rpc Spec3_2 (Spec3_2Request) returns (Spec3_2Response);
@@ -16431,15 +16901,21 @@ service GridLayoutService {
   rpc Spec3_7 (Spec3_7Request) returns (Spec3_7Response);
 }
 
+service GridLayoutAlignmentService {
+  rpc ToString (GridLayoutAlignmentToStringRequest) returns (ToStringResponse);
+}
+
 service GridLayoutLayoutParamsService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc SetGravity (GridLayoutLayoutParamsSetGravityRequest) returns (SetGravityResponse);
+  rpc ToString (GridLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service GridLayoutSpecService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (GridLayoutSpecToStringRequest) returns (ToStringResponse);
 }
 
 service ImageSwitcherService {
@@ -16448,6 +16924,7 @@ service ImageSwitcherService {
   rpc SetImageDrawable (SetImageDrawableRequest) returns (SetImageDrawableResponse);
   rpc SetImageResource (SetImageResourceRequest) returns (SetImageResourceResponse);
   rpc SetImageURI (SetImageURIRequest) returns (SetImageURIResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CheckedTextViewService {
@@ -16471,6 +16948,7 @@ service CheckedTextViewService {
   rpc SetChecked (SetCheckedRequest) returns (SetCheckedResponse);
   rpc SetVisibility (SetVisibilityRequest) returns (SetVisibilityResponse);
   rpc Toggle (CheckedTextViewToggleRequest) returns (ToggleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ScrollerService {
@@ -16495,6 +16973,7 @@ service ScrollerService {
   rpc StartScroll4 (StartScroll4Request) returns (StartScroll4Response);
   rpc StartScroll5_1 (StartScroll5_1Request) returns (StartScroll5_1Response);
   rpc TimePassed (TimePassedRequest) returns (TimePassedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SwitchService {
@@ -16546,6 +17025,7 @@ service SwitchService {
   rpc SetTrackTintList (SetTrackTintListRequest) returns (SetTrackTintListResponse);
   rpc SetTrackTintMode (SetTrackTintModeRequest) returns (SetTrackTintModeResponse);
   rpc Toggle (SwitchToggleRequest) returns (ToggleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SlidingDrawerService {
@@ -16568,19 +17048,23 @@ service SlidingDrawerService {
   rpc SetOnDrawerScrollListener (SetOnDrawerScrollListenerRequest) returns (SetOnDrawerScrollListenerResponse);
   rpc Toggle (SlidingDrawerToggleRequest) returns (ToggleResponse);
   rpc Unlock (UnlockRequest) returns (UnlockResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SlidingDrawerOnDrawerCloseListenerService {
   rpc OnDrawerClosed (OnDrawerClosedRequest) returns (OnDrawerClosedResponse);
+  rpc ToString (SlidingDrawerOnDrawerCloseListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SlidingDrawerOnDrawerOpenListenerService {
   rpc OnDrawerOpened (OnDrawerOpenedRequest) returns (OnDrawerOpenedResponse);
+  rpc ToString (SlidingDrawerOnDrawerOpenListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SlidingDrawerOnDrawerScrollListenerService {
   rpc OnScrollEnded (OnScrollEndedRequest) returns (OnScrollEndedResponse);
   rpc OnScrollStarted (OnScrollStartedRequest) returns (OnScrollStartedResponse);
+  rpc ToString (SlidingDrawerOnDrawerScrollListenerToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsService {
@@ -16678,9 +17162,15 @@ service RemoteViewsService {
   rpc ShowPrevious (RemoteViewsShowPreviousRequest) returns (ShowPreviousResponse);
   rpc WriteToParcel (RemoteViewsWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service RemoteViewsActionExceptionService {
+  rpc ToString (RemoteViewsActionExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsDrawInstructionsService {
+  rpc ToString (RemoteViewsDrawInstructionsToStringRequest) returns (ToStringResponse);
   rpc GetSupportedVersion (GetSupportedVersionRequest) returns (GetSupportedVersionResponse);
 }
 
@@ -16692,17 +17182,24 @@ service RemoteViewsRemoteCollectionItemsService {
   rpc GetViewTypeCount (RemoteViewsRemoteCollectionItemsGetViewTypeCountRequest) returns (GetViewTypeCountResponse);
   rpc HasStableIds (RemoteViewsRemoteCollectionItemsHasStableIdsRequest) returns (HasStableIdsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (RemoteViewsRemoteCollectionItemsToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsRemoteResponseService {
   rpc AddSharedElement (AddSharedElementRequest) returns (AddSharedElementResponse);
+  rpc ToString (RemoteViewsRemoteResponseToStringRequest) returns (ToStringResponse);
   rpc FromFillInIntent (FromFillInIntentRequest) returns (FromFillInIntentResponse);
   rpc FromPendingIntent (FromPendingIntentRequest) returns (FromPendingIntentResponse);
+}
+
+service RemoteViewsRemoteViewService {
+  rpc ToString (RemoteViewsRemoteViewToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsRemoteViewOutlineProviderService {
   rpc GetOutline (GetOutlineRequest) returns (GetOutlineResponse);
   rpc GetRadius (GetRadiusRequest) returns (GetRadiusResponse);
+  rpc ToString (RemoteViewsRemoteViewOutlineProviderToStringRequest) returns (ToStringResponse);
 }
 
 service BaseExpandableListAdapterService {
@@ -16720,6 +17217,7 @@ service BaseExpandableListAdapterService {
   rpc OnGroupExpanded (OnGroupExpandedRequest) returns (OnGroupExpandedResponse);
   rpc RegisterDataSetObserver (BaseExpandableListAdapterRegisterDataSetObserverRequest) returns (RegisterDataSetObserverResponse);
   rpc UnregisterDataSetObserver (BaseExpandableListAdapterUnregisterDataSetObserverRequest) returns (UnregisterDataSetObserverResponse);
+  rpc ToString (BaseExpandableListAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service ChronometerService {
@@ -16737,24 +17235,29 @@ service ChronometerService {
   rpc SetOnChronometerTickListener (SetOnChronometerTickListenerRequest) returns (SetOnChronometerTickListenerResponse);
   rpc Start (StartRequest) returns (StartResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChronometerOnChronometerTickListenerService {
   rpc OnChronometerTick (OnChronometerTickRequest) returns (OnChronometerTickResponse);
+  rpc ToString (ChronometerOnChronometerTickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleCursorTreeAdapterService {
   rpc GetViewBinder (SimpleCursorTreeAdapterGetViewBinderRequest) returns (GetViewBinderResponse);
   rpc SetViewBinder (SimpleCursorTreeAdapterSetViewBinderRequest) returns (SetViewBinderResponse);
   rpc SetViewText (SimpleCursorTreeAdapterSetViewTextRequest) returns (SetViewTextResponse);
+  rpc ToString (SimpleCursorTreeAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleCursorTreeAdapterViewBinderService {
   rpc SetViewValue (SetViewValueRequest) returns (SetViewValueResponse);
+  rpc ToString (SimpleCursorTreeAdapterViewBinderToStringRequest) returns (ToStringResponse);
 }
 
 service SpinnerAdapterService {
   rpc GetDropDownView (SpinnerAdapterGetDropDownViewRequest) returns (GetDropDownViewResponse);
+  rpc ToString (SpinnerAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service PopupWindowService {
@@ -16823,10 +17326,12 @@ service PopupWindowService {
   rpc Update2_3 (Update2_3Request) returns (Update2_3Response);
   rpc Update4_4 (Update4_4Request) returns (Update4_4Response);
   rpc Update5_5 (Update5_5Request) returns (Update5_5Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PopupWindowOnDismissListenerService {
   rpc OnDismiss (PopupWindowOnDismissListenerOnDismissRequest) returns (OnDismissResponse);
+  rpc ToString (PopupWindowOnDismissListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ToolbarService {
@@ -16900,15 +17405,22 @@ service ToolbarService {
   rpc SetTitleTextColor (SetTitleTextColorRequest) returns (SetTitleTextColorResponse);
   rpc ShowOverflowMenu (ShowOverflowMenuRequest) returns (ShowOverflowMenuResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ToolbarLayoutParamsService {
+  rpc ToString (ToolbarLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service ToolbarOnMenuItemClickListenerService {
   rpc OnMenuItemClick (OnMenuItemClickRequest) returns (OnMenuItemClickResponse);
+  rpc ToString (ToolbarOnMenuItemClickListenerToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnGetViewFactory (OnGetViewFactoryRequest) returns (OnGetViewFactoryResponse);
+  rpc ToString (RemoteViewsServiceToStringRequest) returns (ToStringResponse);
 }
 
 service RemoteViewsServiceRemoteViewsFactoryService {
@@ -16921,6 +17433,7 @@ service RemoteViewsServiceRemoteViewsFactoryService {
   rpc OnCreate (OnCreateRequest) returns (OnCreateResponse);
   rpc OnDataSetChanged (OnDataSetChangedRequest) returns (OnDataSetChangedResponse);
   rpc OnDestroy (OnDestroyRequest) returns (OnDestroyResponse);
+  rpc ToString (RemoteViewsServiceRemoteViewsFactoryToStringRequest) returns (ToStringResponse);
 }
 
 service ZoomControlsService {
@@ -16935,6 +17448,7 @@ service ZoomControlsService {
   rpc SetOnZoomOutClickListener (SetOnZoomOutClickListenerRequest) returns (SetOnZoomOutClickListenerResponse);
   rpc SetZoomSpeed (SetZoomSpeedRequest) returns (SetZoomSpeedResponse);
   rpc Show (ShowRequest) returns (ShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LinearLayoutService {
@@ -16965,10 +17479,12 @@ service LinearLayoutService {
   rpc SetWeightSum (SetWeightSumRequest) returns (SetWeightSumResponse);
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LinearLayoutLayoutParamsService {
   rpc Debug (DebugRequest) returns (DebugResponse);
+  rpc ToString (LinearLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service SearchViewService {
@@ -17007,20 +17523,24 @@ service SearchViewService {
   rpc SetSearchableInfo (SetSearchableInfoRequest) returns (SetSearchableInfoResponse);
   rpc SetSubmitButtonEnabled (SetSubmitButtonEnabledRequest) returns (SetSubmitButtonEnabledResponse);
   rpc SetSuggestionsAdapter (SetSuggestionsAdapterRequest) returns (SetSuggestionsAdapterResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SearchViewOnCloseListenerService {
   rpc OnClose (OnCloseRequest) returns (OnCloseResponse);
+  rpc ToString (SearchViewOnCloseListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SearchViewOnQueryTextListenerService {
   rpc OnQueryTextChange (OnQueryTextChangeRequest) returns (OnQueryTextChangeResponse);
   rpc OnQueryTextSubmit (OnQueryTextSubmitRequest) returns (OnQueryTextSubmitResponse);
+  rpc ToString (SearchViewOnQueryTextListenerToStringRequest) returns (ToStringResponse);
 }
 
 service SearchViewOnSuggestionListenerService {
   rpc OnSuggestionClick (OnSuggestionClickRequest) returns (OnSuggestionClickResponse);
   rpc OnSuggestionSelect (OnSuggestionSelectRequest) returns (OnSuggestionSelectResponse);
+  rpc ToString (SearchViewOnSuggestionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service RadioButtonService {
@@ -17028,6 +17548,7 @@ service RadioButtonService {
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc OnInitializeAccessibilityNodeInfo (OnInitializeAccessibilityNodeInfoRequest) returns (OnInitializeAccessibilityNodeInfoResponse);
   rpc Toggle (RadioButtonToggleRequest) returns (ToggleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TableLayoutService {
@@ -17052,11 +17573,17 @@ service TableLayoutService {
   rpc SetStretchAllColumns (SetStretchAllColumnsRequest) returns (SetStretchAllColumnsResponse);
   rpc GenerateLayoutParams1_1 (GenerateLayoutParams1_1Request) returns (GenerateLayoutParams1_1Response);
   rpc GenerateLayoutParams1_2 (GenerateLayoutParams1_2Request) returns (GenerateLayoutParams1_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service TableLayoutLayoutParamsService {
+  rpc ToString (TableLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service SpaceService {
   rpc NewSpace (NewSpaceRequest) returns (NewSpaceResponse);
   rpc Draw (DrawRequest) returns (DrawResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RatingBarService {
@@ -17072,10 +17599,12 @@ service RatingBarService {
   rpc SetOnRatingBarChangeListener (SetOnRatingBarChangeListenerRequest) returns (SetOnRatingBarChangeListenerResponse);
   rpc SetRating (SetRatingRequest) returns (SetRatingResponse);
   rpc SetStepSize (SetStepSizeRequest) returns (SetStepSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RatingBarOnRatingBarChangeListenerService {
   rpc OnRatingChanged (OnRatingChangedRequest) returns (OnRatingChangedResponse);
+  rpc ToString (RatingBarOnRatingBarChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AdapterViewAnimatorService {
@@ -17106,6 +17635,7 @@ service AdapterViewAnimatorService {
   rpc SetSelection (AdapterViewAnimatorSetSelectionRequest) returns (SetSelectionResponse);
   rpc ShowNext (AdapterViewAnimatorShowNextRequest) returns (ShowNextResponse);
   rpc ShowPrevious (AdapterViewAnimatorShowPreviousRequest) returns (ShowPreviousResponse);
+  rpc ToString (AdapterViewAnimatorToStringRequest) returns (ToStringResponse);
 }
 
 service MediaControllerService {
@@ -17123,6 +17653,7 @@ service MediaControllerService {
   rpc SetPrevNextListeners (SetPrevNextListenersRequest) returns (SetPrevNextListenersResponse);
   rpc Show0 (Show0Request) returns (Show0Response);
   rpc Show1_1 (Show1_1Request) returns (Show1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaControllerMediaPlayerControlService {
@@ -17137,6 +17668,7 @@ service MediaControllerMediaPlayerControlService {
   rpc Pause (PauseRequest) returns (PauseResponse);
   rpc SeekTo (SeekToRequest) returns (SeekToResponse);
   rpc Start (MediaControllerMediaPlayerControlStartRequest) returns (StartResponse);
+  rpc ToString (MediaControllerMediaPlayerControlToStringRequest) returns (ToStringResponse);
 }
 
 service ViewSwitcherService {
@@ -17146,10 +17678,12 @@ service ViewSwitcherService {
   rpc GetNextView (GetNextViewRequest) returns (GetNextViewResponse);
   rpc Reset (ResetRequest) returns (ResetResponse);
   rpc SetFactory (SetFactoryRequest) returns (SetFactoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewSwitcherViewFactoryService {
   rpc MakeView (MakeViewRequest) returns (MakeViewResponse);
+  rpc ToString (ViewSwitcherViewFactoryToStringRequest) returns (ToStringResponse);
 }
 
 service SimpleExpandableListAdapterService {
@@ -17166,16 +17700,19 @@ service SimpleExpandableListAdapterService {
   rpc IsChildSelectable (SimpleExpandableListAdapterIsChildSelectableRequest) returns (IsChildSelectableResponse);
   rpc NewChildView (SimpleExpandableListAdapterNewChildViewRequest) returns (NewChildViewResponse);
   rpc NewGroupView (SimpleExpandableListAdapterNewGroupViewRequest) returns (NewGroupViewResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbsoluteLayoutService {
   rpc NewAbsoluteLayout (NewAbsoluteLayoutRequest) returns (NewAbsoluteLayoutResponse);
   rpc GenerateLayoutParams (GenerateLayoutParamsRequest) returns (GenerateLayoutParamsResponse);
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbsoluteLayoutLayoutParamsService {
   rpc Debug (DebugRequest) returns (DebugResponse);
+  rpc ToString (AbsoluteLayoutLayoutParamsToStringRequest) returns (ToStringResponse);
 }
 
 service AutoCompleteTextViewService {
@@ -17229,15 +17766,18 @@ service AutoCompleteTextViewService {
   rpc SetThreshold (SetThresholdRequest) returns (SetThresholdResponse);
   rpc SetValidator (SetValidatorRequest) returns (SetValidatorResponse);
   rpc ShowDropDown (ShowDropDownRequest) returns (ShowDropDownResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AutoCompleteTextViewOnDismissListenerService {
   rpc OnDismiss (AutoCompleteTextViewOnDismissListenerOnDismissRequest) returns (OnDismissResponse);
+  rpc ToString (AutoCompleteTextViewOnDismissListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AutoCompleteTextViewValidatorService {
   rpc FixText (FixTextRequest) returns (FixTextResponse);
   rpc IsValid (IsValidRequest) returns (IsValidResponse);
+  rpc ToString (AutoCompleteTextViewValidatorToStringRequest) returns (ToStringResponse);
 }
 
 service VideoViewService {
@@ -17272,6 +17812,7 @@ service VideoViewService {
   rpc Start (StartRequest) returns (StartResponse);
   rpc StopPlayback (StopPlaybackRequest) returns (StopPlaybackResponse);
   rpc Suspend (SuspendRequest) returns (SuspendResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CursorTreeAdapterService {
@@ -17300,11 +17841,13 @@ service CursorTreeAdapterService {
   rpc SetGroupCursor (SetGroupCursorRequest) returns (SetGroupCursorResponse);
   rpc GetGroup1_1 (GetGroup1_1Request) returns (GetGroup1_1Response);
   rpc GetChild2_1 (GetChild2_1Request) returns (GetChild2_1Response);
+  rpc ToString (CursorTreeAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service DigitalClockService {
   rpc NewDigitalClock (NewDigitalClockRequest) returns (NewDigitalClockResponse);
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HorizontalScrollViewService {
@@ -17343,6 +17886,7 @@ service HorizontalScrollViewService {
   rpc ShouldDelayChildPressedState (ShouldDelayChildPressedStateRequest) returns (ShouldDelayChildPressedStateResponse);
   rpc SmoothScrollBy (SmoothScrollByRequest) returns (SmoothScrollByResponse);
   rpc SmoothScrollTo (SmoothScrollToRequest) returns (SmoothScrollToResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListViewService {
@@ -17389,24 +17933,32 @@ service ListViewService {
   rpc SmoothScrollToPosition (SmoothScrollToPositionRequest) returns (SmoothScrollToPositionResponse);
   rpc SetAdapter1_1 (SetAdapter1_1Request) returns (SetAdapter1_1Response);
   rpc GetAdapter0_1 (GetAdapter0_1Request) returns (GetAdapter0_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ListViewFixedViewInfoService {
+  rpc ToString (ListViewFixedViewInfoToStringRequest) returns (ToStringResponse);
 }
 
 service SeekBarService {
   rpc NewSeekBar (NewSeekBarRequest) returns (NewSeekBarResponse);
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc SetOnSeekBarChangeListener (SetOnSeekBarChangeListenerRequest) returns (SetOnSeekBarChangeListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SeekBarOnSeekBarChangeListenerService {
   rpc OnProgressChanged (OnProgressChangedRequest) returns (OnProgressChangedResponse);
   rpc OnStartTrackingTouch (OnStartTrackingTouchRequest) returns (OnStartTrackingTouchResponse);
   rpc OnStopTrackingTouch (OnStopTrackingTouchRequest) returns (OnStopTrackingTouchResponse);
+  rpc ToString (SeekBarOnSeekBarChangeListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ImageButtonService {
   rpc NewImageButton (NewImageButtonRequest) returns (NewImageButtonResponse);
   rpc GetAccessibilityClassName (GetAccessibilityClassNameRequest) returns (GetAccessibilityClassNameResponse);
   rpc OnResolvePointerIcon (OnResolvePointerIconRequest) returns (OnResolvePointerIconResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ViewFlipperService {
@@ -17419,4 +17971,5 @@ service ViewFlipperService {
   rpc SetFlipInterval (SetFlipIntervalRequest) returns (SetFlipIntervalResponse);
   rpc StartFlipping (StartFlippingRequest) returns (StartFlippingResponse);
   rpc StopFlipping (StopFlippingRequest) returns (StopFlippingResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

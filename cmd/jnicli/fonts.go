@@ -52,6 +52,22 @@ var fontsFontFamilyGetSizeCmd = &cobra.Command{
 	},
 }
 
+var fontsFontFamilyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontFamilyServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var fontsFontFamilyBuilderCmd = &cobra.Command{
 	Use:   "font-family-builder",
 	Short: "FontFamilyBuilderService operations",
@@ -101,6 +117,22 @@ var fontsFontFamilyBuilderBuildVariableFamilyCmd = &cobra.Command{
 		client := pb.NewFontFamilyBuilderServiceClient(grpcConn)
 		req := &pb.BuildVariableFamilyRequest{}
 		resp, err := client.BuildVariableFamily(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var fontsFontFamilyBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontFamilyBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -215,7 +247,7 @@ var fontsFontStyleToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFontStyleServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.FontStyleToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -340,7 +372,7 @@ var fontsFontVariationAxisToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFontVariationAxisServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.FontVariationAxisToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -602,7 +634,7 @@ var fontsFontToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewFontServiceClient(grpcConn)
-		req := &pb.FontToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -727,9 +759,41 @@ var fontsFontBuilderSetWeightCmd = &cobra.Command{
 	},
 }
 
+var fontsFontBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFontBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var fontsSystemFontsCmd = &cobra.Command{
 	Use:   "system-fonts",
 	Short: "SystemFontsService operations",
+}
+
+var fontsSystemFontsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSystemFontsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var fontsSystemFontsGetAvailableFontsCmd = &cobra.Command{
@@ -752,11 +816,13 @@ func init() {
 	fontsFontFamilyGetFontCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	fontsFontFamilyCmd.AddCommand(fontsFontFamilyGetFontCmd)
 	fontsFontFamilyCmd.AddCommand(fontsFontFamilyGetSizeCmd)
+	fontsFontFamilyCmd.AddCommand(fontsFontFamilyToStringCmd)
 	fontsCmd.AddCommand(fontsFontFamilyCmd)
 	fontsFontFamilyBuilderAddFontCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	fontsFontFamilyBuilderCmd.AddCommand(fontsFontFamilyBuilderAddFontCmd)
 	fontsFontFamilyBuilderCmd.AddCommand(fontsFontFamilyBuilderBuildCmd)
 	fontsFontFamilyBuilderCmd.AddCommand(fontsFontFamilyBuilderBuildVariableFamilyCmd)
+	fontsFontFamilyBuilderCmd.AddCommand(fontsFontFamilyBuilderToStringCmd)
 	fontsCmd.AddCommand(fontsFontFamilyBuilderCmd)
 	fontsFontStyleCmd.AddCommand(fontsFontStyleNewFontStyleCmd)
 	fontsFontStyleEqualsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -822,7 +888,9 @@ func init() {
 	fontsFontBuilderCmd.AddCommand(fontsFontBuilderSetTtcIndexCmd)
 	fontsFontBuilderSetWeightCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	fontsFontBuilderCmd.AddCommand(fontsFontBuilderSetWeightCmd)
+	fontsFontBuilderCmd.AddCommand(fontsFontBuilderToStringCmd)
 	fontsCmd.AddCommand(fontsFontBuilderCmd)
+	fontsSystemFontsCmd.AddCommand(fontsSystemFontsToStringCmd)
 	fontsSystemFontsCmd.AddCommand(fontsSystemFontsGetAvailableFontsCmd)
 	fontsCmd.AddCommand(fontsSystemFontsCmd)
 	rootCmd.AddCommand(fontsCmd)

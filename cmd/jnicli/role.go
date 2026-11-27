@@ -74,6 +74,22 @@ var roleManagerIsRoleHeldCmd = &cobra.Command{
 	},
 }
 
+var roleManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	roleManagerCreateRequestRoleIntentCmd.Flags().String("arg0", "", "arg0 (string)")
 	roleManagerCmd.AddCommand(roleManagerCreateRequestRoleIntentCmd)
@@ -81,6 +97,7 @@ func init() {
 	roleManagerCmd.AddCommand(roleManagerIsRoleAvailableCmd)
 	roleManagerIsRoleHeldCmd.Flags().String("arg0", "", "arg0 (string)")
 	roleManagerCmd.AddCommand(roleManagerIsRoleHeldCmd)
+	roleManagerCmd.AddCommand(roleManagerToStringCmd)
 	roleCmd.AddCommand(roleManagerCmd)
 	rootCmd.AddCommand(roleCmd)
 }

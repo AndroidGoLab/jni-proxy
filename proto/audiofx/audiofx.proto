@@ -6,6 +6,13 @@ package audiofx;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/audiofx";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CreateRequest {
   int32 arg0 = 1;
 }
@@ -70,6 +77,10 @@ message SetPropertiesRequest {
 message SetPropertiesResponse {
 }
 
+message PresetReverbToStringRequest {
+  int64 handle = 1;
+}
+
 message OnParameterChangeRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -78,13 +89,6 @@ message OnParameterChangeRequest {
 }
 
 message OnParameterChangeResponse {
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message NewEnvironmentalReverbRequest {
@@ -254,6 +258,10 @@ message SetRoomLevelRequest {
 }
 
 message SetRoomLevelResponse {
+}
+
+message EnvironmentalReverbToStringRequest {
+  int64 handle = 1;
 }
 
 message NewDynamicsProcessingRequest {
@@ -521,6 +529,10 @@ message SetPreEqByChannelIndexRequest {
 }
 
 message SetPreEqByChannelIndexResponse {
+}
+
+message DynamicsProcessingToStringRequest {
+  int64 handle = 1;
 }
 
 message GetCutoffFrequencyRequest {
@@ -1078,6 +1090,10 @@ message SetStrengthRequest {
 message SetStrengthResponse {
 }
 
+message BassBoostToStringRequest {
+  int64 handle = 1;
+}
+
 message CloseRequest {
 }
 
@@ -1116,6 +1132,10 @@ message SetTargetGainRequest {
 }
 
 message SetTargetGainResponse {
+}
+
+message LoudnessEnhancerToStringRequest {
+  int64 handle = 1;
 }
 
 message GetDescriptorRequest {
@@ -1305,6 +1325,10 @@ message UsePresetRequest {
 message UsePresetResponse {
 }
 
+message EqualizerToStringRequest {
+  int64 handle = 1;
+}
+
 message EqualizerOnParameterChangeListenerOnParameterChangeRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1436,6 +1460,10 @@ message SetScalingModeResponse {
   int32 result = 1;
 }
 
+message VisualizerToStringRequest {
+  int64 handle = 1;
+}
+
 message GetCaptureSizeRangeRequest {
   int64 handle = 1;
 }
@@ -1517,7 +1545,12 @@ message GetVirtualizationModeResponse {
   int32 result = 1;
 }
 
+message VirtualizerToStringRequest {
+  int64 handle = 1;
+}
+
 service AutomaticGainControlService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc IsAvailable (IsAvailableRequest) returns (IsAvailableResponse);
 }
@@ -1529,10 +1562,12 @@ service PresetReverbService {
   rpc SetParameterListener (SetParameterListenerRequest) returns (SetParameterListenerResponse);
   rpc SetPreset (SetPresetRequest) returns (SetPresetResponse);
   rpc SetProperties (SetPropertiesRequest) returns (SetPropertiesResponse);
+  rpc ToString (PresetReverbToStringRequest) returns (ToStringResponse);
 }
 
 service PresetReverbOnParameterChangeListenerService {
   rpc OnParameterChange (OnParameterChangeRequest) returns (OnParameterChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PresetReverbSettingsService {
@@ -1540,6 +1575,7 @@ service PresetReverbSettingsService {
 }
 
 service AcousticEchoCancelerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc IsAvailable (IsAvailableRequest) returns (IsAvailableResponse);
 }
@@ -1569,10 +1605,12 @@ service EnvironmentalReverbService {
   rpc SetReverbLevel (SetReverbLevelRequest) returns (SetReverbLevelResponse);
   rpc SetRoomHFLevel (SetRoomHFLevelRequest) returns (SetRoomHFLevelResponse);
   rpc SetRoomLevel (SetRoomLevelRequest) returns (SetRoomLevelResponse);
+  rpc ToString (EnvironmentalReverbToStringRequest) returns (ToStringResponse);
 }
 
 service EnvironmentalReverbOnParameterChangeListenerService {
   rpc OnParameterChange (OnParameterChangeRequest) returns (OnParameterChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EnvironmentalReverbSettingsService {
@@ -1580,6 +1618,7 @@ service EnvironmentalReverbSettingsService {
 }
 
 service NoiseSuppressorService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc IsAvailable (IsAvailableRequest) returns (IsAvailableResponse);
 }
@@ -1615,6 +1654,7 @@ service DynamicsProcessingService {
   rpc SetPreEqBandAllChannelsTo (SetPreEqBandAllChannelsToRequest) returns (SetPreEqBandAllChannelsToResponse);
   rpc SetPreEqBandByChannelIndex (SetPreEqBandByChannelIndexRequest) returns (SetPreEqBandByChannelIndexResponse);
   rpc SetPreEqByChannelIndex (SetPreEqByChannelIndexRequest) returns (SetPreEqByChannelIndexResponse);
+  rpc ToString (DynamicsProcessingToStringRequest) returns (ToStringResponse);
 }
 
 service DynamicsProcessingBandBaseService {
@@ -1761,10 +1801,12 @@ service BassBoostService {
   rpc SetParameterListener (SetParameterListenerRequest) returns (SetParameterListenerResponse);
   rpc SetProperties (SetPropertiesRequest) returns (SetPropertiesResponse);
   rpc SetStrength (SetStrengthRequest) returns (SetStrengthResponse);
+  rpc ToString (BassBoostToStringRequest) returns (ToStringResponse);
 }
 
 service BassBoostOnParameterChangeListenerService {
   rpc OnParameterChange (OnParameterChangeRequest) returns (OnParameterChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BassBoostSettingsService {
@@ -1775,6 +1817,7 @@ service HapticGeneratorService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
   rpc SetEnabled (SetEnabledRequest) returns (HapticGeneratorSetEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
   rpc IsAvailable (IsAvailableRequest) returns (IsAvailableResponse);
 }
@@ -1783,6 +1826,7 @@ service LoudnessEnhancerService {
   rpc NewLoudnessEnhancer (NewLoudnessEnhancerRequest) returns (NewLoudnessEnhancerResponse);
   rpc GetTargetGain (GetTargetGainRequest) returns (GetTargetGainResponse);
   rpc SetTargetGain (SetTargetGainRequest) returns (SetTargetGainResponse);
+  rpc ToString (LoudnessEnhancerToStringRequest) returns (ToStringResponse);
 }
 
 service AudioEffectService {
@@ -1794,20 +1838,24 @@ service AudioEffectService {
   rpc SetControlStatusListener (SetControlStatusListenerRequest) returns (SetControlStatusListenerResponse);
   rpc SetEnableStatusListener (SetEnableStatusListenerRequest) returns (SetEnableStatusListenerResponse);
   rpc SetEnabled (SetEnabledRequest) returns (AudioEffectSetEnabledResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc QueryEffects (QueryEffectsRequest) returns (QueryEffectsResponse);
 }
 
 service AudioEffectDescriptorService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioEffectOnControlStatusChangeListenerService {
   rpc OnControlStatusChange (OnControlStatusChangeRequest) returns (OnControlStatusChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioEffectOnEnableStatusChangeListenerService {
   rpc OnEnableStatusChange (OnEnableStatusChangeRequest) returns (OnEnableStatusChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EqualizerService {
@@ -1826,10 +1874,12 @@ service EqualizerService {
   rpc SetParameterListener (SetParameterListenerRequest) returns (SetParameterListenerResponse);
   rpc SetProperties (SetPropertiesRequest) returns (SetPropertiesResponse);
   rpc UsePreset (UsePresetRequest) returns (UsePresetResponse);
+  rpc ToString (EqualizerToStringRequest) returns (ToStringResponse);
 }
 
 service EqualizerOnParameterChangeListenerService {
   rpc OnParameterChange (EqualizerOnParameterChangeListenerOnParameterChangeRequest) returns (OnParameterChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EqualizerSettingsService {
@@ -1852,13 +1902,19 @@ service VisualizerService {
   rpc SetEnabled (VisualizerSetEnabledRequest) returns (VisualizerSetEnabledResponse);
   rpc SetMeasurementMode (SetMeasurementModeRequest) returns (SetMeasurementModeResponse);
   rpc SetScalingMode (SetScalingModeRequest) returns (SetScalingModeResponse);
+  rpc ToString (VisualizerToStringRequest) returns (ToStringResponse);
   rpc GetCaptureSizeRange (GetCaptureSizeRangeRequest) returns (GetCaptureSizeRangeResponse);
   rpc GetMaxCaptureRate (GetMaxCaptureRateRequest) returns (GetMaxCaptureRateResponse);
+}
+
+service VisualizerMeasurementPeakRmsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VisualizerOnDataCaptureListenerService {
   rpc OnFftDataCapture (OnFftDataCaptureRequest) returns (OnFftDataCaptureResponse);
   rpc OnWaveFormDataCapture (OnWaveFormDataCaptureRequest) returns (OnWaveFormDataCaptureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualizerService {
@@ -1873,10 +1929,12 @@ service VirtualizerService {
   rpc SetParameterListener (SetParameterListenerRequest) returns (SetParameterListenerResponse);
   rpc SetProperties (SetPropertiesRequest) returns (SetPropertiesResponse);
   rpc SetStrength (SetStrengthRequest) returns (SetStrengthResponse);
+  rpc ToString (VirtualizerToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualizerOnParameterChangeListenerService {
   rpc OnParameterChange (OnParameterChangeRequest) returns (OnParameterChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service VirtualizerSettingsService {

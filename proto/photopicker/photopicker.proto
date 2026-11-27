@@ -19,6 +19,13 @@ message OpenSessionRequest {
 message OpenSessionResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -66,13 +73,6 @@ message IsOrderedSelectionRequest {
 
 message IsOrderedSelectionResponse {
   bool result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -194,6 +194,7 @@ message OnSessionOpenedResponse {
 
 service EmbeddedPhotoPickerProviderService {
   rpc OpenSession (OpenSessionRequest) returns (OpenSessionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EmbeddedPhotoPickerFeatureInfoService {
@@ -214,6 +215,7 @@ service EmbeddedPhotoPickerFeatureInfoBuilderService {
   rpc SetMaxSelectionLimit (SetMaxSelectionLimitRequest) returns (SetMaxSelectionLimitResponse);
   rpc SetOrderedSelection (SetOrderedSelectionRequest) returns (SetOrderedSelectionResponse);
   rpc SetThemeNightMode (SetThemeNightModeRequest) returns (SetThemeNightModeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EmbeddedPhotoPickerSessionService {
@@ -223,9 +225,11 @@ service EmbeddedPhotoPickerSessionService {
   rpc NotifyPhotoPickerExpanded (NotifyPhotoPickerExpandedRequest) returns (NotifyPhotoPickerExpandedResponse);
   rpc NotifyResized (NotifyResizedRequest) returns (NotifyResizedResponse);
   rpc NotifyVisibilityChanged (NotifyVisibilityChangedRequest) returns (NotifyVisibilityChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EmbeddedPhotoPickerProviderFactoryService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -233,4 +237,5 @@ service EmbeddedPhotoPickerClientService {
   rpc OnSelectionComplete (OnSelectionCompleteRequest) returns (OnSelectionCompleteResponse);
   rpc OnSessionError (OnSessionErrorRequest) returns (OnSessionErrorResponse);
   rpc OnSessionOpened (OnSessionOpenedRequest) returns (OnSessionOpenedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

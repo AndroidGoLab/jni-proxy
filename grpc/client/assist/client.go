@@ -175,6 +175,17 @@ func (c *ContentClient) WriteToParcel(ctx context.Context, handle int64, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StructureClient wraps the gRPC StructureService client.
 type StructureClient struct {
 	svc pb.StructureServiceClient
@@ -273,6 +284,17 @@ func (c *StructureClient) WriteToParcel(ctx context.Context, handle int64, arg0 
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *StructureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // StructureViewNodeClient wraps the gRPC StructureViewNodeService client.
@@ -820,6 +842,15 @@ func (c *StructureViewNodeClient) IsSelected(ctx context.Context) (bool, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StructureViewNodeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StructureViewNodeToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StructureWindowNodeClient wraps the gRPC StructureWindowNodeService client.
 type StructureWindowNodeClient struct {
 	svc pb.StructureWindowNodeServiceClient
@@ -891,6 +922,15 @@ func (c *StructureWindowNodeClient) GetWidth(ctx context.Context) (int32, error)
 	resp, err := c.svc.GetWidth(ctx, &pb.GetWidthRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StructureWindowNodeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.StructureWindowNodeToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

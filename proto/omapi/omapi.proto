@@ -55,6 +55,13 @@ message TransmitResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CloseChannelsRequest {
 }
 
@@ -166,6 +173,10 @@ message ShutdownRequest {
 message ShutdownResponse {
 }
 
+message SEServiceToStringRequest {
+  int64 handle = 1;
+}
+
 message OnConnectedRequest {
 }
 
@@ -214,6 +225,7 @@ service ChannelService {
   rpc IsOpen (IsOpenRequest) returns (IsOpenResponse);
   rpc SelectNext (SelectNextRequest) returns (SelectNextResponse);
   rpc Transmit (TransmitRequest) returns (TransmitResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SessionService {
@@ -226,6 +238,7 @@ service SessionService {
   rpc OpenBasicChannel2_1 (OpenBasicChannel2_1Request) returns (OpenBasicChannel2_1Response);
   rpc OpenLogicalChannel1 (OpenLogicalChannel1Request) returns (OpenLogicalChannel1Response);
   rpc OpenLogicalChannel2_1 (OpenLogicalChannel2_1Request) returns (OpenLogicalChannel2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SEServiceService {
@@ -235,10 +248,12 @@ service SEServiceService {
   rpc GetVersion (GetVersionRequest) returns (GetVersionResponse);
   rpc IsConnected (IsConnectedRequest) returns (IsConnectedResponse);
   rpc Shutdown (ShutdownRequest) returns (ShutdownResponse);
+  rpc ToString (SEServiceToStringRequest) returns (ToStringResponse);
 }
 
 service SEServiceOnConnectedListenerService {
   rpc OnConnected (OnConnectedRequest) returns (OnConnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ReaderService {
@@ -247,4 +262,5 @@ service ReaderService {
   rpc GetSEService (GetSEServiceRequest) returns (GetSEServiceResponse);
   rpc IsSecureElementPresent (IsSecureElementPresentRequest) returns (IsSecureElementPresentResponse);
   rpc OpenSession (OpenSessionRequest) returns (OpenSessionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

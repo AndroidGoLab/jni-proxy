@@ -291,6 +291,11 @@ service KeyedFrequencyCapBuilderService {
   rpc SetAdCounterKey (SetAdCounterKeyRequest) returns (SetAdCounterKeyResponse);
   rpc SetInterval (SetIntervalRequest) returns (SetIntervalResponse);
   rpc SetMaxCount (SetMaxCountRequest) returns (SetMaxCountResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AdServicesPermissionsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdSelectionSignalsService {
@@ -316,6 +321,7 @@ service FrequencyCapFiltersService {
 
 service FrequencyCapFiltersBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ComponentAdDataService {
@@ -327,6 +333,10 @@ service ComponentAdDataService {
   rpc HashCode (ComponentAdDataHashCodeRequest) returns (HashCodeResponse);
   rpc ToString (ComponentAdDataToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ComponentAdDataWriteToParcelRequest) returns (WriteToParcelResponse);
+}
+
+service AdServicesOutcomeReceiverService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdTechIdentifierService {
@@ -357,6 +367,7 @@ service AdDataBuilderService {
   rpc SetAdRenderId (SetAdRenderIdRequest) returns (SetAdRenderIdResponse);
   rpc SetMetadata (SetMetadataRequest) returns (SetMetadataResponse);
   rpc SetRenderUri (SetRenderUriRequest) returns (SetRenderUriResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AdFiltersService {
@@ -373,6 +384,7 @@ service AdFiltersBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetAppInstallFilters (SetAppInstallFiltersRequest) returns (SetAppInstallFiltersResponse);
   rpc SetFrequencyCapFilters (SetFrequencyCapFiltersRequest) returns (SetFrequencyCapFiltersResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AppInstallFiltersService {
@@ -386,4 +398,5 @@ service AppInstallFiltersService {
 
 service AppInstallFiltersBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

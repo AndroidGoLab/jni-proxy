@@ -65,6 +65,22 @@ var httpConnectionMigrationOptionsGetPathDegradationMigrationCmd = &cobra.Comman
 	},
 }
 
+var httpConnectionMigrationOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionMigrationOptionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpConnectionMigrationOptionsBuilderCmd = &cobra.Command{
 	Use:   "connection-migration-options-builder",
 	Short: "ConnectionMigrationOptionsBuilderService operations",
@@ -136,6 +152,22 @@ var httpConnectionMigrationOptionsBuilderSetPathDegradationMigrationCmd = &cobra
 			req.Arg0 = v
 		}
 		resp, err := client.SetPathDegradationMigration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpConnectionMigrationOptionsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConnectionMigrationOptionsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -375,6 +407,22 @@ var httpUrlRequestStartCmd = &cobra.Command{
 	},
 }
 
+var httpUrlRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpUrlRequestBuilderCmd = &cobra.Command{
 	Use:   "url-request-builder",
 	Short: "UrlRequestBuilderService operations",
@@ -573,6 +621,22 @@ var httpUrlRequestBuilderSetUploadDataProviderCmd = &cobra.Command{
 	},
 }
 
+var httpUrlRequestBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlRequestBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpUrlRequestCallbackCmd = &cobra.Command{
 	Use:   "url-request-callback",
 	Short: "UrlRequestCallbackService operations",
@@ -694,6 +758,43 @@ var httpUrlRequestCallbackOnSucceededCmd = &cobra.Command{
 	},
 }
 
+var httpUrlRequestCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlRequestCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpUrlRequestStatusCmd = &cobra.Command{
+	Use:   "url-request-status",
+	Short: "UrlRequestStatusService operations",
+}
+
+var httpUrlRequestStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlRequestStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpUrlRequestStatusListenerCmd = &cobra.Command{
 	Use:   "url-request-status-listener",
 	Short: "UrlRequestStatusListenerService operations",
@@ -711,6 +812,22 @@ var httpUrlRequestStatusListenerOnStatusCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpUrlRequestStatusListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlRequestStatusListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -851,6 +968,25 @@ var httpX509TrustManagerExtensionsIsUserAddedCertificateCmd = &cobra.Command{
 	},
 }
 
+var httpX509TrustManagerExtensionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewX509TrustManagerExtensionsServiceClient(grpcConn)
+		req := &pb.X509TrustManagerExtensionsToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpUploadDataSinkCmd = &cobra.Command{
 	Use:   "upload-data-sink",
 	Short: "UploadDataSinkService operations",
@@ -929,6 +1065,68 @@ var httpUploadDataSinkOnRewindSucceededCmd = &cobra.Command{
 	},
 }
 
+var httpUploadDataSinkToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUploadDataSinkServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpExceptionCmd = &cobra.Command{
+	Use:   "exception",
+	Short: "ExceptionService operations",
+}
+
+var httpExceptionNewExceptionCmd = &cobra.Command{
+	Use:   "new-exception",
+	Short: "NewException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.NewExceptionRequest{}
+		if v, err := cmd.Flags().GetString("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		resp, err := client.NewException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.ExceptionToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpUploadDataProviderCmd = &cobra.Command{
 	Use:   "upload-data-provider",
 	Short: "UploadDataProviderService operations",
@@ -978,6 +1176,22 @@ var httpUploadDataProviderRewindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Rewind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpUploadDataProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUploadDataProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1182,6 +1396,22 @@ var httpBidirectionalStreamStartCmd = &cobra.Command{
 	},
 }
 
+var httpBidirectionalStreamToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidirectionalStreamServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpBidirectionalStreamBuilderCmd = &cobra.Command{
 	Use:   "bidirectional-stream-builder",
 	Short: "BidirectionalStreamBuilderService operations",
@@ -1313,6 +1543,22 @@ var httpBidirectionalStreamBuilderSetTrafficStatsUidCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTrafficStatsUid(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpBidirectionalStreamBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidirectionalStreamBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1460,6 +1706,43 @@ var httpBidirectionalStreamCallbackOnSucceededCmd = &cobra.Command{
 	},
 }
 
+var httpBidirectionalStreamCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidirectionalStreamCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpQuicExceptionCmd = &cobra.Command{
+	Use:   "quic-exception",
+	Short: "QuicExceptionService operations",
+}
+
+var httpQuicExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQuicExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpEngineCmd = &cobra.Command{
 	Use:   "engine",
 	Short: "EngineService operations",
@@ -1578,6 +1861,22 @@ var httpEngineShutdownCmd = &cobra.Command{
 		client := pb.NewEngineServiceClient(grpcConn)
 		req := &pb.ShutdownRequest{}
 		resp, err := client.Shutdown(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpEngineToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEngineServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1856,6 +2155,22 @@ var httpEngineBuilderSetUserAgentCmd = &cobra.Command{
 	},
 }
 
+var httpEngineBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEngineBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpNetworkExceptionCmd = &cobra.Command{
 	Use:   "network-exception",
 	Short: "NetworkExceptionService operations",
@@ -1886,6 +2201,22 @@ var httpNetworkExceptionIsImmediatelyRetryableCmd = &cobra.Command{
 		client := pb.NewNetworkExceptionServiceClient(grpcConn)
 		req := &pb.IsImmediatelyRetryableRequest{}
 		resp, err := client.IsImmediatelyRetryable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpNetworkExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2028,7 +2359,47 @@ var httpSslErrorToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSslErrorServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SslErrorToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpInlineExecutionProhibitedExceptionCmd = &cobra.Command{
+	Use:   "inline-execution-prohibited-exception",
+	Short: "InlineExecutionProhibitedExceptionService operations",
+}
+
+var httpInlineExecutionProhibitedExceptionNewInlineExecutionProhibitedExceptionCmd = &cobra.Command{
+	Use:   "new-inline-execution-prohibited-exception",
+	Short: "NewInlineExecutionProhibitedException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInlineExecutionProhibitedExceptionServiceClient(grpcConn)
+		req := &pb.NewInlineExecutionProhibitedExceptionRequest{}
+		resp, err := client.NewInlineExecutionProhibitedException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpInlineExecutionProhibitedExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInlineExecutionProhibitedExceptionServiceClient(grpcConn)
+		req := &pb.InlineExecutionProhibitedExceptionToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2118,6 +2489,22 @@ var httpQuicOptionsHasInMemoryServerConfigsCacheSizeCmd = &cobra.Command{
 		client := pb.NewQuicOptionsServiceClient(grpcConn)
 		req := &pb.HasInMemoryServerConfigsCacheSizeRequest{}
 		resp, err := client.HasInMemoryServerConfigsCacheSize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpQuicOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQuicOptionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2222,6 +2609,43 @@ var httpQuicOptionsBuilderSetInMemoryServerConfigsCacheSizeCmd = &cobra.Command{
 	},
 }
 
+var httpQuicOptionsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewQuicOptionsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpCallbackExceptionCmd = &cobra.Command{
+	Use:   "callback-exception",
+	Short: "CallbackExceptionService operations",
+}
+
+var httpCallbackExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCallbackExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpDnsOptionsCmd = &cobra.Command{
 	Use:   "dns-options",
 	Short: "DnsOptionsService operations",
@@ -2316,6 +2740,22 @@ var httpDnsOptionsGetUseHttpStackDnsResolverCmd = &cobra.Command{
 		client := pb.NewDnsOptionsServiceClient(grpcConn)
 		req := &pb.GetUseHttpStackDnsResolverRequest{}
 		resp, err := client.GetUseHttpStackDnsResolver(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpDnsOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsOptionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2458,6 +2898,22 @@ var httpDnsOptionsBuilderSetUseHttpStackDnsResolverCmd = &cobra.Command{
 	},
 }
 
+var httpDnsOptionsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsOptionsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var httpDnsOptionsStaleDnsOptionsCmd = &cobra.Command{
 	Use:   "dns-options-stale-dns-options",
 	Short: "DnsOptionsStaleDnsOptionsService operations",
@@ -2520,6 +2976,43 @@ var httpDnsOptionsStaleDnsOptionsGetUseStaleOnNameNotResolvedCmd = &cobra.Comman
 		client := pb.NewDnsOptionsStaleDnsOptionsServiceClient(grpcConn)
 		req := &pb.GetUseStaleOnNameNotResolvedRequest{}
 		resp, err := client.GetUseStaleOnNameNotResolved(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpDnsOptionsStaleDnsOptionsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDnsOptionsStaleDnsOptionsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpHeaderBlockCmd = &cobra.Command{
+	Use:   "header-block",
+	Short: "HeaderBlockService operations",
+}
+
+var httpHeaderBlockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeaderBlockServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2675,6 +3168,22 @@ var httpResponseCacheSizeCmd = &cobra.Command{
 		client := pb.NewResponseCacheServiceClient(grpcConn)
 		req := &pb.SizeRequest{}
 		resp, err := client.Size(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpResponseCacheToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResponseCacheServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2871,7 +3380,7 @@ var httpSslCertificateToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSslCertificateServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SslCertificateToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2989,6 +3498,22 @@ var httpSslCertificateDNameGetUNameCmd = &cobra.Command{
 		client := pb.NewSslCertificateDNameServiceClient(grpcConn)
 		req := &pb.GetUNameRequest{}
 		resp, err := client.GetUName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var httpSslCertificateDNameToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSslCertificateDNameServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3129,10 +3654,27 @@ var httpUrlResponseInfoWasCachedCmd = &cobra.Command{
 	},
 }
 
+var httpUrlResponseInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUrlResponseInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	httpConnectionMigrationOptionsCmd.AddCommand(httpConnectionMigrationOptionsGetAllowNonDefaultNetworkUsageCmd)
 	httpConnectionMigrationOptionsCmd.AddCommand(httpConnectionMigrationOptionsGetDefaultNetworkMigrationCmd)
 	httpConnectionMigrationOptionsCmd.AddCommand(httpConnectionMigrationOptionsGetPathDegradationMigrationCmd)
+	httpConnectionMigrationOptionsCmd.AddCommand(httpConnectionMigrationOptionsToStringCmd)
 	httpCmd.AddCommand(httpConnectionMigrationOptionsCmd)
 	httpConnectionMigrationOptionsBuilderCmd.AddCommand(httpConnectionMigrationOptionsBuilderBuildCmd)
 	httpConnectionMigrationOptionsBuilderSetAllowNonDefaultNetworkUsageCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3141,6 +3683,7 @@ func init() {
 	httpConnectionMigrationOptionsBuilderCmd.AddCommand(httpConnectionMigrationOptionsBuilderSetDefaultNetworkMigrationCmd)
 	httpConnectionMigrationOptionsBuilderSetPathDegradationMigrationCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpConnectionMigrationOptionsBuilderCmd.AddCommand(httpConnectionMigrationOptionsBuilderSetPathDegradationMigrationCmd)
+	httpConnectionMigrationOptionsBuilderCmd.AddCommand(httpConnectionMigrationOptionsBuilderToStringCmd)
 	httpCmd.AddCommand(httpConnectionMigrationOptionsBuilderCmd)
 	httpUrlRequestCmd.AddCommand(httpUrlRequestCancelCmd)
 	httpUrlRequestCmd.AddCommand(httpUrlRequestFollowRedirectCmd)
@@ -3157,6 +3700,7 @@ func init() {
 	httpUrlRequestCmd.AddCommand(httpUrlRequestIsDirectExecutorAllowedCmd)
 	httpUrlRequestCmd.AddCommand(httpUrlRequestIsDoneCmd)
 	httpUrlRequestCmd.AddCommand(httpUrlRequestStartCmd)
+	httpUrlRequestCmd.AddCommand(httpUrlRequestToStringCmd)
 	httpCmd.AddCommand(httpUrlRequestCmd)
 	httpUrlRequestBuilderAddHeaderCmd.Flags().String("arg0", "", "arg0 (string)")
 	httpUrlRequestBuilderAddHeaderCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -3179,6 +3723,7 @@ func init() {
 	httpUrlRequestBuilderSetUploadDataProviderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUrlRequestBuilderSetUploadDataProviderCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	httpUrlRequestBuilderCmd.AddCommand(httpUrlRequestBuilderSetUploadDataProviderCmd)
+	httpUrlRequestBuilderCmd.AddCommand(httpUrlRequestBuilderToStringCmd)
 	httpCmd.AddCommand(httpUrlRequestBuilderCmd)
 	httpUrlRequestCallbackOnCanceledCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUrlRequestCallbackOnCanceledCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3197,9 +3742,13 @@ func init() {
 	httpUrlRequestCallbackOnSucceededCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUrlRequestCallbackOnSucceededCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	httpUrlRequestCallbackCmd.AddCommand(httpUrlRequestCallbackOnSucceededCmd)
+	httpUrlRequestCallbackCmd.AddCommand(httpUrlRequestCallbackToStringCmd)
 	httpCmd.AddCommand(httpUrlRequestCallbackCmd)
+	httpUrlRequestStatusCmd.AddCommand(httpUrlRequestStatusToStringCmd)
+	httpCmd.AddCommand(httpUrlRequestStatusCmd)
 	httpUrlRequestStatusListenerOnStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpUrlRequestStatusListenerCmd.AddCommand(httpUrlRequestStatusListenerOnStatusCmd)
+	httpUrlRequestStatusListenerCmd.AddCommand(httpUrlRequestStatusListenerToStringCmd)
 	httpCmd.AddCommand(httpUrlRequestStatusListenerCmd)
 	httpX509TrustManagerExtensionsNewX509TrustManagerExtensionsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpX509TrustManagerExtensionsCmd.AddCommand(httpX509TrustManagerExtensionsNewX509TrustManagerExtensionsCmd)
@@ -3222,6 +3771,8 @@ func init() {
 	httpX509TrustManagerExtensionsIsUserAddedCertificateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	httpX509TrustManagerExtensionsIsUserAddedCertificateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpX509TrustManagerExtensionsCmd.AddCommand(httpX509TrustManagerExtensionsIsUserAddedCertificateCmd)
+	httpX509TrustManagerExtensionsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	httpX509TrustManagerExtensionsCmd.AddCommand(httpX509TrustManagerExtensionsToStringCmd)
 	httpCmd.AddCommand(httpX509TrustManagerExtensionsCmd)
 	httpUploadDataSinkOnReadErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUploadDataSinkCmd.AddCommand(httpUploadDataSinkOnReadErrorCmd)
@@ -3230,11 +3781,19 @@ func init() {
 	httpUploadDataSinkOnRewindErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUploadDataSinkCmd.AddCommand(httpUploadDataSinkOnRewindErrorCmd)
 	httpUploadDataSinkCmd.AddCommand(httpUploadDataSinkOnRewindSucceededCmd)
+	httpUploadDataSinkCmd.AddCommand(httpUploadDataSinkToStringCmd)
 	httpCmd.AddCommand(httpUploadDataSinkCmd)
+	httpExceptionNewExceptionCmd.Flags().String("arg0", "", "arg0 (string)")
+	httpExceptionNewExceptionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	httpExceptionCmd.AddCommand(httpExceptionNewExceptionCmd)
+	httpExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	httpExceptionCmd.AddCommand(httpExceptionToStringCmd)
+	httpCmd.AddCommand(httpExceptionCmd)
 	httpUploadDataProviderCmd.AddCommand(httpUploadDataProviderCloseCmd)
 	httpUploadDataProviderCmd.AddCommand(httpUploadDataProviderGetLengthCmd)
 	httpUploadDataProviderRewindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpUploadDataProviderCmd.AddCommand(httpUploadDataProviderRewindCmd)
+	httpUploadDataProviderCmd.AddCommand(httpUploadDataProviderToStringCmd)
 	httpCmd.AddCommand(httpUploadDataProviderCmd)
 	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamCancelCmd)
 	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamFlushCmd)
@@ -3248,6 +3807,7 @@ func init() {
 	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamIsDelayRequestHeadersUntilFirstFlushEnabledCmd)
 	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamIsDoneCmd)
 	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamStartCmd)
+	httpBidirectionalStreamCmd.AddCommand(httpBidirectionalStreamToStringCmd)
 	httpCmd.AddCommand(httpBidirectionalStreamCmd)
 	httpBidirectionalStreamBuilderAddHeaderCmd.Flags().String("arg0", "", "arg0 (string)")
 	httpBidirectionalStreamBuilderAddHeaderCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -3263,6 +3823,7 @@ func init() {
 	httpBidirectionalStreamBuilderCmd.AddCommand(httpBidirectionalStreamBuilderSetTrafficStatsTagCmd)
 	httpBidirectionalStreamBuilderSetTrafficStatsUidCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpBidirectionalStreamBuilderCmd.AddCommand(httpBidirectionalStreamBuilderSetTrafficStatsUidCmd)
+	httpBidirectionalStreamBuilderCmd.AddCommand(httpBidirectionalStreamBuilderToStringCmd)
 	httpCmd.AddCommand(httpBidirectionalStreamBuilderCmd)
 	httpBidirectionalStreamCallbackOnCanceledCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpBidirectionalStreamCallbackOnCanceledCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3283,7 +3844,10 @@ func init() {
 	httpBidirectionalStreamCallbackOnSucceededCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpBidirectionalStreamCallbackOnSucceededCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	httpBidirectionalStreamCallbackCmd.AddCommand(httpBidirectionalStreamCallbackOnSucceededCmd)
+	httpBidirectionalStreamCallbackCmd.AddCommand(httpBidirectionalStreamCallbackToStringCmd)
 	httpCmd.AddCommand(httpBidirectionalStreamCallbackCmd)
+	httpQuicExceptionCmd.AddCommand(httpQuicExceptionToStringCmd)
+	httpCmd.AddCommand(httpQuicExceptionCmd)
 	httpEngineBindToNetworkCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpEngineCmd.AddCommand(httpEngineBindToNetworkCmd)
 	httpEngineCmd.AddCommand(httpEngineCreateUrlStreamHandlerFactoryCmd)
@@ -3298,6 +3862,7 @@ func init() {
 	httpEngineOpenConnectionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	httpEngineCmd.AddCommand(httpEngineOpenConnectionCmd)
 	httpEngineCmd.AddCommand(httpEngineShutdownCmd)
+	httpEngineCmd.AddCommand(httpEngineToStringCmd)
 	httpEngineCmd.AddCommand(httpEngineGetVersionStringCmd)
 	httpCmd.AddCommand(httpEngineCmd)
 	httpEngineBuilderAddQuicHintCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -3327,9 +3892,11 @@ func init() {
 	httpEngineBuilderCmd.AddCommand(httpEngineBuilderSetStoragePathCmd)
 	httpEngineBuilderSetUserAgentCmd.Flags().String("arg0", "", "arg0 (string)")
 	httpEngineBuilderCmd.AddCommand(httpEngineBuilderSetUserAgentCmd)
+	httpEngineBuilderCmd.AddCommand(httpEngineBuilderToStringCmd)
 	httpCmd.AddCommand(httpEngineBuilderCmd)
 	httpNetworkExceptionCmd.AddCommand(httpNetworkExceptionGetErrorCodeCmd)
 	httpNetworkExceptionCmd.AddCommand(httpNetworkExceptionIsImmediatelyRetryableCmd)
+	httpNetworkExceptionCmd.AddCommand(httpNetworkExceptionToStringCmd)
 	httpCmd.AddCommand(httpNetworkExceptionCmd)
 	httpSslErrorNewSslErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpSslErrorNewSslErrorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -3349,11 +3916,16 @@ func init() {
 	httpSslErrorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
 	httpSslErrorCmd.AddCommand(httpSslErrorToStringCmd)
 	httpCmd.AddCommand(httpSslErrorCmd)
+	httpInlineExecutionProhibitedExceptionCmd.AddCommand(httpInlineExecutionProhibitedExceptionNewInlineExecutionProhibitedExceptionCmd)
+	httpInlineExecutionProhibitedExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	httpInlineExecutionProhibitedExceptionCmd.AddCommand(httpInlineExecutionProhibitedExceptionToStringCmd)
+	httpCmd.AddCommand(httpInlineExecutionProhibitedExceptionCmd)
 	httpQuicOptionsCmd.AddCommand(httpQuicOptionsGetAllowedQuicHostsCmd)
 	httpQuicOptionsCmd.AddCommand(httpQuicOptionsGetHandshakeUserAgentCmd)
 	httpQuicOptionsCmd.AddCommand(httpQuicOptionsGetIdleConnectionTimeoutCmd)
 	httpQuicOptionsCmd.AddCommand(httpQuicOptionsGetInMemoryServerConfigsCacheSizeCmd)
 	httpQuicOptionsCmd.AddCommand(httpQuicOptionsHasInMemoryServerConfigsCacheSizeCmd)
+	httpQuicOptionsCmd.AddCommand(httpQuicOptionsToStringCmd)
 	httpCmd.AddCommand(httpQuicOptionsCmd)
 	httpQuicOptionsBuilderAddAllowedQuicHostCmd.Flags().String("arg0", "", "arg0 (string)")
 	httpQuicOptionsBuilderCmd.AddCommand(httpQuicOptionsBuilderAddAllowedQuicHostCmd)
@@ -3364,13 +3936,17 @@ func init() {
 	httpQuicOptionsBuilderCmd.AddCommand(httpQuicOptionsBuilderSetIdleConnectionTimeoutCmd)
 	httpQuicOptionsBuilderSetInMemoryServerConfigsCacheSizeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpQuicOptionsBuilderCmd.AddCommand(httpQuicOptionsBuilderSetInMemoryServerConfigsCacheSizeCmd)
+	httpQuicOptionsBuilderCmd.AddCommand(httpQuicOptionsBuilderToStringCmd)
 	httpCmd.AddCommand(httpQuicOptionsBuilderCmd)
+	httpCallbackExceptionCmd.AddCommand(httpCallbackExceptionToStringCmd)
+	httpCmd.AddCommand(httpCallbackExceptionCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetPersistHostCacheCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetPersistHostCachePeriodCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetPreestablishConnectionsToStaleDnsResultsCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetStaleDnsCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetStaleDnsOptionsCmd)
 	httpDnsOptionsCmd.AddCommand(httpDnsOptionsGetUseHttpStackDnsResolverCmd)
+	httpDnsOptionsCmd.AddCommand(httpDnsOptionsToStringCmd)
 	httpCmd.AddCommand(httpDnsOptionsCmd)
 	httpDnsOptionsBuilderCmd.AddCommand(httpDnsOptionsBuilderBuildCmd)
 	httpDnsOptionsBuilderSetPersistHostCacheCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -3385,12 +3961,16 @@ func init() {
 	httpDnsOptionsBuilderCmd.AddCommand(httpDnsOptionsBuilderSetStaleDnsOptionsCmd)
 	httpDnsOptionsBuilderSetUseHttpStackDnsResolverCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	httpDnsOptionsBuilderCmd.AddCommand(httpDnsOptionsBuilderSetUseHttpStackDnsResolverCmd)
+	httpDnsOptionsBuilderCmd.AddCommand(httpDnsOptionsBuilderToStringCmd)
 	httpCmd.AddCommand(httpDnsOptionsBuilderCmd)
 	httpDnsOptionsStaleDnsOptionsCmd.AddCommand(httpDnsOptionsStaleDnsOptionsGetAllowCrossNetworkUsageCmd)
 	httpDnsOptionsStaleDnsOptionsCmd.AddCommand(httpDnsOptionsStaleDnsOptionsGetFreshLookupTimeoutCmd)
 	httpDnsOptionsStaleDnsOptionsCmd.AddCommand(httpDnsOptionsStaleDnsOptionsGetMaxExpiredDelayCmd)
 	httpDnsOptionsStaleDnsOptionsCmd.AddCommand(httpDnsOptionsStaleDnsOptionsGetUseStaleOnNameNotResolvedCmd)
+	httpDnsOptionsStaleDnsOptionsCmd.AddCommand(httpDnsOptionsStaleDnsOptionsToStringCmd)
 	httpCmd.AddCommand(httpDnsOptionsStaleDnsOptionsCmd)
+	httpHeaderBlockCmd.AddCommand(httpHeaderBlockToStringCmd)
+	httpCmd.AddCommand(httpHeaderBlockCmd)
 	httpResponseCacheCmd.AddCommand(httpResponseCacheCloseCmd)
 	httpResponseCacheCmd.AddCommand(httpResponseCacheDeleteCmd)
 	httpResponseCacheCmd.AddCommand(httpResponseCacheFlushCmd)
@@ -3402,6 +3982,7 @@ func init() {
 	httpResponseCachePutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	httpResponseCacheCmd.AddCommand(httpResponseCachePutCmd)
 	httpResponseCacheCmd.AddCommand(httpResponseCacheSizeCmd)
+	httpResponseCacheCmd.AddCommand(httpResponseCacheToStringCmd)
 	httpResponseCacheCmd.AddCommand(httpResponseCacheGetInstalledCmd)
 	httpCmd.AddCommand(httpResponseCacheCmd)
 	httpSslCertificateNewSslCertificateCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -3436,6 +4017,7 @@ func init() {
 	httpSslCertificateDNameCmd.AddCommand(httpSslCertificateDNameGetDNameCmd)
 	httpSslCertificateDNameCmd.AddCommand(httpSslCertificateDNameGetONameCmd)
 	httpSslCertificateDNameCmd.AddCommand(httpSslCertificateDNameGetUNameCmd)
+	httpSslCertificateDNameCmd.AddCommand(httpSslCertificateDNameToStringCmd)
 	httpCmd.AddCommand(httpSslCertificateDNameCmd)
 	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoGetHeadersCmd)
 	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoGetHttpStatusCodeCmd)
@@ -3445,6 +4027,7 @@ func init() {
 	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoGetUrlCmd)
 	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoGetUrlChainCmd)
 	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoWasCachedCmd)
+	httpUrlResponseInfoCmd.AddCommand(httpUrlResponseInfoToStringCmd)
 	httpCmd.AddCommand(httpUrlResponseInfoCmd)
 	rootCmd.AddCommand(httpCmd)
 }

@@ -75,6 +75,23 @@ message SetMinimumVerticalAngleRequest {
 message SetMinimumVerticalAngleResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
+message NewAutoTransitionRequest {
+  int64 arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewAutoTransitionResponse {
+  int64 result = 1;
+}
+
 message InflateTransitionRequest {
   int32 arg0 = 1;
 }
@@ -90,6 +107,9 @@ message InflateTransitionManagerRequest {
 
 message InflateTransitionManagerResponse {
   int64 result = 1;
+}
+
+message InflaterToStringRequest {
 }
 
 message FromRequest {
@@ -124,14 +144,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message CaptureValuesRequest {
   int64 arg0 = 1;
 }
@@ -155,6 +167,9 @@ message GetStartDelayRequest {
 
 message GetStartDelayResponse {
   int64 result = 1;
+}
+
+message PropagationToStringRequest {
 }
 
 message NewCircularPropagationRequest {
@@ -559,6 +574,9 @@ message OnGetEpicenterResponse {
   int64 result = 1;
 }
 
+message EpicenterCallbackToStringRequest {
+}
+
 message OnTransitionCancelRequest {
   int64 arg0 = 1;
 }
@@ -592,6 +610,9 @@ message OnTransitionStartRequest {
 }
 
 message OnTransitionStartResponse {
+}
+
+message TransitionListenerToStringRequest {
 }
 
 message NewManagerRequest {
@@ -736,6 +757,9 @@ message SetModeRequest {
 }
 
 message SetModeResponse {
+}
+
+message VisibilityToStringRequest {
 }
 
 message NewSceneRequest {
@@ -980,11 +1004,17 @@ message OnDisappearResponse {
   int64 result = 1;
 }
 
+message ListenerAdapterToStringRequest {
+}
+
 message PathMotionGetPathRequest {
   float arg0 = 1;
   float arg1 = 2;
   float arg2 = 3;
   float arg3 = 4;
+}
+
+message PathMotionToStringRequest {
 }
 
 message GetViewVisibilityRequest {
@@ -1009,6 +1039,9 @@ message GetViewYRequest {
 
 message GetViewYResponse {
   int32 result = 1;
+}
+
+message VisibilityPropagationToStringRequest {
 }
 
 message NewChangeImageTransformRequest {
@@ -1487,11 +1520,18 @@ service ArcMotionService {
   rpc SetMaximumAngle (SetMaximumAngleRequest) returns (SetMaximumAngleResponse);
   rpc SetMinimumHorizontalAngle (SetMinimumHorizontalAngleRequest) returns (SetMinimumHorizontalAngleResponse);
   rpc SetMinimumVerticalAngle (SetMinimumVerticalAngleRequest) returns (SetMinimumVerticalAngleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AutoTransitionService {
+  rpc NewAutoTransition (NewAutoTransitionRequest) returns (NewAutoTransitionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InflaterService {
   rpc InflateTransition (InflateTransitionRequest) returns (InflateTransitionResponse);
   rpc InflateTransitionManager (InflateTransitionManagerRequest) returns (InflateTransitionManagerResponse);
+  rpc ToString (InflaterToStringRequest) returns (ToStringResponse);
   rpc From (FromRequest) returns (FromResponse);
 }
 
@@ -1506,12 +1546,14 @@ service PropagationService {
   rpc CaptureValues (CaptureValuesRequest) returns (CaptureValuesResponse);
   rpc GetPropagationProperties (GetPropagationPropertiesRequest) returns (GetPropagationPropertiesResponse);
   rpc GetStartDelay (GetStartDelayRequest) returns (GetStartDelayResponse);
+  rpc ToString (PropagationToStringRequest) returns (ToStringResponse);
 }
 
 service CircularPropagationService {
   rpc NewCircularPropagation (NewCircularPropagationRequest) returns (NewCircularPropagationResponse);
   rpc GetStartDelay (CircularPropagationGetStartDelayRequest) returns (GetStartDelayResponse);
   rpc SetPropagationSpeed (SetPropagationSpeedRequest) returns (SetPropagationSpeedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SidePropagationService {
@@ -1519,6 +1561,7 @@ service SidePropagationService {
   rpc GetStartDelay (SidePropagationGetStartDelayRequest) returns (GetStartDelayResponse);
   rpc SetPropagationSpeed (SetPropagationSpeedRequest) returns (SetPropagationSpeedResponse);
   rpc SetSide (SetSideRequest) returns (SetSideResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TransitionService {
@@ -1572,6 +1615,7 @@ service TransitionService {
 
 service EpicenterCallbackService {
   rpc OnGetEpicenter (OnGetEpicenterRequest) returns (OnGetEpicenterResponse);
+  rpc ToString (EpicenterCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service TransitionListenerService {
@@ -1580,6 +1624,7 @@ service TransitionListenerService {
   rpc OnTransitionPause (OnTransitionPauseRequest) returns (OnTransitionPauseResponse);
   rpc OnTransitionResume (OnTransitionResumeRequest) returns (OnTransitionResumeResponse);
   rpc OnTransitionStart (OnTransitionStartRequest) returns (OnTransitionStartResponse);
+  rpc ToString (TransitionListenerToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -1587,6 +1632,7 @@ service ManagerService {
   rpc SetTransition3 (SetTransition3Request) returns (SetTransition3Response);
   rpc SetTransition2_1 (SetTransition2_1Request) returns (SetTransition2_1Response);
   rpc TransitionTo (TransitionToRequest) returns (TransitionToResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BeginDelayedTransition1 (BeginDelayedTransition1Request) returns (BeginDelayedTransition1Response);
   rpc BeginDelayedTransition2_1 (BeginDelayedTransition2_1Request) returns (BeginDelayedTransition2_1Response);
   rpc EndTransitions (EndTransitionsRequest) returns (EndTransitionsResponse);
@@ -1607,6 +1653,7 @@ service VisibilityService {
   rpc OnDisappear5 (OnDisappear5Request) returns (OnDisappear5Response);
   rpc OnDisappear4_1 (OnDisappear4_1Request) returns (OnDisappear4_1Response);
   rpc SetMode (SetModeRequest) returns (SetModeResponse);
+  rpc ToString (VisibilityToStringRequest) returns (ToStringResponse);
 }
 
 service SceneService {
@@ -1616,6 +1663,7 @@ service SceneService {
   rpc GetSceneRoot (GetSceneRootRequest) returns (GetSceneRootResponse);
   rpc SetEnterAction (SetEnterActionRequest) returns (SetEnterActionResponse);
   rpc SetExitAction (SetExitActionRequest) returns (SetExitActionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetCurrentScene (GetCurrentSceneRequest) returns (GetCurrentSceneResponse);
   rpc GetSceneForLayout (GetSceneForLayoutRequest) returns (GetSceneForLayoutResponse);
 }
@@ -1630,6 +1678,7 @@ service ChangeTransformService {
   rpc GetTransitionProperties (ChangeTransformGetTransitionPropertiesRequest) returns (GetTransitionPropertiesResponse);
   rpc SetReparent (SetReparentRequest) returns (SetReparentResponse);
   rpc SetReparentWithOverlay (SetReparentWithOverlayRequest) returns (SetReparentWithOverlayResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeScrollService {
@@ -1638,6 +1687,7 @@ service ChangeScrollService {
   rpc CaptureStartValues (ChangeScrollCaptureStartValuesRequest) returns (CaptureStartValuesResponse);
   rpc CreateAnimator (ChangeScrollCreateAnimatorRequest) returns (CreateAnimatorResponse);
   rpc GetTransitionProperties (ChangeScrollGetTransitionPropertiesRequest) returns (GetTransitionPropertiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeBoundsService {
@@ -1649,6 +1699,7 @@ service ChangeBoundsService {
   rpc GetTransitionProperties (ChangeBoundsGetTransitionPropertiesRequest) returns (GetTransitionPropertiesResponse);
   rpc SetReparent (SetReparentRequest) returns (SetReparentResponse);
   rpc SetResizeClip (SetResizeClipRequest) returns (SetResizeClipResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FadeService {
@@ -1656,6 +1707,7 @@ service FadeService {
   rpc CaptureStartValues (FadeCaptureStartValuesRequest) returns (CaptureStartValuesResponse);
   rpc OnAppear (OnAppearRequest) returns (OnAppearResponse);
   rpc OnDisappear (OnDisappearRequest) returns (OnDisappearResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListenerAdapterService {
@@ -1664,10 +1716,12 @@ service ListenerAdapterService {
   rpc OnTransitionPause (OnTransitionPauseRequest) returns (OnTransitionPauseResponse);
   rpc OnTransitionResume (OnTransitionResumeRequest) returns (OnTransitionResumeResponse);
   rpc OnTransitionStart (OnTransitionStartRequest) returns (OnTransitionStartResponse);
+  rpc ToString (ListenerAdapterToStringRequest) returns (ToStringResponse);
 }
 
 service PathMotionService {
   rpc GetPath (PathMotionGetPathRequest) returns (GetPathResponse);
+  rpc ToString (PathMotionToStringRequest) returns (ToStringResponse);
 }
 
 service VisibilityPropagationService {
@@ -1676,6 +1730,7 @@ service VisibilityPropagationService {
   rpc GetViewVisibility (GetViewVisibilityRequest) returns (GetViewVisibilityResponse);
   rpc GetViewX (GetViewXRequest) returns (GetViewXResponse);
   rpc GetViewY (GetViewYRequest) returns (GetViewYResponse);
+  rpc ToString (VisibilityPropagationToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeImageTransformService {
@@ -1684,6 +1739,7 @@ service ChangeImageTransformService {
   rpc CaptureStartValues (ChangeImageTransformCaptureStartValuesRequest) returns (CaptureStartValuesResponse);
   rpc CreateAnimator (ChangeImageTransformCreateAnimatorRequest) returns (CreateAnimatorResponse);
   rpc GetTransitionProperties (ChangeImageTransformGetTransitionPropertiesRequest) returns (GetTransitionPropertiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PatternPathMotionService {
@@ -1691,6 +1747,7 @@ service PatternPathMotionService {
   rpc GetPath (GetPathRequest) returns (GetPathResponse);
   rpc GetPatternPath (GetPatternPathRequest) returns (GetPatternPathResponse);
   rpc SetPatternPath (SetPatternPathRequest) returns (SetPatternPathResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeClipBoundsService {
@@ -1699,6 +1756,7 @@ service ChangeClipBoundsService {
   rpc CaptureStartValues (ChangeClipBoundsCaptureStartValuesRequest) returns (CaptureStartValuesResponse);
   rpc CreateAnimator (ChangeClipBoundsCreateAnimatorRequest) returns (CreateAnimatorResponse);
   rpc GetTransitionProperties (ChangeClipBoundsGetTransitionPropertiesRequest) returns (GetTransitionPropertiesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SetService {
@@ -1747,6 +1805,7 @@ service SetService {
   rpc AddTarget1_7 (AddTarget1_7Request) returns (AddTarget1_7Response);
   rpc AddListener1_1 (AddListener1_1Request) returns (AddListener1_1Response);
   rpc Clone0_2 (Clone0_2Request) returns (Clone0_2Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SlideService {
@@ -1757,6 +1816,7 @@ service SlideService {
   rpc OnAppear (OnAppearRequest) returns (OnAppearResponse);
   rpc OnDisappear (OnDisappearRequest) returns (OnDisappearResponse);
   rpc SetSlideEdge (SetSlideEdgeRequest) returns (SetSlideEdgeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExplodeService {
@@ -1765,4 +1825,5 @@ service ExplodeService {
   rpc CaptureStartValues (ExplodeCaptureStartValuesRequest) returns (CaptureStartValuesResponse);
   rpc OnAppear (OnAppearRequest) returns (OnAppearResponse);
   rpc OnDisappear (OnDisappearRequest) returns (OnDisappearResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

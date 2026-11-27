@@ -409,6 +409,15 @@ func (c *CursorClient) UnregisterDataSetObserver(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CursorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContentResolverClient wraps the gRPC ContentResolverService client.
 type ContentResolverClient struct {
 	svc pb.ContentResolverServiceClient
@@ -960,6 +969,15 @@ func (c *ContentResolverClient) Update4_1(ctx context.Context, arg0 int64, arg1 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ContentResolverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AddPeriodicSync calls the AddPeriodicSync RPC.
 func (c *ContentResolverClient) AddPeriodicSync(ctx context.Context, arg0 int64, arg1 string, arg2 int64, arg3 int64) error {
 	_, err := c.svc.AddPeriodicSync(ctx, &pb.AddPeriodicSyncRequest{
@@ -1225,6 +1243,15 @@ func (c *ContentResolverMimeTypeInfoClient) GetLabel(ctx context.Context) (int64
 	resp, err := c.svc.GetLabel(ctx, &pb.GetLabelRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ContentResolverMimeTypeInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/method"
@@ -65,6 +64,20 @@ func (s *QwertyKeyListenerServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyDownResponse{Result: result}, nil
+}
+
+func (s *QwertyKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.QwertyKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *QwertyKeyListenerServer) GetInstance(ctx context.Context, req *pb.GetInstanceRequest) (*pb.GetInstanceResponse, error) {
@@ -300,6 +313,20 @@ func (s *BaseMovementMethodServer) PreviousParagraph(ctx context.Context, req *p
 	return &pb.PreviousParagraphResponse{Result: result}, nil
 }
 
+func (s *BaseMovementMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BaseMovementMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SingleLineTransformationMethodServer implements pb.SingleLineTransformationMethodServiceServer.
 type SingleLineTransformationMethodServer struct {
 	pb.UnimplementedSingleLineTransformationMethodServiceServer
@@ -320,6 +347,20 @@ func (s *SingleLineTransformationMethodServer) NewSingleLineTransformationMethod
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSingleLineTransformationMethodResponse{Result: handle}, nil
+}
+
+func (s *SingleLineTransformationMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SingleLineTransformationMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *SingleLineTransformationMethodServer) GetInstance(ctx context.Context, req *pb.SingleLineTransformationMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {
@@ -440,6 +481,20 @@ func (s *PasswordTransformationMethodServer) OnTextChanged(ctx context.Context, 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTextChangedResponse{}, nil
+}
+
+func (s *PasswordTransformationMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PasswordTransformationMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *PasswordTransformationMethodServer) GetInstance(ctx context.Context, req *pb.PasswordTransformationMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {
@@ -569,6 +624,20 @@ func (s *ArrowKeyMovementMethodServer) PreviousParagraph(ctx context.Context, re
 	return &pb.PreviousParagraphResponse{Result: result}, nil
 }
 
+func (s *ArrowKeyMovementMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArrowKeyMovementMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ArrowKeyMovementMethodServer) GetInstance(ctx context.Context, req *pb.ArrowKeyMovementMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -626,6 +695,20 @@ func (s *DateTimeKeyListenerServer) GetInputType(ctx context.Context, req *pb.Ge
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInputTypeResponse{Result: result}, nil
+}
+
+func (s *DateTimeKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DateTimeKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *DateTimeKeyListenerServer) GetInstance0(ctx context.Context, req *pb.GetInstance0Request) (*pb.GetInstance0Response, error) {
@@ -723,6 +806,20 @@ func (s *ScrollingMovementMethodServer) OnTouchEvent(ctx context.Context, req *p
 	return &pb.OnTouchEventResponse{Result: result}, nil
 }
 
+func (s *ScrollingMovementMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ScrollingMovementMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *ScrollingMovementMethodServer) GetInstance(ctx context.Context, req *pb.ScrollingMovementMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -780,6 +877,20 @@ func (s *TimeKeyListenerServer) GetInputType(ctx context.Context, req *pb.GetInp
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInputTypeResponse{Result: result}, nil
+}
+
+func (s *TimeKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TimeKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *TimeKeyListenerServer) GetInstance0(ctx context.Context, req *pb.GetInstance0Request) (*pb.GetInstance0Response, error) {
@@ -874,6 +985,20 @@ func (s *CharacterPickerDialogServer) OnItemClick(ctx context.Context, req *pb.O
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnItemClickResponse{}, nil
+}
+
+func (s *CharacterPickerDialogServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CharacterPickerDialog{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TextKeyListenerServer implements pb.TextKeyListenerServiceServer.
@@ -1006,6 +1131,20 @@ func (s *TextKeyListenerServer) Release(ctx context.Context, req *pb.ReleaseRequ
 	return &pb.ReleaseResponse{}, nil
 }
 
+func (s *TextKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TextKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *TextKeyListenerServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1115,6 +1254,20 @@ func (s *DateKeyListenerServer) GetInputType(ctx context.Context, req *pb.GetInp
 	return &pb.GetInputTypeResponse{Result: result}, nil
 }
 
+func (s *DateKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DateKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *DateKeyListenerServer) GetInstance0(ctx context.Context, req *pb.GetInstance0Request) (*pb.GetInstance0Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1195,6 +1348,20 @@ func (s *DialerKeyListenerServer) GetInputType(ctx context.Context, req *pb.GetI
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInputTypeResponse{Result: result}, nil
+}
+
+func (s *DialerKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DialerKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *DialerKeyListenerServer) GetInstance(ctx context.Context, req *pb.DialerKeyListenerGetInstanceRequest) (*pb.GetInstanceResponse, error) {
@@ -1309,6 +1476,20 @@ func (s *MultiTapKeyListenerServer) OnSpanRemoved(ctx context.Context, req *pb.O
 	return &pb.OnSpanRemovedResponse{}, nil
 }
 
+func (s *MultiTapKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MultiTapKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *MultiTapKeyListenerServer) GetInstance(ctx context.Context, req *pb.GetInstanceRequest) (*pb.GetInstanceResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1389,6 +1570,20 @@ func (s *DigitsKeyListenerServer) GetInputType(ctx context.Context, req *pb.GetI
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInputTypeResponse{Result: result}, nil
+}
+
+func (s *DigitsKeyListenerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DigitsKeyListener{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *DigitsKeyListenerServer) GetInstance0(ctx context.Context, req *pb.GetInstance0Request) (*pb.GetInstance0Response, error) {
@@ -1582,6 +1777,20 @@ func (s *LinkMovementMethodServer) OnTouchEvent(ctx context.Context, req *pb.OnT
 	return &pb.OnTouchEventResponse{Result: result}, nil
 }
 
+func (s *LinkMovementMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LinkMovementMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *LinkMovementMethodServer) GetInstance(ctx context.Context, req *pb.LinkMovementMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -1625,6 +1834,20 @@ func (s *HideReturnsTransformationMethodServer) NewHideReturnsTransformationMeth
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewHideReturnsTransformationMethodResponse{Result: handle}, nil
+}
+
+func (s *HideReturnsTransformationMethodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.HideReturnsTransformationMethod{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *HideReturnsTransformationMethodServer) GetInstance(ctx context.Context, req *pb.HideReturnsTransformationMethodGetInstanceRequest) (*pb.GetInstanceResponse, error) {

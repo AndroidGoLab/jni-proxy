@@ -1160,6 +1160,22 @@ var dataApnSettingBuilderSetUserCmd = &cobra.Command{
 	},
 }
 
+var dataApnSettingBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewApnSettingBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var dataRouteSelectionDescriptorCmd = &cobra.Command{
 	Use:   "route-selection-descriptor",
 	Short: "RouteSelectionDescriptorService operations",
@@ -1519,6 +1535,22 @@ var dataTrafficDescriptorBuilderSetOsAppIdCmd = &cobra.Command{
 	},
 }
 
+var dataTrafficDescriptorBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrafficDescriptorBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var dataNetworkSliceInfoCmd = &cobra.Command{
 	Use:   "network-slice-info",
 	Short: "NetworkSliceInfoService operations",
@@ -1809,6 +1841,22 @@ var dataNetworkSliceInfoBuilderSetStatusCmd = &cobra.Command{
 	},
 }
 
+var dataNetworkSliceInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkSliceInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var dataNetworkSlicingConfigCmd = &cobra.Command{
 	Use:   "network-slicing-config",
 	Short: "NetworkSlicingConfigService operations",
@@ -2071,6 +2119,7 @@ func init() {
 	dataApnSettingBuilderCmd.AddCommand(dataApnSettingBuilderSetRoamingProtocolCmd)
 	dataApnSettingBuilderSetUserCmd.Flags().String("arg0", "", "arg0 (string)")
 	dataApnSettingBuilderCmd.AddCommand(dataApnSettingBuilderSetUserCmd)
+	dataApnSettingBuilderCmd.AddCommand(dataApnSettingBuilderToStringCmd)
 	dataCmd.AddCommand(dataApnSettingBuilderCmd)
 	dataRouteSelectionDescriptorCmd.AddCommand(dataRouteSelectionDescriptorDescribeContentsCmd)
 	dataRouteSelectionDescriptorEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2102,6 +2151,7 @@ func init() {
 	dataTrafficDescriptorBuilderCmd.AddCommand(dataTrafficDescriptorBuilderSetDataNetworkNameCmd)
 	dataTrafficDescriptorBuilderSetOsAppIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	dataTrafficDescriptorBuilderCmd.AddCommand(dataTrafficDescriptorBuilderSetOsAppIdCmd)
+	dataTrafficDescriptorBuilderCmd.AddCommand(dataTrafficDescriptorBuilderToStringCmd)
 	dataCmd.AddCommand(dataTrafficDescriptorBuilderCmd)
 	dataNetworkSliceInfoCmd.AddCommand(dataNetworkSliceInfoDescribeContentsCmd)
 	dataNetworkSliceInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -2128,6 +2178,7 @@ func init() {
 	dataNetworkSliceInfoBuilderCmd.AddCommand(dataNetworkSliceInfoBuilderSetSliceServiceTypeCmd)
 	dataNetworkSliceInfoBuilderSetStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	dataNetworkSliceInfoBuilderCmd.AddCommand(dataNetworkSliceInfoBuilderSetStatusCmd)
+	dataNetworkSliceInfoBuilderCmd.AddCommand(dataNetworkSliceInfoBuilderToStringCmd)
 	dataCmd.AddCommand(dataNetworkSliceInfoBuilderCmd)
 	dataNetworkSlicingConfigCmd.AddCommand(dataNetworkSlicingConfigNewNetworkSlicingConfigCmd)
 	dataNetworkSlicingConfigDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")

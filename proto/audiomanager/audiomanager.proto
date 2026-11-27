@@ -133,6 +133,13 @@ message IsSourceResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AbandonAudioFocusRequest {
   int64 arg0 = 1;
 }
@@ -927,6 +934,7 @@ service AudioDeviceInfoService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsSink (IsSinkRequest) returns (IsSinkResponse);
   rpc IsSource (IsSourceRequest) returns (IsSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioManagerService {
@@ -1023,24 +1031,37 @@ service AudioManagerService {
   rpc UnregisterMediaButtonEventReceiver1_1 (UnregisterMediaButtonEventReceiver1_1Request) returns (UnregisterMediaButtonEventReceiver1_1Response);
   rpc UnregisterRemoteControlClient (UnregisterRemoteControlClientRequest) returns (UnregisterRemoteControlClientResponse);
   rpc UnregisterRemoteController (UnregisterRemoteControllerRequest) returns (UnregisterRemoteControllerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDirectPlaybackSupport (GetDirectPlaybackSupportRequest) returns (GetDirectPlaybackSupportResponse);
   rpc GetPlaybackOffloadSupport (GetPlaybackOffloadSupportRequest) returns (GetPlaybackOffloadSupportResponse);
   rpc IsHapticPlaybackSupported (IsHapticPlaybackSupportedRequest) returns (IsHapticPlaybackSupportedResponse);
   rpc IsOffloadedPlaybackSupported (IsOffloadedPlaybackSupportedRequest) returns (IsOffloadedPlaybackSupportedResponse);
 }
 
+service AudioManagerAudioPlaybackCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AudioManagerAudioRecordingCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service AudioManagerOnAudioFocusChangeListenerService {
   rpc OnAudioFocusChange (OnAudioFocusChangeRequest) returns (OnAudioFocusChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioManagerOnCommunicationDeviceChangedListenerService {
   rpc OnCommunicationDeviceChanged (OnCommunicationDeviceChangedRequest) returns (OnCommunicationDeviceChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioManagerOnModeChangedListenerService {
   rpc OnModeChanged (OnModeChangedRequest) returns (OnModeChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AudioManagerOnPreferredMixerAttributesChangedListenerService {
   rpc OnPreferredMixerAttributesChanged (OnPreferredMixerAttributesChangedRequest) returns (OnPreferredMixerAttributesChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

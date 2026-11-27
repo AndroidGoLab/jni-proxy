@@ -38,6 +38,15 @@ func (c *TransportHandleClient) SendData(ctx context.Context, arg0 int64) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TransportHandleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TransportHandleReceiveCallbackClient wraps the gRPC TransportHandleReceiveCallbackService client.
 type TransportHandleReceiveCallbackClient struct {
 	svc pb.TransportHandleReceiveCallbackServiceClient
@@ -80,6 +89,15 @@ func (c *TransportHandleReceiveCallbackClient) OnReconnect(ctx context.Context) 
 func (c *TransportHandleReceiveCallbackClient) OnSendFailed(ctx context.Context) error {
 	_, err := c.svc.OnSendFailed(ctx, &pb.OnSendFailedRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TransportHandleReceiveCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ResponderRangingConfigClient wraps the gRPC ResponderRangingConfigService client.
@@ -147,6 +165,15 @@ func (c *ResponderRangingConfigBuilderClient) Build(ctx context.Context) (int64,
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ResponderRangingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -320,6 +347,15 @@ func (c *InitiatorRangingConfigBuilderClient) SetSlowestRangingInterval(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InitiatorRangingConfigBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceHandleClient wraps the gRPC DeviceHandleService client.
 type DeviceHandleClient struct {
 	svc pb.DeviceHandleServiceClient
@@ -394,6 +430,15 @@ func (c *DeviceHandleBuilderClient) Build(ctx context.Context) (int64, error) {
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceHandleBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

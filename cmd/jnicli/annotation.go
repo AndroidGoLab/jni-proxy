@@ -33,6 +33,22 @@ var annotationTargetApiValueCmd = &cobra.Command{
 	},
 }
 
+var annotationTargetApiToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTargetApiServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var annotationSuppressLintCmd = &cobra.Command{
 	Use:   "suppress-lint",
 	Short: "SuppressLintService operations",
@@ -54,10 +70,28 @@ var annotationSuppressLintValueCmd = &cobra.Command{
 	},
 }
 
+var annotationSuppressLintToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSuppressLintServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	annotationTargetApiCmd.AddCommand(annotationTargetApiValueCmd)
+	annotationTargetApiCmd.AddCommand(annotationTargetApiToStringCmd)
 	annotationCmd.AddCommand(annotationTargetApiCmd)
 	annotationSuppressLintCmd.AddCommand(annotationSuppressLintValueCmd)
+	annotationSuppressLintCmd.AddCommand(annotationSuppressLintToStringCmd)
 	annotationCmd.AddCommand(annotationSuppressLintCmd)
 	rootCmd.AddCommand(annotationCmd)
 }

@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// DeviceLockManagerClient wraps the gRPC DeviceLockManagerService client.
+type DeviceLockManagerClient struct {
+	svc pb.DeviceLockManagerServiceClient
+}
+
+// NewDeviceLockManagerClient creates a new DeviceLockManager client.
+func NewDeviceLockManagerClient(cc grpc.ClientConnInterface) *DeviceLockManagerClient {
+	return &DeviceLockManagerClient{
+		svc: pb.NewDeviceLockManagerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceLockManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceIdClient wraps the gRPC DeviceIdService client.
 type DeviceIdClient struct {
 	svc pb.DeviceIdServiceClient
@@ -35,6 +56,15 @@ func (c *DeviceIdClient) GetType(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetType(ctx, &pb.GetTypeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceIdClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

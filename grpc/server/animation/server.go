@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/animation"
@@ -61,6 +60,20 @@ func (s *ArgbEvaluatorServer) Evaluate(ctx context.Context, req *pb.EvaluateRequ
 		}
 	}
 	return &pb.EvaluateResponse{Result: handle}, nil
+}
+
+func (s *ArgbEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ArgbEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ValueAnimatorServer implements pb.ValueAnimatorServiceServer.
@@ -1575,6 +1588,20 @@ func (s *IntEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Evaluate3_
 	return &pb.Evaluate3_1Response{Result: handle}, nil
 }
 
+func (s *IntEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IntEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AnimatorInflaterServer implements pb.AnimatorInflaterServiceServer.
 type AnimatorInflaterServer struct {
 	pb.UnimplementedAnimatorInflaterServiceServer
@@ -1595,6 +1622,20 @@ func (s *AnimatorInflaterServer) NewAnimatorInflater(ctx context.Context, req *p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAnimatorInflaterResponse{Result: handle}, nil
+}
+
+func (s *AnimatorInflaterServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AnimatorInflater{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *AnimatorInflaterServer) LoadAnimator(ctx context.Context, req *pb.LoadAnimatorRequest) (*pb.LoadAnimatorResponse, error) {
@@ -1704,6 +1745,20 @@ func (s *TimeAnimatorServer) Start(ctx context.Context, req *pb.StartRequest) (*
 	return &pb.StartResponse{}, nil
 }
 
+func (s *TimeAnimatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TimeAnimator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FloatArrayEvaluatorServer implements pb.FloatArrayEvaluatorServiceServer.
 type FloatArrayEvaluatorServer struct {
 	pb.UnimplementedFloatArrayEvaluatorServiceServer
@@ -1770,6 +1825,20 @@ func (s *FloatArrayEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Eva
 		}
 	}
 	return &pb.Evaluate3_1Response{Result: handle}, nil
+}
+
+func (s *FloatArrayEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FloatArrayEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LayoutTransitionServer implements pb.LayoutTransitionServiceServer.
@@ -2168,6 +2237,20 @@ func (s *LayoutTransitionServer) ShowChild3_1(ctx context.Context, req *pb.ShowC
 	return &pb.ShowChild3_1Response{}, nil
 }
 
+func (s *LayoutTransitionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.LayoutTransition{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // PointFEvaluatorServer implements pb.PointFEvaluatorServiceServer.
 type PointFEvaluatorServer struct {
 	pb.UnimplementedPointFEvaluatorServiceServer
@@ -2236,6 +2319,20 @@ func (s *PointFEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Evaluat
 	return &pb.Evaluate3_1Response{Result: handle}, nil
 }
 
+func (s *PointFEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.PointFEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // FloatEvaluatorServer implements pb.FloatEvaluatorServiceServer.
 type FloatEvaluatorServer struct {
 	pb.UnimplementedFloatEvaluatorServiceServer
@@ -2302,6 +2399,20 @@ func (s *FloatEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Evaluate
 		}
 	}
 	return &pb.Evaluate3_1Response{Result: handle}, nil
+}
+
+func (s *FloatEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.FloatEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AnimatorSetServer implements pb.AnimatorSetServiceServer.
@@ -2858,6 +2969,20 @@ func (s *IntArrayEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Evalu
 	return &pb.Evaluate3_1Response{Result: handle}, nil
 }
 
+func (s *IntArrayEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IntArrayEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RectEvaluatorServer implements pb.RectEvaluatorServiceServer.
 type RectEvaluatorServer struct {
 	pb.UnimplementedRectEvaluatorServiceServer
@@ -2924,6 +3049,20 @@ func (s *RectEvaluatorServer) Evaluate3_1(ctx context.Context, req *pb.Evaluate3
 		}
 	}
 	return &pb.Evaluate3_1Response{Result: handle}, nil
+}
+
+func (s *RectEvaluatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RectEvaluator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StateListAnimatorServer implements pb.StateListAnimatorServiceServer.
@@ -3018,6 +3157,20 @@ func (s *StateListAnimatorServer) Clone0_1(ctx context.Context, req *pb.Clone0_1
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
+}
+
+func (s *StateListAnimatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StateListAnimator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // GridLayoutAnimationControllerServer implements pb.GridLayoutAnimationControllerServiceServer.
@@ -3164,6 +3317,20 @@ func (s *GridLayoutAnimationControllerServer) WillOverlap(ctx context.Context, r
 	return &pb.WillOverlapResponse{Result: result}, nil
 }
 
+func (s *GridLayoutAnimationControllerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.GridLayoutAnimationController{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // RotateAnimationServer implements pb.RotateAnimationServiceServer.
 type RotateAnimationServer struct {
 	pb.UnimplementedRotateAnimationServiceServer
@@ -3197,6 +3364,20 @@ func (s *RotateAnimationServer) Initialize(ctx context.Context, req *pb.Initiali
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InitializeResponse{}, nil
+}
+
+func (s *RotateAnimationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.RotateAnimation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // CycleInterpolatorServer implements pb.CycleInterpolatorServiceServer.
@@ -3233,6 +3414,20 @@ func (s *CycleInterpolatorServer) GetInterpolation(ctx context.Context, req *pb.
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterpolationResponse{Result: result}, nil
+}
+
+func (s *CycleInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.CycleInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SetServer implements pb.SetServiceServer.
@@ -3507,6 +3702,20 @@ func (s *SetServer) WillChangeTransformationMatrix(ctx context.Context, req *pb.
 	return &pb.WillChangeTransformationMatrixResponse{Result: result}, nil
 }
 
+func (s *SetServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Set{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DecelerateInterpolatorServer implements pb.DecelerateInterpolatorServiceServer.
 type DecelerateInterpolatorServer struct {
 	pb.UnimplementedDecelerateInterpolatorServiceServer
@@ -3541,6 +3750,20 @@ func (s *DecelerateInterpolatorServer) GetInterpolation(ctx context.Context, req
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterpolationResponse{Result: result}, nil
+}
+
+func (s *DecelerateInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.DecelerateInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TransformationServer implements pb.TransformationServiceServer.
@@ -3745,6 +3968,20 @@ func (s *OvershootInterpolatorServer) GetInterpolation(ctx context.Context, req 
 	return &pb.GetInterpolationResponse{Result: result}, nil
 }
 
+func (s *OvershootInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.OvershootInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // UtilsServer implements pb.UtilsServiceServer.
 type UtilsServer struct {
 	pb.UnimplementedUtilsServiceServer
@@ -3765,6 +4002,20 @@ func (s *UtilsServer) NewUtils(ctx context.Context, req *pb.NewUtilsRequest) (*p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewUtilsResponse{Result: handle}, nil
+}
+
+func (s *UtilsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Utils{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *UtilsServer) CurrentAnimationTimeMillis(ctx context.Context, req *pb.CurrentAnimationTimeMillisRequest) (*pb.CurrentAnimationTimeMillisResponse, error) {
@@ -3955,6 +4206,20 @@ func (s *PathInterpolatorServer) GetInterpolation(ctx context.Context, req *pb.C
 	return &pb.GetInterpolationResponse{Result: result}, nil
 }
 
+func (s *PathInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.PathInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AlphaAnimationServer implements pb.AlphaAnimationServiceServer.
 type AlphaAnimationServer struct {
 	pb.UnimplementedAlphaAnimationServiceServer
@@ -4005,6 +4270,20 @@ func (s *AlphaAnimationServer) WillChangeTransformationMatrix(ctx context.Contex
 	return &pb.WillChangeTransformationMatrixResponse{Result: result}, nil
 }
 
+func (s *AlphaAnimationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AlphaAnimation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BounceInterpolatorServer implements pb.BounceInterpolatorServiceServer.
 type BounceInterpolatorServer struct {
 	pb.UnimplementedBounceInterpolatorServiceServer
@@ -4039,6 +4318,20 @@ func (s *BounceInterpolatorServer) GetInterpolation(ctx context.Context, req *pb
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterpolationResponse{Result: result}, nil
+}
+
+func (s *BounceInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.BounceInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LinearInterpolatorServer implements pb.LinearInterpolatorServiceServer.
@@ -4077,6 +4370,20 @@ func (s *LinearInterpolatorServer) GetInterpolation(ctx context.Context, req *pb
 	return &pb.GetInterpolationResponse{Result: result}, nil
 }
 
+func (s *LinearInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.LinearInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AnticipateOvershootInterpolatorServer implements pb.AnticipateOvershootInterpolatorServiceServer.
 type AnticipateOvershootInterpolatorServer struct {
 	pb.UnimplementedAnticipateOvershootInterpolatorServiceServer
@@ -4111,6 +4418,20 @@ func (s *AnticipateOvershootInterpolatorServer) GetInterpolation(ctx context.Con
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterpolationResponse{Result: result}, nil
+}
+
+func (s *AnticipateOvershootInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AnticipateOvershootInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AnticipateInterpolatorServer implements pb.AnticipateInterpolatorServiceServer.
@@ -4149,6 +4470,20 @@ func (s *AnticipateInterpolatorServer) GetInterpolation(ctx context.Context, req
 	return &pb.GetInterpolationResponse{Result: result}, nil
 }
 
+func (s *AnticipateInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AnticipateInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ScaleAnimationServer implements pb.ScaleAnimationServiceServer.
 type ScaleAnimationServer struct {
 	pb.UnimplementedScaleAnimationServiceServer
@@ -4182,6 +4517,20 @@ func (s *ScaleAnimationServer) Initialize(ctx context.Context, req *pb.Initializ
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InitializeResponse{}, nil
+}
+
+func (s *ScaleAnimationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.ScaleAnimation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // LayoutAnimationControllerServer implements pb.LayoutAnimationControllerServiceServer.
@@ -4422,6 +4771,20 @@ func (s *LayoutAnimationControllerServer) WillOverlap(ctx context.Context, req *
 	return &pb.WillOverlapResponse{Result: result}, nil
 }
 
+func (s *LayoutAnimationControllerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.LayoutAnimationController{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AccelerateDecelerateInterpolatorServer implements pb.AccelerateDecelerateInterpolatorServiceServer.
 type AccelerateDecelerateInterpolatorServer struct {
 	pb.UnimplementedAccelerateDecelerateInterpolatorServiceServer
@@ -4456,6 +4819,20 @@ func (s *AccelerateDecelerateInterpolatorServer) GetInterpolation(ctx context.Co
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterpolationResponse{Result: result}, nil
+}
+
+func (s *AccelerateDecelerateInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AccelerateDecelerateInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AccelerateInterpolatorServer implements pb.AccelerateInterpolatorServiceServer.
@@ -4494,6 +4871,20 @@ func (s *AccelerateInterpolatorServer) GetInterpolation(ctx context.Context, req
 	return &pb.GetInterpolationResponse{Result: result}, nil
 }
 
+func (s *AccelerateInterpolatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AccelerateInterpolator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TranslateAnimationServer implements pb.TranslateAnimationServiceServer.
 type TranslateAnimationServer struct {
 	pb.UnimplementedTranslateAnimationServiceServer
@@ -4527,4 +4918,18 @@ func (s *TranslateAnimationServer) Initialize(ctx context.Context, req *pb.Initi
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InitializeResponse{}, nil
+}
+
+func (s *TranslateAnimationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.TranslateAnimation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/interactive"
@@ -138,6 +137,20 @@ func (s *TvInteractiveAppServiceInfoServer) WriteToParcel(ctx context.Context, r
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *TvInteractiveAppServiceInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TvInteractiveAppServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TvInteractiveAppViewServer implements pb.TvInteractiveAppViewServiceServer.
@@ -748,6 +761,20 @@ func (s *TvInteractiveAppViewServer) StopInteractiveApp(ctx context.Context, req
 	return &pb.StopInteractiveAppResponse{}, nil
 }
 
+func (s *TvInteractiveAppViewServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // TvInteractiveAppManagerServer implements pb.TvInteractiveAppManagerServiceServer.
 type TvInteractiveAppManagerServer struct {
 	pb.UnimplementedTvInteractiveAppManagerServiceServer
@@ -864,6 +891,20 @@ func (s *TvInteractiveAppManagerServer) UnregisterCallback(ctx context.Context, 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCallbackResponse{}, nil
+}
+
+func (s *TvInteractiveAppManagerServer) ToString(ctx context.Context, req *pb.TvInteractiveAppManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AppLinkInfoServer implements pb.AppLinkInfoServiceServer.

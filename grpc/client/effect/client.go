@@ -32,6 +32,15 @@ func (c *FactoryClient) CreateEffect(ctx context.Context, arg0 string) (int64, e
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsEffectSupported calls the IsEffectSupported RPC.
 func (c *FactoryClient) IsEffectSupported(ctx context.Context, arg0 string) (bool, error) {
 	resp, err := c.svc.IsEffectSupported(ctx, &pb.IsEffectSupportedRequest{
@@ -68,6 +77,15 @@ func (c *ContextClient) GetFactory(ctx context.Context) (int64, error) {
 func (c *ContextClient) Release(ctx context.Context) error {
 	_, err := c.svc.Release(ctx, &pb.ReleaseRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ContextClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CreateWithCurrentGlContext calls the CreateWithCurrentGlContext RPC.
@@ -134,6 +152,15 @@ func (c *EffectClient) SetUpdateListener(ctx context.Context, arg0 int64) error 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *EffectClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UpdateListenerClient wraps the gRPC UpdateListenerService client.
 type UpdateListenerClient struct {
 	svc pb.UpdateListenerServiceClient
@@ -153,4 +180,13 @@ func (c *UpdateListenerClient) OnEffectUpdated(ctx context.Context, arg0 int64, 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *UpdateListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

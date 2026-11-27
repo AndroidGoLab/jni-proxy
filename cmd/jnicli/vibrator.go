@@ -277,6 +277,22 @@ var vibratorFrequencyProfileGetOutputAccelerationGsCmd = &cobra.Command{
 	},
 }
 
+var vibratorFrequencyProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFrequencyProfileServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var vibratorVibratorCmd = &cobra.Command{
 	Use:   "vibrator",
 	Short: "VibratorService operations",
@@ -672,6 +688,22 @@ var vibratorVibratorVibrate3_6Cmd = &cobra.Command{
 	},
 }
 
+var vibratorVibratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVibratorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	vibratorEnvelopeEffectInfoCmd.AddCommand(vibratorEnvelopeEffectInfoDescribeContentsCmd)
 	vibratorEnvelopeEffectInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -694,6 +726,7 @@ func init() {
 	vibratorFrequencyProfileCmd.AddCommand(vibratorFrequencyProfileGetMinFrequencyHzCmd)
 	vibratorFrequencyProfileGetOutputAccelerationGsCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	vibratorFrequencyProfileCmd.AddCommand(vibratorFrequencyProfileGetOutputAccelerationGsCmd)
+	vibratorFrequencyProfileCmd.AddCommand(vibratorFrequencyProfileToStringCmd)
 	vibratorCmd.AddCommand(vibratorFrequencyProfileCmd)
 	vibratorVibratorAreAllEffectsSupportedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	vibratorVibratorCmd.AddCommand(vibratorVibratorAreAllEffectsSupportedCmd)
@@ -734,6 +767,7 @@ func init() {
 	vibratorVibratorVibrate3_6Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	vibratorVibratorVibrate3_6Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	vibratorVibratorCmd.AddCommand(vibratorVibratorVibrate3_6Cmd)
+	vibratorVibratorCmd.AddCommand(vibratorVibratorToStringCmd)
 	vibratorCmd.AddCommand(vibratorVibratorCmd)
 	rootCmd.AddCommand(vibratorCmd)
 }

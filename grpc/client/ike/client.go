@@ -68,6 +68,15 @@ func (c *SessionConfigurationClient) IsIkeExtensionEnabled(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigurationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConfigurationBuilderClient wraps the gRPC SessionConfigurationBuilderService client.
 type SessionConfigurationBuilderClient struct {
 	svc pb.SessionConfigurationBuilderServiceClient
@@ -160,6 +169,15 @@ func (c *SessionConfigurationBuilderClient) SetRemoteApplicationVersion(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConfigurationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionConnectionInfoClient wraps the gRPC SessionConnectionInfoService client.
 type SessionConnectionInfoClient struct {
 	svc pb.SessionConnectionInfoServiceClient
@@ -205,6 +223,17 @@ func (c *SessionConnectionInfoClient) GetRemoteAddress(ctx context.Context, hand
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionConnectionInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SessionConnectionInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChildSaProposalClient wraps the gRPC ChildSaProposalService client.
 type ChildSaProposalClient struct {
 	svc pb.ChildSaProposalServiceClient
@@ -233,6 +262,15 @@ func (c *ChildSaProposalClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChildSaProposalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -310,6 +348,15 @@ func (c *ChildSaProposalBuilderClient) Build(ctx context.Context) (int64, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChildSaProposalBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DerAsn1DnIdentificationClient wraps the gRPC DerAsn1DnIdentificationService client.
 type DerAsn1DnIdentificationClient struct {
 	svc pb.DerAsn1DnIdentificationServiceClient
@@ -341,6 +388,17 @@ func (c *DerAsn1DnIdentificationClient) HashCode(ctx context.Context, handle int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DerAsn1DnIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.DerAsn1DnIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -573,6 +631,15 @@ func (c *SessionParamsClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionParamsBuilderClient wraps the gRPC SessionParamsBuilderService client.
 type SessionParamsBuilderClient struct {
 	svc pb.SessionParamsBuilderServiceClient
@@ -752,6 +819,15 @@ func (c *SessionParamsBuilderClient) SetServerHostname(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionParamsIkeAuthConfigClient wraps the gRPC SessionParamsIkeAuthConfigService client.
 type SessionParamsIkeAuthConfigClient struct {
 	svc pb.SessionParamsIkeAuthConfigServiceClient
@@ -780,6 +856,15 @@ func (c *SessionParamsIkeAuthConfigClient) HashCode(ctx context.Context) (int32,
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionParamsIkeAuthConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -843,6 +928,15 @@ func (c *SessionParamsIkeAuthDigitalSignLocalConfigClient) HashCode(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionParamsIkeAuthDigitalSignLocalConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionParamsIkeAuthDigitalSignRemoteConfigClient wraps the gRPC SessionParamsIkeAuthDigitalSignRemoteConfigService client.
 type SessionParamsIkeAuthDigitalSignRemoteConfigClient struct {
 	svc pb.SessionParamsIkeAuthDigitalSignRemoteConfigServiceClient
@@ -880,6 +974,15 @@ func (c *SessionParamsIkeAuthDigitalSignRemoteConfigClient) HashCode(ctx context
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionParamsIkeAuthDigitalSignRemoteConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -925,6 +1028,15 @@ func (c *SessionParamsIkeAuthEapConfigClient) HashCode(ctx context.Context) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionParamsIkeAuthEapConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionParamsIkeAuthPskConfigClient wraps the gRPC SessionParamsIkeAuthPskConfigService client.
 type SessionParamsIkeAuthPskConfigClient struct {
 	svc pb.SessionParamsIkeAuthPskConfigServiceClient
@@ -966,6 +1078,15 @@ func (c *SessionParamsIkeAuthPskConfigClient) HashCode(ctx context.Context) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionParamsIkeAuthPskConfigClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Rfc822AddrIdentificationClient wraps the gRPC Rfc822AddrIdentificationService client.
 type Rfc822AddrIdentificationClient struct {
 	svc pb.Rfc822AddrIdentificationServiceClient
@@ -997,6 +1118,17 @@ func (c *Rfc822AddrIdentificationClient) HashCode(ctx context.Context, handle in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *Rfc822AddrIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.Rfc822AddrIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1036,6 +1168,17 @@ func (c *TrafficSelectorClient) HashCode(ctx context.Context, handle int64) (int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TrafficSelectorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TrafficSelectorToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChildSessionConfigurationClient wraps the gRPC ChildSessionConfigurationService client.
 type ChildSessionConfigurationClient struct {
 	svc pb.ChildSessionConfigurationServiceClient
@@ -1066,6 +1209,15 @@ func (c *ChildSessionConfigurationClient) GetOutboundTrafficSelectors(ctx contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChildSessionConfigurationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ChildSessionConfigurationBuilderClient wraps the gRPC ChildSessionConfigurationBuilderService client.
 type ChildSessionConfigurationBuilderClient struct {
 	svc pb.ChildSessionConfigurationBuilderServiceClient
@@ -1083,6 +1235,15 @@ func (c *ChildSessionConfigurationBuilderClient) Build(ctx context.Context) (int
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ChildSessionConfigurationBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1124,6 +1285,15 @@ func (c *IkeSaProposalClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IkeSaProposalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1221,6 +1391,15 @@ func (c *SaProposalBuilderClient) Build(ctx context.Context) (int64, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SaProposalBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionClient wraps the gRPC SessionService client.
 type SessionClient struct {
 	svc pb.SessionServiceClient
@@ -1285,6 +1464,17 @@ func (c *SessionClient) OpenChildSession(ctx context.Context, handle int64, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SessionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SessionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Ipv4AddrIdentificationClient wraps the gRPC Ipv4AddrIdentificationService client.
 type Ipv4AddrIdentificationClient struct {
 	svc pb.Ipv4AddrIdentificationServiceClient
@@ -1320,6 +1510,17 @@ func (c *Ipv4AddrIdentificationClient) HashCode(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *Ipv4AddrIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.Ipv4AddrIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Ipv6AddrIdentificationClient wraps the gRPC Ipv6AddrIdentificationService client.
 type Ipv6AddrIdentificationClient struct {
 	svc pb.Ipv6AddrIdentificationServiceClient
@@ -1351,6 +1552,17 @@ func (c *Ipv6AddrIdentificationClient) HashCode(ctx context.Context, handle int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *Ipv6AddrIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.Ipv6AddrIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1412,6 +1624,38 @@ func (c *TunnelConnectionParamsClient) HashCode(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TunnelConnectionParamsClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TunnelConnectionParamsToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// IdentificationClient wraps the gRPC IdentificationService client.
+type IdentificationClient struct {
+	svc pb.IdentificationServiceClient
+}
+
+// NewIdentificationClient creates a new Identification client.
+func NewIdentificationClient(cc grpc.ClientConnInterface) *IdentificationClient {
+	return &IdentificationClient{
+		svc: pb.NewIdentificationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *IdentificationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SessionCallbackClient wraps the gRPC SessionCallbackService client.
 type SessionCallbackClient struct {
 	svc pb.SessionCallbackServiceClient
@@ -1436,6 +1680,15 @@ func (c *SessionCallbackClient) OnOpened(ctx context.Context, arg0 int64) error 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ChildSessionCallbackClient wraps the gRPC ChildSessionCallbackService client.
@@ -1482,6 +1735,15 @@ func (c *ChildSessionCallbackClient) OnOpened(ctx context.Context, arg0 int64) e
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ChildSessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // KeyIdIdentificationClient wraps the gRPC KeyIdIdentificationService client.
 type KeyIdIdentificationClient struct {
 	svc pb.KeyIdIdentificationServiceClient
@@ -1517,6 +1779,17 @@ func (c *KeyIdIdentificationClient) HashCode(ctx context.Context, handle int64) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *KeyIdIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.KeyIdIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FqdnIdentificationClient wraps the gRPC FqdnIdentificationService client.
 type FqdnIdentificationClient struct {
 	svc pb.FqdnIdentificationServiceClient
@@ -1548,6 +1821,17 @@ func (c *FqdnIdentificationClient) HashCode(ctx context.Context, handle int64) (
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FqdnIdentificationClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.FqdnIdentificationToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1629,6 +1913,15 @@ func (c *ChildSessionParamsClient) HashCode(ctx context.Context) (int32, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ChildSessionParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TunnelModeChildSessionParamsClient wraps the gRPC TunnelModeChildSessionParamsService client.
 type TunnelModeChildSessionParamsClient struct {
 	svc pb.TunnelModeChildSessionParamsServiceClient
@@ -1666,6 +1959,15 @@ func (c *TunnelModeChildSessionParamsClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1792,6 +2094,15 @@ func (c *TunnelModeChildSessionParamsBuilderClient) SetLifetimeSeconds(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TunnelModeChildSessionParamsConfigRequestIpv4AddressClient wraps the gRPC TunnelModeChildSessionParamsConfigRequestIpv4AddressService client.
 type TunnelModeChildSessionParamsConfigRequestIpv4AddressClient struct {
 	svc pb.TunnelModeChildSessionParamsConfigRequestIpv4AddressServiceClient
@@ -1809,6 +2120,78 @@ func (c *TunnelModeChildSessionParamsConfigRequestIpv4AddressClient) GetAddress(
 	resp, err := c.svc.GetAddress(ctx, &pb.GetAddressRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv4AddressClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient wraps the gRPC TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerService client.
+type TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient struct {
+	svc pb.TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerServiceClient
+}
+
+// NewTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient creates a new TunnelModeChildSessionParamsConfigRequestIpv4DhcpServer client.
+func NewTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient(cc grpc.ClientConnInterface) *TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient {
+	return &TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient{
+		svc: pb.NewTunnelModeChildSessionParamsConfigRequestIpv4DhcpServerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv4DhcpServerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient wraps the gRPC TunnelModeChildSessionParamsConfigRequestIpv4DnsServerService client.
+type TunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient struct {
+	svc pb.TunnelModeChildSessionParamsConfigRequestIpv4DnsServerServiceClient
+}
+
+// NewTunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient creates a new TunnelModeChildSessionParamsConfigRequestIpv4DnsServer client.
+func NewTunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient(cc grpc.ClientConnInterface) *TunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient {
+	return &TunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient{
+		svc: pb.NewTunnelModeChildSessionParamsConfigRequestIpv4DnsServerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv4DnsServerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient wraps the gRPC TunnelModeChildSessionParamsConfigRequestIpv4NetmaskService client.
+type TunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient struct {
+	svc pb.TunnelModeChildSessionParamsConfigRequestIpv4NetmaskServiceClient
+}
+
+// NewTunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient creates a new TunnelModeChildSessionParamsConfigRequestIpv4Netmask client.
+func NewTunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient(cc grpc.ClientConnInterface) *TunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient {
+	return &TunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient{
+		svc: pb.NewTunnelModeChildSessionParamsConfigRequestIpv4NetmaskServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv4NetmaskClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1839,6 +2222,78 @@ func (c *TunnelModeChildSessionParamsConfigRequestIpv6AddressClient) GetPrefixLe
 	resp, err := c.svc.GetPrefixLength(ctx, &pb.GetPrefixLengthRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv6AddressClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient wraps the gRPC TunnelModeChildSessionParamsConfigRequestIpv6DnsServerService client.
+type TunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient struct {
+	svc pb.TunnelModeChildSessionParamsConfigRequestIpv6DnsServerServiceClient
+}
+
+// NewTunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient creates a new TunnelModeChildSessionParamsConfigRequestIpv6DnsServer client.
+func NewTunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient(cc grpc.ClientConnInterface) *TunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient {
+	return &TunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient{
+		svc: pb.NewTunnelModeChildSessionParamsConfigRequestIpv6DnsServerServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsConfigRequestIpv6DnsServerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TunnelModeChildSessionParamsTunnelModeChildConfigRequestClient wraps the gRPC TunnelModeChildSessionParamsTunnelModeChildConfigRequestService client.
+type TunnelModeChildSessionParamsTunnelModeChildConfigRequestClient struct {
+	svc pb.TunnelModeChildSessionParamsTunnelModeChildConfigRequestServiceClient
+}
+
+// NewTunnelModeChildSessionParamsTunnelModeChildConfigRequestClient creates a new TunnelModeChildSessionParamsTunnelModeChildConfigRequest client.
+func NewTunnelModeChildSessionParamsTunnelModeChildConfigRequestClient(cc grpc.ClientConnInterface) *TunnelModeChildSessionParamsTunnelModeChildConfigRequestClient {
+	return &TunnelModeChildSessionParamsTunnelModeChildConfigRequestClient{
+		svc: pb.NewTunnelModeChildSessionParamsTunnelModeChildConfigRequestServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TunnelModeChildSessionParamsTunnelModeChildConfigRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// TransportModeChildSessionParamsClient wraps the gRPC TransportModeChildSessionParamsService client.
+type TransportModeChildSessionParamsClient struct {
+	svc pb.TransportModeChildSessionParamsServiceClient
+}
+
+// NewTransportModeChildSessionParamsClient creates a new TransportModeChildSessionParams client.
+func NewTransportModeChildSessionParamsClient(cc grpc.ClientConnInterface) *TransportModeChildSessionParamsClient {
+	return &TransportModeChildSessionParamsClient{
+		svc: pb.NewTransportModeChildSessionParamsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TransportModeChildSessionParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1905,6 +2360,15 @@ func (c *TransportModeChildSessionParamsBuilderClient) SetLifetimeSeconds(ctx co
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TransportModeChildSessionParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -53,6 +53,15 @@ func (c *InputPortClient) OnSend(ctx context.Context, arg0 int64, arg1 int32, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputPortClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // UmpDeviceServiceClient wraps the gRPC UmpDeviceServiceService client.
 type UmpDeviceServiceClient struct {
 	svc pb.UmpDeviceServiceServiceClient
@@ -119,6 +128,15 @@ func (c *UmpDeviceServiceClient) OnGetInputPortReceivers(ctx context.Context) (i
 	resp, err := c.svc.OnGetInputPortReceivers(ctx, &pb.OnGetInputPortReceiversRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *UmpDeviceServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -363,6 +381,15 @@ func (c *DeviceInfoPortInfoClient) GetType(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceInfoPortInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceServiceClient wraps the gRPC DeviceServiceService client.
 type DeviceServiceClient struct {
 	svc pb.DeviceServiceServiceClient
@@ -429,6 +456,15 @@ func (c *DeviceServiceClient) OnGetInputPortReceivers(ctx context.Context) (int6
 	resp, err := c.svc.OnGetInputPortReceivers(ctx, &pb.OnGetInputPortReceiversRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -521,6 +557,15 @@ func (c *DeviceMidiConnectionClient) Close(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceMidiConnectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SenderClient wraps the gRPC SenderService client.
 type SenderClient struct {
 	svc pb.SenderServiceClient
@@ -563,6 +608,15 @@ func (c *SenderClient) OnDisconnect(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SenderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ReceiverClient wraps the gRPC ReceiverService client.
@@ -630,6 +684,15 @@ func (c *ReceiverClient) Send4_1(ctx context.Context, arg0 int64, arg1 int32, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ReceiverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -680,6 +743,15 @@ func (c *ManagerClient) UnregisterDeviceCallback(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerDeviceCallbackClient wraps the gRPC ManagerDeviceCallbackService client.
 type ManagerDeviceCallbackClient struct {
 	svc pb.ManagerDeviceCallbackServiceClient
@@ -716,6 +788,15 @@ func (c *ManagerDeviceCallbackClient) OnDeviceStatusChanged(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerDeviceCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerOnDeviceOpenedListenerClient wraps the gRPC ManagerOnDeviceOpenedListenerService client.
 type ManagerOnDeviceOpenedListenerClient struct {
 	svc pb.ManagerOnDeviceOpenedListenerServiceClient
@@ -734,6 +815,15 @@ func (c *ManagerOnDeviceOpenedListenerClient) OnDeviceOpened(ctx context.Context
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerOnDeviceOpenedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // OutputPortClient wraps the gRPC OutputPortService client.
@@ -777,4 +867,13 @@ func (c *OutputPortClient) OnDisconnect(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *OutputPortClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

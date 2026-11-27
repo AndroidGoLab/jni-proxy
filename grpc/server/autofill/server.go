@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/autofill"
@@ -53,7 +52,7 @@ func (s *LuhnChecksumValidatorServer) DescribeContents(ctx context.Context, req 
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *LuhnChecksumValidatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *LuhnChecksumValidatorServer) ToString(ctx context.Context, req *pb.LuhnChecksumValidatorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -116,7 +115,7 @@ func (s *DateTransformationServer) DescribeContents(ctx context.Context, req *pb
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *DateTransformationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DateTransformationServer) ToString(ctx context.Context, req *pb.DateTransformationToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,7 +220,7 @@ func (s *SavedDatasetsInfoServer) HashCode(ctx context.Context, req *pb.HashCode
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SavedDatasetsInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SavedDatasetsInfoServer) ToString(ctx context.Context, req *pb.SavedDatasetsInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -359,7 +358,7 @@ func (s *InlinePresentationServer) IsPinned(ctx context.Context, req *pb.IsPinne
 	return &pb.IsPinnedResponse{Result: result}, nil
 }
 
-func (s *InlinePresentationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *InlinePresentationServer) ToString(ctx context.Context, req *pb.InlinePresentationToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -445,7 +444,7 @@ func (s *DateValueSanitizerServer) DescribeContents(ctx context.Context, req *pb
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *DateValueSanitizerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DateValueSanitizerServer) ToString(ctx context.Context, req *pb.DateValueSanitizerToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -508,7 +507,7 @@ func (s *TextValueSanitizerServer) DescribeContents(ctx context.Context, req *pb
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *TextValueSanitizerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TextValueSanitizerServer) ToString(ctx context.Context, req *pb.TextValueSanitizerToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -571,7 +570,7 @@ func (s *RegexValidatorServer) DescribeContents(ctx context.Context, req *pb.Des
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *RegexValidatorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RegexValidatorServer) ToString(ctx context.Context, req *pb.RegexValidatorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

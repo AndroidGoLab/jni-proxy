@@ -21,6 +21,17 @@ func NewBuildClient(cc grpc.ClientConnInterface) *BuildClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *BuildClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetFingerprintedPartitions calls the GetFingerprintedPartitions RPC.
 func (c *BuildClient) GetFingerprintedPartitions(ctx context.Context, handle int64) (int64, error) {
 	resp, err := c.svc.GetFingerprintedPartitions(ctx, &pb.GetFingerprintedPartitionsRequest{
@@ -133,6 +144,78 @@ func (c *PartitionClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PartitionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PartitionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// VERSIONClient wraps the gRPC VERSIONService client.
+type VERSIONClient struct {
+	svc pb.VERSIONServiceClient
+}
+
+// NewVERSIONClient creates a new VERSION client.
+func NewVERSIONClient(cc grpc.ClientConnInterface) *VERSIONClient {
+	return &VERSIONClient{
+		svc: pb.NewVERSIONServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VERSIONClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VERSIONToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// VERSION_CODESClient wraps the gRPC VERSION_CODESService client.
+type VERSION_CODESClient struct {
+	svc pb.VERSION_CODESServiceClient
+}
+
+// NewVERSION_CODESClient creates a new VERSION_CODES client.
+func NewVERSION_CODESClient(cc grpc.ClientConnInterface) *VERSION_CODESClient {
+	return &VERSION_CODESClient{
+		svc: pb.NewVERSION_CODESServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VERSION_CODESClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VERSION_CODESToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// VERSION_CODES_FULLClient wraps the gRPC VERSION_CODES_FULLService client.
+type VERSION_CODES_FULLClient struct {
+	svc pb.VERSION_CODES_FULLServiceClient
+}
+
+// NewVERSION_CODES_FULLClient creates a new VERSION_CODES_FULL client.
+func NewVERSION_CODES_FULLClient(cc grpc.ClientConnInterface) *VERSION_CODES_FULLClient {
+	return &VERSION_CODES_FULLClient{
+		svc: pb.NewVERSION_CODES_FULLServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *VERSION_CODES_FULLClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.VERSION_CODES_FULLToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

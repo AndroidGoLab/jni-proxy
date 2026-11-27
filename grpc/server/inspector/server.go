@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/inspector"
@@ -73,4 +72,54 @@ func (s *IntFlagMappingServer) Get(ctx context.Context, req *pb.GetRequest) (*pb
 		}
 	}
 	return &pb.GetResponse{Result: handle}, nil
+}
+
+func (s *IntFlagMappingServer) ToString(ctx context.Context, req *pb.IntFlagMappingToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IntFlagMapping{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// StaticInspectionCompanionProviderServer implements pb.StaticInspectionCompanionProviderServiceServer.
+type StaticInspectionCompanionProviderServer struct {
+	pb.UnimplementedStaticInspectionCompanionProviderServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *StaticInspectionCompanionProviderServer) NewStaticInspectionCompanionProvider(ctx context.Context, req *pb.NewStaticInspectionCompanionProviderRequest) (*pb.NewStaticInspectionCompanionProviderResponse, error) {
+	obj, err := jnipkg.NewStaticInspectionCompanionProvider(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewStaticInspectionCompanionProviderResponse{Result: handle}, nil
+}
+
+func (s *StaticInspectionCompanionProviderServer) ToString(ctx context.Context, req *pb.StaticInspectionCompanionProviderToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StaticInspectionCompanionProvider{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

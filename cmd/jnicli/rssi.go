@@ -122,6 +122,22 @@ var rssiBleRssiRangingParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var rssiBleRssiRangingParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBleRssiRangingParamsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rssiBleRssiRangingParamsBuilderCmd = &cobra.Command{
 	Use:   "ble-rssi-ranging-params-builder",
 	Short: "BleRssiRangingParamsBuilderService operations",
@@ -162,6 +178,22 @@ var rssiBleRssiRangingParamsBuilderSetRangingUpdateRateCmd = &cobra.Command{
 	},
 }
 
+var rssiBleRssiRangingParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBleRssiRangingParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	rssiBleRssiRangingParamsCmd.AddCommand(rssiBleRssiRangingParamsDescribeContentsCmd)
 	rssiBleRssiRangingParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -172,10 +204,12 @@ func init() {
 	rssiBleRssiRangingParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rssiBleRssiRangingParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	rssiBleRssiRangingParamsCmd.AddCommand(rssiBleRssiRangingParamsWriteToParcelCmd)
+	rssiBleRssiRangingParamsCmd.AddCommand(rssiBleRssiRangingParamsToStringCmd)
 	rssiCmd.AddCommand(rssiBleRssiRangingParamsCmd)
 	rssiBleRssiRangingParamsBuilderCmd.AddCommand(rssiBleRssiRangingParamsBuilderBuildCmd)
 	rssiBleRssiRangingParamsBuilderSetRangingUpdateRateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rssiBleRssiRangingParamsBuilderCmd.AddCommand(rssiBleRssiRangingParamsBuilderSetRangingUpdateRateCmd)
+	rssiBleRssiRangingParamsBuilderCmd.AddCommand(rssiBleRssiRangingParamsBuilderToStringCmd)
 	rssiCmd.AddCommand(rssiBleRssiRangingParamsBuilderCmd)
 	rootCmd.AddCommand(rssiCmd)
 }

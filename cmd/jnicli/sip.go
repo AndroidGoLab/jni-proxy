@@ -12,6 +12,46 @@ var sipCmd = &cobra.Command{
 	Short: "sip service operations",
 }
 
+var sipExceptionCmd = &cobra.Command{
+	Use:   "exception",
+	Short: "ExceptionService operations",
+}
+
+var sipExceptionNewExceptionCmd = &cobra.Command{
+	Use:   "new-exception",
+	Short: "NewException RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.NewExceptionRequest{}
+		resp, err := client.NewException(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sipExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipProfileCmd = &cobra.Command{
 	Use:   "profile",
 	Short: "ProfileService operations",
@@ -266,6 +306,22 @@ var sipProfileWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var sipProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfileServiceClient(grpcConn)
+		req := &pb.ProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipProfileBuilderCmd = &cobra.Command{
 	Use:   "profile-builder",
 	Short: "ProfileBuilderService operations",
@@ -458,6 +514,22 @@ var sipProfileBuilderSetSendKeepAliveCmd = &cobra.Command{
 	},
 }
 
+var sipProfileBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfileBuilderServiceClient(grpcConn)
+		req := &pb.ProfileBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipRegistrationListenerCmd = &cobra.Command{
 	Use:   "registration-listener",
 	Short: "RegistrationListenerService operations",
@@ -522,6 +594,22 @@ var sipRegistrationListenerOnRegistrationFailedCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnRegistrationFailed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sipRegistrationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRegistrationListenerServiceClient(grpcConn)
+		req := &pb.RegistrationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -981,6 +1069,25 @@ var sipAudioCallToggleMuteCmd = &cobra.Command{
 	},
 }
 
+var sipAudioCallToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioCallServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipAudioCallListenerCmd = &cobra.Command{
 	Use:   "audio-call-listener",
 	Short: "AudioCallListenerService operations",
@@ -1178,6 +1285,22 @@ var sipAudioCallListenerOnRingingBackCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnRingingBack(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sipAudioCallListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioCallListenerServiceClient(grpcConn)
+		req := &pb.AudioCallListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1418,6 +1541,22 @@ var sipSessionUnregisterCmd = &cobra.Command{
 		client := pb.NewSessionServiceClient(grpcConn)
 		req := &pb.UnregisterRequest{}
 		resp, err := client.Unregister(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sipSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionServiceClient(grpcConn)
+		req := &pb.SessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1688,6 +1827,22 @@ var sipSessionListenerOnRingingBackCmd = &cobra.Command{
 	},
 }
 
+var sipSessionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionListenerServiceClient(grpcConn)
+		req := &pb.SessionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipSessionStateCmd = &cobra.Command{
 	Use:   "session-state",
 	Short: "SessionStateService operations",
@@ -1700,7 +1855,7 @@ var sipSessionStateToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSessionStateServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SessionStateToStringRequest{}
 		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
 			req.Arg0 = v
 		}
@@ -1724,7 +1879,7 @@ var sipErrorCodeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewErrorCodeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ErrorCodeToStringRequest{}
 		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
 			req.Arg0 = v
 		}
@@ -2030,6 +2185,22 @@ var sipManagerUnregisterCmd = &cobra.Command{
 	},
 }
 
+var sipManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sipManagerGetCallIdCmd = &cobra.Command{
 	Use:   "get-call-id",
 	Short: "GetCallId RPC",
@@ -2164,6 +2335,10 @@ var sipManagerNewInstanceCmd = &cobra.Command{
 }
 
 func init() {
+	sipExceptionCmd.AddCommand(sipExceptionNewExceptionCmd)
+	sipExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sipExceptionCmd.AddCommand(sipExceptionToStringCmd)
+	sipCmd.AddCommand(sipExceptionCmd)
 	sipProfileCmd.AddCommand(sipProfileDescribeContentsCmd)
 	sipProfileCmd.AddCommand(sipProfileGetAuthUserNameCmd)
 	sipProfileCmd.AddCommand(sipProfileGetAutoRegistrationCmd)
@@ -2182,6 +2357,7 @@ func init() {
 	sipProfileWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipProfileWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sipProfileCmd.AddCommand(sipProfileWriteToParcelCmd)
+	sipProfileCmd.AddCommand(sipProfileToStringCmd)
 	sipCmd.AddCommand(sipProfileCmd)
 	sipProfileBuilderCmd.AddCommand(sipProfileBuilderBuildCmd)
 	sipProfileBuilderSetAuthUserNameCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -2202,6 +2378,7 @@ func init() {
 	sipProfileBuilderCmd.AddCommand(sipProfileBuilderSetProtocolCmd)
 	sipProfileBuilderSetSendKeepAliveCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	sipProfileBuilderCmd.AddCommand(sipProfileBuilderSetSendKeepAliveCmd)
+	sipProfileBuilderCmd.AddCommand(sipProfileBuilderToStringCmd)
 	sipCmd.AddCommand(sipProfileBuilderCmd)
 	sipRegistrationListenerOnRegisteringCmd.Flags().String("arg0", "", "arg0 (string)")
 	sipRegistrationListenerCmd.AddCommand(sipRegistrationListenerOnRegisteringCmd)
@@ -2212,6 +2389,7 @@ func init() {
 	sipRegistrationListenerOnRegistrationFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sipRegistrationListenerOnRegistrationFailedCmd.Flags().String("arg2", "", "arg2 (string)")
 	sipRegistrationListenerCmd.AddCommand(sipRegistrationListenerOnRegistrationFailedCmd)
+	sipRegistrationListenerCmd.AddCommand(sipRegistrationListenerToStringCmd)
 	sipCmd.AddCommand(sipRegistrationListenerCmd)
 	sipAudioCallNewAudioCallCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipAudioCallNewAudioCallCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2271,6 +2449,8 @@ func init() {
 	sipAudioCallCmd.AddCommand(sipAudioCallStartAudioCmd)
 	sipAudioCallToggleMuteCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sipAudioCallCmd.AddCommand(sipAudioCallToggleMuteCmd)
+	sipAudioCallToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sipAudioCallCmd.AddCommand(sipAudioCallToStringCmd)
 	sipCmd.AddCommand(sipAudioCallCmd)
 	sipAudioCallListenerOnCallBusyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipAudioCallListenerCmd.AddCommand(sipAudioCallListenerOnCallBusyCmd)
@@ -2295,6 +2475,7 @@ func init() {
 	sipAudioCallListenerCmd.AddCommand(sipAudioCallListenerOnRingingCmd)
 	sipAudioCallListenerOnRingingBackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipAudioCallListenerCmd.AddCommand(sipAudioCallListenerOnRingingBackCmd)
+	sipAudioCallListenerCmd.AddCommand(sipAudioCallListenerToStringCmd)
 	sipCmd.AddCommand(sipAudioCallListenerCmd)
 	sipSessionAnswerCallCmd.Flags().String("arg0", "", "arg0 (string)")
 	sipSessionAnswerCallCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -2318,6 +2499,7 @@ func init() {
 	sipSessionSetListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipSessionCmd.AddCommand(sipSessionSetListenerCmd)
 	sipSessionCmd.AddCommand(sipSessionUnregisterCmd)
+	sipSessionCmd.AddCommand(sipSessionToStringCmd)
 	sipCmd.AddCommand(sipSessionCmd)
 	sipSessionListenerOnCallBusyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipSessionListenerCmd.AddCommand(sipSessionListenerOnCallBusyCmd)
@@ -2353,6 +2535,7 @@ func init() {
 	sipSessionListenerCmd.AddCommand(sipSessionListenerOnRingingCmd)
 	sipSessionListenerOnRingingBackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipSessionListenerCmd.AddCommand(sipSessionListenerOnRingingBackCmd)
+	sipSessionListenerCmd.AddCommand(sipSessionListenerToStringCmd)
 	sipCmd.AddCommand(sipSessionListenerCmd)
 	sipSessionStateToStringCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	sipSessionStateCmd.AddCommand(sipSessionStateToStringCmd)
@@ -2400,6 +2583,7 @@ func init() {
 	sipManagerUnregisterCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipManagerUnregisterCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	sipManagerCmd.AddCommand(sipManagerUnregisterCmd)
+	sipManagerCmd.AddCommand(sipManagerToStringCmd)
 	sipManagerGetCallIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sipManagerCmd.AddCommand(sipManagerGetCallIdCmd)
 	sipManagerGetOfferSessionDescriptionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

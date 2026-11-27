@@ -13,6 +13,14 @@ message IsFactoryResetProtectionActiveResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 service PersistentDataBlockManagerService {
   rpc IsFactoryResetProtectionActive (IsFactoryResetProtectionActiveRequest) returns (IsFactoryResetProtectionActiveResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

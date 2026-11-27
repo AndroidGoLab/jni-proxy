@@ -130,6 +130,13 @@ message SetPreferenceScreenRequest {
 message SetPreferenceScreenResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnPreferenceStartFragmentRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -193,6 +200,22 @@ message SetSwitchTextOn1_1Request {
 }
 
 message SetSwitchTextOn1_1Response {
+}
+
+message SwitchPreferenceToStringRequest {
+  int64 handle = 1;
+}
+
+message NewCheckBoxPreferenceRequest {
+  int64 arg0 = 1;
+}
+
+message NewCheckBoxPreferenceResponse {
+  int64 result = 1;
+}
+
+message CheckBoxPreferenceToStringRequest {
+  int64 handle = 1;
 }
 
 message NewPreferenceRequest {
@@ -700,12 +723,8 @@ message ShouldDisableDependentsResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message PreferenceToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message CompareTo1_1Request {
@@ -799,6 +818,10 @@ message SetShowSilentRequest {
 }
 
 message SetShowSilentResponse {
+}
+
+message RingtonePreferenceToStringRequest {
+  int64 handle = 1;
 }
 
 message FinishPreferencePanelRequest {
@@ -1170,6 +1193,10 @@ message SetEntryValues1_1Request {
 message SetEntryValues1_1Response {
 }
 
+message MultiSelectListPreferenceToStringRequest {
+  int64 handle = 1;
+}
+
 message NewEditTextPreferenceRequest {
   int64 arg0 = 1;
 }
@@ -1200,6 +1227,10 @@ message SetTextRequest {
 }
 
 message SetTextResponse {
+}
+
+message EditTextPreferenceToStringRequest {
+  int64 handle = 1;
 }
 
 message CreatePreferenceScreenRequest {
@@ -1374,6 +1405,10 @@ message SetValueIndexRequest {
 message SetValueIndexResponse {
 }
 
+message ListPreferenceToStringRequest {
+  int64 handle = 1;
+}
+
 message AddItemFromInflaterRequest {
   int64 arg0 = 1;
 }
@@ -1442,6 +1477,10 @@ message NewCategoryRequest {
 
 message NewCategoryResponse {
   int64 result = 1;
+}
+
+message CategoryToStringRequest {
+  int64 handle = 1;
 }
 
 message BindRequest {
@@ -1627,10 +1666,12 @@ service FragmentService {
   rpc OnStop (OnStopRequest) returns (OnStopResponse);
   rpc OnViewCreated (OnViewCreatedRequest) returns (OnViewCreatedResponse);
   rpc SetPreferenceScreen (SetPreferenceScreenRequest) returns (SetPreferenceScreenResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FragmentOnPreferenceStartFragmentCallbackService {
   rpc OnPreferenceStartFragment (OnPreferenceStartFragmentRequest) returns (OnPreferenceStartFragmentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SwitchPreferenceService {
@@ -1641,6 +1682,12 @@ service SwitchPreferenceService {
   rpc SetSwitchTextOff1_1 (SetSwitchTextOff1_1Request) returns (SetSwitchTextOff1_1Response);
   rpc SetSwitchTextOn1 (SetSwitchTextOn1Request) returns (SetSwitchTextOn1Response);
   rpc SetSwitchTextOn1_1 (SetSwitchTextOn1_1Request) returns (SetSwitchTextOn1_1Response);
+  rpc ToString (SwitchPreferenceToStringRequest) returns (ToStringResponse);
+}
+
+service CheckBoxPreferenceService {
+  rpc NewCheckBoxPreference (NewCheckBoxPreferenceRequest) returns (NewCheckBoxPreferenceResponse);
+  rpc ToString (CheckBoxPreferenceToStringRequest) returns (ToStringResponse);
 }
 
 service PreferenceService {
@@ -1707,16 +1754,22 @@ service PreferenceService {
   rpc SetWidgetLayoutResource (SetWidgetLayoutResourceRequest) returns (SetWidgetLayoutResourceResponse);
   rpc ShouldCommit (ShouldCommitRequest) returns (ShouldCommitResponse);
   rpc ShouldDisableDependents (ShouldDisableDependentsRequest) returns (ShouldDisableDependentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (PreferenceToStringRequest) returns (ToStringResponse);
   rpc CompareTo1_1 (CompareTo1_1Request) returns (CompareTo1_1Response);
+}
+
+service BaseSavedStateService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OnPreferenceChangeListenerService {
   rpc OnPreferenceChange (OnPreferenceChangeRequest) returns (OnPreferenceChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OnPreferenceClickListenerService {
   rpc OnPreferenceClick (OnPreferenceClickRequest) returns (OnPreferenceClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RingtonePreferenceService {
@@ -1728,6 +1781,7 @@ service RingtonePreferenceService {
   rpc SetRingtoneType (SetRingtoneTypeRequest) returns (SetRingtoneTypeResponse);
   rpc SetShowDefault (SetShowDefaultRequest) returns (SetShowDefaultResponse);
   rpc SetShowSilent (SetShowSilentRequest) returns (SetShowSilentResponse);
+  rpc ToString (RingtonePreferenceToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityService {
@@ -1761,6 +1815,7 @@ service ActivityService {
   rpc StartWithFragment6_1 (StartWithFragment6_1Request) returns (StartWithFragment6_1Response);
   rpc SwitchToHeader1 (SwitchToHeader1Request) returns (SwitchToHeader1Response);
   rpc SwitchToHeader2_1 (SwitchToHeader2_1Request) returns (SwitchToHeader2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ActivityHeaderService {
@@ -1771,6 +1826,7 @@ service ActivityHeaderService {
   rpc GetTitle (ActivityHeaderGetTitleRequest) returns (GetTitleResponse);
   rpc ReadFromParcel (ReadFromParcelRequest) returns (ReadFromParcelResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TwoStatePreferenceService {
@@ -1785,6 +1841,11 @@ service TwoStatePreferenceService {
   rpc SetSummaryOn1 (SetSummaryOn1Request) returns (SetSummaryOn1Response);
   rpc SetSummaryOn1_1 (SetSummaryOn1_1Request) returns (SetSummaryOn1_1Response);
   rpc ShouldDisableDependents (TwoStatePreferenceShouldDisableDependentsRequest) returns (ShouldDisableDependentsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DataStoreService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MultiSelectListPreferenceService {
@@ -1797,6 +1858,7 @@ service MultiSelectListPreferenceService {
   rpc SetEntries1_1 (SetEntries1_1Request) returns (SetEntries1_1Response);
   rpc SetEntryValues1 (SetEntryValues1Request) returns (SetEntryValues1Response);
   rpc SetEntryValues1_1 (SetEntryValues1_1Request) returns (SetEntryValues1_1Response);
+  rpc ToString (MultiSelectListPreferenceToStringRequest) returns (ToStringResponse);
 }
 
 service EditTextPreferenceService {
@@ -1805,6 +1867,7 @@ service EditTextPreferenceService {
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc SetText (SetTextRequest) returns (SetTextResponse);
   rpc ShouldDisableDependents (ShouldDisableDependentsRequest) returns (ShouldDisableDependentsResponse);
+  rpc ToString (EditTextPreferenceToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -1821,6 +1884,7 @@ service ManagerService {
   rpc SetSharedPreferencesName (SetSharedPreferencesNameRequest) returns (SetSharedPreferencesNameResponse);
   rpc SetStorageDefault (SetStorageDefaultRequest) returns (SetStorageDefaultResponse);
   rpc SetStorageDeviceProtected (SetStorageDeviceProtectedRequest) returns (SetStorageDeviceProtectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetDefaultSharedPreferences (GetDefaultSharedPreferencesRequest) returns (GetDefaultSharedPreferencesResponse);
   rpc GetDefaultSharedPreferencesName (GetDefaultSharedPreferencesNameRequest) returns (GetDefaultSharedPreferencesNameResponse);
   rpc SetDefaultValues3 (SetDefaultValues3Request) returns (SetDefaultValues3Response);
@@ -1829,14 +1893,17 @@ service ManagerService {
 
 service ManagerOnActivityDestroyListenerService {
   rpc OnActivityDestroy (OnActivityDestroyRequest) returns (OnActivityDestroyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnActivityResultListenerService {
   rpc OnActivityResult (OnActivityResultRequest) returns (ManagerOnActivityResultListenerOnActivityResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnActivityStopListenerService {
   rpc OnActivityStop (OnActivityStopRequest) returns (OnActivityStopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ListPreferenceService {
@@ -1854,6 +1921,7 @@ service ListPreferenceService {
   rpc SetSummary (SetSummaryRequest) returns (SetSummaryResponse);
   rpc SetValue (SetValueRequest) returns (SetValueResponse);
   rpc SetValueIndex (SetValueIndexRequest) returns (SetValueIndexResponse);
+  rpc ToString (ListPreferenceToStringRequest) returns (ToStringResponse);
 }
 
 service GroupService {
@@ -1867,12 +1935,14 @@ service GroupService {
   rpc RemoveAll (RemoveAllRequest) returns (RemoveAllResponse);
   rpc RemovePreference (RemovePreferenceRequest) returns (RemovePreferenceResponse);
   rpc SetOrderingAsAdded (SetOrderingAsAddedRequest) returns (SetOrderingAsAddedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CategoryService {
   rpc NewCategory (NewCategoryRequest) returns (NewCategoryResponse);
   rpc IsEnabled (IsEnabledRequest) returns (IsEnabledResponse);
   rpc ShouldDisableDependents (ShouldDisableDependentsRequest) returns (ShouldDisableDependentsResponse);
+  rpc ToString (CategoryToStringRequest) returns (ToStringResponse);
 }
 
 service ScreenService {
@@ -1881,6 +1951,7 @@ service ScreenService {
   rpc GetRootAdapter (GetRootAdapterRequest) returns (GetRootAdapterResponse);
   rpc OnDismiss (OnDismissRequest) returns (OnDismissResponse);
   rpc OnItemClick (OnItemClickRequest) returns (OnItemClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogPreferenceService {
@@ -1905,4 +1976,5 @@ service DialogPreferenceService {
   rpc SetNegativeButtonText1_1 (SetNegativeButtonText1_1Request) returns (SetNegativeButtonText1_1Response);
   rpc SetPositiveButtonText1 (SetPositiveButtonText1Request) returns (SetPositiveButtonText1Response);
   rpc SetPositiveButtonText1_1 (SetPositiveButtonText1_1Request) returns (SetPositiveButtonText1_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

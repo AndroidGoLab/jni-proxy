@@ -41,6 +41,15 @@ func (c *RequestPreparerClient) OnPrepareExtraData(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RequestPreparerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // EventSourceClient wraps the gRPC EventSourceService client.
 type EventSourceClient struct {
 	svc pb.EventSourceServiceClient
@@ -67,6 +76,15 @@ func (c *EventSourceClient) SendAccessibilityEventUnchecked(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EventSourceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // WindowInfoClient wraps the gRPC WindowInfoService client.
@@ -332,7 +350,7 @@ func (c *WindowInfoClient) Recycle(ctx context.Context, handle int64) error {
 
 // ToString calls the ToString RPC.
 func (c *WindowInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.WindowInfoToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2115,7 +2133,7 @@ func (c *NodeInfoClient) SetVisibleToUser(ctx context.Context, handle int64, arg
 
 // ToString calls the ToString RPC.
 func (c *NodeInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.NodeInfoToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -2243,7 +2261,7 @@ func (c *NodeInfoAccessibilityActionClient) HashCode(ctx context.Context) (int32
 
 // ToString calls the ToString RPC.
 func (c *NodeInfoAccessibilityActionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.NodeInfoAccessibilityActionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -2321,6 +2339,15 @@ func (c *NodeInfoCollectionInfoClient) IsHierarchical(ctx context.Context) (bool
 	resp, err := c.svc.IsHierarchical(ctx, &pb.IsHierarchicalRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NodeInfoCollectionInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2436,6 +2463,15 @@ func (c *NodeInfoCollectionItemInfoClient) IsSelected(ctx context.Context) (bool
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NodeInfoCollectionItemInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Obtain5 calls the Obtain5 RPC.
 func (c *NodeInfoCollectionItemInfoClient) Obtain5(ctx context.Context, arg0 int32, arg1 int32, arg2 int32, arg3 int32, arg4 bool) (int64, error) {
 	resp, err := c.svc.Obtain5(ctx, &pb.Obtain5Request{
@@ -2506,6 +2542,15 @@ func (c *NodeInfoExtraRenderingInfoClient) GetTextSizeUnit(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NodeInfoExtraRenderingInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // NodeInfoRangeInfoClient wraps the gRPC NodeInfoRangeInfoService client.
 type NodeInfoRangeInfoClient struct {
 	svc pb.NodeInfoRangeInfoServiceClient
@@ -2550,6 +2595,15 @@ func (c *NodeInfoRangeInfoClient) GetType(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetType(ctx, &pb.NodeInfoRangeInfoGetTypeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NodeInfoRangeInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2627,6 +2681,15 @@ func (c *NodeInfoTouchDelegateInfoClient) WriteToParcel(ctx context.Context, arg
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *NodeInfoTouchDelegateInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CaptioningManagerClient wraps the gRPC CaptioningManagerService client.
@@ -2720,6 +2783,15 @@ func (c *CaptioningManagerClient) RemoveCaptioningChangeListener(ctx context.Con
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *CaptioningManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptioningManagerCaptionStyleClient wraps the gRPC CaptioningManagerCaptionStyleService client.
 type CaptioningManagerCaptionStyleClient struct {
 	svc pb.CaptioningManagerCaptionStyleServiceClient
@@ -2786,6 +2858,15 @@ func (c *CaptioningManagerCaptionStyleClient) HasWindowColor(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CaptioningManagerCaptionStyleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CaptioningManagerCaptioningChangeListenerClient wraps the gRPC CaptioningManagerCaptioningChangeListenerService client.
 type CaptioningManagerCaptioningChangeListenerClient struct {
 	svc pb.CaptioningManagerCaptioningChangeListenerServiceClient
@@ -2844,6 +2925,15 @@ func (c *CaptioningManagerCaptioningChangeListenerClient) OnUserStyleChanged(ctx
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *CaptioningManagerCaptioningChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerClient wraps the gRPC ManagerService client.
@@ -3101,6 +3191,15 @@ func (c *ManagerClient) SendAccessibilityEvent(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IsAccessibilityButtonSupported calls the IsAccessibilityButtonSupported RPC.
 func (c *ManagerClient) IsAccessibilityButtonSupported(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsAccessibilityButtonSupported(ctx, &pb.IsAccessibilityButtonSupportedRequest{})
@@ -3130,6 +3229,15 @@ func (c *ManagerAccessibilityServicesStateChangeListenerClient) OnAccessibilityS
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAccessibilityServicesStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerAccessibilityStateChangeListenerClient wraps the gRPC ManagerAccessibilityStateChangeListenerService client.
 type ManagerAccessibilityStateChangeListenerClient struct {
 	svc pb.ManagerAccessibilityStateChangeListenerServiceClient
@@ -3148,6 +3256,15 @@ func (c *ManagerAccessibilityStateChangeListenerClient) OnAccessibilityStateChan
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerAccessibilityStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ManagerAudioDescriptionRequestedChangeListenerClient wraps the gRPC ManagerAudioDescriptionRequestedChangeListenerService client.
@@ -3170,6 +3287,15 @@ func (c *ManagerAudioDescriptionRequestedChangeListenerClient) OnAudioDescriptio
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerAudioDescriptionRequestedChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerHighContrastTextStateChangeListenerClient wraps the gRPC ManagerHighContrastTextStateChangeListenerService client.
 type ManagerHighContrastTextStateChangeListenerClient struct {
 	svc pb.ManagerHighContrastTextStateChangeListenerServiceClient
@@ -3190,6 +3316,15 @@ func (c *ManagerHighContrastTextStateChangeListenerClient) OnHighContrastTextSta
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerHighContrastTextStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerTouchExplorationStateChangeListenerClient wraps the gRPC ManagerTouchExplorationStateChangeListenerService client.
 type ManagerTouchExplorationStateChangeListenerClient struct {
 	svc pb.ManagerTouchExplorationStateChangeListenerServiceClient
@@ -3208,6 +3343,15 @@ func (c *ManagerTouchExplorationStateChangeListenerClient) OnTouchExplorationSta
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerTouchExplorationStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EventClient wraps the gRPC EventService client.
@@ -3455,7 +3599,7 @@ func (c *EventClient) SetSpeechStateChangeTypes(ctx context.Context, handle int6
 
 // ToString calls the ToString RPC.
 func (c *EventClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.EventToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -4038,7 +4182,7 @@ func (c *RecordClient) SetToIndex(ctx context.Context, handle int64, arg0 int32)
 
 // ToString calls the ToString RPC.
 func (c *RecordClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.RecordToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -4136,6 +4280,15 @@ func (c *NodeProviderClient) PerformAction(ctx context.Context, arg0 int32, arg1
 	})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NodeProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

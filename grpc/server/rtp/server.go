@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/rtp"
@@ -113,6 +112,20 @@ func (s *AudioGroupServer) SetMode(ctx context.Context, req *pb.SetModeRequest) 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetModeResponse{}, nil
+}
+
+func (s *AudioGroupServer) ToString(ctx context.Context, req *pb.AudioGroupToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AudioGroup{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // AudioStreamServer implements pb.AudioStreamServiceServer.
@@ -248,4 +261,18 @@ func (s *AudioStreamServer) SetDtmfType(ctx context.Context, req *pb.SetDtmfType
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDtmfTypeResponse{}, nil
+}
+
+func (s *AudioStreamServer) ToString(ctx context.Context, req *pb.AudioStreamToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AudioStream{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

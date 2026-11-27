@@ -142,6 +142,17 @@ func (c *MediaBrowserClient) Unsubscribe2_1(ctx context.Context, handle int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaBrowserClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaBrowserConnectionCallbackClient wraps the gRPC MediaBrowserConnectionCallbackService client.
 type MediaBrowserConnectionCallbackClient struct {
 	svc pb.MediaBrowserConnectionCallbackServiceClient
@@ -172,6 +183,15 @@ func (c *MediaBrowserConnectionCallbackClient) OnConnectionSuspended(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaBrowserConnectionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaBrowserConnectionCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaBrowserItemCallbackClient wraps the gRPC MediaBrowserItemCallbackService client.
 type MediaBrowserItemCallbackClient struct {
 	svc pb.MediaBrowserItemCallbackServiceClient
@@ -198,6 +218,15 @@ func (c *MediaBrowserItemCallbackClient) OnItemLoaded(ctx context.Context, arg0 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaBrowserItemCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaBrowserItemCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaBrowserMediaItemClient wraps the gRPC MediaBrowserMediaItemService client.
@@ -268,7 +297,7 @@ func (c *MediaBrowserMediaItemClient) IsPlayable(ctx context.Context) (bool, err
 
 // ToString calls the ToString RPC.
 func (c *MediaBrowserMediaItemClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.MediaBrowserMediaItemToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -311,4 +340,13 @@ func (c *MediaBrowserSubscriptionCallbackClient) OnError2_1(ctx context.Context,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaBrowserSubscriptionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaBrowserSubscriptionCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

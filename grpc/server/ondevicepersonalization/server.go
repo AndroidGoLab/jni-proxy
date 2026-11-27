@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ondevicepersonalization"
@@ -108,6 +107,20 @@ func (s *AppInfoServer) WriteToParcel(ctx context.Context, req *pb.AppInfoWriteT
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *AppInfoServer) ToString(ctx context.Context, req *pb.AppInfoToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AppInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // IsolatedServiceExceptionServer implements pb.IsolatedServiceExceptionServiceServer.
 type IsolatedServiceExceptionServer struct {
 	pb.UnimplementedIsolatedServiceExceptionServiceServer
@@ -142,6 +155,20 @@ func (s *IsolatedServiceExceptionServer) GetErrorCode(ctx context.Context, req *
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorCodeResponse{Result: result}, nil
+}
+
+func (s *IsolatedServiceExceptionServer) ToString(ctx context.Context, req *pb.IsolatedServiceExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.IsolatedServiceException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RenderInputServer implements pb.RenderInputServiceServer.
@@ -243,6 +270,20 @@ func (s *RenderInputServer) HashCode(ctx context.Context, req *pb.HashCodeReques
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *RenderInputServer) ToString(ctx context.Context, req *pb.RenderInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RenderInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // TrainingExamplesInputServer implements pb.TrainingExamplesInputServiceServer.
@@ -360,6 +401,20 @@ func (s *TrainingExamplesInputServer) HashCode(ctx context.Context, req *pb.Hash
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *TrainingExamplesInputServer) ToString(ctx context.Context, req *pb.TrainingExamplesInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.TrainingExamplesInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // WebTriggerInputServer implements pb.WebTriggerInputServiceServer.
 type WebTriggerInputServer struct {
 	pb.UnimplementedWebTriggerInputServiceServer
@@ -470,6 +525,20 @@ func (s *WebTriggerInputServer) HashCode(ctx context.Context, req *pb.HashCodeRe
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *WebTriggerInputServer) ToString(ctx context.Context, req *pb.WebTriggerInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.WebTriggerInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DownloadCompletedInputServer implements pb.DownloadCompletedInputServiceServer.
 type DownloadCompletedInputServer struct {
 	pb.UnimplementedDownloadCompletedInputServiceServer
@@ -543,6 +612,20 @@ func (s *DownloadCompletedInputServer) HashCode(ctx context.Context, req *pb.Has
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
+func (s *DownloadCompletedInputServer) ToString(ctx context.Context, req *pb.DownloadCompletedInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DownloadCompletedInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExecuteInputServer implements pb.ExecuteInputServiceServer.
 type ExecuteInputServer struct {
 	pb.UnimplementedExecuteInputServiceServer
@@ -602,6 +685,20 @@ func (s *ExecuteInputServer) GetAppParams(ctx context.Context, req *pb.GetAppPar
 	return &pb.GetAppParamsResponse{Result: handle}, nil
 }
 
+func (s *ExecuteInputServer) ToString(ctx context.Context, req *pb.ExecuteInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExecuteInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // ExecuteInIsolatedServiceResponseServer implements pb.ExecuteInIsolatedServiceResponseServiceServer.
 type ExecuteInIsolatedServiceResponseServer struct {
 	pb.UnimplementedExecuteInIsolatedServiceResponseServiceServer
@@ -659,6 +756,20 @@ func (s *ExecuteInIsolatedServiceResponseServer) GetSurfacePackageToken(ctx cont
 		}
 	}
 	return &pb.GetSurfacePackageTokenResponse{Result: handle}, nil
+}
+
+func (s *ExecuteInIsolatedServiceResponseServer) ToString(ctx context.Context, req *pb.ExecuteInIsolatedServiceResponseToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ExecuteInIsolatedServiceResponse{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // EventInputServer implements pb.EventInputServiceServer.
@@ -755,4 +866,18 @@ func (s *EventInputServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
+}
+
+func (s *EventInputServer) ToString(ctx context.Context, req *pb.EventInputToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EventInput{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

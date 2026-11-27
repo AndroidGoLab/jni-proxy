@@ -61,6 +61,25 @@ var animationArgbEvaluatorEvaluateCmd = &cobra.Command{
 	},
 }
 
+var animationArgbEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArgbEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnimatorListenerAdapterCmd = &cobra.Command{
 	Use:   "animator-listener-adapter",
 	Short: "AnimatorListenerAdapterService operations",
@@ -173,6 +192,22 @@ var animationAnimatorListenerAdapterOnAnimationStartCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAnimationStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAnimatorListenerAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorListenerAdapterServiceClient(grpcConn)
+		req := &pb.AnimatorListenerAdapterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1250,6 +1285,22 @@ var animationValueAnimatorAnimatorUpdateListenerOnAnimationUpdateCmd = &cobra.Co
 	},
 }
 
+var animationValueAnimatorAnimatorUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValueAnimatorAnimatorUpdateListenerServiceClient(grpcConn)
+		req := &pb.ValueAnimatorAnimatorUpdateListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationValueAnimatorDurationScaleChangeListenerCmd = &cobra.Command{
 	Use:   "value-animator-duration-scale-change-listener",
 	Short: "ValueAnimatorDurationScaleChangeListenerService operations",
@@ -1267,6 +1318,43 @@ var animationValueAnimatorDurationScaleChangeListenerOnChangedCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.OnChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationValueAnimatorDurationScaleChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewValueAnimatorDurationScaleChangeListenerServiceClient(grpcConn)
+		req := &pb.ValueAnimatorDurationScaleChangeListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationTypeEvaluatorCmd = &cobra.Command{
+	Use:   "type-evaluator",
+	Short: "TypeEvaluatorService operations",
+}
+
+var animationTypeEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypeEvaluatorServiceClient(grpcConn)
+		req := &pb.TypeEvaluatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2043,6 +2131,22 @@ var animationTimeInterpolatorGetInterpolationCmd = &cobra.Command{
 	},
 }
 
+var animationTimeInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeInterpolatorServiceClient(grpcConn)
+		req := &pb.TimeInterpolatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationKeyframeCmd = &cobra.Command{
 	Use:   "keyframe",
 	Short: "KeyframeService operations",
@@ -2210,6 +2314,22 @@ var animationKeyframeClone0_1Cmd = &cobra.Command{
 		client := pb.NewKeyframeServiceClient(grpcConn)
 		req := &pb.KeyframeClone0_1Request{}
 		resp, err := client.Clone0_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationKeyframeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewKeyframeServiceClient(grpcConn)
+		req := &pb.KeyframeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2417,6 +2537,25 @@ var animationIntEvaluatorEvaluate3_1Cmd = &cobra.Command{
 	},
 }
 
+var animationIntEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnimatorInflaterCmd = &cobra.Command{
 	Use:   "animator-inflater",
 	Short: "AnimatorInflaterService operations",
@@ -2431,6 +2570,25 @@ var animationAnimatorInflaterNewAnimatorInflaterCmd = &cobra.Command{
 		client := pb.NewAnimatorInflaterServiceClient(grpcConn)
 		req := &pb.NewAnimatorInflaterRequest{}
 		resp, err := client.NewAnimatorInflater(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAnimatorInflaterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorInflaterServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2994,6 +3152,25 @@ var animationTimeAnimatorStartCmd = &cobra.Command{
 	},
 }
 
+var animationTimeAnimatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeAnimatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationTimeAnimatorTimeListenerCmd = &cobra.Command{
 	Use:   "time-animator-time-listener",
 	Short: "TimeAnimatorTimeListenerService operations",
@@ -3017,6 +3194,22 @@ var animationTimeAnimatorTimeListenerOnTimeUpdateCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnTimeUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationTimeAnimatorTimeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimeAnimatorTimeListenerServiceClient(grpcConn)
+		req := &pb.TimeAnimatorTimeListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3094,6 +3287,25 @@ var animationFloatArrayEvaluatorEvaluate3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Evaluate3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationFloatArrayEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloatArrayEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3724,6 +3936,25 @@ var animationLayoutTransitionShowChild3_1Cmd = &cobra.Command{
 	},
 }
 
+var animationLayoutTransitionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutTransitionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationLayoutTransitionTransitionListenerCmd = &cobra.Command{
 	Use:   "layout-transition-transition-listener",
 	Short: "LayoutTransitionTransitionListenerService operations",
@@ -3778,6 +4009,22 @@ var animationLayoutTransitionTransitionListenerStartTransitionCmd = &cobra.Comma
 			req.Arg3 = v
 		}
 		resp, err := client.StartTransition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationLayoutTransitionTransitionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutTransitionTransitionListenerServiceClient(grpcConn)
+		req := &pb.LayoutTransitionTransitionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3862,6 +4109,25 @@ var animationPointFEvaluatorEvaluate3_1Cmd = &cobra.Command{
 	},
 }
 
+var animationPointFEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPointFEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationFloatEvaluatorCmd = &cobra.Command{
 	Use:   "float-evaluator",
 	Short: "FloatEvaluatorService operations",
@@ -3932,6 +4198,25 @@ var animationFloatEvaluatorEvaluate3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Evaluate3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationFloatEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloatEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4619,6 +4904,22 @@ var animationAnimatorSetBuilderWithCmd = &cobra.Command{
 	},
 }
 
+var animationAnimatorSetBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorSetBuilderServiceClient(grpcConn)
+		req := &pb.AnimatorSetBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationIntArrayEvaluatorCmd = &cobra.Command{
 	Use:   "int-array-evaluator",
 	Short: "IntArrayEvaluatorService operations",
@@ -4696,6 +4997,46 @@ var animationIntArrayEvaluatorEvaluate3_1Cmd = &cobra.Command{
 	},
 }
 
+var animationIntArrayEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntArrayEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationTypeConverterCmd = &cobra.Command{
+	Use:   "type-converter",
+	Short: "TypeConverterService operations",
+}
+
+var animationTypeConverterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTypeConverterServiceClient(grpcConn)
+		req := &pb.TypeConverterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationRectEvaluatorCmd = &cobra.Command{
 	Use:   "rect-evaluator",
 	Short: "RectEvaluatorService operations",
@@ -4766,6 +5107,25 @@ var animationRectEvaluatorEvaluate3_1Cmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.Evaluate3_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationRectEvaluatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRectEvaluatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5218,6 +5578,22 @@ var animationAnimatorClone0_1Cmd = &cobra.Command{
 	},
 }
 
+var animationAnimatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorServiceClient(grpcConn)
+		req := &pb.AnimatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnimatorAnimatorListenerCmd = &cobra.Command{
 	Use:   "animator-animator-listener",
 	Short: "AnimatorAnimatorListenerService operations",
@@ -5299,6 +5675,22 @@ var animationAnimatorAnimatorListenerOnAnimationStartCmd = &cobra.Command{
 	},
 }
 
+var animationAnimatorAnimatorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorAnimatorListenerServiceClient(grpcConn)
+		req := &pb.AnimatorAnimatorListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnimatorAnimatorPauseListenerCmd = &cobra.Command{
 	Use:   "animator-animator-pause-listener",
 	Short: "AnimatorAnimatorPauseListenerService operations",
@@ -5335,6 +5727,43 @@ var animationAnimatorAnimatorPauseListenerOnAnimationResumeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAnimationResume(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAnimatorAnimatorPauseListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimatorAnimatorPauseListenerServiceClient(grpcConn)
+		req := &pb.AnimatorAnimatorPauseListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationBidirectionalTypeConverterCmd = &cobra.Command{
+	Use:   "bidirectional-type-converter",
+	Short: "BidirectionalTypeConverterService operations",
+}
+
+var animationBidirectionalTypeConverterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBidirectionalTypeConverterServiceClient(grpcConn)
+		req := &pb.BidirectionalTypeConverterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5438,6 +5867,25 @@ var animationStateListAnimatorClone0_1Cmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Clone0_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationStateListAnimatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStateListAnimatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5655,6 +6103,46 @@ var animationGridLayoutAnimationControllerWillOverlapCmd = &cobra.Command{
 	},
 }
 
+var animationGridLayoutAnimationControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGridLayoutAnimationControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationGridLayoutAnimationControllerAnimationParametersCmd = &cobra.Command{
+	Use:   "grid-layout-animation-controller-animation-parameters",
+	Short: "GridLayoutAnimationControllerAnimationParametersService operations",
+}
+
+var animationGridLayoutAnimationControllerAnimationParametersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGridLayoutAnimationControllerAnimationParametersServiceClient(grpcConn)
+		req := &pb.GridLayoutAnimationControllerAnimationParametersToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationRotateAnimationCmd = &cobra.Command{
 	Use:   "rotate-animation",
 	Short: "RotateAnimationService operations",
@@ -5713,6 +6201,25 @@ var animationRotateAnimationInitializeCmd = &cobra.Command{
 	},
 }
 
+var animationRotateAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRotateAnimationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationCycleInterpolatorCmd = &cobra.Command{
 	Use:   "cycle-interpolator",
 	Short: "CycleInterpolatorService operations",
@@ -5755,6 +6262,25 @@ var animationCycleInterpolatorGetInterpolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInterpolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationCycleInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCycleInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6176,6 +6702,25 @@ var animationSetWillChangeTransformationMatrixCmd = &cobra.Command{
 	},
 }
 
+var animationSetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSetServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationDecelerateInterpolatorCmd = &cobra.Command{
 	Use:   "decelerate-interpolator",
 	Short: "DecelerateInterpolatorService operations",
@@ -6218,6 +6763,25 @@ var animationDecelerateInterpolatorGetInterpolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInterpolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationDecelerateInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDecelerateInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6497,6 +7061,25 @@ var animationOvershootInterpolatorGetInterpolationCmd = &cobra.Command{
 	},
 }
 
+var animationOvershootInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOvershootInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationUtilsCmd = &cobra.Command{
 	Use:   "utils",
 	Short: "UtilsService operations",
@@ -6511,6 +7094,25 @@ var animationUtilsNewUtilsCmd = &cobra.Command{
 		client := pb.NewUtilsServiceClient(grpcConn)
 		req := &pb.NewUtilsRequest{}
 		resp, err := client.NewUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6733,6 +7335,46 @@ var animationPathInterpolatorGetInterpolationCmd = &cobra.Command{
 	},
 }
 
+var animationPathInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationBaseInterpolatorCmd = &cobra.Command{
+	Use:   "base-interpolator",
+	Short: "BaseInterpolatorService operations",
+}
+
+var animationBaseInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBaseInterpolatorServiceClient(grpcConn)
+		req := &pb.BaseInterpolatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAlphaAnimationCmd = &cobra.Command{
 	Use:   "alpha-animation",
 	Short: "AlphaAnimationService operations",
@@ -6798,6 +7440,25 @@ var animationAlphaAnimationWillChangeTransformationMatrixCmd = &cobra.Command{
 	},
 }
 
+var animationAlphaAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAlphaAnimationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationBounceInterpolatorCmd = &cobra.Command{
 	Use:   "bounce-interpolator",
 	Short: "BounceInterpolatorService operations",
@@ -6840,6 +7501,25 @@ var animationBounceInterpolatorGetInterpolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInterpolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationBounceInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBounceInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6896,6 +7576,25 @@ var animationLinearInterpolatorGetInterpolationCmd = &cobra.Command{
 	},
 }
 
+var animationLinearInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLinearInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnticipateOvershootInterpolatorCmd = &cobra.Command{
 	Use:   "anticipate-overshoot-interpolator",
 	Short: "AnticipateOvershootInterpolatorService operations",
@@ -6945,6 +7644,46 @@ var animationAnticipateOvershootInterpolatorGetInterpolationCmd = &cobra.Command
 	},
 }
 
+var animationAnticipateOvershootInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnticipateOvershootInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationInterpolatorCmd = &cobra.Command{
+	Use:   "interpolator",
+	Short: "InterpolatorService operations",
+}
+
+var animationInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInterpolatorServiceClient(grpcConn)
+		req := &pb.InterpolatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnticipateInterpolatorCmd = &cobra.Command{
 	Use:   "anticipate-interpolator",
 	Short: "AnticipateInterpolatorService operations",
@@ -6987,6 +7726,25 @@ var animationAnticipateInterpolatorGetInterpolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInterpolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAnticipateInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnticipateInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7045,6 +7803,25 @@ var animationScaleAnimationInitializeCmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.Initialize(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationScaleAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScaleAnimationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7372,6 +8149,46 @@ var animationLayoutAnimationControllerWillOverlapCmd = &cobra.Command{
 	},
 }
 
+var animationLayoutAnimationControllerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutAnimationControllerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationLayoutAnimationControllerAnimationParametersCmd = &cobra.Command{
+	Use:   "layout-animation-controller-animation-parameters",
+	Short: "LayoutAnimationControllerAnimationParametersService operations",
+}
+
+var animationLayoutAnimationControllerAnimationParametersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLayoutAnimationControllerAnimationParametersServiceClient(grpcConn)
+		req := &pb.LayoutAnimationControllerAnimationParametersToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAccelerateDecelerateInterpolatorCmd = &cobra.Command{
 	Use:   "accelerate-decelerate-interpolator",
 	Short: "AccelerateDecelerateInterpolatorService operations",
@@ -7421,6 +8238,25 @@ var animationAccelerateDecelerateInterpolatorGetInterpolationCmd = &cobra.Comman
 	},
 }
 
+var animationAccelerateDecelerateInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccelerateDecelerateInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAccelerateInterpolatorCmd = &cobra.Command{
 	Use:   "accelerate-interpolator",
 	Short: "AccelerateInterpolatorService operations",
@@ -7463,6 +8299,25 @@ var animationAccelerateInterpolatorGetInterpolationCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetInterpolation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAccelerateInterpolatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAccelerateInterpolatorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8279,6 +9134,22 @@ var animationAnimationWillChangeTransformationMatrixCmd = &cobra.Command{
 	},
 }
 
+var animationAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimationServiceClient(grpcConn)
+		req := &pb.AnimationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var animationAnimationListenerCmd = &cobra.Command{
 	Use:   "animation-listener",
 	Short: "AnimationListenerService operations",
@@ -8334,6 +9205,43 @@ var animationAnimationListenerOnAnimationStartCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAnimationStart(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationAnimationListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAnimationListenerServiceClient(grpcConn)
+		req := &pb.AnimationListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var animationDescriptionCmd = &cobra.Command{
+	Use:   "description",
+	Short: "DescriptionService operations",
+}
+
+var animationDescriptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDescriptionServiceClient(grpcConn)
+		req := &pb.DescriptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8399,6 +9307,25 @@ var animationTranslateAnimationInitializeCmd = &cobra.Command{
 	},
 }
 
+var animationTranslateAnimationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTranslateAnimationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	animationArgbEvaluatorCmd.AddCommand(animationArgbEvaluatorNewArgbEvaluatorCmd)
 	animationArgbEvaluatorEvaluateCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8406,6 +9333,8 @@ func init() {
 	animationArgbEvaluatorEvaluateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationArgbEvaluatorEvaluateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationArgbEvaluatorCmd.AddCommand(animationArgbEvaluatorEvaluateCmd)
+	animationArgbEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationArgbEvaluatorCmd.AddCommand(animationArgbEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationArgbEvaluatorCmd)
 	animationAnimatorListenerAdapterOnAnimationCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorListenerAdapterCmd.AddCommand(animationAnimatorListenerAdapterOnAnimationCancelCmd)
@@ -8419,6 +9348,7 @@ func init() {
 	animationAnimatorListenerAdapterCmd.AddCommand(animationAnimatorListenerAdapterOnAnimationResumeCmd)
 	animationAnimatorListenerAdapterOnAnimationStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorListenerAdapterCmd.AddCommand(animationAnimatorListenerAdapterOnAnimationStartCmd)
+	animationAnimatorListenerAdapterCmd.AddCommand(animationAnimatorListenerAdapterToStringCmd)
 	animationCmd.AddCommand(animationAnimatorListenerAdapterCmd)
 	animationValueAnimatorCmd.AddCommand(animationValueAnimatorNewValueAnimatorCmd)
 	animationValueAnimatorAddUpdateListenerCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8549,10 +9479,14 @@ func init() {
 	animationCmd.AddCommand(animationValueAnimatorCmd)
 	animationValueAnimatorAnimatorUpdateListenerOnAnimationUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationValueAnimatorAnimatorUpdateListenerCmd.AddCommand(animationValueAnimatorAnimatorUpdateListenerOnAnimationUpdateCmd)
+	animationValueAnimatorAnimatorUpdateListenerCmd.AddCommand(animationValueAnimatorAnimatorUpdateListenerToStringCmd)
 	animationCmd.AddCommand(animationValueAnimatorAnimatorUpdateListenerCmd)
 	animationValueAnimatorDurationScaleChangeListenerOnChangedCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationValueAnimatorDurationScaleChangeListenerCmd.AddCommand(animationValueAnimatorDurationScaleChangeListenerOnChangedCmd)
+	animationValueAnimatorDurationScaleChangeListenerCmd.AddCommand(animationValueAnimatorDurationScaleChangeListenerToStringCmd)
 	animationCmd.AddCommand(animationValueAnimatorDurationScaleChangeListenerCmd)
+	animationTypeEvaluatorCmd.AddCommand(animationTypeEvaluatorToStringCmd)
+	animationCmd.AddCommand(animationTypeEvaluatorCmd)
 	animationObjectAnimatorCmd.AddCommand(animationObjectAnimatorNewObjectAnimatorCmd)
 	animationObjectAnimatorClone0Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationObjectAnimatorCmd.AddCommand(animationObjectAnimatorClone0Cmd)
@@ -8664,6 +9598,7 @@ func init() {
 	animationCmd.AddCommand(animationObjectAnimatorCmd)
 	animationTimeInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationTimeInterpolatorCmd.AddCommand(animationTimeInterpolatorGetInterpolationCmd)
+	animationTimeInterpolatorCmd.AddCommand(animationTimeInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationTimeInterpolatorCmd)
 	animationKeyframeCmd.AddCommand(animationKeyframeClone0Cmd)
 	animationKeyframeCmd.AddCommand(animationKeyframeGetFractionCmd)
@@ -8678,6 +9613,7 @@ func init() {
 	animationKeyframeSetValueCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationKeyframeCmd.AddCommand(animationKeyframeSetValueCmd)
 	animationKeyframeCmd.AddCommand(animationKeyframeClone0_1Cmd)
+	animationKeyframeCmd.AddCommand(animationKeyframeToStringCmd)
 	animationKeyframeOfFloat1Cmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationKeyframeCmd.AddCommand(animationKeyframeOfFloat1Cmd)
 	animationKeyframeOfFloat2_1Cmd.Flags().Float32("arg0", 0, "arg0 (float32)")
@@ -8705,8 +9641,12 @@ func init() {
 	animationIntEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationIntEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationIntEvaluatorCmd.AddCommand(animationIntEvaluatorEvaluate3_1Cmd)
+	animationIntEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationIntEvaluatorCmd.AddCommand(animationIntEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationIntEvaluatorCmd)
 	animationAnimatorInflaterCmd.AddCommand(animationAnimatorInflaterNewAnimatorInflaterCmd)
+	animationAnimatorInflaterToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAnimatorInflaterCmd.AddCommand(animationAnimatorInflaterToStringCmd)
 	animationAnimatorInflaterLoadAnimatorCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAnimatorInflaterLoadAnimatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorInflaterLoadAnimatorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -8774,11 +9714,14 @@ func init() {
 	animationTimeAnimatorCmd.AddCommand(animationTimeAnimatorSetTimeListenerCmd)
 	animationTimeAnimatorStartCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationTimeAnimatorCmd.AddCommand(animationTimeAnimatorStartCmd)
+	animationTimeAnimatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationTimeAnimatorCmd.AddCommand(animationTimeAnimatorToStringCmd)
 	animationCmd.AddCommand(animationTimeAnimatorCmd)
 	animationTimeAnimatorTimeListenerOnTimeUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationTimeAnimatorTimeListenerOnTimeUpdateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationTimeAnimatorTimeListenerOnTimeUpdateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationTimeAnimatorTimeListenerCmd.AddCommand(animationTimeAnimatorTimeListenerOnTimeUpdateCmd)
+	animationTimeAnimatorTimeListenerCmd.AddCommand(animationTimeAnimatorTimeListenerToStringCmd)
 	animationCmd.AddCommand(animationTimeAnimatorTimeListenerCmd)
 	animationFloatArrayEvaluatorCmd.AddCommand(animationFloatArrayEvaluatorNewFloatArrayEvaluatorCmd)
 	animationFloatArrayEvaluatorEvaluate3Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8791,6 +9734,8 @@ func init() {
 	animationFloatArrayEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationFloatArrayEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationFloatArrayEvaluatorCmd.AddCommand(animationFloatArrayEvaluatorEvaluate3_1Cmd)
+	animationFloatArrayEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationFloatArrayEvaluatorCmd.AddCommand(animationFloatArrayEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationFloatArrayEvaluatorCmd)
 	animationLayoutTransitionCmd.AddCommand(animationLayoutTransitionNewLayoutTransitionCmd)
 	animationLayoutTransitionAddChildCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8881,6 +9826,8 @@ func init() {
 	animationLayoutTransitionShowChild3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationLayoutTransitionShowChild3_1Cmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	animationLayoutTransitionCmd.AddCommand(animationLayoutTransitionShowChild3_1Cmd)
+	animationLayoutTransitionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationLayoutTransitionCmd.AddCommand(animationLayoutTransitionToStringCmd)
 	animationCmd.AddCommand(animationLayoutTransitionCmd)
 	animationLayoutTransitionTransitionListenerEndTransitionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationLayoutTransitionTransitionListenerEndTransitionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -8892,6 +9839,7 @@ func init() {
 	animationLayoutTransitionTransitionListenerStartTransitionCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationLayoutTransitionTransitionListenerStartTransitionCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	animationLayoutTransitionTransitionListenerCmd.AddCommand(animationLayoutTransitionTransitionListenerStartTransitionCmd)
+	animationLayoutTransitionTransitionListenerCmd.AddCommand(animationLayoutTransitionTransitionListenerToStringCmd)
 	animationCmd.AddCommand(animationLayoutTransitionTransitionListenerCmd)
 	animationPointFEvaluatorCmd.AddCommand(animationPointFEvaluatorNewPointFEvaluatorCmd)
 	animationPointFEvaluatorEvaluate3Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8904,6 +9852,8 @@ func init() {
 	animationPointFEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationPointFEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationPointFEvaluatorCmd.AddCommand(animationPointFEvaluatorEvaluate3_1Cmd)
+	animationPointFEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationPointFEvaluatorCmd.AddCommand(animationPointFEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationPointFEvaluatorCmd)
 	animationFloatEvaluatorCmd.AddCommand(animationFloatEvaluatorNewFloatEvaluatorCmd)
 	animationFloatEvaluatorEvaluate3Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8916,6 +9866,8 @@ func init() {
 	animationFloatEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationFloatEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationFloatEvaluatorCmd.AddCommand(animationFloatEvaluatorEvaluate3_1Cmd)
+	animationFloatEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationFloatEvaluatorCmd.AddCommand(animationFloatEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationFloatEvaluatorCmd)
 	animationAnimatorSetCmd.AddCommand(animationAnimatorSetNewAnimatorSetCmd)
 	animationAnimatorSetCancelCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8994,6 +9946,7 @@ func init() {
 	animationAnimatorSetBuilderCmd.AddCommand(animationAnimatorSetBuilderBeforeCmd)
 	animationAnimatorSetBuilderWithCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorSetBuilderCmd.AddCommand(animationAnimatorSetBuilderWithCmd)
+	animationAnimatorSetBuilderCmd.AddCommand(animationAnimatorSetBuilderToStringCmd)
 	animationCmd.AddCommand(animationAnimatorSetBuilderCmd)
 	animationIntArrayEvaluatorCmd.AddCommand(animationIntArrayEvaluatorNewIntArrayEvaluatorCmd)
 	animationIntArrayEvaluatorEvaluate3Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -9006,7 +9959,11 @@ func init() {
 	animationIntArrayEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationIntArrayEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationIntArrayEvaluatorCmd.AddCommand(animationIntArrayEvaluatorEvaluate3_1Cmd)
+	animationIntArrayEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationIntArrayEvaluatorCmd.AddCommand(animationIntArrayEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationIntArrayEvaluatorCmd)
+	animationTypeConverterCmd.AddCommand(animationTypeConverterToStringCmd)
+	animationCmd.AddCommand(animationTypeConverterCmd)
 	animationRectEvaluatorCmd.AddCommand(animationRectEvaluatorNewRectEvaluatorCmd)
 	animationRectEvaluatorEvaluate3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationRectEvaluatorEvaluate3Cmd.Flags().Float32("arg0", 0, "arg0 (float32)")
@@ -9018,6 +9975,8 @@ func init() {
 	animationRectEvaluatorEvaluate3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationRectEvaluatorEvaluate3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	animationRectEvaluatorCmd.AddCommand(animationRectEvaluatorEvaluate3_1Cmd)
+	animationRectEvaluatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationRectEvaluatorCmd.AddCommand(animationRectEvaluatorToStringCmd)
 	animationCmd.AddCommand(animationRectEvaluatorCmd)
 	animationAnimatorAddListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorCmd.AddCommand(animationAnimatorAddListenerCmd)
@@ -9053,6 +10012,7 @@ func init() {
 	animationAnimatorCmd.AddCommand(animationAnimatorSetupStartValuesCmd)
 	animationAnimatorCmd.AddCommand(animationAnimatorStartCmd)
 	animationAnimatorCmd.AddCommand(animationAnimatorClone0_1Cmd)
+	animationAnimatorCmd.AddCommand(animationAnimatorToStringCmd)
 	animationCmd.AddCommand(animationAnimatorCmd)
 	animationAnimatorAnimatorListenerOnAnimationCancelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorAnimatorListenerCmd.AddCommand(animationAnimatorAnimatorListenerOnAnimationCancelCmd)
@@ -9062,12 +10022,16 @@ func init() {
 	animationAnimatorAnimatorListenerCmd.AddCommand(animationAnimatorAnimatorListenerOnAnimationRepeatCmd)
 	animationAnimatorAnimatorListenerOnAnimationStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorAnimatorListenerCmd.AddCommand(animationAnimatorAnimatorListenerOnAnimationStartCmd)
+	animationAnimatorAnimatorListenerCmd.AddCommand(animationAnimatorAnimatorListenerToStringCmd)
 	animationCmd.AddCommand(animationAnimatorAnimatorListenerCmd)
 	animationAnimatorAnimatorPauseListenerOnAnimationPauseCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorAnimatorPauseListenerCmd.AddCommand(animationAnimatorAnimatorPauseListenerOnAnimationPauseCmd)
 	animationAnimatorAnimatorPauseListenerOnAnimationResumeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimatorAnimatorPauseListenerCmd.AddCommand(animationAnimatorAnimatorPauseListenerOnAnimationResumeCmd)
+	animationAnimatorAnimatorPauseListenerCmd.AddCommand(animationAnimatorAnimatorPauseListenerToStringCmd)
 	animationCmd.AddCommand(animationAnimatorAnimatorPauseListenerCmd)
+	animationBidirectionalTypeConverterCmd.AddCommand(animationBidirectionalTypeConverterToStringCmd)
+	animationCmd.AddCommand(animationBidirectionalTypeConverterCmd)
 	animationStateListAnimatorCmd.AddCommand(animationStateListAnimatorNewStateListAnimatorCmd)
 	animationStateListAnimatorAddStateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationStateListAnimatorAddStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -9079,6 +10043,8 @@ func init() {
 	animationStateListAnimatorCmd.AddCommand(animationStateListAnimatorJumpToCurrentStateCmd)
 	animationStateListAnimatorClone0_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationStateListAnimatorCmd.AddCommand(animationStateListAnimatorClone0_1Cmd)
+	animationStateListAnimatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationStateListAnimatorCmd.AddCommand(animationStateListAnimatorToStringCmd)
 	animationCmd.AddCommand(animationStateListAnimatorCmd)
 	animationGridLayoutAnimationControllerNewGridLayoutAnimationControllerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationGridLayoutAnimationControllerNewGridLayoutAnimationControllerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9105,7 +10071,11 @@ func init() {
 	animationGridLayoutAnimationControllerCmd.AddCommand(animationGridLayoutAnimationControllerSetRowDelayCmd)
 	animationGridLayoutAnimationControllerWillOverlapCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationGridLayoutAnimationControllerCmd.AddCommand(animationGridLayoutAnimationControllerWillOverlapCmd)
+	animationGridLayoutAnimationControllerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationGridLayoutAnimationControllerCmd.AddCommand(animationGridLayoutAnimationControllerToStringCmd)
 	animationCmd.AddCommand(animationGridLayoutAnimationControllerCmd)
+	animationGridLayoutAnimationControllerAnimationParametersCmd.AddCommand(animationGridLayoutAnimationControllerAnimationParametersToStringCmd)
+	animationCmd.AddCommand(animationGridLayoutAnimationControllerAnimationParametersCmd)
 	animationRotateAnimationNewRotateAnimationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationRotateAnimationNewRotateAnimationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationRotateAnimationCmd.AddCommand(animationRotateAnimationNewRotateAnimationCmd)
@@ -9115,6 +10085,8 @@ func init() {
 	animationRotateAnimationInitializeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	animationRotateAnimationInitializeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	animationRotateAnimationCmd.AddCommand(animationRotateAnimationInitializeCmd)
+	animationRotateAnimationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationRotateAnimationCmd.AddCommand(animationRotateAnimationToStringCmd)
 	animationCmd.AddCommand(animationRotateAnimationCmd)
 	animationCycleInterpolatorNewCycleInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationCycleInterpolatorNewCycleInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9122,6 +10094,8 @@ func init() {
 	animationCycleInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationCycleInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationCycleInterpolatorCmd.AddCommand(animationCycleInterpolatorGetInterpolationCmd)
+	animationCycleInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationCycleInterpolatorCmd.AddCommand(animationCycleInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationCycleInterpolatorCmd)
 	animationSetNewSetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationSetNewSetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9177,6 +10151,8 @@ func init() {
 	animationSetCmd.AddCommand(animationSetWillChangeBoundsCmd)
 	animationSetWillChangeTransformationMatrixCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationSetCmd.AddCommand(animationSetWillChangeTransformationMatrixCmd)
+	animationSetToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationSetCmd.AddCommand(animationSetToStringCmd)
 	animationCmd.AddCommand(animationSetCmd)
 	animationDecelerateInterpolatorNewDecelerateInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationDecelerateInterpolatorNewDecelerateInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9184,6 +10160,8 @@ func init() {
 	animationDecelerateInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationDecelerateInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationDecelerateInterpolatorCmd.AddCommand(animationDecelerateInterpolatorGetInterpolationCmd)
+	animationDecelerateInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationDecelerateInterpolatorCmd.AddCommand(animationDecelerateInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationDecelerateInterpolatorCmd)
 	animationTransformationCmd.AddCommand(animationTransformationNewTransformationCmd)
 	animationTransformationClearCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -9217,8 +10195,12 @@ func init() {
 	animationOvershootInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationOvershootInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationOvershootInterpolatorCmd.AddCommand(animationOvershootInterpolatorGetInterpolationCmd)
+	animationOvershootInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationOvershootInterpolatorCmd.AddCommand(animationOvershootInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationOvershootInterpolatorCmd)
 	animationUtilsCmd.AddCommand(animationUtilsNewUtilsCmd)
+	animationUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationUtilsCmd.AddCommand(animationUtilsToStringCmd)
 	animationUtilsCurrentAnimationTimeMillisCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationUtilsCmd.AddCommand(animationUtilsCurrentAnimationTimeMillisCmd)
 	animationUtilsLoadAnimationCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -9251,7 +10233,11 @@ func init() {
 	animationPathInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationPathInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationPathInterpolatorCmd.AddCommand(animationPathInterpolatorGetInterpolationCmd)
+	animationPathInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationPathInterpolatorCmd.AddCommand(animationPathInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationPathInterpolatorCmd)
+	animationBaseInterpolatorCmd.AddCommand(animationBaseInterpolatorToStringCmd)
+	animationCmd.AddCommand(animationBaseInterpolatorCmd)
 	animationAlphaAnimationNewAlphaAnimationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAlphaAnimationNewAlphaAnimationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationAlphaAnimationCmd.AddCommand(animationAlphaAnimationNewAlphaAnimationCmd)
@@ -9259,6 +10245,8 @@ func init() {
 	animationAlphaAnimationCmd.AddCommand(animationAlphaAnimationWillChangeBoundsCmd)
 	animationAlphaAnimationWillChangeTransformationMatrixCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAlphaAnimationCmd.AddCommand(animationAlphaAnimationWillChangeTransformationMatrixCmd)
+	animationAlphaAnimationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAlphaAnimationCmd.AddCommand(animationAlphaAnimationToStringCmd)
 	animationCmd.AddCommand(animationAlphaAnimationCmd)
 	animationBounceInterpolatorNewBounceInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationBounceInterpolatorNewBounceInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9266,6 +10254,8 @@ func init() {
 	animationBounceInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationBounceInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationBounceInterpolatorCmd.AddCommand(animationBounceInterpolatorGetInterpolationCmd)
+	animationBounceInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationBounceInterpolatorCmd.AddCommand(animationBounceInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationBounceInterpolatorCmd)
 	animationLinearInterpolatorNewLinearInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationLinearInterpolatorNewLinearInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9273,6 +10263,8 @@ func init() {
 	animationLinearInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationLinearInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationLinearInterpolatorCmd.AddCommand(animationLinearInterpolatorGetInterpolationCmd)
+	animationLinearInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationLinearInterpolatorCmd.AddCommand(animationLinearInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationLinearInterpolatorCmd)
 	animationAnticipateOvershootInterpolatorNewAnticipateOvershootInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnticipateOvershootInterpolatorNewAnticipateOvershootInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9280,13 +10272,19 @@ func init() {
 	animationAnticipateOvershootInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAnticipateOvershootInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationAnticipateOvershootInterpolatorCmd.AddCommand(animationAnticipateOvershootInterpolatorGetInterpolationCmd)
+	animationAnticipateOvershootInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAnticipateOvershootInterpolatorCmd.AddCommand(animationAnticipateOvershootInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationAnticipateOvershootInterpolatorCmd)
+	animationInterpolatorCmd.AddCommand(animationInterpolatorToStringCmd)
+	animationCmd.AddCommand(animationInterpolatorCmd)
 	animationAnticipateInterpolatorNewAnticipateInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnticipateInterpolatorNewAnticipateInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationAnticipateInterpolatorCmd.AddCommand(animationAnticipateInterpolatorNewAnticipateInterpolatorCmd)
 	animationAnticipateInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAnticipateInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationAnticipateInterpolatorCmd.AddCommand(animationAnticipateInterpolatorGetInterpolationCmd)
+	animationAnticipateInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAnticipateInterpolatorCmd.AddCommand(animationAnticipateInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationAnticipateInterpolatorCmd)
 	animationScaleAnimationNewScaleAnimationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationScaleAnimationNewScaleAnimationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9297,6 +10295,8 @@ func init() {
 	animationScaleAnimationInitializeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	animationScaleAnimationInitializeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	animationScaleAnimationCmd.AddCommand(animationScaleAnimationInitializeCmd)
+	animationScaleAnimationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationScaleAnimationCmd.AddCommand(animationScaleAnimationToStringCmd)
 	animationCmd.AddCommand(animationScaleAnimationCmd)
 	animationLayoutAnimationControllerNewLayoutAnimationControllerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationLayoutAnimationControllerNewLayoutAnimationControllerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9338,13 +10338,19 @@ func init() {
 	animationLayoutAnimationControllerCmd.AddCommand(animationLayoutAnimationControllerStartCmd)
 	animationLayoutAnimationControllerWillOverlapCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationLayoutAnimationControllerCmd.AddCommand(animationLayoutAnimationControllerWillOverlapCmd)
+	animationLayoutAnimationControllerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationLayoutAnimationControllerCmd.AddCommand(animationLayoutAnimationControllerToStringCmd)
 	animationCmd.AddCommand(animationLayoutAnimationControllerCmd)
+	animationLayoutAnimationControllerAnimationParametersCmd.AddCommand(animationLayoutAnimationControllerAnimationParametersToStringCmd)
+	animationCmd.AddCommand(animationLayoutAnimationControllerAnimationParametersCmd)
 	animationAccelerateDecelerateInterpolatorNewAccelerateDecelerateInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAccelerateDecelerateInterpolatorNewAccelerateDecelerateInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationAccelerateDecelerateInterpolatorCmd.AddCommand(animationAccelerateDecelerateInterpolatorNewAccelerateDecelerateInterpolatorCmd)
 	animationAccelerateDecelerateInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAccelerateDecelerateInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationAccelerateDecelerateInterpolatorCmd.AddCommand(animationAccelerateDecelerateInterpolatorGetInterpolationCmd)
+	animationAccelerateDecelerateInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAccelerateDecelerateInterpolatorCmd.AddCommand(animationAccelerateDecelerateInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationAccelerateDecelerateInterpolatorCmd)
 	animationAccelerateInterpolatorNewAccelerateInterpolatorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAccelerateInterpolatorNewAccelerateInterpolatorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9352,6 +10358,8 @@ func init() {
 	animationAccelerateInterpolatorGetInterpolationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	animationAccelerateInterpolatorGetInterpolationCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	animationAccelerateInterpolatorCmd.AddCommand(animationAccelerateInterpolatorGetInterpolationCmd)
+	animationAccelerateInterpolatorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationAccelerateInterpolatorCmd.AddCommand(animationAccelerateInterpolatorToStringCmd)
 	animationCmd.AddCommand(animationAccelerateInterpolatorCmd)
 	animationAnimationCmd.AddCommand(animationAnimationCancelCmd)
 	animationAnimationCmd.AddCommand(animationAnimationComputeDurationHintCmd)
@@ -9426,6 +10434,7 @@ func init() {
 	animationAnimationCmd.AddCommand(animationAnimationStartNowCmd)
 	animationAnimationCmd.AddCommand(animationAnimationWillChangeBoundsCmd)
 	animationAnimationCmd.AddCommand(animationAnimationWillChangeTransformationMatrixCmd)
+	animationAnimationCmd.AddCommand(animationAnimationToStringCmd)
 	animationCmd.AddCommand(animationAnimationCmd)
 	animationAnimationListenerOnAnimationEndCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimationListenerCmd.AddCommand(animationAnimationListenerOnAnimationEndCmd)
@@ -9433,7 +10442,10 @@ func init() {
 	animationAnimationListenerCmd.AddCommand(animationAnimationListenerOnAnimationRepeatCmd)
 	animationAnimationListenerOnAnimationStartCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationAnimationListenerCmd.AddCommand(animationAnimationListenerOnAnimationStartCmd)
+	animationAnimationListenerCmd.AddCommand(animationAnimationListenerToStringCmd)
 	animationCmd.AddCommand(animationAnimationListenerCmd)
+	animationDescriptionCmd.AddCommand(animationDescriptionToStringCmd)
+	animationCmd.AddCommand(animationDescriptionCmd)
 	animationTranslateAnimationNewTranslateAnimationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	animationTranslateAnimationNewTranslateAnimationCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	animationTranslateAnimationCmd.AddCommand(animationTranslateAnimationNewTranslateAnimationCmd)
@@ -9443,6 +10455,8 @@ func init() {
 	animationTranslateAnimationInitializeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	animationTranslateAnimationInitializeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	animationTranslateAnimationCmd.AddCommand(animationTranslateAnimationInitializeCmd)
+	animationTranslateAnimationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	animationTranslateAnimationCmd.AddCommand(animationTranslateAnimationToStringCmd)
 	animationCmd.AddCommand(animationTranslateAnimationCmd)
 	rootCmd.AddCommand(animationCmd)
 }

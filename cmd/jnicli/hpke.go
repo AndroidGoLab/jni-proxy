@@ -115,6 +115,25 @@ var hpkeXdhKeySpecHashCodeCmd = &cobra.Command{
 	},
 }
 
+var hpkeXdhKeySpecToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewXdhKeySpecServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var hpkeSpiCmd = &cobra.Command{
 	Use:   "spi",
 	Short: "SpiService operations",
@@ -301,6 +320,22 @@ var hpkeSpiGetEncapsulatedCmd = &cobra.Command{
 	},
 }
 
+var hpkeSpiToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpiServiceClient(grpcConn)
+		req := &pb.SpiToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	hpkeXdhKeySpecNewXdhKeySpecCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	hpkeXdhKeySpecCmd.AddCommand(hpkeXdhKeySpecNewXdhKeySpecCmd)
@@ -313,6 +348,8 @@ func init() {
 	hpkeXdhKeySpecCmd.AddCommand(hpkeXdhKeySpecGetKeyCmd)
 	hpkeXdhKeySpecHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	hpkeXdhKeySpecCmd.AddCommand(hpkeXdhKeySpecHashCodeCmd)
+	hpkeXdhKeySpecToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	hpkeXdhKeySpecCmd.AddCommand(hpkeXdhKeySpecToStringCmd)
 	hpkeCmd.AddCommand(hpkeXdhKeySpecCmd)
 	hpkeSpiEngineExportCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	hpkeSpiEngineExportCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -344,6 +381,7 @@ func init() {
 	hpkeSpiEngineSealCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	hpkeSpiCmd.AddCommand(hpkeSpiEngineSealCmd)
 	hpkeSpiCmd.AddCommand(hpkeSpiGetEncapsulatedCmd)
+	hpkeSpiCmd.AddCommand(hpkeSpiToStringCmd)
 	hpkeCmd.AddCommand(hpkeSpiCmd)
 	rootCmd.AddCommand(hpkeCmd)
 }

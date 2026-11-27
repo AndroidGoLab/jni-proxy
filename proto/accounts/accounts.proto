@@ -55,6 +55,14 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewAuthenticatorDescriptionRequest {
   string arg0 = 1;
   string arg1 = 2;
@@ -85,20 +93,19 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-  int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message NewKeyRequest {
   int64 handle = 1;
   string arg0 = 2;
 }
 
 message NewKeyResponse {
+  int64 result = 1;
+}
+
+message NewAuthenticatorExceptionRequest {
+}
+
+message NewAuthenticatorExceptionResponse {
   int64 result = 1;
 }
 
@@ -122,6 +129,16 @@ message IsDoneRequest {
 
 message IsDoneResponse {
   bool result = 1;
+}
+
+message AccountManagerFutureToStringRequest {
+}
+
+message NewNetworkErrorExceptionRequest {
+}
+
+message NewNetworkErrorExceptionResponse {
+  int64 result = 1;
 }
 
 message NewAccountAuthenticatorActivityRequest {
@@ -322,6 +339,9 @@ message SetUserDataRequest {
 message SetUserDataResponse {
 }
 
+message AccountManagerToStringRequest {
+}
+
 message GetRequest {
   int64 arg0 = 1;
 }
@@ -330,11 +350,17 @@ message GetResponse {
   int64 result = 1;
 }
 
+message AccountManagerCallbackToStringRequest {
+}
+
 message OnAccountsUpdatedRequest {
   int64 arg0 = 1;
 }
 
 message OnAccountsUpdatedResponse {
+}
+
+message OnAccountsUpdateListenerToStringRequest {
 }
 
 message AddAccountRequest {
@@ -486,6 +512,23 @@ message UpdateCredentialsResponse {
   int64 result = 1;
 }
 
+message AbstractAccountAuthenticatorToStringRequest {
+}
+
+message NewExceptionRequest {
+}
+
+message NewExceptionResponse {
+  int64 result = 1;
+}
+
+message NewOperationCanceledExceptionRequest {
+}
+
+message NewOperationCanceledExceptionResponse {
+  int64 result = 1;
+}
+
 service AccountAuthenticatorResponseService {
   rpc NewAccountAuthenticatorResponse (NewAccountAuthenticatorResponseRequest) returns (NewAccountAuthenticatorResponseResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
@@ -493,6 +536,7 @@ service AccountAuthenticatorResponseService {
   rpc OnRequestContinued (OnRequestContinuedRequest) returns (OnRequestContinuedResponse);
   rpc OnResult (OnResultRequest) returns (OnResultResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AuthenticatorDescriptionService {
@@ -505,16 +549,28 @@ service AuthenticatorDescriptionService {
   rpc NewKey (NewKeyRequest) returns (NewKeyResponse);
 }
 
+service AuthenticatorExceptionService {
+  rpc NewAuthenticatorException (NewAuthenticatorExceptionRequest) returns (NewAuthenticatorExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service AccountManagerFutureService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc IsCancelled (IsCancelledRequest) returns (IsCancelledResponse);
   rpc IsDone (IsDoneRequest) returns (IsDoneResponse);
+  rpc ToString (AccountManagerFutureToStringRequest) returns (ToStringResponse);
+}
+
+service NetworkErrorExceptionService {
+  rpc NewNetworkErrorException (NewNetworkErrorExceptionRequest) returns (NewNetworkErrorExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AccountAuthenticatorActivityService {
   rpc NewAccountAuthenticatorActivity (NewAccountAuthenticatorActivityRequest) returns (NewAccountAuthenticatorActivityResponse);
   rpc Finish (FinishRequest) returns (FinishResponse);
   rpc SetAccountAuthenticatorResult (SetAccountAuthenticatorResultRequest) returns (SetAccountAuthenticatorResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AccountService {
@@ -547,11 +603,17 @@ service AccountManagerService {
   rpc SetAuthToken (SetAuthTokenRequest) returns (SetAuthTokenResponse);
   rpc SetPassword (SetPasswordRequest) returns (SetPasswordResponse);
   rpc SetUserData (SetUserDataRequest) returns (SetUserDataResponse);
+  rpc ToString (AccountManagerToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
+}
+
+service AccountManagerCallbackService {
+  rpc ToString (AccountManagerCallbackToStringRequest) returns (ToStringResponse);
 }
 
 service OnAccountsUpdateListenerService {
   rpc OnAccountsUpdated (OnAccountsUpdatedRequest) returns (OnAccountsUpdatedResponse);
+  rpc ToString (OnAccountsUpdateListenerToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractAccountAuthenticatorService {
@@ -570,4 +632,15 @@ service AbstractAccountAuthenticatorService {
   rpc StartAddAccountSession (StartAddAccountSessionRequest) returns (StartAddAccountSessionResponse);
   rpc StartUpdateCredentialsSession (StartUpdateCredentialsSessionRequest) returns (StartUpdateCredentialsSessionResponse);
   rpc UpdateCredentials (UpdateCredentialsRequest) returns (UpdateCredentialsResponse);
+  rpc ToString (AbstractAccountAuthenticatorToStringRequest) returns (ToStringResponse);
+}
+
+service ExceptionService {
+  rpc NewException (NewExceptionRequest) returns (NewExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service OperationCanceledExceptionService {
+  rpc NewOperationCanceledException (NewOperationCanceledExceptionRequest) returns (NewOperationCanceledExceptionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

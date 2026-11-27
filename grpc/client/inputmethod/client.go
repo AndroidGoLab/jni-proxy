@@ -374,6 +374,15 @@ func (c *InputConnectionClient) SetSelection(ctx context.Context, arg0 int32, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InputConnectionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextAttributeClient wraps the gRPC TextAttributeService client.
 type TextAttributeClient struct {
 	svc pb.TextAttributeServiceClient
@@ -422,6 +431,15 @@ func (c *TextAttributeClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextAttributeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextAttributeBuilderClient wraps the gRPC TextAttributeBuilderService client.
 type TextAttributeBuilderClient struct {
 	svc pb.TextAttributeBuilderServiceClient
@@ -450,6 +468,15 @@ func (c *TextAttributeBuilderClient) SetExtras(ctx context.Context, arg0 int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextAttributeBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -534,6 +561,17 @@ func (c *InputContentInfoClient) WriteToParcel(ctx context.Context, handle int64
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputContentInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputContentInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // EditorBoundsInfoClient wraps the gRPC EditorBoundsInfoService client.
@@ -656,6 +694,15 @@ func (c *EditorBoundsInfoBuilderClient) SetHandwritingBounds(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *EditorBoundsInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsertGestureClient wraps the gRPC InsertGestureService client.
 type InsertGestureClient struct {
 	svc pb.InsertGestureServiceClient
@@ -724,6 +771,15 @@ func (c *InsertGestureClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InsertGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsertGestureBuilderClient wraps the gRPC InsertGestureBuilderService client.
 type InsertGestureBuilderClient struct {
 	svc pb.InsertGestureBuilderServiceClient
@@ -778,6 +834,15 @@ func (c *InsertGestureBuilderClient) SetTextToInsert(ctx context.Context, arg0 s
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InsertGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExtractedTextClient wraps the gRPC ExtractedTextService client.
 type ExtractedTextClient struct {
 	svc pb.ExtractedTextServiceClient
@@ -809,6 +874,17 @@ func (c *ExtractedTextClient) WriteToParcel(ctx context.Context, handle int64, a
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ExtractedTextClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ExtractedTextToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CorrectionInfoClient wraps the gRPC CorrectionInfoService client.
@@ -922,6 +998,17 @@ func (c *TextBoundsInfoResultClient) GetTextBoundsInfo(ctx context.Context, hand
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextBoundsInfoResultClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextBoundsInfoResultToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeleteGestureClient wraps the gRPC DeleteGestureService client.
 type DeleteGestureClient struct {
 	svc pb.DeleteGestureServiceClient
@@ -990,6 +1077,15 @@ func (c *DeleteGestureClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeleteGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeleteGestureBuilderClient wraps the gRPC DeleteGestureBuilderService client.
 type DeleteGestureBuilderClient struct {
 	svc pb.DeleteGestureBuilderServiceClient
@@ -1040,6 +1136,15 @@ func (c *DeleteGestureBuilderClient) SetGranularity(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeleteGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1564,6 +1669,15 @@ func (c *TextAppearanceInfoBuilderClient) SetTextStyle(ctx context.Context, arg0
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextAppearanceInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputMethodSessionClient wraps the gRPC InputMethodSessionService client.
 type InputMethodSessionClient struct {
 	svc pb.InputMethodSessionServiceClient
@@ -1684,6 +1798,15 @@ func (c *InputMethodSessionClient) ViewClicked(ctx context.Context, arg0 bool) e
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputMethodSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputMethodSessionEventCallbackClient wraps the gRPC InputMethodSessionEventCallbackService client.
 type InputMethodSessionEventCallbackClient struct {
 	svc pb.InputMethodSessionEventCallbackServiceClient
@@ -1703,6 +1826,15 @@ func (c *InputMethodSessionEventCallbackClient) FinishedEvent(ctx context.Contex
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodSessionEventCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TextBoundsInfoClient wraps the gRPC TextBoundsInfoService client.
@@ -1844,6 +1976,15 @@ func (c *TextBoundsInfoClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextBoundsInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextBoundsInfoBuilderClient wraps the gRPC TextBoundsInfoBuilderService client.
 type TextBoundsInfoBuilderClient struct {
 	svc pb.TextBoundsInfoBuilderServiceClient
@@ -1959,6 +2100,15 @@ func (c *TextBoundsInfoBuilderClient) SetWordSegmentFinder(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TextBoundsInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2135,6 +2285,15 @@ func (c *SelectGestureClient) WriteToParcel(ctx context.Context, arg0 int64, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SelectGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SelectGestureBuilderClient wraps the gRPC SelectGestureBuilderService client.
 type SelectGestureBuilderClient struct {
 	svc pb.SelectGestureBuilderServiceClient
@@ -2185,6 +2344,15 @@ func (c *SelectGestureBuilderClient) SetSelectionArea(ctx context.Context, arg0 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SelectGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2325,6 +2493,15 @@ func (c *RemoveSpaceGestureClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RemoveSpaceGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RemoveSpaceGestureBuilderClient wraps the gRPC RemoveSpaceGestureBuilderService client.
 type RemoveSpaceGestureBuilderClient struct {
 	svc pb.RemoveSpaceGestureBuilderServiceClient
@@ -2369,6 +2546,15 @@ func (c *RemoveSpaceGestureBuilderClient) SetPoints(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RemoveSpaceGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ConnectionlessHandwritingCallbackClient wraps the gRPC ConnectionlessHandwritingCallbackService client.
 type ConnectionlessHandwritingCallbackClient struct {
 	svc pb.ConnectionlessHandwritingCallbackServiceClient
@@ -2395,6 +2581,15 @@ func (c *ConnectionlessHandwritingCallbackClient) OnResult(ctx context.Context, 
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ConnectionlessHandwritingCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ExtractedTextRequestClient wraps the gRPC ExtractedTextRequestService client.
@@ -2428,6 +2623,17 @@ func (c *ExtractedTextRequestClient) WriteToParcel(ctx context.Context, handle i
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ExtractedTextRequestClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ExtractedTextRequestToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CompletionInfoClient wraps the gRPC CompletionInfoService client.
@@ -2719,6 +2925,17 @@ func (c *EditorInfoClient) WriteToParcel(ctx context.Context, handle int64, arg0
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *EditorInfoClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.EditorInfoToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputMethodManagerClient wraps the gRPC InputMethodManagerService client.
@@ -3244,6 +3461,36 @@ func (c *InputMethodManagerClient) ViewClicked(ctx context.Context, arg0 int64) 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputMethodManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PreviewableHandwritingGestureClient wraps the gRPC PreviewableHandwritingGestureService client.
+type PreviewableHandwritingGestureClient struct {
+	svc pb.PreviewableHandwritingGestureServiceClient
+}
+
+// NewPreviewableHandwritingGestureClient creates a new PreviewableHandwritingGesture client.
+func NewPreviewableHandwritingGestureClient(cc grpc.ClientConnInterface) *PreviewableHandwritingGestureClient {
+	return &PreviewableHandwritingGestureClient{
+		svc: pb.NewPreviewableHandwritingGestureServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PreviewableHandwritingGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SelectRangeGestureClient wraps the gRPC SelectRangeGestureService client.
 type SelectRangeGestureClient struct {
 	svc pb.SelectRangeGestureServiceClient
@@ -3321,6 +3568,15 @@ func (c *SelectRangeGestureClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SelectRangeGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SelectRangeGestureBuilderClient wraps the gRPC SelectRangeGestureBuilderService client.
 type SelectRangeGestureBuilderClient struct {
 	svc pb.SelectRangeGestureBuilderServiceClient
@@ -3382,6 +3638,15 @@ func (c *SelectRangeGestureBuilderClient) SetSelectionStartArea(ctx context.Cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SelectRangeGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3461,6 +3726,17 @@ func (c *SurroundingTextClient) WriteToParcel(ctx context.Context, handle int64,
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SurroundingTextClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SurroundingTextToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputBindingClient wraps the gRPC InputBindingService client.
@@ -3812,6 +4088,17 @@ func (c *InputMethodSubtypeClient) WriteToParcel(ctx context.Context, handle int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputMethodSubtypeClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputMethodSubtypeToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputMethodSubtypeInputMethodSubtypeBuilderClient wraps the gRPC InputMethodSubtypeInputMethodSubtypeBuilderService client.
 type InputMethodSubtypeInputMethodSubtypeBuilderClient struct {
 	svc pb.InputMethodSubtypeInputMethodSubtypeBuilderServiceClient
@@ -3984,6 +4271,15 @@ func (c *InputMethodSubtypeInputMethodSubtypeBuilderClient) SetSubtypeNameResId(
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodSubtypeInputMethodSubtypeBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4646,6 +4942,17 @@ func (c *BaseInputConnectionClient) TakeSnapshot(ctx context.Context, handle int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BaseInputConnectionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.BaseInputConnectionToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetComposingSpanEnd calls the GetComposingSpanEnd RPC.
 func (c *BaseInputConnectionClient) GetComposingSpanEnd(ctx context.Context, handle int64, arg0 int64) (int32, error) {
 	resp, err := c.svc.GetComposingSpanEnd(ctx, &pb.GetComposingSpanEndRequest{
@@ -4877,6 +5184,15 @@ func (c *InlineSuggestionsRequestBuilderClient) SetSupportedLocales(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InlineSuggestionsRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeleteRangeGestureClient wraps the gRPC DeleteRangeGestureService client.
 type DeleteRangeGestureClient struct {
 	svc pb.DeleteRangeGestureServiceClient
@@ -4954,6 +5270,15 @@ func (c *DeleteRangeGestureClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DeleteRangeGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeleteRangeGestureBuilderClient wraps the gRPC DeleteRangeGestureBuilderService client.
 type DeleteRangeGestureBuilderClient struct {
 	svc pb.DeleteRangeGestureBuilderServiceClient
@@ -5015,6 +5340,15 @@ func (c *DeleteRangeGestureBuilderClient) SetGranularity(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeleteRangeGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5097,6 +5431,17 @@ func (c *TextSnapshotClient) GetSurroundingText(ctx context.Context, handle int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextSnapshotClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextSnapshotToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsertModeGestureClient wraps the gRPC InsertModeGestureService client.
 type InsertModeGestureClient struct {
 	svc pb.InsertModeGestureServiceClient
@@ -5165,6 +5510,15 @@ func (c *InsertModeGestureClient) WriteToParcel(ctx context.Context, arg0 int64,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InsertModeGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InsertModeGestureBuilderClient wraps the gRPC InsertModeGestureBuilderService client.
 type InsertModeGestureBuilderClient struct {
 	svc pb.InsertModeGestureBuilderServiceClient
@@ -5219,6 +5573,15 @@ func (c *InsertModeGestureBuilderClient) SetInsertionPoint(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InsertModeGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HandwritingGestureClient wraps the gRPC HandwritingGestureService client.
 type HandwritingGestureClient struct {
 	svc pb.HandwritingGestureServiceClient
@@ -5234,6 +5597,15 @@ func NewHandwritingGestureClient(cc grpc.ClientConnInterface) *HandwritingGestur
 // GetFallbackText calls the GetFallbackText RPC.
 func (c *HandwritingGestureClient) GetFallbackText(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetFallbackText(ctx, &pb.GetFallbackTextRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HandwritingGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -5720,6 +6092,17 @@ func (c *InputConnectionWrapperClient) TakeSnapshot(ctx context.Context, handle 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InputConnectionWrapperClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InputConnectionWrapperToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputMethodClient wraps the gRPC InputMethodService client.
 type InputMethodClient struct {
 	svc pb.InputMethodServiceClient
@@ -5823,6 +6206,15 @@ func (c *InputMethodClient) UnbindInput(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InputMethodClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InputMethodSessionCallbackClient wraps the gRPC InputMethodSessionCallbackService client.
 type InputMethodSessionCallbackClient struct {
 	svc pb.InputMethodSessionCallbackServiceClient
@@ -5841,6 +6233,15 @@ func (c *InputMethodSessionCallbackClient) SessionCreated(ctx context.Context, a
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputMethodSessionCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CursorAnchorInfoClient wraps the gRPC CursorAnchorInfoService client.
@@ -6215,6 +6616,15 @@ func (c *CursorAnchorInfoBuilderClient) SetTextAppearanceInfo(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CursorAnchorInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JoinOrSplitGestureClient wraps the gRPC JoinOrSplitGestureService client.
 type JoinOrSplitGestureClient struct {
 	svc pb.JoinOrSplitGestureServiceClient
@@ -6274,6 +6684,15 @@ func (c *JoinOrSplitGestureClient) WriteToParcel(ctx context.Context, arg0 int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *JoinOrSplitGestureClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JoinOrSplitGestureBuilderClient wraps the gRPC JoinOrSplitGestureBuilderService client.
 type JoinOrSplitGestureBuilderClient struct {
 	svc pb.JoinOrSplitGestureBuilderServiceClient
@@ -6313,6 +6732,15 @@ func (c *JoinOrSplitGestureBuilderClient) SetJoinOrSplitPoint(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *JoinOrSplitGestureBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

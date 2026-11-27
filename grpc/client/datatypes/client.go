@@ -50,6 +50,15 @@ func (c *PowerRecordClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PowerRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PowerRecordBuilderClient wraps the gRPC PowerRecordBuilderService client.
 type PowerRecordBuilderClient struct {
 	svc pb.PowerRecordBuilderServiceClient
@@ -111,6 +120,15 @@ func (c *PowerRecordBuilderClient) SetStartZoneOffset(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PowerRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PowerRecordPowerRecordSampleClient wraps the gRPC PowerRecordPowerRecordSampleService client.
 type PowerRecordPowerRecordSampleClient struct {
 	svc pb.PowerRecordPowerRecordSampleServiceClient
@@ -157,6 +175,15 @@ func (c *PowerRecordPowerRecordSampleClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PowerRecordPowerRecordSampleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -301,6 +328,15 @@ func (c *FhirResourceBuilderClient) SetType(ctx context.Context, arg0 int32) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FhirResourceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IntervalRecordClient wraps the gRPC IntervalRecordService client.
 type IntervalRecordClient struct {
 	svc pb.IntervalRecordServiceClient
@@ -365,6 +401,15 @@ func (c *IntervalRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IntervalRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -437,6 +482,15 @@ func (c *BloodGlucoseRecordClient) HashCode(ctx context.Context) (int32, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BloodGlucoseRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BloodGlucoseRecordBuilderClient wraps the gRPC BloodGlucoseRecordBuilderService client.
 type BloodGlucoseRecordBuilderClient struct {
 	svc pb.BloodGlucoseRecordBuilderServiceClient
@@ -474,6 +528,57 @@ func (c *BloodGlucoseRecordBuilderClient) SetZoneOffset(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodGlucoseRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BloodGlucoseRecordRelationToMealTypeClient wraps the gRPC BloodGlucoseRecordRelationToMealTypeService client.
+type BloodGlucoseRecordRelationToMealTypeClient struct {
+	svc pb.BloodGlucoseRecordRelationToMealTypeServiceClient
+}
+
+// NewBloodGlucoseRecordRelationToMealTypeClient creates a new BloodGlucoseRecordRelationToMealType client.
+func NewBloodGlucoseRecordRelationToMealTypeClient(cc grpc.ClientConnInterface) *BloodGlucoseRecordRelationToMealTypeClient {
+	return &BloodGlucoseRecordRelationToMealTypeClient{
+		svc: pb.NewBloodGlucoseRecordRelationToMealTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodGlucoseRecordRelationToMealTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BloodGlucoseRecordSpecimenSourceClient wraps the gRPC BloodGlucoseRecordSpecimenSourceService client.
+type BloodGlucoseRecordSpecimenSourceClient struct {
+	svc pb.BloodGlucoseRecordSpecimenSourceServiceClient
+}
+
+// NewBloodGlucoseRecordSpecimenSourceClient creates a new BloodGlucoseRecordSpecimenSource client.
+func NewBloodGlucoseRecordSpecimenSourceClient(cc grpc.ClientConnInterface) *BloodGlucoseRecordSpecimenSourceClient {
+	return &BloodGlucoseRecordSpecimenSourceClient{
+		svc: pb.NewBloodGlucoseRecordSpecimenSourceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodGlucoseRecordSpecimenSourceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -647,6 +752,15 @@ func (c *MedicalResourceBuilderClient) SetType(ctx context.Context, arg0 int32) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MedicalResourceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WheelchairPushesRecordClient wraps the gRPC WheelchairPushesRecordService client.
 type WheelchairPushesRecordClient struct {
 	svc pb.WheelchairPushesRecordServiceClient
@@ -684,6 +798,15 @@ func (c *WheelchairPushesRecordClient) HashCode(ctx context.Context) (int32, err
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WheelchairPushesRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -745,6 +868,15 @@ func (c *WheelchairPushesRecordBuilderClient) SetStartZoneOffset(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WheelchairPushesRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -814,6 +946,17 @@ func (c *ExerciseRouteClient) WriteToParcel(ctx context.Context, handle int64, a
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseRouteClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ExerciseRouteToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ExerciseRouteLocationClient wraps the gRPC ExerciseRouteLocationService client.
@@ -920,6 +1063,15 @@ func (c *ExerciseRouteLocationClient) WriteToParcel(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseRouteLocationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MenstruationFlowRecordClient wraps the gRPC MenstruationFlowRecordService client.
 type MenstruationFlowRecordClient struct {
 	svc pb.MenstruationFlowRecordServiceClient
@@ -957,6 +1109,15 @@ func (c *MenstruationFlowRecordClient) HashCode(ctx context.Context) (int32, err
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MenstruationFlowRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1002,6 +1163,57 @@ func (c *MenstruationFlowRecordBuilderClient) SetZoneOffset(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MenstruationFlowRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MenstruationFlowRecordMenstruationFlowTypeClient wraps the gRPC MenstruationFlowRecordMenstruationFlowTypeService client.
+type MenstruationFlowRecordMenstruationFlowTypeClient struct {
+	svc pb.MenstruationFlowRecordMenstruationFlowTypeServiceClient
+}
+
+// NewMenstruationFlowRecordMenstruationFlowTypeClient creates a new MenstruationFlowRecordMenstruationFlowType client.
+func NewMenstruationFlowRecordMenstruationFlowTypeClient(cc grpc.ClientConnInterface) *MenstruationFlowRecordMenstruationFlowTypeClient {
+	return &MenstruationFlowRecordMenstruationFlowTypeClient{
+		svc: pb.NewMenstruationFlowRecordMenstruationFlowTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MenstruationFlowRecordMenstruationFlowTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AggregationTypeClient wraps the gRPC AggregationTypeService client.
+type AggregationTypeClient struct {
+	svc pb.AggregationTypeServiceClient
+}
+
+// NewAggregationTypeClient creates a new AggregationType client.
+func NewAggregationTypeClient(cc grpc.ClientConnInterface) *AggregationTypeClient {
+	return &AggregationTypeClient{
+		svc: pb.NewAggregationTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AggregationTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DistanceRecordClient wraps the gRPC DistanceRecordService client.
 type DistanceRecordClient struct {
 	svc pb.DistanceRecordServiceClient
@@ -1039,6 +1251,15 @@ func (c *DistanceRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DistanceRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1104,6 +1325,15 @@ func (c *DistanceRecordBuilderClient) SetStartZoneOffset(ctx context.Context, ar
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DistanceRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AppInfoClient wraps the gRPC AppInfoService client.
 type AppInfoClient struct {
 	svc pb.AppInfoServiceClient
@@ -1137,6 +1367,15 @@ func (c *AppInfoClient) GetName(ctx context.Context) (string, error) {
 // GetPackageName calls the GetPackageName RPC.
 func (c *AppInfoClient) GetPackageName(ctx context.Context) (string, error) {
 	resp, err := c.svc.GetPackageName(ctx, &pb.GetPackageNameRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AppInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1184,6 +1423,15 @@ func (c *RespiratoryRateRecordClient) HashCode(ctx context.Context) (int32, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RespiratoryRateRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RespiratoryRateRecordBuilderClient wraps the gRPC RespiratoryRateRecordBuilderService client.
 type RespiratoryRateRecordBuilderClient struct {
 	svc pb.RespiratoryRateRecordBuilderServiceClient
@@ -1225,6 +1473,15 @@ func (c *RespiratoryRateRecordBuilderClient) SetZoneOffset(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RespiratoryRateRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CyclingPedalingCadenceRecordClient wraps the gRPC CyclingPedalingCadenceRecordService client.
 type CyclingPedalingCadenceRecordClient struct {
 	svc pb.CyclingPedalingCadenceRecordServiceClient
@@ -1262,6 +1519,15 @@ func (c *CyclingPedalingCadenceRecordClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CyclingPedalingCadenceRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1327,6 +1593,15 @@ func (c *CyclingPedalingCadenceRecordBuilderClient) SetStartZoneOffset(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CyclingPedalingCadenceRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleClient wraps the gRPC CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleService client.
 type CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleClient struct {
 	svc pb.CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleServiceClient
@@ -1373,6 +1648,15 @@ func (c *CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleClient) H
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1427,6 +1711,15 @@ func (c *InstantRecordClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *InstantRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BoneMassRecordClient wraps the gRPC BoneMassRecordService client.
 type BoneMassRecordClient struct {
 	svc pb.BoneMassRecordServiceClient
@@ -1464,6 +1757,15 @@ func (c *BoneMassRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BoneMassRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1509,6 +1811,15 @@ func (c *BoneMassRecordBuilderClient) SetZoneOffset(ctx context.Context, arg0 in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BoneMassRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HydrationRecordClient wraps the gRPC HydrationRecordService client.
 type HydrationRecordClient struct {
 	svc pb.HydrationRecordServiceClient
@@ -1546,6 +1857,15 @@ func (c *HydrationRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HydrationRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1607,6 +1927,15 @@ func (c *HydrationRecordBuilderClient) SetStartZoneOffset(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HydrationRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1702,6 +2031,15 @@ func (c *MetadataClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MetadataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1804,6 +2142,36 @@ func (c *MetadataBuilderClient) SetRecordingMethod(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MetadataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExerciseCompletionGoalClient wraps the gRPC ExerciseCompletionGoalService client.
+type ExerciseCompletionGoalClient struct {
+	svc pb.ExerciseCompletionGoalServiceClient
+}
+
+// NewExerciseCompletionGoalClient creates a new ExerciseCompletionGoal client.
+func NewExerciseCompletionGoalClient(cc grpc.ClientConnInterface) *ExerciseCompletionGoalClient {
+	return &ExerciseCompletionGoalClient{
+		svc: pb.NewExerciseCompletionGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseCompletionGoalActiveCaloriesBurnedGoalClient wraps the gRPC ExerciseCompletionGoalActiveCaloriesBurnedGoalService client.
 type ExerciseCompletionGoalActiveCaloriesBurnedGoalClient struct {
 	svc pb.ExerciseCompletionGoalActiveCaloriesBurnedGoalServiceClient
@@ -1845,6 +2213,15 @@ func (c *ExerciseCompletionGoalActiveCaloriesBurnedGoalClient) HashCode(ctx cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalActiveCaloriesBurnedGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseCompletionGoalDistanceGoalClient wraps the gRPC ExerciseCompletionGoalDistanceGoalService client.
 type ExerciseCompletionGoalDistanceGoalClient struct {
 	svc pb.ExerciseCompletionGoalDistanceGoalServiceClient
@@ -1882,6 +2259,15 @@ func (c *ExerciseCompletionGoalDistanceGoalClient) HashCode(ctx context.Context)
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalDistanceGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1936,6 +2322,15 @@ func (c *ExerciseCompletionGoalDistanceWithVariableRestGoalClient) HashCode(ctx 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalDistanceWithVariableRestGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseCompletionGoalDurationGoalClient wraps the gRPC ExerciseCompletionGoalDurationGoalService client.
 type ExerciseCompletionGoalDurationGoalClient struct {
 	svc pb.ExerciseCompletionGoalDurationGoalServiceClient
@@ -1973,6 +2368,15 @@ func (c *ExerciseCompletionGoalDurationGoalClient) HashCode(ctx context.Context)
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalDurationGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2018,6 +2422,15 @@ func (c *ExerciseCompletionGoalRepetitionsGoalClient) HashCode(ctx context.Conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalRepetitionsGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseCompletionGoalStepsGoalClient wraps the gRPC ExerciseCompletionGoalStepsGoalService client.
 type ExerciseCompletionGoalStepsGoalClient struct {
 	svc pb.ExerciseCompletionGoalStepsGoalServiceClient
@@ -2055,6 +2468,15 @@ func (c *ExerciseCompletionGoalStepsGoalClient) HashCode(ctx context.Context) (i
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalStepsGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2100,6 +2522,57 @@ func (c *ExerciseCompletionGoalTotalCaloriesBurnedGoalClient) HashCode(ctx conte
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalTotalCaloriesBurnedGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExerciseCompletionGoalUnknownGoalClient wraps the gRPC ExerciseCompletionGoalUnknownGoalService client.
+type ExerciseCompletionGoalUnknownGoalClient struct {
+	svc pb.ExerciseCompletionGoalUnknownGoalServiceClient
+}
+
+// NewExerciseCompletionGoalUnknownGoalClient creates a new ExerciseCompletionGoalUnknownGoal client.
+func NewExerciseCompletionGoalUnknownGoalClient(cc grpc.ClientConnInterface) *ExerciseCompletionGoalUnknownGoalClient {
+	return &ExerciseCompletionGoalUnknownGoalClient{
+		svc: pb.NewExerciseCompletionGoalUnknownGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalUnknownGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExerciseCompletionGoalUnspecifiedGoalClient wraps the gRPC ExerciseCompletionGoalUnspecifiedGoalService client.
+type ExerciseCompletionGoalUnspecifiedGoalClient struct {
+	svc pb.ExerciseCompletionGoalUnspecifiedGoalServiceClient
+}
+
+// NewExerciseCompletionGoalUnspecifiedGoalClient creates a new ExerciseCompletionGoalUnspecifiedGoal client.
+func NewExerciseCompletionGoalUnspecifiedGoalClient(cc grpc.ClientConnInterface) *ExerciseCompletionGoalUnspecifiedGoalClient {
+	return &ExerciseCompletionGoalUnspecifiedGoalClient{
+		svc: pb.NewExerciseCompletionGoalUnspecifiedGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseCompletionGoalUnspecifiedGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActivityIntensityRecordClient wraps the gRPC ActivityIntensityRecordService client.
 type ActivityIntensityRecordClient struct {
 	svc pb.ActivityIntensityRecordServiceClient
@@ -2137,6 +2610,15 @@ func (c *ActivityIntensityRecordClient) HashCode(ctx context.Context) (int32, er
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ActivityIntensityRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2184,6 +2666,15 @@ func (c *ActivityIntensityRecordBuilderClient) SetStartZoneOffset(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ActivityIntensityRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StepsRecordClient wraps the gRPC StepsRecordService client.
 type StepsRecordClient struct {
 	svc pb.StepsRecordServiceClient
@@ -2221,6 +2712,15 @@ func (c *StepsRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StepsRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2286,6 +2786,15 @@ func (c *StepsRecordBuilderClient) SetStartZoneOffset(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StepsRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeartRateRecordClient wraps the gRPC HeartRateRecordService client.
 type HeartRateRecordClient struct {
 	svc pb.HeartRateRecordServiceClient
@@ -2323,6 +2832,15 @@ func (c *HeartRateRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HeartRateRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2388,6 +2906,15 @@ func (c *HeartRateRecordBuilderClient) SetStartZoneOffset(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HeartRateRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeartRateRecordHeartRateSampleClient wraps the gRPC HeartRateRecordHeartRateSampleService client.
 type HeartRateRecordHeartRateSampleClient struct {
 	svc pb.HeartRateRecordHeartRateSampleServiceClient
@@ -2438,6 +2965,15 @@ func (c *HeartRateRecordHeartRateSampleClient) HashCode(ctx context.Context) (in
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HeartRateRecordHeartRateSampleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BodyFatRecordClient wraps the gRPC BodyFatRecordService client.
 type BodyFatRecordClient struct {
 	svc pb.BodyFatRecordServiceClient
@@ -2479,6 +3015,15 @@ func (c *BodyFatRecordClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BodyFatRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BodyFatRecordBuilderClient wraps the gRPC BodyFatRecordBuilderService client.
 type BodyFatRecordBuilderClient struct {
 	svc pb.BodyFatRecordBuilderServiceClient
@@ -2516,6 +3061,15 @@ func (c *BodyFatRecordBuilderClient) SetZoneOffset(ctx context.Context, arg0 int
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BodyFatRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2593,6 +3147,15 @@ func (c *PlannedExerciseStepClient) HashCode(ctx context.Context) (int32, error)
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseStepClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2682,6 +3245,15 @@ func (c *PlannedExerciseStepBuilderClient) SetExerciseType(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseStepBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BasalMetabolicRateRecordClient wraps the gRPC BasalMetabolicRateRecordService client.
 type BasalMetabolicRateRecordClient struct {
 	svc pb.BasalMetabolicRateRecordServiceClient
@@ -2719,6 +3291,15 @@ func (c *BasalMetabolicRateRecordClient) HashCode(ctx context.Context) (int32, e
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BasalMetabolicRateRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2764,6 +3345,15 @@ func (c *BasalMetabolicRateRecordBuilderClient) SetZoneOffset(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BasalMetabolicRateRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeightRecordClient wraps the gRPC HeightRecordService client.
 type HeightRecordClient struct {
 	svc pb.HeightRecordServiceClient
@@ -2801,6 +3391,15 @@ func (c *HeightRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HeightRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2846,6 +3445,15 @@ func (c *HeightRecordBuilderClient) SetZoneOffset(ctx context.Context, arg0 int6
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HeightRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ElevationGainedRecordClient wraps the gRPC ElevationGainedRecordService client.
 type ElevationGainedRecordClient struct {
 	svc pb.ElevationGainedRecordServiceClient
@@ -2883,6 +3491,15 @@ func (c *ElevationGainedRecordClient) HashCode(ctx context.Context) (int32, erro
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ElevationGainedRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -2948,6 +3565,57 @@ func (c *ElevationGainedRecordBuilderClient) SetStartZoneOffset(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ElevationGainedRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BodyTemperatureMeasurementLocationClient wraps the gRPC BodyTemperatureMeasurementLocationService client.
+type BodyTemperatureMeasurementLocationClient struct {
+	svc pb.BodyTemperatureMeasurementLocationServiceClient
+}
+
+// NewBodyTemperatureMeasurementLocationClient creates a new BodyTemperatureMeasurementLocation client.
+func NewBodyTemperatureMeasurementLocationClient(cc grpc.ClientConnInterface) *BodyTemperatureMeasurementLocationClient {
+	return &BodyTemperatureMeasurementLocationClient{
+		svc: pb.NewBodyTemperatureMeasurementLocationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BodyTemperatureMeasurementLocationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExerciseSessionTypeClient wraps the gRPC ExerciseSessionTypeService client.
+type ExerciseSessionTypeClient struct {
+	svc pb.ExerciseSessionTypeServiceClient
+}
+
+// NewExerciseSessionTypeClient creates a new ExerciseSessionType client.
+func NewExerciseSessionTypeClient(cc grpc.ClientConnInterface) *ExerciseSessionTypeClient {
+	return &ExerciseSessionTypeClient{
+		svc: pb.NewExerciseSessionTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseSessionTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpeedRecordClient wraps the gRPC SpeedRecordService client.
 type SpeedRecordClient struct {
 	svc pb.SpeedRecordServiceClient
@@ -2985,6 +3653,15 @@ func (c *SpeedRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SpeedRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3050,6 +3727,15 @@ func (c *SpeedRecordBuilderClient) SetStartZoneOffset(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SpeedRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SpeedRecordSpeedRecordSampleClient wraps the gRPC SpeedRecordSpeedRecordSampleService client.
 type SpeedRecordSpeedRecordSampleClient struct {
 	svc pb.SpeedRecordSpeedRecordSampleServiceClient
@@ -3096,6 +3782,36 @@ func (c *SpeedRecordSpeedRecordSampleClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SpeedRecordSpeedRecordSampleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExerciseSegmentTypeClient wraps the gRPC ExerciseSegmentTypeService client.
+type ExerciseSegmentTypeClient struct {
+	svc pb.ExerciseSegmentTypeServiceClient
+}
+
+// NewExerciseSegmentTypeClient creates a new ExerciseSegmentType client.
+func NewExerciseSegmentTypeClient(cc grpc.ClientConnInterface) *ExerciseSegmentTypeClient {
+	return &ExerciseSegmentTypeClient{
+		svc: pb.NewExerciseSegmentTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseSegmentTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3150,6 +3866,15 @@ func (c *BasalBodyTemperatureRecordClient) HashCode(ctx context.Context) (int32,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BasalBodyTemperatureRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BasalBodyTemperatureRecordBuilderClient wraps the gRPC BasalBodyTemperatureRecordBuilderService client.
 type BasalBodyTemperatureRecordBuilderClient struct {
 	svc pb.BasalBodyTemperatureRecordBuilderServiceClient
@@ -3187,6 +3912,15 @@ func (c *BasalBodyTemperatureRecordBuilderClient) SetZoneOffset(ctx context.Cont
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BasalBodyTemperatureRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3259,6 +3993,15 @@ func (c *ExerciseSegmentClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseSegmentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseSegmentBuilderClient wraps the gRPC ExerciseSegmentBuilderService client.
 type ExerciseSegmentBuilderClient struct {
 	svc pb.ExerciseSegmentBuilderServiceClient
@@ -3287,6 +4030,15 @@ func (c *ExerciseSegmentBuilderClient) SetRepetitionsCount(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseSegmentBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3491,6 +4243,15 @@ func (c *MedicalDataSourceBuilderClient) SetPackageName(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *MedicalDataSourceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MenstruationPeriodRecordClient wraps the gRPC MenstruationPeriodRecordService client.
 type MenstruationPeriodRecordClient struct {
 	svc pb.MenstruationPeriodRecordServiceClient
@@ -3519,6 +4280,15 @@ func (c *MenstruationPeriodRecordClient) HashCode(ctx context.Context) (int32, e
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MenstruationPeriodRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3580,6 +4350,15 @@ func (c *MenstruationPeriodRecordBuilderClient) SetStartZoneOffset(ctx context.C
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MenstruationPeriodRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3684,6 +4463,15 @@ func (c *PlannedExerciseSessionRecordClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseSessionRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3835,6 +4623,15 @@ func (c *PlannedExerciseSessionRecordBuilderClient) SetTitle(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseSessionRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeartRateVariabilityRmssdRecordClient wraps the gRPC HeartRateVariabilityRmssdRecordService client.
 type HeartRateVariabilityRmssdRecordClient struct {
 	svc pb.HeartRateVariabilityRmssdRecordServiceClient
@@ -3876,6 +4673,15 @@ func (c *HeartRateVariabilityRmssdRecordClient) HashCode(ctx context.Context) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *HeartRateVariabilityRmssdRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // HeartRateVariabilityRmssdRecordBuilderClient wraps the gRPC HeartRateVariabilityRmssdRecordBuilderService client.
 type HeartRateVariabilityRmssdRecordBuilderClient struct {
 	svc pb.HeartRateVariabilityRmssdRecordBuilderServiceClient
@@ -3913,6 +4719,15 @@ func (c *HeartRateVariabilityRmssdRecordBuilderClient) SetZoneOffset(ctx context
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *HeartRateVariabilityRmssdRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -3976,6 +4791,15 @@ func (c *ExerciseLapClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseLapClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExerciseLapBuilderClient wraps the gRPC ExerciseLapBuilderService client.
 type ExerciseLapBuilderClient struct {
 	svc pb.ExerciseLapBuilderServiceClient
@@ -4004,6 +4828,15 @@ func (c *ExerciseLapBuilderClient) SetLength(ctx context.Context, arg0 int64) (i
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseLapBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4049,6 +4882,15 @@ func (c *DataOriginClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DataOriginClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DataOriginBuilderClient wraps the gRPC DataOriginBuilderService client.
 type DataOriginBuilderClient struct {
 	svc pb.DataOriginBuilderServiceClient
@@ -4077,6 +4919,15 @@ func (c *DataOriginBuilderClient) SetPackageName(ctx context.Context, arg0 strin
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DataOriginBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4131,6 +4982,15 @@ func (c *BodyTemperatureRecordClient) HashCode(ctx context.Context) (int32, erro
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BodyTemperatureRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BodyTemperatureRecordBuilderClient wraps the gRPC BodyTemperatureRecordBuilderService client.
 type BodyTemperatureRecordBuilderClient struct {
 	svc pb.BodyTemperatureRecordBuilderServiceClient
@@ -4168,6 +5028,15 @@ func (c *BodyTemperatureRecordBuilderClient) SetZoneOffset(ctx context.Context, 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BodyTemperatureRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4222,6 +5091,15 @@ func (c *CervicalMucusRecordClient) HashCode(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CervicalMucusRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CervicalMucusRecordBuilderClient wraps the gRPC CervicalMucusRecordBuilderService client.
 type CervicalMucusRecordBuilderClient struct {
 	svc pb.CervicalMucusRecordBuilderServiceClient
@@ -4259,6 +5137,57 @@ func (c *CervicalMucusRecordBuilderClient) SetZoneOffset(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CervicalMucusRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CervicalMucusRecordCervicalMucusAppearanceClient wraps the gRPC CervicalMucusRecordCervicalMucusAppearanceService client.
+type CervicalMucusRecordCervicalMucusAppearanceClient struct {
+	svc pb.CervicalMucusRecordCervicalMucusAppearanceServiceClient
+}
+
+// NewCervicalMucusRecordCervicalMucusAppearanceClient creates a new CervicalMucusRecordCervicalMucusAppearance client.
+func NewCervicalMucusRecordCervicalMucusAppearanceClient(cc grpc.ClientConnInterface) *CervicalMucusRecordCervicalMucusAppearanceClient {
+	return &CervicalMucusRecordCervicalMucusAppearanceClient{
+		svc: pb.NewCervicalMucusRecordCervicalMucusAppearanceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CervicalMucusRecordCervicalMucusAppearanceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CervicalMucusRecordCervicalMucusSensationClient wraps the gRPC CervicalMucusRecordCervicalMucusSensationService client.
+type CervicalMucusRecordCervicalMucusSensationClient struct {
+	svc pb.CervicalMucusRecordCervicalMucusSensationServiceClient
+}
+
+// NewCervicalMucusRecordCervicalMucusSensationClient creates a new CervicalMucusRecordCervicalMucusSensation client.
+func NewCervicalMucusRecordCervicalMucusSensationClient(cc grpc.ClientConnInterface) *CervicalMucusRecordCervicalMucusSensationClient {
+	return &CervicalMucusRecordCervicalMucusSensationClient{
+		svc: pb.NewCervicalMucusRecordCervicalMucusSensationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CervicalMucusRecordCervicalMucusSensationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -4687,6 +5616,15 @@ func (c *NutritionRecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *NutritionRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5236,6 +6174,15 @@ func (c *NutritionRecordBuilderClient) SetZinc(ctx context.Context, arg0 int64) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *NutritionRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceClient wraps the gRPC DeviceService client.
 type DeviceClient struct {
 	svc pb.DeviceServiceClient
@@ -5295,6 +6242,15 @@ func (c *DeviceClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DeviceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DeviceBuilderClient wraps the gRPC DeviceBuilderService client.
 type DeviceBuilderClient struct {
 	svc pb.DeviceBuilderServiceClient
@@ -5345,6 +6301,15 @@ func (c *DeviceBuilderClient) SetType(ctx context.Context, arg0 int32) (int64, e
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DeviceBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5449,6 +6414,15 @@ func (c *ExerciseSessionRecordClient) HashCode(ctx context.Context) (int32, erro
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExerciseSessionRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5558,6 +6532,57 @@ func (c *ExerciseSessionRecordBuilderClient) SetTitle(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExerciseSessionRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExercisePerformanceGoalClient wraps the gRPC ExercisePerformanceGoalService client.
+type ExercisePerformanceGoalClient struct {
+	svc pb.ExercisePerformanceGoalServiceClient
+}
+
+// NewExercisePerformanceGoalClient creates a new ExercisePerformanceGoal client.
+func NewExercisePerformanceGoalClient(cc grpc.ClientConnInterface) *ExercisePerformanceGoalClient {
+	return &ExercisePerformanceGoalClient{
+		svc: pb.NewExercisePerformanceGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExercisePerformanceGoalAmrapGoalClient wraps the gRPC ExercisePerformanceGoalAmrapGoalService client.
+type ExercisePerformanceGoalAmrapGoalClient struct {
+	svc pb.ExercisePerformanceGoalAmrapGoalServiceClient
+}
+
+// NewExercisePerformanceGoalAmrapGoalClient creates a new ExercisePerformanceGoalAmrapGoal client.
+func NewExercisePerformanceGoalAmrapGoalClient(cc grpc.ClientConnInterface) *ExercisePerformanceGoalAmrapGoalClient {
+	return &ExercisePerformanceGoalAmrapGoalClient{
+		svc: pb.NewExercisePerformanceGoalAmrapGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalAmrapGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExercisePerformanceGoalCadenceGoalClient wraps the gRPC ExercisePerformanceGoalCadenceGoalService client.
 type ExercisePerformanceGoalCadenceGoalClient struct {
 	svc pb.ExercisePerformanceGoalCadenceGoalServiceClient
@@ -5604,6 +6629,15 @@ func (c *ExercisePerformanceGoalCadenceGoalClient) HashCode(ctx context.Context)
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalCadenceGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5658,6 +6692,15 @@ func (c *ExercisePerformanceGoalHeartRateGoalClient) HashCode(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalHeartRateGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExercisePerformanceGoalPowerGoalClient wraps the gRPC ExercisePerformanceGoalPowerGoalService client.
 type ExercisePerformanceGoalPowerGoalClient struct {
 	svc pb.ExercisePerformanceGoalPowerGoalServiceClient
@@ -5708,6 +6751,15 @@ func (c *ExercisePerformanceGoalPowerGoalClient) HashCode(ctx context.Context) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalPowerGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExercisePerformanceGoalRateOfPerceivedExertionGoalClient wraps the gRPC ExercisePerformanceGoalRateOfPerceivedExertionGoalService client.
 type ExercisePerformanceGoalRateOfPerceivedExertionGoalClient struct {
 	svc pb.ExercisePerformanceGoalRateOfPerceivedExertionGoalServiceClient
@@ -5745,6 +6797,15 @@ func (c *ExercisePerformanceGoalRateOfPerceivedExertionGoalClient) HashCode(ctx 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalRateOfPerceivedExertionGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5799,6 +6860,36 @@ func (c *ExercisePerformanceGoalSpeedGoalClient) HashCode(ctx context.Context) (
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalSpeedGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// ExercisePerformanceGoalUnknownGoalClient wraps the gRPC ExercisePerformanceGoalUnknownGoalService client.
+type ExercisePerformanceGoalUnknownGoalClient struct {
+	svc pb.ExercisePerformanceGoalUnknownGoalServiceClient
+}
+
+// NewExercisePerformanceGoalUnknownGoalClient creates a new ExercisePerformanceGoalUnknownGoal client.
+func NewExercisePerformanceGoalUnknownGoalClient(cc grpc.ClientConnInterface) *ExercisePerformanceGoalUnknownGoalClient {
+	return &ExercisePerformanceGoalUnknownGoalClient{
+		svc: pb.NewExercisePerformanceGoalUnknownGoalServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalUnknownGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExercisePerformanceGoalWeightGoalClient wraps the gRPC ExercisePerformanceGoalWeightGoalService client.
 type ExercisePerformanceGoalWeightGoalClient struct {
 	svc pb.ExercisePerformanceGoalWeightGoalServiceClient
@@ -5840,6 +6931,15 @@ func (c *ExercisePerformanceGoalWeightGoalClient) HashCode(ctx context.Context) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ExercisePerformanceGoalWeightGoalClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // FloorsClimbedRecordClient wraps the gRPC FloorsClimbedRecordService client.
 type FloorsClimbedRecordClient struct {
 	svc pb.FloorsClimbedRecordServiceClient
@@ -5877,6 +6977,15 @@ func (c *FloorsClimbedRecordClient) HashCode(ctx context.Context) (int32, error)
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *FloorsClimbedRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -5942,6 +7051,15 @@ func (c *FloorsClimbedRecordBuilderClient) SetStartZoneOffset(ctx context.Contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *FloorsClimbedRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OxygenSaturationRecordClient wraps the gRPC OxygenSaturationRecordService client.
 type OxygenSaturationRecordClient struct {
 	svc pb.OxygenSaturationRecordServiceClient
@@ -5979,6 +7097,15 @@ func (c *OxygenSaturationRecordClient) HashCode(ctx context.Context) (int32, err
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OxygenSaturationRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6024,6 +7151,15 @@ func (c *OxygenSaturationRecordBuilderClient) SetZoneOffset(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *OxygenSaturationRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // IntermenstrualBleedingRecordClient wraps the gRPC IntermenstrualBleedingRecordService client.
 type IntermenstrualBleedingRecordClient struct {
 	svc pb.IntermenstrualBleedingRecordServiceClient
@@ -6052,6 +7188,15 @@ func (c *IntermenstrualBleedingRecordClient) HashCode(ctx context.Context) (int3
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *IntermenstrualBleedingRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6097,6 +7242,15 @@ func (c *IntermenstrualBleedingRecordBuilderClient) SetZoneOffset(ctx context.Co
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *IntermenstrualBleedingRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecordClient wraps the gRPC RecordService client.
 type RecordClient struct {
 	svc pb.RecordServiceClient
@@ -6134,6 +7288,15 @@ func (c *RecordClient) HashCode(ctx context.Context) (int32, error) {
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6179,6 +7342,15 @@ func (c *LeanBodyMassRecordClient) HashCode(ctx context.Context) (int32, error) 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *LeanBodyMassRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // LeanBodyMassRecordBuilderClient wraps the gRPC LeanBodyMassRecordBuilderService client.
 type LeanBodyMassRecordBuilderClient struct {
 	svc pb.LeanBodyMassRecordBuilderServiceClient
@@ -6216,6 +7388,15 @@ func (c *LeanBodyMassRecordBuilderClient) SetZoneOffset(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *LeanBodyMassRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6275,6 +7456,15 @@ func (c *SleepSessionRecordClient) HashCode(ctx context.Context) (int32, error) 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SleepSessionRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6362,6 +7552,15 @@ func (c *SleepSessionRecordBuilderClient) SetTitle(ctx context.Context, arg0 str
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SleepSessionRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SleepSessionRecordStageClient wraps the gRPC SleepSessionRecordStageService client.
 type SleepSessionRecordStageClient struct {
 	svc pb.SleepSessionRecordStageServiceClient
@@ -6421,6 +7620,36 @@ func (c *SleepSessionRecordStageClient) HashCode(ctx context.Context) (int32, er
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SleepSessionRecordStageClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SleepSessionRecordStageTypeClient wraps the gRPC SleepSessionRecordStageTypeService client.
+type SleepSessionRecordStageTypeClient struct {
+	svc pb.SleepSessionRecordStageTypeServiceClient
+}
+
+// NewSleepSessionRecordStageTypeClient creates a new SleepSessionRecordStageType client.
+func NewSleepSessionRecordStageTypeClient(cc grpc.ClientConnInterface) *SleepSessionRecordStageTypeClient {
+	return &SleepSessionRecordStageTypeClient{
+		svc: pb.NewSleepSessionRecordStageTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SleepSessionRecordStageTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SkinTemperatureRecordClient wraps the gRPC SkinTemperatureRecordService client.
 type SkinTemperatureRecordClient struct {
 	svc pb.SkinTemperatureRecordServiceClient
@@ -6476,6 +7705,15 @@ func (c *SkinTemperatureRecordClient) HashCode(ctx context.Context) (int32, erro
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SkinTemperatureRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6563,6 +7801,15 @@ func (c *SkinTemperatureRecordBuilderClient) SetStartZoneOffset(ctx context.Cont
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SkinTemperatureRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SkinTemperatureRecordDeltaClient wraps the gRPC SkinTemperatureRecordDeltaService client.
 type SkinTemperatureRecordDeltaClient struct {
 	svc pb.SkinTemperatureRecordDeltaServiceClient
@@ -6613,6 +7860,15 @@ func (c *SkinTemperatureRecordDeltaClient) HashCode(ctx context.Context) (int32,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SkinTemperatureRecordDeltaClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BodyWaterMassRecordClient wraps the gRPC BodyWaterMassRecordService client.
 type BodyWaterMassRecordClient struct {
 	svc pb.BodyWaterMassRecordServiceClient
@@ -6654,6 +7910,15 @@ func (c *BodyWaterMassRecordClient) HashCode(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BodyWaterMassRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BodyWaterMassRecordBuilderClient wraps the gRPC BodyWaterMassRecordBuilderService client.
 type BodyWaterMassRecordBuilderClient struct {
 	svc pb.BodyWaterMassRecordBuilderServiceClient
@@ -6691,6 +7956,15 @@ func (c *BodyWaterMassRecordBuilderClient) SetZoneOffset(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BodyWaterMassRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6750,6 +8024,15 @@ func (c *PlannedExerciseBlockClient) HashCode(ctx context.Context) (int32, error
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseBlockClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6817,6 +8100,15 @@ func (c *PlannedExerciseBlockBuilderClient) SetRepetitions(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PlannedExerciseBlockBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TotalCaloriesBurnedRecordClient wraps the gRPC TotalCaloriesBurnedRecordService client.
 type TotalCaloriesBurnedRecordClient struct {
 	svc pb.TotalCaloriesBurnedRecordServiceClient
@@ -6854,6 +8146,15 @@ func (c *TotalCaloriesBurnedRecordClient) HashCode(ctx context.Context) (int32, 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TotalCaloriesBurnedRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -6915,6 +8216,15 @@ func (c *TotalCaloriesBurnedRecordBuilderClient) SetStartZoneOffset(ctx context.
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TotalCaloriesBurnedRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7025,6 +8335,27 @@ func (c *FhirVersionClient) ParseFhirVersion(ctx context.Context, arg0 string) (
 	return resp.GetResult(), nil
 }
 
+// MealTypeClient wraps the gRPC MealTypeService client.
+type MealTypeClient struct {
+	svc pb.MealTypeServiceClient
+}
+
+// NewMealTypeClient creates a new MealType client.
+func NewMealTypeClient(cc grpc.ClientConnInterface) *MealTypeClient {
+	return &MealTypeClient{
+		svc: pb.NewMealTypeServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MealTypeClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StepsCadenceRecordClient wraps the gRPC StepsCadenceRecordService client.
 type StepsCadenceRecordClient struct {
 	svc pb.StepsCadenceRecordServiceClient
@@ -7062,6 +8393,15 @@ func (c *StepsCadenceRecordClient) HashCode(ctx context.Context) (int32, error) 
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StepsCadenceRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7127,6 +8467,15 @@ func (c *StepsCadenceRecordBuilderClient) SetStartZoneOffset(ctx context.Context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *StepsCadenceRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // StepsCadenceRecordStepsCadenceRecordSampleClient wraps the gRPC StepsCadenceRecordStepsCadenceRecordSampleService client.
 type StepsCadenceRecordStepsCadenceRecordSampleClient struct {
 	svc pb.StepsCadenceRecordStepsCadenceRecordSampleServiceClient
@@ -7173,6 +8522,15 @@ func (c *StepsCadenceRecordStepsCadenceRecordSampleClient) HashCode(ctx context.
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *StepsCadenceRecordStepsCadenceRecordSampleClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7227,6 +8585,15 @@ func (c *Vo2MaxRecordClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *Vo2MaxRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Vo2MaxRecordBuilderClient wraps the gRPC Vo2MaxRecordBuilderService client.
 type Vo2MaxRecordBuilderClient struct {
 	svc pb.Vo2MaxRecordBuilderServiceClient
@@ -7264,6 +8631,36 @@ func (c *Vo2MaxRecordBuilderClient) SetZoneOffset(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *Vo2MaxRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// Vo2MaxRecordVo2MaxMeasurementMethodClient wraps the gRPC Vo2MaxRecordVo2MaxMeasurementMethodService client.
+type Vo2MaxRecordVo2MaxMeasurementMethodClient struct {
+	svc pb.Vo2MaxRecordVo2MaxMeasurementMethodServiceClient
+}
+
+// NewVo2MaxRecordVo2MaxMeasurementMethodClient creates a new Vo2MaxRecordVo2MaxMeasurementMethod client.
+func NewVo2MaxRecordVo2MaxMeasurementMethodClient(cc grpc.ClientConnInterface) *Vo2MaxRecordVo2MaxMeasurementMethodClient {
+	return &Vo2MaxRecordVo2MaxMeasurementMethodClient{
+		svc: pb.NewVo2MaxRecordVo2MaxMeasurementMethodServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *Vo2MaxRecordVo2MaxMeasurementMethodClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7309,6 +8706,15 @@ func (c *WeightRecordClient) HashCode(ctx context.Context) (int32, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *WeightRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WeightRecordBuilderClient wraps the gRPC WeightRecordBuilderService client.
 type WeightRecordBuilderClient struct {
 	svc pb.WeightRecordBuilderServiceClient
@@ -7346,6 +8752,15 @@ func (c *WeightRecordBuilderClient) SetZoneOffset(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WeightRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7391,6 +8806,15 @@ func (c *RestingHeartRateRecordClient) HashCode(ctx context.Context) (int32, err
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RestingHeartRateRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RestingHeartRateRecordBuilderClient wraps the gRPC RestingHeartRateRecordBuilderService client.
 type RestingHeartRateRecordBuilderClient struct {
 	svc pb.RestingHeartRateRecordBuilderServiceClient
@@ -7432,6 +8856,15 @@ func (c *RestingHeartRateRecordBuilderClient) SetZoneOffset(ctx context.Context,
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RestingHeartRateRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActiveCaloriesBurnedRecordClient wraps the gRPC ActiveCaloriesBurnedRecordService client.
 type ActiveCaloriesBurnedRecordClient struct {
 	svc pb.ActiveCaloriesBurnedRecordServiceClient
@@ -7469,6 +8902,15 @@ func (c *ActiveCaloriesBurnedRecordClient) HashCode(ctx context.Context) (int32,
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ActiveCaloriesBurnedRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7534,6 +8976,15 @@ func (c *ActiveCaloriesBurnedRecordBuilderClient) SetStartZoneOffset(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ActiveCaloriesBurnedRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MindfulnessSessionRecordClient wraps the gRPC MindfulnessSessionRecordService client.
 type MindfulnessSessionRecordClient struct {
 	svc pb.MindfulnessSessionRecordServiceClient
@@ -7589,6 +9040,15 @@ func (c *MindfulnessSessionRecordClient) HashCode(ctx context.Context) (int32, e
 	resp, err := c.svc.HashCode(ctx, &pb.HashCodeRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MindfulnessSessionRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7654,6 +9114,15 @@ func (c *MindfulnessSessionRecordBuilderClient) SetTitle(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MindfulnessSessionRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7726,6 +9195,57 @@ func (c *BloodPressureRecordClient) HashCode(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *BloodPressureRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BloodPressureRecordBloodPressureMeasurementLocationClient wraps the gRPC BloodPressureRecordBloodPressureMeasurementLocationService client.
+type BloodPressureRecordBloodPressureMeasurementLocationClient struct {
+	svc pb.BloodPressureRecordBloodPressureMeasurementLocationServiceClient
+}
+
+// NewBloodPressureRecordBloodPressureMeasurementLocationClient creates a new BloodPressureRecordBloodPressureMeasurementLocation client.
+func NewBloodPressureRecordBloodPressureMeasurementLocationClient(cc grpc.ClientConnInterface) *BloodPressureRecordBloodPressureMeasurementLocationClient {
+	return &BloodPressureRecordBloodPressureMeasurementLocationClient{
+		svc: pb.NewBloodPressureRecordBloodPressureMeasurementLocationServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodPressureRecordBloodPressureMeasurementLocationClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// BloodPressureRecordBodyPositionClient wraps the gRPC BloodPressureRecordBodyPositionService client.
+type BloodPressureRecordBodyPositionClient struct {
+	svc pb.BloodPressureRecordBodyPositionServiceClient
+}
+
+// NewBloodPressureRecordBodyPositionClient creates a new BloodPressureRecordBodyPosition client.
+func NewBloodPressureRecordBodyPositionClient(cc grpc.ClientConnInterface) *BloodPressureRecordBodyPositionClient {
+	return &BloodPressureRecordBodyPositionClient{
+		svc: pb.NewBloodPressureRecordBodyPositionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodPressureRecordBodyPositionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BloodPressureRecordBuilderClient wraps the gRPC BloodPressureRecordBuilderService client.
 type BloodPressureRecordBuilderClient struct {
 	svc pb.BloodPressureRecordBuilderServiceClient
@@ -7763,6 +9283,15 @@ func (c *BloodPressureRecordBuilderClient) SetZoneOffset(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BloodPressureRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7808,6 +9337,15 @@ func (c *SexualActivityRecordClient) HashCode(ctx context.Context) (int32, error
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SexualActivityRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SexualActivityRecordBuilderClient wraps the gRPC SexualActivityRecordBuilderService client.
 type SexualActivityRecordBuilderClient struct {
 	svc pb.SexualActivityRecordBuilderServiceClient
@@ -7845,6 +9383,36 @@ func (c *SexualActivityRecordBuilderClient) SetZoneOffset(ctx context.Context, a
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SexualActivityRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SexualActivityRecordSexualActivityProtectionUsedClient wraps the gRPC SexualActivityRecordSexualActivityProtectionUsedService client.
+type SexualActivityRecordSexualActivityProtectionUsedClient struct {
+	svc pb.SexualActivityRecordSexualActivityProtectionUsedServiceClient
+}
+
+// NewSexualActivityRecordSexualActivityProtectionUsedClient creates a new SexualActivityRecordSexualActivityProtectionUsed client.
+func NewSexualActivityRecordSexualActivityProtectionUsedClient(cc grpc.ClientConnInterface) *SexualActivityRecordSexualActivityProtectionUsedClient {
+	return &SexualActivityRecordSexualActivityProtectionUsedClient{
+		svc: pb.NewSexualActivityRecordSexualActivityProtectionUsedServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SexualActivityRecordSexualActivityProtectionUsedClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -7890,6 +9458,15 @@ func (c *OvulationTestRecordClient) HashCode(ctx context.Context) (int32, error)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *OvulationTestRecordClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // OvulationTestRecordBuilderClient wraps the gRPC OvulationTestRecordBuilderService client.
 type OvulationTestRecordBuilderClient struct {
 	svc pb.OvulationTestRecordBuilderServiceClient
@@ -7927,6 +9504,36 @@ func (c *OvulationTestRecordBuilderClient) SetZoneOffset(ctx context.Context, ar
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *OvulationTestRecordBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// OvulationTestRecordOvulationTestResultClient wraps the gRPC OvulationTestRecordOvulationTestResultService client.
+type OvulationTestRecordOvulationTestResultClient struct {
+	svc pb.OvulationTestRecordOvulationTestResultServiceClient
+}
+
+// NewOvulationTestRecordOvulationTestResultClient creates a new OvulationTestRecordOvulationTestResult client.
+func NewOvulationTestRecordOvulationTestResultClient(cc grpc.ClientConnInterface) *OvulationTestRecordOvulationTestResultClient {
+	return &OvulationTestRecordOvulationTestResultClient{
+		svc: pb.NewOvulationTestRecordOvulationTestResultServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OvulationTestRecordOvulationTestResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

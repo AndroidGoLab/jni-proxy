@@ -36,6 +36,43 @@ var inspectorInspectionCompanionMapPropertiesCmd = &cobra.Command{
 	},
 }
 
+var inspectorInspectionCompanionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInspectionCompanionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorInspectionCompanionUninitializedPropertyMapExceptionCmd = &cobra.Command{
+	Use:   "inspection-companion-uninitialized-property-map-exception",
+	Short: "InspectionCompanionUninitializedPropertyMapExceptionService operations",
+}
+
+var inspectorInspectionCompanionUninitializedPropertyMapExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInspectionCompanionUninitializedPropertyMapExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inspectorIntFlagMappingCmd = &cobra.Command{
 	Use:   "int-flag-mapping",
 	Short: "IntFlagMappingService operations",
@@ -100,6 +137,25 @@ var inspectorIntFlagMappingGetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.Get(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorIntFlagMappingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntFlagMappingServiceClient(grpcConn)
+		req := &pb.IntFlagMappingToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -376,9 +432,83 @@ var inspectorPropertyMapperMapShortCmd = &cobra.Command{
 	},
 }
 
+var inspectorPropertyMapperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyMapperServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorPropertyMapperPropertyConflictExceptionCmd = &cobra.Command{
+	Use:   "property-mapper-property-conflict-exception",
+	Short: "PropertyMapperPropertyConflictExceptionService operations",
+}
+
+var inspectorPropertyMapperPropertyConflictExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyMapperPropertyConflictExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorInspectionCompanionProviderCmd = &cobra.Command{
+	Use:   "inspection-companion-provider",
+	Short: "InspectionCompanionProviderService operations",
+}
+
+var inspectorInspectionCompanionProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInspectionCompanionProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var inspectorWindowInspectorCmd = &cobra.Command{
 	Use:   "window-inspector",
 	Short: "WindowInspectorService operations",
+}
+
+var inspectorWindowInspectorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWindowInspectorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var inspectorWindowInspectorGetGlobalWindowViewsCmd = &cobra.Command{
@@ -390,6 +520,46 @@ var inspectorWindowInspectorGetGlobalWindowViewsCmd = &cobra.Command{
 		client := pb.NewWindowInspectorServiceClient(grpcConn)
 		req := &pb.GetGlobalWindowViewsRequest{}
 		resp, err := client.GetGlobalWindowViews(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorStaticInspectionCompanionProviderCmd = &cobra.Command{
+	Use:   "static-inspection-companion-provider",
+	Short: "StaticInspectionCompanionProviderService operations",
+}
+
+var inspectorStaticInspectionCompanionProviderNewStaticInspectionCompanionProviderCmd = &cobra.Command{
+	Use:   "new-static-inspection-companion-provider",
+	Short: "NewStaticInspectionCompanionProvider RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaticInspectionCompanionProviderServiceClient(grpcConn)
+		req := &pb.NewStaticInspectionCompanionProviderRequest{}
+		resp, err := client.NewStaticInspectionCompanionProvider(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorStaticInspectionCompanionProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStaticInspectionCompanionProviderServiceClient(grpcConn)
+		req := &pb.StaticInspectionCompanionProviderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -754,10 +924,50 @@ var inspectorPropertyReaderReadShortCmd = &cobra.Command{
 	},
 }
 
+var inspectorPropertyReaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyReaderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var inspectorPropertyReaderPropertyTypeMismatchExceptionCmd = &cobra.Command{
+	Use:   "property-reader-property-type-mismatch-exception",
+	Short: "PropertyReaderPropertyTypeMismatchExceptionService operations",
+}
+
+var inspectorPropertyReaderPropertyTypeMismatchExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPropertyReaderPropertyTypeMismatchExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	inspectorInspectionCompanionMapPropertiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	inspectorInspectionCompanionCmd.AddCommand(inspectorInspectionCompanionMapPropertiesCmd)
+	inspectorInspectionCompanionCmd.AddCommand(inspectorInspectionCompanionToStringCmd)
 	inspectorCmd.AddCommand(inspectorInspectionCompanionCmd)
+	inspectorInspectionCompanionUninitializedPropertyMapExceptionCmd.AddCommand(inspectorInspectionCompanionUninitializedPropertyMapExceptionToStringCmd)
+	inspectorCmd.AddCommand(inspectorInspectionCompanionUninitializedPropertyMapExceptionCmd)
 	inspectorIntFlagMappingCmd.AddCommand(inspectorIntFlagMappingNewIntFlagMappingCmd)
 	inspectorIntFlagMappingAddCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inspectorIntFlagMappingAddCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -767,6 +977,8 @@ func init() {
 	inspectorIntFlagMappingGetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	inspectorIntFlagMappingGetCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inspectorIntFlagMappingCmd.AddCommand(inspectorIntFlagMappingGetCmd)
+	inspectorIntFlagMappingToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inspectorIntFlagMappingCmd.AddCommand(inspectorIntFlagMappingToStringCmd)
 	inspectorCmd.AddCommand(inspectorIntFlagMappingCmd)
 	inspectorPropertyMapperMapBooleanCmd.Flags().String("arg0", "", "arg0 (string)")
 	inspectorPropertyMapperMapBooleanCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -804,9 +1016,19 @@ func init() {
 	inspectorPropertyMapperMapShortCmd.Flags().String("arg0", "", "arg0 (string)")
 	inspectorPropertyMapperMapShortCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inspectorPropertyMapperCmd.AddCommand(inspectorPropertyMapperMapShortCmd)
+	inspectorPropertyMapperCmd.AddCommand(inspectorPropertyMapperToStringCmd)
 	inspectorCmd.AddCommand(inspectorPropertyMapperCmd)
+	inspectorPropertyMapperPropertyConflictExceptionCmd.AddCommand(inspectorPropertyMapperPropertyConflictExceptionToStringCmd)
+	inspectorCmd.AddCommand(inspectorPropertyMapperPropertyConflictExceptionCmd)
+	inspectorInspectionCompanionProviderCmd.AddCommand(inspectorInspectionCompanionProviderToStringCmd)
+	inspectorCmd.AddCommand(inspectorInspectionCompanionProviderCmd)
+	inspectorWindowInspectorCmd.AddCommand(inspectorWindowInspectorToStringCmd)
 	inspectorWindowInspectorCmd.AddCommand(inspectorWindowInspectorGetGlobalWindowViewsCmd)
 	inspectorCmd.AddCommand(inspectorWindowInspectorCmd)
+	inspectorStaticInspectionCompanionProviderCmd.AddCommand(inspectorStaticInspectionCompanionProviderNewStaticInspectionCompanionProviderCmd)
+	inspectorStaticInspectionCompanionProviderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	inspectorStaticInspectionCompanionProviderCmd.AddCommand(inspectorStaticInspectionCompanionProviderToStringCmd)
+	inspectorCmd.AddCommand(inspectorStaticInspectionCompanionProviderCmd)
 	inspectorPropertyReaderReadBooleanCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inspectorPropertyReaderReadBooleanCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	inspectorPropertyReaderCmd.AddCommand(inspectorPropertyReaderReadBooleanCmd)
@@ -855,6 +1077,9 @@ func init() {
 	inspectorPropertyReaderReadShortCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	inspectorPropertyReaderReadShortCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	inspectorPropertyReaderCmd.AddCommand(inspectorPropertyReaderReadShortCmd)
+	inspectorPropertyReaderCmd.AddCommand(inspectorPropertyReaderToStringCmd)
 	inspectorCmd.AddCommand(inspectorPropertyReaderCmd)
+	inspectorPropertyReaderPropertyTypeMismatchExceptionCmd.AddCommand(inspectorPropertyReaderPropertyTypeMismatchExceptionToStringCmd)
+	inspectorCmd.AddCommand(inspectorPropertyReaderPropertyTypeMismatchExceptionCmd)
 	rootCmd.AddCommand(inspectorCmd)
 }

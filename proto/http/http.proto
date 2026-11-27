@@ -27,6 +27,13 @@ message GetPathDegradationMigrationResponse {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BuildRequest {
 }
 
@@ -327,6 +334,10 @@ message IsUserAddedCertificateResponse {
   bool result = 1;
 }
 
+message X509TrustManagerExtensionsToStringRequest {
+  int64 handle = 1;
+}
+
 message OnReadErrorRequest {
   int64 arg0 = 1;
 }
@@ -352,6 +363,19 @@ message OnRewindSucceededRequest {
 }
 
 message OnRewindSucceededResponse {
+}
+
+message NewExceptionRequest {
+  string arg0 = 1;
+  int64 arg1 = 2;
+}
+
+message NewExceptionResponse {
+  int64 result = 1;
+}
+
+message ExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message CloseRequest {
@@ -633,12 +657,19 @@ message HasErrorResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message SslErrorToStringRequest {
   int64 handle = 1;
 }
 
-message ToStringResponse {
-  string result = 1;
+message NewInlineExecutionProhibitedExceptionRequest {
+}
+
+message NewInlineExecutionProhibitedExceptionResponse {
+  int64 result = 1;
+}
+
+message InlineExecutionProhibitedExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message GetAllowedQuicHostsRequest {
@@ -950,6 +981,10 @@ message GetX509CertificateResponse {
   int64 result = 1;
 }
 
+message SslCertificateToStringRequest {
+  int64 handle = 1;
+}
+
 message RestoreStateRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -1045,6 +1080,7 @@ service ConnectionMigrationOptionsService {
   rpc GetAllowNonDefaultNetworkUsage (GetAllowNonDefaultNetworkUsageRequest) returns (GetAllowNonDefaultNetworkUsageResponse);
   rpc GetDefaultNetworkMigration (GetDefaultNetworkMigrationRequest) returns (GetDefaultNetworkMigrationResponse);
   rpc GetPathDegradationMigration (GetPathDegradationMigrationRequest) returns (GetPathDegradationMigrationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionMigrationOptionsBuilderService {
@@ -1052,6 +1088,7 @@ service ConnectionMigrationOptionsBuilderService {
   rpc SetAllowNonDefaultNetworkUsage (SetAllowNonDefaultNetworkUsageRequest) returns (SetAllowNonDefaultNetworkUsageResponse);
   rpc SetDefaultNetworkMigration (SetDefaultNetworkMigrationRequest) returns (SetDefaultNetworkMigrationResponse);
   rpc SetPathDegradationMigration (SetPathDegradationMigrationRequest) returns (SetPathDegradationMigrationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UrlRequestService {
@@ -1069,6 +1106,7 @@ service UrlRequestService {
   rpc IsDirectExecutorAllowed (IsDirectExecutorAllowedRequest) returns (IsDirectExecutorAllowedResponse);
   rpc IsDone (IsDoneRequest) returns (IsDoneResponse);
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UrlRequestBuilderService {
@@ -1082,6 +1120,7 @@ service UrlRequestBuilderService {
   rpc SetTrafficStatsTag (SetTrafficStatsTagRequest) returns (SetTrafficStatsTagResponse);
   rpc SetTrafficStatsUid (SetTrafficStatsUidRequest) returns (SetTrafficStatsUidResponse);
   rpc SetUploadDataProvider (SetUploadDataProviderRequest) returns (SetUploadDataProviderResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UrlRequestCallbackService {
@@ -1090,10 +1129,16 @@ service UrlRequestCallbackService {
   rpc OnRedirectReceived (OnRedirectReceivedRequest) returns (OnRedirectReceivedResponse);
   rpc OnResponseStarted (OnResponseStartedRequest) returns (OnResponseStartedResponse);
   rpc OnSucceeded (OnSucceededRequest) returns (OnSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UrlRequestStatusService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UrlRequestStatusListenerService {
   rpc OnStatus (OnStatusRequest) returns (OnStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service X509TrustManagerExtensionsService {
@@ -1102,6 +1147,7 @@ service X509TrustManagerExtensionsService {
   rpc CheckServerTrusted3_1 (CheckServerTrusted3_1Request) returns (CheckServerTrusted3_1Response);
   rpc IsSameTrustConfiguration (IsSameTrustConfigurationRequest) returns (IsSameTrustConfigurationResponse);
   rpc IsUserAddedCertificate (IsUserAddedCertificateRequest) returns (IsUserAddedCertificateResponse);
+  rpc ToString (X509TrustManagerExtensionsToStringRequest) returns (ToStringResponse);
 }
 
 service UploadDataSinkService {
@@ -1109,12 +1155,19 @@ service UploadDataSinkService {
   rpc OnReadSucceeded (OnReadSucceededRequest) returns (OnReadSucceededResponse);
   rpc OnRewindError (OnRewindErrorRequest) returns (OnRewindErrorResponse);
   rpc OnRewindSucceeded (OnRewindSucceededRequest) returns (OnRewindSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ExceptionService {
+  rpc NewException (NewExceptionRequest) returns (NewExceptionResponse);
+  rpc ToString (ExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service UploadDataProviderService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc GetLength (GetLengthRequest) returns (GetLengthResponse);
   rpc Rewind (RewindRequest) returns (RewindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BidirectionalStreamService {
@@ -1130,6 +1183,7 @@ service BidirectionalStreamService {
   rpc IsDelayRequestHeadersUntilFirstFlushEnabled (IsDelayRequestHeadersUntilFirstFlushEnabledRequest) returns (IsDelayRequestHeadersUntilFirstFlushEnabledResponse);
   rpc IsDone (IsDoneRequest) returns (IsDoneResponse);
   rpc Start (StartRequest) returns (StartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BidirectionalStreamBuilderService {
@@ -1140,6 +1194,7 @@ service BidirectionalStreamBuilderService {
   rpc SetPriority (SetPriorityRequest) returns (SetPriorityResponse);
   rpc SetTrafficStatsTag (SetTrafficStatsTagRequest) returns (SetTrafficStatsTagResponse);
   rpc SetTrafficStatsUid (SetTrafficStatsUidRequest) returns (SetTrafficStatsUidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BidirectionalStreamCallbackService {
@@ -1149,6 +1204,11 @@ service BidirectionalStreamCallbackService {
   rpc OnResponseTrailersReceived (OnResponseTrailersReceivedRequest) returns (OnResponseTrailersReceivedResponse);
   rpc OnStreamReady (OnStreamReadyRequest) returns (OnStreamReadyResponse);
   rpc OnSucceeded (OnSucceededRequest) returns (OnSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service QuicExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EngineService {
@@ -1158,6 +1218,7 @@ service EngineService {
   rpc NewUrlRequestBuilder (NewUrlRequestBuilderRequest) returns (NewUrlRequestBuilderResponse);
   rpc OpenConnection (OpenConnectionRequest) returns (OpenConnectionResponse);
   rpc Shutdown (ShutdownRequest) returns (ShutdownResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetVersionString (GetVersionStringRequest) returns (GetVersionStringResponse);
 }
 
@@ -1175,11 +1236,13 @@ service EngineBuilderService {
   rpc SetQuicOptions (SetQuicOptionsRequest) returns (SetQuicOptionsResponse);
   rpc SetStoragePath (SetStoragePathRequest) returns (SetStoragePathResponse);
   rpc SetUserAgent (SetUserAgentRequest) returns (SetUserAgentResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service NetworkExceptionService {
   rpc GetErrorCode (GetErrorCodeRequest) returns (GetErrorCodeResponse);
   rpc IsImmediatelyRetryable (IsImmediatelyRetryableRequest) returns (IsImmediatelyRetryableResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SslErrorService {
@@ -1189,7 +1252,12 @@ service SslErrorService {
   rpc GetPrimaryError (GetPrimaryErrorRequest) returns (GetPrimaryErrorResponse);
   rpc GetUrl (GetUrlRequest) returns (GetUrlResponse);
   rpc HasError (HasErrorRequest) returns (HasErrorResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SslErrorToStringRequest) returns (ToStringResponse);
+}
+
+service InlineExecutionProhibitedExceptionService {
+  rpc NewInlineExecutionProhibitedException (NewInlineExecutionProhibitedExceptionRequest) returns (NewInlineExecutionProhibitedExceptionResponse);
+  rpc ToString (InlineExecutionProhibitedExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service QuicOptionsService {
@@ -1198,6 +1266,7 @@ service QuicOptionsService {
   rpc GetIdleConnectionTimeout (GetIdleConnectionTimeoutRequest) returns (GetIdleConnectionTimeoutResponse);
   rpc GetInMemoryServerConfigsCacheSize (GetInMemoryServerConfigsCacheSizeRequest) returns (GetInMemoryServerConfigsCacheSizeResponse);
   rpc HasInMemoryServerConfigsCacheSize (HasInMemoryServerConfigsCacheSizeRequest) returns (HasInMemoryServerConfigsCacheSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service QuicOptionsBuilderService {
@@ -1206,6 +1275,11 @@ service QuicOptionsBuilderService {
   rpc SetHandshakeUserAgent (SetHandshakeUserAgentRequest) returns (SetHandshakeUserAgentResponse);
   rpc SetIdleConnectionTimeout (SetIdleConnectionTimeoutRequest) returns (SetIdleConnectionTimeoutResponse);
   rpc SetInMemoryServerConfigsCacheSize (SetInMemoryServerConfigsCacheSizeRequest) returns (SetInMemoryServerConfigsCacheSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service CallbackExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DnsOptionsService {
@@ -1215,6 +1289,7 @@ service DnsOptionsService {
   rpc GetStaleDns (GetStaleDnsRequest) returns (GetStaleDnsResponse);
   rpc GetStaleDnsOptions (GetStaleDnsOptionsRequest) returns (GetStaleDnsOptionsResponse);
   rpc GetUseHttpStackDnsResolver (GetUseHttpStackDnsResolverRequest) returns (GetUseHttpStackDnsResolverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DnsOptionsBuilderService {
@@ -1225,6 +1300,7 @@ service DnsOptionsBuilderService {
   rpc SetStaleDns (SetStaleDnsRequest) returns (SetStaleDnsResponse);
   rpc SetStaleDnsOptions (SetStaleDnsOptionsRequest) returns (SetStaleDnsOptionsResponse);
   rpc SetUseHttpStackDnsResolver (SetUseHttpStackDnsResolverRequest) returns (SetUseHttpStackDnsResolverResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DnsOptionsStaleDnsOptionsService {
@@ -1232,6 +1308,11 @@ service DnsOptionsStaleDnsOptionsService {
   rpc GetFreshLookupTimeout (GetFreshLookupTimeoutRequest) returns (GetFreshLookupTimeoutResponse);
   rpc GetMaxExpiredDelay (GetMaxExpiredDelayRequest) returns (GetMaxExpiredDelayResponse);
   rpc GetUseStaleOnNameNotResolved (GetUseStaleOnNameNotResolvedRequest) returns (GetUseStaleOnNameNotResolvedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service HeaderBlockService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResponseCacheService {
@@ -1244,6 +1325,7 @@ service ResponseCacheService {
   rpc MaxSize (MaxSizeRequest) returns (MaxSizeResponse);
   rpc Put (PutRequest) returns (PutResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetInstalled (GetInstalledRequest) returns (GetInstalledResponse);
 }
 
@@ -1256,7 +1338,7 @@ service SslCertificateService {
   rpc GetValidNotBefore (GetValidNotBeforeRequest) returns (GetValidNotBeforeResponse);
   rpc GetValidNotBeforeDate (GetValidNotBeforeDateRequest) returns (GetValidNotBeforeDateResponse);
   rpc GetX509Certificate (GetX509CertificateRequest) returns (GetX509CertificateResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SslCertificateToStringRequest) returns (ToStringResponse);
   rpc RestoreState (RestoreStateRequest) returns (RestoreStateResponse);
   rpc SaveState (SaveStateRequest) returns (SaveStateResponse);
 }
@@ -1266,6 +1348,7 @@ service SslCertificateDNameService {
   rpc GetDName (GetDNameRequest) returns (GetDNameResponse);
   rpc GetOName (GetONameRequest) returns (GetONameResponse);
   rpc GetUName (GetUNameRequest) returns (GetUNameResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UrlResponseInfoService {
@@ -1277,4 +1360,5 @@ service UrlResponseInfoService {
   rpc GetUrl (UrlResponseInfoGetUrlRequest) returns (GetUrlResponse);
   rpc GetUrlChain (GetUrlChainRequest) returns (GetUrlChainResponse);
   rpc WasCached (WasCachedRequest) returns (WasCachedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

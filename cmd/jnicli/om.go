@@ -339,6 +339,25 @@ var omFabricatedOverlaySetTargetOverlayableCmd = &cobra.Command{
 	},
 }
 
+var omFabricatedOverlayToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFabricatedOverlayServiceClient(grpcConn)
+		req := &pb.FabricatedOverlayToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var omOverlayIdentifierCmd = &cobra.Command{
 	Use:   "overlay-identifier",
 	Short: "OverlayIdentifierService operations",
@@ -469,6 +488,22 @@ var omOverlayManagerGetOverlayInfosForTargetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetOverlayInfosForTarget(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var omOverlayManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOverlayManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -681,6 +716,8 @@ func init() {
 	omFabricatedOverlaySetTargetOverlayableCmd.Flags().Int64("handle", 0, "handle (int64)")
 	omFabricatedOverlaySetTargetOverlayableCmd.Flags().String("arg0", "", "arg0 (string)")
 	omFabricatedOverlayCmd.AddCommand(omFabricatedOverlaySetTargetOverlayableCmd)
+	omFabricatedOverlayToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	omFabricatedOverlayCmd.AddCommand(omFabricatedOverlayToStringCmd)
 	omCmd.AddCommand(omFabricatedOverlayCmd)
 	omOverlayIdentifierCmd.AddCommand(omOverlayIdentifierDescribeContentsCmd)
 	omOverlayIdentifierEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -695,6 +732,7 @@ func init() {
 	omOverlayManagerCmd.AddCommand(omOverlayManagerCommitCmd)
 	omOverlayManagerGetOverlayInfosForTargetCmd.Flags().String("arg0", "", "arg0 (string)")
 	omOverlayManagerCmd.AddCommand(omOverlayManagerGetOverlayInfosForTargetCmd)
+	omOverlayManagerCmd.AddCommand(omOverlayManagerToStringCmd)
 	omCmd.AddCommand(omOverlayManagerCmd)
 	omOverlayInfoCmd.AddCommand(omOverlayInfoDescribeContentsCmd)
 	omOverlayInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

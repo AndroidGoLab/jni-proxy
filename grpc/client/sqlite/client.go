@@ -9,6 +9,29 @@ import (
 	"google.golang.org/grpc"
 )
 
+// SQLiteDiskIOExceptionClient wraps the gRPC SQLiteDiskIOExceptionService client.
+type SQLiteDiskIOExceptionClient struct {
+	svc pb.SQLiteDiskIOExceptionServiceClient
+}
+
+// NewSQLiteDiskIOExceptionClient creates a new SQLiteDiskIOException client.
+func NewSQLiteDiskIOExceptionClient(cc grpc.ClientConnInterface) *SQLiteDiskIOExceptionClient {
+	return &SQLiteDiskIOExceptionClient{
+		svc: pb.NewSQLiteDiskIOExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteDiskIOExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SQLiteProgramClient wraps the gRPC SQLiteProgramService client.
 type SQLiteProgramClient struct {
 	svc pb.SQLiteProgramServiceClient
@@ -84,6 +107,15 @@ func (c *SQLiteProgramClient) GetUniqueId(ctx context.Context) (int32, error) {
 	resp, err := c.svc.GetUniqueId(ctx, &pb.GetUniqueIdRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteProgramClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteProgramToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -682,7 +714,7 @@ func (c *SQLiteDatabaseClient) SetVersion(ctx context.Context, arg0 int32) error
 
 // ToString calls the ToString RPC.
 func (c *SQLiteDatabaseClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteDatabaseToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -884,6 +916,15 @@ func (c *SQLiteDatabaseCursorFactoryClient) NewCursor(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SQLiteDatabaseCursorFactoryClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteDatabaseCursorFactoryToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SQLiteDatabaseOpenParamsClient wraps the gRPC SQLiteDatabaseOpenParamsService client.
 type SQLiteDatabaseOpenParamsClient struct {
 	svc pb.SQLiteDatabaseOpenParamsServiceClient
@@ -968,6 +1009,15 @@ func (c *SQLiteDatabaseOpenParamsClient) GetSynchronousMode(ctx context.Context)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SQLiteDatabaseOpenParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteDatabaseOpenParamsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SQLiteStatementClient wraps the gRPC SQLiteStatementService client.
 type SQLiteStatementClient struct {
 	svc pb.SQLiteStatementServiceClient
@@ -1033,7 +1083,122 @@ func (c *SQLiteStatementClient) SimpleQueryForString(ctx context.Context) (strin
 
 // ToString calls the ToString RPC.
 func (c *SQLiteStatementClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteStatementToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteAbortExceptionClient wraps the gRPC SQLiteAbortExceptionService client.
+type SQLiteAbortExceptionClient struct {
+	svc pb.SQLiteAbortExceptionServiceClient
+}
+
+// NewSQLiteAbortExceptionClient creates a new SQLiteAbortException client.
+func NewSQLiteAbortExceptionClient(cc grpc.ClientConnInterface) *SQLiteAbortExceptionClient {
+	return &SQLiteAbortExceptionClient{
+		svc: pb.NewSQLiteAbortExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteAbortExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteDoneExceptionClient wraps the gRPC SQLiteDoneExceptionService client.
+type SQLiteDoneExceptionClient struct {
+	svc pb.SQLiteDoneExceptionServiceClient
+}
+
+// NewSQLiteDoneExceptionClient creates a new SQLiteDoneException client.
+func NewSQLiteDoneExceptionClient(cc grpc.ClientConnInterface) *SQLiteDoneExceptionClient {
+	return &SQLiteDoneExceptionClient{
+		svc: pb.NewSQLiteDoneExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteDoneExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteBlobTooBigExceptionClient wraps the gRPC SQLiteBlobTooBigExceptionService client.
+type SQLiteBlobTooBigExceptionClient struct {
+	svc pb.SQLiteBlobTooBigExceptionServiceClient
+}
+
+// NewSQLiteBlobTooBigExceptionClient creates a new SQLiteBlobTooBigException client.
+func NewSQLiteBlobTooBigExceptionClient(cc grpc.ClientConnInterface) *SQLiteBlobTooBigExceptionClient {
+	return &SQLiteBlobTooBigExceptionClient{
+		svc: pb.NewSQLiteBlobTooBigExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteBlobTooBigExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteConstraintExceptionClient wraps the gRPC SQLiteConstraintExceptionService client.
+type SQLiteConstraintExceptionClient struct {
+	svc pb.SQLiteConstraintExceptionServiceClient
+}
+
+// NewSQLiteConstraintExceptionClient creates a new SQLiteConstraintException client.
+func NewSQLiteConstraintExceptionClient(cc grpc.ClientConnInterface) *SQLiteConstraintExceptionClient {
+	return &SQLiteConstraintExceptionClient{
+		svc: pb.NewSQLiteConstraintExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteConstraintExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteMisuseExceptionClient wraps the gRPC SQLiteMisuseExceptionService client.
+type SQLiteMisuseExceptionClient struct {
+	svc pb.SQLiteMisuseExceptionServiceClient
+}
+
+// NewSQLiteMisuseExceptionClient creates a new SQLiteMisuseException client.
+func NewSQLiteMisuseExceptionClient(cc grpc.ClientConnInterface) *SQLiteMisuseExceptionClient {
+	return &SQLiteMisuseExceptionClient{
+		svc: pb.NewSQLiteMisuseExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteMisuseExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
 	if err != nil {
 		return "", err
 	}
@@ -1156,6 +1321,61 @@ func (c *SQLiteOpenHelperClient) SetWriteAheadLoggingEnabled(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SQLiteOpenHelperClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteOpenHelperToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteExceptionClient wraps the gRPC SQLiteExceptionService client.
+type SQLiteExceptionClient struct {
+	svc pb.SQLiteExceptionServiceClient
+}
+
+// NewSQLiteExceptionClient creates a new SQLiteException client.
+func NewSQLiteExceptionClient(cc grpc.ClientConnInterface) *SQLiteExceptionClient {
+	return &SQLiteExceptionClient{
+		svc: pb.NewSQLiteExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteReadOnlyDatabaseExceptionClient wraps the gRPC SQLiteReadOnlyDatabaseExceptionService client.
+type SQLiteReadOnlyDatabaseExceptionClient struct {
+	svc pb.SQLiteReadOnlyDatabaseExceptionServiceClient
+}
+
+// NewSQLiteReadOnlyDatabaseExceptionClient creates a new SQLiteReadOnlyDatabaseException client.
+func NewSQLiteReadOnlyDatabaseExceptionClient(cc grpc.ClientConnInterface) *SQLiteReadOnlyDatabaseExceptionClient {
+	return &SQLiteReadOnlyDatabaseExceptionClient{
+		svc: pb.NewSQLiteReadOnlyDatabaseExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteReadOnlyDatabaseExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SQLiteTransactionListenerClient wraps the gRPC SQLiteTransactionListenerService client.
 type SQLiteTransactionListenerClient struct {
 	svc pb.SQLiteTransactionListenerServiceClient
@@ -1184,6 +1404,38 @@ func (c *SQLiteTransactionListenerClient) OnCommit(ctx context.Context) error {
 func (c *SQLiteTransactionListenerClient) OnRollback(ctx context.Context) error {
 	_, err := c.svc.OnRollback(ctx, &pb.OnRollbackRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteTransactionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteTransactionListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteOutOfMemoryExceptionClient wraps the gRPC SQLiteOutOfMemoryExceptionService client.
+type SQLiteOutOfMemoryExceptionClient struct {
+	svc pb.SQLiteOutOfMemoryExceptionServiceClient
+}
+
+// NewSQLiteOutOfMemoryExceptionClient creates a new SQLiteOutOfMemoryException client.
+func NewSQLiteOutOfMemoryExceptionClient(cc grpc.ClientConnInterface) *SQLiteOutOfMemoryExceptionClient {
+	return &SQLiteOutOfMemoryExceptionClient{
+		svc: pb.NewSQLiteOutOfMemoryExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteOutOfMemoryExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SQLiteCursorDriverClient wraps the gRPC SQLiteCursorDriverService client.
@@ -1238,6 +1490,15 @@ func (c *SQLiteCursorDriverClient) SetBindArguments(ctx context.Context, arg0 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SQLiteCursorDriverClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteCursorDriverToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SQLiteClosableClient wraps the gRPC SQLiteClosableService client.
 type SQLiteClosableClient struct {
 	svc pb.SQLiteClosableServiceClient
@@ -1272,6 +1533,130 @@ func (c *SQLiteClosableClient) ReleaseReference(ctx context.Context) error {
 func (c *SQLiteClosableClient) ReleaseReferenceFromContainer(ctx context.Context) error {
 	_, err := c.svc.ReleaseReferenceFromContainer(ctx, &pb.ReleaseReferenceFromContainerRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteClosableClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteClosableToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteTableLockedExceptionClient wraps the gRPC SQLiteTableLockedExceptionService client.
+type SQLiteTableLockedExceptionClient struct {
+	svc pb.SQLiteTableLockedExceptionServiceClient
+}
+
+// NewSQLiteTableLockedExceptionClient creates a new SQLiteTableLockedException client.
+func NewSQLiteTableLockedExceptionClient(cc grpc.ClientConnInterface) *SQLiteTableLockedExceptionClient {
+	return &SQLiteTableLockedExceptionClient{
+		svc: pb.NewSQLiteTableLockedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteTableLockedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteCantOpenDatabaseExceptionClient wraps the gRPC SQLiteCantOpenDatabaseExceptionService client.
+type SQLiteCantOpenDatabaseExceptionClient struct {
+	svc pb.SQLiteCantOpenDatabaseExceptionServiceClient
+}
+
+// NewSQLiteCantOpenDatabaseExceptionClient creates a new SQLiteCantOpenDatabaseException client.
+func NewSQLiteCantOpenDatabaseExceptionClient(cc grpc.ClientConnInterface) *SQLiteCantOpenDatabaseExceptionClient {
+	return &SQLiteCantOpenDatabaseExceptionClient{
+		svc: pb.NewSQLiteCantOpenDatabaseExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteCantOpenDatabaseExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteFullExceptionClient wraps the gRPC SQLiteFullExceptionService client.
+type SQLiteFullExceptionClient struct {
+	svc pb.SQLiteFullExceptionServiceClient
+}
+
+// NewSQLiteFullExceptionClient creates a new SQLiteFullException client.
+func NewSQLiteFullExceptionClient(cc grpc.ClientConnInterface) *SQLiteFullExceptionClient {
+	return &SQLiteFullExceptionClient{
+		svc: pb.NewSQLiteFullExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteFullExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteDatabaseLockedExceptionClient wraps the gRPC SQLiteDatabaseLockedExceptionService client.
+type SQLiteDatabaseLockedExceptionClient struct {
+	svc pb.SQLiteDatabaseLockedExceptionServiceClient
+}
+
+// NewSQLiteDatabaseLockedExceptionClient creates a new SQLiteDatabaseLockedException client.
+func NewSQLiteDatabaseLockedExceptionClient(cc grpc.ClientConnInterface) *SQLiteDatabaseLockedExceptionClient {
+	return &SQLiteDatabaseLockedExceptionClient{
+		svc: pb.NewSQLiteDatabaseLockedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteDatabaseLockedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteDatabaseCorruptExceptionClient wraps the gRPC SQLiteDatabaseCorruptExceptionService client.
+type SQLiteDatabaseCorruptExceptionClient struct {
+	svc pb.SQLiteDatabaseCorruptExceptionServiceClient
+}
+
+// NewSQLiteDatabaseCorruptExceptionClient creates a new SQLiteDatabaseCorruptException client.
+func NewSQLiteDatabaseCorruptExceptionClient(cc grpc.ClientConnInterface) *SQLiteDatabaseCorruptExceptionClient {
+	return &SQLiteDatabaseCorruptExceptionClient{
+		svc: pb.NewSQLiteDatabaseCorruptExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteDatabaseCorruptExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SQLiteRawStatementClient wraps the gRPC SQLiteRawStatementService client.
@@ -1531,7 +1916,30 @@ func (c *SQLiteRawStatementClient) Step(ctx context.Context) (bool, error) {
 
 // ToString calls the ToString RPC.
 func (c *SQLiteRawStatementClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteRawStatementToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteDatatypeMismatchExceptionClient wraps the gRPC SQLiteDatatypeMismatchExceptionService client.
+type SQLiteDatatypeMismatchExceptionClient struct {
+	svc pb.SQLiteDatatypeMismatchExceptionServiceClient
+}
+
+// NewSQLiteDatatypeMismatchExceptionClient creates a new SQLiteDatatypeMismatchException client.
+func NewSQLiteDatatypeMismatchExceptionClient(cc grpc.ClientConnInterface) *SQLiteDatatypeMismatchExceptionClient {
+	return &SQLiteDatatypeMismatchExceptionClient{
+		svc: pb.NewSQLiteDatatypeMismatchExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteDatatypeMismatchExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
 	if err != nil {
 		return "", err
 	}
@@ -1552,7 +1960,30 @@ func NewSQLiteQueryClient(cc grpc.ClientConnInterface) *SQLiteQueryClient {
 
 // ToString calls the ToString RPC.
 func (c *SQLiteQueryClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.SQLiteQueryToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteAccessPermExceptionClient wraps the gRPC SQLiteAccessPermExceptionService client.
+type SQLiteAccessPermExceptionClient struct {
+	svc pb.SQLiteAccessPermExceptionServiceClient
+}
+
+// NewSQLiteAccessPermExceptionClient creates a new SQLiteAccessPermException client.
+func NewSQLiteAccessPermExceptionClient(cc grpc.ClientConnInterface) *SQLiteAccessPermExceptionClient {
+	return &SQLiteAccessPermExceptionClient{
+		svc: pb.NewSQLiteAccessPermExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteAccessPermExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
 	if err != nil {
 		return "", err
 	}
@@ -1681,6 +2112,40 @@ func (c *SQLiteCursorClient) SetWindow(ctx context.Context, handle int64, arg0 i
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteCursorClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SQLiteBindOrColumnIndexOutOfRangeExceptionClient wraps the gRPC SQLiteBindOrColumnIndexOutOfRangeExceptionService client.
+type SQLiteBindOrColumnIndexOutOfRangeExceptionClient struct {
+	svc pb.SQLiteBindOrColumnIndexOutOfRangeExceptionServiceClient
+}
+
+// NewSQLiteBindOrColumnIndexOutOfRangeExceptionClient creates a new SQLiteBindOrColumnIndexOutOfRangeException client.
+func NewSQLiteBindOrColumnIndexOutOfRangeExceptionClient(cc grpc.ClientConnInterface) *SQLiteBindOrColumnIndexOutOfRangeExceptionClient {
+	return &SQLiteBindOrColumnIndexOutOfRangeExceptionClient{
+		svc: pb.NewSQLiteBindOrColumnIndexOutOfRangeExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteBindOrColumnIndexOutOfRangeExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SQLiteQueryBuilderClient wraps the gRPC SQLiteQueryBuilderService client.
@@ -1997,6 +2462,17 @@ func (c *SQLiteQueryBuilderClient) Update(ctx context.Context, handle int64, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SQLiteQueryBuilderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -542,6 +542,17 @@ func (c *MediaRecorderClient) UnregisterAudioRecordingCallback(ctx context.Conte
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaRecorderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetAudioSourceMax calls the GetAudioSourceMax RPC.
 func (c *MediaRecorderClient) GetAudioSourceMax(ctx context.Context, handle int64) (int32, error) {
 	resp, err := c.svc.GetAudioSourceMax(ctx, &pb.GetAudioSourceMaxRequest{
@@ -549,6 +560,69 @@ func (c *MediaRecorderClient) GetAudioSourceMax(ctx context.Context, handle int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderAudioEncoderClient wraps the gRPC MediaRecorderAudioEncoderService client.
+type MediaRecorderAudioEncoderClient struct {
+	svc pb.MediaRecorderAudioEncoderServiceClient
+}
+
+// NewMediaRecorderAudioEncoderClient creates a new MediaRecorderAudioEncoder client.
+func NewMediaRecorderAudioEncoderClient(cc grpc.ClientConnInterface) *MediaRecorderAudioEncoderClient {
+	return &MediaRecorderAudioEncoderClient{
+		svc: pb.NewMediaRecorderAudioEncoderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderAudioEncoderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderAudioEncoderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderAudioSourceClient wraps the gRPC MediaRecorderAudioSourceService client.
+type MediaRecorderAudioSourceClient struct {
+	svc pb.MediaRecorderAudioSourceServiceClient
+}
+
+// NewMediaRecorderAudioSourceClient creates a new MediaRecorderAudioSource client.
+func NewMediaRecorderAudioSourceClient(cc grpc.ClientConnInterface) *MediaRecorderAudioSourceClient {
+	return &MediaRecorderAudioSourceClient{
+		svc: pb.NewMediaRecorderAudioSourceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderAudioSourceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderAudioSourceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderMetricsConstantsClient wraps the gRPC MediaRecorderMetricsConstantsService client.
+type MediaRecorderMetricsConstantsClient struct {
+	svc pb.MediaRecorderMetricsConstantsServiceClient
+}
+
+// NewMediaRecorderMetricsConstantsClient creates a new MediaRecorderMetricsConstants client.
+func NewMediaRecorderMetricsConstantsClient(cc grpc.ClientConnInterface) *MediaRecorderMetricsConstantsClient {
+	return &MediaRecorderMetricsConstantsClient{
+		svc: pb.NewMediaRecorderMetricsConstantsServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderMetricsConstantsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderMetricsConstantsToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -575,6 +649,15 @@ func (c *MediaRecorderOnErrorListenerClient) OnError(ctx context.Context, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaRecorderOnErrorListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderOnErrorListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaRecorderOnInfoListenerClient wraps the gRPC MediaRecorderOnInfoListenerService client.
 type MediaRecorderOnInfoListenerClient struct {
 	svc pb.MediaRecorderOnInfoListenerServiceClient
@@ -595,4 +678,76 @@ func (c *MediaRecorderOnInfoListenerClient) OnInfo(ctx context.Context, arg0 int
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderOnInfoListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderOnInfoListenerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderOutputFormatClient wraps the gRPC MediaRecorderOutputFormatService client.
+type MediaRecorderOutputFormatClient struct {
+	svc pb.MediaRecorderOutputFormatServiceClient
+}
+
+// NewMediaRecorderOutputFormatClient creates a new MediaRecorderOutputFormat client.
+func NewMediaRecorderOutputFormatClient(cc grpc.ClientConnInterface) *MediaRecorderOutputFormatClient {
+	return &MediaRecorderOutputFormatClient{
+		svc: pb.NewMediaRecorderOutputFormatServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderOutputFormatClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderOutputFormatToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderVideoEncoderClient wraps the gRPC MediaRecorderVideoEncoderService client.
+type MediaRecorderVideoEncoderClient struct {
+	svc pb.MediaRecorderVideoEncoderServiceClient
+}
+
+// NewMediaRecorderVideoEncoderClient creates a new MediaRecorderVideoEncoder client.
+func NewMediaRecorderVideoEncoderClient(cc grpc.ClientConnInterface) *MediaRecorderVideoEncoderClient {
+	return &MediaRecorderVideoEncoderClient{
+		svc: pb.NewMediaRecorderVideoEncoderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderVideoEncoderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderVideoEncoderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaRecorderVideoSourceClient wraps the gRPC MediaRecorderVideoSourceService client.
+type MediaRecorderVideoSourceClient struct {
+	svc pb.MediaRecorderVideoSourceServiceClient
+}
+
+// NewMediaRecorderVideoSourceClient creates a new MediaRecorderVideoSource client.
+func NewMediaRecorderVideoSourceClient(cc grpc.ClientConnInterface) *MediaRecorderVideoSourceClient {
+	return &MediaRecorderVideoSourceClient{
+		svc: pb.NewMediaRecorderVideoSourceServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaRecorderVideoSourceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaRecorderVideoSourceToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

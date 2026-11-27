@@ -159,6 +159,27 @@ var pmActivityInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmActivityInfoWindowLayoutCmd = &cobra.Command{
+	Use:   "activity-info-window-layout",
+	Short: "ActivityInfoWindowLayoutService operations",
+}
+
+var pmActivityInfoWindowLayoutToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityInfoWindowLayoutServiceClient(grpcConn)
+		req := &pb.ActivityInfoWindowLayoutToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmProviderInfoCmd = &cobra.Command{
 	Use:   "provider-info",
 	Short: "ProviderInfoService operations",
@@ -816,6 +837,25 @@ var pmArchivedPackageInfoSetVersionCodeMajorCmd = &cobra.Command{
 	},
 }
 
+var pmArchivedPackageInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArchivedPackageInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmSignatureCmd = &cobra.Command{
 	Use:   "signature",
 	Short: "SignatureService operations",
@@ -1000,6 +1040,25 @@ var pmSignatureWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmSignatureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignatureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1240,6 +1299,22 @@ var pmResolveInfoDisplayNameComparatorCompare2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Compare2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmResolveInfoDisplayNameComparatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResolveInfoDisplayNameComparatorServiceClient(grpcConn)
+		req := &pb.ResolveInfoDisplayNameComparatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1497,6 +1572,25 @@ var pmComponentInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmComponentInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewComponentInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInfoCmd = &cobra.Command{
 	Use:   "package-info",
 	Short: "PackageInfoService operations",
@@ -1747,6 +1841,25 @@ var pmPathPermissionWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPathPermissionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathPermissionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmCapabilityParamsCmd = &cobra.Command{
 	Use:   "capability-params",
 	Short: "CapabilityParamsService operations",
@@ -1873,6 +1986,22 @@ var pmCapabilityParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmCapabilityParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCapabilityParamsServiceClient(grpcConn)
+		req := &pb.CapabilityParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmCapabilityParamsBuilderCmd = &cobra.Command{
 	Use:   "capability-params-builder",
 	Short: "CapabilityParamsBuilderService operations",
@@ -1906,6 +2035,22 @@ var pmCapabilityParamsBuilderBuildCmd = &cobra.Command{
 		client := pb.NewCapabilityParamsBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmCapabilityParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCapabilityParamsBuilderServiceClient(grpcConn)
+		req := &pb.CapabilityParamsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1997,6 +2142,22 @@ var pmLauncherUserInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmLauncherUserInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherUserInfoServiceClient(grpcConn)
+		req := &pb.LauncherUserInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2251,6 +2412,22 @@ var pmShortcutManagerRequestPinShortcutCmd = &cobra.Command{
 	},
 }
 
+var pmShortcutManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShortcutManagerServiceClient(grpcConn)
+		req := &pb.ShortcutManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmCrossProfileAppsCmd = &cobra.Command{
 	Use:   "cross-profile-apps",
 	Short: "CrossProfileAppsService operations",
@@ -2492,6 +2669,22 @@ var pmCrossProfileAppsStartMainActivity4_1Cmd = &cobra.Command{
 			req.Arg3 = v
 		}
 		resp, err := client.StartMainActivity4_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmCrossProfileAppsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCrossProfileAppsServiceClient(grpcConn)
+		req := &pb.CrossProfileAppsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2978,6 +3171,22 @@ var pmApplicationInfoDisplayNameComparatorCompare2_1Cmd = &cobra.Command{
 	},
 }
 
+var pmApplicationInfoDisplayNameComparatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewApplicationInfoDisplayNameComparatorServiceClient(grpcConn)
+		req := &pb.ApplicationInfoDisplayNameComparatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmChecksumCmd = &cobra.Command{
 	Use:   "checksum",
 	Short: "ChecksumService operations",
@@ -3080,6 +3289,25 @@ var pmChecksumWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmChecksumToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChecksumServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3475,6 +3703,25 @@ var pmLabeledIntentWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmLabeledIntentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLabeledIntentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmApkChecksumCmd = &cobra.Command{
 	Use:   "apk-checksum",
 	Short: "ApkChecksumService operations",
@@ -3753,6 +4000,22 @@ var pmInstallSourceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmInstallSourceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstallSourceInfoServiceClient(grpcConn)
+		req := &pb.InstallSourceInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmLauncherActivityInfoCmd = &cobra.Command{
 	Use:   "launcher-activity-info",
 	Short: "LauncherActivityInfoService operations",
@@ -3917,6 +4180,22 @@ var pmLauncherActivityInfoGetUserCmd = &cobra.Command{
 		client := pb.NewLauncherActivityInfoServiceClient(grpcConn)
 		req := &pb.GetUserRequest{}
 		resp, err := client.GetUser(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmLauncherActivityInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherActivityInfoServiceClient(grpcConn)
+		req := &pb.LauncherActivityInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4260,6 +4539,25 @@ var pmSigningInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmSigningInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSigningInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7372,6 +7670,22 @@ var pmPackageManagerVerifyPendingInstallCmd = &cobra.Command{
 	},
 }
 
+var pmPackageManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerServiceClient(grpcConn)
+		req := &pb.PackageManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageManagerGetVerifiedSigningInfoCmd = &cobra.Command{
 	Use:   "get-verified-signing-info",
 	Short: "GetVerifiedSigningInfo RPC",
@@ -7408,6 +7722,22 @@ var pmPackageManagerApplicationInfoFlagsGetValueCmd = &cobra.Command{
 		client := pb.NewPackageManagerApplicationInfoFlagsServiceClient(grpcConn)
 		req := &pb.GetValueRequest{}
 		resp, err := client.GetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageManagerApplicationInfoFlagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerApplicationInfoFlagsServiceClient(grpcConn)
+		req := &pb.PackageManagerApplicationInfoFlagsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7525,6 +7855,22 @@ var pmPackageManagerComponentEnabledSettingWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageManagerComponentEnabledSettingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerComponentEnabledSettingServiceClient(grpcConn)
+		req := &pb.PackageManagerComponentEnabledSettingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageManagerComponentInfoFlagsCmd = &cobra.Command{
 	Use:   "package-manager-component-info-flags",
 	Short: "PackageManagerComponentInfoFlagsService operations",
@@ -7539,6 +7885,22 @@ var pmPackageManagerComponentInfoFlagsGetValueCmd = &cobra.Command{
 		client := pb.NewPackageManagerComponentInfoFlagsServiceClient(grpcConn)
 		req := &pb.GetValueRequest{}
 		resp, err := client.GetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageManagerComponentInfoFlagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerComponentInfoFlagsServiceClient(grpcConn)
+		req := &pb.PackageManagerComponentInfoFlagsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7565,6 +7927,48 @@ var pmPackageManagerComponentInfoFlagsOfCmd = &cobra.Command{
 	},
 }
 
+var pmPackageManagerNameNotFoundExceptionCmd = &cobra.Command{
+	Use:   "package-manager-name-not-found-exception",
+	Short: "PackageManagerNameNotFoundExceptionService operations",
+}
+
+var pmPackageManagerNameNotFoundExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerNameNotFoundExceptionServiceClient(grpcConn)
+		req := &pb.PackageManagerNameNotFoundExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageManagerOnChecksumsReadyListenerCmd = &cobra.Command{
+	Use:   "package-manager-on-checksums-ready-listener",
+	Short: "PackageManagerOnChecksumsReadyListenerService operations",
+}
+
+var pmPackageManagerOnChecksumsReadyListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerOnChecksumsReadyListenerServiceClient(grpcConn)
+		req := &pb.PackageManagerOnChecksumsReadyListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageManagerPackageInfoFlagsCmd = &cobra.Command{
 	Use:   "package-manager-package-info-flags",
 	Short: "PackageManagerPackageInfoFlagsService operations",
@@ -7579,6 +7983,22 @@ var pmPackageManagerPackageInfoFlagsGetValueCmd = &cobra.Command{
 		client := pb.NewPackageManagerPackageInfoFlagsServiceClient(grpcConn)
 		req := &pb.GetValueRequest{}
 		resp, err := client.GetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageManagerPackageInfoFlagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerPackageInfoFlagsServiceClient(grpcConn)
+		req := &pb.PackageManagerPackageInfoFlagsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7891,6 +8311,22 @@ var pmPackageManagerPropertyWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageManagerPropertyToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerPropertyServiceClient(grpcConn)
+		req := &pb.PackageManagerPropertyToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageManagerResolveInfoFlagsCmd = &cobra.Command{
 	Use:   "package-manager-resolve-info-flags",
 	Short: "PackageManagerResolveInfoFlagsService operations",
@@ -7905,6 +8341,22 @@ var pmPackageManagerResolveInfoFlagsGetValueCmd = &cobra.Command{
 		client := pb.NewPackageManagerResolveInfoFlagsServiceClient(grpcConn)
 		req := &pb.GetValueRequest{}
 		resp, err := client.GetValue(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageManagerResolveInfoFlagsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageManagerResolveInfoFlagsServiceClient(grpcConn)
+		req := &pb.PackageManagerResolveInfoFlagsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7996,6 +8448,25 @@ var pmFeatureGroupInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmFeatureGroupInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFeatureGroupInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmAttributionCmd = &cobra.Command{
 	Use:   "attribution",
 	Short: "AttributionService operations",
@@ -8064,6 +8535,22 @@ var pmAttributionWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmAttributionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAttributionServiceClient(grpcConn)
+		req := &pb.AttributionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8309,6 +8796,22 @@ var pmCapabilityWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmCapabilityToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCapabilityServiceClient(grpcConn)
+		req := &pb.CapabilityToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmCapabilityBuilderCmd = &cobra.Command{
 	Use:   "capability-builder",
 	Short: "CapabilityBuilderService operations",
@@ -8330,6 +8833,22 @@ var pmCapabilityBuilderBuildCmd = &cobra.Command{
 	},
 }
 
+var pmCapabilityBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCapabilityBuilderServiceClient(grpcConn)
+		req := &pb.CapabilityBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmSigningInfoExceptionCmd = &cobra.Command{
 	Use:   "signing-info-exception",
 	Short: "SigningInfoExceptionService operations",
@@ -8344,6 +8863,22 @@ var pmSigningInfoExceptionGetCodeCmd = &cobra.Command{
 		client := pb.NewSigningInfoExceptionServiceClient(grpcConn)
 		req := &pb.GetCodeRequest{}
 		resp, err := client.GetCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmSigningInfoExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSigningInfoExceptionServiceClient(grpcConn)
+		req := &pb.SigningInfoExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9026,6 +9561,22 @@ var pmLauncherAppsUnregisterPackageInstallerSessionCallbackCmd = &cobra.Command{
 	},
 }
 
+var pmLauncherAppsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherAppsServiceClient(grpcConn)
+		req := &pb.LauncherAppsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmLauncherAppsArchiveCompatibilityParamsCmd = &cobra.Command{
 	Use:   "launcher-apps-archive-compatibility-params",
 	Short: "LauncherAppsArchiveCompatibilityParamsService operations",
@@ -9062,6 +9613,22 @@ var pmLauncherAppsArchiveCompatibilityParamsSetEnableUnarchivalConfirmationCmd =
 			req.Arg0 = v
 		}
 		resp, err := client.SetEnableUnarchivalConfirmation(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmLauncherAppsArchiveCompatibilityParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherAppsArchiveCompatibilityParamsServiceClient(grpcConn)
+		req := &pb.LauncherAppsArchiveCompatibilityParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9303,6 +9870,22 @@ var pmLauncherAppsCallbackOnUserConfigChangedCmd = &cobra.Command{
 	},
 }
 
+var pmLauncherAppsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherAppsCallbackServiceClient(grpcConn)
+		req := &pb.LauncherAppsCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmLauncherAppsPinItemRequestCmd = &cobra.Command{
 	Use:   "launcher-apps-pin-item-request",
 	Short: "LauncherAppsPinItemRequestService operations",
@@ -9464,6 +10047,22 @@ var pmLauncherAppsPinItemRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmLauncherAppsPinItemRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherAppsPinItemRequestServiceClient(grpcConn)
+		req := &pb.LauncherAppsPinItemRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmLauncherAppsShortcutQueryCmd = &cobra.Command{
 	Use:   "launcher-apps-shortcut-query",
 	Short: "LauncherAppsShortcutQueryService operations",
@@ -9538,6 +10137,22 @@ var pmLauncherAppsShortcutQuerySetQueryFlagsCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetQueryFlags(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmLauncherAppsShortcutQueryToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLauncherAppsShortcutQueryServiceClient(grpcConn)
+		req := &pb.LauncherAppsShortcutQueryToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9726,6 +10341,25 @@ var pmPackageItemInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageItemInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageItemInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageItemInfoDisplayNameComparatorCmd = &cobra.Command{
 	Use:   "package-item-info-display-name-comparator",
 	Short: "PackageItemInfoDisplayNameComparatorService operations",
@@ -9768,6 +10402,22 @@ var pmPackageItemInfoDisplayNameComparatorCompare2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.Compare2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageItemInfoDisplayNameComparatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageItemInfoDisplayNameComparatorServiceClient(grpcConn)
+		req := &pb.PackageItemInfoDisplayNameComparatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9980,6 +10630,25 @@ var pmChangedPackagesWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmChangedPackagesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewChangedPackagesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10921,6 +11590,22 @@ var pmShortcutInfoBuilderSetStartingThemeCmd = &cobra.Command{
 	},
 }
 
+var pmShortcutInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShortcutInfoBuilderServiceClient(grpcConn)
+		req := &pb.ShortcutInfoBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmServiceInfoCmd = &cobra.Command{
 	Use:   "service-info",
 	Short: "ServiceInfoService operations",
@@ -11552,6 +12237,22 @@ var pmPackageInstallerUpdateSessionAppLabelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageInstallerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerServiceClient(grpcConn)
+		req := &pb.PackageInstallerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInstallerInstallConstraintsCmd = &cobra.Command{
 	Use:   "package-installer-install-constraints",
 	Short: "PackageInstallerInstallConstraintsService operations",
@@ -11710,6 +12411,22 @@ var pmPackageInstallerInstallConstraintsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageInstallerInstallConstraintsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerInstallConstraintsServiceClient(grpcConn)
+		req := &pb.PackageInstallerInstallConstraintsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInstallerInstallConstraintsResultCmd = &cobra.Command{
 	Use:   "package-installer-install-constraints-result",
 	Short: "PackageInstallerInstallConstraintsResultService operations",
@@ -11762,6 +12479,22 @@ var pmPackageInstallerInstallConstraintsResultWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageInstallerInstallConstraintsResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerInstallConstraintsResultServiceClient(grpcConn)
+		req := &pb.PackageInstallerInstallConstraintsResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -12275,6 +13008,22 @@ var pmPackageInstallerSessionTransferCmd = &cobra.Command{
 	},
 }
 
+var pmPackageInstallerSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerSessionServiceClient(grpcConn)
+		req := &pb.PackageInstallerSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInstallerSessionCallbackCmd = &cobra.Command{
 	Use:   "package-installer-session-callback",
 	Short: "PackageInstallerSessionCallbackService operations",
@@ -12377,6 +13126,22 @@ var pmPackageInstallerSessionCallbackOnProgressChangedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnProgressChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var pmPackageInstallerSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerSessionCallbackServiceClient(grpcConn)
+		req := &pb.PackageInstallerSessionCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -13083,6 +13848,22 @@ var pmPackageInstallerSessionInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageInstallerSessionInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerSessionInfoServiceClient(grpcConn)
+		req := &pb.PackageInstallerSessionInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInstallerSessionParamsCmd = &cobra.Command{
 	Use:   "package-installer-session-params",
 	Short: "PackageInstallerSessionParamsService operations",
@@ -13522,9 +14303,41 @@ var pmPackageInstallerSessionParamsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var pmPackageInstallerSessionParamsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerSessionParamsServiceClient(grpcConn)
+		req := &pb.PackageInstallerSessionParamsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var pmPackageInstallerUnarchivalStateCmd = &cobra.Command{
 	Use:   "package-installer-unarchival-state",
 	Short: "PackageInstallerUnarchivalStateService operations",
+}
+
+var pmPackageInstallerUnarchivalStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPackageInstallerUnarchivalStateServiceClient(grpcConn)
+		req := &pb.PackageInstallerUnarchivalStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var pmPackageInstallerUnarchivalStateCreateGenericErrorStateCmd = &cobra.Command{
@@ -13928,6 +14741,25 @@ var pmArchivedActivityInfoSetMonochromeIconCmd = &cobra.Command{
 	},
 }
 
+var pmArchivedActivityInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArchivedActivityInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	pmActivityInfoCmd.AddCommand(pmActivityInfoNewActivityInfoCmd)
 	pmActivityInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -13947,6 +14779,8 @@ func init() {
 	pmActivityInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmActivityInfoCmd.AddCommand(pmActivityInfoWriteToParcelCmd)
 	pmCmd.AddCommand(pmActivityInfoCmd)
+	pmActivityInfoWindowLayoutCmd.AddCommand(pmActivityInfoWindowLayoutToStringCmd)
+	pmCmd.AddCommand(pmActivityInfoWindowLayoutCmd)
 	pmProviderInfoCmd.AddCommand(pmProviderInfoNewProviderInfoCmd)
 	pmProviderInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pmProviderInfoCmd.AddCommand(pmProviderInfoDescribeContentsCmd)
@@ -14020,6 +14854,8 @@ func init() {
 	pmArchivedPackageInfoSetVersionCodeMajorCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pmArchivedPackageInfoSetVersionCodeMajorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmArchivedPackageInfoCmd.AddCommand(pmArchivedPackageInfoSetVersionCodeMajorCmd)
+	pmArchivedPackageInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmArchivedPackageInfoCmd.AddCommand(pmArchivedPackageInfoToStringCmd)
 	pmCmd.AddCommand(pmArchivedPackageInfoCmd)
 	pmSignatureNewSignatureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmSignatureCmd.AddCommand(pmSignatureNewSignatureCmd)
@@ -14044,6 +14880,8 @@ func init() {
 	pmSignatureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmSignatureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmSignatureCmd.AddCommand(pmSignatureWriteToParcelCmd)
+	pmSignatureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmSignatureCmd.AddCommand(pmSignatureToStringCmd)
 	pmCmd.AddCommand(pmSignatureCmd)
 	pmResolveInfoCmd.AddCommand(pmResolveInfoNewResolveInfoCmd)
 	pmResolveInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14075,6 +14913,7 @@ func init() {
 	pmResolveInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmResolveInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pmResolveInfoDisplayNameComparatorCmd.AddCommand(pmResolveInfoDisplayNameComparatorCompare2_1Cmd)
+	pmResolveInfoDisplayNameComparatorCmd.AddCommand(pmResolveInfoDisplayNameComparatorToStringCmd)
 	pmCmd.AddCommand(pmResolveInfoDisplayNameComparatorCmd)
 	pmPackageStatsNewPackageStatsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageStatsCmd.AddCommand(pmPackageStatsNewPackageStatsCmd)
@@ -14105,6 +14944,8 @@ func init() {
 	pmComponentInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmComponentInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmComponentInfoCmd.AddCommand(pmComponentInfoWriteToParcelCmd)
+	pmComponentInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmComponentInfoCmd.AddCommand(pmComponentInfoToStringCmd)
 	pmCmd.AddCommand(pmComponentInfoCmd)
 	pmPackageInfoCmd.AddCommand(pmPackageInfoNewPackageInfoCmd)
 	pmPackageInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14135,6 +14976,8 @@ func init() {
 	pmPathPermissionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPathPermissionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPathPermissionCmd.AddCommand(pmPathPermissionWriteToParcelCmd)
+	pmPathPermissionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmPathPermissionCmd.AddCommand(pmPathPermissionToStringCmd)
 	pmCmd.AddCommand(pmPathPermissionCmd)
 	pmCapabilityParamsCmd.AddCommand(pmCapabilityParamsDescribeContentsCmd)
 	pmCapabilityParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14146,10 +14989,12 @@ func init() {
 	pmCapabilityParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmCapabilityParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmCapabilityParamsCmd.AddCommand(pmCapabilityParamsWriteToParcelCmd)
+	pmCapabilityParamsCmd.AddCommand(pmCapabilityParamsToStringCmd)
 	pmCmd.AddCommand(pmCapabilityParamsCmd)
 	pmCapabilityParamsBuilderAddAliasCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmCapabilityParamsBuilderCmd.AddCommand(pmCapabilityParamsBuilderAddAliasCmd)
 	pmCapabilityParamsBuilderCmd.AddCommand(pmCapabilityParamsBuilderBuildCmd)
+	pmCapabilityParamsBuilderCmd.AddCommand(pmCapabilityParamsBuilderToStringCmd)
 	pmCmd.AddCommand(pmCapabilityParamsBuilderCmd)
 	pmLauncherUserInfoCmd.AddCommand(pmLauncherUserInfoDescribeContentsCmd)
 	pmLauncherUserInfoCmd.AddCommand(pmLauncherUserInfoGetUserConfigCmd)
@@ -14158,6 +15003,7 @@ func init() {
 	pmLauncherUserInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLauncherUserInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmLauncherUserInfoCmd.AddCommand(pmLauncherUserInfoWriteToParcelCmd)
+	pmLauncherUserInfoCmd.AddCommand(pmLauncherUserInfoToStringCmd)
 	pmCmd.AddCommand(pmLauncherUserInfoCmd)
 	pmShortcutManagerCreateShortcutResultIntentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmShortcutManagerCmd.AddCommand(pmShortcutManagerCreateShortcutResultIntentCmd)
@@ -14179,6 +15025,7 @@ func init() {
 	pmShortcutManagerRequestPinShortcutCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmShortcutManagerRequestPinShortcutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pmShortcutManagerCmd.AddCommand(pmShortcutManagerRequestPinShortcutCmd)
+	pmShortcutManagerCmd.AddCommand(pmShortcutManagerToStringCmd)
 	pmCmd.AddCommand(pmShortcutManagerCmd)
 	pmCrossProfileAppsCmd.AddCommand(pmCrossProfileAppsCanInteractAcrossProfilesCmd)
 	pmCrossProfileAppsCmd.AddCommand(pmCrossProfileAppsCanRequestInteractAcrossProfilesCmd)
@@ -14209,6 +15056,7 @@ func init() {
 	pmCrossProfileAppsStartMainActivity4_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	pmCrossProfileAppsStartMainActivity4_1Cmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	pmCrossProfileAppsCmd.AddCommand(pmCrossProfileAppsStartMainActivity4_1Cmd)
+	pmCrossProfileAppsCmd.AddCommand(pmCrossProfileAppsToStringCmd)
 	pmCmd.AddCommand(pmCrossProfileAppsCmd)
 	pmInstrumentationInfoCmd.AddCommand(pmInstrumentationInfoNewInstrumentationInfoCmd)
 	pmInstrumentationInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14267,6 +15115,7 @@ func init() {
 	pmApplicationInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmApplicationInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pmApplicationInfoDisplayNameComparatorCmd.AddCommand(pmApplicationInfoDisplayNameComparatorCompare2_1Cmd)
+	pmApplicationInfoDisplayNameComparatorCmd.AddCommand(pmApplicationInfoDisplayNameComparatorToStringCmd)
 	pmCmd.AddCommand(pmApplicationInfoDisplayNameComparatorCmd)
 	pmChecksumNewChecksumCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmChecksumNewChecksumCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -14281,6 +15130,8 @@ func init() {
 	pmChecksumWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmChecksumWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmChecksumCmd.AddCommand(pmChecksumWriteToParcelCmd)
+	pmChecksumToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmChecksumCmd.AddCommand(pmChecksumToStringCmd)
 	pmCmd.AddCommand(pmChecksumCmd)
 	pmVersionedPackageNewVersionedPackageCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmVersionedPackageNewVersionedPackageCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -14331,6 +15182,8 @@ func init() {
 	pmLabeledIntentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLabeledIntentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmLabeledIntentCmd.AddCommand(pmLabeledIntentWriteToParcelCmd)
+	pmLabeledIntentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmLabeledIntentCmd.AddCommand(pmLabeledIntentToStringCmd)
 	pmCmd.AddCommand(pmLabeledIntentCmd)
 	pmApkChecksumCmd.AddCommand(pmApkChecksumDescribeContentsCmd)
 	pmApkChecksumCmd.AddCommand(pmApkChecksumGetInstallerCertificateCmd)
@@ -14353,6 +15206,7 @@ func init() {
 	pmInstallSourceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmInstallSourceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmInstallSourceInfoCmd.AddCommand(pmInstallSourceInfoWriteToParcelCmd)
+	pmInstallSourceInfoCmd.AddCommand(pmInstallSourceInfoToStringCmd)
 	pmCmd.AddCommand(pmInstallSourceInfoCmd)
 	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoGetActivityInfoCmd)
 	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoGetApplicationInfoCmd)
@@ -14366,6 +15220,7 @@ func init() {
 	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoGetLoadingProgressCmd)
 	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoGetNameCmd)
 	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoGetUserCmd)
+	pmLauncherActivityInfoCmd.AddCommand(pmLauncherActivityInfoToStringCmd)
 	pmCmd.AddCommand(pmLauncherActivityInfoCmd)
 	pmModuleInfoCmd.AddCommand(pmModuleInfoDescribeContentsCmd)
 	pmModuleInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -14401,6 +15256,8 @@ func init() {
 	pmSigningInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmSigningInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmSigningInfoCmd.AddCommand(pmSigningInfoWriteToParcelCmd)
+	pmSigningInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmSigningInfoCmd.AddCommand(pmSigningInfoToStringCmd)
 	pmCmd.AddCommand(pmSigningInfoCmd)
 	pmPackageManagerAddPackageToPreferredCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmPackageManagerCmd.AddCommand(pmPackageManagerAddPackageToPreferredCmd)
@@ -14781,11 +15638,13 @@ func init() {
 	pmPackageManagerVerifyPendingInstallCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmPackageManagerVerifyPendingInstallCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageManagerCmd.AddCommand(pmPackageManagerVerifyPendingInstallCmd)
+	pmPackageManagerCmd.AddCommand(pmPackageManagerToStringCmd)
 	pmPackageManagerGetVerifiedSigningInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmPackageManagerGetVerifiedSigningInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageManagerCmd.AddCommand(pmPackageManagerGetVerifiedSigningInfoCmd)
 	pmCmd.AddCommand(pmPackageManagerCmd)
 	pmPackageManagerApplicationInfoFlagsCmd.AddCommand(pmPackageManagerApplicationInfoFlagsGetValueCmd)
+	pmPackageManagerApplicationInfoFlagsCmd.AddCommand(pmPackageManagerApplicationInfoFlagsToStringCmd)
 	pmPackageManagerApplicationInfoFlagsOfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerApplicationInfoFlagsCmd.AddCommand(pmPackageManagerApplicationInfoFlagsOfCmd)
 	pmCmd.AddCommand(pmPackageManagerApplicationInfoFlagsCmd)
@@ -14796,12 +15655,19 @@ func init() {
 	pmPackageManagerComponentEnabledSettingWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerComponentEnabledSettingWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageManagerComponentEnabledSettingCmd.AddCommand(pmPackageManagerComponentEnabledSettingWriteToParcelCmd)
+	pmPackageManagerComponentEnabledSettingCmd.AddCommand(pmPackageManagerComponentEnabledSettingToStringCmd)
 	pmCmd.AddCommand(pmPackageManagerComponentEnabledSettingCmd)
 	pmPackageManagerComponentInfoFlagsCmd.AddCommand(pmPackageManagerComponentInfoFlagsGetValueCmd)
+	pmPackageManagerComponentInfoFlagsCmd.AddCommand(pmPackageManagerComponentInfoFlagsToStringCmd)
 	pmPackageManagerComponentInfoFlagsOfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerComponentInfoFlagsCmd.AddCommand(pmPackageManagerComponentInfoFlagsOfCmd)
 	pmCmd.AddCommand(pmPackageManagerComponentInfoFlagsCmd)
+	pmPackageManagerNameNotFoundExceptionCmd.AddCommand(pmPackageManagerNameNotFoundExceptionToStringCmd)
+	pmCmd.AddCommand(pmPackageManagerNameNotFoundExceptionCmd)
+	pmPackageManagerOnChecksumsReadyListenerCmd.AddCommand(pmPackageManagerOnChecksumsReadyListenerToStringCmd)
+	pmCmd.AddCommand(pmPackageManagerOnChecksumsReadyListenerCmd)
 	pmPackageManagerPackageInfoFlagsCmd.AddCommand(pmPackageManagerPackageInfoFlagsGetValueCmd)
+	pmPackageManagerPackageInfoFlagsCmd.AddCommand(pmPackageManagerPackageInfoFlagsToStringCmd)
 	pmPackageManagerPackageInfoFlagsOfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerPackageInfoFlagsCmd.AddCommand(pmPackageManagerPackageInfoFlagsOfCmd)
 	pmCmd.AddCommand(pmPackageManagerPackageInfoFlagsCmd)
@@ -14825,8 +15691,10 @@ func init() {
 	pmPackageManagerPropertyWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerPropertyWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageManagerPropertyCmd.AddCommand(pmPackageManagerPropertyWriteToParcelCmd)
+	pmPackageManagerPropertyCmd.AddCommand(pmPackageManagerPropertyToStringCmd)
 	pmCmd.AddCommand(pmPackageManagerPropertyCmd)
 	pmPackageManagerResolveInfoFlagsCmd.AddCommand(pmPackageManagerResolveInfoFlagsGetValueCmd)
+	pmPackageManagerResolveInfoFlagsCmd.AddCommand(pmPackageManagerResolveInfoFlagsToStringCmd)
 	pmPackageManagerResolveInfoFlagsOfCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageManagerResolveInfoFlagsCmd.AddCommand(pmPackageManagerResolveInfoFlagsOfCmd)
 	pmCmd.AddCommand(pmPackageManagerResolveInfoFlagsCmd)
@@ -14837,6 +15705,8 @@ func init() {
 	pmFeatureGroupInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmFeatureGroupInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmFeatureGroupInfoCmd.AddCommand(pmFeatureGroupInfoWriteToParcelCmd)
+	pmFeatureGroupInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmFeatureGroupInfoCmd.AddCommand(pmFeatureGroupInfoToStringCmd)
 	pmCmd.AddCommand(pmFeatureGroupInfoCmd)
 	pmAttributionCmd.AddCommand(pmAttributionDescribeContentsCmd)
 	pmAttributionCmd.AddCommand(pmAttributionGetLabelCmd)
@@ -14844,6 +15714,7 @@ func init() {
 	pmAttributionWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmAttributionWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmAttributionCmd.AddCommand(pmAttributionWriteToParcelCmd)
+	pmAttributionCmd.AddCommand(pmAttributionToStringCmd)
 	pmCmd.AddCommand(pmAttributionCmd)
 	pmPermissionInfoCmd.AddCommand(pmPermissionInfoNewPermissionInfoCmd)
 	pmPermissionInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -14870,10 +15741,13 @@ func init() {
 	pmCapabilityWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmCapabilityWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmCapabilityCmd.AddCommand(pmCapabilityWriteToParcelCmd)
+	pmCapabilityCmd.AddCommand(pmCapabilityToStringCmd)
 	pmCmd.AddCommand(pmCapabilityCmd)
 	pmCapabilityBuilderCmd.AddCommand(pmCapabilityBuilderBuildCmd)
+	pmCapabilityBuilderCmd.AddCommand(pmCapabilityBuilderToStringCmd)
 	pmCmd.AddCommand(pmCapabilityBuilderCmd)
 	pmSigningInfoExceptionCmd.AddCommand(pmSigningInfoExceptionGetCodeCmd)
+	pmSigningInfoExceptionCmd.AddCommand(pmSigningInfoExceptionToStringCmd)
 	pmCmd.AddCommand(pmSigningInfoExceptionCmd)
 	pmLauncherAppsGetActivityListCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmLauncherAppsGetActivityListCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -14964,11 +15838,13 @@ func init() {
 	pmLauncherAppsCmd.AddCommand(pmLauncherAppsUnregisterCallbackCmd)
 	pmLauncherAppsUnregisterPackageInstallerSessionCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLauncherAppsCmd.AddCommand(pmLauncherAppsUnregisterPackageInstallerSessionCallbackCmd)
+	pmLauncherAppsCmd.AddCommand(pmLauncherAppsToStringCmd)
 	pmCmd.AddCommand(pmLauncherAppsCmd)
 	pmLauncherAppsArchiveCompatibilityParamsSetEnableIconOverlayCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	pmLauncherAppsArchiveCompatibilityParamsCmd.AddCommand(pmLauncherAppsArchiveCompatibilityParamsSetEnableIconOverlayCmd)
 	pmLauncherAppsArchiveCompatibilityParamsSetEnableUnarchivalConfirmationCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	pmLauncherAppsArchiveCompatibilityParamsCmd.AddCommand(pmLauncherAppsArchiveCompatibilityParamsSetEnableUnarchivalConfirmationCmd)
+	pmLauncherAppsArchiveCompatibilityParamsCmd.AddCommand(pmLauncherAppsArchiveCompatibilityParamsToStringCmd)
 	pmCmd.AddCommand(pmLauncherAppsArchiveCompatibilityParamsCmd)
 	pmLauncherAppsCallbackOnPackageAddedCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmLauncherAppsCallbackOnPackageAddedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -15003,6 +15879,7 @@ func init() {
 	pmLauncherAppsCallbackCmd.AddCommand(pmLauncherAppsCallbackOnPackagesUnsuspendedCmd)
 	pmLauncherAppsCallbackOnUserConfigChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLauncherAppsCallbackCmd.AddCommand(pmLauncherAppsCallbackOnUserConfigChangedCmd)
+	pmLauncherAppsCallbackCmd.AddCommand(pmLauncherAppsCallbackToStringCmd)
 	pmCmd.AddCommand(pmLauncherAppsCallbackCmd)
 	pmLauncherAppsPinItemRequestCmd.AddCommand(pmLauncherAppsPinItemRequestAccept0Cmd)
 	pmLauncherAppsPinItemRequestAccept1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15017,6 +15894,7 @@ func init() {
 	pmLauncherAppsPinItemRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLauncherAppsPinItemRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmLauncherAppsPinItemRequestCmd.AddCommand(pmLauncherAppsPinItemRequestWriteToParcelCmd)
+	pmLauncherAppsPinItemRequestCmd.AddCommand(pmLauncherAppsPinItemRequestToStringCmd)
 	pmCmd.AddCommand(pmLauncherAppsPinItemRequestCmd)
 	pmLauncherAppsShortcutQuerySetActivityCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmLauncherAppsShortcutQueryCmd.AddCommand(pmLauncherAppsShortcutQuerySetActivityCmd)
@@ -15026,6 +15904,7 @@ func init() {
 	pmLauncherAppsShortcutQueryCmd.AddCommand(pmLauncherAppsShortcutQuerySetPackageCmd)
 	pmLauncherAppsShortcutQuerySetQueryFlagsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmLauncherAppsShortcutQueryCmd.AddCommand(pmLauncherAppsShortcutQuerySetQueryFlagsCmd)
+	pmLauncherAppsShortcutQueryCmd.AddCommand(pmLauncherAppsShortcutQueryToStringCmd)
 	pmCmd.AddCommand(pmLauncherAppsShortcutQueryCmd)
 	pmPackageItemInfoCmd.AddCommand(pmPackageItemInfoNewPackageItemInfoCmd)
 	pmPackageItemInfoLoadBannerCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15051,6 +15930,8 @@ func init() {
 	pmPackageItemInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageItemInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageItemInfoCmd.AddCommand(pmPackageItemInfoWriteToParcelCmd)
+	pmPackageItemInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmPackageItemInfoCmd.AddCommand(pmPackageItemInfoToStringCmd)
 	pmCmd.AddCommand(pmPackageItemInfoCmd)
 	pmPackageItemInfoDisplayNameComparatorCompare2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageItemInfoDisplayNameComparatorCompare2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -15058,6 +15939,7 @@ func init() {
 	pmPackageItemInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageItemInfoDisplayNameComparatorCompare2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	pmPackageItemInfoDisplayNameComparatorCmd.AddCommand(pmPackageItemInfoDisplayNameComparatorCompare2_1Cmd)
+	pmPackageItemInfoDisplayNameComparatorCmd.AddCommand(pmPackageItemInfoDisplayNameComparatorToStringCmd)
 	pmCmd.AddCommand(pmPackageItemInfoDisplayNameComparatorCmd)
 	pmConfigurationInfoCmd.AddCommand(pmConfigurationInfoNewConfigurationInfoCmd)
 	pmConfigurationInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15084,6 +15966,8 @@ func init() {
 	pmChangedPackagesWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmChangedPackagesWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmChangedPackagesCmd.AddCommand(pmChangedPackagesWriteToParcelCmd)
+	pmChangedPackagesToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmChangedPackagesCmd.AddCommand(pmChangedPackagesToStringCmd)
 	pmCmd.AddCommand(pmChangedPackagesCmd)
 	pmFeatureInfoCmd.AddCommand(pmFeatureInfoNewFeatureInfoCmd)
 	pmFeatureInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15168,6 +16052,7 @@ func init() {
 	pmShortcutInfoBuilderCmd.AddCommand(pmShortcutInfoBuilderSetShortLabelCmd)
 	pmShortcutInfoBuilderSetStartingThemeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmShortcutInfoBuilderCmd.AddCommand(pmShortcutInfoBuilderSetStartingThemeCmd)
+	pmShortcutInfoBuilderCmd.AddCommand(pmShortcutInfoBuilderToStringCmd)
 	pmCmd.AddCommand(pmShortcutInfoBuilderCmd)
 	pmServiceInfoCmd.AddCommand(pmServiceInfoNewServiceInfoCmd)
 	pmServiceInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -15247,6 +16132,7 @@ func init() {
 	pmPackageInstallerUpdateSessionAppLabelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmPackageInstallerUpdateSessionAppLabelCmd.Flags().String("arg1", "", "arg1 (string)")
 	pmPackageInstallerCmd.AddCommand(pmPackageInstallerUpdateSessionAppLabelCmd)
+	pmPackageInstallerCmd.AddCommand(pmPackageInstallerToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerCmd)
 	pmPackageInstallerInstallConstraintsCmd.AddCommand(pmPackageInstallerInstallConstraintsDescribeContentsCmd)
 	pmPackageInstallerInstallConstraintsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15260,12 +16146,14 @@ func init() {
 	pmPackageInstallerInstallConstraintsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageInstallerInstallConstraintsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageInstallerInstallConstraintsCmd.AddCommand(pmPackageInstallerInstallConstraintsWriteToParcelCmd)
+	pmPackageInstallerInstallConstraintsCmd.AddCommand(pmPackageInstallerInstallConstraintsToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerInstallConstraintsCmd)
 	pmPackageInstallerInstallConstraintsResultCmd.AddCommand(pmPackageInstallerInstallConstraintsResultAreAllConstraintsSatisfiedCmd)
 	pmPackageInstallerInstallConstraintsResultCmd.AddCommand(pmPackageInstallerInstallConstraintsResultDescribeContentsCmd)
 	pmPackageInstallerInstallConstraintsResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageInstallerInstallConstraintsResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageInstallerInstallConstraintsResultCmd.AddCommand(pmPackageInstallerInstallConstraintsResultWriteToParcelCmd)
+	pmPackageInstallerInstallConstraintsResultCmd.AddCommand(pmPackageInstallerInstallConstraintsResultToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerInstallConstraintsResultCmd)
 	pmPackageInstallerPreapprovalDetailsCmd.AddCommand(pmPackageInstallerPreapprovalDetailsDescribeContentsCmd)
 	pmPackageInstallerPreapprovalDetailsCmd.AddCommand(pmPackageInstallerPreapprovalDetailsGetIconCmd)
@@ -15312,6 +16200,7 @@ func init() {
 	pmPackageInstallerSessionCmd.AddCommand(pmPackageInstallerSessionSetStagingProgressCmd)
 	pmPackageInstallerSessionTransferCmd.Flags().String("arg0", "", "arg0 (string)")
 	pmPackageInstallerSessionCmd.AddCommand(pmPackageInstallerSessionTransferCmd)
+	pmPackageInstallerSessionCmd.AddCommand(pmPackageInstallerSessionToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerSessionCmd)
 	pmPackageInstallerSessionCallbackOnActiveChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmPackageInstallerSessionCallbackOnActiveChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -15326,6 +16215,7 @@ func init() {
 	pmPackageInstallerSessionCallbackOnProgressChangedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmPackageInstallerSessionCallbackOnProgressChangedCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	pmPackageInstallerSessionCallbackCmd.AddCommand(pmPackageInstallerSessionCallbackOnProgressChangedCmd)
+	pmPackageInstallerSessionCallbackCmd.AddCommand(pmPackageInstallerSessionCallbackToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerSessionCallbackCmd)
 	pmPackageInstallerSessionInfoCmd.AddCommand(pmPackageInstallerSessionInfoCreateDetailsIntentCmd)
 	pmPackageInstallerSessionInfoCmd.AddCommand(pmPackageInstallerSessionInfoDescribeContentsCmd)
@@ -15372,6 +16262,7 @@ func init() {
 	pmPackageInstallerSessionInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageInstallerSessionInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageInstallerSessionInfoCmd.AddCommand(pmPackageInstallerSessionInfoWriteToParcelCmd)
+	pmPackageInstallerSessionInfoCmd.AddCommand(pmPackageInstallerSessionInfoToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerSessionInfoCmd)
 	pmPackageInstallerSessionParamsCmd.AddCommand(pmPackageInstallerSessionParamsDescribeContentsCmd)
 	pmPackageInstallerSessionParamsSetAppIconCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -15418,7 +16309,9 @@ func init() {
 	pmPackageInstallerSessionParamsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmPackageInstallerSessionParamsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	pmPackageInstallerSessionParamsCmd.AddCommand(pmPackageInstallerSessionParamsWriteToParcelCmd)
+	pmPackageInstallerSessionParamsCmd.AddCommand(pmPackageInstallerSessionParamsToStringCmd)
 	pmCmd.AddCommand(pmPackageInstallerSessionParamsCmd)
+	pmPackageInstallerUnarchivalStateCmd.AddCommand(pmPackageInstallerUnarchivalStateToStringCmd)
 	pmPackageInstallerUnarchivalStateCreateGenericErrorStateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	pmPackageInstallerUnarchivalStateCmd.AddCommand(pmPackageInstallerUnarchivalStateCreateGenericErrorStateCmd)
 	pmPackageInstallerUnarchivalStateCreateInsufficientStorageStateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -15469,6 +16362,8 @@ func init() {
 	pmArchivedActivityInfoSetMonochromeIconCmd.Flags().Int64("handle", 0, "handle (int64)")
 	pmArchivedActivityInfoSetMonochromeIconCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	pmArchivedActivityInfoCmd.AddCommand(pmArchivedActivityInfoSetMonochromeIconCmd)
+	pmArchivedActivityInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	pmArchivedActivityInfoCmd.AddCommand(pmArchivedActivityInfoToStringCmd)
 	pmCmd.AddCommand(pmArchivedActivityInfoCmd)
 	rootCmd.AddCommand(pmCmd)
 }

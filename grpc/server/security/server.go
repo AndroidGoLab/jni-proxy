@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/security"
@@ -52,6 +51,20 @@ func (s *FileIntegrityManagerServer) IsAppSourceCertificateTrusted(ctx context.C
 	return &pb.IsAppSourceCertificateTrustedResponse{Result: result}, nil
 }
 
+func (s *FileIntegrityManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewFileIntegrityManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // KeyChainServer implements pb.KeyChainServiceServer.
 type KeyChainServer struct {
 	pb.UnimplementedKeyChainServiceServer
@@ -72,6 +85,20 @@ func (s *KeyChainServer) NewKeyChain(ctx context.Context, req *pb.NewKeyChainReq
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewKeyChainResponse{Result: handle}, nil
+}
+
+func (s *KeyChainServer) ToString(ctx context.Context, req *pb.KeyChainToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyChain{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *KeyChainServer) ChoosePrivateKeyAlias6(ctx context.Context, req *pb.ChoosePrivateKeyAlias6Request) (*pb.ChoosePrivateKeyAlias6Response, error) {
@@ -337,4 +364,126 @@ func (s *AttestedKeyPairServer) GetKeyPair(ctx context.Context, req *pb.GetKeyPa
 		}
 	}
 	return &pb.GetKeyPairResponse{Result: handle}, nil
+}
+
+func (s *AttestedKeyPairServer) ToString(ctx context.Context, req *pb.AttestedKeyPairToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AttestedKeyPair{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ConfirmationNotAvailableExceptionServer implements pb.ConfirmationNotAvailableExceptionServiceServer.
+type ConfirmationNotAvailableExceptionServer struct {
+	pb.UnimplementedConfirmationNotAvailableExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ConfirmationNotAvailableExceptionServer) NewConfirmationNotAvailableException(ctx context.Context, req *pb.NewConfirmationNotAvailableExceptionRequest) (*pb.NewConfirmationNotAvailableExceptionResponse, error) {
+	obj, err := jnipkg.NewConfirmationNotAvailableException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewConfirmationNotAvailableExceptionResponse{Result: handle}, nil
+}
+
+func (s *ConfirmationNotAvailableExceptionServer) ToString(ctx context.Context, req *pb.ConfirmationNotAvailableExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConfirmationNotAvailableException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// KeyChainExceptionServer implements pb.KeyChainExceptionServiceServer.
+type KeyChainExceptionServer struct {
+	pb.UnimplementedKeyChainExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *KeyChainExceptionServer) NewKeyChainException(ctx context.Context, req *pb.NewKeyChainExceptionRequest) (*pb.NewKeyChainExceptionResponse, error) {
+	obj, err := jnipkg.NewKeyChainException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewKeyChainExceptionResponse{Result: handle}, nil
+}
+
+func (s *KeyChainExceptionServer) ToString(ctx context.Context, req *pb.KeyChainExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.KeyChainException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// ConfirmationAlreadyPresentingExceptionServer implements pb.ConfirmationAlreadyPresentingExceptionServiceServer.
+type ConfirmationAlreadyPresentingExceptionServer struct {
+	pb.UnimplementedConfirmationAlreadyPresentingExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *ConfirmationAlreadyPresentingExceptionServer) NewConfirmationAlreadyPresentingException(ctx context.Context, req *pb.NewConfirmationAlreadyPresentingExceptionRequest) (*pb.NewConfirmationAlreadyPresentingExceptionResponse, error) {
+	obj, err := jnipkg.NewConfirmationAlreadyPresentingException(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewConfirmationAlreadyPresentingExceptionResponse{Result: handle}, nil
+}
+
+func (s *ConfirmationAlreadyPresentingExceptionServer) ToString(ctx context.Context, req *pb.ConfirmationAlreadyPresentingExceptionToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConfirmationAlreadyPresentingException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

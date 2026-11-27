@@ -27,6 +27,36 @@ func (c *OnBackInvokedCallbackClient) OnBackInvoked(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OnBackInvokedCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// OnBackAnimationCallbackClient wraps the gRPC OnBackAnimationCallbackService client.
+type OnBackAnimationCallbackClient struct {
+	svc pb.OnBackAnimationCallbackServiceClient
+}
+
+// NewOnBackAnimationCallbackClient creates a new OnBackAnimationCallback client.
+func NewOnBackAnimationCallbackClient(cc grpc.ClientConnInterface) *OnBackAnimationCallbackClient {
+	return &OnBackAnimationCallbackClient{
+		svc: pb.NewOnBackAnimationCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *OnBackAnimationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BackEventClient wraps the gRPC BackEventService client.
 type BackEventClient struct {
 	svc pb.BackEventServiceClient
@@ -108,7 +138,7 @@ func (c *BackEventClient) GetTouchY(ctx context.Context, handle int64) (float32,
 
 // ToString calls the ToString RPC.
 func (c *BackEventClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.BackEventToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -146,6 +176,15 @@ func (c *OnBackInvokedDispatcherClient) UnregisterOnBackInvokedCallback(ctx cont
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OnBackInvokedDispatcherClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SplashScreenClient wraps the gRPC SplashScreenService client.
 type SplashScreenClient struct {
 	svc pb.SplashScreenServiceClient
@@ -180,6 +219,15 @@ func (c *SplashScreenClient) SetSplashScreenTheme(ctx context.Context, arg0 int3
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SplashScreenClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SplashScreenOnExitAnimationListenerClient wraps the gRPC SplashScreenOnExitAnimationListenerService client.
 type SplashScreenOnExitAnimationListenerClient struct {
 	svc pb.SplashScreenOnExitAnimationListenerServiceClient
@@ -198,6 +246,15 @@ func (c *SplashScreenOnExitAnimationListenerClient) OnSplashScreenExit(ctx conte
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SplashScreenOnExitAnimationListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // InputTransferTokenClient wraps the gRPC InputTransferTokenService client.
@@ -248,6 +305,15 @@ func (c *InputTransferTokenClient) WriteToParcel(ctx context.Context, arg0 int64
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *InputTransferTokenClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // TrustedPresentationThresholdsClient wraps the gRPC TrustedPresentationThresholdsService client.
@@ -331,7 +397,7 @@ func (c *TrustedPresentationThresholdsClient) HashCode(ctx context.Context, hand
 
 // ToString calls the ToString RPC.
 func (c *TrustedPresentationThresholdsClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.TrustedPresentationThresholdsToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -405,6 +471,17 @@ func (c *SurfaceSyncGroupClient) MarkSyncReady(ctx context.Context, handle int64
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SurfaceSyncGroupClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SurfaceSyncGroupToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SplashScreenViewClient wraps the gRPC SplashScreenViewService client.
 type SplashScreenViewClient struct {
 	svc pb.SplashScreenViewServiceClient
@@ -458,6 +535,15 @@ func (c *SplashScreenViewClient) SetAlpha(ctx context.Context, arg0 float32) err
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SplashScreenViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SystemOnBackInvokedCallbacksClient wraps the gRPC SystemOnBackInvokedCallbacksService client.
 type SystemOnBackInvokedCallbacksClient struct {
 	svc pb.SystemOnBackInvokedCallbacksServiceClient
@@ -468,6 +554,15 @@ func NewSystemOnBackInvokedCallbacksClient(cc grpc.ClientConnInterface) *SystemO
 	return &SystemOnBackInvokedCallbacksClient{
 		svc: pb.NewSystemOnBackInvokedCallbacksServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SystemOnBackInvokedCallbacksClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // FinishAndRemoveTaskCallback calls the FinishAndRemoveTaskCallback RPC.

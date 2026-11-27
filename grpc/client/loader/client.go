@@ -27,6 +27,15 @@ func (c *ResourcesProviderClient) Close(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ResourcesProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // Empty calls the Empty RPC.
 func (c *ResourcesProviderClient) Empty(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.Empty(ctx, &pb.EmptyRequest{
@@ -155,4 +164,36 @@ func (c *ResourcesLoaderClient) RemoveProvider(ctx context.Context, handle int64
 		Arg0:   arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ResourcesLoaderClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ResourcesLoaderToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AssetsProviderClient wraps the gRPC AssetsProviderService client.
+type AssetsProviderClient struct {
+	svc pb.AssetsProviderServiceClient
+}
+
+// NewAssetsProviderClient creates a new AssetsProvider client.
+func NewAssetsProviderClient(cc grpc.ClientConnInterface) *AssetsProviderClient {
+	return &AssetsProviderClient{
+		svc: pb.NewAssetsProviderServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AssetsProviderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

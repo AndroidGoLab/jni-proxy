@@ -133,4 +133,5 @@ service RangingParamsBuilderService {
   rpc SetMatchFilter (SetMatchFilterRequest) returns (SetMatchFilterResponse);
   rpc SetPeriodicRangingHwFeatureEnabled (SetPeriodicRangingHwFeatureEnabledRequest) returns (SetPeriodicRangingHwFeatureEnabledResponse);
   rpc SetRangingUpdateRate (SetRangingUpdateRateRequest) returns (SetRangingUpdateRateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

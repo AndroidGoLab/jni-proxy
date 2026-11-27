@@ -20,6 +20,13 @@ message IsHardwareDetectedResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnAuthenticationErrorRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -80,6 +87,7 @@ message GetSignatureResponse {
 service ManagerService {
   rpc HasEnrolledFingerprints (HasEnrolledFingerprintsRequest) returns (HasEnrolledFingerprintsResponse);
   rpc IsHardwareDetected (IsHardwareDetectedRequest) returns (IsHardwareDetectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAuthenticationCallbackService {
@@ -87,14 +95,17 @@ service ManagerAuthenticationCallbackService {
   rpc OnAuthenticationFailed (OnAuthenticationFailedRequest) returns (OnAuthenticationFailedResponse);
   rpc OnAuthenticationHelp (OnAuthenticationHelpRequest) returns (OnAuthenticationHelpResponse);
   rpc OnAuthenticationSucceeded (OnAuthenticationSucceededRequest) returns (OnAuthenticationSucceededResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAuthenticationResultService {
   rpc GetCryptoObject (GetCryptoObjectRequest) returns (GetCryptoObjectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerCryptoObjectService {
   rpc GetCipher (GetCipherRequest) returns (GetCipherResponse);
   rpc GetMac (GetMacRequest) returns (GetMacResponse);
   rpc GetSignature (GetSignatureRequest) returns (GetSignatureResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

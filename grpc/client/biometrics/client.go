@@ -9,6 +9,27 @@ import (
 	"google.golang.org/grpc"
 )
 
+// PromptContentItemClient wraps the gRPC PromptContentItemService client.
+type PromptContentItemClient struct {
+	svc pb.PromptContentItemServiceClient
+}
+
+// NewPromptContentItemClient creates a new PromptContentItem client.
+func NewPromptContentItemClient(cc grpc.ClientConnInterface) *PromptContentItemClient {
+	return &PromptContentItemClient{
+		svc: pb.NewPromptContentItemServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptContentItemClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptVerticalListContentViewClient wraps the gRPC PromptVerticalListContentViewService client.
 type PromptVerticalListContentViewClient struct {
 	svc pb.PromptVerticalListContentViewServiceClient
@@ -55,6 +76,15 @@ func (c *PromptVerticalListContentViewClient) WriteToParcel(ctx context.Context,
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptVerticalListContentViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetMaxEachItemCharacterNumber calls the GetMaxEachItemCharacterNumber RPC.
@@ -130,6 +160,36 @@ func (c *PromptVerticalListContentViewBuilderClient) SetDescription(ctx context.
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptVerticalListContentViewBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PromptContentViewClient wraps the gRPC PromptContentViewService client.
+type PromptContentViewClient struct {
+	svc pb.PromptContentViewServiceClient
+}
+
+// NewPromptContentViewClient creates a new PromptContentView client.
+func NewPromptContentViewClient(cc grpc.ClientConnInterface) *PromptContentViewClient {
+	return &PromptContentViewClient{
+		svc: pb.NewPromptContentViewServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptContentViewClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptContentItemBulletedTextClient wraps the gRPC PromptContentItemBulletedTextService client.
 type PromptContentItemBulletedTextClient struct {
 	svc pb.PromptContentItemBulletedTextServiceClient
@@ -163,6 +223,17 @@ func (c *PromptContentItemBulletedTextClient) WriteToParcel(ctx context.Context,
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptContentItemBulletedTextClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PromptContentItemBulletedTextToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptContentItemPlainTextClient wraps the gRPC PromptContentItemPlainTextService client.
 type PromptContentItemPlainTextClient struct {
 	svc pb.PromptContentItemPlainTextServiceClient
@@ -194,6 +265,17 @@ func (c *PromptContentItemPlainTextClient) WriteToParcel(ctx context.Context, ha
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptContentItemPlainTextClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PromptContentItemPlainTextToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PromptContentViewWithMoreOptionsButtonClient wraps the gRPC PromptContentViewWithMoreOptionsButtonService client.
@@ -244,6 +326,15 @@ func (c *PromptContentViewWithMoreOptionsButtonClient) WriteToParcel(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PromptContentViewWithMoreOptionsButtonClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PromptContentViewWithMoreOptionsButtonBuilderClient wraps the gRPC PromptContentViewWithMoreOptionsButtonBuilderService client.
 type PromptContentViewWithMoreOptionsButtonBuilderClient struct {
 	svc pb.PromptContentViewWithMoreOptionsButtonBuilderServiceClient
@@ -284,6 +375,15 @@ func (c *PromptContentViewWithMoreOptionsButtonBuilderClient) SetMoreOptionsButt
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PromptContentViewWithMoreOptionsButtonBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

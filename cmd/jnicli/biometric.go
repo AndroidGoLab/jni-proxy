@@ -90,6 +90,43 @@ var biometricManagerGetStringsCmd = &cobra.Command{
 	},
 }
 
+var biometricManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricManagerAuthenticatorsCmd = &cobra.Command{
+	Use:   "manager-authenticators",
+	Short: "ManagerAuthenticatorsService operations",
+}
+
+var biometricManagerAuthenticatorsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAuthenticatorsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricManagerStringsCmd = &cobra.Command{
 	Use:   "manager-strings",
 	Short: "ManagerStringsService operations",
@@ -136,6 +173,22 @@ var biometricManagerStringsGetSettingNameCmd = &cobra.Command{
 		client := pb.NewManagerStringsServiceClient(grpcConn)
 		req := &pb.GetSettingNameRequest{}
 		resp, err := client.GetSettingName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricManagerStringsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerStringsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -361,6 +414,22 @@ var biometricPromptIsConfirmationRequiredCmd = &cobra.Command{
 	},
 }
 
+var biometricPromptToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricPromptAuthenticationCallbackCmd = &cobra.Command{
 	Use:   "prompt-authentication-callback",
 	Short: "PromptAuthenticationCallbackService operations",
@@ -445,6 +514,22 @@ var biometricPromptAuthenticationCallbackOnAuthenticationSucceededCmd = &cobra.C
 	},
 }
 
+var biometricPromptAuthenticationCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptAuthenticationCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricPromptAuthenticationResultCmd = &cobra.Command{
 	Use:   "prompt-authentication-result",
 	Short: "PromptAuthenticationResultService operations",
@@ -475,6 +560,22 @@ var biometricPromptAuthenticationResultGetCryptoObjectCmd = &cobra.Command{
 		client := pb.NewPromptAuthenticationResultServiceClient(grpcConn)
 		req := &pb.GetCryptoObjectRequest{}
 		resp, err := client.GetCryptoObject(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricPromptAuthenticationResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptAuthenticationResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -718,6 +819,22 @@ var biometricPromptBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var biometricPromptBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricPromptCryptoObjectCmd = &cobra.Command{
 	Use:   "prompt-crypto-object",
 	Short: "PromptCryptoObjectService operations",
@@ -819,6 +936,22 @@ var biometricPromptCryptoObjectGetSignatureCmd = &cobra.Command{
 	},
 }
 
+var biometricPromptCryptoObjectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptCryptoObjectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	biometricManagerCmd.AddCommand(biometricManagerCanAuthenticate0Cmd)
 	biometricManagerCanAuthenticate1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -827,10 +960,14 @@ func init() {
 	biometricManagerCmd.AddCommand(biometricManagerGetLastAuthenticationTimeCmd)
 	biometricManagerGetStringsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	biometricManagerCmd.AddCommand(biometricManagerGetStringsCmd)
+	biometricManagerCmd.AddCommand(biometricManagerToStringCmd)
 	biometricCmd.AddCommand(biometricManagerCmd)
+	biometricManagerAuthenticatorsCmd.AddCommand(biometricManagerAuthenticatorsToStringCmd)
+	biometricCmd.AddCommand(biometricManagerAuthenticatorsCmd)
 	biometricManagerStringsCmd.AddCommand(biometricManagerStringsGetButtonLabelCmd)
 	biometricManagerStringsCmd.AddCommand(biometricManagerStringsGetPromptMessageCmd)
 	biometricManagerStringsCmd.AddCommand(biometricManagerStringsGetSettingNameCmd)
+	biometricManagerStringsCmd.AddCommand(biometricManagerStringsToStringCmd)
 	biometricCmd.AddCommand(biometricManagerStringsCmd)
 	biometricPromptAuthenticate4Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricPromptAuthenticate4Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -851,6 +988,7 @@ func init() {
 	biometricPromptCmd.AddCommand(biometricPromptGetSubtitleCmd)
 	biometricPromptCmd.AddCommand(biometricPromptGetTitleCmd)
 	biometricPromptCmd.AddCommand(biometricPromptIsConfirmationRequiredCmd)
+	biometricPromptCmd.AddCommand(biometricPromptToStringCmd)
 	biometricCmd.AddCommand(biometricPromptCmd)
 	biometricPromptAuthenticationCallbackOnAuthenticationErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	biometricPromptAuthenticationCallbackOnAuthenticationErrorCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -861,9 +999,11 @@ func init() {
 	biometricPromptAuthenticationCallbackCmd.AddCommand(biometricPromptAuthenticationCallbackOnAuthenticationHelpCmd)
 	biometricPromptAuthenticationCallbackOnAuthenticationSucceededCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricPromptAuthenticationCallbackCmd.AddCommand(biometricPromptAuthenticationCallbackOnAuthenticationSucceededCmd)
+	biometricPromptAuthenticationCallbackCmd.AddCommand(biometricPromptAuthenticationCallbackToStringCmd)
 	biometricCmd.AddCommand(biometricPromptAuthenticationCallbackCmd)
 	biometricPromptAuthenticationResultCmd.AddCommand(biometricPromptAuthenticationResultGetAuthenticationTypeCmd)
 	biometricPromptAuthenticationResultCmd.AddCommand(biometricPromptAuthenticationResultGetCryptoObjectCmd)
+	biometricPromptAuthenticationResultCmd.AddCommand(biometricPromptAuthenticationResultToStringCmd)
 	biometricCmd.AddCommand(biometricPromptAuthenticationResultCmd)
 	biometricPromptBuilderCmd.AddCommand(biometricPromptBuilderBuildCmd)
 	biometricPromptBuilderSetAllowedAuthenticatorsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -890,6 +1030,7 @@ func init() {
 	biometricPromptBuilderCmd.AddCommand(biometricPromptBuilderSetSubtitleCmd)
 	biometricPromptBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	biometricPromptBuilderCmd.AddCommand(biometricPromptBuilderSetTitleCmd)
+	biometricPromptBuilderCmd.AddCommand(biometricPromptBuilderToStringCmd)
 	biometricCmd.AddCommand(biometricPromptBuilderCmd)
 	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectGetCipherCmd)
 	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectGetIdentityCredentialCmd)
@@ -897,6 +1038,7 @@ func init() {
 	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectGetOperationHandleCmd)
 	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectGetPresentationSessionCmd)
 	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectGetSignatureCmd)
+	biometricPromptCryptoObjectCmd.AddCommand(biometricPromptCryptoObjectToStringCmd)
 	biometricCmd.AddCommand(biometricPromptCryptoObjectCmd)
 	rootCmd.AddCommand(biometricCmd)
 }

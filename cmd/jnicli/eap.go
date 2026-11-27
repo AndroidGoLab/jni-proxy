@@ -33,6 +33,22 @@ var eapInfoGetEapMethodTypeCmd = &cobra.Command{
 	},
 }
 
+var eapInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var eapAkaInfoCmd = &cobra.Command{
 	Use:   "aka-info",
 	Short: "AkaInfoService operations",
@@ -47,6 +63,22 @@ var eapAkaInfoGetReauthIdCmd = &cobra.Command{
 		client := pb.NewAkaInfoServiceClient(grpcConn)
 		req := &pb.GetReauthIdRequest{}
 		resp, err := client.GetReauthId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapAkaInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAkaInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -87,6 +119,22 @@ var eapAkaInfoBuilderSetReauthIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetReauthId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapAkaInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAkaInfoBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -223,6 +271,22 @@ var eapSessionConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapSessionConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -411,6 +475,22 @@ var eapSessionConfigBuilderSetEapTtlsConfigCmd = &cobra.Command{
 	},
 }
 
+var eapSessionConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var eapSessionConfigEapAkaConfigCmd = &cobra.Command{
 	Use:   "session-config-eap-aka-config",
 	Short: "SessionConfigEapAkaConfigService operations",
@@ -499,6 +579,22 @@ var eapSessionConfigEapAkaConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var eapSessionConfigEapAkaConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapAkaConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var eapSessionConfigEapAkaOptionCmd = &cobra.Command{
 	Use:   "session-config-eap-aka-option",
 	Short: "SessionConfigEapAkaOptionService operations",
@@ -548,6 +644,22 @@ var eapSessionConfigEapAkaOptionHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionConfigEapAkaOptionServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapSessionConfigEapAkaOptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapAkaOptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -627,6 +739,22 @@ var eapSessionConfigEapAkaPrimeConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var eapSessionConfigEapAkaPrimeConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapAkaPrimeConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var eapSessionConfigEapMethodConfigCmd = &cobra.Command{
 	Use:   "session-config-eap-method-config",
 	Short: "SessionConfigEapMethodConfigService operations",
@@ -676,6 +804,22 @@ var eapSessionConfigEapMethodConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionConfigEapMethodConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapSessionConfigEapMethodConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapMethodConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -755,6 +899,22 @@ var eapSessionConfigEapMsChapV2ConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var eapSessionConfigEapMsChapV2ConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapMsChapV2ConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var eapSessionConfigEapSimConfigCmd = &cobra.Command{
 	Use:   "session-config-eap-sim-config",
 	Short: "SessionConfigEapSimConfigService operations",
@@ -820,6 +980,22 @@ var eapSessionConfigEapSimConfigHashCodeCmd = &cobra.Command{
 		client := pb.NewSessionConfigEapSimConfigServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var eapSessionConfigEapSimConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapSimConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -899,14 +1075,33 @@ var eapSessionConfigEapTtlsConfigHashCodeCmd = &cobra.Command{
 	},
 }
 
+var eapSessionConfigEapTtlsConfigToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigEapTtlsConfigServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	eapInfoCmd.AddCommand(eapInfoGetEapMethodTypeCmd)
+	eapInfoCmd.AddCommand(eapInfoToStringCmd)
 	eapCmd.AddCommand(eapInfoCmd)
 	eapAkaInfoCmd.AddCommand(eapAkaInfoGetReauthIdCmd)
+	eapAkaInfoCmd.AddCommand(eapAkaInfoToStringCmd)
 	eapCmd.AddCommand(eapAkaInfoCmd)
 	eapAkaInfoBuilderCmd.AddCommand(eapAkaInfoBuilderBuildCmd)
 	eapAkaInfoBuilderSetReauthIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapAkaInfoBuilderCmd.AddCommand(eapAkaInfoBuilderSetReauthIdCmd)
+	eapAkaInfoBuilderCmd.AddCommand(eapAkaInfoBuilderToStringCmd)
 	eapCmd.AddCommand(eapAkaInfoBuilderCmd)
 	eapSessionConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigCmd.AddCommand(eapSessionConfigEqualsCmd)
@@ -917,6 +1112,7 @@ func init() {
 	eapSessionConfigCmd.AddCommand(eapSessionConfigGetEapSimConfigCmd)
 	eapSessionConfigCmd.AddCommand(eapSessionConfigGetEapTtlsConfigCmd)
 	eapSessionConfigCmd.AddCommand(eapSessionConfigHashCodeCmd)
+	eapSessionConfigCmd.AddCommand(eapSessionConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigCmd)
 	eapSessionConfigBuilderCmd.AddCommand(eapSessionConfigBuilderBuildCmd)
 	eapSessionConfigBuilderSetEapAkaConfig2Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -942,6 +1138,7 @@ func init() {
 	eapSessionConfigBuilderSetEapTtlsConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigBuilderSetEapTtlsConfigCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	eapSessionConfigBuilderCmd.AddCommand(eapSessionConfigBuilderSetEapTtlsConfigCmd)
+	eapSessionConfigBuilderCmd.AddCommand(eapSessionConfigBuilderToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigBuilderCmd)
 	eapSessionConfigEapAkaConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapAkaConfigCmd.AddCommand(eapSessionConfigEapAkaConfigEqualsCmd)
@@ -949,40 +1146,47 @@ func init() {
 	eapSessionConfigEapAkaConfigCmd.AddCommand(eapSessionConfigEapAkaConfigGetEapAkaOptionCmd)
 	eapSessionConfigEapAkaConfigCmd.AddCommand(eapSessionConfigEapAkaConfigGetSubIdCmd)
 	eapSessionConfigEapAkaConfigCmd.AddCommand(eapSessionConfigEapAkaConfigHashCodeCmd)
+	eapSessionConfigEapAkaConfigCmd.AddCommand(eapSessionConfigEapAkaConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapAkaConfigCmd)
 	eapSessionConfigEapAkaOptionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapAkaOptionCmd.AddCommand(eapSessionConfigEapAkaOptionEqualsCmd)
 	eapSessionConfigEapAkaOptionCmd.AddCommand(eapSessionConfigEapAkaOptionGetReauthIdCmd)
 	eapSessionConfigEapAkaOptionCmd.AddCommand(eapSessionConfigEapAkaOptionHashCodeCmd)
+	eapSessionConfigEapAkaOptionCmd.AddCommand(eapSessionConfigEapAkaOptionToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapAkaOptionCmd)
 	eapSessionConfigEapAkaPrimeConfigCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigAllowsMismatchedNetworkNamesCmd)
 	eapSessionConfigEapAkaPrimeConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapAkaPrimeConfigCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigEqualsCmd)
 	eapSessionConfigEapAkaPrimeConfigCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigGetNetworkNameCmd)
 	eapSessionConfigEapAkaPrimeConfigCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigHashCodeCmd)
+	eapSessionConfigEapAkaPrimeConfigCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapAkaPrimeConfigCmd)
 	eapSessionConfigEapMethodConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapMethodConfigCmd.AddCommand(eapSessionConfigEapMethodConfigEqualsCmd)
 	eapSessionConfigEapMethodConfigCmd.AddCommand(eapSessionConfigEapMethodConfigGetMethodTypeCmd)
 	eapSessionConfigEapMethodConfigCmd.AddCommand(eapSessionConfigEapMethodConfigHashCodeCmd)
+	eapSessionConfigEapMethodConfigCmd.AddCommand(eapSessionConfigEapMethodConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapMethodConfigCmd)
 	eapSessionConfigEapMsChapV2ConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapMsChapV2ConfigCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigEqualsCmd)
 	eapSessionConfigEapMsChapV2ConfigCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigGetPasswordCmd)
 	eapSessionConfigEapMsChapV2ConfigCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigGetUsernameCmd)
 	eapSessionConfigEapMsChapV2ConfigCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigHashCodeCmd)
+	eapSessionConfigEapMsChapV2ConfigCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapMsChapV2ConfigCmd)
 	eapSessionConfigEapSimConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapSimConfigCmd.AddCommand(eapSessionConfigEapSimConfigEqualsCmd)
 	eapSessionConfigEapSimConfigCmd.AddCommand(eapSessionConfigEapSimConfigGetAppTypeCmd)
 	eapSessionConfigEapSimConfigCmd.AddCommand(eapSessionConfigEapSimConfigGetSubIdCmd)
 	eapSessionConfigEapSimConfigCmd.AddCommand(eapSessionConfigEapSimConfigHashCodeCmd)
+	eapSessionConfigEapSimConfigCmd.AddCommand(eapSessionConfigEapSimConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapSimConfigCmd)
 	eapSessionConfigEapTtlsConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	eapSessionConfigEapTtlsConfigCmd.AddCommand(eapSessionConfigEapTtlsConfigEqualsCmd)
 	eapSessionConfigEapTtlsConfigCmd.AddCommand(eapSessionConfigEapTtlsConfigGetInnerEapSessionConfigCmd)
 	eapSessionConfigEapTtlsConfigCmd.AddCommand(eapSessionConfigEapTtlsConfigGetServerCaCertCmd)
 	eapSessionConfigEapTtlsConfigCmd.AddCommand(eapSessionConfigEapTtlsConfigHashCodeCmd)
+	eapSessionConfigEapTtlsConfigCmd.AddCommand(eapSessionConfigEapTtlsConfigToStringCmd)
 	eapCmd.AddCommand(eapSessionConfigEapTtlsConfigCmd)
 	rootCmd.AddCommand(eapCmd)
 }

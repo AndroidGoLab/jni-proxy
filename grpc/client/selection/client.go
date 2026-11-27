@@ -86,6 +86,17 @@ func (c *PageSelectionClient) WriteToParcel(ctx context.Context, handle int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PageSelectionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BoundaryClient wraps the gRPC BoundaryService client.
 type BoundaryClient struct {
 	svc pb.BoundaryServiceClient
@@ -150,4 +161,15 @@ func (c *BoundaryClient) WriteToParcel(ctx context.Context, handle int64, arg0 i
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *BoundaryClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

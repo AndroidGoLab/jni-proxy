@@ -9,6 +9,96 @@ import (
 	"google.golang.org/grpc"
 )
 
+// EphemeralPublicKeyNotFoundExceptionClient wraps the gRPC EphemeralPublicKeyNotFoundExceptionService client.
+type EphemeralPublicKeyNotFoundExceptionClient struct {
+	svc pb.EphemeralPublicKeyNotFoundExceptionServiceClient
+}
+
+// NewEphemeralPublicKeyNotFoundExceptionClient creates a new EphemeralPublicKeyNotFoundException client.
+func NewEphemeralPublicKeyNotFoundExceptionClient(cc grpc.ClientConnInterface) *EphemeralPublicKeyNotFoundExceptionClient {
+	return &EphemeralPublicKeyNotFoundExceptionClient{
+		svc: pb.NewEphemeralPublicKeyNotFoundExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *EphemeralPublicKeyNotFoundExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// NoAuthenticationKeyAvailableExceptionClient wraps the gRPC NoAuthenticationKeyAvailableExceptionService client.
+type NoAuthenticationKeyAvailableExceptionClient struct {
+	svc pb.NoAuthenticationKeyAvailableExceptionServiceClient
+}
+
+// NewNoAuthenticationKeyAvailableExceptionClient creates a new NoAuthenticationKeyAvailableException client.
+func NewNoAuthenticationKeyAvailableExceptionClient(cc grpc.ClientConnInterface) *NoAuthenticationKeyAvailableExceptionClient {
+	return &NoAuthenticationKeyAvailableExceptionClient{
+		svc: pb.NewNoAuthenticationKeyAvailableExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *NoAuthenticationKeyAvailableExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AlreadyPersonalizedExceptionClient wraps the gRPC AlreadyPersonalizedExceptionService client.
+type AlreadyPersonalizedExceptionClient struct {
+	svc pb.AlreadyPersonalizedExceptionServiceClient
+}
+
+// NewAlreadyPersonalizedExceptionClient creates a new AlreadyPersonalizedException client.
+func NewAlreadyPersonalizedExceptionClient(cc grpc.ClientConnInterface) *AlreadyPersonalizedExceptionClient {
+	return &AlreadyPersonalizedExceptionClient{
+		svc: pb.NewAlreadyPersonalizedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AlreadyPersonalizedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// PersonalizationDataClient wraps the gRPC PersonalizationDataService client.
+type PersonalizationDataClient struct {
+	svc pb.PersonalizationDataServiceClient
+}
+
+// NewPersonalizationDataClient creates a new PersonalizationData client.
+func NewPersonalizationDataClient(cc grpc.ClientConnInterface) *PersonalizationDataClient {
+	return &PersonalizationDataClient{
+		svc: pb.NewPersonalizationDataServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *PersonalizationDataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PersonalizationDataToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PersonalizationDataBuilderClient wraps the gRPC PersonalizationDataBuilderService client.
 type PersonalizationDataBuilderClient struct {
 	svc pb.PersonalizationDataBuilderServiceClient
@@ -41,6 +131,61 @@ func (c *PersonalizationDataBuilderClient) Build(ctx context.Context) (int64, er
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *PersonalizationDataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PersonalizationDataBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// SessionTranscriptMismatchExceptionClient wraps the gRPC SessionTranscriptMismatchExceptionService client.
+type SessionTranscriptMismatchExceptionClient struct {
+	svc pb.SessionTranscriptMismatchExceptionServiceClient
+}
+
+// NewSessionTranscriptMismatchExceptionClient creates a new SessionTranscriptMismatchException client.
+func NewSessionTranscriptMismatchExceptionClient(cc grpc.ClientConnInterface) *SessionTranscriptMismatchExceptionClient {
+	return &SessionTranscriptMismatchExceptionClient{
+		svc: pb.NewSessionTranscriptMismatchExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SessionTranscriptMismatchExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CipherSuiteNotSupportedExceptionClient wraps the gRPC CipherSuiteNotSupportedExceptionService client.
+type CipherSuiteNotSupportedExceptionClient struct {
+	svc pb.CipherSuiteNotSupportedExceptionServiceClient
+}
+
+// NewCipherSuiteNotSupportedExceptionClient creates a new CipherSuiteNotSupportedException client.
+func NewCipherSuiteNotSupportedExceptionClient(cc grpc.ClientConnInterface) *CipherSuiteNotSupportedExceptionClient {
+	return &CipherSuiteNotSupportedExceptionClient{
+		svc: pb.NewCipherSuiteNotSupportedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CipherSuiteNotSupportedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AccessControlProfileIdClient wraps the gRPC AccessControlProfileIdService client.
 type AccessControlProfileIdClient struct {
 	svc pb.AccessControlProfileIdServiceClient
@@ -60,6 +205,17 @@ func (c *AccessControlProfileIdClient) GetId(ctx context.Context, handle int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessControlProfileIdClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -126,6 +282,15 @@ func (c *CredentialDataResultClient) GetStaticAuthenticationData(ctx context.Con
 	resp, err := c.svc.GetStaticAuthenticationData(ctx, &pb.GetStaticAuthenticationDataRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialDataResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialDataResultToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -197,6 +362,15 @@ func (c *CredentialDataResultEntriesClient) GetStatus(ctx context.Context, arg0 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialDataResultEntriesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialDataResultEntriesToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AuthenticationKeyMetadataClient wraps the gRPC AuthenticationKeyMetadataService client.
 type AuthenticationKeyMetadataClient struct {
 	svc pb.AuthenticationKeyMetadataServiceClient
@@ -223,6 +397,15 @@ func (c *AuthenticationKeyMetadataClient) GetUsageCount(ctx context.Context) (in
 	resp, err := c.svc.GetUsageCount(ctx, &pb.GetUsageCountRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AuthenticationKeyMetadataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AuthenticationKeyMetadataToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -274,6 +457,107 @@ func (c *PresentationSessionClient) SetSessionTranscript(ctx context.Context, ar
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *PresentationSessionClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PresentationSessionToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MessageDecryptionExceptionClient wraps the gRPC MessageDecryptionExceptionService client.
+type MessageDecryptionExceptionClient struct {
+	svc pb.MessageDecryptionExceptionServiceClient
+}
+
+// NewMessageDecryptionExceptionClient creates a new MessageDecryptionException client.
+func NewMessageDecryptionExceptionClient(cc grpc.ClientConnInterface) *MessageDecryptionExceptionClient {
+	return &MessageDecryptionExceptionClient{
+		svc: pb.NewMessageDecryptionExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MessageDecryptionExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InvalidReaderSignatureExceptionClient wraps the gRPC InvalidReaderSignatureExceptionService client.
+type InvalidReaderSignatureExceptionClient struct {
+	svc pb.InvalidReaderSignatureExceptionServiceClient
+}
+
+// NewInvalidReaderSignatureExceptionClient creates a new InvalidReaderSignatureException client.
+func NewInvalidReaderSignatureExceptionClient(cc grpc.ClientConnInterface) *InvalidReaderSignatureExceptionClient {
+	return &InvalidReaderSignatureExceptionClient{
+		svc: pb.NewInvalidReaderSignatureExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InvalidReaderSignatureExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// CredentialExceptionClient wraps the gRPC CredentialExceptionService client.
+type CredentialExceptionClient struct {
+	svc pb.CredentialExceptionServiceClient
+}
+
+// NewCredentialExceptionClient creates a new CredentialException client.
+func NewCredentialExceptionClient(cc grpc.ClientConnInterface) *CredentialExceptionClient {
+	return &CredentialExceptionClient{
+		svc: pb.NewCredentialExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// InvalidRequestMessageExceptionClient wraps the gRPC InvalidRequestMessageExceptionService client.
+type InvalidRequestMessageExceptionClient struct {
+	svc pb.InvalidRequestMessageExceptionServiceClient
+}
+
+// NewInvalidRequestMessageExceptionClient creates a new InvalidRequestMessageException client.
+func NewInvalidRequestMessageExceptionClient(cc grpc.ClientConnInterface) *InvalidRequestMessageExceptionClient {
+	return &InvalidRequestMessageExceptionClient{
+		svc: pb.NewInvalidRequestMessageExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *InvalidRequestMessageExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // CredentialClient wraps the gRPC CredentialService client.
@@ -450,6 +734,15 @@ func (c *CredentialClient) Update(ctx context.Context, arg0 int64) (int64, error
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CredentialStoreClient wraps the gRPC CredentialStoreService client.
 type CredentialStoreClient struct {
 	svc pb.CredentialStoreServiceClient
@@ -517,6 +810,15 @@ func (c *CredentialStoreClient) GetSupportedDocTypes(ctx context.Context) (int64
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *CredentialStoreClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialStoreToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDirectAccessInstance calls the GetDirectAccessInstance RPC.
 func (c *CredentialStoreClient) GetDirectAccessInstance(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.GetDirectAccessInstance(ctx, &pb.GetDirectAccessInstanceRequest{
@@ -535,6 +837,27 @@ func (c *CredentialStoreClient) GetInstance(ctx context.Context, arg0 int64) (in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// AccessControlProfileClient wraps the gRPC AccessControlProfileService client.
+type AccessControlProfileClient struct {
+	svc pb.AccessControlProfileServiceClient
+}
+
+// NewAccessControlProfileClient creates a new AccessControlProfile client.
+func NewAccessControlProfileClient(cc grpc.ClientConnInterface) *AccessControlProfileClient {
+	return &AccessControlProfileClient{
+		svc: pb.NewAccessControlProfileServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessControlProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessControlProfileToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -589,6 +912,15 @@ func (c *AccessControlProfileBuilderClient) SetUserAuthenticationTimeout(ctx con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *AccessControlProfileBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.AccessControlProfileBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -687,6 +1019,15 @@ func (c *ResultDataClient) GetStatus(ctx context.Context, arg0 string, arg1 stri
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ResultDataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ResultDataToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // WritableIdentityCredentialClient wraps the gRPC WritableIdentityCredentialService client.
 type WritableIdentityCredentialClient struct {
 	svc pb.WritableIdentityCredentialServiceClient
@@ -717,6 +1058,38 @@ func (c *WritableIdentityCredentialClient) Personalize(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *WritableIdentityCredentialClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.WritableIdentityCredentialToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// UnknownAuthenticationKeyExceptionClient wraps the gRPC UnknownAuthenticationKeyExceptionService client.
+type UnknownAuthenticationKeyExceptionClient struct {
+	svc pb.UnknownAuthenticationKeyExceptionServiceClient
+}
+
+// NewUnknownAuthenticationKeyExceptionClient creates a new UnknownAuthenticationKeyException client.
+func NewUnknownAuthenticationKeyExceptionClient(cc grpc.ClientConnInterface) *UnknownAuthenticationKeyExceptionClient {
+	return &UnknownAuthenticationKeyExceptionClient{
+		svc: pb.NewUnknownAuthenticationKeyExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *UnknownAuthenticationKeyExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -774,6 +1147,15 @@ func (c *CredentialDataRequestClient) IsIncrementUseCount(ctx context.Context) (
 	resp, err := c.svc.IsIncrementUseCount(ctx, &pb.IsIncrementUseCountRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialDataRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialDataRequestToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -850,6 +1232,38 @@ func (c *CredentialDataRequestBuilderClient) SetRequestMessage(ctx context.Conte
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *CredentialDataRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.CredentialDataRequestBuilderToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// DocTypeNotSupportedExceptionClient wraps the gRPC DocTypeNotSupportedExceptionService client.
+type DocTypeNotSupportedExceptionClient struct {
+	svc pb.DocTypeNotSupportedExceptionServiceClient
+}
+
+// NewDocTypeNotSupportedExceptionClient creates a new DocTypeNotSupportedException client.
+func NewDocTypeNotSupportedExceptionClient(cc grpc.ClientConnInterface) *DocTypeNotSupportedExceptionClient {
+	return &DocTypeNotSupportedExceptionClient{
+		svc: pb.NewDocTypeNotSupportedExceptionServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *DocTypeNotSupportedExceptionClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

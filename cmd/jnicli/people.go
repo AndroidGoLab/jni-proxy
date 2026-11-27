@@ -99,6 +99,22 @@ var peopleManagerGetStatusesCmd = &cobra.Command{
 	},
 }
 
+var peopleManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var peopleConversationStatusCmd = &cobra.Command{
 	Use:   "conversation-status",
 	Short: "ConversationStatusService operations",
@@ -421,6 +437,22 @@ var peopleConversationStatusBuilderSetStartTimeMillisCmd = &cobra.Command{
 	},
 }
 
+var peopleConversationStatusBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConversationStatusBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	peopleManagerAddOrUpdateStatusCmd.Flags().String("arg0", "", "arg0 (string)")
 	peopleManagerAddOrUpdateStatusCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -432,6 +464,7 @@ func init() {
 	peopleManagerCmd.AddCommand(peopleManagerClearStatusesCmd)
 	peopleManagerGetStatusesCmd.Flags().String("arg0", "", "arg0 (string)")
 	peopleManagerCmd.AddCommand(peopleManagerGetStatusesCmd)
+	peopleManagerCmd.AddCommand(peopleManagerToStringCmd)
 	peopleCmd.AddCommand(peopleManagerCmd)
 	peopleConversationStatusCmd.AddCommand(peopleConversationStatusDescribeContentsCmd)
 	peopleConversationStatusEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -460,6 +493,7 @@ func init() {
 	peopleConversationStatusBuilderCmd.AddCommand(peopleConversationStatusBuilderSetIconCmd)
 	peopleConversationStatusBuilderSetStartTimeMillisCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	peopleConversationStatusBuilderCmd.AddCommand(peopleConversationStatusBuilderSetStartTimeMillisCmd)
+	peopleConversationStatusBuilderCmd.AddCommand(peopleConversationStatusBuilderToStringCmd)
 	peopleCmd.AddCommand(peopleConversationStatusBuilderCmd)
 	rootCmd.AddCommand(peopleCmd)
 }

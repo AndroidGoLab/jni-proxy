@@ -77,6 +77,15 @@ func (c *BleRssiRangingParamsClient) WriteToParcel(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *BleRssiRangingParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // BleRssiRangingParamsBuilderClient wraps the gRPC BleRssiRangingParamsBuilderService client.
 type BleRssiRangingParamsBuilderClient struct {
 	svc pb.BleRssiRangingParamsBuilderServiceClient
@@ -105,6 +114,15 @@ func (c *BleRssiRangingParamsBuilderClient) SetRangingUpdateRate(ctx context.Con
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *BleRssiRangingParamsBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

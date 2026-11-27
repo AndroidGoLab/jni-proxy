@@ -68,6 +68,22 @@ var datatypesPowerRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesPowerRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPowerRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesPowerRecordBuilderCmd = &cobra.Command{
 	Use:   "power-record-builder",
 	Short: "PowerRecordBuilderService operations",
@@ -159,6 +175,22 @@ var datatypesPowerRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesPowerRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPowerRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesPowerRecordPowerRecordSampleCmd = &cobra.Command{
 	Use:   "power-record-power-record-sample",
 	Short: "PowerRecordPowerRecordSampleService operations",
@@ -224,6 +256,22 @@ var datatypesPowerRecordPowerRecordSampleHashCodeCmd = &cobra.Command{
 		client := pb.NewPowerRecordPowerRecordSampleServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesPowerRecordPowerRecordSampleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPowerRecordPowerRecordSampleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -451,6 +499,22 @@ var datatypesFhirResourceBuilderSetTypeCmd = &cobra.Command{
 	},
 }
 
+var datatypesFhirResourceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFhirResourceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesIntervalRecordCmd = &cobra.Command{
 	Use:   "interval-record",
 	Short: "IntervalRecordService operations",
@@ -548,6 +612,22 @@ var datatypesIntervalRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewIntervalRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesIntervalRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntervalRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -659,6 +739,22 @@ var datatypesBloodGlucoseRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBloodGlucoseRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodGlucoseRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBloodGlucoseRecordBuilderCmd = &cobra.Command{
 	Use:   "blood-glucose-record-builder",
 	Short: "BloodGlucoseRecordBuilderService operations",
@@ -708,6 +804,64 @@ var datatypesBloodGlucoseRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodGlucoseRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodGlucoseRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodGlucoseRecordRelationToMealTypeCmd = &cobra.Command{
+	Use:   "blood-glucose-record-relation-to-meal-type",
+	Short: "BloodGlucoseRecordRelationToMealTypeService operations",
+}
+
+var datatypesBloodGlucoseRecordRelationToMealTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodGlucoseRecordRelationToMealTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodGlucoseRecordSpecimenSourceCmd = &cobra.Command{
+	Use:   "blood-glucose-record-specimen-source",
+	Short: "BloodGlucoseRecordSpecimenSourceService operations",
+}
+
+var datatypesBloodGlucoseRecordSpecimenSourceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodGlucoseRecordSpecimenSourceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -986,6 +1140,22 @@ var datatypesMedicalResourceBuilderSetTypeCmd = &cobra.Command{
 	},
 }
 
+var datatypesMedicalResourceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMedicalResourceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesWheelchairPushesRecordCmd = &cobra.Command{
 	Use:   "wheelchair-pushes-record",
 	Short: "WheelchairPushesRecordService operations",
@@ -1035,6 +1205,22 @@ var datatypesWheelchairPushesRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewWheelchairPushesRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesWheelchairPushesRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWheelchairPushesRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1126,6 +1312,22 @@ var datatypesWheelchairPushesRecordBuilderSetStartZoneOffsetCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.SetStartZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesWheelchairPushesRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWheelchairPushesRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1254,6 +1456,25 @@ var datatypesExerciseRouteWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseRouteToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseRouteServiceClient(grpcConn)
+		req := &pb.ExerciseRouteToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1435,6 +1656,22 @@ var datatypesExerciseRouteLocationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseRouteLocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseRouteLocationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesMenstruationFlowRecordCmd = &cobra.Command{
 	Use:   "menstruation-flow-record",
 	Short: "MenstruationFlowRecordService operations",
@@ -1484,6 +1721,22 @@ var datatypesMenstruationFlowRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewMenstruationFlowRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMenstruationFlowRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenstruationFlowRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1547,6 +1800,64 @@ var datatypesMenstruationFlowRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesMenstruationFlowRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenstruationFlowRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMenstruationFlowRecordMenstruationFlowTypeCmd = &cobra.Command{
+	Use:   "menstruation-flow-record-menstruation-flow-type",
+	Short: "MenstruationFlowRecordMenstruationFlowTypeService operations",
+}
+
+var datatypesMenstruationFlowRecordMenstruationFlowTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenstruationFlowRecordMenstruationFlowTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesAggregationTypeCmd = &cobra.Command{
+	Use:   "aggregation-type",
+	Short: "AggregationTypeService operations",
+}
+
+var datatypesAggregationTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAggregationTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesDistanceRecordCmd = &cobra.Command{
 	Use:   "distance-record",
 	Short: "DistanceRecordService operations",
@@ -1596,6 +1907,22 @@ var datatypesDistanceRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewDistanceRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesDistanceRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDistanceRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1694,6 +2021,22 @@ var datatypesDistanceRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesDistanceRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDistanceRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesAppInfoCmd = &cobra.Command{
 	Use:   "app-info",
 	Short: "AppInfoService operations",
@@ -1740,6 +2083,22 @@ var datatypesAppInfoGetPackageNameCmd = &cobra.Command{
 		client := pb.NewAppInfoServiceClient(grpcConn)
 		req := &pb.GetPackageNameRequest{}
 		resp, err := client.GetPackageName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesAppInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1803,6 +2162,22 @@ var datatypesRespiratoryRateRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesRespiratoryRateRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRespiratoryRateRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesRespiratoryRateRecordBuilderCmd = &cobra.Command{
 	Use:   "respiratory-rate-record-builder",
 	Short: "RespiratoryRateRecordBuilderService operations",
@@ -1859,6 +2234,22 @@ var datatypesRespiratoryRateRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesRespiratoryRateRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRespiratoryRateRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesCyclingPedalingCadenceRecordCmd = &cobra.Command{
 	Use:   "cycling-pedaling-cadence-record",
 	Short: "CyclingPedalingCadenceRecordService operations",
@@ -1908,6 +2299,22 @@ var datatypesCyclingPedalingCadenceRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewCyclingPedalingCadenceRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesCyclingPedalingCadenceRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCyclingPedalingCadenceRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2006,6 +2413,22 @@ var datatypesCyclingPedalingCadenceRecordBuilderSetStartZoneOffsetCmd = &cobra.C
 	},
 }
 
+var datatypesCyclingPedalingCadenceRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCyclingPedalingCadenceRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd = &cobra.Command{
 	Use:   "cycling-pedaling-cadence-record-cycling-pedaling-cadence-record-sample",
 	Short: "CyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleService operations",
@@ -2071,6 +2494,22 @@ var datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleHashC
 		client := pb.NewCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2150,6 +2589,22 @@ var datatypesInstantRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesInstantRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInstantRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBoneMassRecordCmd = &cobra.Command{
 	Use:   "bone-mass-record",
 	Short: "BoneMassRecordService operations",
@@ -2199,6 +2654,22 @@ var datatypesBoneMassRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewBoneMassRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBoneMassRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBoneMassRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2262,6 +2733,22 @@ var datatypesBoneMassRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesBoneMassRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBoneMassRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHydrationRecordCmd = &cobra.Command{
 	Use:   "hydration-record",
 	Short: "HydrationRecordService operations",
@@ -2311,6 +2798,22 @@ var datatypesHydrationRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewHydrationRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesHydrationRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHydrationRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2402,6 +2905,22 @@ var datatypesHydrationRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetStartZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesHydrationRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHydrationRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2554,6 +3073,22 @@ var datatypesMetadataHashCodeCmd = &cobra.Command{
 		client := pb.NewMetadataServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMetadataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2715,6 +3250,43 @@ var datatypesMetadataBuilderSetRecordingMethodCmd = &cobra.Command{
 	},
 }
 
+var datatypesMetadataBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetadataBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalCmd = &cobra.Command{
+	Use:   "exercise-completion-goal",
+	Short: "ExerciseCompletionGoalService operations",
+}
+
+var datatypesExerciseCompletionGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd = &cobra.Command{
 	Use:   "exercise-completion-goal-active-calories-burned-goal",
 	Short: "ExerciseCompletionGoalActiveCaloriesBurnedGoalService operations",
@@ -2771,6 +3343,22 @@ var datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalHashCodeCmd = &cobra.
 	},
 }
 
+var datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalActiveCaloriesBurnedGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseCompletionGoalDistanceGoalCmd = &cobra.Command{
 	Use:   "exercise-completion-goal-distance-goal",
 	Short: "ExerciseCompletionGoalDistanceGoalService operations",
@@ -2820,6 +3408,22 @@ var datatypesExerciseCompletionGoalDistanceGoalHashCodeCmd = &cobra.Command{
 		client := pb.NewExerciseCompletionGoalDistanceGoalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalDistanceGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalDistanceGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2899,6 +3503,22 @@ var datatypesExerciseCompletionGoalDistanceWithVariableRestGoalHashCodeCmd = &co
 	},
 }
 
+var datatypesExerciseCompletionGoalDistanceWithVariableRestGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalDistanceWithVariableRestGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseCompletionGoalDurationGoalCmd = &cobra.Command{
 	Use:   "exercise-completion-goal-duration-goal",
 	Short: "ExerciseCompletionGoalDurationGoalService operations",
@@ -2948,6 +3568,22 @@ var datatypesExerciseCompletionGoalDurationGoalHashCodeCmd = &cobra.Command{
 		client := pb.NewExerciseCompletionGoalDurationGoalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalDurationGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalDurationGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3011,6 +3647,22 @@ var datatypesExerciseCompletionGoalRepetitionsGoalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseCompletionGoalRepetitionsGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalRepetitionsGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseCompletionGoalStepsGoalCmd = &cobra.Command{
 	Use:   "exercise-completion-goal-steps-goal",
 	Short: "ExerciseCompletionGoalStepsGoalService operations",
@@ -3060,6 +3712,22 @@ var datatypesExerciseCompletionGoalStepsGoalHashCodeCmd = &cobra.Command{
 		client := pb.NewExerciseCompletionGoalStepsGoalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalStepsGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalStepsGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3123,6 +3791,64 @@ var datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalHashCodeCmd = &cobra.C
 	},
 }
 
+var datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalTotalCaloriesBurnedGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalUnknownGoalCmd = &cobra.Command{
+	Use:   "exercise-completion-goal-unknown-goal",
+	Short: "ExerciseCompletionGoalUnknownGoalService operations",
+}
+
+var datatypesExerciseCompletionGoalUnknownGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalUnknownGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseCompletionGoalUnspecifiedGoalCmd = &cobra.Command{
+	Use:   "exercise-completion-goal-unspecified-goal",
+	Short: "ExerciseCompletionGoalUnspecifiedGoalService operations",
+}
+
+var datatypesExerciseCompletionGoalUnspecifiedGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseCompletionGoalUnspecifiedGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesActivityIntensityRecordCmd = &cobra.Command{
 	Use:   "activity-intensity-record",
 	Short: "ActivityIntensityRecordService operations",
@@ -3172,6 +3898,22 @@ var datatypesActivityIntensityRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewActivityIntensityRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesActivityIntensityRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityIntensityRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3238,6 +3980,22 @@ var datatypesActivityIntensityRecordBuilderSetStartZoneOffsetCmd = &cobra.Comman
 	},
 }
 
+var datatypesActivityIntensityRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActivityIntensityRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesStepsRecordCmd = &cobra.Command{
 	Use:   "steps-record",
 	Short: "StepsRecordService operations",
@@ -3287,6 +4045,22 @@ var datatypesStepsRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewStepsRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesStepsRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStepsRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3385,6 +4159,22 @@ var datatypesStepsRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesStepsRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStepsRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHeartRateRecordCmd = &cobra.Command{
 	Use:   "heart-rate-record",
 	Short: "HeartRateRecordService operations",
@@ -3434,6 +4224,22 @@ var datatypesHeartRateRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewHeartRateRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesHeartRateRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeartRateRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3532,6 +4338,22 @@ var datatypesHeartRateRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesHeartRateRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeartRateRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHeartRateRecordHeartRateSampleCmd = &cobra.Command{
 	Use:   "heart-rate-record-heart-rate-sample",
 	Short: "HeartRateRecordHeartRateSampleService operations",
@@ -3604,6 +4426,22 @@ var datatypesHeartRateRecordHeartRateSampleHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesHeartRateRecordHeartRateSampleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeartRateRecordHeartRateSampleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBodyFatRecordCmd = &cobra.Command{
 	Use:   "body-fat-record",
 	Short: "BodyFatRecordService operations",
@@ -3660,6 +4498,22 @@ var datatypesBodyFatRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBodyFatRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyFatRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBodyFatRecordBuilderCmd = &cobra.Command{
 	Use:   "body-fat-record-builder",
 	Short: "BodyFatRecordBuilderService operations",
@@ -3709,6 +4563,22 @@ var datatypesBodyFatRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBodyFatRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyFatRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3829,6 +4699,22 @@ var datatypesPlannedExerciseStepHashCodeCmd = &cobra.Command{
 		client := pb.NewPlannedExerciseStepServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesPlannedExerciseStepToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseStepServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3968,6 +4854,22 @@ var datatypesPlannedExerciseStepBuilderSetExerciseTypeCmd = &cobra.Command{
 	},
 }
 
+var datatypesPlannedExerciseStepBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseStepBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBasalMetabolicRateRecordCmd = &cobra.Command{
 	Use:   "basal-metabolic-rate-record",
 	Short: "BasalMetabolicRateRecordService operations",
@@ -4017,6 +4919,22 @@ var datatypesBasalMetabolicRateRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewBasalMetabolicRateRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBasalMetabolicRateRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBasalMetabolicRateRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4080,6 +4998,22 @@ var datatypesBasalMetabolicRateRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesBasalMetabolicRateRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBasalMetabolicRateRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHeightRecordCmd = &cobra.Command{
 	Use:   "height-record",
 	Short: "HeightRecordService operations",
@@ -4129,6 +5063,22 @@ var datatypesHeightRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewHeightRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesHeightRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeightRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4192,6 +5142,22 @@ var datatypesHeightRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesHeightRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeightRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesElevationGainedRecordCmd = &cobra.Command{
 	Use:   "elevation-gained-record",
 	Short: "ElevationGainedRecordService operations",
@@ -4241,6 +5207,22 @@ var datatypesElevationGainedRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewElevationGainedRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesElevationGainedRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElevationGainedRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4339,6 +5321,64 @@ var datatypesElevationGainedRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesElevationGainedRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewElevationGainedRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBodyTemperatureMeasurementLocationCmd = &cobra.Command{
+	Use:   "body-temperature-measurement-location",
+	Short: "BodyTemperatureMeasurementLocationService operations",
+}
+
+var datatypesBodyTemperatureMeasurementLocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyTemperatureMeasurementLocationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseSessionTypeCmd = &cobra.Command{
+	Use:   "exercise-session-type",
+	Short: "ExerciseSessionTypeService operations",
+}
+
+var datatypesExerciseSessionTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSessionTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSpeedRecordCmd = &cobra.Command{
 	Use:   "speed-record",
 	Short: "SpeedRecordService operations",
@@ -4388,6 +5428,22 @@ var datatypesSpeedRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewSpeedRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSpeedRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpeedRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4486,6 +5542,22 @@ var datatypesSpeedRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesSpeedRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpeedRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSpeedRecordSpeedRecordSampleCmd = &cobra.Command{
 	Use:   "speed-record-speed-record-sample",
 	Short: "SpeedRecordSpeedRecordSampleService operations",
@@ -4551,6 +5623,43 @@ var datatypesSpeedRecordSpeedRecordSampleHashCodeCmd = &cobra.Command{
 		client := pb.NewSpeedRecordSpeedRecordSampleServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSpeedRecordSpeedRecordSampleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSpeedRecordSpeedRecordSampleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseSegmentTypeCmd = &cobra.Command{
+	Use:   "exercise-segment-type",
+	Short: "ExerciseSegmentTypeService operations",
+}
+
+var datatypesExerciseSegmentTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSegmentTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4630,6 +5739,22 @@ var datatypesBasalBodyTemperatureRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBasalBodyTemperatureRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBasalBodyTemperatureRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBasalBodyTemperatureRecordBuilderCmd = &cobra.Command{
 	Use:   "basal-body-temperature-record-builder",
 	Short: "BasalBodyTemperatureRecordBuilderService operations",
@@ -4679,6 +5804,22 @@ var datatypesBasalBodyTemperatureRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBasalBodyTemperatureRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBasalBodyTemperatureRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4790,6 +5931,22 @@ var datatypesExerciseSegmentHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseSegmentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSegmentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseSegmentBuilderCmd = &cobra.Command{
 	Use:   "exercise-segment-builder",
 	Short: "ExerciseSegmentBuilderService operations",
@@ -4823,6 +5980,22 @@ var datatypesExerciseSegmentBuilderSetRepetitionsCountCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetRepetitionsCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseSegmentBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSegmentBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5155,6 +6328,22 @@ var datatypesMedicalDataSourceBuilderSetPackageNameCmd = &cobra.Command{
 	},
 }
 
+var datatypesMedicalDataSourceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMedicalDataSourceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesMenstruationPeriodRecordCmd = &cobra.Command{
 	Use:   "menstruation-period-record",
 	Short: "MenstruationPeriodRecordService operations",
@@ -5188,6 +6377,22 @@ var datatypesMenstruationPeriodRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewMenstruationPeriodRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMenstruationPeriodRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenstruationPeriodRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5279,6 +6484,22 @@ var datatypesMenstruationPeriodRecordBuilderSetStartZoneOffsetCmd = &cobra.Comma
 			req.Arg0 = v
 		}
 		resp, err := client.SetStartZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMenstruationPeriodRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMenstruationPeriodRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5447,6 +6668,22 @@ var datatypesPlannedExerciseSessionRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewPlannedExerciseSessionRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesPlannedExerciseSessionRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseSessionRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5694,6 +6931,22 @@ var datatypesPlannedExerciseSessionRecordBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var datatypesPlannedExerciseSessionRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseSessionRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHeartRateVariabilityRmssdRecordCmd = &cobra.Command{
 	Use:   "heart-rate-variability-rmssd-record",
 	Short: "HeartRateVariabilityRmssdRecordService operations",
@@ -5750,6 +7003,22 @@ var datatypesHeartRateVariabilityRmssdRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesHeartRateVariabilityRmssdRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeartRateVariabilityRmssdRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesHeartRateVariabilityRmssdRecordBuilderCmd = &cobra.Command{
 	Use:   "heart-rate-variability-rmssd-record-builder",
 	Short: "HeartRateVariabilityRmssdRecordBuilderService operations",
@@ -5799,6 +7068,22 @@ var datatypesHeartRateVariabilityRmssdRecordBuilderSetZoneOffsetCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesHeartRateVariabilityRmssdRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeartRateVariabilityRmssdRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5894,6 +7179,22 @@ var datatypesExerciseLapHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseLapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseLapServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseLapBuilderCmd = &cobra.Command{
 	Use:   "exercise-lap-builder",
 	Short: "ExerciseLapBuilderService operations",
@@ -5927,6 +7228,22 @@ var datatypesExerciseLapBuilderSetLengthCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetLength(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExerciseLapBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseLapBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5990,6 +7307,22 @@ var datatypesDataOriginHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesDataOriginToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataOriginServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesDataOriginBuilderCmd = &cobra.Command{
 	Use:   "data-origin-builder",
 	Short: "DataOriginBuilderService operations",
@@ -6023,6 +7356,22 @@ var datatypesDataOriginBuilderSetPackageNameCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetPackageName(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesDataOriginBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataOriginBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6102,6 +7451,22 @@ var datatypesBodyTemperatureRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBodyTemperatureRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyTemperatureRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBodyTemperatureRecordBuilderCmd = &cobra.Command{
 	Use:   "body-temperature-record-builder",
 	Short: "BodyTemperatureRecordBuilderService operations",
@@ -6151,6 +7516,22 @@ var datatypesBodyTemperatureRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBodyTemperatureRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyTemperatureRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6230,6 +7611,22 @@ var datatypesCervicalMucusRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesCervicalMucusRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCervicalMucusRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesCervicalMucusRecordBuilderCmd = &cobra.Command{
 	Use:   "cervical-mucus-record-builder",
 	Short: "CervicalMucusRecordBuilderService operations",
@@ -6279,6 +7676,64 @@ var datatypesCervicalMucusRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesCervicalMucusRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCervicalMucusRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesCervicalMucusRecordCervicalMucusAppearanceCmd = &cobra.Command{
+	Use:   "cervical-mucus-record-cervical-mucus-appearance",
+	Short: "CervicalMucusRecordCervicalMucusAppearanceService operations",
+}
+
+var datatypesCervicalMucusRecordCervicalMucusAppearanceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCervicalMucusRecordCervicalMucusAppearanceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesCervicalMucusRecordCervicalMucusSensationCmd = &cobra.Command{
+	Use:   "cervical-mucus-record-cervical-mucus-sensation",
+	Short: "CervicalMucusRecordCervicalMucusSensationService operations",
+}
+
+var datatypesCervicalMucusRecordCervicalMucusSensationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCervicalMucusRecordCervicalMucusSensationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7023,6 +8478,22 @@ var datatypesNutritionRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewNutritionRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesNutritionRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNutritionRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7957,6 +9428,22 @@ var datatypesNutritionRecordBuilderSetZincCmd = &cobra.Command{
 	},
 }
 
+var datatypesNutritionRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNutritionRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesDeviceCmd = &cobra.Command{
 	Use:   "device",
 	Short: "DeviceService operations",
@@ -8045,6 +9532,22 @@ var datatypesDeviceHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesDeviceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesDeviceBuilderCmd = &cobra.Command{
 	Use:   "device-builder",
 	Short: "DeviceBuilderService operations",
@@ -8116,6 +9619,22 @@ var datatypesDeviceBuilderSetTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesDeviceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8291,6 +9810,22 @@ var datatypesExerciseSessionRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseSessionRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSessionRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExerciseSessionRecordBuilderCmd = &cobra.Command{
 	Use:   "exercise-session-record-builder",
 	Short: "ExerciseSessionRecordBuilderService operations",
@@ -8458,6 +9993,64 @@ var datatypesExerciseSessionRecordBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var datatypesExerciseSessionRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExerciseSessionRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExercisePerformanceGoalCmd = &cobra.Command{
+	Use:   "exercise-performance-goal",
+	Short: "ExercisePerformanceGoalService operations",
+}
+
+var datatypesExercisePerformanceGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExercisePerformanceGoalAmrapGoalCmd = &cobra.Command{
+	Use:   "exercise-performance-goal-amrap-goal",
+	Short: "ExercisePerformanceGoalAmrapGoalService operations",
+}
+
+var datatypesExercisePerformanceGoalAmrapGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalAmrapGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExercisePerformanceGoalCadenceGoalCmd = &cobra.Command{
 	Use:   "exercise-performance-goal-cadence-goal",
 	Short: "ExercisePerformanceGoalCadenceGoalService operations",
@@ -8523,6 +10116,22 @@ var datatypesExercisePerformanceGoalCadenceGoalHashCodeCmd = &cobra.Command{
 		client := pb.NewExercisePerformanceGoalCadenceGoalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExercisePerformanceGoalCadenceGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalCadenceGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8602,6 +10211,22 @@ var datatypesExercisePerformanceGoalHeartRateGoalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExercisePerformanceGoalHeartRateGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalHeartRateGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExercisePerformanceGoalPowerGoalCmd = &cobra.Command{
 	Use:   "exercise-performance-goal-power-goal",
 	Short: "ExercisePerformanceGoalPowerGoalService operations",
@@ -8674,6 +10299,22 @@ var datatypesExercisePerformanceGoalPowerGoalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExercisePerformanceGoalPowerGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalPowerGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd = &cobra.Command{
 	Use:   "exercise-performance-goal-rate-of-perceived-exertion-goal",
 	Short: "ExercisePerformanceGoalRateOfPerceivedExertionGoalService operations",
@@ -8723,6 +10364,22 @@ var datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalHashCodeCmd = &co
 		client := pb.NewExercisePerformanceGoalRateOfPerceivedExertionGoalServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalRateOfPerceivedExertionGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8802,6 +10459,43 @@ var datatypesExercisePerformanceGoalSpeedGoalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExercisePerformanceGoalSpeedGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalSpeedGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesExercisePerformanceGoalUnknownGoalCmd = &cobra.Command{
+	Use:   "exercise-performance-goal-unknown-goal",
+	Short: "ExercisePerformanceGoalUnknownGoalService operations",
+}
+
+var datatypesExercisePerformanceGoalUnknownGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalUnknownGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesExercisePerformanceGoalWeightGoalCmd = &cobra.Command{
 	Use:   "exercise-performance-goal-weight-goal",
 	Short: "ExercisePerformanceGoalWeightGoalService operations",
@@ -8858,6 +10552,22 @@ var datatypesExercisePerformanceGoalWeightGoalHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesExercisePerformanceGoalWeightGoalToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExercisePerformanceGoalWeightGoalServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesFloorsClimbedRecordCmd = &cobra.Command{
 	Use:   "floors-climbed-record",
 	Short: "FloorsClimbedRecordService operations",
@@ -8907,6 +10617,22 @@ var datatypesFloorsClimbedRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewFloorsClimbedRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesFloorsClimbedRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloorsClimbedRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9005,6 +10731,22 @@ var datatypesFloorsClimbedRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesFloorsClimbedRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFloorsClimbedRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesOxygenSaturationRecordCmd = &cobra.Command{
 	Use:   "oxygen-saturation-record",
 	Short: "OxygenSaturationRecordService operations",
@@ -9054,6 +10796,22 @@ var datatypesOxygenSaturationRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewOxygenSaturationRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesOxygenSaturationRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOxygenSaturationRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9117,6 +10875,22 @@ var datatypesOxygenSaturationRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesOxygenSaturationRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOxygenSaturationRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesIntermenstrualBleedingRecordCmd = &cobra.Command{
 	Use:   "intermenstrual-bleeding-record",
 	Short: "IntermenstrualBleedingRecordService operations",
@@ -9150,6 +10924,22 @@ var datatypesIntermenstrualBleedingRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewIntermenstrualBleedingRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesIntermenstrualBleedingRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntermenstrualBleedingRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9213,6 +11003,22 @@ var datatypesIntermenstrualBleedingRecordBuilderSetZoneOffsetCmd = &cobra.Comman
 	},
 }
 
+var datatypesIntermenstrualBleedingRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewIntermenstrualBleedingRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesRecordCmd = &cobra.Command{
 	Use:   "record",
 	Short: "RecordService operations",
@@ -9262,6 +11068,22 @@ var datatypesRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9325,6 +11147,22 @@ var datatypesLeanBodyMassRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesLeanBodyMassRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeanBodyMassRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesLeanBodyMassRecordBuilderCmd = &cobra.Command{
 	Use:   "lean-body-mass-record-builder",
 	Short: "LeanBodyMassRecordBuilderService operations",
@@ -9374,6 +11212,22 @@ var datatypesLeanBodyMassRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesLeanBodyMassRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeanBodyMassRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9462,6 +11316,22 @@ var datatypesSleepSessionRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewSleepSessionRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSleepSessionRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSleepSessionRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9598,6 +11468,22 @@ var datatypesSleepSessionRecordBuilderSetTitleCmd = &cobra.Command{
 	},
 }
 
+var datatypesSleepSessionRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSleepSessionRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSleepSessionRecordStageCmd = &cobra.Command{
 	Use:   "sleep-session-record-stage",
 	Short: "SleepSessionRecordStageService operations",
@@ -9686,6 +11572,43 @@ var datatypesSleepSessionRecordStageHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesSleepSessionRecordStageToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSleepSessionRecordStageServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSleepSessionRecordStageTypeCmd = &cobra.Command{
+	Use:   "sleep-session-record-stage-type",
+	Short: "SleepSessionRecordStageTypeService operations",
+}
+
+var datatypesSleepSessionRecordStageTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSleepSessionRecordStageTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSkinTemperatureRecordCmd = &cobra.Command{
 	Use:   "skin-temperature-record",
 	Short: "SkinTemperatureRecordService operations",
@@ -9767,6 +11690,22 @@ var datatypesSkinTemperatureRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewSkinTemperatureRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSkinTemperatureRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSkinTemperatureRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9903,6 +11842,22 @@ var datatypesSkinTemperatureRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesSkinTemperatureRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSkinTemperatureRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSkinTemperatureRecordDeltaCmd = &cobra.Command{
 	Use:   "skin-temperature-record-delta",
 	Short: "SkinTemperatureRecordDeltaService operations",
@@ -9975,6 +11930,22 @@ var datatypesSkinTemperatureRecordDeltaHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesSkinTemperatureRecordDeltaToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSkinTemperatureRecordDeltaServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBodyWaterMassRecordCmd = &cobra.Command{
 	Use:   "body-water-mass-record",
 	Short: "BodyWaterMassRecordService operations",
@@ -10031,6 +12002,22 @@ var datatypesBodyWaterMassRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBodyWaterMassRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyWaterMassRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBodyWaterMassRecordBuilderCmd = &cobra.Command{
 	Use:   "body-water-mass-record-builder",
 	Short: "BodyWaterMassRecordBuilderService operations",
@@ -10080,6 +12067,22 @@ var datatypesBodyWaterMassRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBodyWaterMassRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBodyWaterMassRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10168,6 +12171,22 @@ var datatypesPlannedExerciseBlockHashCodeCmd = &cobra.Command{
 		client := pb.NewPlannedExerciseBlockServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesPlannedExerciseBlockToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseBlockServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10269,6 +12288,22 @@ var datatypesPlannedExerciseBlockBuilderSetRepetitionsCmd = &cobra.Command{
 	},
 }
 
+var datatypesPlannedExerciseBlockBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPlannedExerciseBlockBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesTotalCaloriesBurnedRecordCmd = &cobra.Command{
 	Use:   "total-calories-burned-record",
 	Short: "TotalCaloriesBurnedRecordService operations",
@@ -10318,6 +12353,22 @@ var datatypesTotalCaloriesBurnedRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewTotalCaloriesBurnedRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesTotalCaloriesBurnedRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTotalCaloriesBurnedRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10409,6 +12460,22 @@ var datatypesTotalCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd = &cobra.Comm
 			req.Arg0 = v
 		}
 		resp, err := client.SetStartZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesTotalCaloriesBurnedRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTotalCaloriesBurnedRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10593,6 +12660,27 @@ var datatypesFhirVersionParseFhirVersionCmd = &cobra.Command{
 	},
 }
 
+var datatypesMealTypeCmd = &cobra.Command{
+	Use:   "meal-type",
+	Short: "MealTypeService operations",
+}
+
+var datatypesMealTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMealTypeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesStepsCadenceRecordCmd = &cobra.Command{
 	Use:   "steps-cadence-record",
 	Short: "StepsCadenceRecordService operations",
@@ -10642,6 +12730,22 @@ var datatypesStepsCadenceRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewStepsCadenceRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesStepsCadenceRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStepsCadenceRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10740,6 +12844,22 @@ var datatypesStepsCadenceRecordBuilderSetStartZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesStepsCadenceRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStepsCadenceRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd = &cobra.Command{
 	Use:   "steps-cadence-record-steps-cadence-record-sample",
 	Short: "StepsCadenceRecordStepsCadenceRecordSampleService operations",
@@ -10805,6 +12925,22 @@ var datatypesStepsCadenceRecordStepsCadenceRecordSampleHashCodeCmd = &cobra.Comm
 		client := pb.NewStepsCadenceRecordStepsCadenceRecordSampleServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesStepsCadenceRecordStepsCadenceRecordSampleToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStepsCadenceRecordStepsCadenceRecordSampleServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10884,6 +13020,22 @@ var datatypesVo2MaxRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesVo2MaxRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVo2MaxRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesVo2MaxRecordBuilderCmd = &cobra.Command{
 	Use:   "vo2max-record-builder",
 	Short: "Vo2MaxRecordBuilderService operations",
@@ -10933,6 +13085,43 @@ var datatypesVo2MaxRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesVo2MaxRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVo2MaxRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesVo2MaxRecordVo2MaxMeasurementMethodCmd = &cobra.Command{
+	Use:   "vo2max-record-vo2max-measurement-method",
+	Short: "Vo2MaxRecordVo2MaxMeasurementMethodService operations",
+}
+
+var datatypesVo2MaxRecordVo2MaxMeasurementMethodToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVo2MaxRecordVo2MaxMeasurementMethodServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -10996,6 +13185,22 @@ var datatypesWeightRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesWeightRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWeightRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesWeightRecordBuilderCmd = &cobra.Command{
 	Use:   "weight-record-builder",
 	Short: "WeightRecordBuilderService operations",
@@ -11045,6 +13250,22 @@ var datatypesWeightRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesWeightRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewWeightRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11108,6 +13329,22 @@ var datatypesRestingHeartRateRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesRestingHeartRateRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRestingHeartRateRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesRestingHeartRateRecordBuilderCmd = &cobra.Command{
 	Use:   "resting-heart-rate-record-builder",
 	Short: "RestingHeartRateRecordBuilderService operations",
@@ -11164,6 +13401,22 @@ var datatypesRestingHeartRateRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesRestingHeartRateRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRestingHeartRateRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesActiveCaloriesBurnedRecordCmd = &cobra.Command{
 	Use:   "active-calories-burned-record",
 	Short: "ActiveCaloriesBurnedRecordService operations",
@@ -11213,6 +13466,22 @@ var datatypesActiveCaloriesBurnedRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewActiveCaloriesBurnedRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesActiveCaloriesBurnedRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActiveCaloriesBurnedRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11311,6 +13580,22 @@ var datatypesActiveCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd = &cobra.Com
 	},
 }
 
+var datatypesActiveCaloriesBurnedRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewActiveCaloriesBurnedRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesMindfulnessSessionRecordCmd = &cobra.Command{
 	Use:   "mindfulness-session-record",
 	Short: "MindfulnessSessionRecordService operations",
@@ -11392,6 +13677,22 @@ var datatypesMindfulnessSessionRecordHashCodeCmd = &cobra.Command{
 		client := pb.NewMindfulnessSessionRecordServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMindfulnessSessionRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMindfulnessSessionRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11489,6 +13790,22 @@ var datatypesMindfulnessSessionRecordBuilderSetTitleCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTitle(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesMindfulnessSessionRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMindfulnessSessionRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11600,6 +13917,64 @@ var datatypesBloodPressureRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesBloodPressureRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodPressureRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodPressureRecordBloodPressureMeasurementLocationCmd = &cobra.Command{
+	Use:   "blood-pressure-record-blood-pressure-measurement-location",
+	Short: "BloodPressureRecordBloodPressureMeasurementLocationService operations",
+}
+
+var datatypesBloodPressureRecordBloodPressureMeasurementLocationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodPressureRecordBloodPressureMeasurementLocationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodPressureRecordBodyPositionCmd = &cobra.Command{
+	Use:   "blood-pressure-record-body-position",
+	Short: "BloodPressureRecordBodyPositionService operations",
+}
+
+var datatypesBloodPressureRecordBodyPositionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodPressureRecordBodyPositionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesBloodPressureRecordBuilderCmd = &cobra.Command{
 	Use:   "blood-pressure-record-builder",
 	Short: "BloodPressureRecordBuilderService operations",
@@ -11649,6 +14024,22 @@ var datatypesBloodPressureRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesBloodPressureRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBloodPressureRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11712,6 +14103,22 @@ var datatypesSexualActivityRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesSexualActivityRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSexualActivityRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesSexualActivityRecordBuilderCmd = &cobra.Command{
 	Use:   "sexual-activity-record-builder",
 	Short: "SexualActivityRecordBuilderService operations",
@@ -11761,6 +14168,43 @@ var datatypesSexualActivityRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetZoneOffset(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSexualActivityRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSexualActivityRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesSexualActivityRecordSexualActivityProtectionUsedCmd = &cobra.Command{
+	Use:   "sexual-activity-record-sexual-activity-protection-used",
+	Short: "SexualActivityRecordSexualActivityProtectionUsedService operations",
+}
+
+var datatypesSexualActivityRecordSexualActivityProtectionUsedToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSexualActivityRecordSexualActivityProtectionUsedServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -11824,6 +14268,22 @@ var datatypesOvulationTestRecordHashCodeCmd = &cobra.Command{
 	},
 }
 
+var datatypesOvulationTestRecordToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOvulationTestRecordServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var datatypesOvulationTestRecordBuilderCmd = &cobra.Command{
 	Use:   "ovulation-test-record-builder",
 	Short: "OvulationTestRecordBuilderService operations",
@@ -11880,11 +14340,49 @@ var datatypesOvulationTestRecordBuilderSetZoneOffsetCmd = &cobra.Command{
 	},
 }
 
+var datatypesOvulationTestRecordBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOvulationTestRecordBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var datatypesOvulationTestRecordOvulationTestResultCmd = &cobra.Command{
+	Use:   "ovulation-test-record-ovulation-test-result",
+	Short: "OvulationTestRecordOvulationTestResultService operations",
+}
+
+var datatypesOvulationTestRecordOvulationTestResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOvulationTestRecordOvulationTestResultServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	datatypesPowerRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPowerRecordCmd.AddCommand(datatypesPowerRecordEqualsCmd)
 	datatypesPowerRecordCmd.AddCommand(datatypesPowerRecordGetSamplesCmd)
 	datatypesPowerRecordCmd.AddCommand(datatypesPowerRecordHashCodeCmd)
+	datatypesPowerRecordCmd.AddCommand(datatypesPowerRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesPowerRecordCmd)
 	datatypesPowerRecordBuilderCmd.AddCommand(datatypesPowerRecordBuilderBuildCmd)
 	datatypesPowerRecordBuilderCmd.AddCommand(datatypesPowerRecordBuilderClearEndZoneOffsetCmd)
@@ -11893,12 +14391,14 @@ func init() {
 	datatypesPowerRecordBuilderCmd.AddCommand(datatypesPowerRecordBuilderSetEndZoneOffsetCmd)
 	datatypesPowerRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPowerRecordBuilderCmd.AddCommand(datatypesPowerRecordBuilderSetStartZoneOffsetCmd)
+	datatypesPowerRecordBuilderCmd.AddCommand(datatypesPowerRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesPowerRecordBuilderCmd)
 	datatypesPowerRecordPowerRecordSampleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPowerRecordPowerRecordSampleCmd.AddCommand(datatypesPowerRecordPowerRecordSampleEqualsCmd)
 	datatypesPowerRecordPowerRecordSampleCmd.AddCommand(datatypesPowerRecordPowerRecordSampleGetPowerCmd)
 	datatypesPowerRecordPowerRecordSampleCmd.AddCommand(datatypesPowerRecordPowerRecordSampleGetTimeCmd)
 	datatypesPowerRecordPowerRecordSampleCmd.AddCommand(datatypesPowerRecordPowerRecordSampleHashCodeCmd)
+	datatypesPowerRecordPowerRecordSampleCmd.AddCommand(datatypesPowerRecordPowerRecordSampleToStringCmd)
 	datatypesCmd.AddCommand(datatypesPowerRecordPowerRecordSampleCmd)
 	datatypesFhirResourceCmd.AddCommand(datatypesFhirResourceDescribeContentsCmd)
 	datatypesFhirResourceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -11919,6 +14419,7 @@ func init() {
 	datatypesFhirResourceBuilderCmd.AddCommand(datatypesFhirResourceBuilderSetIdCmd)
 	datatypesFhirResourceBuilderSetTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesFhirResourceBuilderCmd.AddCommand(datatypesFhirResourceBuilderSetTypeCmd)
+	datatypesFhirResourceBuilderCmd.AddCommand(datatypesFhirResourceBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesFhirResourceBuilderCmd)
 	datatypesIntervalRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesIntervalRecordCmd.AddCommand(datatypesIntervalRecordEqualsCmd)
@@ -11927,6 +14428,7 @@ func init() {
 	datatypesIntervalRecordCmd.AddCommand(datatypesIntervalRecordGetStartTimeCmd)
 	datatypesIntervalRecordCmd.AddCommand(datatypesIntervalRecordGetStartZoneOffsetCmd)
 	datatypesIntervalRecordCmd.AddCommand(datatypesIntervalRecordHashCodeCmd)
+	datatypesIntervalRecordCmd.AddCommand(datatypesIntervalRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesIntervalRecordCmd)
 	datatypesBloodGlucoseRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBloodGlucoseRecordCmd.AddCommand(datatypesBloodGlucoseRecordEqualsCmd)
@@ -11935,12 +14437,18 @@ func init() {
 	datatypesBloodGlucoseRecordCmd.AddCommand(datatypesBloodGlucoseRecordGetRelationToMealCmd)
 	datatypesBloodGlucoseRecordCmd.AddCommand(datatypesBloodGlucoseRecordGetSpecimenSourceCmd)
 	datatypesBloodGlucoseRecordCmd.AddCommand(datatypesBloodGlucoseRecordHashCodeCmd)
+	datatypesBloodGlucoseRecordCmd.AddCommand(datatypesBloodGlucoseRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBloodGlucoseRecordCmd)
 	datatypesBloodGlucoseRecordBuilderCmd.AddCommand(datatypesBloodGlucoseRecordBuilderBuildCmd)
 	datatypesBloodGlucoseRecordBuilderCmd.AddCommand(datatypesBloodGlucoseRecordBuilderClearZoneOffsetCmd)
 	datatypesBloodGlucoseRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBloodGlucoseRecordBuilderCmd.AddCommand(datatypesBloodGlucoseRecordBuilderSetZoneOffsetCmd)
+	datatypesBloodGlucoseRecordBuilderCmd.AddCommand(datatypesBloodGlucoseRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBloodGlucoseRecordBuilderCmd)
+	datatypesBloodGlucoseRecordRelationToMealTypeCmd.AddCommand(datatypesBloodGlucoseRecordRelationToMealTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesBloodGlucoseRecordRelationToMealTypeCmd)
+	datatypesBloodGlucoseRecordSpecimenSourceCmd.AddCommand(datatypesBloodGlucoseRecordSpecimenSourceToStringCmd)
+	datatypesCmd.AddCommand(datatypesBloodGlucoseRecordSpecimenSourceCmd)
 	datatypesMedicalResourceCmd.AddCommand(datatypesMedicalResourceDescribeContentsCmd)
 	datatypesMedicalResourceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMedicalResourceCmd.AddCommand(datatypesMedicalResourceEqualsCmd)
@@ -11964,11 +14472,13 @@ func init() {
 	datatypesMedicalResourceBuilderCmd.AddCommand(datatypesMedicalResourceBuilderSetFhirVersionCmd)
 	datatypesMedicalResourceBuilderSetTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesMedicalResourceBuilderCmd.AddCommand(datatypesMedicalResourceBuilderSetTypeCmd)
+	datatypesMedicalResourceBuilderCmd.AddCommand(datatypesMedicalResourceBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMedicalResourceBuilderCmd)
 	datatypesWheelchairPushesRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesWheelchairPushesRecordCmd.AddCommand(datatypesWheelchairPushesRecordEqualsCmd)
 	datatypesWheelchairPushesRecordCmd.AddCommand(datatypesWheelchairPushesRecordGetCountCmd)
 	datatypesWheelchairPushesRecordCmd.AddCommand(datatypesWheelchairPushesRecordHashCodeCmd)
+	datatypesWheelchairPushesRecordCmd.AddCommand(datatypesWheelchairPushesRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesWheelchairPushesRecordCmd)
 	datatypesWheelchairPushesRecordBuilderCmd.AddCommand(datatypesWheelchairPushesRecordBuilderBuildCmd)
 	datatypesWheelchairPushesRecordBuilderCmd.AddCommand(datatypesWheelchairPushesRecordBuilderClearEndZoneOffsetCmd)
@@ -11977,6 +14487,7 @@ func init() {
 	datatypesWheelchairPushesRecordBuilderCmd.AddCommand(datatypesWheelchairPushesRecordBuilderSetEndZoneOffsetCmd)
 	datatypesWheelchairPushesRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesWheelchairPushesRecordBuilderCmd.AddCommand(datatypesWheelchairPushesRecordBuilderSetStartZoneOffsetCmd)
+	datatypesWheelchairPushesRecordBuilderCmd.AddCommand(datatypesWheelchairPushesRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesWheelchairPushesRecordBuilderCmd)
 	datatypesExerciseRouteNewExerciseRouteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseRouteCmd.AddCommand(datatypesExerciseRouteNewExerciseRouteCmd)
@@ -11993,6 +14504,8 @@ func init() {
 	datatypesExerciseRouteWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseRouteWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	datatypesExerciseRouteCmd.AddCommand(datatypesExerciseRouteWriteToParcelCmd)
+	datatypesExerciseRouteToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	datatypesExerciseRouteCmd.AddCommand(datatypesExerciseRouteToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseRouteCmd)
 	datatypesExerciseRouteLocationCmd.AddCommand(datatypesExerciseRouteLocationDescribeContentsCmd)
 	datatypesExerciseRouteLocationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12007,21 +14520,29 @@ func init() {
 	datatypesExerciseRouteLocationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseRouteLocationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	datatypesExerciseRouteLocationCmd.AddCommand(datatypesExerciseRouteLocationWriteToParcelCmd)
+	datatypesExerciseRouteLocationCmd.AddCommand(datatypesExerciseRouteLocationToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseRouteLocationCmd)
 	datatypesMenstruationFlowRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMenstruationFlowRecordCmd.AddCommand(datatypesMenstruationFlowRecordEqualsCmd)
 	datatypesMenstruationFlowRecordCmd.AddCommand(datatypesMenstruationFlowRecordGetFlowCmd)
 	datatypesMenstruationFlowRecordCmd.AddCommand(datatypesMenstruationFlowRecordHashCodeCmd)
+	datatypesMenstruationFlowRecordCmd.AddCommand(datatypesMenstruationFlowRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesMenstruationFlowRecordCmd)
 	datatypesMenstruationFlowRecordBuilderCmd.AddCommand(datatypesMenstruationFlowRecordBuilderBuildCmd)
 	datatypesMenstruationFlowRecordBuilderCmd.AddCommand(datatypesMenstruationFlowRecordBuilderClearZoneOffsetCmd)
 	datatypesMenstruationFlowRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMenstruationFlowRecordBuilderCmd.AddCommand(datatypesMenstruationFlowRecordBuilderSetZoneOffsetCmd)
+	datatypesMenstruationFlowRecordBuilderCmd.AddCommand(datatypesMenstruationFlowRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMenstruationFlowRecordBuilderCmd)
+	datatypesMenstruationFlowRecordMenstruationFlowTypeCmd.AddCommand(datatypesMenstruationFlowRecordMenstruationFlowTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesMenstruationFlowRecordMenstruationFlowTypeCmd)
+	datatypesAggregationTypeCmd.AddCommand(datatypesAggregationTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesAggregationTypeCmd)
 	datatypesDistanceRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesDistanceRecordCmd.AddCommand(datatypesDistanceRecordEqualsCmd)
 	datatypesDistanceRecordCmd.AddCommand(datatypesDistanceRecordGetDistanceCmd)
 	datatypesDistanceRecordCmd.AddCommand(datatypesDistanceRecordHashCodeCmd)
+	datatypesDistanceRecordCmd.AddCommand(datatypesDistanceRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesDistanceRecordCmd)
 	datatypesDistanceRecordBuilderCmd.AddCommand(datatypesDistanceRecordBuilderBuildCmd)
 	datatypesDistanceRecordBuilderCmd.AddCommand(datatypesDistanceRecordBuilderClearEndZoneOffsetCmd)
@@ -12030,25 +14551,30 @@ func init() {
 	datatypesDistanceRecordBuilderCmd.AddCommand(datatypesDistanceRecordBuilderSetEndZoneOffsetCmd)
 	datatypesDistanceRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesDistanceRecordBuilderCmd.AddCommand(datatypesDistanceRecordBuilderSetStartZoneOffsetCmd)
+	datatypesDistanceRecordBuilderCmd.AddCommand(datatypesDistanceRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesDistanceRecordBuilderCmd)
 	datatypesAppInfoCmd.AddCommand(datatypesAppInfoGetIconCmd)
 	datatypesAppInfoCmd.AddCommand(datatypesAppInfoGetNameCmd)
 	datatypesAppInfoCmd.AddCommand(datatypesAppInfoGetPackageNameCmd)
+	datatypesAppInfoCmd.AddCommand(datatypesAppInfoToStringCmd)
 	datatypesCmd.AddCommand(datatypesAppInfoCmd)
 	datatypesRespiratoryRateRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesRespiratoryRateRecordCmd.AddCommand(datatypesRespiratoryRateRecordEqualsCmd)
 	datatypesRespiratoryRateRecordCmd.AddCommand(datatypesRespiratoryRateRecordGetRateCmd)
 	datatypesRespiratoryRateRecordCmd.AddCommand(datatypesRespiratoryRateRecordHashCodeCmd)
+	datatypesRespiratoryRateRecordCmd.AddCommand(datatypesRespiratoryRateRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesRespiratoryRateRecordCmd)
 	datatypesRespiratoryRateRecordBuilderCmd.AddCommand(datatypesRespiratoryRateRecordBuilderBuildCmd)
 	datatypesRespiratoryRateRecordBuilderCmd.AddCommand(datatypesRespiratoryRateRecordBuilderClearZoneOffsetCmd)
 	datatypesRespiratoryRateRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesRespiratoryRateRecordBuilderCmd.AddCommand(datatypesRespiratoryRateRecordBuilderSetZoneOffsetCmd)
+	datatypesRespiratoryRateRecordBuilderCmd.AddCommand(datatypesRespiratoryRateRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesRespiratoryRateRecordBuilderCmd)
 	datatypesCyclingPedalingCadenceRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesCyclingPedalingCadenceRecordCmd.AddCommand(datatypesCyclingPedalingCadenceRecordEqualsCmd)
 	datatypesCyclingPedalingCadenceRecordCmd.AddCommand(datatypesCyclingPedalingCadenceRecordGetSamplesCmd)
 	datatypesCyclingPedalingCadenceRecordCmd.AddCommand(datatypesCyclingPedalingCadenceRecordHashCodeCmd)
+	datatypesCyclingPedalingCadenceRecordCmd.AddCommand(datatypesCyclingPedalingCadenceRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCmd)
 	datatypesCyclingPedalingCadenceRecordBuilderCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderBuildCmd)
 	datatypesCyclingPedalingCadenceRecordBuilderCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderClearEndZoneOffsetCmd)
@@ -12057,33 +14583,39 @@ func init() {
 	datatypesCyclingPedalingCadenceRecordBuilderCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderSetEndZoneOffsetCmd)
 	datatypesCyclingPedalingCadenceRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesCyclingPedalingCadenceRecordBuilderCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderSetStartZoneOffsetCmd)
+	datatypesCyclingPedalingCadenceRecordBuilderCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesCyclingPedalingCadenceRecordBuilderCmd)
 	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleEqualsCmd)
 	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleGetRevolutionsPerMinuteCmd)
 	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleGetTimeCmd)
 	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleHashCodeCmd)
+	datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleToStringCmd)
 	datatypesCmd.AddCommand(datatypesCyclingPedalingCadenceRecordCyclingPedalingCadenceRecordSampleCmd)
 	datatypesInstantRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesInstantRecordCmd.AddCommand(datatypesInstantRecordEqualsCmd)
 	datatypesInstantRecordCmd.AddCommand(datatypesInstantRecordGetTimeCmd)
 	datatypesInstantRecordCmd.AddCommand(datatypesInstantRecordGetZoneOffsetCmd)
 	datatypesInstantRecordCmd.AddCommand(datatypesInstantRecordHashCodeCmd)
+	datatypesInstantRecordCmd.AddCommand(datatypesInstantRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesInstantRecordCmd)
 	datatypesBoneMassRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBoneMassRecordCmd.AddCommand(datatypesBoneMassRecordEqualsCmd)
 	datatypesBoneMassRecordCmd.AddCommand(datatypesBoneMassRecordGetMassCmd)
 	datatypesBoneMassRecordCmd.AddCommand(datatypesBoneMassRecordHashCodeCmd)
+	datatypesBoneMassRecordCmd.AddCommand(datatypesBoneMassRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBoneMassRecordCmd)
 	datatypesBoneMassRecordBuilderCmd.AddCommand(datatypesBoneMassRecordBuilderBuildCmd)
 	datatypesBoneMassRecordBuilderCmd.AddCommand(datatypesBoneMassRecordBuilderClearZoneOffsetCmd)
 	datatypesBoneMassRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBoneMassRecordBuilderCmd.AddCommand(datatypesBoneMassRecordBuilderSetZoneOffsetCmd)
+	datatypesBoneMassRecordBuilderCmd.AddCommand(datatypesBoneMassRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBoneMassRecordBuilderCmd)
 	datatypesHydrationRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHydrationRecordCmd.AddCommand(datatypesHydrationRecordEqualsCmd)
 	datatypesHydrationRecordCmd.AddCommand(datatypesHydrationRecordGetVolumeCmd)
 	datatypesHydrationRecordCmd.AddCommand(datatypesHydrationRecordHashCodeCmd)
+	datatypesHydrationRecordCmd.AddCommand(datatypesHydrationRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesHydrationRecordCmd)
 	datatypesHydrationRecordBuilderCmd.AddCommand(datatypesHydrationRecordBuilderBuildCmd)
 	datatypesHydrationRecordBuilderCmd.AddCommand(datatypesHydrationRecordBuilderClearEndZoneOffsetCmd)
@@ -12092,6 +14624,7 @@ func init() {
 	datatypesHydrationRecordBuilderCmd.AddCommand(datatypesHydrationRecordBuilderSetEndZoneOffsetCmd)
 	datatypesHydrationRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHydrationRecordBuilderCmd.AddCommand(datatypesHydrationRecordBuilderSetStartZoneOffsetCmd)
+	datatypesHydrationRecordBuilderCmd.AddCommand(datatypesHydrationRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesHydrationRecordBuilderCmd)
 	datatypesMetadataEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMetadataCmd.AddCommand(datatypesMetadataEqualsCmd)
@@ -12103,6 +14636,7 @@ func init() {
 	datatypesMetadataCmd.AddCommand(datatypesMetadataGetLastModifiedTimeCmd)
 	datatypesMetadataCmd.AddCommand(datatypesMetadataGetRecordingMethodCmd)
 	datatypesMetadataCmd.AddCommand(datatypesMetadataHashCodeCmd)
+	datatypesMetadataCmd.AddCommand(datatypesMetadataToStringCmd)
 	datatypesCmd.AddCommand(datatypesMetadataCmd)
 	datatypesMetadataBuilderCmd.AddCommand(datatypesMetadataBuilderBuildCmd)
 	datatypesMetadataBuilderSetClientRecordIdCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -12119,58 +14653,75 @@ func init() {
 	datatypesMetadataBuilderCmd.AddCommand(datatypesMetadataBuilderSetLastModifiedTimeCmd)
 	datatypesMetadataBuilderSetRecordingMethodCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesMetadataBuilderCmd.AddCommand(datatypesMetadataBuilderSetRecordingMethodCmd)
+	datatypesMetadataBuilderCmd.AddCommand(datatypesMetadataBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMetadataBuilderCmd)
+	datatypesExerciseCompletionGoalCmd.AddCommand(datatypesExerciseCompletionGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalCmd)
 	datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalEqualsCmd)
 	datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalGetActiveCaloriesCmd)
 	datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalActiveCaloriesBurnedGoalCmd)
 	datatypesExerciseCompletionGoalDistanceGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalDistanceGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceGoalEqualsCmd)
 	datatypesExerciseCompletionGoalDistanceGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceGoalGetDistanceCmd)
 	datatypesExerciseCompletionGoalDistanceGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalDistanceGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalDistanceGoalCmd)
 	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalEqualsCmd)
 	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalGetDistanceCmd)
 	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalGetDurationCmd)
 	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalDistanceWithVariableRestGoalCmd)
 	datatypesExerciseCompletionGoalDurationGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalDurationGoalCmd.AddCommand(datatypesExerciseCompletionGoalDurationGoalEqualsCmd)
 	datatypesExerciseCompletionGoalDurationGoalCmd.AddCommand(datatypesExerciseCompletionGoalDurationGoalGetDurationCmd)
 	datatypesExerciseCompletionGoalDurationGoalCmd.AddCommand(datatypesExerciseCompletionGoalDurationGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalDurationGoalCmd.AddCommand(datatypesExerciseCompletionGoalDurationGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalDurationGoalCmd)
 	datatypesExerciseCompletionGoalRepetitionsGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalRepetitionsGoalCmd.AddCommand(datatypesExerciseCompletionGoalRepetitionsGoalEqualsCmd)
 	datatypesExerciseCompletionGoalRepetitionsGoalCmd.AddCommand(datatypesExerciseCompletionGoalRepetitionsGoalGetRepetitionsCmd)
 	datatypesExerciseCompletionGoalRepetitionsGoalCmd.AddCommand(datatypesExerciseCompletionGoalRepetitionsGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalRepetitionsGoalCmd.AddCommand(datatypesExerciseCompletionGoalRepetitionsGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalRepetitionsGoalCmd)
 	datatypesExerciseCompletionGoalStepsGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalStepsGoalCmd.AddCommand(datatypesExerciseCompletionGoalStepsGoalEqualsCmd)
 	datatypesExerciseCompletionGoalStepsGoalCmd.AddCommand(datatypesExerciseCompletionGoalStepsGoalGetStepsCmd)
 	datatypesExerciseCompletionGoalStepsGoalCmd.AddCommand(datatypesExerciseCompletionGoalStepsGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalStepsGoalCmd.AddCommand(datatypesExerciseCompletionGoalStepsGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalStepsGoalCmd)
 	datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalEqualsCmd)
 	datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalGetTotalCaloriesCmd)
 	datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalHashCodeCmd)
+	datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalCmd.AddCommand(datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalTotalCaloriesBurnedGoalCmd)
+	datatypesExerciseCompletionGoalUnknownGoalCmd.AddCommand(datatypesExerciseCompletionGoalUnknownGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalUnknownGoalCmd)
+	datatypesExerciseCompletionGoalUnspecifiedGoalCmd.AddCommand(datatypesExerciseCompletionGoalUnspecifiedGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExerciseCompletionGoalUnspecifiedGoalCmd)
 	datatypesActivityIntensityRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesActivityIntensityRecordCmd.AddCommand(datatypesActivityIntensityRecordEqualsCmd)
 	datatypesActivityIntensityRecordCmd.AddCommand(datatypesActivityIntensityRecordGetActivityIntensityTypeCmd)
 	datatypesActivityIntensityRecordCmd.AddCommand(datatypesActivityIntensityRecordHashCodeCmd)
+	datatypesActivityIntensityRecordCmd.AddCommand(datatypesActivityIntensityRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesActivityIntensityRecordCmd)
 	datatypesActivityIntensityRecordBuilderCmd.AddCommand(datatypesActivityIntensityRecordBuilderBuildCmd)
 	datatypesActivityIntensityRecordBuilderSetEndZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesActivityIntensityRecordBuilderCmd.AddCommand(datatypesActivityIntensityRecordBuilderSetEndZoneOffsetCmd)
 	datatypesActivityIntensityRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesActivityIntensityRecordBuilderCmd.AddCommand(datatypesActivityIntensityRecordBuilderSetStartZoneOffsetCmd)
+	datatypesActivityIntensityRecordBuilderCmd.AddCommand(datatypesActivityIntensityRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesActivityIntensityRecordBuilderCmd)
 	datatypesStepsRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesStepsRecordCmd.AddCommand(datatypesStepsRecordEqualsCmd)
 	datatypesStepsRecordCmd.AddCommand(datatypesStepsRecordGetCountCmd)
 	datatypesStepsRecordCmd.AddCommand(datatypesStepsRecordHashCodeCmd)
+	datatypesStepsRecordCmd.AddCommand(datatypesStepsRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesStepsRecordCmd)
 	datatypesStepsRecordBuilderCmd.AddCommand(datatypesStepsRecordBuilderBuildCmd)
 	datatypesStepsRecordBuilderCmd.AddCommand(datatypesStepsRecordBuilderClearEndZoneOffsetCmd)
@@ -12179,11 +14730,13 @@ func init() {
 	datatypesStepsRecordBuilderCmd.AddCommand(datatypesStepsRecordBuilderSetEndZoneOffsetCmd)
 	datatypesStepsRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesStepsRecordBuilderCmd.AddCommand(datatypesStepsRecordBuilderSetStartZoneOffsetCmd)
+	datatypesStepsRecordBuilderCmd.AddCommand(datatypesStepsRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesStepsRecordBuilderCmd)
 	datatypesHeartRateRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeartRateRecordCmd.AddCommand(datatypesHeartRateRecordEqualsCmd)
 	datatypesHeartRateRecordCmd.AddCommand(datatypesHeartRateRecordGetSamplesCmd)
 	datatypesHeartRateRecordCmd.AddCommand(datatypesHeartRateRecordHashCodeCmd)
+	datatypesHeartRateRecordCmd.AddCommand(datatypesHeartRateRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeartRateRecordCmd)
 	datatypesHeartRateRecordBuilderCmd.AddCommand(datatypesHeartRateRecordBuilderBuildCmd)
 	datatypesHeartRateRecordBuilderCmd.AddCommand(datatypesHeartRateRecordBuilderClearEndZoneOffsetCmd)
@@ -12192,22 +14745,26 @@ func init() {
 	datatypesHeartRateRecordBuilderCmd.AddCommand(datatypesHeartRateRecordBuilderSetEndZoneOffsetCmd)
 	datatypesHeartRateRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeartRateRecordBuilderCmd.AddCommand(datatypesHeartRateRecordBuilderSetStartZoneOffsetCmd)
+	datatypesHeartRateRecordBuilderCmd.AddCommand(datatypesHeartRateRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeartRateRecordBuilderCmd)
 	datatypesHeartRateRecordHeartRateSampleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeartRateRecordHeartRateSampleCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleEqualsCmd)
 	datatypesHeartRateRecordHeartRateSampleCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleGetBeatsPerMinuteCmd)
 	datatypesHeartRateRecordHeartRateSampleCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleGetTimeCmd)
 	datatypesHeartRateRecordHeartRateSampleCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleHashCodeCmd)
+	datatypesHeartRateRecordHeartRateSampleCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeartRateRecordHeartRateSampleCmd)
 	datatypesBodyFatRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyFatRecordCmd.AddCommand(datatypesBodyFatRecordEqualsCmd)
 	datatypesBodyFatRecordCmd.AddCommand(datatypesBodyFatRecordGetPercentageCmd)
 	datatypesBodyFatRecordCmd.AddCommand(datatypesBodyFatRecordHashCodeCmd)
+	datatypesBodyFatRecordCmd.AddCommand(datatypesBodyFatRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyFatRecordCmd)
 	datatypesBodyFatRecordBuilderCmd.AddCommand(datatypesBodyFatRecordBuilderBuildCmd)
 	datatypesBodyFatRecordBuilderCmd.AddCommand(datatypesBodyFatRecordBuilderClearZoneOffsetCmd)
 	datatypesBodyFatRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyFatRecordBuilderCmd.AddCommand(datatypesBodyFatRecordBuilderSetZoneOffsetCmd)
+	datatypesBodyFatRecordBuilderCmd.AddCommand(datatypesBodyFatRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyFatRecordBuilderCmd)
 	datatypesPlannedExerciseStepEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseStepCmd.AddCommand(datatypesPlannedExerciseStepEqualsCmd)
@@ -12217,6 +14774,7 @@ func init() {
 	datatypesPlannedExerciseStepCmd.AddCommand(datatypesPlannedExerciseStepGetExerciseTypeCmd)
 	datatypesPlannedExerciseStepCmd.AddCommand(datatypesPlannedExerciseStepGetPerformanceGoalsCmd)
 	datatypesPlannedExerciseStepCmd.AddCommand(datatypesPlannedExerciseStepHashCodeCmd)
+	datatypesPlannedExerciseStepCmd.AddCommand(datatypesPlannedExerciseStepToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseStepCmd)
 	datatypesPlannedExerciseStepBuilderAddPerformanceGoalCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseStepBuilderCmd.AddCommand(datatypesPlannedExerciseStepBuilderAddPerformanceGoalCmd)
@@ -12230,31 +14788,37 @@ func init() {
 	datatypesPlannedExerciseStepBuilderCmd.AddCommand(datatypesPlannedExerciseStepBuilderSetExerciseCategoryCmd)
 	datatypesPlannedExerciseStepBuilderSetExerciseTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesPlannedExerciseStepBuilderCmd.AddCommand(datatypesPlannedExerciseStepBuilderSetExerciseTypeCmd)
+	datatypesPlannedExerciseStepBuilderCmd.AddCommand(datatypesPlannedExerciseStepBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseStepBuilderCmd)
 	datatypesBasalMetabolicRateRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBasalMetabolicRateRecordCmd.AddCommand(datatypesBasalMetabolicRateRecordEqualsCmd)
 	datatypesBasalMetabolicRateRecordCmd.AddCommand(datatypesBasalMetabolicRateRecordGetBasalMetabolicRateCmd)
 	datatypesBasalMetabolicRateRecordCmd.AddCommand(datatypesBasalMetabolicRateRecordHashCodeCmd)
+	datatypesBasalMetabolicRateRecordCmd.AddCommand(datatypesBasalMetabolicRateRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBasalMetabolicRateRecordCmd)
 	datatypesBasalMetabolicRateRecordBuilderCmd.AddCommand(datatypesBasalMetabolicRateRecordBuilderBuildCmd)
 	datatypesBasalMetabolicRateRecordBuilderCmd.AddCommand(datatypesBasalMetabolicRateRecordBuilderClearZoneOffsetCmd)
 	datatypesBasalMetabolicRateRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBasalMetabolicRateRecordBuilderCmd.AddCommand(datatypesBasalMetabolicRateRecordBuilderSetZoneOffsetCmd)
+	datatypesBasalMetabolicRateRecordBuilderCmd.AddCommand(datatypesBasalMetabolicRateRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBasalMetabolicRateRecordBuilderCmd)
 	datatypesHeightRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeightRecordCmd.AddCommand(datatypesHeightRecordEqualsCmd)
 	datatypesHeightRecordCmd.AddCommand(datatypesHeightRecordGetHeightCmd)
 	datatypesHeightRecordCmd.AddCommand(datatypesHeightRecordHashCodeCmd)
+	datatypesHeightRecordCmd.AddCommand(datatypesHeightRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeightRecordCmd)
 	datatypesHeightRecordBuilderCmd.AddCommand(datatypesHeightRecordBuilderBuildCmd)
 	datatypesHeightRecordBuilderCmd.AddCommand(datatypesHeightRecordBuilderClearZoneOffsetCmd)
 	datatypesHeightRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeightRecordBuilderCmd.AddCommand(datatypesHeightRecordBuilderSetZoneOffsetCmd)
+	datatypesHeightRecordBuilderCmd.AddCommand(datatypesHeightRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeightRecordBuilderCmd)
 	datatypesElevationGainedRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesElevationGainedRecordCmd.AddCommand(datatypesElevationGainedRecordEqualsCmd)
 	datatypesElevationGainedRecordCmd.AddCommand(datatypesElevationGainedRecordGetElevationCmd)
 	datatypesElevationGainedRecordCmd.AddCommand(datatypesElevationGainedRecordHashCodeCmd)
+	datatypesElevationGainedRecordCmd.AddCommand(datatypesElevationGainedRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesElevationGainedRecordCmd)
 	datatypesElevationGainedRecordBuilderCmd.AddCommand(datatypesElevationGainedRecordBuilderBuildCmd)
 	datatypesElevationGainedRecordBuilderCmd.AddCommand(datatypesElevationGainedRecordBuilderClearEndZoneOffsetCmd)
@@ -12263,11 +14827,17 @@ func init() {
 	datatypesElevationGainedRecordBuilderCmd.AddCommand(datatypesElevationGainedRecordBuilderSetEndZoneOffsetCmd)
 	datatypesElevationGainedRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesElevationGainedRecordBuilderCmd.AddCommand(datatypesElevationGainedRecordBuilderSetStartZoneOffsetCmd)
+	datatypesElevationGainedRecordBuilderCmd.AddCommand(datatypesElevationGainedRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesElevationGainedRecordBuilderCmd)
+	datatypesBodyTemperatureMeasurementLocationCmd.AddCommand(datatypesBodyTemperatureMeasurementLocationToStringCmd)
+	datatypesCmd.AddCommand(datatypesBodyTemperatureMeasurementLocationCmd)
+	datatypesExerciseSessionTypeCmd.AddCommand(datatypesExerciseSessionTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesExerciseSessionTypeCmd)
 	datatypesSpeedRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSpeedRecordCmd.AddCommand(datatypesSpeedRecordEqualsCmd)
 	datatypesSpeedRecordCmd.AddCommand(datatypesSpeedRecordGetSamplesCmd)
 	datatypesSpeedRecordCmd.AddCommand(datatypesSpeedRecordHashCodeCmd)
+	datatypesSpeedRecordCmd.AddCommand(datatypesSpeedRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesSpeedRecordCmd)
 	datatypesSpeedRecordBuilderCmd.AddCommand(datatypesSpeedRecordBuilderBuildCmd)
 	datatypesSpeedRecordBuilderCmd.AddCommand(datatypesSpeedRecordBuilderClearEndZoneOffsetCmd)
@@ -12276,23 +14846,29 @@ func init() {
 	datatypesSpeedRecordBuilderCmd.AddCommand(datatypesSpeedRecordBuilderSetEndZoneOffsetCmd)
 	datatypesSpeedRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSpeedRecordBuilderCmd.AddCommand(datatypesSpeedRecordBuilderSetStartZoneOffsetCmd)
+	datatypesSpeedRecordBuilderCmd.AddCommand(datatypesSpeedRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesSpeedRecordBuilderCmd)
 	datatypesSpeedRecordSpeedRecordSampleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSpeedRecordSpeedRecordSampleCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleEqualsCmd)
 	datatypesSpeedRecordSpeedRecordSampleCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleGetSpeedCmd)
 	datatypesSpeedRecordSpeedRecordSampleCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleGetTimeCmd)
 	datatypesSpeedRecordSpeedRecordSampleCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleHashCodeCmd)
+	datatypesSpeedRecordSpeedRecordSampleCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleToStringCmd)
 	datatypesCmd.AddCommand(datatypesSpeedRecordSpeedRecordSampleCmd)
+	datatypesExerciseSegmentTypeCmd.AddCommand(datatypesExerciseSegmentTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesExerciseSegmentTypeCmd)
 	datatypesBasalBodyTemperatureRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBasalBodyTemperatureRecordCmd.AddCommand(datatypesBasalBodyTemperatureRecordEqualsCmd)
 	datatypesBasalBodyTemperatureRecordCmd.AddCommand(datatypesBasalBodyTemperatureRecordGetMeasurementLocationCmd)
 	datatypesBasalBodyTemperatureRecordCmd.AddCommand(datatypesBasalBodyTemperatureRecordGetTemperatureCmd)
 	datatypesBasalBodyTemperatureRecordCmd.AddCommand(datatypesBasalBodyTemperatureRecordHashCodeCmd)
+	datatypesBasalBodyTemperatureRecordCmd.AddCommand(datatypesBasalBodyTemperatureRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBasalBodyTemperatureRecordCmd)
 	datatypesBasalBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBasalBodyTemperatureRecordBuilderBuildCmd)
 	datatypesBasalBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBasalBodyTemperatureRecordBuilderClearZoneOffsetCmd)
 	datatypesBasalBodyTemperatureRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBasalBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBasalBodyTemperatureRecordBuilderSetZoneOffsetCmd)
+	datatypesBasalBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBasalBodyTemperatureRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBasalBodyTemperatureRecordBuilderCmd)
 	datatypesExerciseSegmentEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseSegmentCmd.AddCommand(datatypesExerciseSegmentEqualsCmd)
@@ -12301,10 +14877,12 @@ func init() {
 	datatypesExerciseSegmentCmd.AddCommand(datatypesExerciseSegmentGetSegmentTypeCmd)
 	datatypesExerciseSegmentCmd.AddCommand(datatypesExerciseSegmentGetStartTimeCmd)
 	datatypesExerciseSegmentCmd.AddCommand(datatypesExerciseSegmentHashCodeCmd)
+	datatypesExerciseSegmentCmd.AddCommand(datatypesExerciseSegmentToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseSegmentCmd)
 	datatypesExerciseSegmentBuilderCmd.AddCommand(datatypesExerciseSegmentBuilderBuildCmd)
 	datatypesExerciseSegmentBuilderSetRepetitionsCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesExerciseSegmentBuilderCmd.AddCommand(datatypesExerciseSegmentBuilderSetRepetitionsCountCmd)
+	datatypesExerciseSegmentBuilderCmd.AddCommand(datatypesExerciseSegmentBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseSegmentBuilderCmd)
 	datatypesMedicalDataSourceCmd.AddCommand(datatypesMedicalDataSourceDescribeContentsCmd)
 	datatypesMedicalDataSourceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12334,10 +14912,12 @@ func init() {
 	datatypesMedicalDataSourceBuilderCmd.AddCommand(datatypesMedicalDataSourceBuilderSetLastDataUpdateTimeCmd)
 	datatypesMedicalDataSourceBuilderSetPackageNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesMedicalDataSourceBuilderCmd.AddCommand(datatypesMedicalDataSourceBuilderSetPackageNameCmd)
+	datatypesMedicalDataSourceBuilderCmd.AddCommand(datatypesMedicalDataSourceBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMedicalDataSourceBuilderCmd)
 	datatypesMenstruationPeriodRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMenstruationPeriodRecordCmd.AddCommand(datatypesMenstruationPeriodRecordEqualsCmd)
 	datatypesMenstruationPeriodRecordCmd.AddCommand(datatypesMenstruationPeriodRecordHashCodeCmd)
+	datatypesMenstruationPeriodRecordCmd.AddCommand(datatypesMenstruationPeriodRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesMenstruationPeriodRecordCmd)
 	datatypesMenstruationPeriodRecordBuilderCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderBuildCmd)
 	datatypesMenstruationPeriodRecordBuilderCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderClearEndZoneOffsetCmd)
@@ -12346,6 +14926,7 @@ func init() {
 	datatypesMenstruationPeriodRecordBuilderCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderSetEndZoneOffsetCmd)
 	datatypesMenstruationPeriodRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMenstruationPeriodRecordBuilderCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderSetStartZoneOffsetCmd)
+	datatypesMenstruationPeriodRecordBuilderCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMenstruationPeriodRecordBuilderCmd)
 	datatypesPlannedExerciseSessionRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseSessionRecordCmd.AddCommand(datatypesPlannedExerciseSessionRecordEqualsCmd)
@@ -12358,6 +14939,7 @@ func init() {
 	datatypesPlannedExerciseSessionRecordCmd.AddCommand(datatypesPlannedExerciseSessionRecordGetTitleCmd)
 	datatypesPlannedExerciseSessionRecordCmd.AddCommand(datatypesPlannedExerciseSessionRecordHasExplicitTimeCmd)
 	datatypesPlannedExerciseSessionRecordCmd.AddCommand(datatypesPlannedExerciseSessionRecordHashCodeCmd)
+	datatypesPlannedExerciseSessionRecordCmd.AddCommand(datatypesPlannedExerciseSessionRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseSessionRecordCmd)
 	datatypesPlannedExerciseSessionRecordBuilderAddBlockCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseSessionRecordBuilderCmd.AddCommand(datatypesPlannedExerciseSessionRecordBuilderAddBlockCmd)
@@ -12381,16 +14963,19 @@ func init() {
 	datatypesPlannedExerciseSessionRecordBuilderCmd.AddCommand(datatypesPlannedExerciseSessionRecordBuilderSetStartZoneOffsetCmd)
 	datatypesPlannedExerciseSessionRecordBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesPlannedExerciseSessionRecordBuilderCmd.AddCommand(datatypesPlannedExerciseSessionRecordBuilderSetTitleCmd)
+	datatypesPlannedExerciseSessionRecordBuilderCmd.AddCommand(datatypesPlannedExerciseSessionRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseSessionRecordBuilderCmd)
 	datatypesHeartRateVariabilityRmssdRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeartRateVariabilityRmssdRecordCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordEqualsCmd)
 	datatypesHeartRateVariabilityRmssdRecordCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordGetHeartRateVariabilityMillisCmd)
 	datatypesHeartRateVariabilityRmssdRecordCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordHashCodeCmd)
+	datatypesHeartRateVariabilityRmssdRecordCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordCmd)
 	datatypesHeartRateVariabilityRmssdRecordBuilderCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordBuilderBuildCmd)
 	datatypesHeartRateVariabilityRmssdRecordBuilderCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordBuilderClearZoneOffsetCmd)
 	datatypesHeartRateVariabilityRmssdRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesHeartRateVariabilityRmssdRecordBuilderCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordBuilderSetZoneOffsetCmd)
+	datatypesHeartRateVariabilityRmssdRecordBuilderCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesHeartRateVariabilityRmssdRecordBuilderCmd)
 	datatypesExerciseLapEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseLapCmd.AddCommand(datatypesExerciseLapEqualsCmd)
@@ -12398,42 +14983,54 @@ func init() {
 	datatypesExerciseLapCmd.AddCommand(datatypesExerciseLapGetLengthCmd)
 	datatypesExerciseLapCmd.AddCommand(datatypesExerciseLapGetStartTimeCmd)
 	datatypesExerciseLapCmd.AddCommand(datatypesExerciseLapHashCodeCmd)
+	datatypesExerciseLapCmd.AddCommand(datatypesExerciseLapToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseLapCmd)
 	datatypesExerciseLapBuilderCmd.AddCommand(datatypesExerciseLapBuilderBuildCmd)
 	datatypesExerciseLapBuilderSetLengthCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseLapBuilderCmd.AddCommand(datatypesExerciseLapBuilderSetLengthCmd)
+	datatypesExerciseLapBuilderCmd.AddCommand(datatypesExerciseLapBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseLapBuilderCmd)
 	datatypesDataOriginEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesDataOriginCmd.AddCommand(datatypesDataOriginEqualsCmd)
 	datatypesDataOriginCmd.AddCommand(datatypesDataOriginGetPackageNameCmd)
 	datatypesDataOriginCmd.AddCommand(datatypesDataOriginHashCodeCmd)
+	datatypesDataOriginCmd.AddCommand(datatypesDataOriginToStringCmd)
 	datatypesCmd.AddCommand(datatypesDataOriginCmd)
 	datatypesDataOriginBuilderCmd.AddCommand(datatypesDataOriginBuilderBuildCmd)
 	datatypesDataOriginBuilderSetPackageNameCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesDataOriginBuilderCmd.AddCommand(datatypesDataOriginBuilderSetPackageNameCmd)
+	datatypesDataOriginBuilderCmd.AddCommand(datatypesDataOriginBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesDataOriginBuilderCmd)
 	datatypesBodyTemperatureRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyTemperatureRecordCmd.AddCommand(datatypesBodyTemperatureRecordEqualsCmd)
 	datatypesBodyTemperatureRecordCmd.AddCommand(datatypesBodyTemperatureRecordGetMeasurementLocationCmd)
 	datatypesBodyTemperatureRecordCmd.AddCommand(datatypesBodyTemperatureRecordGetTemperatureCmd)
 	datatypesBodyTemperatureRecordCmd.AddCommand(datatypesBodyTemperatureRecordHashCodeCmd)
+	datatypesBodyTemperatureRecordCmd.AddCommand(datatypesBodyTemperatureRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyTemperatureRecordCmd)
 	datatypesBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBodyTemperatureRecordBuilderBuildCmd)
 	datatypesBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBodyTemperatureRecordBuilderClearZoneOffsetCmd)
 	datatypesBodyTemperatureRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBodyTemperatureRecordBuilderSetZoneOffsetCmd)
+	datatypesBodyTemperatureRecordBuilderCmd.AddCommand(datatypesBodyTemperatureRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyTemperatureRecordBuilderCmd)
 	datatypesCervicalMucusRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesCervicalMucusRecordCmd.AddCommand(datatypesCervicalMucusRecordEqualsCmd)
 	datatypesCervicalMucusRecordCmd.AddCommand(datatypesCervicalMucusRecordGetAppearanceCmd)
 	datatypesCervicalMucusRecordCmd.AddCommand(datatypesCervicalMucusRecordGetSensationCmd)
 	datatypesCervicalMucusRecordCmd.AddCommand(datatypesCervicalMucusRecordHashCodeCmd)
+	datatypesCervicalMucusRecordCmd.AddCommand(datatypesCervicalMucusRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesCervicalMucusRecordCmd)
 	datatypesCervicalMucusRecordBuilderCmd.AddCommand(datatypesCervicalMucusRecordBuilderBuildCmd)
 	datatypesCervicalMucusRecordBuilderCmd.AddCommand(datatypesCervicalMucusRecordBuilderClearZoneOffsetCmd)
 	datatypesCervicalMucusRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesCervicalMucusRecordBuilderCmd.AddCommand(datatypesCervicalMucusRecordBuilderSetZoneOffsetCmd)
+	datatypesCervicalMucusRecordBuilderCmd.AddCommand(datatypesCervicalMucusRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesCervicalMucusRecordBuilderCmd)
+	datatypesCervicalMucusRecordCervicalMucusAppearanceCmd.AddCommand(datatypesCervicalMucusRecordCervicalMucusAppearanceToStringCmd)
+	datatypesCmd.AddCommand(datatypesCervicalMucusRecordCervicalMucusAppearanceCmd)
+	datatypesCervicalMucusRecordCervicalMucusSensationCmd.AddCommand(datatypesCervicalMucusRecordCervicalMucusSensationToStringCmd)
+	datatypesCmd.AddCommand(datatypesCervicalMucusRecordCervicalMucusSensationCmd)
 	datatypesNutritionRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordEqualsCmd)
 	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordGetBiotinCmd)
@@ -12481,6 +15078,7 @@ func init() {
 	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordGetVitaminKCmd)
 	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordGetZincCmd)
 	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordHashCodeCmd)
+	datatypesNutritionRecordCmd.AddCommand(datatypesNutritionRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesNutritionRecordCmd)
 	datatypesNutritionRecordBuilderCmd.AddCommand(datatypesNutritionRecordBuilderBuildCmd)
 	datatypesNutritionRecordBuilderCmd.AddCommand(datatypesNutritionRecordBuilderClearEndZoneOffsetCmd)
@@ -12577,6 +15175,7 @@ func init() {
 	datatypesNutritionRecordBuilderCmd.AddCommand(datatypesNutritionRecordBuilderSetVitaminKCmd)
 	datatypesNutritionRecordBuilderSetZincCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesNutritionRecordBuilderCmd.AddCommand(datatypesNutritionRecordBuilderSetZincCmd)
+	datatypesNutritionRecordBuilderCmd.AddCommand(datatypesNutritionRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesNutritionRecordBuilderCmd)
 	datatypesDeviceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesDeviceCmd.AddCommand(datatypesDeviceEqualsCmd)
@@ -12584,6 +15183,7 @@ func init() {
 	datatypesDeviceCmd.AddCommand(datatypesDeviceGetModelCmd)
 	datatypesDeviceCmd.AddCommand(datatypesDeviceGetTypeCmd)
 	datatypesDeviceCmd.AddCommand(datatypesDeviceHashCodeCmd)
+	datatypesDeviceCmd.AddCommand(datatypesDeviceToStringCmd)
 	datatypesCmd.AddCommand(datatypesDeviceCmd)
 	datatypesDeviceBuilderCmd.AddCommand(datatypesDeviceBuilderBuildCmd)
 	datatypesDeviceBuilderSetManufacturerCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -12592,6 +15192,7 @@ func init() {
 	datatypesDeviceBuilderCmd.AddCommand(datatypesDeviceBuilderSetModelCmd)
 	datatypesDeviceBuilderSetTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesDeviceBuilderCmd.AddCommand(datatypesDeviceBuilderSetTypeCmd)
+	datatypesDeviceBuilderCmd.AddCommand(datatypesDeviceBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesDeviceBuilderCmd)
 	datatypesExerciseSessionRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExerciseSessionRecordCmd.AddCommand(datatypesExerciseSessionRecordEqualsCmd)
@@ -12604,6 +15205,7 @@ func init() {
 	datatypesExerciseSessionRecordCmd.AddCommand(datatypesExerciseSessionRecordGetTitleCmd)
 	datatypesExerciseSessionRecordCmd.AddCommand(datatypesExerciseSessionRecordHasRouteCmd)
 	datatypesExerciseSessionRecordCmd.AddCommand(datatypesExerciseSessionRecordHashCodeCmd)
+	datatypesExerciseSessionRecordCmd.AddCommand(datatypesExerciseSessionRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseSessionRecordCmd)
 	datatypesExerciseSessionRecordBuilderCmd.AddCommand(datatypesExerciseSessionRecordBuilderBuildCmd)
 	datatypesExerciseSessionRecordBuilderCmd.AddCommand(datatypesExerciseSessionRecordBuilderClearEndZoneOffsetCmd)
@@ -12620,45 +15222,59 @@ func init() {
 	datatypesExerciseSessionRecordBuilderCmd.AddCommand(datatypesExerciseSessionRecordBuilderSetStartZoneOffsetCmd)
 	datatypesExerciseSessionRecordBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesExerciseSessionRecordBuilderCmd.AddCommand(datatypesExerciseSessionRecordBuilderSetTitleCmd)
+	datatypesExerciseSessionRecordBuilderCmd.AddCommand(datatypesExerciseSessionRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesExerciseSessionRecordBuilderCmd)
+	datatypesExercisePerformanceGoalCmd.AddCommand(datatypesExercisePerformanceGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalCmd)
+	datatypesExercisePerformanceGoalAmrapGoalCmd.AddCommand(datatypesExercisePerformanceGoalAmrapGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalAmrapGoalCmd)
 	datatypesExercisePerformanceGoalCadenceGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalCadenceGoalCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalEqualsCmd)
 	datatypesExercisePerformanceGoalCadenceGoalCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalGetMaxRpmCmd)
 	datatypesExercisePerformanceGoalCadenceGoalCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalGetMinRpmCmd)
 	datatypesExercisePerformanceGoalCadenceGoalCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalCadenceGoalCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalCadenceGoalCmd)
 	datatypesExercisePerformanceGoalHeartRateGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalHeartRateGoalCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalEqualsCmd)
 	datatypesExercisePerformanceGoalHeartRateGoalCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalGetMaxBpmCmd)
 	datatypesExercisePerformanceGoalHeartRateGoalCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalGetMinBpmCmd)
 	datatypesExercisePerformanceGoalHeartRateGoalCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalHeartRateGoalCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalHeartRateGoalCmd)
 	datatypesExercisePerformanceGoalPowerGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalPowerGoalCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalEqualsCmd)
 	datatypesExercisePerformanceGoalPowerGoalCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalGetMaxPowerCmd)
 	datatypesExercisePerformanceGoalPowerGoalCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalGetMinPowerCmd)
 	datatypesExercisePerformanceGoalPowerGoalCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalPowerGoalCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalPowerGoalCmd)
 	datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd.AddCommand(datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalEqualsCmd)
 	datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd.AddCommand(datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalGetRpeCmd)
 	datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd.AddCommand(datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd.AddCommand(datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalRateOfPerceivedExertionGoalCmd)
 	datatypesExercisePerformanceGoalSpeedGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalSpeedGoalCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalEqualsCmd)
 	datatypesExercisePerformanceGoalSpeedGoalCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalGetMaxSpeedCmd)
 	datatypesExercisePerformanceGoalSpeedGoalCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalGetMinSpeedCmd)
 	datatypesExercisePerformanceGoalSpeedGoalCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalSpeedGoalCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalSpeedGoalCmd)
+	datatypesExercisePerformanceGoalUnknownGoalCmd.AddCommand(datatypesExercisePerformanceGoalUnknownGoalToStringCmd)
+	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalUnknownGoalCmd)
 	datatypesExercisePerformanceGoalWeightGoalEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesExercisePerformanceGoalWeightGoalCmd.AddCommand(datatypesExercisePerformanceGoalWeightGoalEqualsCmd)
 	datatypesExercisePerformanceGoalWeightGoalCmd.AddCommand(datatypesExercisePerformanceGoalWeightGoalGetMassCmd)
 	datatypesExercisePerformanceGoalWeightGoalCmd.AddCommand(datatypesExercisePerformanceGoalWeightGoalHashCodeCmd)
+	datatypesExercisePerformanceGoalWeightGoalCmd.AddCommand(datatypesExercisePerformanceGoalWeightGoalToStringCmd)
 	datatypesCmd.AddCommand(datatypesExercisePerformanceGoalWeightGoalCmd)
 	datatypesFloorsClimbedRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesFloorsClimbedRecordCmd.AddCommand(datatypesFloorsClimbedRecordEqualsCmd)
 	datatypesFloorsClimbedRecordCmd.AddCommand(datatypesFloorsClimbedRecordGetFloorsCmd)
 	datatypesFloorsClimbedRecordCmd.AddCommand(datatypesFloorsClimbedRecordHashCodeCmd)
+	datatypesFloorsClimbedRecordCmd.AddCommand(datatypesFloorsClimbedRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesFloorsClimbedRecordCmd)
 	datatypesFloorsClimbedRecordBuilderCmd.AddCommand(datatypesFloorsClimbedRecordBuilderBuildCmd)
 	datatypesFloorsClimbedRecordBuilderCmd.AddCommand(datatypesFloorsClimbedRecordBuilderClearEndZoneOffsetCmd)
@@ -12667,40 +15283,48 @@ func init() {
 	datatypesFloorsClimbedRecordBuilderCmd.AddCommand(datatypesFloorsClimbedRecordBuilderSetEndZoneOffsetCmd)
 	datatypesFloorsClimbedRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesFloorsClimbedRecordBuilderCmd.AddCommand(datatypesFloorsClimbedRecordBuilderSetStartZoneOffsetCmd)
+	datatypesFloorsClimbedRecordBuilderCmd.AddCommand(datatypesFloorsClimbedRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesFloorsClimbedRecordBuilderCmd)
 	datatypesOxygenSaturationRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesOxygenSaturationRecordCmd.AddCommand(datatypesOxygenSaturationRecordEqualsCmd)
 	datatypesOxygenSaturationRecordCmd.AddCommand(datatypesOxygenSaturationRecordGetPercentageCmd)
 	datatypesOxygenSaturationRecordCmd.AddCommand(datatypesOxygenSaturationRecordHashCodeCmd)
+	datatypesOxygenSaturationRecordCmd.AddCommand(datatypesOxygenSaturationRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesOxygenSaturationRecordCmd)
 	datatypesOxygenSaturationRecordBuilderCmd.AddCommand(datatypesOxygenSaturationRecordBuilderBuildCmd)
 	datatypesOxygenSaturationRecordBuilderCmd.AddCommand(datatypesOxygenSaturationRecordBuilderClearZoneOffsetCmd)
 	datatypesOxygenSaturationRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesOxygenSaturationRecordBuilderCmd.AddCommand(datatypesOxygenSaturationRecordBuilderSetZoneOffsetCmd)
+	datatypesOxygenSaturationRecordBuilderCmd.AddCommand(datatypesOxygenSaturationRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesOxygenSaturationRecordBuilderCmd)
 	datatypesIntermenstrualBleedingRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesIntermenstrualBleedingRecordCmd.AddCommand(datatypesIntermenstrualBleedingRecordEqualsCmd)
 	datatypesIntermenstrualBleedingRecordCmd.AddCommand(datatypesIntermenstrualBleedingRecordHashCodeCmd)
+	datatypesIntermenstrualBleedingRecordCmd.AddCommand(datatypesIntermenstrualBleedingRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesIntermenstrualBleedingRecordCmd)
 	datatypesIntermenstrualBleedingRecordBuilderCmd.AddCommand(datatypesIntermenstrualBleedingRecordBuilderBuildCmd)
 	datatypesIntermenstrualBleedingRecordBuilderCmd.AddCommand(datatypesIntermenstrualBleedingRecordBuilderClearZoneOffsetCmd)
 	datatypesIntermenstrualBleedingRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesIntermenstrualBleedingRecordBuilderCmd.AddCommand(datatypesIntermenstrualBleedingRecordBuilderSetZoneOffsetCmd)
+	datatypesIntermenstrualBleedingRecordBuilderCmd.AddCommand(datatypesIntermenstrualBleedingRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesIntermenstrualBleedingRecordBuilderCmd)
 	datatypesRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesRecordCmd.AddCommand(datatypesRecordEqualsCmd)
 	datatypesRecordCmd.AddCommand(datatypesRecordGetMetadataCmd)
 	datatypesRecordCmd.AddCommand(datatypesRecordHashCodeCmd)
+	datatypesRecordCmd.AddCommand(datatypesRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesRecordCmd)
 	datatypesLeanBodyMassRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesLeanBodyMassRecordCmd.AddCommand(datatypesLeanBodyMassRecordEqualsCmd)
 	datatypesLeanBodyMassRecordCmd.AddCommand(datatypesLeanBodyMassRecordGetMassCmd)
 	datatypesLeanBodyMassRecordCmd.AddCommand(datatypesLeanBodyMassRecordHashCodeCmd)
+	datatypesLeanBodyMassRecordCmd.AddCommand(datatypesLeanBodyMassRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesLeanBodyMassRecordCmd)
 	datatypesLeanBodyMassRecordBuilderCmd.AddCommand(datatypesLeanBodyMassRecordBuilderBuildCmd)
 	datatypesLeanBodyMassRecordBuilderCmd.AddCommand(datatypesLeanBodyMassRecordBuilderClearZoneOffsetCmd)
 	datatypesLeanBodyMassRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesLeanBodyMassRecordBuilderCmd.AddCommand(datatypesLeanBodyMassRecordBuilderSetZoneOffsetCmd)
+	datatypesLeanBodyMassRecordBuilderCmd.AddCommand(datatypesLeanBodyMassRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesLeanBodyMassRecordBuilderCmd)
 	datatypesSleepSessionRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSleepSessionRecordCmd.AddCommand(datatypesSleepSessionRecordEqualsCmd)
@@ -12708,6 +15332,7 @@ func init() {
 	datatypesSleepSessionRecordCmd.AddCommand(datatypesSleepSessionRecordGetStagesCmd)
 	datatypesSleepSessionRecordCmd.AddCommand(datatypesSleepSessionRecordGetTitleCmd)
 	datatypesSleepSessionRecordCmd.AddCommand(datatypesSleepSessionRecordHashCodeCmd)
+	datatypesSleepSessionRecordCmd.AddCommand(datatypesSleepSessionRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesSleepSessionRecordCmd)
 	datatypesSleepSessionRecordBuilderCmd.AddCommand(datatypesSleepSessionRecordBuilderBuildCmd)
 	datatypesSleepSessionRecordBuilderCmd.AddCommand(datatypesSleepSessionRecordBuilderClearEndZoneOffsetCmd)
@@ -12720,6 +15345,7 @@ func init() {
 	datatypesSleepSessionRecordBuilderCmd.AddCommand(datatypesSleepSessionRecordBuilderSetStartZoneOffsetCmd)
 	datatypesSleepSessionRecordBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesSleepSessionRecordBuilderCmd.AddCommand(datatypesSleepSessionRecordBuilderSetTitleCmd)
+	datatypesSleepSessionRecordBuilderCmd.AddCommand(datatypesSleepSessionRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesSleepSessionRecordBuilderCmd)
 	datatypesSleepSessionRecordStageEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSleepSessionRecordStageCmd.AddCommand(datatypesSleepSessionRecordStageEqualsCmd)
@@ -12727,13 +15353,17 @@ func init() {
 	datatypesSleepSessionRecordStageCmd.AddCommand(datatypesSleepSessionRecordStageGetStartTimeCmd)
 	datatypesSleepSessionRecordStageCmd.AddCommand(datatypesSleepSessionRecordStageGetTypeCmd)
 	datatypesSleepSessionRecordStageCmd.AddCommand(datatypesSleepSessionRecordStageHashCodeCmd)
+	datatypesSleepSessionRecordStageCmd.AddCommand(datatypesSleepSessionRecordStageToStringCmd)
 	datatypesCmd.AddCommand(datatypesSleepSessionRecordStageCmd)
+	datatypesSleepSessionRecordStageTypeCmd.AddCommand(datatypesSleepSessionRecordStageTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesSleepSessionRecordStageTypeCmd)
 	datatypesSkinTemperatureRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordEqualsCmd)
 	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordGetBaselineCmd)
 	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordGetDeltasCmd)
 	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordGetMeasurementLocationCmd)
 	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordHashCodeCmd)
+	datatypesSkinTemperatureRecordCmd.AddCommand(datatypesSkinTemperatureRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesSkinTemperatureRecordCmd)
 	datatypesSkinTemperatureRecordBuilderCmd.AddCommand(datatypesSkinTemperatureRecordBuilderBuildCmd)
 	datatypesSkinTemperatureRecordBuilderCmd.AddCommand(datatypesSkinTemperatureRecordBuilderClearEndZoneOffsetCmd)
@@ -12746,22 +15376,26 @@ func init() {
 	datatypesSkinTemperatureRecordBuilderCmd.AddCommand(datatypesSkinTemperatureRecordBuilderSetMeasurementLocationCmd)
 	datatypesSkinTemperatureRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSkinTemperatureRecordBuilderCmd.AddCommand(datatypesSkinTemperatureRecordBuilderSetStartZoneOffsetCmd)
+	datatypesSkinTemperatureRecordBuilderCmd.AddCommand(datatypesSkinTemperatureRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesSkinTemperatureRecordBuilderCmd)
 	datatypesSkinTemperatureRecordDeltaEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSkinTemperatureRecordDeltaCmd.AddCommand(datatypesSkinTemperatureRecordDeltaEqualsCmd)
 	datatypesSkinTemperatureRecordDeltaCmd.AddCommand(datatypesSkinTemperatureRecordDeltaGetDeltaCmd)
 	datatypesSkinTemperatureRecordDeltaCmd.AddCommand(datatypesSkinTemperatureRecordDeltaGetTimeCmd)
 	datatypesSkinTemperatureRecordDeltaCmd.AddCommand(datatypesSkinTemperatureRecordDeltaHashCodeCmd)
+	datatypesSkinTemperatureRecordDeltaCmd.AddCommand(datatypesSkinTemperatureRecordDeltaToStringCmd)
 	datatypesCmd.AddCommand(datatypesSkinTemperatureRecordDeltaCmd)
 	datatypesBodyWaterMassRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyWaterMassRecordCmd.AddCommand(datatypesBodyWaterMassRecordEqualsCmd)
 	datatypesBodyWaterMassRecordCmd.AddCommand(datatypesBodyWaterMassRecordGetBodyWaterMassCmd)
 	datatypesBodyWaterMassRecordCmd.AddCommand(datatypesBodyWaterMassRecordHashCodeCmd)
+	datatypesBodyWaterMassRecordCmd.AddCommand(datatypesBodyWaterMassRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyWaterMassRecordCmd)
 	datatypesBodyWaterMassRecordBuilderCmd.AddCommand(datatypesBodyWaterMassRecordBuilderBuildCmd)
 	datatypesBodyWaterMassRecordBuilderCmd.AddCommand(datatypesBodyWaterMassRecordBuilderClearZoneOffsetCmd)
 	datatypesBodyWaterMassRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBodyWaterMassRecordBuilderCmd.AddCommand(datatypesBodyWaterMassRecordBuilderSetZoneOffsetCmd)
+	datatypesBodyWaterMassRecordBuilderCmd.AddCommand(datatypesBodyWaterMassRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBodyWaterMassRecordBuilderCmd)
 	datatypesPlannedExerciseBlockEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseBlockCmd.AddCommand(datatypesPlannedExerciseBlockEqualsCmd)
@@ -12769,6 +15403,7 @@ func init() {
 	datatypesPlannedExerciseBlockCmd.AddCommand(datatypesPlannedExerciseBlockGetRepetitionsCmd)
 	datatypesPlannedExerciseBlockCmd.AddCommand(datatypesPlannedExerciseBlockGetStepsCmd)
 	datatypesPlannedExerciseBlockCmd.AddCommand(datatypesPlannedExerciseBlockHashCodeCmd)
+	datatypesPlannedExerciseBlockCmd.AddCommand(datatypesPlannedExerciseBlockToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseBlockCmd)
 	datatypesPlannedExerciseBlockBuilderAddStepCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesPlannedExerciseBlockBuilderCmd.AddCommand(datatypesPlannedExerciseBlockBuilderAddStepCmd)
@@ -12778,11 +15413,13 @@ func init() {
 	datatypesPlannedExerciseBlockBuilderCmd.AddCommand(datatypesPlannedExerciseBlockBuilderSetDescriptionCmd)
 	datatypesPlannedExerciseBlockBuilderSetRepetitionsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	datatypesPlannedExerciseBlockBuilderCmd.AddCommand(datatypesPlannedExerciseBlockBuilderSetRepetitionsCmd)
+	datatypesPlannedExerciseBlockBuilderCmd.AddCommand(datatypesPlannedExerciseBlockBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesPlannedExerciseBlockBuilderCmd)
 	datatypesTotalCaloriesBurnedRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesTotalCaloriesBurnedRecordCmd.AddCommand(datatypesTotalCaloriesBurnedRecordEqualsCmd)
 	datatypesTotalCaloriesBurnedRecordCmd.AddCommand(datatypesTotalCaloriesBurnedRecordGetEnergyCmd)
 	datatypesTotalCaloriesBurnedRecordCmd.AddCommand(datatypesTotalCaloriesBurnedRecordHashCodeCmd)
+	datatypesTotalCaloriesBurnedRecordCmd.AddCommand(datatypesTotalCaloriesBurnedRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesTotalCaloriesBurnedRecordCmd)
 	datatypesTotalCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderBuildCmd)
 	datatypesTotalCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderClearEndZoneOffsetCmd)
@@ -12791,6 +15428,7 @@ func init() {
 	datatypesTotalCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderSetEndZoneOffsetCmd)
 	datatypesTotalCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesTotalCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd)
+	datatypesTotalCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesTotalCaloriesBurnedRecordBuilderCmd)
 	datatypesFhirVersionCmd.AddCommand(datatypesFhirVersionDescribeContentsCmd)
 	datatypesFhirVersionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12807,10 +15445,13 @@ func init() {
 	datatypesFhirVersionParseFhirVersionCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesFhirVersionCmd.AddCommand(datatypesFhirVersionParseFhirVersionCmd)
 	datatypesCmd.AddCommand(datatypesFhirVersionCmd)
+	datatypesMealTypeCmd.AddCommand(datatypesMealTypeToStringCmd)
+	datatypesCmd.AddCommand(datatypesMealTypeCmd)
 	datatypesStepsCadenceRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesStepsCadenceRecordCmd.AddCommand(datatypesStepsCadenceRecordEqualsCmd)
 	datatypesStepsCadenceRecordCmd.AddCommand(datatypesStepsCadenceRecordGetSamplesCmd)
 	datatypesStepsCadenceRecordCmd.AddCommand(datatypesStepsCadenceRecordHashCodeCmd)
+	datatypesStepsCadenceRecordCmd.AddCommand(datatypesStepsCadenceRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesStepsCadenceRecordCmd)
 	datatypesStepsCadenceRecordBuilderCmd.AddCommand(datatypesStepsCadenceRecordBuilderBuildCmd)
 	datatypesStepsCadenceRecordBuilderCmd.AddCommand(datatypesStepsCadenceRecordBuilderClearEndZoneOffsetCmd)
@@ -12819,48 +15460,59 @@ func init() {
 	datatypesStepsCadenceRecordBuilderCmd.AddCommand(datatypesStepsCadenceRecordBuilderSetEndZoneOffsetCmd)
 	datatypesStepsCadenceRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesStepsCadenceRecordBuilderCmd.AddCommand(datatypesStepsCadenceRecordBuilderSetStartZoneOffsetCmd)
+	datatypesStepsCadenceRecordBuilderCmd.AddCommand(datatypesStepsCadenceRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesStepsCadenceRecordBuilderCmd)
 	datatypesStepsCadenceRecordStepsCadenceRecordSampleEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleEqualsCmd)
 	datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleGetRateCmd)
 	datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleGetTimeCmd)
 	datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleHashCodeCmd)
+	datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleToStringCmd)
 	datatypesCmd.AddCommand(datatypesStepsCadenceRecordStepsCadenceRecordSampleCmd)
 	datatypesVo2MaxRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesVo2MaxRecordCmd.AddCommand(datatypesVo2MaxRecordEqualsCmd)
 	datatypesVo2MaxRecordCmd.AddCommand(datatypesVo2MaxRecordGetMeasurementMethodCmd)
 	datatypesVo2MaxRecordCmd.AddCommand(datatypesVo2MaxRecordGetVo2MillilitersPerMinuteKilogramCmd)
 	datatypesVo2MaxRecordCmd.AddCommand(datatypesVo2MaxRecordHashCodeCmd)
+	datatypesVo2MaxRecordCmd.AddCommand(datatypesVo2MaxRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesVo2MaxRecordCmd)
 	datatypesVo2MaxRecordBuilderCmd.AddCommand(datatypesVo2MaxRecordBuilderBuildCmd)
 	datatypesVo2MaxRecordBuilderCmd.AddCommand(datatypesVo2MaxRecordBuilderClearZoneOffsetCmd)
 	datatypesVo2MaxRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesVo2MaxRecordBuilderCmd.AddCommand(datatypesVo2MaxRecordBuilderSetZoneOffsetCmd)
+	datatypesVo2MaxRecordBuilderCmd.AddCommand(datatypesVo2MaxRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesVo2MaxRecordBuilderCmd)
+	datatypesVo2MaxRecordVo2MaxMeasurementMethodCmd.AddCommand(datatypesVo2MaxRecordVo2MaxMeasurementMethodToStringCmd)
+	datatypesCmd.AddCommand(datatypesVo2MaxRecordVo2MaxMeasurementMethodCmd)
 	datatypesWeightRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesWeightRecordCmd.AddCommand(datatypesWeightRecordEqualsCmd)
 	datatypesWeightRecordCmd.AddCommand(datatypesWeightRecordGetWeightCmd)
 	datatypesWeightRecordCmd.AddCommand(datatypesWeightRecordHashCodeCmd)
+	datatypesWeightRecordCmd.AddCommand(datatypesWeightRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesWeightRecordCmd)
 	datatypesWeightRecordBuilderCmd.AddCommand(datatypesWeightRecordBuilderBuildCmd)
 	datatypesWeightRecordBuilderCmd.AddCommand(datatypesWeightRecordBuilderClearZoneOffsetCmd)
 	datatypesWeightRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesWeightRecordBuilderCmd.AddCommand(datatypesWeightRecordBuilderSetZoneOffsetCmd)
+	datatypesWeightRecordBuilderCmd.AddCommand(datatypesWeightRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesWeightRecordBuilderCmd)
 	datatypesRestingHeartRateRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesRestingHeartRateRecordCmd.AddCommand(datatypesRestingHeartRateRecordEqualsCmd)
 	datatypesRestingHeartRateRecordCmd.AddCommand(datatypesRestingHeartRateRecordGetBeatsPerMinuteCmd)
 	datatypesRestingHeartRateRecordCmd.AddCommand(datatypesRestingHeartRateRecordHashCodeCmd)
+	datatypesRestingHeartRateRecordCmd.AddCommand(datatypesRestingHeartRateRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesRestingHeartRateRecordCmd)
 	datatypesRestingHeartRateRecordBuilderCmd.AddCommand(datatypesRestingHeartRateRecordBuilderBuildCmd)
 	datatypesRestingHeartRateRecordBuilderCmd.AddCommand(datatypesRestingHeartRateRecordBuilderClearZoneOffsetCmd)
 	datatypesRestingHeartRateRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesRestingHeartRateRecordBuilderCmd.AddCommand(datatypesRestingHeartRateRecordBuilderSetZoneOffsetCmd)
+	datatypesRestingHeartRateRecordBuilderCmd.AddCommand(datatypesRestingHeartRateRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesRestingHeartRateRecordBuilderCmd)
 	datatypesActiveCaloriesBurnedRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesActiveCaloriesBurnedRecordCmd.AddCommand(datatypesActiveCaloriesBurnedRecordEqualsCmd)
 	datatypesActiveCaloriesBurnedRecordCmd.AddCommand(datatypesActiveCaloriesBurnedRecordGetEnergyCmd)
 	datatypesActiveCaloriesBurnedRecordCmd.AddCommand(datatypesActiveCaloriesBurnedRecordHashCodeCmd)
+	datatypesActiveCaloriesBurnedRecordCmd.AddCommand(datatypesActiveCaloriesBurnedRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesActiveCaloriesBurnedRecordCmd)
 	datatypesActiveCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderBuildCmd)
 	datatypesActiveCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderClearEndZoneOffsetCmd)
@@ -12869,6 +15521,7 @@ func init() {
 	datatypesActiveCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderSetEndZoneOffsetCmd)
 	datatypesActiveCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesActiveCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderSetStartZoneOffsetCmd)
+	datatypesActiveCaloriesBurnedRecordBuilderCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesActiveCaloriesBurnedRecordBuilderCmd)
 	datatypesMindfulnessSessionRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesMindfulnessSessionRecordCmd.AddCommand(datatypesMindfulnessSessionRecordEqualsCmd)
@@ -12876,6 +15529,7 @@ func init() {
 	datatypesMindfulnessSessionRecordCmd.AddCommand(datatypesMindfulnessSessionRecordGetNotesCmd)
 	datatypesMindfulnessSessionRecordCmd.AddCommand(datatypesMindfulnessSessionRecordGetTitleCmd)
 	datatypesMindfulnessSessionRecordCmd.AddCommand(datatypesMindfulnessSessionRecordHashCodeCmd)
+	datatypesMindfulnessSessionRecordCmd.AddCommand(datatypesMindfulnessSessionRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesMindfulnessSessionRecordCmd)
 	datatypesMindfulnessSessionRecordBuilderCmd.AddCommand(datatypesMindfulnessSessionRecordBuilderBuildCmd)
 	datatypesMindfulnessSessionRecordBuilderSetEndZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -12886,6 +15540,7 @@ func init() {
 	datatypesMindfulnessSessionRecordBuilderCmd.AddCommand(datatypesMindfulnessSessionRecordBuilderSetStartZoneOffsetCmd)
 	datatypesMindfulnessSessionRecordBuilderSetTitleCmd.Flags().String("arg0", "", "arg0 (string)")
 	datatypesMindfulnessSessionRecordBuilderCmd.AddCommand(datatypesMindfulnessSessionRecordBuilderSetTitleCmd)
+	datatypesMindfulnessSessionRecordBuilderCmd.AddCommand(datatypesMindfulnessSessionRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesMindfulnessSessionRecordBuilderCmd)
 	datatypesBloodPressureRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBloodPressureRecordCmd.AddCommand(datatypesBloodPressureRecordEqualsCmd)
@@ -12894,31 +15549,45 @@ func init() {
 	datatypesBloodPressureRecordCmd.AddCommand(datatypesBloodPressureRecordGetMeasurementLocationCmd)
 	datatypesBloodPressureRecordCmd.AddCommand(datatypesBloodPressureRecordGetSystolicCmd)
 	datatypesBloodPressureRecordCmd.AddCommand(datatypesBloodPressureRecordHashCodeCmd)
+	datatypesBloodPressureRecordCmd.AddCommand(datatypesBloodPressureRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesBloodPressureRecordCmd)
+	datatypesBloodPressureRecordBloodPressureMeasurementLocationCmd.AddCommand(datatypesBloodPressureRecordBloodPressureMeasurementLocationToStringCmd)
+	datatypesCmd.AddCommand(datatypesBloodPressureRecordBloodPressureMeasurementLocationCmd)
+	datatypesBloodPressureRecordBodyPositionCmd.AddCommand(datatypesBloodPressureRecordBodyPositionToStringCmd)
+	datatypesCmd.AddCommand(datatypesBloodPressureRecordBodyPositionCmd)
 	datatypesBloodPressureRecordBuilderCmd.AddCommand(datatypesBloodPressureRecordBuilderBuildCmd)
 	datatypesBloodPressureRecordBuilderCmd.AddCommand(datatypesBloodPressureRecordBuilderClearZoneOffsetCmd)
 	datatypesBloodPressureRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesBloodPressureRecordBuilderCmd.AddCommand(datatypesBloodPressureRecordBuilderSetZoneOffsetCmd)
+	datatypesBloodPressureRecordBuilderCmd.AddCommand(datatypesBloodPressureRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesBloodPressureRecordBuilderCmd)
 	datatypesSexualActivityRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSexualActivityRecordCmd.AddCommand(datatypesSexualActivityRecordEqualsCmd)
 	datatypesSexualActivityRecordCmd.AddCommand(datatypesSexualActivityRecordGetProtectionUsedCmd)
 	datatypesSexualActivityRecordCmd.AddCommand(datatypesSexualActivityRecordHashCodeCmd)
+	datatypesSexualActivityRecordCmd.AddCommand(datatypesSexualActivityRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesSexualActivityRecordCmd)
 	datatypesSexualActivityRecordBuilderCmd.AddCommand(datatypesSexualActivityRecordBuilderBuildCmd)
 	datatypesSexualActivityRecordBuilderCmd.AddCommand(datatypesSexualActivityRecordBuilderClearZoneOffsetCmd)
 	datatypesSexualActivityRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesSexualActivityRecordBuilderCmd.AddCommand(datatypesSexualActivityRecordBuilderSetZoneOffsetCmd)
+	datatypesSexualActivityRecordBuilderCmd.AddCommand(datatypesSexualActivityRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesSexualActivityRecordBuilderCmd)
+	datatypesSexualActivityRecordSexualActivityProtectionUsedCmd.AddCommand(datatypesSexualActivityRecordSexualActivityProtectionUsedToStringCmd)
+	datatypesCmd.AddCommand(datatypesSexualActivityRecordSexualActivityProtectionUsedCmd)
 	datatypesOvulationTestRecordEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesOvulationTestRecordCmd.AddCommand(datatypesOvulationTestRecordEqualsCmd)
 	datatypesOvulationTestRecordCmd.AddCommand(datatypesOvulationTestRecordGetResultCmd)
 	datatypesOvulationTestRecordCmd.AddCommand(datatypesOvulationTestRecordHashCodeCmd)
+	datatypesOvulationTestRecordCmd.AddCommand(datatypesOvulationTestRecordToStringCmd)
 	datatypesCmd.AddCommand(datatypesOvulationTestRecordCmd)
 	datatypesOvulationTestRecordBuilderCmd.AddCommand(datatypesOvulationTestRecordBuilderBuildCmd)
 	datatypesOvulationTestRecordBuilderCmd.AddCommand(datatypesOvulationTestRecordBuilderClearZoneOffsetCmd)
 	datatypesOvulationTestRecordBuilderSetZoneOffsetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	datatypesOvulationTestRecordBuilderCmd.AddCommand(datatypesOvulationTestRecordBuilderSetZoneOffsetCmd)
+	datatypesOvulationTestRecordBuilderCmd.AddCommand(datatypesOvulationTestRecordBuilderToStringCmd)
 	datatypesCmd.AddCommand(datatypesOvulationTestRecordBuilderCmd)
+	datatypesOvulationTestRecordOvulationTestResultCmd.AddCommand(datatypesOvulationTestRecordOvulationTestResultToStringCmd)
+	datatypesCmd.AddCommand(datatypesOvulationTestRecordOvulationTestResultCmd)
 	rootCmd.AddCommand(datatypesCmd)
 }

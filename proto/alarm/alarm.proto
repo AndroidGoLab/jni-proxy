@@ -140,6 +140,13 @@ message SetWindow6_1Request {
 message SetWindow6_1Response {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message DescribeContentsRequest {
 }
 
@@ -192,6 +199,7 @@ service ManagerService {
   rpc SetTimeZone (SetTimeZoneRequest) returns (SetTimeZoneResponse);
   rpc SetWindow4 (SetWindow4Request) returns (SetWindow4Response);
   rpc SetWindow6_1 (SetWindow6_1Request) returns (SetWindow6_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerAlarmClockInfoService {
@@ -199,8 +207,10 @@ service ManagerAlarmClockInfoService {
   rpc GetShowIntent (GetShowIntentRequest) returns (GetShowIntentResponse);
   rpc GetTriggerTime (GetTriggerTimeRequest) returns (GetTriggerTimeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerOnAlarmListenerService {
   rpc OnAlarm (OnAlarmRequest) returns (OnAlarmResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -46,6 +46,13 @@ message OnLoadConfig2_1Response {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetSendConfPduRequest {
 }
 
@@ -173,12 +180,8 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
+message IdentifierToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -202,6 +205,10 @@ message MessagingClientServiceOnBindRequest {
   int64 arg0 = 2;
 }
 
+message MessagingClientServiceToStringRequest {
+  int64 handle = 1;
+}
+
 message NewMessagePduRequest {
   int64 arg0 = 1;
 }
@@ -218,31 +225,44 @@ message GetPdusResponse {
   int64 result = 1;
 }
 
+message MessagePduToStringRequest {
+  int64 handle = 1;
+}
+
 service ServiceService {
   rpc NotifyCarrierNetworkChange1 (NotifyCarrierNetworkChange1Request) returns (NotifyCarrierNetworkChange1Response);
   rpc NotifyCarrierNetworkChange2_1 (NotifyCarrierNetworkChange2_1Request) returns (NotifyCarrierNetworkChange2_1Response);
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
   rpc OnLoadConfig1 (OnLoadConfig1Request) returns (OnLoadConfig1Response);
   rpc OnLoadConfig2_1 (OnLoadConfig2_1Request) returns (OnLoadConfig2_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MessagingServiceService {
   rpc OnBind (OnBindRequest) returns (OnBindResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service MessagingServiceResultCallbackService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MessagingServiceSendMmsResultService {
   rpc GetSendConfPdu (GetSendConfPduRequest) returns (GetSendConfPduResponse);
   rpc GetSendStatus (GetSendStatusRequest) returns (GetSendStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MessagingServiceSendMultipartSmsResultService {
   rpc GetMessageRefs (GetMessageRefsRequest) returns (GetMessageRefsResponse);
   rpc GetSendStatus (GetSendStatusRequest) returns (GetSendStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MessagingServiceSendSmsResultService {
   rpc GetMessageRef (GetMessageRefRequest) returns (GetMessageRefResponse);
   rpc GetSendStatus (GetSendStatusRequest) returns (GetSendStatusResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service IdentifierService {
@@ -258,13 +278,14 @@ service IdentifierService {
   rpc GetSpecificCarrierId (GetSpecificCarrierIdRequest) returns (GetSpecificCarrierIdResponse);
   rpc GetSpn (GetSpnRequest) returns (GetSpnResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (IdentifierToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service MessagingClientServiceService {
   rpc NewMessagingClientService (NewMessagingClientServiceRequest) returns (NewMessagingClientServiceResponse);
   rpc OnBind (MessagingClientServiceOnBindRequest) returns (OnBindResponse);
+  rpc ToString (MessagingClientServiceToStringRequest) returns (ToStringResponse);
 }
 
 service MessagePduService {
@@ -272,4 +293,5 @@ service MessagePduService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetPdus (GetPdusRequest) returns (GetPdusResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (MessagePduToStringRequest) returns (ToStringResponse);
 }

@@ -410,6 +410,22 @@ var sliceBuilderSetCallerNeededCmd = &cobra.Command{
 	},
 }
 
+var sliceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBuilderServiceClient(grpcConn)
+		req := &pb.BuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sliceProviderCmd = &cobra.Command{
 	Use:   "provider",
 	Short: "ProviderService operations",
@@ -744,6 +760,22 @@ var sliceProviderUpdateCmd = &cobra.Command{
 	},
 }
 
+var sliceProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProviderServiceClient(grpcConn)
+		req := &pb.ProviderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sliceItemCmd = &cobra.Command{
 	Use:   "item",
 	Short: "ItemService operations",
@@ -982,6 +1014,22 @@ var sliceItemWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var sliceItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewItemServiceClient(grpcConn)
+		req := &pb.ItemToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sliceMetricsCmd = &cobra.Command{
 	Use:   "metrics",
 	Short: "MetricsService operations",
@@ -1065,6 +1113,25 @@ var sliceMetricsLogVisibleCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.LogVisible(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var sliceMetricsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMetricsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1238,6 +1305,22 @@ var sliceManagerUnpinSliceCmd = &cobra.Command{
 	},
 }
 
+var sliceManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	sliceSpecNewSpecCmd.Flags().String("arg0", "", "arg0 (string)")
 	sliceSpecNewSpecCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1282,6 +1365,7 @@ func init() {
 	sliceBuilderCmd.AddCommand(sliceBuilderBuildCmd)
 	sliceBuilderSetCallerNeededCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	sliceBuilderCmd.AddCommand(sliceBuilderSetCallerNeededCmd)
+	sliceBuilderCmd.AddCommand(sliceBuilderToStringCmd)
 	sliceCmd.AddCommand(sliceBuilderCmd)
 	sliceProviderAttachInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sliceProviderAttachInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1332,6 +1416,7 @@ func init() {
 	sliceProviderUpdateCmd.Flags().String("arg2", "", "arg2 (string)")
 	sliceProviderUpdateCmd.Flags().Int64("arg3", 0, "arg3 (int64)")
 	sliceProviderCmd.AddCommand(sliceProviderUpdateCmd)
+	sliceProviderCmd.AddCommand(sliceProviderToStringCmd)
 	sliceCmd.AddCommand(sliceProviderCmd)
 	sliceItemCmd.AddCommand(sliceItemDescribeContentsCmd)
 	sliceItemCmd.AddCommand(sliceItemGetActionCmd)
@@ -1350,6 +1435,7 @@ func init() {
 	sliceItemWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sliceItemWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	sliceItemCmd.AddCommand(sliceItemWriteToParcelCmd)
+	sliceItemCmd.AddCommand(sliceItemToStringCmd)
 	sliceCmd.AddCommand(sliceItemCmd)
 	sliceMetricsNewMetricsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sliceMetricsNewMetricsCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1362,6 +1448,8 @@ func init() {
 	sliceMetricsCmd.AddCommand(sliceMetricsLogTouchCmd)
 	sliceMetricsLogVisibleCmd.Flags().Int64("handle", 0, "handle (int64)")
 	sliceMetricsCmd.AddCommand(sliceMetricsLogVisibleCmd)
+	sliceMetricsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	sliceMetricsCmd.AddCommand(sliceMetricsToStringCmd)
 	sliceCmd.AddCommand(sliceMetricsCmd)
 	sliceManagerCheckSlicePermissionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sliceManagerCheckSlicePermissionCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -1382,6 +1470,7 @@ func init() {
 	sliceManagerCmd.AddCommand(sliceManagerRevokeSlicePermissionCmd)
 	sliceManagerUnpinSliceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sliceManagerCmd.AddCommand(sliceManagerUnpinSliceCmd)
+	sliceManagerCmd.AddCommand(sliceManagerToStringCmd)
 	sliceCmd.AddCommand(sliceManagerCmd)
 	rootCmd.AddCommand(sliceCmd)
 }

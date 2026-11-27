@@ -92,6 +92,13 @@ message ReleaseLeaseRequest {
 message ReleaseLeaseResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AbandonRequest {
 }
 
@@ -220,13 +227,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -258,6 +258,7 @@ service StoreManagerService {
   rpc OpenBlob (OpenBlobRequest) returns (OpenBlobResponse);
   rpc OpenSession (OpenSessionRequest) returns (OpenSessionResponse);
   rpc ReleaseLease (ReleaseLeaseRequest) returns (ReleaseLeaseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service StoreManagerSessionService {
@@ -272,6 +273,7 @@ service StoreManagerSessionService {
   rpc IsSameSignatureAccessAllowed (IsSameSignatureAccessAllowedRequest) returns (IsSameSignatureAccessAllowedResponse);
   rpc OpenRead (OpenReadRequest) returns (OpenReadResponse);
   rpc OpenWrite (OpenWriteRequest) returns (OpenWriteResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HandleService {

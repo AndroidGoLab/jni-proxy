@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/adid"
@@ -95,7 +94,7 @@ func (s *AdIdServer) IsLimitAdTrackingEnabled(ctx context.Context, req *pb.IsLim
 	return &pb.IsLimitAdTrackingEnabledResponse{Result: result}, nil
 }
 
-func (s *AdIdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AdIdServer) ToString(ctx context.Context, req *pb.AdIdToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")

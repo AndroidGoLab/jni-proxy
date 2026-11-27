@@ -185,6 +185,15 @@ func (c *AudioDeviceInfoClient) IsSource(ctx context.Context) (bool, error) {
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioDeviceInfoClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioManagerClient wraps the gRPC AudioManagerService client.
 type AudioManagerClient struct {
 	svc pb.AudioManagerServiceClient
@@ -1069,6 +1078,15 @@ func (c *AudioManagerClient) UnregisterRemoteController(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetDirectPlaybackSupport calls the GetDirectPlaybackSupport RPC.
 func (c *AudioManagerClient) GetDirectPlaybackSupport(ctx context.Context, arg0 int64, arg1 int64) (int32, error) {
 	resp, err := c.svc.GetDirectPlaybackSupport(ctx, &pb.GetDirectPlaybackSupportRequest{
@@ -1114,6 +1132,48 @@ func (c *AudioManagerClient) IsOffloadedPlaybackSupported(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// AudioManagerAudioPlaybackCallbackClient wraps the gRPC AudioManagerAudioPlaybackCallbackService client.
+type AudioManagerAudioPlaybackCallbackClient struct {
+	svc pb.AudioManagerAudioPlaybackCallbackServiceClient
+}
+
+// NewAudioManagerAudioPlaybackCallbackClient creates a new AudioManagerAudioPlaybackCallback client.
+func NewAudioManagerAudioPlaybackCallbackClient(cc grpc.ClientConnInterface) *AudioManagerAudioPlaybackCallbackClient {
+	return &AudioManagerAudioPlaybackCallbackClient{
+		svc: pb.NewAudioManagerAudioPlaybackCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioManagerAudioPlaybackCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// AudioManagerAudioRecordingCallbackClient wraps the gRPC AudioManagerAudioRecordingCallbackService client.
+type AudioManagerAudioRecordingCallbackClient struct {
+	svc pb.AudioManagerAudioRecordingCallbackServiceClient
+}
+
+// NewAudioManagerAudioRecordingCallbackClient creates a new AudioManagerAudioRecordingCallback client.
+func NewAudioManagerAudioRecordingCallbackClient(cc grpc.ClientConnInterface) *AudioManagerAudioRecordingCallbackClient {
+	return &AudioManagerAudioRecordingCallbackClient{
+		svc: pb.NewAudioManagerAudioRecordingCallbackServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioManagerAudioRecordingCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioManagerOnAudioFocusChangeListenerClient wraps the gRPC AudioManagerOnAudioFocusChangeListenerService client.
 type AudioManagerOnAudioFocusChangeListenerClient struct {
 	svc pb.AudioManagerOnAudioFocusChangeListenerServiceClient
@@ -1132,6 +1192,15 @@ func (c *AudioManagerOnAudioFocusChangeListenerClient) OnAudioFocusChange(ctx co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioManagerOnAudioFocusChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AudioManagerOnCommunicationDeviceChangedListenerClient wraps the gRPC AudioManagerOnCommunicationDeviceChangedListenerService client.
@@ -1154,6 +1223,15 @@ func (c *AudioManagerOnCommunicationDeviceChangedListenerClient) OnCommunication
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *AudioManagerOnCommunicationDeviceChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AudioManagerOnModeChangedListenerClient wraps the gRPC AudioManagerOnModeChangedListenerService client.
 type AudioManagerOnModeChangedListenerClient struct {
 	svc pb.AudioManagerOnModeChangedListenerServiceClient
@@ -1172,6 +1250,15 @@ func (c *AudioManagerOnModeChangedListenerClient) OnModeChanged(ctx context.Cont
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioManagerOnModeChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AudioManagerOnPreferredMixerAttributesChangedListenerClient wraps the gRPC AudioManagerOnPreferredMixerAttributesChangedListenerService client.
@@ -1194,4 +1281,13 @@ func (c *AudioManagerOnPreferredMixerAttributesChangedListenerClient) OnPreferre
 		Arg2: arg2,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *AudioManagerOnPreferredMixerAttributesChangedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

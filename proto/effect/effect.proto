@@ -14,6 +14,13 @@ message CreateEffectResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message IsEffectSupportedRequest {
   string arg0 = 1;
 }
@@ -84,12 +91,14 @@ message OnEffectUpdatedResponse {
 
 service FactoryService {
   rpc CreateEffect (CreateEffectRequest) returns (CreateEffectResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc IsEffectSupported (IsEffectSupportedRequest) returns (IsEffectSupportedResponse);
 }
 
 service ContextService {
   rpc GetFactory (GetFactoryRequest) returns (GetFactoryResponse);
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CreateWithCurrentGlContext (CreateWithCurrentGlContextRequest) returns (CreateWithCurrentGlContextResponse);
 }
 
@@ -99,8 +108,10 @@ service EffectService {
   rpc Release (ReleaseRequest) returns (ReleaseResponse);
   rpc SetParameter (SetParameterRequest) returns (SetParameterResponse);
   rpc SetUpdateListener (SetUpdateListenerRequest) returns (SetUpdateListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UpdateListenerService {
   rpc OnEffectUpdated (OnEffectUpdatedRequest) returns (OnEffectUpdatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

@@ -17,6 +17,22 @@ var audiofxAutomaticGainControlCmd = &cobra.Command{
 	Short: "AutomaticGainControlService operations",
 }
 
+var audiofxAutomaticGainControlToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAutomaticGainControlServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxAutomaticGainControlCreateCmd = &cobra.Command{
 	Use:   "create",
 	Short: "Create RPC",
@@ -183,6 +199,25 @@ var audiofxPresetReverbSetPropertiesCmd = &cobra.Command{
 	},
 }
 
+var audiofxPresetReverbToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresetReverbServiceClient(grpcConn)
+		req := &pb.PresetReverbToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxPresetReverbOnParameterChangeListenerCmd = &cobra.Command{
 	Use:   "preset-reverb-on-parameter-change-listener",
 	Short: "PresetReverbOnParameterChangeListenerService operations",
@@ -216,6 +251,22 @@ var audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd = &cobra.Co
 	},
 }
 
+var audiofxPresetReverbOnParameterChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPresetReverbOnParameterChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxPresetReverbSettingsCmd = &cobra.Command{
 	Use:   "preset-reverb-settings",
 	Short: "PresetReverbSettingsService operations",
@@ -240,6 +291,22 @@ var audiofxPresetReverbSettingsToStringCmd = &cobra.Command{
 var audiofxAcousticEchoCancelerCmd = &cobra.Command{
 	Use:   "acoustic-echo-canceler",
 	Short: "AcousticEchoCancelerService operations",
+}
+
+var audiofxAcousticEchoCancelerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAcousticEchoCancelerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var audiofxAcousticEchoCancelerCreateCmd = &cobra.Command{
@@ -777,6 +844,25 @@ var audiofxEnvironmentalReverbSetRoomLevelCmd = &cobra.Command{
 	},
 }
 
+var audiofxEnvironmentalReverbToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnvironmentalReverbServiceClient(grpcConn)
+		req := &pb.EnvironmentalReverbToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxEnvironmentalReverbOnParameterChangeListenerCmd = &cobra.Command{
 	Use:   "environmental-reverb-on-parameter-change-listener",
 	Short: "EnvironmentalReverbOnParameterChangeListenerService operations",
@@ -810,6 +896,22 @@ var audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd = &c
 	},
 }
 
+var audiofxEnvironmentalReverbOnParameterChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnvironmentalReverbOnParameterChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxEnvironmentalReverbSettingsCmd = &cobra.Command{
 	Use:   "environmental-reverb-settings",
 	Short: "EnvironmentalReverbSettingsService operations",
@@ -834,6 +936,22 @@ var audiofxEnvironmentalReverbSettingsToStringCmd = &cobra.Command{
 var audiofxNoiseSuppressorCmd = &cobra.Command{
 	Use:   "noise-suppressor",
 	Short: "NoiseSuppressorService operations",
+}
+
+var audiofxNoiseSuppressorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNoiseSuppressorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var audiofxNoiseSuppressorCreateCmd = &cobra.Command{
@@ -1574,6 +1692,25 @@ var audiofxDynamicsProcessingSetPreEqByChannelIndexCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.SetPreEqByChannelIndex(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxDynamicsProcessingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDynamicsProcessingServiceClient(grpcConn)
+		req := &pb.DynamicsProcessingToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3729,6 +3866,25 @@ var audiofxBassBoostSetStrengthCmd = &cobra.Command{
 	},
 }
 
+var audiofxBassBoostToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBassBoostServiceClient(grpcConn)
+		req := &pb.BassBoostToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxBassBoostOnParameterChangeListenerCmd = &cobra.Command{
 	Use:   "bass-boost-on-parameter-change-listener",
 	Short: "BassBoostOnParameterChangeListenerService operations",
@@ -3755,6 +3911,22 @@ var audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd = &cobra.Comma
 			req.Arg3 = v
 		}
 		resp, err := client.OnParameterChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxBassBoostOnParameterChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBassBoostOnParameterChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3832,6 +4004,22 @@ var audiofxHapticGeneratorSetEnabledCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxHapticGeneratorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHapticGeneratorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3932,6 +4120,25 @@ var audiofxLoudnessEnhancerSetTargetGainCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTargetGain(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxLoudnessEnhancerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLoudnessEnhancerServiceClient(grpcConn)
+		req := &pb.LoudnessEnhancerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4081,6 +4288,22 @@ var audiofxAudioEffectSetEnabledCmd = &cobra.Command{
 	},
 }
 
+var audiofxAudioEffectToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioEffectServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxAudioEffectQueryEffectsCmd = &cobra.Command{
 	Use:   "query-effects",
 	Short: "QueryEffects RPC",
@@ -4137,6 +4360,22 @@ var audiofxAudioEffectDescriptorHashCodeCmd = &cobra.Command{
 	},
 }
 
+var audiofxAudioEffectDescriptorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioEffectDescriptorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxAudioEffectOnControlStatusChangeListenerCmd = &cobra.Command{
 	Use:   "audio-effect-on-control-status-change-listener",
 	Short: "AudioEffectOnControlStatusChangeListenerService operations",
@@ -4164,6 +4403,22 @@ var audiofxAudioEffectOnControlStatusChangeListenerOnControlStatusChangeCmd = &c
 	},
 }
 
+var audiofxAudioEffectOnControlStatusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioEffectOnControlStatusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxAudioEffectOnEnableStatusChangeListenerCmd = &cobra.Command{
 	Use:   "audio-effect-on-enable-status-change-listener",
 	Short: "AudioEffectOnEnableStatusChangeListenerService operations",
@@ -4184,6 +4439,22 @@ var audiofxAudioEffectOnEnableStatusChangeListenerOnEnableStatusChangeCmd = &cob
 			req.Arg1 = v
 		}
 		resp, err := client.OnEnableStatusChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxAudioEffectOnEnableStatusChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAudioEffectOnEnableStatusChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4514,6 +4785,25 @@ var audiofxEqualizerUsePresetCmd = &cobra.Command{
 	},
 }
 
+var audiofxEqualizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEqualizerServiceClient(grpcConn)
+		req := &pb.EqualizerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxEqualizerOnParameterChangeListenerCmd = &cobra.Command{
 	Use:   "equalizer-on-parameter-change-listener",
 	Short: "EqualizerOnParameterChangeListenerService operations",
@@ -4543,6 +4833,22 @@ var audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd = &cobra.Comma
 			req.Arg4 = v
 		}
 		resp, err := client.OnParameterChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxEqualizerOnParameterChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEqualizerOnParameterChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4894,6 +5200,25 @@ var audiofxVisualizerSetScalingModeCmd = &cobra.Command{
 	},
 }
 
+var audiofxVisualizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualizerServiceClient(grpcConn)
+		req := &pb.VisualizerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxVisualizerGetCaptureSizeRangeCmd = &cobra.Command{
 	Use:   "get-capture-size-range",
 	Short: "GetCaptureSizeRange RPC",
@@ -4925,6 +5250,27 @@ var audiofxVisualizerGetMaxCaptureRateCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetMaxCaptureRate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxVisualizerMeasurementPeakRmsCmd = &cobra.Command{
+	Use:   "visualizer-measurement-peak-rms",
+	Short: "VisualizerMeasurementPeakRmsService operations",
+}
+
+var audiofxVisualizerMeasurementPeakRmsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualizerMeasurementPeakRmsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4980,6 +5326,22 @@ var audiofxVisualizerOnDataCaptureListenerOnWaveFormDataCaptureCmd = &cobra.Comm
 			req.Arg2 = v
 		}
 		resp, err := client.OnWaveFormDataCapture(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var audiofxVisualizerOnDataCaptureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVisualizerOnDataCaptureListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5231,6 +5593,25 @@ var audiofxVirtualizerSetStrengthCmd = &cobra.Command{
 	},
 }
 
+var audiofxVirtualizerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVirtualizerServiceClient(grpcConn)
+		req := &pb.VirtualizerToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxVirtualizerOnParameterChangeListenerCmd = &cobra.Command{
 	Use:   "virtualizer-on-parameter-change-listener",
 	Short: "VirtualizerOnParameterChangeListenerService operations",
@@ -5264,6 +5645,22 @@ var audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd = &cobra.Com
 	},
 }
 
+var audiofxVirtualizerOnParameterChangeListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewVirtualizerOnParameterChangeListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var audiofxVirtualizerSettingsCmd = &cobra.Command{
 	Use:   "virtualizer-settings",
 	Short: "VirtualizerSettingsService operations",
@@ -5286,6 +5683,7 @@ var audiofxVirtualizerSettingsToStringCmd = &cobra.Command{
 }
 
 func init() {
+	audiofxAutomaticGainControlCmd.AddCommand(audiofxAutomaticGainControlToStringCmd)
 	audiofxAutomaticGainControlCreateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxAutomaticGainControlCmd.AddCommand(audiofxAutomaticGainControlCreateCmd)
 	audiofxAutomaticGainControlCmd.AddCommand(audiofxAutomaticGainControlIsAvailableCmd)
@@ -5306,15 +5704,19 @@ func init() {
 	audiofxPresetReverbSetPropertiesCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxPresetReverbSetPropertiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxPresetReverbCmd.AddCommand(audiofxPresetReverbSetPropertiesCmd)
+	audiofxPresetReverbToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxPresetReverbCmd.AddCommand(audiofxPresetReverbToStringCmd)
 	audiofxCmd.AddCommand(audiofxPresetReverbCmd)
 	audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	audiofxPresetReverbOnParameterChangeListenerCmd.AddCommand(audiofxPresetReverbOnParameterChangeListenerOnParameterChangeCmd)
+	audiofxPresetReverbOnParameterChangeListenerCmd.AddCommand(audiofxPresetReverbOnParameterChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxPresetReverbOnParameterChangeListenerCmd)
 	audiofxPresetReverbSettingsCmd.AddCommand(audiofxPresetReverbSettingsToStringCmd)
 	audiofxCmd.AddCommand(audiofxPresetReverbSettingsCmd)
+	audiofxAcousticEchoCancelerCmd.AddCommand(audiofxAcousticEchoCancelerToStringCmd)
 	audiofxAcousticEchoCancelerCreateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxAcousticEchoCancelerCmd.AddCommand(audiofxAcousticEchoCancelerCreateCmd)
 	audiofxAcousticEchoCancelerCmd.AddCommand(audiofxAcousticEchoCancelerIsAvailableCmd)
@@ -5380,15 +5782,19 @@ func init() {
 	audiofxEnvironmentalReverbSetRoomLevelCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxEnvironmentalReverbSetRoomLevelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxEnvironmentalReverbCmd.AddCommand(audiofxEnvironmentalReverbSetRoomLevelCmd)
+	audiofxEnvironmentalReverbToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxEnvironmentalReverbCmd.AddCommand(audiofxEnvironmentalReverbToStringCmd)
 	audiofxCmd.AddCommand(audiofxEnvironmentalReverbCmd)
 	audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	audiofxEnvironmentalReverbOnParameterChangeListenerCmd.AddCommand(audiofxEnvironmentalReverbOnParameterChangeListenerOnParameterChangeCmd)
+	audiofxEnvironmentalReverbOnParameterChangeListenerCmd.AddCommand(audiofxEnvironmentalReverbOnParameterChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxEnvironmentalReverbOnParameterChangeListenerCmd)
 	audiofxEnvironmentalReverbSettingsCmd.AddCommand(audiofxEnvironmentalReverbSettingsToStringCmd)
 	audiofxCmd.AddCommand(audiofxEnvironmentalReverbSettingsCmd)
+	audiofxNoiseSuppressorCmd.AddCommand(audiofxNoiseSuppressorToStringCmd)
 	audiofxNoiseSuppressorCreateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxNoiseSuppressorCmd.AddCommand(audiofxNoiseSuppressorCreateCmd)
 	audiofxNoiseSuppressorCmd.AddCommand(audiofxNoiseSuppressorIsAvailableCmd)
@@ -5498,6 +5904,8 @@ func init() {
 	audiofxDynamicsProcessingSetPreEqByChannelIndexCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxDynamicsProcessingSetPreEqByChannelIndexCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiofxDynamicsProcessingCmd.AddCommand(audiofxDynamicsProcessingSetPreEqByChannelIndexCmd)
+	audiofxDynamicsProcessingToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxDynamicsProcessingCmd.AddCommand(audiofxDynamicsProcessingToStringCmd)
 	audiofxCmd.AddCommand(audiofxDynamicsProcessingCmd)
 	audiofxDynamicsProcessingBandBaseCmd.AddCommand(audiofxDynamicsProcessingBandBaseGetCutoffFrequencyCmd)
 	audiofxDynamicsProcessingBandBaseCmd.AddCommand(audiofxDynamicsProcessingBandBaseIsEnabledCmd)
@@ -5717,12 +6125,15 @@ func init() {
 	audiofxBassBoostSetStrengthCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxBassBoostSetStrengthCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxBassBoostCmd.AddCommand(audiofxBassBoostSetStrengthCmd)
+	audiofxBassBoostToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxBassBoostCmd.AddCommand(audiofxBassBoostToStringCmd)
 	audiofxCmd.AddCommand(audiofxBassBoostCmd)
 	audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	audiofxBassBoostOnParameterChangeListenerCmd.AddCommand(audiofxBassBoostOnParameterChangeListenerOnParameterChangeCmd)
+	audiofxBassBoostOnParameterChangeListenerCmd.AddCommand(audiofxBassBoostOnParameterChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxBassBoostOnParameterChangeListenerCmd)
 	audiofxBassBoostSettingsCmd.AddCommand(audiofxBassBoostSettingsToStringCmd)
 	audiofxCmd.AddCommand(audiofxBassBoostSettingsCmd)
@@ -5730,6 +6141,7 @@ func init() {
 	audiofxHapticGeneratorCmd.AddCommand(audiofxHapticGeneratorReleaseCmd)
 	audiofxHapticGeneratorSetEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	audiofxHapticGeneratorCmd.AddCommand(audiofxHapticGeneratorSetEnabledCmd)
+	audiofxHapticGeneratorCmd.AddCommand(audiofxHapticGeneratorToStringCmd)
 	audiofxHapticGeneratorCreateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxHapticGeneratorCmd.AddCommand(audiofxHapticGeneratorCreateCmd)
 	audiofxHapticGeneratorCmd.AddCommand(audiofxHapticGeneratorIsAvailableCmd)
@@ -5741,6 +6153,8 @@ func init() {
 	audiofxLoudnessEnhancerSetTargetGainCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxLoudnessEnhancerSetTargetGainCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxLoudnessEnhancerCmd.AddCommand(audiofxLoudnessEnhancerSetTargetGainCmd)
+	audiofxLoudnessEnhancerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxLoudnessEnhancerCmd.AddCommand(audiofxLoudnessEnhancerToStringCmd)
 	audiofxCmd.AddCommand(audiofxLoudnessEnhancerCmd)
 	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectGetDescriptorCmd)
 	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectGetEnabledCmd)
@@ -5753,19 +6167,23 @@ func init() {
 	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectSetEnableStatusListenerCmd)
 	audiofxAudioEffectSetEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectSetEnabledCmd)
+	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectToStringCmd)
 	audiofxAudioEffectCmd.AddCommand(audiofxAudioEffectQueryEffectsCmd)
 	audiofxCmd.AddCommand(audiofxAudioEffectCmd)
 	audiofxAudioEffectDescriptorEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxAudioEffectDescriptorCmd.AddCommand(audiofxAudioEffectDescriptorEqualsCmd)
 	audiofxAudioEffectDescriptorCmd.AddCommand(audiofxAudioEffectDescriptorHashCodeCmd)
+	audiofxAudioEffectDescriptorCmd.AddCommand(audiofxAudioEffectDescriptorToStringCmd)
 	audiofxCmd.AddCommand(audiofxAudioEffectDescriptorCmd)
 	audiofxAudioEffectOnControlStatusChangeListenerOnControlStatusChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxAudioEffectOnControlStatusChangeListenerOnControlStatusChangeCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	audiofxAudioEffectOnControlStatusChangeListenerCmd.AddCommand(audiofxAudioEffectOnControlStatusChangeListenerOnControlStatusChangeCmd)
+	audiofxAudioEffectOnControlStatusChangeListenerCmd.AddCommand(audiofxAudioEffectOnControlStatusChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxAudioEffectOnControlStatusChangeListenerCmd)
 	audiofxAudioEffectOnEnableStatusChangeListenerOnEnableStatusChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxAudioEffectOnEnableStatusChangeListenerOnEnableStatusChangeCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	audiofxAudioEffectOnEnableStatusChangeListenerCmd.AddCommand(audiofxAudioEffectOnEnableStatusChangeListenerOnEnableStatusChangeCmd)
+	audiofxAudioEffectOnEnableStatusChangeListenerCmd.AddCommand(audiofxAudioEffectOnEnableStatusChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxAudioEffectOnEnableStatusChangeListenerCmd)
 	audiofxEqualizerNewEqualizerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxEqualizerNewEqualizerCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -5808,6 +6226,8 @@ func init() {
 	audiofxEqualizerUsePresetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxEqualizerUsePresetCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxEqualizerCmd.AddCommand(audiofxEqualizerUsePresetCmd)
+	audiofxEqualizerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxEqualizerCmd.AddCommand(audiofxEqualizerToStringCmd)
 	audiofxCmd.AddCommand(audiofxEqualizerCmd)
 	audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -5815,6 +6235,7 @@ func init() {
 	audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg4", 0, "arg4 (int32)")
 	audiofxEqualizerOnParameterChangeListenerCmd.AddCommand(audiofxEqualizerOnParameterChangeListenerOnParameterChangeCmd)
+	audiofxEqualizerOnParameterChangeListenerCmd.AddCommand(audiofxEqualizerOnParameterChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxEqualizerOnParameterChangeListenerCmd)
 	audiofxEqualizerSettingsCmd.AddCommand(audiofxEqualizerSettingsToStringCmd)
 	audiofxCmd.AddCommand(audiofxEqualizerSettingsCmd)
@@ -5859,11 +6280,15 @@ func init() {
 	audiofxVisualizerSetScalingModeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxVisualizerSetScalingModeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxVisualizerCmd.AddCommand(audiofxVisualizerSetScalingModeCmd)
+	audiofxVisualizerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxVisualizerCmd.AddCommand(audiofxVisualizerToStringCmd)
 	audiofxVisualizerGetCaptureSizeRangeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxVisualizerCmd.AddCommand(audiofxVisualizerGetCaptureSizeRangeCmd)
 	audiofxVisualizerGetMaxCaptureRateCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxVisualizerCmd.AddCommand(audiofxVisualizerGetMaxCaptureRateCmd)
 	audiofxCmd.AddCommand(audiofxVisualizerCmd)
+	audiofxVisualizerMeasurementPeakRmsCmd.AddCommand(audiofxVisualizerMeasurementPeakRmsToStringCmd)
+	audiofxCmd.AddCommand(audiofxVisualizerMeasurementPeakRmsCmd)
 	audiofxVisualizerOnDataCaptureListenerOnFftDataCaptureCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxVisualizerOnDataCaptureListenerOnFftDataCaptureCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiofxVisualizerOnDataCaptureListenerOnFftDataCaptureCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
@@ -5872,6 +6297,7 @@ func init() {
 	audiofxVisualizerOnDataCaptureListenerOnWaveFormDataCaptureCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	audiofxVisualizerOnDataCaptureListenerOnWaveFormDataCaptureCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	audiofxVisualizerOnDataCaptureListenerCmd.AddCommand(audiofxVisualizerOnDataCaptureListenerOnWaveFormDataCaptureCmd)
+	audiofxVisualizerOnDataCaptureListenerCmd.AddCommand(audiofxVisualizerOnDataCaptureListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxVisualizerOnDataCaptureListenerCmd)
 	audiofxVirtualizerNewVirtualizerCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxVirtualizerNewVirtualizerCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -5905,12 +6331,15 @@ func init() {
 	audiofxVirtualizerSetStrengthCmd.Flags().Int64("handle", 0, "handle (int64)")
 	audiofxVirtualizerSetStrengthCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	audiofxVirtualizerCmd.AddCommand(audiofxVirtualizerSetStrengthCmd)
+	audiofxVirtualizerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	audiofxVirtualizerCmd.AddCommand(audiofxVirtualizerToStringCmd)
 	audiofxCmd.AddCommand(audiofxVirtualizerCmd)
 	audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	audiofxVirtualizerOnParameterChangeListenerCmd.AddCommand(audiofxVirtualizerOnParameterChangeListenerOnParameterChangeCmd)
+	audiofxVirtualizerOnParameterChangeListenerCmd.AddCommand(audiofxVirtualizerOnParameterChangeListenerToStringCmd)
 	audiofxCmd.AddCommand(audiofxVirtualizerOnParameterChangeListenerCmd)
 	audiofxVirtualizerSettingsCmd.AddCommand(audiofxVirtualizerSettingsToStringCmd)
 	audiofxCmd.AddCommand(audiofxVirtualizerSettingsCmd)

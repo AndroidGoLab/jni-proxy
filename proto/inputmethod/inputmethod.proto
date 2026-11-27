@@ -350,6 +350,10 @@ message InputContentInfoWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message InputContentInfoToStringRequest {
+  int64 handle = 1;
+}
+
 message GetEditorBoundsRequest {
 }
 
@@ -435,6 +439,10 @@ message ExtractedTextWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message ExtractedTextToStringRequest {
+  int64 handle = 1;
+}
+
 message NewCorrectionInfoRequest {
   int32 arg0 = 1;
   string arg1 = 2;
@@ -505,6 +513,10 @@ message GetTextBoundsInfoRequest {
 
 message GetTextBoundsInfoResponse {
   int64 result = 1;
+}
+
+message TextBoundsInfoResultToStringRequest {
+  int64 handle = 1;
 }
 
 message GetDeletionAreaRequest {
@@ -1240,6 +1252,10 @@ message ExtractedTextRequestWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message ExtractedTextRequestToStringRequest {
+  int64 handle = 1;
+}
+
 message NewCompletionInfoRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -1449,6 +1465,10 @@ message EditorInfoWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message EditorInfoToStringRequest {
+  int64 handle = 1;
 }
 
 message AcceptStylusHandwritingDelegation1Request {
@@ -1915,6 +1935,10 @@ message SurroundingTextWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message SurroundingTextToStringRequest {
+  int64 handle = 1;
+}
+
 message NewInputBindingRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -2154,6 +2178,10 @@ message InputMethodSubtypeWriteToParcelRequest {
   int64 handle = 1;
   int64 arg0 = 2;
   int32 arg1 = 3;
+}
+
+message InputMethodSubtypeToStringRequest {
+  int64 handle = 1;
 }
 
 message SetIsAsciiCapableRequest {
@@ -2630,6 +2658,10 @@ message TakeSnapshotResponse {
   int64 result = 1;
 }
 
+message BaseInputConnectionToStringRequest {
+  int64 handle = 1;
+}
+
 message GetComposingSpanEndRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -2793,6 +2825,10 @@ message TextSnapshotGetCursorCapsModeRequest {
 }
 
 message TextSnapshotGetSurroundingTextRequest {
+  int64 handle = 1;
+}
+
+message TextSnapshotToStringRequest {
   int64 handle = 1;
 }
 
@@ -3066,6 +3102,10 @@ message SetTargetRequest {
 }
 
 message SetTargetResponse {
+}
+
+message InputConnectionWrapperToStringRequest {
+  int64 handle = 1;
 }
 
 message AttachTokenRequest {
@@ -3431,6 +3471,7 @@ service InputConnectionService {
   rpc SetComposingRegion (SetComposingRegionRequest) returns (SetComposingRegionResponse);
   rpc SetComposingText (SetComposingTextRequest) returns (SetComposingTextResponse);
   rpc SetSelection (SetSelectionRequest) returns (SetSelectionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextAttributeService {
@@ -3438,11 +3479,13 @@ service TextAttributeService {
   rpc GetExtras (GetExtrasRequest) returns (GetExtrasResponse);
   rpc GetTextConversionSuggestions (GetTextConversionSuggestionsRequest) returns (GetTextConversionSuggestionsResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextAttributeBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputContentInfoService {
@@ -3454,6 +3497,7 @@ service InputContentInfoService {
   rpc ReleasePermission (ReleasePermissionRequest) returns (ReleasePermissionResponse);
   rpc RequestPermission (RequestPermissionRequest) returns (RequestPermissionResponse);
   rpc WriteToParcel (InputContentInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (InputContentInfoToStringRequest) returns (ToStringResponse);
 }
 
 service EditorBoundsInfoService {
@@ -3470,6 +3514,7 @@ service EditorBoundsInfoBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetEditorBounds (SetEditorBoundsRequest) returns (SetEditorBoundsResponse);
   rpc SetHandwritingBounds (SetHandwritingBoundsRequest) returns (SetHandwritingBoundsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InsertGestureService {
@@ -3479,6 +3524,7 @@ service InsertGestureService {
   rpc GetTextToInsert (GetTextToInsertRequest) returns (GetTextToInsertResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InsertGestureBuilderService {
@@ -3486,12 +3532,14 @@ service InsertGestureBuilderService {
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetInsertionPoint (SetInsertionPointRequest) returns (SetInsertionPointResponse);
   rpc SetTextToInsert (SetTextToInsertRequest) returns (SetTextToInsertResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExtractedTextService {
   rpc NewExtractedText (NewExtractedTextRequest) returns (NewExtractedTextResponse);
   rpc DescribeContents (ExtractedTextDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (ExtractedTextWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ExtractedTextToStringRequest) returns (ToStringResponse);
 }
 
 service CorrectionInfoService {
@@ -3508,6 +3556,7 @@ service TextBoundsInfoResultService {
   rpc NewTextBoundsInfoResult (NewTextBoundsInfoResultRequest) returns (NewTextBoundsInfoResultResponse);
   rpc GetResultCode (GetResultCodeRequest) returns (GetResultCodeResponse);
   rpc GetTextBoundsInfo (GetTextBoundsInfoRequest) returns (GetTextBoundsInfoResponse);
+  rpc ToString (TextBoundsInfoResultToStringRequest) returns (ToStringResponse);
 }
 
 service DeleteGestureService {
@@ -3517,6 +3566,7 @@ service DeleteGestureService {
   rpc GetGranularity (GetGranularityRequest) returns (GetGranularityResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeleteGestureBuilderService {
@@ -3524,6 +3574,7 @@ service DeleteGestureBuilderService {
   rpc SetDeletionArea (SetDeletionAreaRequest) returns (SetDeletionAreaResponse);
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetGranularity (SetGranularityRequest) returns (SetGranularityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextAppearanceInfoService {
@@ -3580,6 +3631,7 @@ service TextAppearanceInfoBuilderService {
   rpc SetTextScaleX (SetTextScaleXRequest) returns (SetTextScaleXResponse);
   rpc SetTextSize (SetTextSizeRequest) returns (SetTextSizeResponse);
   rpc SetTextStyle (SetTextStyleRequest) returns (SetTextStyleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodSessionService {
@@ -3595,10 +3647,12 @@ service InputMethodSessionService {
   rpc UpdateExtractedText (UpdateExtractedTextRequest) returns (UpdateExtractedTextResponse);
   rpc UpdateSelection (UpdateSelectionRequest) returns (UpdateSelectionResponse);
   rpc ViewClicked (ViewClickedRequest) returns (ViewClickedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodSessionEventCallbackService {
   rpc FinishedEvent (FinishedEventRequest) returns (FinishedEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextBoundsInfoService {
@@ -3615,6 +3669,7 @@ service TextBoundsInfoService {
   rpc GetStartIndex (GetStartIndexRequest) returns (GetStartIndexResponse);
   rpc GetWordSegmentFinder (GetWordSegmentFinderRequest) returns (GetWordSegmentFinderResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextBoundsInfoBuilderService {
@@ -3628,6 +3683,7 @@ service TextBoundsInfoBuilderService {
   rpc SetMatrix (SetMatrixRequest) returns (SetMatrixResponse);
   rpc SetStartAndEnd (SetStartAndEndRequest) returns (SetStartAndEndResponse);
   rpc SetWordSegmentFinder (SetWordSegmentFinderRequest) returns (SetWordSegmentFinderResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InlineSuggestionInfoService {
@@ -3650,6 +3706,7 @@ service SelectGestureService {
   rpc GetSelectionArea (GetSelectionAreaRequest) returns (GetSelectionAreaResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SelectGestureBuilderService {
@@ -3657,6 +3714,7 @@ service SelectGestureBuilderService {
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetGranularity (SetGranularityRequest) returns (SetGranularityResponse);
   rpc SetSelectionArea (SetSelectionAreaRequest) returns (SetSelectionAreaResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InlineSuggestionsResponseService {
@@ -3675,23 +3733,27 @@ service RemoveSpaceGestureService {
   rpc GetStartPoint (GetStartPointRequest) returns (GetStartPointResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RemoveSpaceGestureBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetPoints (SetPointsRequest) returns (SetPointsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ConnectionlessHandwritingCallbackService {
   rpc OnError (OnErrorRequest) returns (OnErrorResponse);
   rpc OnResult (OnResultRequest) returns (OnResultResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ExtractedTextRequestService {
   rpc NewExtractedTextRequestOp (NewExtractedTextRequestOpRequest) returns (NewExtractedTextRequestOpResponse);
   rpc DescribeContents (ExtractedTextRequestDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (ExtractedTextRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ExtractedTextRequestToStringRequest) returns (ToStringResponse);
 }
 
 service CompletionInfoService {
@@ -3725,6 +3787,7 @@ service EditorInfoService {
   rpc SetStylusHandwritingEnabled (SetStylusHandwritingEnabledRequest) returns (SetStylusHandwritingEnabledResponse);
   rpc SetWritingToolsEnabled (SetWritingToolsEnabledRequest) returns (SetWritingToolsEnabledResponse);
   rpc WriteToParcel (EditorInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (EditorInfoToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodManagerService {
@@ -3780,6 +3843,11 @@ service InputMethodManagerService {
   rpc UpdateExtractedText (InputMethodManagerUpdateExtractedTextRequest) returns (UpdateExtractedTextResponse);
   rpc UpdateSelection (InputMethodManagerUpdateSelectionRequest) returns (UpdateSelectionResponse);
   rpc ViewClicked (InputMethodManagerViewClickedRequest) returns (ViewClickedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service PreviewableHandwritingGestureService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SelectRangeGestureService {
@@ -3790,6 +3858,7 @@ service SelectRangeGestureService {
   rpc GetSelectionStartArea (GetSelectionStartAreaRequest) returns (GetSelectionStartAreaResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SelectRangeGestureBuilderService {
@@ -3798,6 +3867,7 @@ service SelectRangeGestureBuilderService {
   rpc SetGranularity (SetGranularityRequest) returns (SetGranularityResponse);
   rpc SetSelectionEndArea (SetSelectionEndAreaRequest) returns (SetSelectionEndAreaResponse);
   rpc SetSelectionStartArea (SetSelectionStartAreaRequest) returns (SetSelectionStartAreaResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SurroundingTextService {
@@ -3808,6 +3878,7 @@ service SurroundingTextService {
   rpc GetSelectionStart (GetSelectionStartRequest) returns (GetSelectionStartResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (SurroundingTextWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (SurroundingTextToStringRequest) returns (ToStringResponse);
 }
 
 service InputBindingService {
@@ -3845,6 +3916,7 @@ service InputMethodSubtypeService {
   rpc IsAuxiliary (IsAuxiliaryRequest) returns (IsAuxiliaryResponse);
   rpc OverridesImplicitlyEnabledSubtype (OverridesImplicitlyEnabledSubtypeRequest) returns (OverridesImplicitlyEnabledSubtypeResponse);
   rpc WriteToParcel (InputMethodSubtypeWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (InputMethodSubtypeToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodSubtypeInputMethodSubtypeBuilderService {
@@ -3863,6 +3935,7 @@ service InputMethodSubtypeInputMethodSubtypeBuilderService {
   rpc SetSubtypeMode (SetSubtypeModeRequest) returns (SetSubtypeModeResponse);
   rpc SetSubtypeNameOverride (SetSubtypeNameOverrideRequest) returns (SetSubtypeNameOverrideResponse);
   rpc SetSubtypeNameResId (SetSubtypeNameResIdRequest) returns (SetSubtypeNameResIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodInfoService {
@@ -3925,6 +3998,7 @@ service BaseInputConnectionService {
   rpc SetComposingText (BaseInputConnectionSetComposingTextRequest) returns (SetComposingTextResponse);
   rpc SetSelection (BaseInputConnectionSetSelectionRequest) returns (SetSelectionResponse);
   rpc TakeSnapshot (TakeSnapshotRequest) returns (TakeSnapshotResponse);
+  rpc ToString (BaseInputConnectionToStringRequest) returns (ToStringResponse);
   rpc GetComposingSpanEnd (GetComposingSpanEndRequest) returns (GetComposingSpanEndResponse);
   rpc GetComposingSpanStart (GetComposingSpanStartRequest) returns (GetComposingSpanStartResponse);
   rpc RemoveComposingSpans (RemoveComposingSpansRequest) returns (RemoveComposingSpansResponse);
@@ -3952,6 +4026,7 @@ service InlineSuggestionsRequestBuilderService {
   rpc SetInlineTooltipPresentationSpec (SetInlineTooltipPresentationSpecRequest) returns (SetInlineTooltipPresentationSpecResponse);
   rpc SetMaxSuggestionCount (SetMaxSuggestionCountRequest) returns (SetMaxSuggestionCountResponse);
   rpc SetSupportedLocales (SetSupportedLocalesRequest) returns (SetSupportedLocalesResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeleteRangeGestureService {
@@ -3962,6 +4037,7 @@ service DeleteRangeGestureService {
   rpc GetGranularity (GetGranularityRequest) returns (GetGranularityResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeleteRangeGestureBuilderService {
@@ -3970,6 +4046,7 @@ service DeleteRangeGestureBuilderService {
   rpc SetDeletionStartArea (SetDeletionStartAreaRequest) returns (SetDeletionStartAreaResponse);
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetGranularity (SetGranularityRequest) returns (SetGranularityResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service TextSnapshotService {
@@ -3980,6 +4057,7 @@ service TextSnapshotService {
   rpc GetSelectionEnd (GetSelectionEndRequest) returns (GetSelectionEndResponse);
   rpc GetSelectionStart (GetSelectionStartRequest) returns (GetSelectionStartResponse);
   rpc GetSurroundingText (TextSnapshotGetSurroundingTextRequest) returns (GetSurroundingTextResponse);
+  rpc ToString (TextSnapshotToStringRequest) returns (ToStringResponse);
 }
 
 service InsertModeGestureService {
@@ -3989,6 +4067,7 @@ service InsertModeGestureService {
   rpc GetInsertionPoint (GetInsertionPointRequest) returns (GetInsertionPointResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InsertModeGestureBuilderService {
@@ -3996,10 +4075,12 @@ service InsertModeGestureBuilderService {
   rpc SetCancellationSignal (SetCancellationSignalRequest) returns (SetCancellationSignalResponse);
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetInsertionPoint (SetInsertionPointRequest) returns (SetInsertionPointResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HandwritingGestureService {
   rpc GetFallbackText (GetFallbackTextRequest) returns (GetFallbackTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputConnectionWrapperService {
@@ -4042,6 +4123,7 @@ service InputConnectionWrapperService {
   rpc SetSelection (InputConnectionWrapperSetSelectionRequest) returns (SetSelectionResponse);
   rpc SetTarget (SetTargetRequest) returns (SetTargetResponse);
   rpc TakeSnapshot (TakeSnapshotRequest) returns (TakeSnapshotResponse);
+  rpc ToString (InputConnectionWrapperToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodService {
@@ -4056,10 +4138,12 @@ service InputMethodService {
   rpc ShowSoftInput (ShowSoftInputRequest) returns (ShowSoftInputResponse);
   rpc StartInput (StartInputRequest) returns (StartInputResponse);
   rpc UnbindInput (UnbindInputRequest) returns (UnbindInputResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service InputMethodSessionCallbackService {
   rpc SessionCreated (SessionCreatedRequest) returns (SessionCreatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service CursorAnchorInfoService {
@@ -4098,6 +4182,7 @@ service CursorAnchorInfoBuilderService {
   rpc SetMatrix (SetMatrixRequest) returns (SetMatrixResponse);
   rpc SetSelectionRange (SetSelectionRangeRequest) returns (SetSelectionRangeResponse);
   rpc SetTextAppearanceInfo (SetTextAppearanceInfoRequest) returns (SetTextAppearanceInfoResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinOrSplitGestureService {
@@ -4106,10 +4191,12 @@ service JoinOrSplitGestureService {
   rpc GetJoinOrSplitPoint (GetJoinOrSplitPointRequest) returns (GetJoinOrSplitPointResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service JoinOrSplitGestureBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetFallbackText (SetFallbackTextRequest) returns (SetFallbackTextResponse);
   rpc SetJoinOrSplitPoint (SetJoinOrSplitPointRequest) returns (SetJoinOrSplitPointResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

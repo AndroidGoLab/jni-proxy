@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/provider"
@@ -16,6 +15,114 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// CallLogServer implements pb.CallLogServiceServer.
+type CallLogServer struct {
+	pb.UnimplementedCallLogServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CallLogServer) NewCallLog(ctx context.Context, req *pb.NewCallLogRequest) (*pb.NewCallLogResponse, error) {
+	obj, err := jnipkg.NewCallLog(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCallLogResponse{Result: handle}, nil
+}
+
+func (s *CallLogServer) ToString(ctx context.Context, req *pb.CallLogToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CallLog{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SyncStateContractServer implements pb.SyncStateContractServiceServer.
+type SyncStateContractServer struct {
+	pb.UnimplementedSyncStateContractServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SyncStateContractServer) NewSyncStateContract(ctx context.Context, req *pb.NewSyncStateContractRequest) (*pb.NewSyncStateContractResponse, error) {
+	obj, err := jnipkg.NewSyncStateContract(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSyncStateContractResponse{Result: handle}, nil
+}
+
+func (s *SyncStateContractServer) ToString(ctx context.Context, req *pb.SyncStateContractToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SyncStateContract{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// UserDictionaryServer implements pb.UserDictionaryServiceServer.
+type UserDictionaryServer struct {
+	pb.UnimplementedUserDictionaryServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *UserDictionaryServer) NewUserDictionary(ctx context.Context, req *pb.NewUserDictionaryRequest) (*pb.NewUserDictionaryResponse, error) {
+	obj, err := jnipkg.NewUserDictionary(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewUserDictionaryResponse{Result: handle}, nil
+}
+
+func (s *UserDictionaryServer) ToString(ctx context.Context, req *pb.UserDictionaryToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UserDictionary{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // SearchRecentSuggestionsServer implements pb.SearchRecentSuggestionsServiceServer.
 type SearchRecentSuggestionsServer struct {
@@ -65,6 +172,56 @@ func (s *SearchRecentSuggestionsServer) SaveRecentQuery(ctx context.Context, req
 	return &pb.SaveRecentQueryResponse{}, nil
 }
 
+func (s *SearchRecentSuggestionsServer) ToString(ctx context.Context, req *pb.SearchRecentSuggestionsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SearchRecentSuggestions{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AlarmClockServer implements pb.AlarmClockServiceServer.
+type AlarmClockServer struct {
+	pb.UnimplementedAlarmClockServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AlarmClockServer) NewAlarmClock(ctx context.Context, req *pb.NewAlarmClockRequest) (*pb.NewAlarmClockResponse, error) {
+	obj, err := jnipkg.NewAlarmClock(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAlarmClockResponse{Result: handle}, nil
+}
+
+func (s *AlarmClockServer) ToString(ctx context.Context, req *pb.AlarmClockToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AlarmClock{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BrowserServer implements pb.BrowserServiceServer.
 type BrowserServer struct {
 	pb.UnimplementedBrowserServiceServer
@@ -85,6 +242,20 @@ func (s *BrowserServer) NewBrowser(ctx context.Context, req *pb.NewBrowserReques
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBrowserResponse{Result: handle}, nil
+}
+
+func (s *BrowserServer) ToString(ctx context.Context, req *pb.BrowserToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Browser{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *BrowserServer) SendString(ctx context.Context, req *pb.SendStringRequest) (*pb.SendStringResponse, error) {

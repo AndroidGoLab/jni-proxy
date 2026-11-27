@@ -162,6 +162,22 @@ var rangingDeviceBuilderSetUuidCmd = &cobra.Command{
 	},
 }
 
+var rangingDeviceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rangingSessionConfigCmd = &cobra.Command{
 	Use:   "session-config",
 	Short: "SessionConfigService operations",
@@ -417,6 +433,22 @@ var rangingSessionConfigBuilderSetSensorFusionParamsCmd = &cobra.Command{
 	},
 }
 
+var rangingSessionConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rangingPreferenceCmd = &cobra.Command{
 	Use:   "preference",
 	Short: "PreferenceService operations",
@@ -557,6 +589,22 @@ var rangingPreferenceBuilderSetSessionConfigCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSessionConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rangingPreferenceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPreferenceBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -707,6 +755,22 @@ var rangingSensorFusionParamsBuilderSetSensorFusionEnabledCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSensorFusionEnabled(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rangingSensorFusionParamsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSensorFusionParamsBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -961,6 +1025,22 @@ var rangingSessionCallbackOnStoppedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnStopped(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rangingSessionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1358,6 +1438,22 @@ var rangingDataWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var rangingDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rangingManagerCmd = &cobra.Command{
 	Use:   "manager",
 	Short: "ManagerService operations",
@@ -1426,6 +1522,22 @@ var rangingManagerUnregisterCapabilitiesCallbackCmd = &cobra.Command{
 	},
 }
 
+var rangingManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var rangingManagerRangingCapabilitiesCallbackCmd = &cobra.Command{
 	Use:   "manager-ranging-capabilities-callback",
 	Short: "ManagerRangingCapabilitiesCallbackService operations",
@@ -1443,6 +1555,22 @@ var rangingManagerRangingCapabilitiesCallbackOnRangingCapabilitiesCmd = &cobra.C
 			req.Arg0 = v
 		}
 		resp, err := client.OnRangingCapabilities(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var rangingManagerRangingCapabilitiesCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerRangingCapabilitiesCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1670,6 +1798,22 @@ var rangingDataNotificationConfigBuilderSetProximityNearCmCmd = &cobra.Command{
 	},
 }
 
+var rangingDataNotificationConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDataNotificationConfigBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	rangingDeviceCmd.AddCommand(rangingDeviceDescribeContentsCmd)
 	rangingDeviceEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1684,6 +1828,7 @@ func init() {
 	rangingDeviceBuilderCmd.AddCommand(rangingDeviceBuilderBuildCmd)
 	rangingDeviceBuilderSetUuidCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingDeviceBuilderCmd.AddCommand(rangingDeviceBuilderSetUuidCmd)
+	rangingDeviceBuilderCmd.AddCommand(rangingDeviceBuilderToStringCmd)
 	rangingCmd.AddCommand(rangingDeviceBuilderCmd)
 	rangingSessionConfigCmd.AddCommand(rangingSessionConfigDescribeContentsCmd)
 	rangingSessionConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1707,6 +1852,7 @@ func init() {
 	rangingSessionConfigBuilderCmd.AddCommand(rangingSessionConfigBuilderSetRangingMeasurementsLimitCmd)
 	rangingSessionConfigBuilderSetSensorFusionParamsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingSessionConfigBuilderCmd.AddCommand(rangingSessionConfigBuilderSetSensorFusionParamsCmd)
+	rangingSessionConfigBuilderCmd.AddCommand(rangingSessionConfigBuilderToStringCmd)
 	rangingCmd.AddCommand(rangingSessionConfigBuilderCmd)
 	rangingPreferenceCmd.AddCommand(rangingPreferenceDescribeContentsCmd)
 	rangingPreferenceCmd.AddCommand(rangingPreferenceGetDeviceRoleCmd)
@@ -1720,6 +1866,7 @@ func init() {
 	rangingPreferenceBuilderCmd.AddCommand(rangingPreferenceBuilderBuildCmd)
 	rangingPreferenceBuilderSetSessionConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingPreferenceBuilderCmd.AddCommand(rangingPreferenceBuilderSetSessionConfigCmd)
+	rangingPreferenceBuilderCmd.AddCommand(rangingPreferenceBuilderToStringCmd)
 	rangingCmd.AddCommand(rangingPreferenceBuilderCmd)
 	rangingSensorFusionParamsCmd.AddCommand(rangingSensorFusionParamsDescribeContentsCmd)
 	rangingSensorFusionParamsEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1734,6 +1881,7 @@ func init() {
 	rangingSensorFusionParamsBuilderCmd.AddCommand(rangingSensorFusionParamsBuilderBuildCmd)
 	rangingSensorFusionParamsBuilderSetSensorFusionEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	rangingSensorFusionParamsBuilderCmd.AddCommand(rangingSensorFusionParamsBuilderSetSensorFusionEnabledCmd)
+	rangingSensorFusionParamsBuilderCmd.AddCommand(rangingSensorFusionParamsBuilderToStringCmd)
 	rangingCmd.AddCommand(rangingSensorFusionParamsBuilderCmd)
 	rangingSessionAddDeviceToRangingSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingSessionCmd.AddCommand(rangingSessionAddDeviceToRangingSessionCmd)
@@ -1761,6 +1909,7 @@ func init() {
 	rangingSessionCallbackOnStoppedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingSessionCallbackOnStoppedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	rangingSessionCallbackCmd.AddCommand(rangingSessionCallbackOnStoppedCmd)
+	rangingSessionCallbackCmd.AddCommand(rangingSessionCallbackToStringCmd)
 	rangingCmd.AddCommand(rangingSessionCallbackCmd)
 	rangingCapabilitiesCmd.AddCommand(rangingCapabilitiesDescribeContentsCmd)
 	rangingCapabilitiesCmd.AddCommand(rangingCapabilitiesGetCsCapabilitiesCmd)
@@ -1793,6 +1942,7 @@ func init() {
 	rangingDataWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingDataWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	rangingDataCmd.AddCommand(rangingDataWriteToParcelCmd)
+	rangingDataCmd.AddCommand(rangingDataToStringCmd)
 	rangingCmd.AddCommand(rangingDataCmd)
 	rangingManagerCreateRangingSessionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingManagerCreateRangingSessionCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1802,9 +1952,11 @@ func init() {
 	rangingManagerCmd.AddCommand(rangingManagerRegisterCapabilitiesCallbackCmd)
 	rangingManagerUnregisterCapabilitiesCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingManagerCmd.AddCommand(rangingManagerUnregisterCapabilitiesCallbackCmd)
+	rangingManagerCmd.AddCommand(rangingManagerToStringCmd)
 	rangingCmd.AddCommand(rangingManagerCmd)
 	rangingManagerRangingCapabilitiesCallbackOnRangingCapabilitiesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	rangingManagerRangingCapabilitiesCallbackCmd.AddCommand(rangingManagerRangingCapabilitiesCallbackOnRangingCapabilitiesCmd)
+	rangingManagerRangingCapabilitiesCallbackCmd.AddCommand(rangingManagerRangingCapabilitiesCallbackToStringCmd)
 	rangingCmd.AddCommand(rangingManagerRangingCapabilitiesCallbackCmd)
 	rangingDataNotificationConfigCmd.AddCommand(rangingDataNotificationConfigDescribeContentsCmd)
 	rangingDataNotificationConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1825,6 +1977,7 @@ func init() {
 	rangingDataNotificationConfigBuilderCmd.AddCommand(rangingDataNotificationConfigBuilderSetProximityFarCmCmd)
 	rangingDataNotificationConfigBuilderSetProximityNearCmCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	rangingDataNotificationConfigBuilderCmd.AddCommand(rangingDataNotificationConfigBuilderSetProximityNearCmCmd)
+	rangingDataNotificationConfigBuilderCmd.AddCommand(rangingDataNotificationConfigBuilderToStringCmd)
 	rangingCmd.AddCommand(rangingDataNotificationConfigBuilderCmd)
 	rootCmd.AddCommand(rangingCmd)
 }

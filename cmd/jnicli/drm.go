@@ -12,6 +12,200 @@ var drmCmd = &cobra.Command{
 	Short: "drm service operations",
 }
 
+var drmStoreCmd = &cobra.Command{
+	Use:   "store",
+	Short: "StoreService operations",
+}
+
+var drmStoreNewStoreCmd = &cobra.Command{
+	Use:   "new-store",
+	Short: "NewStore RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreServiceClient(grpcConn)
+		req := &pb.NewStoreRequest{}
+		resp, err := client.NewStore(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStoreToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStoreActionCmd = &cobra.Command{
+	Use:   "store-action",
+	Short: "StoreActionService operations",
+}
+
+var drmStoreActionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreActionServiceClient(grpcConn)
+		req := &pb.StoreActionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStoreConstraintsColumnsCmd = &cobra.Command{
+	Use:   "store-constraints-columns",
+	Short: "StoreConstraintsColumnsService operations",
+}
+
+var drmStoreConstraintsColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreConstraintsColumnsServiceClient(grpcConn)
+		req := &pb.StoreConstraintsColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStoreDrmObjectTypeCmd = &cobra.Command{
+	Use:   "store-drm-object-type",
+	Short: "StoreDrmObjectTypeService operations",
+}
+
+var drmStoreDrmObjectTypeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreDrmObjectTypeServiceClient(grpcConn)
+		req := &pb.StoreDrmObjectTypeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStorePlaybackCmd = &cobra.Command{
+	Use:   "store-playback",
+	Short: "StorePlaybackService operations",
+}
+
+var drmStorePlaybackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStorePlaybackServiceClient(grpcConn)
+		req := &pb.StorePlaybackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmStoreRightsStatusCmd = &cobra.Command{
+	Use:   "store-rights-status",
+	Short: "StoreRightsStatusService operations",
+}
+
+var drmStoreRightsStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStoreRightsStatusServiceClient(grpcConn)
+		req := &pb.StoreRightsStatusToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmErrorEventCmd = &cobra.Command{
+	Use:   "error-event",
+	Short: "ErrorEventService operations",
+}
+
+var drmErrorEventNewErrorEventCmd = &cobra.Command{
+	Use:   "new-error-event",
+	Short: "NewErrorEvent RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorEventServiceClient(grpcConn)
+		req := &pb.NewErrorEventRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetString("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		resp, err := client.NewErrorEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmErrorEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewErrorEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drmManagerClientCmd = &cobra.Command{
 	Use:   "manager-client",
 	Short: "ManagerClientService operations",
@@ -670,6 +864,25 @@ var drmManagerClientSaveRightsCmd = &cobra.Command{
 	},
 }
 
+var drmManagerClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drmManagerClientOnErrorListenerCmd = &cobra.Command{
 	Use:   "manager-client-on-error-listener",
 	Short: "ManagerClientOnErrorListenerService operations",
@@ -690,6 +903,22 @@ var drmManagerClientOnErrorListenerOnErrorCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnError(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmManagerClientOnErrorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerClientOnErrorListenerServiceClient(grpcConn)
+		req := &pb.ManagerClientOnErrorListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -724,6 +953,22 @@ var drmManagerClientOnEventListenerOnEventCmd = &cobra.Command{
 	},
 }
 
+var drmManagerClientOnEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerClientOnEventListenerServiceClient(grpcConn)
+		req := &pb.ManagerClientOnEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drmManagerClientOnInfoListenerCmd = &cobra.Command{
 	Use:   "manager-client-on-info-listener",
 	Short: "ManagerClientOnInfoListenerService operations",
@@ -744,6 +989,22 @@ var drmManagerClientOnInfoListenerOnInfoCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmManagerClientOnInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerClientOnInfoListenerServiceClient(grpcConn)
+		req := &pb.ManagerClientOnInfoListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -797,6 +1058,22 @@ var drmProcessedDataGetSubscriptionIdCmd = &cobra.Command{
 		client := pb.NewProcessedDataServiceClient(grpcConn)
 		req := &pb.GetSubscriptionIdRequest{}
 		resp, err := client.GetSubscriptionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmProcessedDataToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProcessedDataServiceClient(grpcConn)
+		req := &pb.ProcessedDataToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -869,6 +1146,74 @@ var drmEventGetUniqueIdCmd = &cobra.Command{
 		client := pb.NewEventServiceClient(grpcConn)
 		req := &pb.GetUniqueIdRequest{}
 		resp, err := client.GetUniqueId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEventServiceClient(grpcConn)
+		req := &pb.EventToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmInfoStatusCmd = &cobra.Command{
+	Use:   "info-status",
+	Short: "InfoStatusService operations",
+}
+
+var drmInfoStatusNewInfoStatusCmd = &cobra.Command{
+	Use:   "new-info-status",
+	Short: "NewInfoStatus RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoStatusServiceClient(grpcConn)
+		req := &pb.NewInfoStatusRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		if v, err := cmd.Flags().GetString("arg3"); err == nil {
+			req.Arg3 = v
+		}
+		resp, err := client.NewInfoStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmInfoStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1080,6 +1425,25 @@ var drmSupportInfoSetDescriptionCmd = &cobra.Command{
 	},
 }
 
+var drmSupportInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSupportInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drmRightsCmd = &cobra.Command{
 	Use:   "rights",
 	Short: "RightsService operations",
@@ -1176,6 +1540,25 @@ var drmRightsGetSubscriptionIdCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetSubscriptionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmRightsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRightsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1355,6 +1738,25 @@ var drmInfoPutCmd = &cobra.Command{
 	},
 }
 
+var drmInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var drmUtilsCmd = &cobra.Command{
 	Use:   "utils",
 	Short: "UtilsService operations",
@@ -1369,6 +1771,25 @@ var drmUtilsNewUtilsCmd = &cobra.Command{
 		client := pb.NewUtilsServiceClient(grpcConn)
 		req := &pb.NewUtilsRequest{}
 		resp, err := client.NewUtils(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmUtilsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1447,6 +1868,71 @@ var drmUtilsExtendedMetadataParserKeyIteratorCmd = &cobra.Command{
 		client := pb.NewUtilsExtendedMetadataParserServiceClient(grpcConn)
 		req := &pb.UtilsExtendedMetadataParserKeyIteratorRequest{}
 		resp, err := client.KeyIterator(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmUtilsExtendedMetadataParserToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewUtilsExtendedMetadataParserServiceClient(grpcConn)
+		req := &pb.UtilsExtendedMetadataParserToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmInfoEventCmd = &cobra.Command{
+	Use:   "info-event",
+	Short: "InfoEventService operations",
+}
+
+var drmInfoEventNewInfoEventCmd = &cobra.Command{
+	Use:   "new-info-event",
+	Short: "NewInfoEvent RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoEventServiceClient(grpcConn)
+		req := &pb.NewInfoEventRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetString("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		resp, err := client.NewInfoEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmInfoEventToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoEventServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1604,7 +2090,96 @@ var drmInfoRequestPutCmd = &cobra.Command{
 	},
 }
 
+var drmInfoRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmConvertedStatusCmd = &cobra.Command{
+	Use:   "converted-status",
+	Short: "ConvertedStatusService operations",
+}
+
+var drmConvertedStatusNewConvertedStatusCmd = &cobra.Command{
+	Use:   "new-converted-status",
+	Short: "NewConvertedStatus RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConvertedStatusServiceClient(grpcConn)
+		req := &pb.NewConvertedStatusRequest{}
+		if v, err := cmd.Flags().GetInt32("arg0"); err == nil {
+			req.Arg0 = v
+		}
+		if v, err := cmd.Flags().GetInt64("arg1"); err == nil {
+			req.Arg1 = v
+		}
+		if v, err := cmd.Flags().GetInt32("arg2"); err == nil {
+			req.Arg2 = v
+		}
+		resp, err := client.NewConvertedStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var drmConvertedStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConvertedStatusServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	drmStoreCmd.AddCommand(drmStoreNewStoreCmd)
+	drmStoreToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmStoreCmd.AddCommand(drmStoreToStringCmd)
+	drmCmd.AddCommand(drmStoreCmd)
+	drmStoreActionCmd.AddCommand(drmStoreActionToStringCmd)
+	drmCmd.AddCommand(drmStoreActionCmd)
+	drmStoreConstraintsColumnsCmd.AddCommand(drmStoreConstraintsColumnsToStringCmd)
+	drmCmd.AddCommand(drmStoreConstraintsColumnsCmd)
+	drmStoreDrmObjectTypeCmd.AddCommand(drmStoreDrmObjectTypeToStringCmd)
+	drmCmd.AddCommand(drmStoreDrmObjectTypeCmd)
+	drmStorePlaybackCmd.AddCommand(drmStorePlaybackToStringCmd)
+	drmCmd.AddCommand(drmStorePlaybackCmd)
+	drmStoreRightsStatusCmd.AddCommand(drmStoreRightsStatusToStringCmd)
+	drmCmd.AddCommand(drmStoreRightsStatusCmd)
+	drmErrorEventNewErrorEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	drmErrorEventNewErrorEventCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	drmErrorEventNewErrorEventCmd.Flags().String("arg2", "", "arg2 (string)")
+	drmErrorEventCmd.AddCommand(drmErrorEventNewErrorEventCmd)
+	drmErrorEventToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmErrorEventCmd.AddCommand(drmErrorEventToStringCmd)
+	drmCmd.AddCommand(drmErrorEventCmd)
 	drmManagerClientNewManagerClientCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmManagerClientCmd.AddCommand(drmManagerClientNewManagerClientCmd)
 	drmManagerClientAcquireDrmInfoCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1697,29 +2272,44 @@ func init() {
 	drmManagerClientSaveRightsCmd.Flags().String("arg1", "", "arg1 (string)")
 	drmManagerClientSaveRightsCmd.Flags().String("arg2", "", "arg2 (string)")
 	drmManagerClientCmd.AddCommand(drmManagerClientSaveRightsCmd)
+	drmManagerClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmManagerClientCmd.AddCommand(drmManagerClientToStringCmd)
 	drmCmd.AddCommand(drmManagerClientCmd)
 	drmManagerClientOnErrorListenerOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmManagerClientOnErrorListenerOnErrorCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drmManagerClientOnErrorListenerCmd.AddCommand(drmManagerClientOnErrorListenerOnErrorCmd)
+	drmManagerClientOnErrorListenerCmd.AddCommand(drmManagerClientOnErrorListenerToStringCmd)
 	drmCmd.AddCommand(drmManagerClientOnErrorListenerCmd)
 	drmManagerClientOnEventListenerOnEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmManagerClientOnEventListenerOnEventCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drmManagerClientOnEventListenerCmd.AddCommand(drmManagerClientOnEventListenerOnEventCmd)
+	drmManagerClientOnEventListenerCmd.AddCommand(drmManagerClientOnEventListenerToStringCmd)
 	drmCmd.AddCommand(drmManagerClientOnEventListenerCmd)
 	drmManagerClientOnInfoListenerOnInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmManagerClientOnInfoListenerOnInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drmManagerClientOnInfoListenerCmd.AddCommand(drmManagerClientOnInfoListenerOnInfoCmd)
+	drmManagerClientOnInfoListenerCmd.AddCommand(drmManagerClientOnInfoListenerToStringCmd)
 	drmCmd.AddCommand(drmManagerClientOnInfoListenerCmd)
 	drmProcessedDataCmd.AddCommand(drmProcessedDataGetAccountIdCmd)
 	drmProcessedDataCmd.AddCommand(drmProcessedDataGetDataCmd)
 	drmProcessedDataCmd.AddCommand(drmProcessedDataGetSubscriptionIdCmd)
+	drmProcessedDataCmd.AddCommand(drmProcessedDataToStringCmd)
 	drmCmd.AddCommand(drmProcessedDataCmd)
 	drmEventGetAttributeCmd.Flags().String("arg0", "", "arg0 (string)")
 	drmEventCmd.AddCommand(drmEventGetAttributeCmd)
 	drmEventCmd.AddCommand(drmEventGetMessageCmd)
 	drmEventCmd.AddCommand(drmEventGetTypeCmd)
 	drmEventCmd.AddCommand(drmEventGetUniqueIdCmd)
+	drmEventCmd.AddCommand(drmEventToStringCmd)
 	drmCmd.AddCommand(drmEventCmd)
+	drmInfoStatusNewInfoStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	drmInfoStatusNewInfoStatusCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	drmInfoStatusNewInfoStatusCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
+	drmInfoStatusNewInfoStatusCmd.Flags().String("arg3", "", "arg3 (string)")
+	drmInfoStatusCmd.AddCommand(drmInfoStatusNewInfoStatusCmd)
+	drmInfoStatusToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmInfoStatusCmd.AddCommand(drmInfoStatusToStringCmd)
+	drmCmd.AddCommand(drmInfoStatusCmd)
 	drmSupportInfoCmd.AddCommand(drmSupportInfoNewSupportInfoCmd)
 	drmSupportInfoAddFileSuffixCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drmSupportInfoAddFileSuffixCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -1743,6 +2333,8 @@ func init() {
 	drmSupportInfoSetDescriptionCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drmSupportInfoSetDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	drmSupportInfoCmd.AddCommand(drmSupportInfoSetDescriptionCmd)
+	drmSupportInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmSupportInfoCmd.AddCommand(drmSupportInfoToStringCmd)
 	drmCmd.AddCommand(drmSupportInfoCmd)
 	drmRightsNewRightsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmRightsNewRightsCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -1755,6 +2347,8 @@ func init() {
 	drmRightsCmd.AddCommand(drmRightsGetMimeTypeCmd)
 	drmRightsGetSubscriptionIdCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drmRightsCmd.AddCommand(drmRightsGetSubscriptionIdCmd)
+	drmRightsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmRightsCmd.AddCommand(drmRightsToStringCmd)
 	drmCmd.AddCommand(drmRightsCmd)
 	drmInfoNewInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	drmInfoNewInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1777,8 +2371,12 @@ func init() {
 	drmInfoPutCmd.Flags().String("arg0", "", "arg0 (string)")
 	drmInfoPutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drmInfoCmd.AddCommand(drmInfoPutCmd)
+	drmInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmInfoCmd.AddCommand(drmInfoToStringCmd)
 	drmCmd.AddCommand(drmInfoCmd)
 	drmUtilsCmd.AddCommand(drmUtilsNewUtilsCmd)
+	drmUtilsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmUtilsCmd.AddCommand(drmUtilsToStringCmd)
 	drmUtilsGetExtendedMetadataParserCmd.Flags().Int64("handle", 0, "handle (int64)")
 	drmUtilsGetExtendedMetadataParserCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	drmUtilsCmd.AddCommand(drmUtilsGetExtendedMetadataParserCmd)
@@ -1787,7 +2385,15 @@ func init() {
 	drmUtilsExtendedMetadataParserCmd.AddCommand(drmUtilsExtendedMetadataParserGetCmd)
 	drmUtilsExtendedMetadataParserCmd.AddCommand(drmUtilsExtendedMetadataParserIteratorCmd)
 	drmUtilsExtendedMetadataParserCmd.AddCommand(drmUtilsExtendedMetadataParserKeyIteratorCmd)
+	drmUtilsExtendedMetadataParserCmd.AddCommand(drmUtilsExtendedMetadataParserToStringCmd)
 	drmCmd.AddCommand(drmUtilsExtendedMetadataParserCmd)
+	drmInfoEventNewInfoEventCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	drmInfoEventNewInfoEventCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
+	drmInfoEventNewInfoEventCmd.Flags().String("arg2", "", "arg2 (string)")
+	drmInfoEventCmd.AddCommand(drmInfoEventNewInfoEventCmd)
+	drmInfoEventToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmInfoEventCmd.AddCommand(drmInfoEventToStringCmd)
+	drmCmd.AddCommand(drmInfoEventCmd)
 	drmInfoRequestNewInfoRequestOpCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	drmInfoRequestNewInfoRequestOpCmd.Flags().String("arg1", "", "arg1 (string)")
 	drmInfoRequestCmd.AddCommand(drmInfoRequestNewInfoRequestOpCmd)
@@ -1806,6 +2412,15 @@ func init() {
 	drmInfoRequestPutCmd.Flags().String("arg0", "", "arg0 (string)")
 	drmInfoRequestPutCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	drmInfoRequestCmd.AddCommand(drmInfoRequestPutCmd)
+	drmInfoRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmInfoRequestCmd.AddCommand(drmInfoRequestToStringCmd)
 	drmCmd.AddCommand(drmInfoRequestCmd)
+	drmConvertedStatusNewConvertedStatusCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
+	drmConvertedStatusNewConvertedStatusCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
+	drmConvertedStatusNewConvertedStatusCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
+	drmConvertedStatusCmd.AddCommand(drmConvertedStatusNewConvertedStatusCmd)
+	drmConvertedStatusToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	drmConvertedStatusCmd.AddCommand(drmConvertedStatusToStringCmd)
+	drmCmd.AddCommand(drmConvertedStatusCmd)
 	rootCmd.AddCommand(drmCmd)
 }

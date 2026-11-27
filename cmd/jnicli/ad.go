@@ -140,6 +140,25 @@ var adTvAdServiceInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var adTvAdServiceInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdServiceInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adTvAdViewCmd = &cobra.Command{
 	Use:   "tv-ad-view",
 	Short: "TvAdViewService operations",
@@ -764,6 +783,25 @@ var adTvAdViewStopAdServiceCmd = &cobra.Command{
 	},
 }
 
+var adTvAdViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adTvAdViewOnUnhandledInputEventListenerCmd = &cobra.Command{
 	Use:   "tv-ad-view-on-unhandled-input-event-listener",
 	Short: "TvAdViewOnUnhandledInputEventListenerService operations",
@@ -781,6 +819,22 @@ var adTvAdViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd = &cobra.Com
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnhandledInputEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adTvAdViewOnUnhandledInputEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdViewOnUnhandledInputEventListenerServiceClient(grpcConn)
+		req := &pb.TvAdViewOnUnhandledInputEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -925,6 +979,22 @@ var adTvAdViewTvAdCallbackOnStateChangedCmd = &cobra.Command{
 	},
 }
 
+var adTvAdViewTvAdCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdViewTvAdCallbackServiceClient(grpcConn)
+		req := &pb.TvAdViewTvAdCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adTvAdManagerCmd = &cobra.Command{
 	Use:   "tv-ad-manager",
 	Short: "TvAdManagerService operations",
@@ -1009,6 +1079,22 @@ var adTvAdManagerUnregisterCallbackCmd = &cobra.Command{
 	},
 }
 
+var adTvAdManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdManagerServiceClient(grpcConn)
+		req := &pb.TvAdManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var adTvAdManagerTvAdServiceCallbackCmd = &cobra.Command{
 	Use:   "tv-ad-manager-tv-ad-service-callback",
 	Short: "TvAdManagerTvAdServiceCallbackService operations",
@@ -1064,6 +1150,22 @@ var adTvAdManagerTvAdServiceCallbackOnAdServiceUpdatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnAdServiceUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adTvAdManagerTvAdServiceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdManagerTvAdServiceCallbackServiceClient(grpcConn)
+		req := &pb.TvAdManagerTvAdServiceCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1129,6 +1231,22 @@ var adTvAdServiceOnCreateSessionCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnCreateSession(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var adTvAdServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdServiceServiceClient(grpcConn)
+		req := &pb.TvAdServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1779,6 +1897,22 @@ var adTvAdServiceSessionSetMediaViewEnabledCmd = &cobra.Command{
 	},
 }
 
+var adTvAdServiceSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTvAdServiceSessionServiceClient(grpcConn)
+		req := &pb.TvAdServiceSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	adTvAdServiceInfoNewTvAdServiceInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdServiceInfoNewTvAdServiceInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1795,6 +1929,8 @@ func init() {
 	adTvAdServiceInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdServiceInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adTvAdServiceInfoCmd.AddCommand(adTvAdServiceInfoWriteToParcelCmd)
+	adTvAdServiceInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adTvAdServiceInfoCmd.AddCommand(adTvAdServiceInfoToStringCmd)
 	adCmd.AddCommand(adTvAdServiceInfoCmd)
 	adTvAdViewNewTvAdViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdViewCmd.AddCommand(adTvAdViewNewTvAdViewCmd)
@@ -1881,9 +2017,12 @@ func init() {
 	adTvAdViewCmd.AddCommand(adTvAdViewStartAdServiceCmd)
 	adTvAdViewStopAdServiceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	adTvAdViewCmd.AddCommand(adTvAdViewStopAdServiceCmd)
+	adTvAdViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	adTvAdViewCmd.AddCommand(adTvAdViewToStringCmd)
 	adCmd.AddCommand(adTvAdViewCmd)
 	adTvAdViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdViewOnUnhandledInputEventListenerCmd.AddCommand(adTvAdViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd)
+	adTvAdViewOnUnhandledInputEventListenerCmd.AddCommand(adTvAdViewOnUnhandledInputEventListenerToStringCmd)
 	adCmd.AddCommand(adTvAdViewOnUnhandledInputEventListenerCmd)
 	adTvAdViewTvAdCallbackOnRequestCurrentChannelUriCmd.Flags().String("arg0", "", "arg0 (string)")
 	adTvAdViewTvAdCallbackCmd.AddCommand(adTvAdViewTvAdCallbackOnRequestCurrentChannelUriCmd)
@@ -1903,6 +2042,7 @@ func init() {
 	adTvAdViewTvAdCallbackOnStateChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	adTvAdViewTvAdCallbackOnStateChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	adTvAdViewTvAdCallbackCmd.AddCommand(adTvAdViewTvAdCallbackOnStateChangedCmd)
+	adTvAdViewTvAdCallbackCmd.AddCommand(adTvAdViewTvAdCallbackToStringCmd)
 	adCmd.AddCommand(adTvAdViewTvAdCallbackCmd)
 	adTvAdManagerCmd.AddCommand(adTvAdManagerGetTvAdServiceListCmd)
 	adTvAdManagerRegisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1913,6 +2053,7 @@ func init() {
 	adTvAdManagerCmd.AddCommand(adTvAdManagerSendAppLinkCommandCmd)
 	adTvAdManagerUnregisterCallbackCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdManagerCmd.AddCommand(adTvAdManagerUnregisterCallbackCmd)
+	adTvAdManagerCmd.AddCommand(adTvAdManagerToStringCmd)
 	adCmd.AddCommand(adTvAdManagerCmd)
 	adTvAdManagerTvAdServiceCallbackOnAdServiceAddedCmd.Flags().String("arg0", "", "arg0 (string)")
 	adTvAdManagerTvAdServiceCallbackCmd.AddCommand(adTvAdManagerTvAdServiceCallbackOnAdServiceAddedCmd)
@@ -1920,6 +2061,7 @@ func init() {
 	adTvAdManagerTvAdServiceCallbackCmd.AddCommand(adTvAdManagerTvAdServiceCallbackOnAdServiceRemovedCmd)
 	adTvAdManagerTvAdServiceCallbackOnAdServiceUpdatedCmd.Flags().String("arg0", "", "arg0 (string)")
 	adTvAdManagerTvAdServiceCallbackCmd.AddCommand(adTvAdManagerTvAdServiceCallbackOnAdServiceUpdatedCmd)
+	adTvAdManagerTvAdServiceCallbackCmd.AddCommand(adTvAdManagerTvAdServiceCallbackToStringCmd)
 	adCmd.AddCommand(adTvAdManagerTvAdServiceCallbackCmd)
 	adTvAdServiceOnAppLinkCommandCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	adTvAdServiceCmd.AddCommand(adTvAdServiceOnAppLinkCommandCmd)
@@ -1928,6 +2070,7 @@ func init() {
 	adTvAdServiceOnCreateSessionCmd.Flags().String("arg0", "", "arg0 (string)")
 	adTvAdServiceOnCreateSessionCmd.Flags().String("arg1", "", "arg1 (string)")
 	adTvAdServiceCmd.AddCommand(adTvAdServiceOnCreateSessionCmd)
+	adTvAdServiceCmd.AddCommand(adTvAdServiceToStringCmd)
 	adCmd.AddCommand(adTvAdServiceCmd)
 	adTvAdServiceSessionCmd.AddCommand(adTvAdServiceSessionIsMediaViewEnabledCmd)
 	adTvAdServiceSessionLayoutSurfaceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -2003,6 +2146,7 @@ func init() {
 	adTvAdServiceSessionCmd.AddCommand(adTvAdServiceSessionSendTvAdSessionDataCmd)
 	adTvAdServiceSessionSetMediaViewEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	adTvAdServiceSessionCmd.AddCommand(adTvAdServiceSessionSetMediaViewEnabledCmd)
+	adTvAdServiceSessionCmd.AddCommand(adTvAdServiceSessionToStringCmd)
 	adCmd.AddCommand(adTvAdServiceSessionCmd)
 	rootCmd.AddCommand(adCmd)
 }

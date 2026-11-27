@@ -12,6 +12,27 @@ var biometricsCmd = &cobra.Command{
 	Short: "biometrics service operations",
 }
 
+var biometricsPromptContentItemCmd = &cobra.Command{
+	Use:   "prompt-content-item",
+	Short: "PromptContentItemService operations",
+}
+
+var biometricsPromptContentItemToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentItemServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricsPromptVerticalListContentViewCmd = &cobra.Command{
 	Use:   "prompt-vertical-list-content-view",
 	Short: "PromptVerticalListContentViewService operations",
@@ -80,6 +101,22 @@ var biometricsPromptVerticalListContentViewWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricsPromptVerticalListContentViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptVerticalListContentViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -200,6 +237,43 @@ var biometricsPromptVerticalListContentViewBuilderSetDescriptionCmd = &cobra.Com
 	},
 }
 
+var biometricsPromptVerticalListContentViewBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptVerticalListContentViewBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricsPromptContentViewCmd = &cobra.Command{
+	Use:   "prompt-content-view",
+	Short: "PromptContentViewService operations",
+}
+
+var biometricsPromptContentViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricsPromptContentItemBulletedTextCmd = &cobra.Command{
 	Use:   "prompt-content-item-bulleted-text",
 	Short: "PromptContentItemBulletedTextService operations",
@@ -268,6 +342,25 @@ var biometricsPromptContentItemBulletedTextWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var biometricsPromptContentItemBulletedTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentItemBulletedTextServiceClient(grpcConn)
+		req := &pb.PromptContentItemBulletedTextToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricsPromptContentItemPlainTextCmd = &cobra.Command{
 	Use:   "prompt-content-item-plain-text",
 	Short: "PromptContentItemPlainTextService operations",
@@ -329,6 +422,25 @@ var biometricsPromptContentItemPlainTextWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var biometricsPromptContentItemPlainTextToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentItemPlainTextServiceClient(grpcConn)
+		req := &pb.PromptContentItemPlainTextToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -411,6 +523,22 @@ var biometricsPromptContentViewWithMoreOptionsButtonWriteToParcelCmd = &cobra.Co
 	},
 }
 
+var biometricsPromptContentViewWithMoreOptionsButtonToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentViewWithMoreOptionsButtonServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var biometricsPromptContentViewWithMoreOptionsButtonBuilderCmd = &cobra.Command{
 	Use:   "prompt-content-view-with-more-options-button-builder",
 	Short: "PromptContentViewWithMoreOptionsButtonBuilderService operations",
@@ -473,13 +601,32 @@ var biometricsPromptContentViewWithMoreOptionsButtonBuilderSetMoreOptionsButtonL
 	},
 }
 
+var biometricsPromptContentViewWithMoreOptionsButtonBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPromptContentViewWithMoreOptionsButtonBuilderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
+	biometricsPromptContentItemCmd.AddCommand(biometricsPromptContentItemToStringCmd)
+	biometricsCmd.AddCommand(biometricsPromptContentItemCmd)
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewDescribeContentsCmd)
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewGetDescriptionCmd)
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewGetListItemsCmd)
 	biometricsPromptVerticalListContentViewWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricsPromptVerticalListContentViewWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewWriteToParcelCmd)
+	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewToStringCmd)
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewGetMaxEachItemCharacterNumberCmd)
 	biometricsPromptVerticalListContentViewCmd.AddCommand(biometricsPromptVerticalListContentViewGetMaxItemCountCmd)
 	biometricsCmd.AddCommand(biometricsPromptVerticalListContentViewCmd)
@@ -491,7 +638,10 @@ func init() {
 	biometricsPromptVerticalListContentViewBuilderCmd.AddCommand(biometricsPromptVerticalListContentViewBuilderBuildCmd)
 	biometricsPromptVerticalListContentViewBuilderSetDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
 	biometricsPromptVerticalListContentViewBuilderCmd.AddCommand(biometricsPromptVerticalListContentViewBuilderSetDescriptionCmd)
+	biometricsPromptVerticalListContentViewBuilderCmd.AddCommand(biometricsPromptVerticalListContentViewBuilderToStringCmd)
 	biometricsCmd.AddCommand(biometricsPromptVerticalListContentViewBuilderCmd)
+	biometricsPromptContentViewCmd.AddCommand(biometricsPromptContentViewToStringCmd)
+	biometricsCmd.AddCommand(biometricsPromptContentViewCmd)
 	biometricsPromptContentItemBulletedTextNewPromptContentItemBulletedTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	biometricsPromptContentItemBulletedTextCmd.AddCommand(biometricsPromptContentItemBulletedTextNewPromptContentItemBulletedTextCmd)
 	biometricsPromptContentItemBulletedTextDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -500,6 +650,8 @@ func init() {
 	biometricsPromptContentItemBulletedTextWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricsPromptContentItemBulletedTextWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	biometricsPromptContentItemBulletedTextCmd.AddCommand(biometricsPromptContentItemBulletedTextWriteToParcelCmd)
+	biometricsPromptContentItemBulletedTextToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	biometricsPromptContentItemBulletedTextCmd.AddCommand(biometricsPromptContentItemBulletedTextToStringCmd)
 	biometricsCmd.AddCommand(biometricsPromptContentItemBulletedTextCmd)
 	biometricsPromptContentItemPlainTextNewPromptContentItemPlainTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	biometricsPromptContentItemPlainTextCmd.AddCommand(biometricsPromptContentItemPlainTextNewPromptContentItemPlainTextCmd)
@@ -509,6 +661,8 @@ func init() {
 	biometricsPromptContentItemPlainTextWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricsPromptContentItemPlainTextWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	biometricsPromptContentItemPlainTextCmd.AddCommand(biometricsPromptContentItemPlainTextWriteToParcelCmd)
+	biometricsPromptContentItemPlainTextToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	biometricsPromptContentItemPlainTextCmd.AddCommand(biometricsPromptContentItemPlainTextToStringCmd)
 	biometricsCmd.AddCommand(biometricsPromptContentItemPlainTextCmd)
 	biometricsPromptContentViewWithMoreOptionsButtonCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonDescribeContentsCmd)
 	biometricsPromptContentViewWithMoreOptionsButtonCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonGetDescriptionCmd)
@@ -516,6 +670,7 @@ func init() {
 	biometricsPromptContentViewWithMoreOptionsButtonWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricsPromptContentViewWithMoreOptionsButtonWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	biometricsPromptContentViewWithMoreOptionsButtonCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonWriteToParcelCmd)
+	biometricsPromptContentViewWithMoreOptionsButtonCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonToStringCmd)
 	biometricsCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonCmd)
 	biometricsPromptContentViewWithMoreOptionsButtonBuilderCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonBuilderBuildCmd)
 	biometricsPromptContentViewWithMoreOptionsButtonBuilderSetDescriptionCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -523,6 +678,7 @@ func init() {
 	biometricsPromptContentViewWithMoreOptionsButtonBuilderSetMoreOptionsButtonListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	biometricsPromptContentViewWithMoreOptionsButtonBuilderSetMoreOptionsButtonListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	biometricsPromptContentViewWithMoreOptionsButtonBuilderCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonBuilderSetMoreOptionsButtonListenerCmd)
+	biometricsPromptContentViewWithMoreOptionsButtonBuilderCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonBuilderToStringCmd)
 	biometricsCmd.AddCommand(biometricsPromptContentViewWithMoreOptionsButtonBuilderCmd)
 	rootCmd.AddCommand(biometricsCmd)
 }

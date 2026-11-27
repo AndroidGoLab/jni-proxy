@@ -56,6 +56,15 @@ func (c *DocumentAdapterClient) OnWrite(ctx context.Context, arg0 int64, arg1 in
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DocumentAdapterClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DocumentAdapterLayoutResultCallbackClient wraps the gRPC DocumentAdapterLayoutResultCallbackService client.
 type DocumentAdapterLayoutResultCallbackClient struct {
 	svc pb.DocumentAdapterLayoutResultCallbackServiceClient
@@ -91,6 +100,15 @@ func (c *DocumentAdapterLayoutResultCallbackClient) OnLayoutFinished(ctx context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *DocumentAdapterLayoutResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DocumentAdapterWriteResultCallbackClient wraps the gRPC DocumentAdapterWriteResultCallbackService client.
 type DocumentAdapterWriteResultCallbackClient struct {
 	svc pb.DocumentAdapterWriteResultCallbackServiceClient
@@ -123,6 +141,15 @@ func (c *DocumentAdapterWriteResultCallbackClient) OnWriteFinished(ctx context.C
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *DocumentAdapterWriteResultCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PageRangeClient wraps the gRPC PageRangeService client.
@@ -195,7 +222,7 @@ func (c *PageRangeClient) HashCode(ctx context.Context, handle int64) (int32, er
 
 // ToString calls the ToString RPC.
 func (c *PageRangeClient) ToString(ctx context.Context, handle int64) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+	resp, err := c.svc.ToString(ctx, &pb.PageRangeToStringRequest{
 		Handle: handle,
 	})
 	if err != nil {
@@ -266,7 +293,7 @@ func (c *ErIdClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *ErIdClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ErIdToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -327,6 +354,15 @@ func (c *ManagerClient) Print(ctx context.Context, arg0 string, arg1 int64, arg2
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // JobIdClient wraps the gRPC JobIdService client.
 type JobIdClient struct {
 	svc pb.JobIdServiceClient
@@ -375,6 +411,15 @@ func (c *JobIdClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32)
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *JobIdClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // JobClient wraps the gRPC JobService client.
@@ -493,6 +538,15 @@ func (c *JobClient) Restart(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *JobClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // DocumentInfoClient wraps the gRPC DocumentInfoService client.
 type DocumentInfoClient struct {
 	svc pb.DocumentInfoServiceClient
@@ -572,7 +626,7 @@ func (c *DocumentInfoClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *DocumentInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.DocumentInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -627,6 +681,15 @@ func (c *DocumentInfoBuilderClient) SetPageCount(ctx context.Context, arg0 int32
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *DocumentInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -728,7 +791,7 @@ func (c *ErCapabilitiesInfoClient) HashCode(ctx context.Context) (int32, error) 
 
 // ToString calls the ToString RPC.
 func (c *ErCapabilitiesInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ErCapabilitiesInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -824,6 +887,15 @@ func (c *ErCapabilitiesInfoBuilderClient) SetMinMargins(ctx context.Context, arg
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ErCapabilitiesInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttributesClient wraps the gRPC AttributesService client.
 type AttributesClient struct {
 	svc pb.AttributesServiceClient
@@ -912,7 +984,7 @@ func (c *AttributesClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *AttributesClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.AttributesToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1004,6 +1076,15 @@ func (c *AttributesBuilderClient) SetResolution(ctx context.Context, arg0 int64)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *AttributesBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // AttributesMarginsClient wraps the gRPC AttributesMarginsService client.
 type AttributesMarginsClient struct {
 	svc pb.AttributesMarginsServiceClient
@@ -1074,7 +1155,7 @@ func (c *AttributesMarginsClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *AttributesMarginsClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.AttributesMarginsToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1180,7 +1261,7 @@ func (c *AttributesMediaSizeClient) IsPortrait(ctx context.Context) (bool, error
 
 // ToString calls the ToString RPC.
 func (c *AttributesMediaSizeClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.AttributesMediaSizeToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1257,7 +1338,7 @@ func (c *AttributesResolutionClient) HashCode(ctx context.Context) (int32, error
 
 // ToString calls the ToString RPC.
 func (c *AttributesResolutionClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.AttributesResolutionToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1392,7 +1473,7 @@ func (c *JobInfoClient) HasAdvancedOption(ctx context.Context, arg0 string) (boo
 
 // ToString calls the ToString RPC.
 func (c *JobInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.JobInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1469,6 +1550,15 @@ func (c *JobInfoBuilderClient) SetPages(ctx context.Context, arg0 int64) error {
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *JobInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ErInfoClient wraps the gRPC ErInfoService client.
@@ -1559,7 +1649,7 @@ func (c *ErInfoClient) HashCode(ctx context.Context) (int32, error) {
 
 // ToString calls the ToString RPC.
 func (c *ErInfoClient) ToString(ctx context.Context) (string, error) {
-	resp, err := c.svc.ToString(ctx, &pb.ErInfoToStringRequest{})
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
 	if err != nil {
 		return "", err
 	}
@@ -1669,6 +1759,15 @@ func (c *ErInfoBuilderClient) SetStatus(ctx context.Context, arg0 int32) (int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ErInfoBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

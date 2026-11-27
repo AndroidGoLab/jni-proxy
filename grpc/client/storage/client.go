@@ -30,6 +30,15 @@ func (c *OnObbStateChangeListenerClient) OnObbStateChange(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *OnObbStateChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // VolumeClient wraps the gRPC VolumeService client.
 type VolumeClient struct {
 	svc pb.VolumeServiceClient
@@ -481,6 +490,15 @@ func (c *ManagerClient) UnregisterStorageVolumeCallback(ctx context.Context, arg
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerStorageVolumeCallbackClient wraps the gRPC ManagerStorageVolumeCallbackService client.
 type ManagerStorageVolumeCallbackClient struct {
 	svc pb.ManagerStorageVolumeCallbackServiceClient
@@ -499,4 +517,13 @@ func (c *ManagerStorageVolumeCallbackClient) OnStateChanged(ctx context.Context,
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ManagerStorageVolumeCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

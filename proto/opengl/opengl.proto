@@ -6,6 +6,13 @@ package opengl;
 
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/opengl";
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetEGLErrorStringRequest {
   int32 arg0 = 1;
 }
@@ -100,6 +107,10 @@ message NewETC1Request {
 
 message NewETC1Response {
   int64 result = 1;
+}
+
+message ETC1ToStringRequest {
+  int64 handle = 1;
 }
 
 message DecodeBlockRequest {
@@ -201,6 +212,10 @@ message NewVisibilityResponse {
   int64 result = 1;
 }
 
+message VisibilityToStringRequest {
+  int64 handle = 1;
+}
+
 message ComputeBoundingSphereRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -244,11 +259,27 @@ message VisibilityTestResponse {
   int32 result = 1;
 }
 
+message NewGLExceptionRequest {
+  int32 arg0 = 1;
+}
+
+message NewGLExceptionResponse {
+  int64 result = 1;
+}
+
+message GLExceptionToStringRequest {
+  int64 handle = 1;
+}
+
 message NewGLES11Request {
 }
 
 message NewGLES11Response {
   int64 result = 1;
+}
+
+message GLES11ToStringRequest {
+  int64 handle = 1;
 }
 
 message GlBindBufferRequest {
@@ -1572,6 +1603,10 @@ message NewEGL14Response {
   int64 result = 1;
 }
 
+message EGL14ToStringRequest {
+  int64 handle = 1;
+}
+
 message EglBindAPIRequest {
   int64 handle = 1;
   int32 arg0 = 2;
@@ -1932,6 +1967,10 @@ message NewGLES10Request {
 
 message NewGLES10Response {
   int64 result = 1;
+}
+
+message GLES10ToStringRequest {
+  int64 handle = 1;
 }
 
 message GlActiveTextureRequest {
@@ -3131,6 +3170,10 @@ message NewGLDebugHelperResponse {
   int64 result = 1;
 }
 
+message GLDebugHelperToStringRequest {
+  int64 handle = 1;
+}
+
 message Wrap3Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -4171,6 +4214,10 @@ message NewEGLExtResponse {
   int64 result = 1;
 }
 
+message EGLExtToStringRequest {
+  int64 handle = 1;
+}
+
 message EglDupNativeFenceFDANDROIDRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -4197,6 +4244,10 @@ message NewETC1UtilRequest {
 
 message NewETC1UtilResponse {
   int64 result = 1;
+}
+
+message ETC1UtilToStringRequest {
+  int64 handle = 1;
 }
 
 message CompressTextureRequest {
@@ -4282,6 +4333,10 @@ message NewMatrixRequest {
 
 message NewMatrixResponse {
   int64 result = 1;
+}
+
+message MatrixToStringRequest {
+  int64 handle = 1;
 }
 
 message FrustumMRequest {
@@ -4536,6 +4591,10 @@ message NewGLES20Request {
 
 message NewGLES20Response {
   int64 result = 1;
+}
+
+message GLES20ToStringRequest {
+  int64 handle = 1;
 }
 
 message GlAttachShaderRequest {
@@ -5799,6 +5858,10 @@ message NewGLES10ExtResponse {
   int64 result = 1;
 }
 
+message GLES10ExtToStringRequest {
+  int64 handle = 1;
+}
+
 message GlQueryMatrixxOES4Request {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -6019,6 +6082,10 @@ message SurfaceRedrawNeededAsyncRequest {
 message SurfaceRedrawNeededAsyncResponse {
 }
 
+message GLSurfaceViewToStringRequest {
+  int64 handle = 1;
+}
+
 message ChooseConfigRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -6104,6 +6171,10 @@ message NewGLURequest {
 
 message NewGLUResponse {
   int64 result = 1;
+}
+
+message GLUToStringRequest {
+  int64 handle = 1;
 }
 
 message GluErrorStringRequest {
@@ -6199,6 +6270,10 @@ message NewGLES11ExtRequest {
 
 message NewGLES11ExtResponse {
   int64 result = 1;
+}
+
+message GLES11ExtToStringRequest {
+  int64 handle = 1;
 }
 
 message GlAlphaFuncxOESRequest {
@@ -7414,6 +7489,10 @@ message NewGLES30Request {
 
 message NewGLES30Response {
   int64 result = 1;
+}
+
+message GLES30ToStringRequest {
+  int64 handle = 1;
 }
 
 message GlBeginQueryRequest {
@@ -9788,6 +9867,7 @@ message EglWaitSyncResponse {
 }
 
 service GLUtilsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GetEGLErrorString (GetEGLErrorStringRequest) returns (GetEGLErrorStringResponse);
   rpc GetInternalFormat (GetInternalFormatRequest) returns (GetInternalFormatResponse);
   rpc GetType (GetTypeRequest) returns (GetTypeResponse);
@@ -9800,14 +9880,17 @@ service GLUtilsService {
 
 service EGLImageService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EGLSyncService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ETC1Service {
   rpc NewETC1 (NewETC1Request) returns (NewETC1Response);
+  rpc ToString (ETC1ToStringRequest) returns (ToStringResponse);
   rpc DecodeBlock (DecodeBlockRequest) returns (DecodeBlockResponse);
   rpc DecodeImage (DecodeImageRequest) returns (DecodeImageResponse);
   rpc EncodeBlock (EncodeBlockRequest) returns (EncodeBlockResponse);
@@ -9821,6 +9904,7 @@ service ETC1Service {
 
 service VisibilityService {
   rpc NewVisibility (NewVisibilityRequest) returns (NewVisibilityResponse);
+  rpc ToString (VisibilityToStringRequest) returns (ToStringResponse);
   rpc ComputeBoundingSphere (ComputeBoundingSphereRequest) returns (ComputeBoundingSphereResponse);
   rpc FrustumCullSpheres (FrustumCullSpheresRequest) returns (FrustumCullSpheresResponse);
   rpc VisibilityTest (VisibilityTestRequest) returns (VisibilityTestResponse);
@@ -9828,10 +9912,17 @@ service VisibilityService {
 
 service EGLConfigService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service GLExceptionService {
+  rpc NewGLException (NewGLExceptionRequest) returns (NewGLExceptionResponse);
+  rpc ToString (GLExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service GLES11Service {
   rpc NewGLES11 (NewGLES11Request) returns (NewGLES11Response);
+  rpc ToString (GLES11ToStringRequest) returns (ToStringResponse);
   rpc GlBindBuffer (GlBindBufferRequest) returns (GlBindBufferResponse);
   rpc GlBufferData (GlBufferDataRequest) returns (GlBufferDataResponse);
   rpc GlBufferSubData (GlBufferSubDataRequest) returns (GlBufferSubDataResponse);
@@ -9904,6 +9995,7 @@ service GLES11Service {
 }
 
 service GLES32Service {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GlBlendBarrier (GlBlendBarrierRequest) returns (GlBlendBarrierResponse);
   rpc GlBlendEquationSeparatei (GlBlendEquationSeparateiRequest) returns (GlBlendEquationSeparateiResponse);
   rpc GlBlendEquationi (GlBlendEquationiRequest) returns (GlBlendEquationiResponse);
@@ -9967,10 +10059,12 @@ service GLES32Service {
 
 service GLES32DebugProcService {
   rpc OnMessage (OnMessageRequest) returns (OnMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EGL14Service {
   rpc NewEGL14 (NewEGL14Request) returns (NewEGL14Response);
+  rpc ToString (EGL14ToStringRequest) returns (ToStringResponse);
   rpc EglBindAPI (EglBindAPIRequest) returns (EglBindAPIResponse);
   rpc EglBindTexImage (EglBindTexImageRequest) returns (EglBindTexImageResponse);
   rpc EglChooseConfig (EglChooseConfigRequest) returns (EglChooseConfigResponse);
@@ -10008,6 +10102,7 @@ service EGL14Service {
 
 service GLES10Service {
   rpc NewGLES10 (NewGLES10Request) returns (NewGLES10Response);
+  rpc ToString (GLES10ToStringRequest) returns (ToStringResponse);
   rpc GlActiveTexture (GlActiveTextureRequest) returns (GlActiveTextureResponse);
   rpc GlAlphaFunc (GlAlphaFuncRequest) returns (GlAlphaFuncResponse);
   rpc GlAlphaFuncx (GlAlphaFuncxRequest) returns (GlAlphaFuncxResponse);
@@ -10135,11 +10230,13 @@ service GLES10Service {
 
 service GLDebugHelperService {
   rpc NewGLDebugHelper (NewGLDebugHelperRequest) returns (NewGLDebugHelperResponse);
+  rpc ToString (GLDebugHelperToStringRequest) returns (ToStringResponse);
   rpc Wrap3 (Wrap3Request) returns (Wrap3Response);
   rpc Wrap3_1 (Wrap3_1Request) returns (Wrap3_1Response);
 }
 
 service GLES31Service {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GlActiveShaderProgram (GlActiveShaderProgramRequest) returns (GlActiveShaderProgramResponse);
   rpc GlBindImageTexture (GlBindImageTextureRequest) returns (GlBindImageTextureResponse);
   rpc GlBindProgramPipeline (GlBindProgramPipelineRequest) returns (GlBindProgramPipelineResponse);
@@ -10243,16 +10340,19 @@ service GLES31Service {
 
 service EGLExtService {
   rpc NewEGLExt (NewEGLExtRequest) returns (NewEGLExtResponse);
+  rpc ToString (EGLExtToStringRequest) returns (ToStringResponse);
   rpc EglDupNativeFenceFDANDROID (EglDupNativeFenceFDANDROIDRequest) returns (EglDupNativeFenceFDANDROIDResponse);
   rpc EglPresentationTimeANDROID (EglPresentationTimeANDROIDRequest) returns (EglPresentationTimeANDROIDResponse);
 }
 
 service EGLSurfaceService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ETC1UtilService {
   rpc NewETC1Util (NewETC1UtilRequest) returns (NewETC1UtilResponse);
+  rpc ToString (ETC1UtilToStringRequest) returns (ToStringResponse);
   rpc CompressTexture (CompressTextureRequest) returns (CompressTextureResponse);
   rpc CreateTexture (CreateTextureRequest) returns (CreateTextureResponse);
   rpc IsETC1Supported (IsETC1SupportedRequest) returns (IsETC1SupportedResponse);
@@ -10265,10 +10365,12 @@ service ETC1UtilETC1TextureService {
   rpc GetData (GetDataRequest) returns (GetDataResponse);
   rpc GetHeight (ETC1UtilETC1TextureGetHeightRequest) returns (GetHeightResponse);
   rpc GetWidth (ETC1UtilETC1TextureGetWidthRequest) returns (GetWidthResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MatrixService {
   rpc NewMatrix (NewMatrixRequest) returns (NewMatrixResponse);
+  rpc ToString (MatrixToStringRequest) returns (ToStringResponse);
   rpc FrustumM (FrustumMRequest) returns (FrustumMResponse);
   rpc InvertM (InvertMRequest) returns (InvertMResponse);
   rpc Length (LengthRequest) returns (LengthResponse);
@@ -10292,10 +10394,12 @@ service MatrixService {
 
 service EGLDisplayService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLES20Service {
   rpc NewGLES20 (NewGLES20Request) returns (NewGLES20Response);
+  rpc ToString (GLES20ToStringRequest) returns (ToStringResponse);
   rpc GlActiveTexture (GlActiveTextureRequest) returns (GlActiveTextureResponse);
   rpc GlAttachShader (GlAttachShaderRequest) returns (GlAttachShaderResponse);
   rpc GlBindAttribLocation (GlBindAttribLocationRequest) returns (GlBindAttribLocationResponse);
@@ -10490,6 +10594,7 @@ service GLES20Service {
 
 service GLES10ExtService {
   rpc NewGLES10Ext (NewGLES10ExtRequest) returns (NewGLES10ExtResponse);
+  rpc ToString (GLES10ExtToStringRequest) returns (ToStringResponse);
   rpc GlQueryMatrixxOES4 (GlQueryMatrixxOES4Request) returns (GlQueryMatrixxOES4Response);
   rpc GlQueryMatrixxOES2_1 (GlQueryMatrixxOES2_1Request) returns (GlQueryMatrixxOES2_1Response);
 }
@@ -10519,34 +10624,41 @@ service GLSurfaceViewService {
   rpc SurfaceDestroyed (SurfaceDestroyedRequest) returns (SurfaceDestroyedResponse);
   rpc SurfaceRedrawNeeded (SurfaceRedrawNeededRequest) returns (SurfaceRedrawNeededResponse);
   rpc SurfaceRedrawNeededAsync (SurfaceRedrawNeededAsyncRequest) returns (SurfaceRedrawNeededAsyncResponse);
+  rpc ToString (GLSurfaceViewToStringRequest) returns (ToStringResponse);
 }
 
 service GLSurfaceViewEGLConfigChooserService {
   rpc ChooseConfig (ChooseConfigRequest) returns (ChooseConfigResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLSurfaceViewEGLContextFactoryService {
   rpc CreateContext (CreateContextRequest) returns (CreateContextResponse);
   rpc DestroyContext (DestroyContextRequest) returns (DestroyContextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLSurfaceViewEGLWindowSurfaceFactoryService {
   rpc CreateWindowSurface (CreateWindowSurfaceRequest) returns (CreateWindowSurfaceResponse);
   rpc DestroySurface (DestroySurfaceRequest) returns (DestroySurfaceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLSurfaceViewGLWrapperService {
   rpc Wrap (WrapRequest) returns (WrapResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLSurfaceViewRendererService {
   rpc OnDrawFrame (OnDrawFrameRequest) returns (OnDrawFrameResponse);
   rpc OnSurfaceChanged (OnSurfaceChangedRequest) returns (OnSurfaceChangedResponse);
   rpc OnSurfaceCreated (OnSurfaceCreatedRequest) returns (OnSurfaceCreatedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLUService {
   rpc NewGLU (NewGLURequest) returns (NewGLUResponse);
+  rpc ToString (GLUToStringRequest) returns (ToStringResponse);
   rpc GluErrorString (GluErrorStringRequest) returns (GluErrorStringResponse);
   rpc GluLookAt (GluLookAtRequest) returns (GluLookAtResponse);
   rpc GluOrtho2D (GluOrtho2DRequest) returns (GluOrtho2DResponse);
@@ -10557,6 +10669,7 @@ service GLUService {
 
 service GLES11ExtService {
   rpc NewGLES11Ext (NewGLES11ExtRequest) returns (NewGLES11ExtResponse);
+  rpc ToString (GLES11ExtToStringRequest) returns (ToStringResponse);
   rpc GlAlphaFuncxOES (GlAlphaFuncxOESRequest) returns (GlAlphaFuncxOESResponse);
   rpc GlBindFramebufferOES (GlBindFramebufferOESRequest) returns (GlBindFramebufferOESResponse);
   rpc GlBindRenderbufferOES (GlBindRenderbufferOESRequest) returns (GlBindRenderbufferOESResponse);
@@ -10683,10 +10796,12 @@ service EGLObjectHandleService {
   rpc GetHandle (GetHandleRequest) returns (GetHandleResponse);
   rpc GetNativeHandle (GetNativeHandleRequest) returns (GetNativeHandleResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service GLES30Service {
   rpc NewGLES30 (NewGLES30Request) returns (NewGLES30Response);
+  rpc ToString (GLES30ToStringRequest) returns (ToStringResponse);
   rpc GlBeginQuery (GlBeginQueryRequest) returns (GlBeginQueryResponse);
   rpc GlBeginTransformFeedback (GlBeginTransformFeedbackRequest) returns (GlBeginTransformFeedbackResponse);
   rpc GlBindBufferBase (GlBindBufferBaseRequest) returns (GlBindBufferBaseResponse);
@@ -10852,6 +10967,7 @@ service GLES30Service {
 }
 
 service GLES31ExtService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc GlBlendBarrierKHR (GlBlendBarrierKHRRequest) returns (GlBlendBarrierKHRResponse);
   rpc GlBlendEquationSeparateiEXT (GlBlendEquationSeparateiEXTRequest) returns (GlBlendEquationSeparateiEXTResponse);
   rpc GlBlendEquationiEXT (GlBlendEquationiEXTRequest) returns (GlBlendEquationiEXTResponse);
@@ -10903,13 +11019,16 @@ service GLES31ExtService {
 
 service GLES31ExtDebugProcKHRService {
   rpc OnMessage (OnMessageRequest) returns (OnMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EGLContextService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service EGL15Service {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc EglClientWaitSync (EglClientWaitSyncRequest) returns (EglClientWaitSyncResponse);
   rpc EglCreateImage (EglCreateImageRequest) returns (EglCreateImageResponse);
   rpc EglCreatePlatformPixmapSurface (EglCreatePlatformPixmapSurfaceRequest) returns (EglCreatePlatformPixmapSurfaceResponse);

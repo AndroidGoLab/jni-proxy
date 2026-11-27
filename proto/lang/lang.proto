@@ -7,11 +7,14 @@ package lang;
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/lang";
 
 message ToStringRequest {
-  int32 arg0 = 1;
 }
 
 message ToStringResponse {
   string result = 1;
+}
+
+message UCharacterCategoryToStringRequest {
+  int32 arg0 = 1;
 }
 
 message BreaksBetweenLettersRequest {
@@ -141,6 +144,10 @@ message ValueOfRequest {
 
 message ValueOfResponse {
   int64 result = 1;
+}
+
+message UCharacterDirectionToStringRequest {
+  int32 arg0 = 1;
 }
 
 message CharCountRequest {
@@ -925,6 +932,10 @@ message ToLowerCase2_3Response {
   string result = 1;
 }
 
+message UCharacterToStringRequest {
+  int32 arg0 = 1;
+}
+
 message ToTitleCase3Request {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -1049,11 +1060,24 @@ message OfResponse {
   int64 result = 1;
 }
 
-service UCharacterCategoryService {
+service UCharacterEnumsService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
+service UCharacterEnumsECharacterCategoryService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterEnumsECharacterDirectionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterCategoryService {
+  rpc ToString (UCharacterCategoryToStringRequest) returns (ToStringResponse);
+}
+
 service UScriptService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc BreaksBetweenLetters (BreaksBetweenLettersRequest) returns (BreaksBetweenLettersResponse);
   rpc GetCode1 (GetCode1Request) returns (GetCode1Response);
   rpc GetCode1_1 (GetCode1_1Request) returns (GetCode1_1Response);
@@ -1071,12 +1095,21 @@ service UScriptService {
 }
 
 service UScriptScriptUsageService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Values (ValuesRequest) returns (ValuesResponse);
   rpc ValueOf (ValueOfRequest) returns (ValueOfResponse);
 }
 
-service UCharacterDirectionService {
+service UPropertyService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UPropertyNameChoiceService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterDirectionService {
+  rpc ToString (UCharacterDirectionToStringRequest) returns (ToStringResponse);
 }
 
 service UCharacterService {
@@ -1173,7 +1206,7 @@ service UCharacterService {
   rpc ToLowerCase1_1 (ToLowerCase1_1Request) returns (ToLowerCase1_1Response);
   rpc ToLowerCase1_2 (ToLowerCase1_2Request) returns (ToLowerCase1_2Response);
   rpc ToLowerCase2_3 (ToLowerCase2_3Request) returns (ToLowerCase2_3Response);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (UCharacterToStringRequest) returns (ToStringResponse);
   rpc ToTitleCase3 (ToTitleCase3Request) returns (ToTitleCase3Response);
   rpc ToTitleCase4_1 (ToTitleCase4_1Request) returns (ToTitleCase4_1Response);
   rpc ToTitleCase1_2 (ToTitleCase1_2Request) returns (ToTitleCase1_2Response);
@@ -1186,9 +1219,66 @@ service UCharacterService {
   rpc ToUpperCase2_3 (ToUpperCase2_3Request) returns (ToUpperCase2_3Response);
 }
 
+service UCharacterBidiPairedBracketTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterDecompositionTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterEastAsianWidthService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterGraphemeClusterBreakService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterHangulSyllableTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterIndicPositionalCategoryService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterIndicSyllabicCategoryService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterJoiningGroupService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterJoiningTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterLineBreakService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterNumericTypeService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterSentenceBreakService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
 service UCharacterUnicodeBlockService {
   rpc GetID (GetIDRequest) returns (GetIDResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc ForName (ForNameRequest) returns (ForNameResponse);
   rpc GetInstance (GetInstanceRequest) returns (GetInstanceResponse);
   rpc Of (OfRequest) returns (OfResponse);
+}
+
+service UCharacterVerticalOrientationService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service UCharacterWordBreakService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

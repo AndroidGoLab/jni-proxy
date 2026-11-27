@@ -28,6 +28,13 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message GetDeletedLogsRequest {
 }
 
@@ -111,6 +118,7 @@ service ChangeLogTokenResponseService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetToken (GetTokenRequest) returns (GetTokenResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogsResponseService {
@@ -120,11 +128,13 @@ service ChangeLogsResponseService {
   rpc GetUpsertedRecords (GetUpsertedRecordsRequest) returns (GetUpsertedRecordsResponse);
   rpc HasMorePages (HasMorePagesRequest) returns (HasMorePagesResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogsResponseDeletedLogService {
   rpc GetDeletedRecordId (GetDeletedRecordIdRequest) returns (GetDeletedRecordIdResponse);
   rpc GetDeletedTime (GetDeletedTimeRequest) returns (GetDeletedTimeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogsRequestService {
@@ -132,20 +142,24 @@ service ChangeLogsRequestService {
   rpc GetPageSize (GetPageSizeRequest) returns (GetPageSizeResponse);
   rpc GetToken (GetTokenRequest) returns (GetTokenResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogsRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetPageSize (SetPageSizeRequest) returns (SetPageSizeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogTokenRequestService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetDataOriginFilters (GetDataOriginFiltersRequest) returns (GetDataOriginFiltersResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ChangeLogTokenRequestBuilderService {
   rpc AddDataOriginFilter (AddDataOriginFilterRequest) returns (AddDataOriginFilterResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

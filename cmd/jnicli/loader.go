@@ -33,6 +33,22 @@ var loaderResourcesProviderCloseCmd = &cobra.Command{
 	},
 }
 
+var loaderResourcesProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourcesProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var loaderResourcesProviderEmptyCmd = &cobra.Command{
 	Use:   "empty",
 	Short: "Empty RPC",
@@ -281,8 +297,49 @@ var loaderResourcesLoaderRemoveProviderCmd = &cobra.Command{
 	},
 }
 
+var loaderResourcesLoaderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewResourcesLoaderServiceClient(grpcConn)
+		req := &pb.ResourcesLoaderToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var loaderAssetsProviderCmd = &cobra.Command{
+	Use:   "assets-provider",
+	Short: "AssetsProviderService operations",
+}
+
+var loaderAssetsProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssetsProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	loaderResourcesProviderCmd.AddCommand(loaderResourcesProviderCloseCmd)
+	loaderResourcesProviderCmd.AddCommand(loaderResourcesProviderToStringCmd)
 	loaderResourcesProviderEmptyCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	loaderResourcesProviderCmd.AddCommand(loaderResourcesProviderEmptyCmd)
 	loaderResourcesProviderLoadFromApk1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -313,6 +370,10 @@ func init() {
 	loaderResourcesLoaderRemoveProviderCmd.Flags().Int64("handle", 0, "handle (int64)")
 	loaderResourcesLoaderRemoveProviderCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	loaderResourcesLoaderCmd.AddCommand(loaderResourcesLoaderRemoveProviderCmd)
+	loaderResourcesLoaderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	loaderResourcesLoaderCmd.AddCommand(loaderResourcesLoaderToStringCmd)
 	loaderCmd.AddCommand(loaderResourcesLoaderCmd)
+	loaderAssetsProviderCmd.AddCommand(loaderAssetsProviderToStringCmd)
+	loaderCmd.AddCommand(loaderAssetsProviderCmd)
 	rootCmd.AddCommand(loaderCmd)
 }

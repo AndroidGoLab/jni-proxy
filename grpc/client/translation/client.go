@@ -38,6 +38,15 @@ func (c *UiTranslationManagerClient) UnregisterUiTranslationStateCallback(ctx co
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UiTranslationManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ViewTranslationResponseClient wraps the gRPC ViewTranslationResponseService client.
 type ViewTranslationResponseClient struct {
 	svc pb.ViewTranslationResponseServiceClient
@@ -155,6 +164,15 @@ func (c *ViewTranslationResponseBuilderClient) SetValue(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewTranslationResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -283,6 +301,15 @@ func (c *ViewTranslationCallbackClient) OnShowTranslation(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ViewTranslationCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CapabilityClient wraps the gRPC CapabilityService client.
 type CapabilityClient struct {
 	svc pb.CapabilityServiceClient
@@ -391,6 +418,15 @@ func (c *UiTranslationStateCallbackClient) OnPaused(ctx context.Context) error {
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *UiTranslationStateCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ContextClient wraps the gRPC ContextService client.
 type ContextClient struct {
 	svc pb.ContextServiceClient
@@ -489,6 +525,15 @@ func (c *ContextBuilderClient) SetTranslationFlags(ctx context.Context, arg0 int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ContextBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ManagerClient wraps the gRPC ManagerService client.
 type ManagerClient struct {
 	svc pb.ManagerServiceClient
@@ -522,6 +567,15 @@ func (c *ManagerClient) GetOnDeviceTranslationSettingsActivityIntent(ctx context
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TranslatorClient wraps the gRPC TranslatorService client.
 type TranslatorClient struct {
 	svc pb.TranslatorServiceClient
@@ -545,6 +599,15 @@ func (c *TranslatorClient) IsDestroyed(ctx context.Context) (bool, error) {
 	resp, err := c.svc.IsDestroyed(ctx, &pb.IsDestroyedRequest{})
 	if err != nil {
 		return false, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *TranslatorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -666,6 +729,15 @@ func (c *ViewTranslationRequestBuilderClient) SetValue(ctx context.Context, arg0
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ViewTranslationRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -801,6 +873,15 @@ func (c *ResponseBuilderClient) SetViewTranslationResponse(ctx context.Context, 
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *ResponseBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RequestClient wraps the gRPC RequestService client.
 type RequestClient struct {
 	svc pb.RequestServiceClient
@@ -895,6 +976,15 @@ func (c *RequestBuilderClient) SetFlags(ctx context.Context, arg0 int32) (int64,
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1053,6 +1143,15 @@ func (c *ResponseValueBuilderClient) SetTransliteration(ctx context.Context, arg
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *ResponseValueBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

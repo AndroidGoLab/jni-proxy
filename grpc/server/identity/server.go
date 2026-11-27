@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/identity"
@@ -16,6 +15,186 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// EphemeralPublicKeyNotFoundExceptionServer implements pb.EphemeralPublicKeyNotFoundExceptionServiceServer.
+type EphemeralPublicKeyNotFoundExceptionServer struct {
+	pb.UnimplementedEphemeralPublicKeyNotFoundExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *EphemeralPublicKeyNotFoundExceptionServer) NewEphemeralPublicKeyNotFoundException(ctx context.Context, req *pb.NewEphemeralPublicKeyNotFoundExceptionRequest) (*pb.NewEphemeralPublicKeyNotFoundExceptionResponse, error) {
+	obj, err := jnipkg.NewEphemeralPublicKeyNotFoundException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewEphemeralPublicKeyNotFoundExceptionResponse{Result: handle}, nil
+}
+
+func (s *EphemeralPublicKeyNotFoundExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EphemeralPublicKeyNotFoundException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// NoAuthenticationKeyAvailableExceptionServer implements pb.NoAuthenticationKeyAvailableExceptionServiceServer.
+type NoAuthenticationKeyAvailableExceptionServer struct {
+	pb.UnimplementedNoAuthenticationKeyAvailableExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *NoAuthenticationKeyAvailableExceptionServer) NewNoAuthenticationKeyAvailableException(ctx context.Context, req *pb.NewNoAuthenticationKeyAvailableExceptionRequest) (*pb.NewNoAuthenticationKeyAvailableExceptionResponse, error) {
+	obj, err := jnipkg.NewNoAuthenticationKeyAvailableException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewNoAuthenticationKeyAvailableExceptionResponse{Result: handle}, nil
+}
+
+func (s *NoAuthenticationKeyAvailableExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NoAuthenticationKeyAvailableException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// AlreadyPersonalizedExceptionServer implements pb.AlreadyPersonalizedExceptionServiceServer.
+type AlreadyPersonalizedExceptionServer struct {
+	pb.UnimplementedAlreadyPersonalizedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *AlreadyPersonalizedExceptionServer) NewAlreadyPersonalizedException(ctx context.Context, req *pb.NewAlreadyPersonalizedExceptionRequest) (*pb.NewAlreadyPersonalizedExceptionResponse, error) {
+	obj, err := jnipkg.NewAlreadyPersonalizedException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewAlreadyPersonalizedExceptionResponse{Result: handle}, nil
+}
+
+func (s *AlreadyPersonalizedExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AlreadyPersonalizedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// SessionTranscriptMismatchExceptionServer implements pb.SessionTranscriptMismatchExceptionServiceServer.
+type SessionTranscriptMismatchExceptionServer struct {
+	pb.UnimplementedSessionTranscriptMismatchExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *SessionTranscriptMismatchExceptionServer) NewSessionTranscriptMismatchException(ctx context.Context, req *pb.NewSessionTranscriptMismatchExceptionRequest) (*pb.NewSessionTranscriptMismatchExceptionResponse, error) {
+	obj, err := jnipkg.NewSessionTranscriptMismatchException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewSessionTranscriptMismatchExceptionResponse{Result: handle}, nil
+}
+
+func (s *SessionTranscriptMismatchExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SessionTranscriptMismatchException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// CipherSuiteNotSupportedExceptionServer implements pb.CipherSuiteNotSupportedExceptionServiceServer.
+type CipherSuiteNotSupportedExceptionServer struct {
+	pb.UnimplementedCipherSuiteNotSupportedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CipherSuiteNotSupportedExceptionServer) NewCipherSuiteNotSupportedException(ctx context.Context, req *pb.NewCipherSuiteNotSupportedExceptionRequest) (*pb.NewCipherSuiteNotSupportedExceptionResponse, error) {
+	obj, err := jnipkg.NewCipherSuiteNotSupportedException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCipherSuiteNotSupportedExceptionResponse{Result: handle}, nil
+}
+
+func (s *CipherSuiteNotSupportedExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CipherSuiteNotSupportedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
 
 // AccessControlProfileIdServer implements pb.AccessControlProfileIdServiceServer.
 type AccessControlProfileIdServer struct {
@@ -51,4 +230,234 @@ func (s *AccessControlProfileIdServer) GetId(ctx context.Context, req *pb.GetIdR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
+}
+
+func (s *AccessControlProfileIdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AccessControlProfileId{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// MessageDecryptionExceptionServer implements pb.MessageDecryptionExceptionServiceServer.
+type MessageDecryptionExceptionServer struct {
+	pb.UnimplementedMessageDecryptionExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *MessageDecryptionExceptionServer) NewMessageDecryptionException(ctx context.Context, req *pb.NewMessageDecryptionExceptionRequest) (*pb.NewMessageDecryptionExceptionResponse, error) {
+	obj, err := jnipkg.NewMessageDecryptionException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewMessageDecryptionExceptionResponse{Result: handle}, nil
+}
+
+func (s *MessageDecryptionExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MessageDecryptionException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// InvalidReaderSignatureExceptionServer implements pb.InvalidReaderSignatureExceptionServiceServer.
+type InvalidReaderSignatureExceptionServer struct {
+	pb.UnimplementedInvalidReaderSignatureExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InvalidReaderSignatureExceptionServer) NewInvalidReaderSignatureException(ctx context.Context, req *pb.NewInvalidReaderSignatureExceptionRequest) (*pb.NewInvalidReaderSignatureExceptionResponse, error) {
+	obj, err := jnipkg.NewInvalidReaderSignatureException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInvalidReaderSignatureExceptionResponse{Result: handle}, nil
+}
+
+func (s *InvalidReaderSignatureExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InvalidReaderSignatureException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// CredentialExceptionServer implements pb.CredentialExceptionServiceServer.
+type CredentialExceptionServer struct {
+	pb.UnimplementedCredentialExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *CredentialExceptionServer) NewCredentialException(ctx context.Context, req *pb.NewCredentialExceptionRequest) (*pb.NewCredentialExceptionResponse, error) {
+	obj, err := jnipkg.NewCredentialException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewCredentialExceptionResponse{Result: handle}, nil
+}
+
+func (s *CredentialExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CredentialException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// InvalidRequestMessageExceptionServer implements pb.InvalidRequestMessageExceptionServiceServer.
+type InvalidRequestMessageExceptionServer struct {
+	pb.UnimplementedInvalidRequestMessageExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *InvalidRequestMessageExceptionServer) NewInvalidRequestMessageException(ctx context.Context, req *pb.NewInvalidRequestMessageExceptionRequest) (*pb.NewInvalidRequestMessageExceptionResponse, error) {
+	obj, err := jnipkg.NewInvalidRequestMessageException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewInvalidRequestMessageExceptionResponse{Result: handle}, nil
+}
+
+func (s *InvalidRequestMessageExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.InvalidRequestMessageException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// UnknownAuthenticationKeyExceptionServer implements pb.UnknownAuthenticationKeyExceptionServiceServer.
+type UnknownAuthenticationKeyExceptionServer struct {
+	pb.UnimplementedUnknownAuthenticationKeyExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *UnknownAuthenticationKeyExceptionServer) NewUnknownAuthenticationKeyException(ctx context.Context, req *pb.NewUnknownAuthenticationKeyExceptionRequest) (*pb.NewUnknownAuthenticationKeyExceptionResponse, error) {
+	obj, err := jnipkg.NewUnknownAuthenticationKeyException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewUnknownAuthenticationKeyExceptionResponse{Result: handle}, nil
+}
+
+func (s *UnknownAuthenticationKeyExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UnknownAuthenticationKeyException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
+// DocTypeNotSupportedExceptionServer implements pb.DocTypeNotSupportedExceptionServiceServer.
+type DocTypeNotSupportedExceptionServer struct {
+	pb.UnimplementedDocTypeNotSupportedExceptionServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *DocTypeNotSupportedExceptionServer) NewDocTypeNotSupportedException(ctx context.Context, req *pb.NewDocTypeNotSupportedExceptionRequest) (*pb.NewDocTypeNotSupportedExceptionResponse, error) {
+	obj, err := jnipkg.NewDocTypeNotSupportedException(s.Ctx.VM, req.GetArg0())
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewDocTypeNotSupportedExceptionResponse{Result: handle}, nil
+}
+
+func (s *DocTypeNotSupportedExceptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DocTypeNotSupportedException{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

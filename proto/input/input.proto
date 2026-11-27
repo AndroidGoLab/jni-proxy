@@ -66,6 +66,13 @@ message VerifyInputEventResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnInputDeviceAddedRequest {
   int32 arg0 = 1;
 }
@@ -123,13 +130,6 @@ message HashCodeResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
-}
-
 message WriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -147,12 +147,14 @@ service ManagerService {
   rpc IsStylusPointerIconEnabled (IsStylusPointerIconEnabledRequest) returns (IsStylusPointerIconEnabledResponse);
   rpc UnregisterInputDeviceListener (UnregisterInputDeviceListenerRequest) returns (UnregisterInputDeviceListenerResponse);
   rpc VerifyInputEvent (VerifyInputEventRequest) returns (VerifyInputEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerInputDeviceListenerService {
   rpc OnInputDeviceAdded (OnInputDeviceAddedRequest) returns (OnInputDeviceAddedResponse);
   rpc OnInputDeviceChanged (OnInputDeviceChangedRequest) returns (OnInputDeviceChangedResponse);
   rpc OnInputDeviceRemoved (OnInputDeviceRemovedRequest) returns (OnInputDeviceRemovedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service HostUsiVersionService {

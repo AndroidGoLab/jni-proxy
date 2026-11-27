@@ -53,3 +53,12 @@ func (c *ManagerClient) IsRoleHeld(ctx context.Context, arg0 string) (bool, erro
 	}
 	return resp.GetResult(), nil
 }
+
+// ToString calls the ToString RPC.
+func (c *ManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}

@@ -37,6 +37,15 @@ func (c *RecognitionSupportCallbackClient) OnSupportResult(ctx context.Context, 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RecognitionSupportCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecognitionSupportClient wraps the gRPC RecognitionSupportService client.
 type RecognitionSupportClient struct {
 	svc pb.RecognitionSupportServiceClient
@@ -193,6 +202,15 @@ func (c *RecognitionSupportBuilderClient) Build(ctx context.Context) (int64, err
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *RecognitionSupportBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -357,6 +375,15 @@ func (c *RecognitionPartBuilderClient) SetTimestampMillis(ctx context.Context, a
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *RecognitionPartBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecognitionListenerClient wraps the gRPC RecognitionListenerService client.
 type RecognitionListenerClient struct {
 	svc pb.RecognitionListenerServiceClient
@@ -436,6 +463,15 @@ func (c *RecognitionListenerClient) OnRmsChanged(ctx context.Context, arg0 float
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RecognitionListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AlternativeSpansClient wraps the gRPC AlternativeSpansService client.
@@ -590,6 +626,15 @@ func (c *RecognizerClient) TriggerModelDownload3_1(ctx context.Context, arg0 int
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RecognizerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // CreateOnDeviceSpeechRecognizer calls the CreateOnDeviceSpeechRecognizer RPC.
 func (c *RecognizerClient) CreateOnDeviceSpeechRecognizer(ctx context.Context, arg0 int64) (int64, error) {
 	resp, err := c.svc.CreateOnDeviceSpeechRecognizer(ctx, &pb.CreateOnDeviceSpeechRecognizerRequest{
@@ -741,6 +786,15 @@ func (c *RecognitionServiceClient) OnTriggerModelDownload3_2(ctx context.Context
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RecognitionServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecognitionServiceCallbackClient wraps the gRPC RecognitionServiceCallbackService client.
 type RecognitionServiceCallbackClient struct {
 	svc pb.RecognitionServiceCallbackServiceClient
@@ -853,6 +907,15 @@ func (c *RecognitionServiceCallbackClient) SegmentResults(ctx context.Context, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *RecognitionServiceCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecognitionServiceSupportCallbackClient wraps the gRPC RecognitionServiceSupportCallbackService client.
 type RecognitionServiceSupportCallbackClient struct {
 	svc pb.RecognitionServiceSupportCallbackServiceClient
@@ -879,6 +942,15 @@ func (c *RecognitionServiceSupportCallbackClient) OnSupportResult(ctx context.Co
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *RecognitionServiceSupportCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // AlternativeSpanClient wraps the gRPC AlternativeSpanService client.
@@ -981,6 +1053,27 @@ func (c *AlternativeSpanClient) WriteToParcel(ctx context.Context, handle int64,
 	return err
 }
 
+// RecognizerResultsIntentClient wraps the gRPC RecognizerResultsIntentService client.
+type RecognizerResultsIntentClient struct {
+	svc pb.RecognizerResultsIntentServiceClient
+}
+
+// NewRecognizerResultsIntentClient creates a new RecognizerResultsIntent client.
+func NewRecognizerResultsIntentClient(cc grpc.ClientConnInterface) *RecognizerResultsIntentClient {
+	return &RecognizerResultsIntentClient{
+		svc: pb.NewRecognizerResultsIntentServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RecognizerResultsIntentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RecognizerIntentClient wraps the gRPC RecognizerIntentService client.
 type RecognizerIntentClient struct {
 	svc pb.RecognizerIntentServiceClient
@@ -991,6 +1084,15 @@ func NewRecognizerIntentClient(cc grpc.ClientConnInterface) *RecognizerIntentCli
 	return &RecognizerIntentClient{
 		svc: pb.NewRecognizerIntentServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *RecognizerIntentClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // GetVoiceDetailsIntent calls the GetVoiceDetailsIntent RPC.
@@ -1459,6 +1561,17 @@ func (c *TextToSpeechClient) SynthesizeToFile4_1(ctx context.Context, handle int
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *TextToSpeechClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TextToSpeechToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetMaxSpeechInputLength calls the GetMaxSpeechInputLength RPC.
 func (c *TextToSpeechClient) GetMaxSpeechInputLength(ctx context.Context, handle int64) (int32, error) {
 	resp, err := c.svc.GetMaxSpeechInputLength(ctx, &pb.GetMaxSpeechInputLengthRequest{
@@ -1466,6 +1579,27 @@ func (c *TextToSpeechClient) GetMaxSpeechInputLength(ctx context.Context, handle
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// TextToSpeechEngineClient wraps the gRPC TextToSpeechEngineService client.
+type TextToSpeechEngineClient struct {
+	svc pb.TextToSpeechEngineServiceClient
+}
+
+// NewTextToSpeechEngineClient creates a new TextToSpeechEngine client.
+func NewTextToSpeechEngineClient(cc grpc.ClientConnInterface) *TextToSpeechEngineClient {
+	return &TextToSpeechEngineClient{
+		svc: pb.NewTextToSpeechEngineServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *TextToSpeechEngineClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1511,6 +1645,15 @@ func (c *TextToSpeechOnInitListenerClient) OnInit(ctx context.Context, arg0 int3
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TextToSpeechOnInitListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // TextToSpeechOnUtteranceCompletedListenerClient wraps the gRPC TextToSpeechOnUtteranceCompletedListenerService client.
 type TextToSpeechOnUtteranceCompletedListenerClient struct {
 	svc pb.TextToSpeechOnUtteranceCompletedListenerServiceClient
@@ -1529,6 +1672,15 @@ func (c *TextToSpeechOnUtteranceCompletedListenerClient) OnUtteranceCompleted(ct
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TextToSpeechOnUtteranceCompletedListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ModelDownloadListenerClient wraps the gRPC ModelDownloadListenerService client.
@@ -1569,4 +1721,13 @@ func (c *ModelDownloadListenerClient) OnScheduled(ctx context.Context) error {
 func (c *ModelDownloadListenerClient) OnSuccess(ctx context.Context) error {
 	_, err := c.svc.OnSuccess(ctx, &pb.OnSuccessRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ModelDownloadListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

@@ -195,6 +195,22 @@ var shapesShapeClone0_1Cmd = &cobra.Command{
 	},
 }
 
+var shapesShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewShapeServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var shapesRoundRectShapeCmd = &cobra.Command{
 	Use:   "round-rect-shape",
 	Short: "RoundRectShapeService operations",
@@ -389,6 +405,25 @@ var shapesRoundRectShapeClone0_3Cmd = &cobra.Command{
 	},
 }
 
+var shapesRoundRectShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRoundRectShapeServiceClient(grpcConn)
+		req := &pb.RoundRectShapeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var shapesRectShapeCmd = &cobra.Command{
 	Use:   "rect-shape",
 	Short: "RectShapeService operations",
@@ -548,6 +583,25 @@ var shapesRectShapeClone0_2Cmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Clone0_2(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var shapesRectShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRectShapeServiceClient(grpcConn)
+		req := &pb.RectShapeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -784,6 +838,25 @@ var shapesArcShapeClone0_3Cmd = &cobra.Command{
 	},
 }
 
+var shapesArcShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewArcShapeServiceClient(grpcConn)
+		req := &pb.ArcShapeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var shapesOvalShapeCmd = &cobra.Command{
 	Use:   "oval-shape",
 	Short: "OvalShapeService operations",
@@ -921,6 +994,25 @@ var shapesOvalShapeClone0_3Cmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.Clone0_3(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var shapesOvalShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOvalShapeServiceClient(grpcConn)
+		req := &pb.OvalShapeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1081,6 +1173,25 @@ var shapesPathShapeClone0_2Cmd = &cobra.Command{
 	},
 }
 
+var shapesPathShapeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPathShapeServiceClient(grpcConn)
+		req := &pb.PathShapeToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	shapesShapeCmd.AddCommand(shapesShapeClone0Cmd)
 	shapesShapeDrawCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -1098,6 +1209,7 @@ func init() {
 	shapesShapeResizeCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
 	shapesShapeCmd.AddCommand(shapesShapeResizeCmd)
 	shapesShapeCmd.AddCommand(shapesShapeClone0_1Cmd)
+	shapesShapeCmd.AddCommand(shapesShapeToStringCmd)
 	shapesCmd.AddCommand(shapesShapeCmd)
 	shapesRoundRectShapeNewRoundRectShapeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	shapesRoundRectShapeNewRoundRectShapeCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1123,6 +1235,8 @@ func init() {
 	shapesRoundRectShapeCmd.AddCommand(shapesRoundRectShapeClone0_2Cmd)
 	shapesRoundRectShapeClone0_3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	shapesRoundRectShapeCmd.AddCommand(shapesRoundRectShapeClone0_3Cmd)
+	shapesRoundRectShapeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	shapesRoundRectShapeCmd.AddCommand(shapesRoundRectShapeToStringCmd)
 	shapesCmd.AddCommand(shapesRoundRectShapeCmd)
 	shapesRectShapeCmd.AddCommand(shapesRectShapeNewRectShapeCmd)
 	shapesRectShapeClone0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1143,6 +1257,8 @@ func init() {
 	shapesRectShapeCmd.AddCommand(shapesRectShapeClone0_1Cmd)
 	shapesRectShapeClone0_2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	shapesRectShapeCmd.AddCommand(shapesRectShapeClone0_2Cmd)
+	shapesRectShapeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	shapesRectShapeCmd.AddCommand(shapesRectShapeToStringCmd)
 	shapesCmd.AddCommand(shapesRectShapeCmd)
 	shapesArcShapeNewArcShapeCmd.Flags().Float32("arg0", 0, "arg0 (float32)")
 	shapesArcShapeNewArcShapeCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -1171,6 +1287,8 @@ func init() {
 	shapesArcShapeCmd.AddCommand(shapesArcShapeClone0_2Cmd)
 	shapesArcShapeClone0_3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	shapesArcShapeCmd.AddCommand(shapesArcShapeClone0_3Cmd)
+	shapesArcShapeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	shapesArcShapeCmd.AddCommand(shapesArcShapeToStringCmd)
 	shapesCmd.AddCommand(shapesArcShapeCmd)
 	shapesOvalShapeCmd.AddCommand(shapesOvalShapeNewOvalShapeCmd)
 	shapesOvalShapeClone0Cmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1188,6 +1306,8 @@ func init() {
 	shapesOvalShapeCmd.AddCommand(shapesOvalShapeClone0_2Cmd)
 	shapesOvalShapeClone0_3Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	shapesOvalShapeCmd.AddCommand(shapesOvalShapeClone0_3Cmd)
+	shapesOvalShapeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	shapesOvalShapeCmd.AddCommand(shapesOvalShapeToStringCmd)
 	shapesCmd.AddCommand(shapesOvalShapeCmd)
 	shapesPathShapeNewPathShapeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	shapesPathShapeNewPathShapeCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -1208,6 +1328,8 @@ func init() {
 	shapesPathShapeCmd.AddCommand(shapesPathShapeClone0_1Cmd)
 	shapesPathShapeClone0_2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	shapesPathShapeCmd.AddCommand(shapesPathShapeClone0_2Cmd)
+	shapesPathShapeToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	shapesPathShapeCmd.AddCommand(shapesPathShapeToStringCmd)
 	shapesCmd.AddCommand(shapesPathShapeCmd)
 	rootCmd.AddCommand(shapesCmd)
 }

@@ -149,6 +149,25 @@ var tvTableRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvTableRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTableRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTsRequestCmd = &cobra.Command{
 	Use:   "ts-request",
 	Short: "TsRequestService operations",
@@ -235,6 +254,25 @@ var tvTsRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvTsRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTsRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -374,6 +412,22 @@ var tvContentRatingHashCodeCmd = &cobra.Command{
 		client := pb.NewContentRatingServiceClient(grpcConn)
 		req := &pb.HashCodeRequest{}
 		resp, err := client.HashCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvContentRatingToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentRatingServiceClient(grpcConn)
+		req := &pb.ContentRatingToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -535,6 +589,22 @@ var tvBroadcastInfoResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvBroadcastInfoResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBroadcastInfoResponseServiceClient(grpcConn)
+		req := &pb.BroadcastInfoResponseToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvBroadcastInfoRequestCmd = &cobra.Command{
 	Use:   "broadcast-info-request",
 	Short: "BroadcastInfoRequestService operations",
@@ -619,6 +689,22 @@ var tvBroadcastInfoRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvBroadcastInfoRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBroadcastInfoRequestServiceClient(grpcConn)
+		req := &pb.BroadcastInfoRequestToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -759,6 +845,25 @@ var tvSectionResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvSectionResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSectionResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1081,7 +1186,7 @@ var tvInputInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewInputInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.InputInfoToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1202,6 +1307,22 @@ var tvInputInfoBuilderSetTunerCountCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTunerCount(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvInputInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputInfoBuilderServiceClient(grpcConn)
+		req := &pb.InputInfoBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1381,9 +1502,44 @@ var tvDsmccResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvDsmccResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDsmccResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvContractCmd = &cobra.Command{
 	Use:   "contract",
 	Short: "ContractService operations",
+}
+
+var tvContractToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractServiceClient(grpcConn)
+		req := &pb.ContractToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var tvContractBuildChannelLogoUri1Cmd = &cobra.Command{
@@ -1819,9 +1975,46 @@ var tvContractRequestChannelBrowsableCmd = &cobra.Command{
 	},
 }
 
+var tvContractBaseTvColumnsCmd = &cobra.Command{
+	Use:   "contract-base-tv-columns",
+	Short: "ContractBaseTvColumnsService operations",
+}
+
+var tvContractBaseTvColumnsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractBaseTvColumnsServiceClient(grpcConn)
+		req := &pb.ContractBaseTvColumnsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvContractChannelsCmd = &cobra.Command{
 	Use:   "contract-channels",
 	Short: "ContractChannelsService operations",
+}
+
+var tvContractChannelsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractChannelsServiceClient(grpcConn)
+		req := &pb.ContractChannelsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
 }
 
 var tvContractChannelsGetVideoResolutionCmd = &cobra.Command{
@@ -1836,6 +2029,90 @@ var tvContractChannelsGetVideoResolutionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetVideoResolution(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvContractPreviewProgramsCmd = &cobra.Command{
+	Use:   "contract-preview-programs",
+	Short: "ContractPreviewProgramsService operations",
+}
+
+var tvContractPreviewProgramsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractPreviewProgramsServiceClient(grpcConn)
+		req := &pb.ContractPreviewProgramsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvContractProgramsCmd = &cobra.Command{
+	Use:   "contract-programs",
+	Short: "ContractProgramsService operations",
+}
+
+var tvContractProgramsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractProgramsServiceClient(grpcConn)
+		req := &pb.ContractProgramsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvContractRecordedProgramsCmd = &cobra.Command{
+	Use:   "contract-recorded-programs",
+	Short: "ContractRecordedProgramsService operations",
+}
+
+var tvContractRecordedProgramsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractRecordedProgramsServiceClient(grpcConn)
+		req := &pb.ContractRecordedProgramsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvContractWatchNextProgramsCmd = &cobra.Command{
+	Use:   "contract-watch-next-programs",
+	Short: "ContractWatchNextProgramsService operations",
+}
+
+var tvContractWatchNextProgramsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContractWatchNextProgramsServiceClient(grpcConn)
+		req := &pb.ContractWatchNextProgramsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2146,6 +2423,25 @@ var tvRecordingClientTune3_1Cmd = &cobra.Command{
 	},
 }
 
+var tvRecordingClientToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordingClientServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvRecordingClientRecordingCallbackCmd = &cobra.Command{
 	Use:   "recording-client-recording-callback",
 	Short: "RecordingClientRecordingCallbackService operations",
@@ -2246,6 +2542,22 @@ var tvRecordingClientRecordingCallbackOnTunedCmd = &cobra.Command{
 	},
 }
 
+var tvRecordingClientRecordingCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordingClientRecordingCallbackServiceClient(grpcConn)
+		req := &pb.RecordingClientRecordingCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTsResponseCmd = &cobra.Command{
 	Use:   "ts-response",
 	Short: "TsResponseService operations",
@@ -2335,6 +2647,25 @@ var tvTsResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvTsResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTsResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2453,6 +2784,25 @@ var tvCommandResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvCommandResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCommandResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2584,6 +2934,25 @@ var tvAdResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvAdResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2848,6 +3217,25 @@ var tvAdRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvAdRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvSignalingDataRequestCmd = &cobra.Command{
 	Use:   "signaling-data-request",
 	Short: "SignalingDataRequestService operations",
@@ -2956,6 +3344,25 @@ var tvSignalingDataRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvSignalingDataRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignalingDataRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3093,6 +3500,25 @@ var tvSectionRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvSectionRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSectionRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3947,6 +4373,25 @@ var tvViewTune3_1Cmd = &cobra.Command{
 	},
 }
 
+var tvViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvViewOnUnhandledInputEventListenerCmd = &cobra.Command{
 	Use:   "view-on-unhandled-input-event-listener",
 	Short: "ViewOnUnhandledInputEventListenerService operations",
@@ -3964,6 +4409,22 @@ var tvViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd = &cobra.Command
 			req.Arg0 = v
 		}
 		resp, err := client.OnUnhandledInputEvent(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvViewOnUnhandledInputEventListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewOnUnhandledInputEventListenerServiceClient(grpcConn)
+		req := &pb.ViewOnUnhandledInputEventListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4013,6 +4474,22 @@ var tvViewTimeShiftPositionCallbackOnTimeShiftStartPositionChangedCmd = &cobra.C
 			req.Arg1 = v
 		}
 		resp, err := client.OnTimeShiftStartPositionChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvViewTimeShiftPositionCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewTimeShiftPositionCallbackServiceClient(grpcConn)
+		req := &pb.ViewTimeShiftPositionCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4443,6 +4920,22 @@ var tvViewTvInputCallbackOnVideoUnavailableCmd = &cobra.Command{
 	},
 }
 
+var tvViewTvInputCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewViewTvInputCallbackServiceClient(grpcConn)
+		req := &pb.ViewTvInputCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvCommandRequestCmd = &cobra.Command{
 	Use:   "command-request",
 	Short: "CommandRequestService operations",
@@ -4602,6 +5095,25 @@ var tvCommandRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvCommandRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCommandRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvStreamEventResponseCmd = &cobra.Command{
 	Use:   "stream-event-response",
 	Short: "StreamEventResponseService operations",
@@ -4742,6 +5254,25 @@ var tvStreamEventResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvStreamEventResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamEventResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTimelineRequestCmd = &cobra.Command{
 	Use:   "timeline-request",
 	Short: "TimelineRequestService operations",
@@ -4854,6 +5385,25 @@ var tvTimelineRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvTimelineRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimelineRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvPesResponseCmd = &cobra.Command{
 	Use:   "pes-response",
 	Short: "PesResponseService operations",
@@ -4943,6 +5493,25 @@ var tvPesResponseWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvPesResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPesResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5115,6 +5684,25 @@ var tvSignalingDataInfoWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvSignalingDataInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignalingDataInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5472,6 +6060,22 @@ var tvTrackInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvTrackInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrackInfoServiceClient(grpcConn)
+		req := &pb.TrackInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTrackInfoBuilderCmd = &cobra.Command{
 	Use:   "track-info-builder",
 	Short: "TrackInfoBuilderService operations",
@@ -5778,6 +6382,22 @@ var tvTrackInfoBuilderSetVideoWidthCmd = &cobra.Command{
 	},
 }
 
+var tvTrackInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTrackInfoBuilderServiceClient(grpcConn)
+		req := &pb.TrackInfoBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTableResponseCmd = &cobra.Command{
 	Use:   "table-response",
 	Short: "TableResponseService operations",
@@ -5956,6 +6576,25 @@ var tvTableResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvTableResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTableResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTableResponseBuilderCmd = &cobra.Command{
 	Use:   "table-response-builder",
 	Short: "TableResponseBuilderService operations",
@@ -6027,6 +6666,22 @@ var tvTableResponseBuilderSetTableUriCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetTableUri(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvTableResponseBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTableResponseBuilderServiceClient(grpcConn)
+		req := &pb.TableResponseBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6253,6 +6908,25 @@ var tvAdBufferWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvAdBufferToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdBufferServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvSignalingDataResponseCmd = &cobra.Command{
 	Use:   "signaling-data-response",
 	Short: "SignalingDataResponseService operations",
@@ -6371,6 +7045,25 @@ var tvSignalingDataResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvSignalingDataResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSignalingDataResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvPesRequestCmd = &cobra.Command{
 	Use:   "pes-request",
 	Short: "PesRequestService operations",
@@ -6479,6 +7172,25 @@ var tvPesRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvPesRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPesRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6903,6 +7615,25 @@ var tvRecordingInfoWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvRecordingInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecordingInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvInputServiceCmd = &cobra.Command{
 	Use:   "input-service",
 	Short: "InputServiceService operations",
@@ -7034,6 +7765,22 @@ var tvInputServiceOnCreateSession3_2Cmd = &cobra.Command{
 	},
 }
 
+var tvInputServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputServiceServiceClient(grpcConn)
+		req := &pb.InputServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvInputServiceHardwareSessionCmd = &cobra.Command{
 	Use:   "input-service-hardware-session",
 	Short: "InputServiceHardwareSessionService operations",
@@ -7102,6 +7849,22 @@ var tvInputServiceHardwareSessionOnSetSurfaceCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSetSurface(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvInputServiceHardwareSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputServiceHardwareSessionServiceClient(grpcConn)
+		req := &pb.InputServiceHardwareSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7338,6 +8101,22 @@ var tvInputServiceRecordingSessionOnTune2_1Cmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnTune2_1(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvInputServiceRecordingSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputServiceRecordingSessionServiceClient(grpcConn)
+		req := &pb.InputServiceRecordingSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -8529,6 +9308,22 @@ var tvInputServiceSessionSetOverlayViewEnabledCmd = &cobra.Command{
 	},
 }
 
+var tvInputServiceSessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputServiceSessionServiceClient(grpcConn)
+		req := &pb.InputServiceSessionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvTimelineResponseCmd = &cobra.Command{
 	Use:   "timeline-response",
 	Short: "TimelineResponseService operations",
@@ -8713,6 +9508,25 @@ var tvTimelineResponseWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvTimelineResponseToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewTimelineResponseServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvAitInfoCmd = &cobra.Command{
 	Use:   "ait-info",
 	Short: "AitInfoService operations",
@@ -8804,7 +9618,7 @@ var tvAitInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewAitInfoServiceClient(grpcConn)
-		req := &pb.AitInfoToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -8927,6 +9741,25 @@ var tvDsmccRequestWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvDsmccRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDsmccRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9082,6 +9915,22 @@ var tvInputManagerUpdateTvInputInfoCmd = &cobra.Command{
 	},
 }
 
+var tvInputManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputManagerServiceClient(grpcConn)
+		req := &pb.InputManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var tvInputManagerTvInputCallbackCmd = &cobra.Command{
 	Use:   "input-manager-tv-input-callback",
 	Short: "InputManagerTvInputCallbackService operations",
@@ -9178,6 +10027,22 @@ var tvInputManagerTvInputCallbackOnTvInputInfoUpdatedCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnTvInputInfoUpdated(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var tvInputManagerTvInputCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInputManagerTvInputCallbackServiceClient(grpcConn)
+		req := &pb.InputManagerTvInputCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -9300,6 +10165,25 @@ var tvStreamEventRequestWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var tvStreamEventRequestToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStreamEventRequestServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	tvTableRequestNewTableRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTableRequestNewTableRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9319,6 +10203,8 @@ func init() {
 	tvTableRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTableRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTableRequestCmd.AddCommand(tvTableRequestWriteToParcelCmd)
+	tvTableRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTableRequestCmd.AddCommand(tvTableRequestToStringCmd)
 	tvCmd.AddCommand(tvTableRequestCmd)
 	tvTsRequestNewTsRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTsRequestNewTsRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9332,6 +10218,8 @@ func init() {
 	tvTsRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTsRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTsRequestCmd.AddCommand(tvTsRequestWriteToParcelCmd)
+	tvTsRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTsRequestCmd.AddCommand(tvTsRequestToStringCmd)
 	tvCmd.AddCommand(tvTsRequestCmd)
 	tvContentRatingContainsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvContentRatingCmd.AddCommand(tvContentRatingContainsCmd)
@@ -9343,6 +10231,7 @@ func init() {
 	tvContentRatingCmd.AddCommand(tvContentRatingGetRatingSystemCmd)
 	tvContentRatingCmd.AddCommand(tvContentRatingGetSubRatingsCmd)
 	tvContentRatingCmd.AddCommand(tvContentRatingHashCodeCmd)
+	tvContentRatingCmd.AddCommand(tvContentRatingToStringCmd)
 	tvContentRatingCreateRatingCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvContentRatingCreateRatingCmd.Flags().String("arg1", "", "arg1 (string)")
 	tvContentRatingCreateRatingCmd.Flags().String("arg2", "", "arg2 (string)")
@@ -9359,6 +10248,7 @@ func init() {
 	tvBroadcastInfoResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvBroadcastInfoResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvBroadcastInfoResponseCmd.AddCommand(tvBroadcastInfoResponseWriteToParcelCmd)
+	tvBroadcastInfoResponseCmd.AddCommand(tvBroadcastInfoResponseToStringCmd)
 	tvCmd.AddCommand(tvBroadcastInfoResponseCmd)
 	tvBroadcastInfoRequestCmd.AddCommand(tvBroadcastInfoRequestDescribeContentsCmd)
 	tvBroadcastInfoRequestCmd.AddCommand(tvBroadcastInfoRequestGetOptionCmd)
@@ -9367,6 +10257,7 @@ func init() {
 	tvBroadcastInfoRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvBroadcastInfoRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvBroadcastInfoRequestCmd.AddCommand(tvBroadcastInfoRequestWriteToParcelCmd)
+	tvBroadcastInfoRequestCmd.AddCommand(tvBroadcastInfoRequestToStringCmd)
 	tvCmd.AddCommand(tvBroadcastInfoRequestCmd)
 	tvSectionResponseNewSectionResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvSectionResponseNewSectionResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9387,6 +10278,8 @@ func init() {
 	tvSectionResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvSectionResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvSectionResponseCmd.AddCommand(tvSectionResponseWriteToParcelCmd)
+	tvSectionResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvSectionResponseCmd.AddCommand(tvSectionResponseToStringCmd)
 	tvCmd.AddCommand(tvSectionResponseCmd)
 	tvInputInfoCmd.AddCommand(tvInputInfoCanPauseRecordingCmd)
 	tvInputInfoCmd.AddCommand(tvInputInfoCanRecordCmd)
@@ -9425,6 +10318,7 @@ func init() {
 	tvInputInfoBuilderCmd.AddCommand(tvInputInfoBuilderSetExtrasCmd)
 	tvInputInfoBuilderSetTunerCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvInputInfoBuilderCmd.AddCommand(tvInputInfoBuilderSetTunerCountCmd)
+	tvInputInfoBuilderCmd.AddCommand(tvInputInfoBuilderToStringCmd)
 	tvCmd.AddCommand(tvInputInfoBuilderCmd)
 	tvDsmccResponseNewDsmccResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvDsmccResponseNewDsmccResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9447,7 +10341,10 @@ func init() {
 	tvDsmccResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvDsmccResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvDsmccResponseCmd.AddCommand(tvDsmccResponseWriteToParcelCmd)
+	tvDsmccResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvDsmccResponseCmd.AddCommand(tvDsmccResponseToStringCmd)
 	tvCmd.AddCommand(tvDsmccResponseCmd)
+	tvContractCmd.AddCommand(tvContractToStringCmd)
 	tvContractBuildChannelLogoUri1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvContractCmd.AddCommand(tvContractBuildChannelLogoUri1Cmd)
 	tvContractBuildChannelLogoUri1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -9498,9 +10395,20 @@ func init() {
 	tvContractRequestChannelBrowsableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	tvContractCmd.AddCommand(tvContractRequestChannelBrowsableCmd)
 	tvCmd.AddCommand(tvContractCmd)
+	tvContractBaseTvColumnsCmd.AddCommand(tvContractBaseTvColumnsToStringCmd)
+	tvCmd.AddCommand(tvContractBaseTvColumnsCmd)
+	tvContractChannelsCmd.AddCommand(tvContractChannelsToStringCmd)
 	tvContractChannelsGetVideoResolutionCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvContractChannelsCmd.AddCommand(tvContractChannelsGetVideoResolutionCmd)
 	tvCmd.AddCommand(tvContractChannelsCmd)
+	tvContractPreviewProgramsCmd.AddCommand(tvContractPreviewProgramsToStringCmd)
+	tvCmd.AddCommand(tvContractPreviewProgramsCmd)
+	tvContractProgramsCmd.AddCommand(tvContractProgramsToStringCmd)
+	tvCmd.AddCommand(tvContractProgramsCmd)
+	tvContractRecordedProgramsCmd.AddCommand(tvContractRecordedProgramsToStringCmd)
+	tvCmd.AddCommand(tvContractRecordedProgramsCmd)
+	tvContractWatchNextProgramsCmd.AddCommand(tvContractWatchNextProgramsToStringCmd)
+	tvCmd.AddCommand(tvContractWatchNextProgramsCmd)
 	tvRecordingClientNewRecordingClientCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvRecordingClientNewRecordingClientCmd.Flags().String("arg1", "", "arg1 (string)")
 	tvRecordingClientNewRecordingClientCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -9544,6 +10452,8 @@ func init() {
 	tvRecordingClientTune3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	tvRecordingClientTune3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	tvRecordingClientCmd.AddCommand(tvRecordingClientTune3_1Cmd)
+	tvRecordingClientToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvRecordingClientCmd.AddCommand(tvRecordingClientToStringCmd)
 	tvCmd.AddCommand(tvRecordingClientCmd)
 	tvRecordingClientRecordingCallbackOnConnectionFailedCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvRecordingClientRecordingCallbackCmd.AddCommand(tvRecordingClientRecordingCallbackOnConnectionFailedCmd)
@@ -9555,6 +10465,7 @@ func init() {
 	tvRecordingClientRecordingCallbackCmd.AddCommand(tvRecordingClientRecordingCallbackOnRecordingStoppedCmd)
 	tvRecordingClientRecordingCallbackOnTunedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvRecordingClientRecordingCallbackCmd.AddCommand(tvRecordingClientRecordingCallbackOnTunedCmd)
+	tvRecordingClientRecordingCallbackCmd.AddCommand(tvRecordingClientRecordingCallbackToStringCmd)
 	tvCmd.AddCommand(tvRecordingClientRecordingCallbackCmd)
 	tvTsResponseNewTsResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTsResponseNewTsResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9569,6 +10480,8 @@ func init() {
 	tvTsResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTsResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTsResponseCmd.AddCommand(tvTsResponseWriteToParcelCmd)
+	tvTsResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTsResponseCmd.AddCommand(tvTsResponseToStringCmd)
 	tvCmd.AddCommand(tvTsResponseCmd)
 	tvCommandResponseNewCommandResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvCommandResponseNewCommandResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9586,6 +10499,8 @@ func init() {
 	tvCommandResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvCommandResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvCommandResponseCmd.AddCommand(tvCommandResponseWriteToParcelCmd)
+	tvCommandResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvCommandResponseCmd.AddCommand(tvCommandResponseToStringCmd)
 	tvCmd.AddCommand(tvCommandResponseCmd)
 	tvAdResponseNewAdResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvAdResponseNewAdResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9603,6 +10518,8 @@ func init() {
 	tvAdResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvAdResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvAdResponseCmd.AddCommand(tvAdResponseWriteToParcelCmd)
+	tvAdResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvAdResponseCmd.AddCommand(tvAdResponseToStringCmd)
 	tvCmd.AddCommand(tvAdResponseCmd)
 	tvAdRequestNewAdRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvAdRequestNewAdRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9636,6 +10553,8 @@ func init() {
 	tvAdRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvAdRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvAdRequestCmd.AddCommand(tvAdRequestWriteToParcelCmd)
+	tvAdRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvAdRequestCmd.AddCommand(tvAdRequestToStringCmd)
 	tvCmd.AddCommand(tvAdRequestCmd)
 	tvSignalingDataRequestNewSignalingDataRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvSignalingDataRequestNewSignalingDataRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9652,6 +10571,8 @@ func init() {
 	tvSignalingDataRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvSignalingDataRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvSignalingDataRequestCmd.AddCommand(tvSignalingDataRequestWriteToParcelCmd)
+	tvSignalingDataRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvSignalingDataRequestCmd.AddCommand(tvSignalingDataRequestToStringCmd)
 	tvCmd.AddCommand(tvSignalingDataRequestCmd)
 	tvSectionRequestNewSectionRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvSectionRequestNewSectionRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9671,6 +10592,8 @@ func init() {
 	tvSectionRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvSectionRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvSectionRequestCmd.AddCommand(tvSectionRequestWriteToParcelCmd)
+	tvSectionRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvSectionRequestCmd.AddCommand(tvSectionRequestToStringCmd)
 	tvCmd.AddCommand(tvSectionRequestCmd)
 	tvViewNewViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvViewCmd.AddCommand(tvViewNewViewCmd)
@@ -9788,9 +10711,12 @@ func init() {
 	tvViewTune3_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	tvViewTune3_1Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	tvViewCmd.AddCommand(tvViewTune3_1Cmd)
+	tvViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvViewCmd.AddCommand(tvViewToStringCmd)
 	tvCmd.AddCommand(tvViewCmd)
 	tvViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvViewOnUnhandledInputEventListenerCmd.AddCommand(tvViewOnUnhandledInputEventListenerOnUnhandledInputEventCmd)
+	tvViewOnUnhandledInputEventListenerCmd.AddCommand(tvViewOnUnhandledInputEventListenerToStringCmd)
 	tvCmd.AddCommand(tvViewOnUnhandledInputEventListenerCmd)
 	tvViewTimeShiftPositionCallbackOnTimeShiftCurrentPositionChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvViewTimeShiftPositionCallbackOnTimeShiftCurrentPositionChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9798,6 +10724,7 @@ func init() {
 	tvViewTimeShiftPositionCallbackOnTimeShiftStartPositionChangedCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvViewTimeShiftPositionCallbackOnTimeShiftStartPositionChangedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	tvViewTimeShiftPositionCallbackCmd.AddCommand(tvViewTimeShiftPositionCallbackOnTimeShiftStartPositionChangedCmd)
+	tvViewTimeShiftPositionCallbackCmd.AddCommand(tvViewTimeShiftPositionCallbackToStringCmd)
 	tvCmd.AddCommand(tvViewTimeShiftPositionCallbackCmd)
 	tvViewTvInputCallbackOnAitInfoUpdatedCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvViewTvInputCallbackOnAitInfoUpdatedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -9856,6 +10783,7 @@ func init() {
 	tvViewTvInputCallbackOnVideoUnavailableCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvViewTvInputCallbackOnVideoUnavailableCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvViewTvInputCallbackCmd.AddCommand(tvViewTvInputCallbackOnVideoUnavailableCmd)
+	tvViewTvInputCallbackCmd.AddCommand(tvViewTvInputCallbackToStringCmd)
 	tvCmd.AddCommand(tvViewTvInputCallbackCmd)
 	tvCommandRequestNewCommandRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvCommandRequestNewCommandRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9878,6 +10806,8 @@ func init() {
 	tvCommandRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvCommandRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvCommandRequestCmd.AddCommand(tvCommandRequestWriteToParcelCmd)
+	tvCommandRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvCommandRequestCmd.AddCommand(tvCommandRequestToStringCmd)
 	tvCmd.AddCommand(tvCommandRequestCmd)
 	tvStreamEventResponseNewStreamEventResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvStreamEventResponseNewStreamEventResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9898,6 +10828,8 @@ func init() {
 	tvStreamEventResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvStreamEventResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvStreamEventResponseCmd.AddCommand(tvStreamEventResponseWriteToParcelCmd)
+	tvStreamEventResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvStreamEventResponseCmd.AddCommand(tvStreamEventResponseToStringCmd)
 	tvCmd.AddCommand(tvStreamEventResponseCmd)
 	tvTimelineRequestNewTimelineRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTimelineRequestNewTimelineRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9913,6 +10845,8 @@ func init() {
 	tvTimelineRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTimelineRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTimelineRequestCmd.AddCommand(tvTimelineRequestWriteToParcelCmd)
+	tvTimelineRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTimelineRequestCmd.AddCommand(tvTimelineRequestToStringCmd)
 	tvCmd.AddCommand(tvTimelineRequestCmd)
 	tvPesResponseNewPesResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvPesResponseNewPesResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -9927,6 +10861,8 @@ func init() {
 	tvPesResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvPesResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvPesResponseCmd.AddCommand(tvPesResponseWriteToParcelCmd)
+	tvPesResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvPesResponseCmd.AddCommand(tvPesResponseToStringCmd)
 	tvCmd.AddCommand(tvPesResponseCmd)
 	tvSignalingDataInfoNewSignalingDataInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvSignalingDataInfoNewSignalingDataInfoCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -9949,6 +10885,8 @@ func init() {
 	tvSignalingDataInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvSignalingDataInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvSignalingDataInfoCmd.AddCommand(tvSignalingDataInfoWriteToParcelCmd)
+	tvSignalingDataInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvSignalingDataInfoCmd.AddCommand(tvSignalingDataInfoToStringCmd)
 	tvCmd.AddCommand(tvSignalingDataInfoCmd)
 	tvTrackInfoCmd.AddCommand(tvTrackInfoDescribeContentsCmd)
 	tvTrackInfoEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -9974,6 +10912,7 @@ func init() {
 	tvTrackInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTrackInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTrackInfoCmd.AddCommand(tvTrackInfoWriteToParcelCmd)
+	tvTrackInfoCmd.AddCommand(tvTrackInfoToStringCmd)
 	tvCmd.AddCommand(tvTrackInfoCmd)
 	tvTrackInfoBuilderCmd.AddCommand(tvTrackInfoBuilderBuildCmd)
 	tvTrackInfoBuilderSetAudioChannelCountCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -10006,6 +10945,7 @@ func init() {
 	tvTrackInfoBuilderCmd.AddCommand(tvTrackInfoBuilderSetVideoPixelAspectRatioCmd)
 	tvTrackInfoBuilderSetVideoWidthCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTrackInfoBuilderCmd.AddCommand(tvTrackInfoBuilderSetVideoWidthCmd)
+	tvTrackInfoBuilderCmd.AddCommand(tvTrackInfoBuilderToStringCmd)
 	tvCmd.AddCommand(tvTrackInfoBuilderCmd)
 	tvTableResponseNewTableResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTableResponseNewTableResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10030,6 +10970,8 @@ func init() {
 	tvTableResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTableResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTableResponseCmd.AddCommand(tvTableResponseWriteToParcelCmd)
+	tvTableResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTableResponseCmd.AddCommand(tvTableResponseToStringCmd)
 	tvCmd.AddCommand(tvTableResponseCmd)
 	tvTableResponseBuilderCmd.AddCommand(tvTableResponseBuilderBuildCmd)
 	tvTableResponseBuilderSetTableByteArrayCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -10038,6 +10980,7 @@ func init() {
 	tvTableResponseBuilderCmd.AddCommand(tvTableResponseBuilderSetTableSharedMemoryCmd)
 	tvTableResponseBuilderSetTableUriCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTableResponseBuilderCmd.AddCommand(tvTableResponseBuilderSetTableUriCmd)
+	tvTableResponseBuilderCmd.AddCommand(tvTableResponseBuilderToStringCmd)
 	tvCmd.AddCommand(tvTableResponseBuilderCmd)
 	tvAdBufferNewAdBufferCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvAdBufferNewAdBufferCmd.Flags().String("arg1", "", "arg1 (string)")
@@ -10067,6 +11010,8 @@ func init() {
 	tvAdBufferWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvAdBufferWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvAdBufferCmd.AddCommand(tvAdBufferWriteToParcelCmd)
+	tvAdBufferToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvAdBufferCmd.AddCommand(tvAdBufferToStringCmd)
 	tvCmd.AddCommand(tvAdBufferCmd)
 	tvSignalingDataResponseNewSignalingDataResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvSignalingDataResponseNewSignalingDataResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10084,6 +11029,8 @@ func init() {
 	tvSignalingDataResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvSignalingDataResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvSignalingDataResponseCmd.AddCommand(tvSignalingDataResponseWriteToParcelCmd)
+	tvSignalingDataResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvSignalingDataResponseCmd.AddCommand(tvSignalingDataResponseToStringCmd)
 	tvCmd.AddCommand(tvSignalingDataResponseCmd)
 	tvPesRequestNewPesRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvPesRequestNewPesRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10100,6 +11047,8 @@ func init() {
 	tvPesRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvPesRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvPesRequestCmd.AddCommand(tvPesRequestWriteToParcelCmd)
+	tvPesRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvPesRequestCmd.AddCommand(tvPesRequestToStringCmd)
 	tvCmd.AddCommand(tvPesRequestCmd)
 	tvRecordingInfoNewRecordingInfoCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvRecordingInfoNewRecordingInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -10156,6 +11105,8 @@ func init() {
 	tvRecordingInfoWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvRecordingInfoWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvRecordingInfoCmd.AddCommand(tvRecordingInfoWriteToParcelCmd)
+	tvRecordingInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvRecordingInfoCmd.AddCommand(tvRecordingInfoToStringCmd)
 	tvCmd.AddCommand(tvRecordingInfoCmd)
 	tvInputServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvInputServiceCmd.AddCommand(tvInputServiceOnBindCmd)
@@ -10173,6 +11124,7 @@ func init() {
 	tvInputServiceOnCreateSession3_2Cmd.Flags().String("arg1", "", "arg1 (string)")
 	tvInputServiceOnCreateSession3_2Cmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	tvInputServiceCmd.AddCommand(tvInputServiceOnCreateSession3_2Cmd)
+	tvInputServiceCmd.AddCommand(tvInputServiceToStringCmd)
 	tvCmd.AddCommand(tvInputServiceCmd)
 	tvInputServiceHardwareSessionCmd.AddCommand(tvInputServiceHardwareSessionGetHardwareInputIdCmd)
 	tvInputServiceHardwareSessionCmd.AddCommand(tvInputServiceHardwareSessionOnHardwareVideoAvailableCmd)
@@ -10180,6 +11132,7 @@ func init() {
 	tvInputServiceHardwareSessionCmd.AddCommand(tvInputServiceHardwareSessionOnHardwareVideoUnavailableCmd)
 	tvInputServiceHardwareSessionOnSetSurfaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvInputServiceHardwareSessionCmd.AddCommand(tvInputServiceHardwareSessionOnSetSurfaceCmd)
+	tvInputServiceHardwareSessionCmd.AddCommand(tvInputServiceHardwareSessionToStringCmd)
 	tvCmd.AddCommand(tvInputServiceHardwareSessionCmd)
 	tvInputServiceRecordingSessionNotifyErrorCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvInputServiceRecordingSessionCmd.AddCommand(tvInputServiceRecordingSessionNotifyErrorCmd)
@@ -10206,6 +11159,7 @@ func init() {
 	tvInputServiceRecordingSessionOnTune2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvInputServiceRecordingSessionOnTune2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	tvInputServiceRecordingSessionCmd.AddCommand(tvInputServiceRecordingSessionOnTune2_1Cmd)
+	tvInputServiceRecordingSessionCmd.AddCommand(tvInputServiceRecordingSessionToStringCmd)
 	tvCmd.AddCommand(tvInputServiceRecordingSessionCmd)
 	tvInputServiceSessionLayoutSurfaceCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvInputServiceSessionLayoutSurfaceCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10340,6 +11294,7 @@ func init() {
 	tvInputServiceSessionCmd.AddCommand(tvInputServiceSessionSendTvInputSessionDataCmd)
 	tvInputServiceSessionSetOverlayViewEnabledCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	tvInputServiceSessionCmd.AddCommand(tvInputServiceSessionSetOverlayViewEnabledCmd)
+	tvInputServiceSessionCmd.AddCommand(tvInputServiceSessionToStringCmd)
 	tvCmd.AddCommand(tvInputServiceSessionCmd)
 	tvTimelineResponseNewTimelineResponseCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvTimelineResponseNewTimelineResponseCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10366,6 +11321,8 @@ func init() {
 	tvTimelineResponseWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvTimelineResponseWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvTimelineResponseCmd.AddCommand(tvTimelineResponseWriteToParcelCmd)
+	tvTimelineResponseToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvTimelineResponseCmd.AddCommand(tvTimelineResponseToStringCmd)
 	tvCmd.AddCommand(tvTimelineResponseCmd)
 	tvAitInfoNewAitInfoCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvAitInfoNewAitInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10395,6 +11352,8 @@ func init() {
 	tvDsmccRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvDsmccRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvDsmccRequestCmd.AddCommand(tvDsmccRequestWriteToParcelCmd)
+	tvDsmccRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvDsmccRequestCmd.AddCommand(tvDsmccRequestToStringCmd)
 	tvCmd.AddCommand(tvDsmccRequestCmd)
 	tvInputManagerCmd.AddCommand(tvInputManagerGetBlockedRatingsCmd)
 	tvInputManagerGetInputStateCmd.Flags().String("arg0", "", "arg0 (string)")
@@ -10409,6 +11368,7 @@ func init() {
 	tvInputManagerCmd.AddCommand(tvInputManagerUnregisterCallbackCmd)
 	tvInputManagerUpdateTvInputInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvInputManagerCmd.AddCommand(tvInputManagerUpdateTvInputInfoCmd)
+	tvInputManagerCmd.AddCommand(tvInputManagerToStringCmd)
 	tvCmd.AddCommand(tvInputManagerCmd)
 	tvInputManagerTvInputCallbackOnInputAddedCmd.Flags().String("arg0", "", "arg0 (string)")
 	tvInputManagerTvInputCallbackCmd.AddCommand(tvInputManagerTvInputCallbackOnInputAddedCmd)
@@ -10421,6 +11381,7 @@ func init() {
 	tvInputManagerTvInputCallbackCmd.AddCommand(tvInputManagerTvInputCallbackOnInputUpdatedCmd)
 	tvInputManagerTvInputCallbackOnTvInputInfoUpdatedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvInputManagerTvInputCallbackCmd.AddCommand(tvInputManagerTvInputCallbackOnTvInputInfoUpdatedCmd)
+	tvInputManagerTvInputCallbackCmd.AddCommand(tvInputManagerTvInputCallbackToStringCmd)
 	tvCmd.AddCommand(tvInputManagerTvInputCallbackCmd)
 	tvStreamEventRequestNewStreamEventRequestCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	tvStreamEventRequestNewStreamEventRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -10437,6 +11398,8 @@ func init() {
 	tvStreamEventRequestWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	tvStreamEventRequestWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	tvStreamEventRequestCmd.AddCommand(tvStreamEventRequestWriteToParcelCmd)
+	tvStreamEventRequestToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	tvStreamEventRequestCmd.AddCommand(tvStreamEventRequestToStringCmd)
 	tvCmd.AddCommand(tvStreamEventRequestCmd)
 	rootCmd.AddCommand(tvCmd)
 }

@@ -117,6 +117,15 @@ func (c *SharedPreferencesClient) UnregisterOnSharedPreferenceChangeListener(ctx
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SharedPreferencesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SharedPreferencesEditorClient wraps the gRPC SharedPreferencesEditorService client.
 type SharedPreferencesEditorClient struct {
 	svc pb.SharedPreferencesEditorServiceClient
@@ -224,6 +233,15 @@ func (c *SharedPreferencesEditorClient) Remove(ctx context.Context, arg0 string)
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SharedPreferencesEditorClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SharedPreferencesOnSharedPreferenceChangeListenerClient wraps the gRPC SharedPreferencesOnSharedPreferenceChangeListenerService client.
 type SharedPreferencesOnSharedPreferenceChangeListenerClient struct {
 	svc pb.SharedPreferencesOnSharedPreferenceChangeListenerServiceClient
@@ -243,6 +261,15 @@ func (c *SharedPreferencesOnSharedPreferenceChangeListenerClient) OnSharedPrefer
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *SharedPreferencesOnSharedPreferenceChangeListenerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // SetValueRequestClient wraps the gRPC SetValueRequestService client.
@@ -302,6 +329,15 @@ func (c *SetValueRequestClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SetValueRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetValueRequestBuilderClient wraps the gRPC SetValueRequestBuilderService client.
 type SetValueRequestBuilderClient struct {
 	svc pb.SetValueRequestBuilderServiceClient
@@ -319,6 +355,15 @@ func (c *SetValueRequestBuilderClient) Build(ctx context.Context) (int64, error)
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SetValueRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -371,6 +416,15 @@ func (c *GetValueRequestClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GetValueRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetValueRequestBuilderClient wraps the gRPC GetValueRequestBuilderService client.
 type GetValueRequestBuilderClient struct {
 	svc pb.GetValueRequestBuilderServiceClient
@@ -388,6 +442,15 @@ func (c *GetValueRequestBuilderClient) Build(ctx context.Context) (int64, error)
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetValueRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -476,6 +539,15 @@ func (c *SettingsPreferenceValueClient) WriteToParcel(ctx context.Context, arg0 
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceValueClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SettingsPreferenceValueBuilderClient wraps the gRPC SettingsPreferenceValueBuilderService client.
 type SettingsPreferenceValueBuilderClient struct {
 	svc pb.SettingsPreferenceValueBuilderServiceClient
@@ -548,6 +620,15 @@ func (c *SettingsPreferenceValueBuilderClient) SetStringValue(ctx context.Contex
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceValueBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -699,6 +780,15 @@ func (c *SettingsPreferenceMetadataClient) WriteToParcel(ctx context.Context, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceMetadataClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SettingsPreferenceMetadataBuilderClient wraps the gRPC SettingsPreferenceMetadataBuilderService client.
 type SettingsPreferenceMetadataBuilderClient struct {
 	svc pb.SettingsPreferenceMetadataBuilderServiceClient
@@ -819,6 +909,15 @@ func (c *SettingsPreferenceMetadataBuilderClient) SetWriteSensitivity(ctx contex
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceMetadataBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MetadataRequestClient wraps the gRPC MetadataRequestService client.
 type MetadataRequestClient struct {
 	svc pb.MetadataRequestServiceClient
@@ -849,6 +948,15 @@ func (c *MetadataRequestClient) WriteToParcel(ctx context.Context, arg0 int64, a
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MetadataRequestClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MetadataRequestBuilderClient wraps the gRPC MetadataRequestBuilderService client.
 type MetadataRequestBuilderClient struct {
 	svc pb.MetadataRequestBuilderServiceClient
@@ -866,6 +974,15 @@ func (c *MetadataRequestBuilderClient) Build(ctx context.Context) (int64, error)
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MetadataRequestBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -909,6 +1026,15 @@ func (c *SetValueResultClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SetValueResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SetValueResultBuilderClient wraps the gRPC SetValueResultBuilderService client.
 type SetValueResultBuilderClient struct {
 	svc pb.SetValueResultBuilderServiceClient
@@ -926,6 +1052,15 @@ func (c *SetValueResultBuilderClient) Build(ctx context.Context) (int64, error) 
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SetValueResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -987,6 +1122,15 @@ func (c *GetValueResultClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *GetValueResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // GetValueResultBuilderClient wraps the gRPC GetValueResultBuilderService client.
 type GetValueResultBuilderClient struct {
 	svc pb.GetValueResultBuilderServiceClient
@@ -1026,6 +1170,15 @@ func (c *GetValueResultBuilderClient) SetValue(ctx context.Context, arg0 int64) 
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *GetValueResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1078,6 +1231,15 @@ func (c *MetadataResultClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MetadataResultClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MetadataResultBuilderClient wraps the gRPC MetadataResultBuilderService client.
 type MetadataResultBuilderClient struct {
 	svc pb.MetadataResultBuilderServiceClient
@@ -1095,6 +1257,15 @@ func (c *MetadataResultBuilderClient) Build(ctx context.Context) (int64, error) 
 	resp, err := c.svc.Build(ctx, &pb.BuildRequest{})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *MetadataResultBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -1119,6 +1290,17 @@ func (c *SettingsPreferenceServiceClientClient) Close(ctx context.Context, handl
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceServiceClientClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SettingsPreferenceServiceClientToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SettingsPreferenceServiceClient wraps the gRPC SettingsPreferenceServiceService client.
 type SettingsPreferenceServiceClient struct {
 	svc pb.SettingsPreferenceServiceServiceClient
@@ -1138,6 +1320,15 @@ func (c *SettingsPreferenceServiceClient) OnBind(ctx context.Context, arg0 int64
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SettingsPreferenceServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }

@@ -133,6 +133,14 @@ message WriteTagRequest {
 message WriteTagResponse {
 }
 
+message ToStringRequest {
+  int64 handle = 1;
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message CheckFieldIdRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -227,6 +235,7 @@ service OutputStreamService {
   rpc Write2_5 (Write2_5Request) returns (Write2_5Response);
   rpc Write2_6 (Write2_6Request) returns (Write2_6Response);
   rpc WriteTag (WriteTagRequest) returns (WriteTagResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc CheckFieldId (CheckFieldIdRequest) returns (CheckFieldIdResponse);
   rpc GetFieldCountString (GetFieldCountStringRequest) returns (GetFieldCountStringResponse);
   rpc GetFieldIdString (GetFieldIdStringRequest) returns (GetFieldIdStringResponse);

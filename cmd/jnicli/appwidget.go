@@ -214,6 +214,25 @@ var appwidgetAppWidgetProviderOnUpdateCmd = &cobra.Command{
 	},
 }
 
+var appwidgetAppWidgetProviderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppWidgetProviderServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appwidgetAppWidgetHostViewCmd = &cobra.Command{
 	Use:   "app-widget-host-view",
 	Short: "AppWidgetHostViewService operations",
@@ -530,6 +549,25 @@ var appwidgetAppWidgetHostViewGenerateLayoutParams1_1Cmd = &cobra.Command{
 	},
 }
 
+var appwidgetAppWidgetHostViewToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppWidgetHostViewServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appwidgetAppWidgetHostViewGetDefaultPaddingForWidgetCmd = &cobra.Command{
 	Use:   "get-default-padding-for-widget",
 	Short: "GetDefaultPaddingForWidget RPC",
@@ -779,6 +817,25 @@ var appwidgetAppWidgetHostStopListeningCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.StopListening(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var appwidgetAppWidgetHostToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppWidgetHostServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1310,6 +1367,22 @@ var appwidgetAppWidgetManagerUpdateAppWidgetProviderInfoCmd = &cobra.Command{
 	},
 }
 
+var appwidgetAppWidgetManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAppWidgetManagerServiceClient(grpcConn)
+		req := &pb.AppWidgetManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var appwidgetAppWidgetManagerGetInstanceCmd = &cobra.Command{
 	Use:   "get-instance",
 	Short: "GetInstance RPC",
@@ -1615,6 +1688,8 @@ func init() {
 	appwidgetAppWidgetProviderOnUpdateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	appwidgetAppWidgetProviderOnUpdateCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	appwidgetAppWidgetProviderCmd.AddCommand(appwidgetAppWidgetProviderOnUpdateCmd)
+	appwidgetAppWidgetProviderToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appwidgetAppWidgetProviderCmd.AddCommand(appwidgetAppWidgetProviderToStringCmd)
 	appwidgetCmd.AddCommand(appwidgetAppWidgetProviderCmd)
 	appwidgetAppWidgetHostViewNewAppWidgetHostViewCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appwidgetAppWidgetHostViewCmd.AddCommand(appwidgetAppWidgetHostViewNewAppWidgetHostViewCmd)
@@ -1659,6 +1734,8 @@ func init() {
 	appwidgetAppWidgetHostViewGenerateLayoutParams1_1Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	appwidgetAppWidgetHostViewGenerateLayoutParams1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appwidgetAppWidgetHostViewCmd.AddCommand(appwidgetAppWidgetHostViewGenerateLayoutParams1_1Cmd)
+	appwidgetAppWidgetHostViewToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appwidgetAppWidgetHostViewCmd.AddCommand(appwidgetAppWidgetHostViewToStringCmd)
 	appwidgetAppWidgetHostViewGetDefaultPaddingForWidgetCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appwidgetAppWidgetHostViewGetDefaultPaddingForWidgetCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appwidgetAppWidgetHostViewGetDefaultPaddingForWidgetCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -1696,6 +1773,8 @@ func init() {
 	appwidgetAppWidgetHostCmd.AddCommand(appwidgetAppWidgetHostStartListeningCmd)
 	appwidgetAppWidgetHostStopListeningCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appwidgetAppWidgetHostCmd.AddCommand(appwidgetAppWidgetHostStopListeningCmd)
+	appwidgetAppWidgetHostToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	appwidgetAppWidgetHostCmd.AddCommand(appwidgetAppWidgetHostToStringCmd)
 	appwidgetAppWidgetHostDeleteAllHostsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	appwidgetAppWidgetHostCmd.AddCommand(appwidgetAppWidgetHostDeleteAllHostsCmd)
 	appwidgetCmd.AddCommand(appwidgetAppWidgetHostCmd)
@@ -1766,6 +1845,7 @@ func init() {
 	appwidgetAppWidgetManagerUpdateAppWidgetProviderInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appwidgetAppWidgetManagerUpdateAppWidgetProviderInfoCmd.Flags().String("arg1", "", "arg1 (string)")
 	appwidgetAppWidgetManagerCmd.AddCommand(appwidgetAppWidgetManagerUpdateAppWidgetProviderInfoCmd)
+	appwidgetAppWidgetManagerCmd.AddCommand(appwidgetAppWidgetManagerToStringCmd)
 	appwidgetAppWidgetManagerGetInstanceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	appwidgetAppWidgetManagerCmd.AddCommand(appwidgetAppWidgetManagerGetInstanceCmd)
 	appwidgetCmd.AddCommand(appwidgetAppWidgetManagerCmd)

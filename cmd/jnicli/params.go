@@ -140,6 +140,25 @@ var paramsMultiResolutionStreamInfoHashCodeCmd = &cobra.Command{
 	},
 }
 
+var paramsMultiResolutionStreamInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMultiResolutionStreamInfoServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsMandatoryStreamCombinationCmd = &cobra.Command{
 	Use:   "mandatory-stream-combination",
 	Short: "MandatoryStreamCombinationService operations",
@@ -221,6 +240,22 @@ var paramsMandatoryStreamCombinationIsReprocessableCmd = &cobra.Command{
 		client := pb.NewMandatoryStreamCombinationServiceClient(grpcConn)
 		req := &pb.IsReprocessableRequest{}
 		resp, err := client.IsReprocessable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var paramsMandatoryStreamCombinationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMandatoryStreamCombinationServiceClient(grpcConn)
+		req := &pb.MandatoryStreamCombinationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -389,6 +424,22 @@ var paramsMandatoryStreamCombinationMandatoryStreamInformationIsUltraHighResolut
 		client := pb.NewMandatoryStreamCombinationMandatoryStreamInformationServiceClient(grpcConn)
 		req := &pb.IsUltraHighResolutionRequest{}
 		resp, err := client.IsUltraHighResolution(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var paramsMandatoryStreamCombinationMandatoryStreamInformationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMandatoryStreamCombinationMandatoryStreamInformationServiceClient(grpcConn)
+		req := &pb.MandatoryStreamCombinationMandatoryStreamInformationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -913,6 +964,25 @@ var paramsDynamicRangeProfilesIsExtraLatencyPresentCmd = &cobra.Command{
 	},
 }
 
+var paramsDynamicRangeProfilesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDynamicRangeProfilesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsCapabilityCmd = &cobra.Command{
 	Use:   "capability",
 	Short: "CapabilityService operations",
@@ -1270,6 +1340,25 @@ var paramsExtensionSessionConfigurationSetPostviewOutputConfigurationCmd = &cobr
 	},
 }
 
+var paramsExtensionSessionConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewExtensionSessionConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsDeviceStateSensorOrientationMapCmd = &cobra.Command{
 	Use:   "device-state-sensor-orientation-map",
 	Short: "DeviceStateSensorOrientationMapService operations",
@@ -1329,6 +1418,22 @@ var paramsDeviceStateSensorOrientationMapHashCodeCmd = &cobra.Command{
 	},
 }
 
+var paramsDeviceStateSensorOrientationMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceStateSensorOrientationMapServiceClient(grpcConn)
+		req := &pb.DeviceStateSensorOrientationMapToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsDeviceStateSensorOrientationMapBuilderCmd = &cobra.Command{
 	Use:   "device-state-sensor-orientation-map-builder",
 	Short: "DeviceStateSensorOrientationMapBuilderService operations",
@@ -1365,6 +1470,22 @@ var paramsDeviceStateSensorOrientationMapBuilderBuildCmd = &cobra.Command{
 		client := pb.NewDeviceStateSensorOrientationMapBuilderServiceClient(grpcConn)
 		req := &pb.BuildRequest{}
 		resp, err := client.Build(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var paramsDeviceStateSensorOrientationMapBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceStateSensorOrientationMapBuilderServiceClient(grpcConn)
+		req := &pb.DeviceStateSensorOrientationMapBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1755,6 +1876,25 @@ var paramsColorSpaceProfilesGetSupportedImageFormatsForColorSpaceCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.GetSupportedImageFormatsForColorSpace(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var paramsColorSpaceProfilesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewColorSpaceProfilesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2328,6 +2468,25 @@ var paramsOutputConfigurationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var paramsOutputConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewOutputConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsOutputConfigurationCreateInstancesForMultiResolutionOutputCmd = &cobra.Command{
 	Use:   "create-instances-for-multi-resolution-output",
 	Short: "CreateInstancesForMultiResolutionOutput RPC",
@@ -2705,6 +2864,25 @@ var paramsSessionConfigurationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var paramsSessionConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSessionConfigurationServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsFaceCmd = &cobra.Command{
 	Use:   "face",
 	Short: "FaceService operations",
@@ -2950,6 +3128,22 @@ var paramsFaceBuilderSetScoreCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetScore(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var paramsFaceBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewFaceBuilderServiceClient(grpcConn)
+		req := &pb.FaceBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4182,6 +4376,22 @@ var paramsRecommendedStreamConfigurationMapIsOutputSupportedFor1_1Cmd = &cobra.C
 	},
 }
 
+var paramsRecommendedStreamConfigurationMapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewRecommendedStreamConfigurationMapServiceClient(grpcConn)
+		req := &pb.RecommendedStreamConfigurationMapToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var paramsBlackLevelPatternCmd = &cobra.Command{
 	Use:   "black-level-pattern",
 	Short: "BlackLevelPatternService operations",
@@ -4505,6 +4715,8 @@ func init() {
 	paramsMultiResolutionStreamInfoCmd.AddCommand(paramsMultiResolutionStreamInfoGetWidthCmd)
 	paramsMultiResolutionStreamInfoHashCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	paramsMultiResolutionStreamInfoCmd.AddCommand(paramsMultiResolutionStreamInfoHashCodeCmd)
+	paramsMultiResolutionStreamInfoToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsMultiResolutionStreamInfoCmd.AddCommand(paramsMultiResolutionStreamInfoToStringCmd)
 	paramsCmd.AddCommand(paramsMultiResolutionStreamInfoCmd)
 	paramsMandatoryStreamCombinationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsMandatoryStreamCombinationCmd.AddCommand(paramsMandatoryStreamCombinationEqualsCmd)
@@ -4512,6 +4724,7 @@ func init() {
 	paramsMandatoryStreamCombinationCmd.AddCommand(paramsMandatoryStreamCombinationGetStreamsInformationCmd)
 	paramsMandatoryStreamCombinationCmd.AddCommand(paramsMandatoryStreamCombinationHashCodeCmd)
 	paramsMandatoryStreamCombinationCmd.AddCommand(paramsMandatoryStreamCombinationIsReprocessableCmd)
+	paramsMandatoryStreamCombinationCmd.AddCommand(paramsMandatoryStreamCombinationToStringCmd)
 	paramsCmd.AddCommand(paramsMandatoryStreamCombinationCmd)
 	paramsMandatoryStreamCombinationMandatoryStreamInformationEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsMandatoryStreamCombinationMandatoryStreamInformationCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationEqualsCmd)
@@ -4524,6 +4737,7 @@ func init() {
 	paramsMandatoryStreamCombinationMandatoryStreamInformationCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationIsInputCmd)
 	paramsMandatoryStreamCombinationMandatoryStreamInformationCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationIsMaximumSizeCmd)
 	paramsMandatoryStreamCombinationMandatoryStreamInformationCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationIsUltraHighResolutionCmd)
+	paramsMandatoryStreamCombinationMandatoryStreamInformationCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationToStringCmd)
 	paramsCmd.AddCommand(paramsMandatoryStreamCombinationMandatoryStreamInformationCmd)
 	paramsInputConfigurationNewInputConfigurationCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	paramsInputConfigurationNewInputConfigurationCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -4586,6 +4800,8 @@ func init() {
 	paramsDynamicRangeProfilesIsExtraLatencyPresentCmd.Flags().Int64("handle", 0, "handle (int64)")
 	paramsDynamicRangeProfilesIsExtraLatencyPresentCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsDynamicRangeProfilesCmd.AddCommand(paramsDynamicRangeProfilesIsExtraLatencyPresentCmd)
+	paramsDynamicRangeProfilesToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsDynamicRangeProfilesCmd.AddCommand(paramsDynamicRangeProfilesToStringCmd)
 	paramsCmd.AddCommand(paramsDynamicRangeProfilesCmd)
 	paramsCapabilityNewCapabilityCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	paramsCapabilityNewCapabilityCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4630,17 +4846,21 @@ func init() {
 	paramsExtensionSessionConfigurationSetPostviewOutputConfigurationCmd.Flags().Int64("handle", 0, "handle (int64)")
 	paramsExtensionSessionConfigurationSetPostviewOutputConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsExtensionSessionConfigurationCmd.AddCommand(paramsExtensionSessionConfigurationSetPostviewOutputConfigurationCmd)
+	paramsExtensionSessionConfigurationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsExtensionSessionConfigurationCmd.AddCommand(paramsExtensionSessionConfigurationToStringCmd)
 	paramsCmd.AddCommand(paramsExtensionSessionConfigurationCmd)
 	paramsDeviceStateSensorOrientationMapEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsDeviceStateSensorOrientationMapCmd.AddCommand(paramsDeviceStateSensorOrientationMapEqualsCmd)
 	paramsDeviceStateSensorOrientationMapGetSensorOrientationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsDeviceStateSensorOrientationMapCmd.AddCommand(paramsDeviceStateSensorOrientationMapGetSensorOrientationCmd)
 	paramsDeviceStateSensorOrientationMapCmd.AddCommand(paramsDeviceStateSensorOrientationMapHashCodeCmd)
+	paramsDeviceStateSensorOrientationMapCmd.AddCommand(paramsDeviceStateSensorOrientationMapToStringCmd)
 	paramsCmd.AddCommand(paramsDeviceStateSensorOrientationMapCmd)
 	paramsDeviceStateSensorOrientationMapBuilderAddOrientationForStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsDeviceStateSensorOrientationMapBuilderAddOrientationForStateCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	paramsDeviceStateSensorOrientationMapBuilderCmd.AddCommand(paramsDeviceStateSensorOrientationMapBuilderAddOrientationForStateCmd)
 	paramsDeviceStateSensorOrientationMapBuilderCmd.AddCommand(paramsDeviceStateSensorOrientationMapBuilderBuildCmd)
+	paramsDeviceStateSensorOrientationMapBuilderCmd.AddCommand(paramsDeviceStateSensorOrientationMapBuilderToStringCmd)
 	paramsCmd.AddCommand(paramsDeviceStateSensorOrientationMapBuilderCmd)
 	paramsOisSampleNewOisSampleCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsOisSampleNewOisSampleCmd.Flags().Float32("arg1", 0, "arg1 (float32)")
@@ -4691,6 +4911,8 @@ func init() {
 	paramsColorSpaceProfilesGetSupportedImageFormatsForColorSpaceCmd.Flags().Int64("handle", 0, "handle (int64)")
 	paramsColorSpaceProfilesGetSupportedImageFormatsForColorSpaceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsColorSpaceProfilesCmd.AddCommand(paramsColorSpaceProfilesGetSupportedImageFormatsForColorSpaceCmd)
+	paramsColorSpaceProfilesToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsColorSpaceProfilesCmd.AddCommand(paramsColorSpaceProfilesToStringCmd)
 	paramsCmd.AddCommand(paramsColorSpaceProfilesCmd)
 	paramsOutputConfigurationNewOutputConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsOutputConfigurationCmd.AddCommand(paramsOutputConfigurationNewOutputConfigurationCmd)
@@ -4762,6 +4984,8 @@ func init() {
 	paramsOutputConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsOutputConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	paramsOutputConfigurationCmd.AddCommand(paramsOutputConfigurationWriteToParcelCmd)
+	paramsOutputConfigurationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsOutputConfigurationCmd.AddCommand(paramsOutputConfigurationToStringCmd)
 	paramsOutputConfigurationCreateInstancesForMultiResolutionOutputCmd.Flags().Int64("handle", 0, "handle (int64)")
 	paramsOutputConfigurationCreateInstancesForMultiResolutionOutputCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsOutputConfigurationCmd.AddCommand(paramsOutputConfigurationCreateInstancesForMultiResolutionOutputCmd)
@@ -4809,6 +5033,8 @@ func init() {
 	paramsSessionConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsSessionConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	paramsSessionConfigurationCmd.AddCommand(paramsSessionConfigurationWriteToParcelCmd)
+	paramsSessionConfigurationToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	paramsSessionConfigurationCmd.AddCommand(paramsSessionConfigurationToStringCmd)
 	paramsCmd.AddCommand(paramsSessionConfigurationCmd)
 	paramsFaceCmd.AddCommand(paramsFaceGetBoundsCmd)
 	paramsFaceCmd.AddCommand(paramsFaceGetIdCmd)
@@ -4831,6 +5057,7 @@ func init() {
 	paramsFaceBuilderCmd.AddCommand(paramsFaceBuilderSetRightEyePositionCmd)
 	paramsFaceBuilderSetScoreCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	paramsFaceBuilderCmd.AddCommand(paramsFaceBuilderSetScoreCmd)
+	paramsFaceBuilderCmd.AddCommand(paramsFaceBuilderToStringCmd)
 	paramsCmd.AddCommand(paramsFaceBuilderCmd)
 	paramsTonemapCurveNewTonemapCurveCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsTonemapCurveNewTonemapCurveCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -4971,6 +5198,7 @@ func init() {
 	paramsRecommendedStreamConfigurationMapCmd.AddCommand(paramsRecommendedStreamConfigurationMapIsOutputSupportedFor1Cmd)
 	paramsRecommendedStreamConfigurationMapIsOutputSupportedFor1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	paramsRecommendedStreamConfigurationMapCmd.AddCommand(paramsRecommendedStreamConfigurationMapIsOutputSupportedFor1_1Cmd)
+	paramsRecommendedStreamConfigurationMapCmd.AddCommand(paramsRecommendedStreamConfigurationMapToStringCmd)
 	paramsCmd.AddCommand(paramsRecommendedStreamConfigurationMapCmd)
 	paramsBlackLevelPatternNewBlackLevelPatternCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	paramsBlackLevelPatternCmd.AddCommand(paramsBlackLevelPatternNewBlackLevelPatternCmd)

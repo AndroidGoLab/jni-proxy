@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/window"
@@ -123,7 +122,7 @@ func (s *BackEventServer) GetTouchY(ctx context.Context, req *pb.GetTouchYReques
 	return &pb.GetTouchYResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *BackEventServer) ToString(ctx context.Context, req *pb.BackEventToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -243,7 +242,7 @@ func (s *TrustedPresentationThresholdsServer) HashCode(ctx context.Context, req 
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TrustedPresentationThresholdsServer) ToString(ctx context.Context, req *pb.TrustedPresentationThresholdsToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -344,4 +343,18 @@ func (s *SurfaceSyncGroupServer) MarkSyncReady(ctx context.Context, req *pb.Mark
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MarkSyncReadyResponse{}, nil
+}
+
+func (s *SurfaceSyncGroupServer) ToString(ctx context.Context, req *pb.SurfaceSyncGroupToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SurfaceSyncGroup{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -189,6 +189,22 @@ var clipboardManagerSetTextCmd = &cobra.Command{
 	},
 }
 
+var clipboardManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var clipboardManagerOnPrimaryClipChangedListenerCmd = &cobra.Command{
 	Use:   "manager-on-primary-clip-changed-listener",
 	Short: "ManagerOnPrimaryClipChangedListenerService operations",
@@ -203,6 +219,22 @@ var clipboardManagerOnPrimaryClipChangedListenerOnPrimaryClipChangedCmd = &cobra
 		client := pb.NewManagerOnPrimaryClipChangedListenerServiceClient(grpcConn)
 		req := &pb.OnPrimaryClipChangedRequest{}
 		resp, err := client.OnPrimaryClipChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var clipboardManagerOnPrimaryClipChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerOnPrimaryClipChangedListenerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -367,7 +399,7 @@ var clipboardClipDataToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewClipDataServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ClipDataToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -700,7 +732,7 @@ var clipboardClipDataItemToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewClipDataItemServiceClient(grpcConn)
-		req := &pb.ClipDataItemToStringRequest{}
+		req := &pb.ToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -724,8 +756,10 @@ func init() {
 	clipboardManagerCmd.AddCommand(clipboardManagerSetPrimaryClipCmd)
 	clipboardManagerSetTextCmd.Flags().String("arg0", "", "arg0 (string)")
 	clipboardManagerCmd.AddCommand(clipboardManagerSetTextCmd)
+	clipboardManagerCmd.AddCommand(clipboardManagerToStringCmd)
 	clipboardCmd.AddCommand(clipboardManagerCmd)
 	clipboardManagerOnPrimaryClipChangedListenerCmd.AddCommand(clipboardManagerOnPrimaryClipChangedListenerOnPrimaryClipChangedCmd)
+	clipboardManagerOnPrimaryClipChangedListenerCmd.AddCommand(clipboardManagerOnPrimaryClipChangedListenerToStringCmd)
 	clipboardCmd.AddCommand(clipboardManagerOnPrimaryClipChangedListenerCmd)
 	clipboardClipDataNewClipDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	clipboardClipDataCmd.AddCommand(clipboardClipDataNewClipDataCmd)

@@ -236,6 +236,15 @@ func (c *DescriptionBuilderClient) SetTitle(ctx context.Context, arg0 string) (i
 	return resp.GetResult(), nil
 }
 
+// ToString calls the ToString RPC.
+func (c *DescriptionBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // InstanceClient wraps the gRPC InstanceService client.
 type InstanceClient struct {
 	svc pb.InstanceServiceClient
@@ -325,6 +334,17 @@ func (c *InstanceClient) WriteToParcel(ctx context.Context, handle int64, arg0 i
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *InstanceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.InstanceToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ServiceClient wraps the gRPC ServiceService client.
 type ServiceClient struct {
 	svc pb.ServiceServiceClient
@@ -378,6 +398,15 @@ func (c *ServiceClient) OnCreateEngine1_1(ctx context.Context, arg0 int64) (int6
 func (c *ServiceClient) OnDestroy(ctx context.Context) error {
 	_, err := c.svc.OnDestroy(ctx, &pb.OnDestroyRequest{})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ServiceEngineClient wraps the gRPC ServiceEngineService client.
@@ -622,4 +651,13 @@ func (c *ServiceEngineClient) SetTouchEventsEnabled(ctx context.Context, arg0 bo
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ServiceEngineClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

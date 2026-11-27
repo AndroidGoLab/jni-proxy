@@ -17,6 +17,22 @@ var sslSSLEnginesCmd = &cobra.Command{
 	Short: "SSLEnginesService operations",
 }
 
+var sslSSLEnginesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSSLEnginesServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sslSSLEnginesExportKeyingMaterialCmd = &cobra.Command{
 	Use:   "export-keying-material",
 	Short: "ExportKeyingMaterial RPC",
@@ -91,6 +107,22 @@ var sslSSLSocketsCmd = &cobra.Command{
 	Short: "SSLSocketsService operations",
 }
 
+var sslSSLSocketsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSSLSocketsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var sslSSLSocketsExportKeyingMaterialCmd = &cobra.Command{
 	Use:   "export-keying-material",
 	Short: "ExportKeyingMaterial RPC",
@@ -161,6 +193,7 @@ var sslSSLSocketsSetUseSessionTicketsCmd = &cobra.Command{
 }
 
 func init() {
+	sslSSLEnginesCmd.AddCommand(sslSSLEnginesToStringCmd)
 	sslSSLEnginesExportKeyingMaterialCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sslSSLEnginesExportKeyingMaterialCmd.Flags().String("arg1", "", "arg1 (string)")
 	sslSSLEnginesExportKeyingMaterialCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
@@ -172,6 +205,7 @@ func init() {
 	sslSSLEnginesSetUseSessionTicketsCmd.Flags().Bool("arg1", false, "arg1 (bool)")
 	sslSSLEnginesCmd.AddCommand(sslSSLEnginesSetUseSessionTicketsCmd)
 	sslCmd.AddCommand(sslSSLEnginesCmd)
+	sslSSLSocketsCmd.AddCommand(sslSSLSocketsToStringCmd)
 	sslSSLSocketsExportKeyingMaterialCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	sslSSLSocketsExportKeyingMaterialCmd.Flags().String("arg1", "", "arg1 (string)")
 	sslSSLSocketsExportKeyingMaterialCmd.Flags().Int64("arg2", 0, "arg2 (int64)")

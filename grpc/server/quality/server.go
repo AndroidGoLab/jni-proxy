@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/quality"
@@ -553,6 +552,20 @@ func (s *ActiveProcessingPictureServer) WriteToParcel(ctx context.Context, req *
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *ActiveProcessingPictureServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ActiveProcessingPicture{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // MediaQualityManagerServer implements pb.MediaQualityManagerServiceServer.
 type MediaQualityManagerServer struct {
 	pb.UnimplementedMediaQualityManagerServiceServer
@@ -888,4 +901,18 @@ func (s *MediaQualityManagerServer) UpdateSoundProfile(ctx context.Context, req 
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSoundProfileResponse{}, nil
+}
+
+func (s *MediaQualityManagerServer) ToString(ctx context.Context, req *pb.MediaQualityManagerToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

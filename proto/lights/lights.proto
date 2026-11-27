@@ -20,6 +20,13 @@ message GetLightsResponse {
   int64 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message AddLightRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -63,13 +70,6 @@ message GetPlayerIdRequest {
 
 message GetPlayerIdResponse {
   int32 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -184,12 +184,14 @@ message RequestLightsResponse {
 service RequestService {
   rpc GetLightStates (GetLightStatesRequest) returns (GetLightStatesResponse);
   rpc GetLights (GetLightsRequest) returns (GetLightsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RequestBuilderService {
   rpc AddLight (AddLightRequest) returns (AddLightResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc ClearLight (ClearLightRequest) returns (ClearLightResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LightStateService {
@@ -204,6 +206,7 @@ service LightStateBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetColor (SetColorRequest) returns (SetColorResponse);
   rpc SetPlayerId (SetPlayerIdRequest) returns (SetPlayerIdResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LightService {
@@ -224,9 +227,11 @@ service ManagerService {
   rpc GetLightState (GetLightStateRequest) returns (GetLightStateResponse);
   rpc GetLights (GetLightsRequest) returns (GetLightsResponse);
   rpc OpenSession (OpenSessionRequest) returns (OpenSessionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerLightsSessionService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc RequestLights (RequestLightsRequest) returns (RequestLightsResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

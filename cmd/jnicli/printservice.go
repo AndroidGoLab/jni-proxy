@@ -36,6 +36,22 @@ var printserviceCustomPrinterIconCallbackOnCustomPrinterIconLoadedCmd = &cobra.C
 	},
 }
 
+var printserviceCustomPrinterIconCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCustomPrinterIconCallbackServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printservicePrintDocumentCmd = &cobra.Command{
 	Use:   "print-document",
 	Short: "PrintDocumentService operations",
@@ -66,6 +82,22 @@ var printservicePrintDocumentGetInfoCmd = &cobra.Command{
 		client := pb.NewPrintDocumentServiceClient(grpcConn)
 		req := &pb.GetInfoRequest{}
 		resp, err := client.GetInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var printservicePrintDocumentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintDocumentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -125,6 +157,22 @@ var printservicePrintServiceOnBindCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnBind(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var printservicePrintServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -551,6 +599,22 @@ var printservicePrintJobStartCmd = &cobra.Command{
 	},
 }
 
+var printservicePrintJobToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrintJobServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var printservicePrinterDiscoverySessionCmd = &cobra.Command{
 	Use:   "printer-discovery-session",
 	Short: "PrinterDiscoverySessionService operations",
@@ -715,18 +779,37 @@ var printservicePrinterDiscoverySessionOnStopPrinterStateTrackingCmd = &cobra.Co
 	},
 }
 
+var printservicePrinterDiscoverySessionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewPrinterDiscoverySessionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	printserviceCustomPrinterIconCallbackOnCustomPrinterIconLoadedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printserviceCustomPrinterIconCallbackCmd.AddCommand(printserviceCustomPrinterIconCallbackOnCustomPrinterIconLoadedCmd)
+	printserviceCustomPrinterIconCallbackCmd.AddCommand(printserviceCustomPrinterIconCallbackToStringCmd)
 	printserviceCmd.AddCommand(printserviceCustomPrinterIconCallbackCmd)
 	printservicePrintDocumentCmd.AddCommand(printservicePrintDocumentGetDataCmd)
 	printservicePrintDocumentCmd.AddCommand(printservicePrintDocumentGetInfoCmd)
+	printservicePrintDocumentCmd.AddCommand(printservicePrintDocumentToStringCmd)
 	printserviceCmd.AddCommand(printservicePrintDocumentCmd)
 	printservicePrintServiceGeneratePrinterIdCmd.Flags().String("arg0", "", "arg0 (string)")
 	printservicePrintServiceCmd.AddCommand(printservicePrintServiceGeneratePrinterIdCmd)
 	printservicePrintServiceCmd.AddCommand(printservicePrintServiceGetActivePrintJobsCmd)
 	printservicePrintServiceOnBindCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printservicePrintServiceCmd.AddCommand(printservicePrintServiceOnBindCmd)
+	printservicePrintServiceCmd.AddCommand(printservicePrintServiceToStringCmd)
 	printserviceCmd.AddCommand(printservicePrintServiceCmd)
 	printservicePrintJobBlockCmd.Flags().String("arg0", "", "arg0 (string)")
 	printservicePrintJobCmd.AddCommand(printservicePrintJobBlockCmd)
@@ -762,6 +845,7 @@ func init() {
 	printservicePrintJobSetTagCmd.Flags().String("arg0", "", "arg0 (string)")
 	printservicePrintJobCmd.AddCommand(printservicePrintJobSetTagCmd)
 	printservicePrintJobCmd.AddCommand(printservicePrintJobStartCmd)
+	printservicePrintJobCmd.AddCommand(printservicePrintJobToStringCmd)
 	printserviceCmd.AddCommand(printservicePrintJobCmd)
 	printservicePrinterDiscoverySessionCmd.AddCommand(printservicePrinterDiscoverySessionGetPrintersCmd)
 	printservicePrinterDiscoverySessionCmd.AddCommand(printservicePrinterDiscoverySessionGetTrackedPrintersCmd)
@@ -777,6 +861,7 @@ func init() {
 	printservicePrinterDiscoverySessionCmd.AddCommand(printservicePrinterDiscoverySessionOnStopPrinterDiscoveryCmd)
 	printservicePrinterDiscoverySessionOnStopPrinterStateTrackingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	printservicePrinterDiscoverySessionCmd.AddCommand(printservicePrinterDiscoverySessionOnStopPrinterStateTrackingCmd)
+	printservicePrinterDiscoverySessionCmd.AddCommand(printservicePrinterDiscoverySessionToStringCmd)
 	printserviceCmd.AddCommand(printservicePrinterDiscoverySessionCmd)
 	rootCmd.AddCommand(printserviceCmd)
 }

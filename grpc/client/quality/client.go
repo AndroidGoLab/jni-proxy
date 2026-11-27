@@ -335,6 +335,15 @@ func (c *SoundProfileClient) WriteToParcel(ctx context.Context, arg0 int64, arg1
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *SoundProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SoundProfileToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // SoundProfileBuilderClient wraps the gRPC SoundProfileBuilderService client.
 type SoundProfileBuilderClient struct {
 	svc pb.SoundProfileBuilderServiceClient
@@ -363,6 +372,15 @@ func (c *SoundProfileBuilderClient) SetParameters(ctx context.Context, arg0 int6
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *SoundProfileBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.SoundProfileBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -522,6 +540,78 @@ func (c *ParameterCapabilityClient) WriteToParcel(ctx context.Context, arg0 int6
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *ParameterCapabilityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ParameterCapabilityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaQualityContractClient wraps the gRPC MediaQualityContractService client.
+type MediaQualityContractClient struct {
+	svc pb.MediaQualityContractServiceClient
+}
+
+// NewMediaQualityContractClient creates a new MediaQualityContract client.
+func NewMediaQualityContractClient(cc grpc.ClientConnInterface) *MediaQualityContractClient {
+	return &MediaQualityContractClient{
+		svc: pb.NewMediaQualityContractServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityContractClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityContractToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaQualityContractPictureQualityClient wraps the gRPC MediaQualityContractPictureQualityService client.
+type MediaQualityContractPictureQualityClient struct {
+	svc pb.MediaQualityContractPictureQualityServiceClient
+}
+
+// NewMediaQualityContractPictureQualityClient creates a new MediaQualityContractPictureQuality client.
+func NewMediaQualityContractPictureQualityClient(cc grpc.ClientConnInterface) *MediaQualityContractPictureQualityClient {
+	return &MediaQualityContractPictureQualityClient{
+		svc: pb.NewMediaQualityContractPictureQualityServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityContractPictureQualityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityContractPictureQualityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
+// MediaQualityContractSoundQualityClient wraps the gRPC MediaQualityContractSoundQualityService client.
+type MediaQualityContractSoundQualityClient struct {
+	svc pb.MediaQualityContractSoundQualityServiceClient
+}
+
+// NewMediaQualityContractSoundQualityClient creates a new MediaQualityContractSoundQuality client.
+func NewMediaQualityContractSoundQualityClient(cc grpc.ClientConnInterface) *MediaQualityContractSoundQualityClient {
+	return &MediaQualityContractSoundQualityClient{
+		svc: pb.NewMediaQualityContractSoundQualityServiceClient(cc),
+	}
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityContractSoundQualityClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityContractSoundQualityToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ActiveProcessingPictureClient wraps the gRPC ActiveProcessingPictureService client.
 type ActiveProcessingPictureClient struct {
 	svc pb.ActiveProcessingPictureServiceClient
@@ -575,6 +665,17 @@ func (c *ActiveProcessingPictureClient) WriteToParcel(ctx context.Context, handl
 		Arg1:   arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *ActiveProcessingPictureClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // PictureProfileClient wraps the gRPC PictureProfileService client.
@@ -661,6 +762,15 @@ func (c *PictureProfileClient) WriteToParcel(ctx context.Context, arg0 int64, ar
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *PictureProfileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PictureProfileToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // PictureProfileBuilderClient wraps the gRPC PictureProfileBuilderService client.
 type PictureProfileBuilderClient struct {
 	svc pb.PictureProfileBuilderServiceClient
@@ -689,6 +799,15 @@ func (c *PictureProfileBuilderClient) SetParameters(ctx context.Context, arg0 in
 	})
 	if err != nil {
 		return 0, err
+	}
+	return resp.GetResult(), nil
+}
+
+// ToString calls the ToString RPC.
+func (c *PictureProfileBuilderClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.PictureProfileBuilderToStringRequest{})
+	if err != nil {
+		return "", err
 	}
 	return resp.GetResult(), nil
 }
@@ -906,6 +1025,15 @@ func (c *MediaQualityManagerClient) UpdateSoundProfile(ctx context.Context, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaQualityManagerClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityManagerToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaQualityManagerAmbientBacklightCallbackClient wraps the gRPC MediaQualityManagerAmbientBacklightCallbackService client.
 type MediaQualityManagerAmbientBacklightCallbackClient struct {
 	svc pb.MediaQualityManagerAmbientBacklightCallbackServiceClient
@@ -924,6 +1052,15 @@ func (c *MediaQualityManagerAmbientBacklightCallbackClient) OnAmbientBacklightEv
 		Arg0: arg0,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityManagerAmbientBacklightCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityManagerAmbientBacklightCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaQualityManagerPictureProfileCallbackClient wraps the gRPC MediaQualityManagerPictureProfileCallbackService client.
@@ -974,6 +1111,15 @@ func (c *MediaQualityManagerPictureProfileCallbackClient) OnPictureProfileUpdate
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *MediaQualityManagerPictureProfileCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityManagerPictureProfileCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // MediaQualityManagerProfileQueryParamsClient wraps the gRPC MediaQualityManagerProfileQueryParamsService client.
 type MediaQualityManagerProfileQueryParamsClient struct {
 	svc pb.MediaQualityManagerProfileQueryParamsServiceClient
@@ -1011,6 +1157,15 @@ func (c *MediaQualityManagerProfileQueryParamsClient) WriteToParcel(ctx context.
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityManagerProfileQueryParamsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityManagerProfileQueryParamsToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // MediaQualityManagerSoundProfileCallbackClient wraps the gRPC MediaQualityManagerSoundProfileCallbackService client.
@@ -1059,4 +1214,13 @@ func (c *MediaQualityManagerSoundProfileCallbackClient) OnSoundProfileUpdated(ct
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *MediaQualityManagerSoundProfileCallbackClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.MediaQualityManagerSoundProfileCallbackToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

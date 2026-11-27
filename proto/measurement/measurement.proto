@@ -50,6 +50,13 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BuildRequest {
 }
 
@@ -249,11 +256,13 @@ service WebSourceParamsService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsDebugKeyAllowed (IsDebugKeyAllowedRequest) returns (IsDebugKeyAllowedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebSourceParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDebugKeyAllowed (SetDebugKeyAllowedRequest) returns (SetDebugKeyAllowedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeletionRequestService {
@@ -263,6 +272,7 @@ service DeletionRequestService {
   rpc GetMatchBehavior (GetMatchBehaviorRequest) returns (GetMatchBehaviorResponse);
   rpc GetOriginUris (GetOriginUrisRequest) returns (GetOriginUrisResponse);
   rpc GetStart (GetStartRequest) returns (GetStartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DeletionRequestBuilderService {
@@ -271,6 +281,7 @@ service DeletionRequestBuilderService {
   rpc SetEnd (SetEndRequest) returns (SetEndResponse);
   rpc SetMatchBehavior (SetMatchBehaviorRequest) returns (SetMatchBehaviorResponse);
   rpc SetStart (SetStartRequest) returns (SetStartResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerParamsService {
@@ -280,11 +291,13 @@ service WebTriggerParamsService {
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc IsDebugKeyAllowed (IsDebugKeyAllowedRequest) returns (IsDebugKeyAllowedResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerParamsBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetDebugKeyAllowed (SetDebugKeyAllowedRequest) returns (SetDebugKeyAllowedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerRegistrationRequestService {
@@ -294,13 +307,16 @@ service WebTriggerRegistrationRequestService {
   rpc GetTriggerParams (GetTriggerParamsRequest) returns (GetTriggerParamsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebTriggerRegistrationRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc Get (GetRequest) returns (GetResponse);
 }
 
@@ -315,6 +331,7 @@ service WebSourceRegistrationRequestService {
   rpc GetWebDestination (GetWebDestinationRequest) returns (GetWebDestinationResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service WebSourceRegistrationRequestBuilderService {
@@ -323,6 +340,7 @@ service WebSourceRegistrationRequestBuilderService {
   rpc SetInputEvent (SetInputEventRequest) returns (SetInputEventResponse);
   rpc SetVerifiedDestination (SetVerifiedDestinationRequest) returns (SetVerifiedDestinationResponse);
   rpc SetWebDestination (SetWebDestinationRequest) returns (SetWebDestinationResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SourceRegistrationRequestService {
@@ -332,9 +350,11 @@ service SourceRegistrationRequestService {
   rpc GetRegistrationUris (GetRegistrationUrisRequest) returns (GetRegistrationUrisResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SourceRegistrationRequestBuilderService {
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetInputEvent (SetInputEventRequest) returns (SetInputEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

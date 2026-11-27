@@ -516,6 +516,22 @@ var wifiScanResultInformationElementWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var wifiScanResultInformationElementToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewScanResultInformationElementServiceClient(grpcConn)
+		req := &pb.ScanResultInformationElementToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiNetworkSuggestionCmd = &cobra.Command{
 	Use:   "network-suggestion",
 	Short: "NetworkSuggestionService operations",
@@ -1534,6 +1550,22 @@ var wifiNetworkSuggestionBuilderSetWpa3PassphraseCmd = &cobra.Command{
 	},
 }
 
+var wifiNetworkSuggestionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkSuggestionBuilderServiceClient(grpcConn)
+		req := &pb.NetworkSuggestionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiEnterpriseConfigCmd = &cobra.Command{
 	Use:   "enterprise-config",
 	Short: "EnterpriseConfigService operations",
@@ -2457,6 +2489,48 @@ var wifiEnterpriseConfigWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var wifiEnterpriseConfigEapCmd = &cobra.Command{
+	Use:   "enterprise-config-eap",
+	Short: "EnterpriseConfigEapService operations",
+}
+
+var wifiEnterpriseConfigEapToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnterpriseConfigEapServiceClient(grpcConn)
+		req := &pb.EnterpriseConfigEapToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiEnterpriseConfigPhase2Cmd = &cobra.Command{
+	Use:   "enterprise-config-phase2",
+	Short: "EnterpriseConfigPhase2Service operations",
+}
+
+var wifiEnterpriseConfigPhase2ToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEnterpriseConfigPhase2ServiceClient(grpcConn)
+		req := &pb.EnterpriseConfigPhase2ToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiMloLinkCmd = &cobra.Command{
 	Use:   "mlo-link",
 	Short: "MloLinkService operations",
@@ -3333,6 +3407,22 @@ var wifiNetworkSpecifierBuilderSetWpa3PassphraseCmd = &cobra.Command{
 	},
 }
 
+var wifiNetworkSpecifierBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewNetworkSpecifierBuilderServiceClient(grpcConn)
+		req := &pb.NetworkSpecifierBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiAvailableChannelCmd = &cobra.Command{
 	Use:   "available-channel",
 	Short: "AvailableChannelService operations",
@@ -3767,6 +3857,22 @@ var wifiSoftApConfigurationBuilderSetChannelsCmd = &cobra.Command{
 	},
 }
 
+var wifiSoftApConfigurationBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSoftApConfigurationBuilderServiceClient(grpcConn)
+		req := &pb.SoftApConfigurationBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiConfigurationCmd = &cobra.Command{
 	Use:   "configuration",
 	Short: "ConfigurationService operations",
@@ -4053,6 +4159,153 @@ var wifiConfigurationWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var wifiConfigurationAuthAlgorithmCmd = &cobra.Command{
+	Use:   "configuration-auth-algorithm",
+	Short: "ConfigurationAuthAlgorithmService operations",
+}
+
+var wifiConfigurationAuthAlgorithmToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationAuthAlgorithmServiceClient(grpcConn)
+		req := &pb.ConfigurationAuthAlgorithmToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationGroupCipherCmd = &cobra.Command{
+	Use:   "configuration-group-cipher",
+	Short: "ConfigurationGroupCipherService operations",
+}
+
+var wifiConfigurationGroupCipherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationGroupCipherServiceClient(grpcConn)
+		req := &pb.ConfigurationGroupCipherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationGroupMgmtCipherCmd = &cobra.Command{
+	Use:   "configuration-group-mgmt-cipher",
+	Short: "ConfigurationGroupMgmtCipherService operations",
+}
+
+var wifiConfigurationGroupMgmtCipherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationGroupMgmtCipherServiceClient(grpcConn)
+		req := &pb.ConfigurationGroupMgmtCipherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationKeyMgmtCmd = &cobra.Command{
+	Use:   "configuration-key-mgmt",
+	Short: "ConfigurationKeyMgmtService operations",
+}
+
+var wifiConfigurationKeyMgmtToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationKeyMgmtServiceClient(grpcConn)
+		req := &pb.ConfigurationKeyMgmtToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationPairwiseCipherCmd = &cobra.Command{
+	Use:   "configuration-pairwise-cipher",
+	Short: "ConfigurationPairwiseCipherService operations",
+}
+
+var wifiConfigurationPairwiseCipherToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationPairwiseCipherServiceClient(grpcConn)
+		req := &pb.ConfigurationPairwiseCipherToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationProtocolCmd = &cobra.Command{
+	Use:   "configuration-protocol",
+	Short: "ConfigurationProtocolService operations",
+}
+
+var wifiConfigurationProtocolToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationProtocolServiceClient(grpcConn)
+		req := &pb.ConfigurationProtocolToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiConfigurationStatusCmd = &cobra.Command{
+	Use:   "configuration-status",
+	Short: "ConfigurationStatusService operations",
+}
+
+var wifiConfigurationStatusToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewConfigurationStatusServiceClient(grpcConn)
+		req := &pb.ConfigurationStatusToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiSupplicantStateCmd = &cobra.Command{
 	Use:   "supplicant-state",
 	Short: "SupplicantStateService operations",
@@ -4089,6 +4342,22 @@ var wifiSupplicantStateWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiSupplicantStateToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSupplicantStateServiceClient(grpcConn)
+		req := &pb.SupplicantStateToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4842,6 +5111,22 @@ var wifiInfoBuilderSetSubscriptionIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSubscriptionId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiInfoBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewInfoBuilderServiceClient(grpcConn)
+		req := &pb.InfoBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6663,6 +6948,22 @@ var wifiManagerValidateSoftApConfigurationCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerCalculateSignalLevel2_1Cmd = &cobra.Command{
 	Use:   "calculate-signal-level2_1",
 	Short: "CalculateSignalLevel2_1 RPC",
@@ -6750,6 +7051,22 @@ var wifiManagerAddNetworkResultWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerAddNetworkResultToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerAddNetworkResultServiceClient(grpcConn)
+		req := &pb.ManagerAddNetworkResultToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerInterfaceCreationImpactCmd = &cobra.Command{
 	Use:   "manager-interface-creation-impact",
 	Short: "ManagerInterfaceCreationImpactService operations",
@@ -6822,6 +7139,22 @@ var wifiManagerInterfaceCreationImpactHashCodeCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerInterfaceCreationImpactToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerInterfaceCreationImpactServiceClient(grpcConn)
+		req := &pb.ManagerInterfaceCreationImpactToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerLocalOnlyConnectionFailureListenerCmd = &cobra.Command{
 	Use:   "manager-local-only-connection-failure-listener",
 	Short: "ManagerLocalOnlyConnectionFailureListenerService operations",
@@ -6842,6 +7175,22 @@ var wifiManagerLocalOnlyConnectionFailureListenerOnConnectionFailedCmd = &cobra.
 			req.Arg1 = v
 		}
 		resp, err := client.OnConnectionFailed(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiManagerLocalOnlyConnectionFailureListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerLocalOnlyConnectionFailureListenerServiceClient(grpcConn)
+		req := &pb.ManagerLocalOnlyConnectionFailureListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6908,6 +7257,22 @@ var wifiManagerLocalOnlyHotspotCallbackOnStoppedCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerLocalOnlyHotspotCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerLocalOnlyHotspotCallbackServiceClient(grpcConn)
+		req := &pb.ManagerLocalOnlyHotspotCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerLocalOnlyHotspotReservationCmd = &cobra.Command{
 	Use:   "manager-local-only-hotspot-reservation",
 	Short: "ManagerLocalOnlyHotspotReservationService operations",
@@ -6954,6 +7319,22 @@ var wifiManagerLocalOnlyHotspotReservationGetWifiConfigurationCmd = &cobra.Comma
 		client := pb.NewManagerLocalOnlyHotspotReservationServiceClient(grpcConn)
 		req := &pb.GetWifiConfigurationRequest{}
 		resp, err := client.GetWifiConfiguration(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiManagerLocalOnlyHotspotReservationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerLocalOnlyHotspotReservationServiceClient(grpcConn)
+		req := &pb.ManagerLocalOnlyHotspotReservationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7070,6 +7451,22 @@ var wifiManagerScanResultsCallbackOnScanResultsAvailableCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerScanResultsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerScanResultsCallbackServiceClient(grpcConn)
+		req := &pb.ManagerScanResultsCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerSubsystemRestartTrackingCallbackCmd = &cobra.Command{
 	Use:   "manager-subsystem-restart-tracking-callback",
 	Short: "ManagerSubsystemRestartTrackingCallbackService operations",
@@ -7107,6 +7504,22 @@ var wifiManagerSubsystemRestartTrackingCallbackOnSubsystemRestartingCmd = &cobra
 	},
 }
 
+var wifiManagerSubsystemRestartTrackingCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerSubsystemRestartTrackingCallbackServiceClient(grpcConn)
+		req := &pb.ManagerSubsystemRestartTrackingCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerSuggestionConnectionStatusListenerCmd = &cobra.Command{
 	Use:   "manager-suggestion-connection-status-listener",
 	Short: "ManagerSuggestionConnectionStatusListenerService operations",
@@ -7134,6 +7547,22 @@ var wifiManagerSuggestionConnectionStatusListenerOnConnectionStatusCmd = &cobra.
 	},
 }
 
+var wifiManagerSuggestionConnectionStatusListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerSuggestionConnectionStatusListenerServiceClient(grpcConn)
+		req := &pb.ManagerSuggestionConnectionStatusListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerSuggestionUserApprovalStatusListenerCmd = &cobra.Command{
 	Use:   "manager-suggestion-user-approval-status-listener",
 	Short: "ManagerSuggestionUserApprovalStatusListenerService operations",
@@ -7151,6 +7580,22 @@ var wifiManagerSuggestionUserApprovalStatusListenerOnUserApprovalStatusChangeCmd
 			req.Arg0 = v
 		}
 		resp, err := client.OnUserApprovalStatusChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiManagerSuggestionUserApprovalStatusListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerSuggestionUserApprovalStatusListenerServiceClient(grpcConn)
+		req := &pb.ManagerSuggestionUserApprovalStatusListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7286,6 +7731,22 @@ var wifiManagerWifiStateChangedListenerOnWifiStateChangedCmd = &cobra.Command{
 	},
 }
 
+var wifiManagerWifiStateChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerWifiStateChangedListenerServiceClient(grpcConn)
+		req := &pb.ManagerWifiStateChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiManagerWpsCallbackCmd = &cobra.Command{
 	Use:   "manager-wps-callback",
 	Short: "ManagerWpsCallbackService operations",
@@ -7338,6 +7799,22 @@ var wifiManagerWpsCallbackOnSucceededCmd = &cobra.Command{
 		client := pb.NewManagerWpsCallbackServiceClient(grpcConn)
 		req := &pb.OnSucceededRequest{}
 		resp, err := client.OnSucceeded(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiManagerWpsCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerWpsCallbackServiceClient(grpcConn)
+		req := &pb.ManagerWpsCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7511,6 +7988,43 @@ var wifiBlockingOptionBuilderSetBlockingBssidOnlyCmd = &cobra.Command{
 	},
 }
 
+var wifiBlockingOptionBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewBlockingOptionBuilderServiceClient(grpcConn)
+		req := &pb.BlockingOptionBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var wifiEasyConnectStatusCallbackCmd = &cobra.Command{
+	Use:   "easy-connect-status-callback",
+	Short: "EasyConnectStatusCallbackService operations",
+}
+
+var wifiEasyConnectStatusCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewEasyConnectStatusCallbackServiceClient(grpcConn)
+		req := &pb.EasyConnectStatusCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var wifiWpsInfoCmd = &cobra.Command{
 	Use:   "wps-info",
 	Short: "WpsInfoService operations",
@@ -7649,6 +8163,7 @@ func init() {
 	wifiScanResultInformationElementWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiScanResultInformationElementWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiScanResultInformationElementCmd.AddCommand(wifiScanResultInformationElementWriteToParcelCmd)
+	wifiScanResultInformationElementCmd.AddCommand(wifiScanResultInformationElementToStringCmd)
 	wifiCmd.AddCommand(wifiScanResultInformationElementCmd)
 	wifiNetworkSuggestionCmd.AddCommand(wifiNetworkSuggestionDescribeContentsCmd)
 	wifiNetworkSuggestionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -7740,6 +8255,7 @@ func init() {
 	wifiNetworkSuggestionBuilderCmd.AddCommand(wifiNetworkSuggestionBuilderSetWpa3EnterpriseStandardModeConfigCmd)
 	wifiNetworkSuggestionBuilderSetWpa3PassphraseCmd.Flags().String("arg0", "", "arg0 (string)")
 	wifiNetworkSuggestionBuilderCmd.AddCommand(wifiNetworkSuggestionBuilderSetWpa3PassphraseCmd)
+	wifiNetworkSuggestionBuilderCmd.AddCommand(wifiNetworkSuggestionBuilderToStringCmd)
 	wifiCmd.AddCommand(wifiNetworkSuggestionBuilderCmd)
 	wifiEnterpriseConfigCmd.AddCommand(wifiEnterpriseConfigNewEnterpriseConfigCmd)
 	wifiEnterpriseConfigDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -7853,6 +8369,10 @@ func init() {
 	wifiEnterpriseConfigWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiEnterpriseConfigCmd.AddCommand(wifiEnterpriseConfigWriteToParcelCmd)
 	wifiCmd.AddCommand(wifiEnterpriseConfigCmd)
+	wifiEnterpriseConfigEapCmd.AddCommand(wifiEnterpriseConfigEapToStringCmd)
+	wifiCmd.AddCommand(wifiEnterpriseConfigEapCmd)
+	wifiEnterpriseConfigPhase2Cmd.AddCommand(wifiEnterpriseConfigPhase2ToStringCmd)
+	wifiCmd.AddCommand(wifiEnterpriseConfigPhase2Cmd)
 	wifiMloLinkCmd.AddCommand(wifiMloLinkNewMloLinkCmd)
 	wifiMloLinkDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	wifiMloLinkCmd.AddCommand(wifiMloLinkDescribeContentsCmd)
@@ -7942,6 +8462,7 @@ func init() {
 	wifiNetworkSpecifierBuilderCmd.AddCommand(wifiNetworkSpecifierBuilderSetWpa3EnterpriseStandardModeConfigCmd)
 	wifiNetworkSpecifierBuilderSetWpa3PassphraseCmd.Flags().String("arg0", "", "arg0 (string)")
 	wifiNetworkSpecifierBuilderCmd.AddCommand(wifiNetworkSpecifierBuilderSetWpa3PassphraseCmd)
+	wifiNetworkSpecifierBuilderCmd.AddCommand(wifiNetworkSpecifierBuilderToStringCmd)
 	wifiCmd.AddCommand(wifiNetworkSpecifierBuilderCmd)
 	wifiAvailableChannelNewAvailableChannelCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiAvailableChannelNewAvailableChannelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7985,6 +8506,7 @@ func init() {
 	wifiSoftApConfigurationBuilderCmd.AddCommand(wifiSoftApConfigurationBuilderBuildCmd)
 	wifiSoftApConfigurationBuilderSetChannelsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiSoftApConfigurationBuilderCmd.AddCommand(wifiSoftApConfigurationBuilderSetChannelsCmd)
+	wifiSoftApConfigurationBuilderCmd.AddCommand(wifiSoftApConfigurationBuilderToStringCmd)
 	wifiCmd.AddCommand(wifiSoftApConfigurationBuilderCmd)
 	wifiConfigurationCmd.AddCommand(wifiConfigurationNewConfigurationCmd)
 	wifiConfigurationDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -8020,10 +8542,25 @@ func init() {
 	wifiConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiConfigurationCmd.AddCommand(wifiConfigurationWriteToParcelCmd)
 	wifiCmd.AddCommand(wifiConfigurationCmd)
+	wifiConfigurationAuthAlgorithmCmd.AddCommand(wifiConfigurationAuthAlgorithmToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationAuthAlgorithmCmd)
+	wifiConfigurationGroupCipherCmd.AddCommand(wifiConfigurationGroupCipherToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationGroupCipherCmd)
+	wifiConfigurationGroupMgmtCipherCmd.AddCommand(wifiConfigurationGroupMgmtCipherToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationGroupMgmtCipherCmd)
+	wifiConfigurationKeyMgmtCmd.AddCommand(wifiConfigurationKeyMgmtToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationKeyMgmtCmd)
+	wifiConfigurationPairwiseCipherCmd.AddCommand(wifiConfigurationPairwiseCipherToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationPairwiseCipherCmd)
+	wifiConfigurationProtocolCmd.AddCommand(wifiConfigurationProtocolToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationProtocolCmd)
+	wifiConfigurationStatusCmd.AddCommand(wifiConfigurationStatusToStringCmd)
+	wifiCmd.AddCommand(wifiConfigurationStatusCmd)
 	wifiSupplicantStateCmd.AddCommand(wifiSupplicantStateDescribeContentsCmd)
 	wifiSupplicantStateWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiSupplicantStateWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiSupplicantStateCmd.AddCommand(wifiSupplicantStateWriteToParcelCmd)
+	wifiSupplicantStateCmd.AddCommand(wifiSupplicantStateToStringCmd)
 	wifiSupplicantStateCmd.AddCommand(wifiSupplicantStateValuesCmd)
 	wifiSupplicantStateValueOfCmd.Flags().String("arg0", "", "arg0 (string)")
 	wifiSupplicantStateCmd.AddCommand(wifiSupplicantStateValueOfCmd)
@@ -8083,6 +8620,7 @@ func init() {
 	wifiInfoBuilderCmd.AddCommand(wifiInfoBuilderSetSsidCmd)
 	wifiInfoBuilderSetSubscriptionIdCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiInfoBuilderCmd.AddCommand(wifiInfoBuilderSetSubscriptionIdCmd)
+	wifiInfoBuilderCmd.AddCommand(wifiInfoBuilderToStringCmd)
 	wifiCmd.AddCommand(wifiInfoBuilderCmd)
 	wifiManagerAddLocalOnlyConnectionFailureListenerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerAddLocalOnlyConnectionFailureListenerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -8245,6 +8783,7 @@ func init() {
 	wifiManagerCmd.AddCommand(wifiManagerUpdateNetworkCmd)
 	wifiManagerValidateSoftApConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerCmd.AddCommand(wifiManagerValidateSoftApConfigurationCmd)
+	wifiManagerCmd.AddCommand(wifiManagerToStringCmd)
 	wifiManagerCalculateSignalLevel2_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiManagerCalculateSignalLevel2_1Cmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiManagerCmd.AddCommand(wifiManagerCalculateSignalLevel2_1Cmd)
@@ -8256,26 +8795,31 @@ func init() {
 	wifiManagerAddNetworkResultWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerAddNetworkResultWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiManagerAddNetworkResultCmd.AddCommand(wifiManagerAddNetworkResultWriteToParcelCmd)
+	wifiManagerAddNetworkResultCmd.AddCommand(wifiManagerAddNetworkResultToStringCmd)
 	wifiCmd.AddCommand(wifiManagerAddNetworkResultCmd)
 	wifiManagerInterfaceCreationImpactEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerInterfaceCreationImpactCmd.AddCommand(wifiManagerInterfaceCreationImpactEqualsCmd)
 	wifiManagerInterfaceCreationImpactCmd.AddCommand(wifiManagerInterfaceCreationImpactGetInterfaceTypeCmd)
 	wifiManagerInterfaceCreationImpactCmd.AddCommand(wifiManagerInterfaceCreationImpactGetPackagesCmd)
 	wifiManagerInterfaceCreationImpactCmd.AddCommand(wifiManagerInterfaceCreationImpactHashCodeCmd)
+	wifiManagerInterfaceCreationImpactCmd.AddCommand(wifiManagerInterfaceCreationImpactToStringCmd)
 	wifiCmd.AddCommand(wifiManagerInterfaceCreationImpactCmd)
 	wifiManagerLocalOnlyConnectionFailureListenerOnConnectionFailedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerLocalOnlyConnectionFailureListenerOnConnectionFailedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiManagerLocalOnlyConnectionFailureListenerCmd.AddCommand(wifiManagerLocalOnlyConnectionFailureListenerOnConnectionFailedCmd)
+	wifiManagerLocalOnlyConnectionFailureListenerCmd.AddCommand(wifiManagerLocalOnlyConnectionFailureListenerToStringCmd)
 	wifiCmd.AddCommand(wifiManagerLocalOnlyConnectionFailureListenerCmd)
 	wifiManagerLocalOnlyHotspotCallbackOnFailedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiManagerLocalOnlyHotspotCallbackCmd.AddCommand(wifiManagerLocalOnlyHotspotCallbackOnFailedCmd)
 	wifiManagerLocalOnlyHotspotCallbackOnStartedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerLocalOnlyHotspotCallbackCmd.AddCommand(wifiManagerLocalOnlyHotspotCallbackOnStartedCmd)
 	wifiManagerLocalOnlyHotspotCallbackCmd.AddCommand(wifiManagerLocalOnlyHotspotCallbackOnStoppedCmd)
+	wifiManagerLocalOnlyHotspotCallbackCmd.AddCommand(wifiManagerLocalOnlyHotspotCallbackToStringCmd)
 	wifiCmd.AddCommand(wifiManagerLocalOnlyHotspotCallbackCmd)
 	wifiManagerLocalOnlyHotspotReservationCmd.AddCommand(wifiManagerLocalOnlyHotspotReservationCloseCmd)
 	wifiManagerLocalOnlyHotspotReservationCmd.AddCommand(wifiManagerLocalOnlyHotspotReservationGetSoftApConfigurationCmd)
 	wifiManagerLocalOnlyHotspotReservationCmd.AddCommand(wifiManagerLocalOnlyHotspotReservationGetWifiConfigurationCmd)
+	wifiManagerLocalOnlyHotspotReservationCmd.AddCommand(wifiManagerLocalOnlyHotspotReservationToStringCmd)
 	wifiCmd.AddCommand(wifiManagerLocalOnlyHotspotReservationCmd)
 	wifiManagerMulticastLockCmd.AddCommand(wifiManagerMulticastLockAcquireCmd)
 	wifiManagerMulticastLockCmd.AddCommand(wifiManagerMulticastLockIsHeldCmd)
@@ -8285,16 +8829,20 @@ func init() {
 	wifiManagerMulticastLockCmd.AddCommand(wifiManagerMulticastLockToStringCmd)
 	wifiCmd.AddCommand(wifiManagerMulticastLockCmd)
 	wifiManagerScanResultsCallbackCmd.AddCommand(wifiManagerScanResultsCallbackOnScanResultsAvailableCmd)
+	wifiManagerScanResultsCallbackCmd.AddCommand(wifiManagerScanResultsCallbackToStringCmd)
 	wifiCmd.AddCommand(wifiManagerScanResultsCallbackCmd)
 	wifiManagerSubsystemRestartTrackingCallbackCmd.AddCommand(wifiManagerSubsystemRestartTrackingCallbackOnSubsystemRestartedCmd)
 	wifiManagerSubsystemRestartTrackingCallbackCmd.AddCommand(wifiManagerSubsystemRestartTrackingCallbackOnSubsystemRestartingCmd)
+	wifiManagerSubsystemRestartTrackingCallbackCmd.AddCommand(wifiManagerSubsystemRestartTrackingCallbackToStringCmd)
 	wifiCmd.AddCommand(wifiManagerSubsystemRestartTrackingCallbackCmd)
 	wifiManagerSuggestionConnectionStatusListenerOnConnectionStatusCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	wifiManagerSuggestionConnectionStatusListenerOnConnectionStatusCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	wifiManagerSuggestionConnectionStatusListenerCmd.AddCommand(wifiManagerSuggestionConnectionStatusListenerOnConnectionStatusCmd)
+	wifiManagerSuggestionConnectionStatusListenerCmd.AddCommand(wifiManagerSuggestionConnectionStatusListenerToStringCmd)
 	wifiCmd.AddCommand(wifiManagerSuggestionConnectionStatusListenerCmd)
 	wifiManagerSuggestionUserApprovalStatusListenerOnUserApprovalStatusChangeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiManagerSuggestionUserApprovalStatusListenerCmd.AddCommand(wifiManagerSuggestionUserApprovalStatusListenerOnUserApprovalStatusChangeCmd)
+	wifiManagerSuggestionUserApprovalStatusListenerCmd.AddCommand(wifiManagerSuggestionUserApprovalStatusListenerToStringCmd)
 	wifiCmd.AddCommand(wifiManagerSuggestionUserApprovalStatusListenerCmd)
 	wifiManagerWifiLockCmd.AddCommand(wifiManagerWifiLockAcquireCmd)
 	wifiManagerWifiLockCmd.AddCommand(wifiManagerWifiLockIsHeldCmd)
@@ -8306,12 +8854,14 @@ func init() {
 	wifiManagerWifiLockCmd.AddCommand(wifiManagerWifiLockToStringCmd)
 	wifiCmd.AddCommand(wifiManagerWifiLockCmd)
 	wifiManagerWifiStateChangedListenerCmd.AddCommand(wifiManagerWifiStateChangedListenerOnWifiStateChangedCmd)
+	wifiManagerWifiStateChangedListenerCmd.AddCommand(wifiManagerWifiStateChangedListenerToStringCmd)
 	wifiCmd.AddCommand(wifiManagerWifiStateChangedListenerCmd)
 	wifiManagerWpsCallbackOnFailedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	wifiManagerWpsCallbackCmd.AddCommand(wifiManagerWpsCallbackOnFailedCmd)
 	wifiManagerWpsCallbackOnStartedCmd.Flags().String("arg0", "", "arg0 (string)")
 	wifiManagerWpsCallbackCmd.AddCommand(wifiManagerWpsCallbackOnStartedCmd)
 	wifiManagerWpsCallbackCmd.AddCommand(wifiManagerWpsCallbackOnSucceededCmd)
+	wifiManagerWpsCallbackCmd.AddCommand(wifiManagerWpsCallbackToStringCmd)
 	wifiCmd.AddCommand(wifiManagerWpsCallbackCmd)
 	wifiBlockingOptionCmd.AddCommand(wifiBlockingOptionDescribeContentsCmd)
 	wifiBlockingOptionEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8327,7 +8877,10 @@ func init() {
 	wifiBlockingOptionBuilderCmd.AddCommand(wifiBlockingOptionBuilderBuildCmd)
 	wifiBlockingOptionBuilderSetBlockingBssidOnlyCmd.Flags().Bool("arg0", false, "arg0 (bool)")
 	wifiBlockingOptionBuilderCmd.AddCommand(wifiBlockingOptionBuilderSetBlockingBssidOnlyCmd)
+	wifiBlockingOptionBuilderCmd.AddCommand(wifiBlockingOptionBuilderToStringCmd)
 	wifiCmd.AddCommand(wifiBlockingOptionBuilderCmd)
+	wifiEasyConnectStatusCallbackCmd.AddCommand(wifiEasyConnectStatusCallbackToStringCmd)
+	wifiCmd.AddCommand(wifiEasyConnectStatusCallbackCmd)
 	wifiWpsInfoCmd.AddCommand(wifiWpsInfoNewWpsInfoCmd)
 	wifiWpsInfoDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
 	wifiWpsInfoCmd.AddCommand(wifiWpsInfoDescribeContentsCmd)

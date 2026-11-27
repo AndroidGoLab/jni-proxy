@@ -21,6 +21,15 @@ func NewSSLEnginesClient(cc grpc.ClientConnInterface) *SSLEnginesClient {
 	}
 }
 
+// ToString calls the ToString RPC.
+func (c *SSLEnginesClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // ExportKeyingMaterial calls the ExportKeyingMaterial RPC.
 func (c *SSLEnginesClient) ExportKeyingMaterial(ctx context.Context, arg0 int64, arg1 string, arg2 int64, arg3 int32) (int64, error) {
 	resp, err := c.svc.ExportKeyingMaterial(ctx, &pb.ExportKeyingMaterialRequest{
@@ -65,6 +74,15 @@ func NewSSLSocketsClient(cc grpc.ClientConnInterface) *SSLSocketsClient {
 	return &SSLSocketsClient{
 		svc: pb.NewSSLSocketsServiceClient(cc),
 	}
+}
+
+// ToString calls the ToString RPC.
+func (c *SSLSocketsClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }
 
 // ExportKeyingMaterial calls the ExportKeyingMaterial RPC.

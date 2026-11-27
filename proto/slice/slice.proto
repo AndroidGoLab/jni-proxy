@@ -154,6 +154,9 @@ message SetCallerNeededResponse {
   int64 result = 1;
 }
 
+message BuilderToStringRequest {
+}
+
 message AttachInfoRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -280,6 +283,9 @@ message UpdateResponse {
   int32 result = 1;
 }
 
+message ProviderToStringRequest {
+}
+
 message ItemDescribeContentsRequest {
 }
 
@@ -364,6 +370,9 @@ message HasHintResponse {
 message ItemWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
+}
+
+message ItemToStringRequest {
 }
 
 message NewMetricsRequest {
@@ -462,6 +471,9 @@ message UnpinSliceRequest {
 message UnpinSliceResponse {
 }
 
+message ManagerToStringRequest {
+}
+
 service SpecService {
   rpc NewSpec (NewSpecRequest) returns (NewSpecResponse);
   rpc CanRender (CanRenderRequest) returns (CanRenderResponse);
@@ -489,6 +501,7 @@ service BuilderService {
   rpc AddSubSlice (AddSubSliceRequest) returns (AddSubSliceResponse);
   rpc Build (BuildRequest) returns (BuildResponse);
   rpc SetCallerNeeded (SetCallerNeededRequest) returns (SetCallerNeededResponse);
+  rpc ToString (BuilderToStringRequest) returns (ToStringResponse);
 }
 
 service ProviderService {
@@ -506,6 +519,7 @@ service ProviderService {
   rpc Query5_1 (Query5_1Request) returns (Query5_1Response);
   rpc Query6_2 (Query6_2Request) returns (Query6_2Response);
   rpc Update (UpdateRequest) returns (UpdateResponse);
+  rpc ToString (ProviderToStringRequest) returns (ToStringResponse);
 }
 
 service ItemService {
@@ -523,6 +537,7 @@ service ItemService {
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc HasHint (HasHintRequest) returns (HasHintResponse);
   rpc WriteToParcel (ItemWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ItemToStringRequest) returns (ToStringResponse);
 }
 
 service MetricsService {
@@ -530,6 +545,7 @@ service MetricsService {
   rpc LogHidden (LogHiddenRequest) returns (LogHiddenResponse);
   rpc LogTouch (LogTouchRequest) returns (LogTouchResponse);
   rpc LogVisible (LogVisibleRequest) returns (LogVisibleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ManagerService {
@@ -541,4 +557,5 @@ service ManagerService {
   rpc MapIntentToUri (MapIntentToUriRequest) returns (MapIntentToUriResponse);
   rpc RevokeSlicePermission (RevokeSlicePermissionRequest) returns (RevokeSlicePermissionResponse);
   rpc UnpinSlice (UnpinSliceRequest) returns (UnpinSliceResponse);
+  rpc ToString (ManagerToStringRequest) returns (ToStringResponse);
 }

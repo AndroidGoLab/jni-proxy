@@ -117,4 +117,9 @@ service DeviceManagerService {
   rpc GetVirtualDevices (GetVirtualDevicesRequest) returns (GetVirtualDevicesResponse);
   rpc RegisterVirtualDeviceListener (RegisterVirtualDeviceListenerRequest) returns (RegisterVirtualDeviceListenerResponse);
   rpc UnregisterVirtualDeviceListener (UnregisterVirtualDeviceListenerRequest) returns (UnregisterVirtualDeviceListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service DeviceManagerVirtualDeviceListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

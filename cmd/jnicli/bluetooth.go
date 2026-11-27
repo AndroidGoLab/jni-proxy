@@ -187,6 +187,25 @@ var bluetoothHidDeviceAppSdpSettingsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var bluetoothHidDeviceAppSdpSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHidDeviceAppSdpSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothCsipSetCoordinatorCmd = &cobra.Command{
 	Use:   "csip-set-coordinator",
 	Short: "CsipSetCoordinatorService operations",
@@ -255,6 +274,22 @@ var bluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStatesCmd = &cobra.Co
 			req.Arg0 = v
 		}
 		resp, err := client.GetDevicesMatchingConnectionStates(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothCsipSetCoordinatorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCsipSetCoordinatorServiceClient(grpcConn)
+		req := &pb.CsipSetCoordinatorToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -365,6 +400,22 @@ var bluetoothA2dpIsA2dpPlayingCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.IsA2DpPlaying(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothA2dpToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewA2DpServiceClient(grpcConn)
+		req := &pb.A2DpToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -569,6 +620,25 @@ var bluetoothHidDeviceAppQosSettingsWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var bluetoothHidDeviceAppQosSettingsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHidDeviceAppQosSettingsServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothHealthCallbackCmd = &cobra.Command{
 	Use:   "health-callback",
 	Short: "HealthCallbackService operations",
@@ -623,6 +693,22 @@ var bluetoothHealthCallbackOnHealthChannelStateChangeCmd = &cobra.Command{
 			req.Arg5 = v
 		}
 		resp, err := client.OnHealthChannelStateChange(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothHealthCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthCallbackServiceClient(grpcConn)
+		req := &pb.HealthCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -729,6 +815,22 @@ var bluetoothManagerOpenGattServerCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OpenGattServer(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothManagerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewManagerServiceClient(grpcConn)
+		req := &pb.ManagerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -955,6 +1057,22 @@ var bluetoothHidDeviceUnregisterAppCmd = &cobra.Command{
 	},
 }
 
+var bluetoothHidDeviceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHidDeviceServiceClient(grpcConn)
+		req := &pb.HidDeviceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothHidDeviceCallbackCmd = &cobra.Command{
 	Use:   "hid-device-callback",
 	Short: "HidDeviceCallbackService operations",
@@ -1126,6 +1244,22 @@ var bluetoothHidDeviceCallbackOnVirtualCableUnplugCmd = &cobra.Command{
 	},
 }
 
+var bluetoothHidDeviceCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHidDeviceCallbackServiceClient(grpcConn)
+		req := &pb.HidDeviceCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothServerSocketCmd = &cobra.Command{
 	Use:   "server-socket",
 	Short: "ServerSocketService operations",
@@ -1205,7 +1339,7 @@ var bluetoothServerSocketToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewServerSocketServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ServerSocketToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1370,7 +1504,7 @@ var bluetoothSocketToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSocketServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SocketToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -1643,7 +1777,7 @@ var bluetoothLeAudioCodecStatusToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLeAudioCodecStatusServiceClient(grpcConn)
-		req := &pb.LeAudioCodecStatusToStringRequest{}
+		req := &pb.ToStringRequest{}
 		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
 			req.Handle = v
 		}
@@ -2147,6 +2281,25 @@ var bluetoothGattCharacteristicWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattCharacteristicToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattCharacteristicServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothHealthAppConfigurationCmd = &cobra.Command{
 	Use:   "health-app-configuration",
 	Short: "HealthAppConfigurationService operations",
@@ -2231,6 +2384,22 @@ var bluetoothHealthAppConfigurationWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothHealthAppConfigurationToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthAppConfigurationServiceClient(grpcConn)
+		req := &pb.HealthAppConfigurationToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2959,6 +3128,22 @@ var bluetoothAdapterStopLeScanCmd = &cobra.Command{
 	},
 }
 
+var bluetoothAdapterToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterServiceClient(grpcConn)
+		req := &pb.AdapterToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothAdapterCheckBluetoothAddressCmd = &cobra.Command{
 	Use:   "check-bluetooth-address",
 	Short: "CheckBluetoothAddress RPC",
@@ -3001,6 +3186,43 @@ var bluetoothAdapterLeScanCallbackOnLeScanCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnLeScan(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothAdapterLeScanCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAdapterLeScanCallbackServiceClient(grpcConn)
+		req := &pb.AdapterLeScanCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothAssignedNumbersCmd = &cobra.Command{
+	Use:   "assigned-numbers",
+	Short: "AssignedNumbersService operations",
+}
+
+var bluetoothAssignedNumbersToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewAssignedNumbersServiceClient(grpcConn)
+		req := &pb.AssignedNumbersToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3344,6 +3566,22 @@ var bluetoothGattServerSetPreferredPhyCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattServerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattServerServiceClient(grpcConn)
+		req := &pb.GattServerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothLeAudioCmd = &cobra.Command{
 	Use:   "le-audio",
 	Short: "LeAudioService operations",
@@ -3450,6 +3688,22 @@ var bluetoothLeAudioGetGroupIdCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetGroupId(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothLeAudioToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeAudioServiceClient(grpcConn)
+		req := &pb.LeAudioToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -3680,7 +3934,7 @@ var bluetoothLeAudioCodecConfigToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewLeAudioCodecConfigServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.LeAudioCodecConfigToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -3896,6 +4150,22 @@ var bluetoothLeAudioCodecConfigBuilderSetSampleRateCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSampleRate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothLeAudioCodecConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewLeAudioCodecConfigBuilderServiceClient(grpcConn)
+		req := &pb.LeAudioCodecConfigBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4142,7 +4412,7 @@ var bluetoothCodecConfigToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCodecConfigServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CodecConfigToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -4377,6 +4647,22 @@ var bluetoothCodecConfigBuilderSetSampleRateCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSampleRate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothCodecConfigBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecConfigBuilderServiceClient(grpcConn)
+		req := &pb.CodecConfigBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -4691,6 +4977,22 @@ var bluetoothGattServerCallbackOnServiceAddedCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattServerCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattServerCallbackServiceClient(grpcConn)
+		req := &pb.GattServerCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothHeadsetCmd = &cobra.Command{
 	Use:   "headset",
 	Short: "HeadsetService operations",
@@ -4863,6 +5165,22 @@ var bluetoothHeadsetStopVoiceRecognitionCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.StopVoiceRecognition(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothHeadsetToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHeadsetServiceClient(grpcConn)
+		req := &pb.HeadsetToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5345,7 +5663,7 @@ var bluetoothDeviceToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewDeviceServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.DeviceToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -5444,6 +5762,22 @@ var bluetoothDeviceBluetoothAddressWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothDeviceBluetoothAddressToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewDeviceBluetoothAddressServiceClient(grpcConn)
+		req := &pb.DeviceBluetoothAddressToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -5932,6 +6266,43 @@ var bluetoothGattWriteDescriptor2_1Cmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattServiceClient(grpcConn)
+		req := &pb.GattToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothStatusCodesCmd = &cobra.Command{
+	Use:   "status-codes",
+	Short: "StatusCodesService operations",
+}
+
+var bluetoothStatusCodesToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStatusCodesServiceClient(grpcConn)
+		req := &pb.StatusCodesToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothCodecStatusCmd = &cobra.Command{
 	Use:   "codec-status",
 	Short: "CodecStatusService operations",
@@ -6062,7 +6433,7 @@ var bluetoothCodecStatusToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCodecStatusServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CodecStatusToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -6126,6 +6497,22 @@ var bluetoothCodecStatusBuilderSetCodecConfigCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetCodecConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothCodecStatusBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewCodecStatusBuilderServiceClient(grpcConn)
+		req := &pb.CodecStatusBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6241,7 +6628,7 @@ var bluetoothSocketSettingsToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewSocketSettingsServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.SocketSettingsToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -6378,6 +6765,22 @@ var bluetoothSocketSettingsBuilderSetSocketTypeCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.SetSocketType(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothSocketSettingsBuilderToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSocketSettingsBuilderServiceClient(grpcConn)
+		req := &pb.SocketSettingsBuilderToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6617,6 +7020,25 @@ var bluetoothGattServiceWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattServiceServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothClassCmd = &cobra.Command{
 	Use:   "class",
 	Short: "ClassService operations",
@@ -6750,7 +7172,7 @@ var bluetoothClassToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewClassServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.ClassToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -6774,6 +7196,48 @@ var bluetoothClassWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothClassDeviceCmd = &cobra.Command{
+	Use:   "class-device",
+	Short: "ClassDeviceService operations",
+}
+
+var bluetoothClassDeviceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClassDeviceServiceClient(grpcConn)
+		req := &pb.ClassDeviceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothClassServiceCmd = &cobra.Command{
+	Use:   "class-service",
+	Short: "ClassServiceService operations",
+}
+
+var bluetoothClassServiceToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewClassServiceServiceClient(grpcConn)
+		req := &pb.ClassServiceToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -6953,6 +7417,22 @@ var bluetoothHealthUnregisterAppConfigurationCmd = &cobra.Command{
 	},
 }
 
+var bluetoothHealthToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHealthServiceClient(grpcConn)
+		req := &pb.HealthToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothGattDescriptorCmd = &cobra.Command{
 	Use:   "gatt-descriptor",
 	Short: "GattDescriptorService operations",
@@ -7122,6 +7602,25 @@ var bluetoothGattDescriptorWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattDescriptorToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattDescriptorServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothProfileCmd = &cobra.Command{
 	Use:   "profile",
 	Short: "ProfileService operations",
@@ -7181,6 +7680,22 @@ var bluetoothProfileGetDevicesMatchingConnectionStatesCmd = &cobra.Command{
 	},
 }
 
+var bluetoothProfileToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfileServiceClient(grpcConn)
+		req := &pb.ProfileToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothProfileServiceListenerCmd = &cobra.Command{
 	Use:   "profile-service-listener",
 	Short: "ProfileServiceListenerService operations",
@@ -7227,6 +7742,22 @@ var bluetoothProfileServiceListenerOnServiceDisconnectedCmd = &cobra.Command{
 	},
 }
 
+var bluetoothProfileServiceListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewProfileServiceListenerServiceClient(grpcConn)
+		req := &pb.ProfileServiceListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothSocketExceptionCmd = &cobra.Command{
 	Use:   "socket-exception",
 	Short: "SocketExceptionService operations",
@@ -7263,6 +7794,25 @@ var bluetoothSocketExceptionGetErrorCodeCmd = &cobra.Command{
 			req.Handle = v
 		}
 		resp, err := client.GetErrorCode(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothSocketExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewSocketExceptionServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7322,6 +7872,22 @@ var bluetoothHearingAidGetDevicesMatchingConnectionStatesCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.GetDevicesMatchingConnectionStates(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var bluetoothHearingAidToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewHearingAidServiceClient(grpcConn)
+		req := &pb.HearingAidToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -7731,6 +8297,22 @@ var bluetoothGattCallbackOnServicesDiscoveredCmd = &cobra.Command{
 	},
 }
 
+var bluetoothGattCallbackToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewGattCallbackServiceClient(grpcConn)
+		req := &pb.GattCallbackToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var bluetoothCodecTypeCmd = &cobra.Command{
 	Use:   "codec-type",
 	Short: "CodecTypeService operations",
@@ -7842,7 +8424,7 @@ var bluetoothCodecTypeToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewCodecTypeServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.CodecTypeToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -7896,6 +8478,8 @@ func init() {
 	bluetoothHidDeviceAppSdpSettingsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHidDeviceAppSdpSettingsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothHidDeviceAppSdpSettingsCmd.AddCommand(bluetoothHidDeviceAppSdpSettingsWriteToParcelCmd)
+	bluetoothHidDeviceAppSdpSettingsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothHidDeviceAppSdpSettingsCmd.AddCommand(bluetoothHidDeviceAppSdpSettingsToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHidDeviceAppSdpSettingsCmd)
 	bluetoothCsipSetCoordinatorCmd.AddCommand(bluetoothCsipSetCoordinatorCloseCmd)
 	bluetoothCsipSetCoordinatorCmd.AddCommand(bluetoothCsipSetCoordinatorGetConnectedDevicesCmd)
@@ -7903,6 +8487,7 @@ func init() {
 	bluetoothCsipSetCoordinatorCmd.AddCommand(bluetoothCsipSetCoordinatorGetConnectionStateCmd)
 	bluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStatesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothCsipSetCoordinatorCmd.AddCommand(bluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStatesCmd)
+	bluetoothCsipSetCoordinatorCmd.AddCommand(bluetoothCsipSetCoordinatorToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothCsipSetCoordinatorCmd)
 	bluetoothA2dpCmd.AddCommand(bluetoothA2dpFinalizeCmd)
 	bluetoothA2dpCmd.AddCommand(bluetoothA2dpGetConnectedDevicesCmd)
@@ -7913,6 +8498,7 @@ func init() {
 	bluetoothA2dpCmd.AddCommand(bluetoothA2dpGetSupportedCodecTypesCmd)
 	bluetoothA2dpIsA2dpPlayingCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothA2dpCmd.AddCommand(bluetoothA2dpIsA2dpPlayingCmd)
+	bluetoothA2dpCmd.AddCommand(bluetoothA2dpToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothA2dpCmd)
 	bluetoothHidDeviceAppQosSettingsNewHidDeviceAppQosSettingsCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothHidDeviceAppQosSettingsNewHidDeviceAppQosSettingsCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7939,6 +8525,8 @@ func init() {
 	bluetoothHidDeviceAppQosSettingsWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHidDeviceAppQosSettingsWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothHidDeviceAppQosSettingsCmd.AddCommand(bluetoothHidDeviceAppQosSettingsWriteToParcelCmd)
+	bluetoothHidDeviceAppQosSettingsToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothHidDeviceAppQosSettingsCmd.AddCommand(bluetoothHidDeviceAppQosSettingsToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHidDeviceAppQosSettingsCmd)
 	bluetoothHealthCallbackOnHealthAppConfigurationStatusChangeCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHealthCallbackOnHealthAppConfigurationStatusChangeCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -7950,6 +8538,7 @@ func init() {
 	bluetoothHealthCallbackOnHealthChannelStateChangeCmd.Flags().Int64("arg4", 0, "arg4 (int64)")
 	bluetoothHealthCallbackOnHealthChannelStateChangeCmd.Flags().Int32("arg5", 0, "arg5 (int32)")
 	bluetoothHealthCallbackCmd.AddCommand(bluetoothHealthCallbackOnHealthChannelStateChangeCmd)
+	bluetoothHealthCallbackCmd.AddCommand(bluetoothHealthCallbackToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHealthCallbackCmd)
 	bluetoothManagerCmd.AddCommand(bluetoothManagerGetAdapterCmd)
 	bluetoothManagerGetConnectedDevicesCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -7963,6 +8552,7 @@ func init() {
 	bluetoothManagerOpenGattServerCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothManagerOpenGattServerCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	bluetoothManagerCmd.AddCommand(bluetoothManagerOpenGattServerCmd)
+	bluetoothManagerCmd.AddCommand(bluetoothManagerToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothManagerCmd)
 	bluetoothHidDeviceConnectCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHidDeviceCmd.AddCommand(bluetoothHidDeviceConnectCmd)
@@ -7992,6 +8582,7 @@ func init() {
 	bluetoothHidDeviceSendReportCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	bluetoothHidDeviceCmd.AddCommand(bluetoothHidDeviceSendReportCmd)
 	bluetoothHidDeviceCmd.AddCommand(bluetoothHidDeviceUnregisterAppCmd)
+	bluetoothHidDeviceCmd.AddCommand(bluetoothHidDeviceToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHidDeviceCmd)
 	bluetoothHidDeviceCallbackOnAppStatusChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHidDeviceCallbackOnAppStatusChangedCmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -8018,6 +8609,7 @@ func init() {
 	bluetoothHidDeviceCallbackCmd.AddCommand(bluetoothHidDeviceCallbackOnSetReportCmd)
 	bluetoothHidDeviceCallbackOnVirtualCableUnplugCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHidDeviceCallbackCmd.AddCommand(bluetoothHidDeviceCallbackOnVirtualCableUnplugCmd)
+	bluetoothHidDeviceCallbackCmd.AddCommand(bluetoothHidDeviceCallbackToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHidDeviceCallbackCmd)
 	bluetoothServerSocketCmd.AddCommand(bluetoothServerSocketAccept0Cmd)
 	bluetoothServerSocketAccept1_1Cmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -8139,6 +8731,8 @@ func init() {
 	bluetoothGattCharacteristicWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattCharacteristicWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothGattCharacteristicCmd.AddCommand(bluetoothGattCharacteristicWriteToParcelCmd)
+	bluetoothGattCharacteristicToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothGattCharacteristicCmd.AddCommand(bluetoothGattCharacteristicToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattCharacteristicCmd)
 	bluetoothHealthAppConfigurationCmd.AddCommand(bluetoothHealthAppConfigurationDescribeContentsCmd)
 	bluetoothHealthAppConfigurationCmd.AddCommand(bluetoothHealthAppConfigurationGetDataTypeCmd)
@@ -8147,6 +8741,7 @@ func init() {
 	bluetoothHealthAppConfigurationWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHealthAppConfigurationWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothHealthAppConfigurationCmd.AddCommand(bluetoothHealthAppConfigurationWriteToParcelCmd)
+	bluetoothHealthAppConfigurationCmd.AddCommand(bluetoothHealthAppConfigurationToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHealthAppConfigurationCmd)
 	bluetoothAdapterCmd.AddCommand(bluetoothAdapterCancelDiscoveryCmd)
 	bluetoothAdapterCloseProfileProxyCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -8209,6 +8804,7 @@ func init() {
 	bluetoothAdapterCmd.AddCommand(bluetoothAdapterStartLeScan2_1Cmd)
 	bluetoothAdapterStopLeScanCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothAdapterCmd.AddCommand(bluetoothAdapterStopLeScanCmd)
+	bluetoothAdapterCmd.AddCommand(bluetoothAdapterToStringCmd)
 	bluetoothAdapterCheckBluetoothAddressCmd.Flags().String("arg0", "", "arg0 (string)")
 	bluetoothAdapterCmd.AddCommand(bluetoothAdapterCheckBluetoothAddressCmd)
 	bluetoothCmd.AddCommand(bluetoothAdapterCmd)
@@ -8216,7 +8812,10 @@ func init() {
 	bluetoothAdapterLeScanCallbackOnLeScanCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothAdapterLeScanCallbackOnLeScanCmd.Flags().Int64("arg2", 0, "arg2 (int64)")
 	bluetoothAdapterLeScanCallbackCmd.AddCommand(bluetoothAdapterLeScanCallbackOnLeScanCmd)
+	bluetoothAdapterLeScanCallbackCmd.AddCommand(bluetoothAdapterLeScanCallbackToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothAdapterLeScanCallbackCmd)
+	bluetoothAssignedNumbersCmd.AddCommand(bluetoothAssignedNumbersToStringCmd)
+	bluetoothCmd.AddCommand(bluetoothAssignedNumbersCmd)
 	bluetoothGattServerAddServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattServerCmd.AddCommand(bluetoothGattServerAddServiceCmd)
 	bluetoothGattServerCancelConnectionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8258,6 +8857,7 @@ func init() {
 	bluetoothGattServerSetPreferredPhyCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	bluetoothGattServerSetPreferredPhyCmd.Flags().Int32("arg3", 0, "arg3 (int32)")
 	bluetoothGattServerCmd.AddCommand(bluetoothGattServerSetPreferredPhyCmd)
+	bluetoothGattServerCmd.AddCommand(bluetoothGattServerToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattServerCmd)
 	bluetoothLeAudioCmd.AddCommand(bluetoothLeAudioCloseCmd)
 	bluetoothLeAudioCmd.AddCommand(bluetoothLeAudioGetConnectedDevicesCmd)
@@ -8269,6 +8869,7 @@ func init() {
 	bluetoothLeAudioCmd.AddCommand(bluetoothLeAudioGetDevicesMatchingConnectionStatesCmd)
 	bluetoothLeAudioGetGroupIdCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothLeAudioCmd.AddCommand(bluetoothLeAudioGetGroupIdCmd)
+	bluetoothLeAudioCmd.AddCommand(bluetoothLeAudioToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothLeAudioCmd)
 	bluetoothLeAudioCodecConfigCmd.AddCommand(bluetoothLeAudioCodecConfigDescribeContentsCmd)
 	bluetoothLeAudioCodecConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8308,6 +8909,7 @@ func init() {
 	bluetoothLeAudioCodecConfigBuilderCmd.AddCommand(bluetoothLeAudioCodecConfigBuilderSetOctetsPerFrameCmd)
 	bluetoothLeAudioCodecConfigBuilderSetSampleRateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothLeAudioCodecConfigBuilderCmd.AddCommand(bluetoothLeAudioCodecConfigBuilderSetSampleRateCmd)
+	bluetoothLeAudioCodecConfigBuilderCmd.AddCommand(bluetoothLeAudioCodecConfigBuilderToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothLeAudioCodecConfigBuilderCmd)
 	bluetoothCodecConfigCmd.AddCommand(bluetoothCodecConfigDescribeContentsCmd)
 	bluetoothCodecConfigEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8350,6 +8952,7 @@ func init() {
 	bluetoothCodecConfigBuilderCmd.AddCommand(bluetoothCodecConfigBuilderSetExtendedCodecTypeCmd)
 	bluetoothCodecConfigBuilderSetSampleRateCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothCodecConfigBuilderCmd.AddCommand(bluetoothCodecConfigBuilderSetSampleRateCmd)
+	bluetoothCodecConfigBuilderCmd.AddCommand(bluetoothCodecConfigBuilderToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothCodecConfigBuilderCmd)
 	bluetoothGattServerCallbackOnCharacteristicReadRequestCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattServerCallbackOnCharacteristicReadRequestCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -8404,6 +9007,7 @@ func init() {
 	bluetoothGattServerCallbackOnServiceAddedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothGattServerCallbackOnServiceAddedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	bluetoothGattServerCallbackCmd.AddCommand(bluetoothGattServerCallbackOnServiceAddedCmd)
+	bluetoothGattServerCallbackCmd.AddCommand(bluetoothGattServerCallbackToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattServerCallbackCmd)
 	bluetoothHeadsetCmd.AddCommand(bluetoothHeadsetGetConnectedDevicesCmd)
 	bluetoothHeadsetGetConnectionStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8424,6 +9028,7 @@ func init() {
 	bluetoothHeadsetCmd.AddCommand(bluetoothHeadsetStartVoiceRecognitionCmd)
 	bluetoothHeadsetStopVoiceRecognitionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHeadsetCmd.AddCommand(bluetoothHeadsetStopVoiceRecognitionCmd)
+	bluetoothHeadsetCmd.AddCommand(bluetoothHeadsetToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHeadsetCmd)
 	bluetoothDeviceConnectGatt3Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothDeviceConnectGatt3Cmd.Flags().Bool("arg1", false, "arg1 (bool)")
@@ -8482,6 +9087,7 @@ func init() {
 	bluetoothDeviceBluetoothAddressWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothDeviceBluetoothAddressWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothDeviceBluetoothAddressCmd.AddCommand(bluetoothDeviceBluetoothAddressWriteToParcelCmd)
+	bluetoothDeviceBluetoothAddressCmd.AddCommand(bluetoothDeviceBluetoothAddressToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothDeviceBluetoothAddressCmd)
 	bluetoothGattCmd.AddCommand(bluetoothGattAbortReliableWrite0Cmd)
 	bluetoothGattAbortReliableWrite1_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
@@ -8529,7 +9135,10 @@ func init() {
 	bluetoothGattWriteDescriptor2_1Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattWriteDescriptor2_1Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	bluetoothGattCmd.AddCommand(bluetoothGattWriteDescriptor2_1Cmd)
+	bluetoothGattCmd.AddCommand(bluetoothGattToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattCmd)
+	bluetoothStatusCodesCmd.AddCommand(bluetoothStatusCodesToStringCmd)
+	bluetoothCmd.AddCommand(bluetoothStatusCodesCmd)
 	bluetoothCodecStatusCmd.AddCommand(bluetoothCodecStatusDescribeContentsCmd)
 	bluetoothCodecStatusEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothCodecStatusCmd.AddCommand(bluetoothCodecStatusEqualsCmd)
@@ -8547,6 +9156,7 @@ func init() {
 	bluetoothCodecStatusBuilderCmd.AddCommand(bluetoothCodecStatusBuilderBuildCmd)
 	bluetoothCodecStatusBuilderSetCodecConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothCodecStatusBuilderCmd.AddCommand(bluetoothCodecStatusBuilderSetCodecConfigCmd)
+	bluetoothCodecStatusBuilderCmd.AddCommand(bluetoothCodecStatusBuilderToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothCodecStatusBuilderCmd)
 	bluetoothSocketSettingsCmd.AddCommand(bluetoothSocketSettingsGetL2capPsmCmd)
 	bluetoothSocketSettingsCmd.AddCommand(bluetoothSocketSettingsGetRfcommServiceNameCmd)
@@ -8569,6 +9179,7 @@ func init() {
 	bluetoothSocketSettingsBuilderCmd.AddCommand(bluetoothSocketSettingsBuilderSetRfcommUuidCmd)
 	bluetoothSocketSettingsBuilderSetSocketTypeCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothSocketSettingsBuilderCmd.AddCommand(bluetoothSocketSettingsBuilderSetSocketTypeCmd)
+	bluetoothSocketSettingsBuilderCmd.AddCommand(bluetoothSocketSettingsBuilderToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothSocketSettingsBuilderCmd)
 	bluetoothGattServiceNewGattServiceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattServiceNewGattServiceCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -8598,6 +9209,8 @@ func init() {
 	bluetoothGattServiceWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattServiceWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothGattServiceCmd.AddCommand(bluetoothGattServiceWriteToParcelCmd)
+	bluetoothGattServiceToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothGattServiceCmd.AddCommand(bluetoothGattServiceToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattServiceCmd)
 	bluetoothClassCmd.AddCommand(bluetoothClassDescribeContentsCmd)
 	bluetoothClassDoesClassMatchCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
@@ -8614,6 +9227,10 @@ func init() {
 	bluetoothClassWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothClassCmd.AddCommand(bluetoothClassWriteToParcelCmd)
 	bluetoothCmd.AddCommand(bluetoothClassCmd)
+	bluetoothClassDeviceCmd.AddCommand(bluetoothClassDeviceToStringCmd)
+	bluetoothCmd.AddCommand(bluetoothClassDeviceCmd)
+	bluetoothClassServiceCmd.AddCommand(bluetoothClassServiceToStringCmd)
+	bluetoothCmd.AddCommand(bluetoothClassServiceCmd)
 	bluetoothHealthConnectChannelToSourceCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHealthConnectChannelToSourceCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	bluetoothHealthCmd.AddCommand(bluetoothHealthConnectChannelToSourceCmd)
@@ -8635,6 +9252,7 @@ func init() {
 	bluetoothHealthCmd.AddCommand(bluetoothHealthRegisterSinkAppConfigurationCmd)
 	bluetoothHealthUnregisterAppConfigurationCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHealthCmd.AddCommand(bluetoothHealthUnregisterAppConfigurationCmd)
+	bluetoothHealthCmd.AddCommand(bluetoothHealthToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHealthCmd)
 	bluetoothGattDescriptorNewGattDescriptorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattDescriptorNewGattDescriptorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
@@ -8656,29 +9274,36 @@ func init() {
 	bluetoothGattDescriptorWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattDescriptorWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothGattDescriptorCmd.AddCommand(bluetoothGattDescriptorWriteToParcelCmd)
+	bluetoothGattDescriptorToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothGattDescriptorCmd.AddCommand(bluetoothGattDescriptorToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattDescriptorCmd)
 	bluetoothProfileCmd.AddCommand(bluetoothProfileGetConnectedDevicesCmd)
 	bluetoothProfileGetConnectionStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothProfileCmd.AddCommand(bluetoothProfileGetConnectionStateCmd)
 	bluetoothProfileGetDevicesMatchingConnectionStatesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothProfileCmd.AddCommand(bluetoothProfileGetDevicesMatchingConnectionStatesCmd)
+	bluetoothProfileCmd.AddCommand(bluetoothProfileToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothProfileCmd)
 	bluetoothProfileServiceListenerOnServiceConnectedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothProfileServiceListenerOnServiceConnectedCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	bluetoothProfileServiceListenerCmd.AddCommand(bluetoothProfileServiceListenerOnServiceConnectedCmd)
 	bluetoothProfileServiceListenerOnServiceDisconnectedCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothProfileServiceListenerCmd.AddCommand(bluetoothProfileServiceListenerOnServiceDisconnectedCmd)
+	bluetoothProfileServiceListenerCmd.AddCommand(bluetoothProfileServiceListenerToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothProfileServiceListenerCmd)
 	bluetoothSocketExceptionNewSocketExceptionCmd.Flags().Int32("arg0", 0, "arg0 (int32)")
 	bluetoothSocketExceptionCmd.AddCommand(bluetoothSocketExceptionNewSocketExceptionCmd)
 	bluetoothSocketExceptionGetErrorCodeCmd.Flags().Int64("handle", 0, "handle (int64)")
 	bluetoothSocketExceptionCmd.AddCommand(bluetoothSocketExceptionGetErrorCodeCmd)
+	bluetoothSocketExceptionToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	bluetoothSocketExceptionCmd.AddCommand(bluetoothSocketExceptionToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothSocketExceptionCmd)
 	bluetoothHearingAidCmd.AddCommand(bluetoothHearingAidGetConnectedDevicesCmd)
 	bluetoothHearingAidGetConnectionStateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHearingAidCmd.AddCommand(bluetoothHearingAidGetConnectionStateCmd)
 	bluetoothHearingAidGetDevicesMatchingConnectionStatesCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothHearingAidCmd.AddCommand(bluetoothHearingAidGetDevicesMatchingConnectionStatesCmd)
+	bluetoothHearingAidCmd.AddCommand(bluetoothHearingAidToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothHearingAidCmd)
 	bluetoothGattCallbackOnCharacteristicChanged2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattCallbackOnCharacteristicChanged2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -8743,6 +9368,7 @@ func init() {
 	bluetoothGattCallbackOnServicesDiscoveredCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	bluetoothGattCallbackOnServicesDiscoveredCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	bluetoothGattCallbackCmd.AddCommand(bluetoothGattCallbackOnServicesDiscoveredCmd)
+	bluetoothGattCallbackCmd.AddCommand(bluetoothGattCallbackToStringCmd)
 	bluetoothCmd.AddCommand(bluetoothGattCallbackCmd)
 	bluetoothCodecTypeCmd.AddCommand(bluetoothCodecTypeDescribeContentsCmd)
 	bluetoothCodecTypeEqualsCmd.Flags().Int64("arg0", 0, "arg0 (int64)")

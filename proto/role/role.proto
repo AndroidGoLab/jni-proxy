@@ -30,8 +30,16 @@ message IsRoleHeldResponse {
   bool result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 service ManagerService {
   rpc CreateRequestRoleIntent (CreateRequestRoleIntentRequest) returns (CreateRequestRoleIntentResponse);
   rpc IsRoleAvailable (IsRoleAvailableRequest) returns (IsRoleAvailableResponse);
   rpc IsRoleHeld (IsRoleHeldRequest) returns (IsRoleHeldResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

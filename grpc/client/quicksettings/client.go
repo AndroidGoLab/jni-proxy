@@ -150,6 +150,17 @@ func (c *TileServiceClient) UnlockAndRun(ctx context.Context, handle int64, arg0
 	return err
 }
 
+// ToString calls the ToString RPC.
+func (c *TileServiceClient) ToString(ctx context.Context, handle int64) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.ToStringRequest{
+		Handle: handle,
+	})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
+}
+
 // RequestListeningState calls the RequestListeningState RPC.
 func (c *TileServiceClient) RequestListeningState(ctx context.Context, handle int64, arg0 int64, arg1 int64) error {
 	_, err := c.svc.RequestListeningState(ctx, &pb.RequestListeningStateRequest{
@@ -313,4 +324,13 @@ func (c *TileClient) WriteToParcel(ctx context.Context, arg0 int64, arg1 int32) 
 		Arg1: arg1,
 	})
 	return err
+}
+
+// ToString calls the ToString RPC.
+func (c *TileClient) ToString(ctx context.Context) (string, error) {
+	resp, err := c.svc.ToString(ctx, &pb.TileToStringRequest{})
+	if err != nil {
+		return "", err
+	}
+	return resp.GetResult(), nil
 }

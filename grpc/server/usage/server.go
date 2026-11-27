@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/usage"
@@ -205,6 +204,20 @@ func (s *StatsServer) WriteToParcel(ctx context.Context, req *pb.StatsWriteToPar
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *StatsServer) ToString(ctx context.Context, req *pb.StatsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Stats{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // NetworkStatsManagerServer implements pb.NetworkStatsManagerServiceServer.
 type NetworkStatsManagerServer struct {
 	pb.UnimplementedNetworkStatsManagerServiceServer
@@ -399,6 +412,20 @@ func (s *NetworkStatsManagerServer) UnregisterUsageCallback(ctx context.Context,
 	return &pb.UnregisterUsageCallbackResponse{}, nil
 }
 
+func (s *NetworkStatsManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EventStatsServer implements pb.EventStatsServiceServer.
 type EventStatsServer struct {
 	pb.UnimplementedEventStatsServiceServer
@@ -545,6 +572,20 @@ func (s *EventStatsServer) WriteToParcel(ctx context.Context, req *pb.EventStats
 	return &pb.WriteToParcelResponse{}, nil
 }
 
+func (s *EventStatsServer) ToString(ctx context.Context, req *pb.EventStatsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.EventStats{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StorageStatsManagerServer implements pb.StorageStatsManagerServiceServer.
 type StorageStatsManagerServer struct {
 	pb.UnimplementedStorageStatsManagerServiceServer
@@ -670,6 +711,20 @@ func (s *StorageStatsManagerServer) QueryStatsForUser(ctx context.Context, req *
 		}
 	}
 	return &pb.QueryStatsForUserResponse{Result: handle}, nil
+}
+
+func (s *StorageStatsManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // ConfigurationStatsServer implements pb.ConfigurationStatsServiceServer.
@@ -812,6 +867,20 @@ func (s *ConfigurationStatsServer) WriteToParcel(ctx context.Context, req *pb.Co
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *ConfigurationStatsServer) ToString(ctx context.Context, req *pb.ConfigurationStatsToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.ConfigurationStats{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StatsManagerServer implements pb.StatsManagerServiceServer.
@@ -985,4 +1054,18 @@ func (s *StatsManagerServer) QueryUsageStats(ctx context.Context, req *pb.QueryU
 		}
 	}
 	return &pb.QueryUsageStatsResponse{Result: handle}, nil
+}
+
+func (s *StatsManagerServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+	mgr, err := jnipkg.NewStatsManager(s.Ctx)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
+	}
+	defer mgr.Close()
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -94,6 +94,13 @@ message RemoveOnSession2TokensChangedListenerRequest {
 message RemoveOnSession2TokensChangedListenerResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message OnMediaKeyEventSessionChangedRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -299,6 +306,10 @@ message SetSessionActivityRequest {
 message SetSessionActivityResponse {
 }
 
+message MediaSessionToStringRequest {
+  int64 handle = 1;
+}
+
 message OnCommandRequest {
   string arg0 = 1;
   int64 arg1 = 2;
@@ -467,13 +478,6 @@ message GetQueueIdRequest {
 
 message GetQueueIdResponse {
   int64 result = 1;
-}
-
-message ToStringRequest {
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -822,6 +826,10 @@ message UnregisterCallbackRequest {
 message UnregisterCallbackResponse {
 }
 
+message MediaControllerToStringRequest {
+  int64 handle = 1;
+}
+
 message OnAudioInfoChangedRequest {
   int64 arg0 = 1;
 }
@@ -1066,10 +1074,20 @@ service MediaSessionManagerService {
   rpc RemoveOnActiveSessionsChangedListener (RemoveOnActiveSessionsChangedListenerRequest) returns (RemoveOnActiveSessionsChangedListenerResponse);
   rpc RemoveOnMediaKeyEventSessionChangedListener (RemoveOnMediaKeyEventSessionChangedListenerRequest) returns (RemoveOnMediaKeyEventSessionChangedListenerResponse);
   rpc RemoveOnSession2TokensChangedListener (RemoveOnSession2TokensChangedListenerRequest) returns (RemoveOnSession2TokensChangedListenerResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service MediaSessionManagerOnActiveSessionsChangedListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaSessionManagerOnMediaKeyEventSessionChangedListenerService {
   rpc OnMediaKeyEventSessionChanged (OnMediaKeyEventSessionChangedRequest) returns (OnMediaKeyEventSessionChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service MediaSessionManagerOnSession2TokensChangedListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaSessionManagerRemoteUserInfoService {
@@ -1078,6 +1096,7 @@ service MediaSessionManagerRemoteUserInfoService {
   rpc GetPid (GetPidRequest) returns (GetPidResponse);
   rpc GetUid (GetUidRequest) returns (GetUidResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaSessionService {
@@ -1101,6 +1120,7 @@ service MediaSessionService {
   rpc SetQueueTitle (SetQueueTitleRequest) returns (SetQueueTitleResponse);
   rpc SetRatingType (SetRatingTypeRequest) returns (SetRatingTypeResponse);
   rpc SetSessionActivity (SetSessionActivityRequest) returns (SetSessionActivityResponse);
+  rpc ToString (MediaSessionToStringRequest) returns (ToStringResponse);
 }
 
 service MediaSessionCallbackService {
@@ -1125,6 +1145,7 @@ service MediaSessionCallbackService {
   rpc OnSkipToPrevious (OnSkipToPreviousRequest) returns (OnSkipToPreviousResponse);
   rpc OnSkipToQueueItem (OnSkipToQueueItemRequest) returns (OnSkipToQueueItemResponse);
   rpc OnStop (OnStopRequest) returns (OnStopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaSessionQueueItemService {
@@ -1141,6 +1162,7 @@ service MediaSessionTokenService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackStateService {
@@ -1171,6 +1193,7 @@ service PlaybackStateBuilderService {
   rpc SetExtras (PlaybackStateBuilderSetExtrasRequest) returns (PlaybackStateBuilderSetExtrasResponse);
   rpc SetState3 (SetState3Request) returns (SetState3Response);
   rpc SetState4_1 (SetState4_1Request) returns (SetState4_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PlaybackStateCustomActionService {
@@ -1205,6 +1228,7 @@ service MediaControllerService {
   rpc SendCommand (SendCommandRequest) returns (SendCommandResponse);
   rpc SetVolumeTo (SetVolumeToRequest) returns (SetVolumeToResponse);
   rpc UnregisterCallback (UnregisterCallbackRequest) returns (UnregisterCallbackResponse);
+  rpc ToString (MediaControllerToStringRequest) returns (ToStringResponse);
 }
 
 service MediaControllerCallbackService {
@@ -1215,6 +1239,7 @@ service MediaControllerCallbackService {
   rpc OnQueueTitleChanged (OnQueueTitleChangedRequest) returns (OnQueueTitleChangedResponse);
   rpc OnSessionDestroyed (OnSessionDestroyedRequest) returns (OnSessionDestroyedResponse);
   rpc OnSessionEvent (OnSessionEventRequest) returns (OnSessionEventResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service MediaControllerPlaybackInfoService {
@@ -1250,4 +1275,5 @@ service MediaControllerTransportControlsService {
   rpc SkipToPrevious (SkipToPreviousRequest) returns (SkipToPreviousResponse);
   rpc SkipToQueueItem (SkipToQueueItemRequest) returns (SkipToQueueItemResponse);
   rpc Stop (StopRequest) returns (StopResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

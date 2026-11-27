@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/AndroidGoLab/jni"
-
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/text"
@@ -129,6 +128,20 @@ func (s *UnicodeSetIteratorServer) SkipToStrings(ctx context.Context, req *pb.Sk
 		}
 	}
 	return &pb.SkipToStringsResponse{Result: handle}, nil
+}
+
+func (s *UnicodeSetIteratorServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UnicodeSetIterator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // BidiServer implements pb.BidiServiceServer.
@@ -899,6 +912,20 @@ func (s *BidiServer) WriteReordered(ctx context.Context, req *pb.WriteReorderedR
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteReorderedResponse{Result: result}, nil
+}
+
+func (s *BidiServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Bidi{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *BidiServer) GetBaseDirection(ctx context.Context, req *pb.GetBaseDirectionRequest) (*pb.GetBaseDirectionResponse, error) {
@@ -2414,7 +2441,7 @@ func (s *UnicodeSetServer) ToPattern(ctx context.Context, req *pb.ToPatternReque
 	return &pb.ToPatternResponse{Result: result}, nil
 }
 
-func (s *UnicodeSetServer) ToString(ctx context.Context, req *pb.UnicodeSetToStringRequest) (*pb.ToStringResponse, error) {
+func (s *UnicodeSetServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2610,6 +2637,20 @@ func (s *NumberingSystemServer) IsAlgorithmic(ctx context.Context, req *pb.IsAlg
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAlgorithmicResponse{Result: result}, nil
+}
+
+func (s *NumberingSystemServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.NumberingSystem{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *NumberingSystemServer) GetAvailableNames(ctx context.Context, req *pb.GetAvailableNamesRequest) (*pb.GetAvailableNamesResponse, error) {
@@ -3018,6 +3059,20 @@ func (s *UnicodeSetSpannerServer) Trim3_2(ctx context.Context, req *pb.Trim3_2Re
 	return &pb.Trim3_2Response{Result: handle}, nil
 }
 
+func (s *UnicodeSetSpannerServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.UnicodeSetSpanner{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AlphabeticIndexServer implements pb.AlphabeticIndexServiceServer.
 type AlphabeticIndexServer struct {
 	pb.UnimplementedAlphabeticIndexServiceServer
@@ -3414,6 +3469,20 @@ func (s *AlphabeticIndexServer) SetUnderflowLabel(ctx context.Context, req *pb.S
 	return &pb.SetUnderflowLabelResponse{Result: handle}, nil
 }
 
+func (s *AlphabeticIndexServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.AlphabeticIndex{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // StringPrepParseExceptionServer implements pb.StringPrepParseExceptionServiceServer.
 type StringPrepParseExceptionServer struct {
 	pb.UnimplementedStringPrepParseExceptionServiceServer
@@ -3478,7 +3547,7 @@ func (s *StringPrepParseExceptionServer) HashCode(ctx context.Context, req *pb.S
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *StringPrepParseExceptionServer) ToString(ctx context.Context, req *pb.StringPrepParseExceptionToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StringPrepParseExceptionServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3848,6 +3917,20 @@ func (s *SimpleDateFormatServer) ToPattern(ctx context.Context, req *pb.SimpleDa
 	return &pb.ToPatternResponse{Result: result}, nil
 }
 
+func (s *SimpleDateFormatServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.SimpleDateFormat{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // BidiClassifierServer implements pb.BidiClassifierServiceServer.
 type BidiClassifierServer struct {
 	pb.UnimplementedBidiClassifierServiceServer
@@ -3918,6 +4001,20 @@ func (s *BidiClassifierServer) SetContext(ctx context.Context, req *pb.BidiClass
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContextResponse{}, nil
+}
+
+func (s *BidiClassifierServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.BidiClassifier{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // MessagePatternServer implements pb.MessagePatternServiceServer.
@@ -4394,7 +4491,7 @@ func (s *MessagePatternServer) PartSubstringMatches(ctx context.Context, req *pb
 	return &pb.PartSubstringMatchesResponse{Result: result}, nil
 }
 
-func (s *MessagePatternServer) ToString(ctx context.Context, req *pb.MessagePatternToStringRequest) (*pb.ToStringResponse, error) {
+func (s *MessagePatternServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4633,6 +4730,20 @@ func (s *StringSearchServer) SetTarget(ctx context.Context, req *pb.SetTargetReq
 	return &pb.SetTargetResponse{}, nil
 }
 
+func (s *StringSearchServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.StringSearch{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SelectFormatServer implements pb.SelectFormatServiceServer.
 type SelectFormatServer struct {
 	pb.UnimplementedSelectFormatServiceServer
@@ -4770,7 +4881,7 @@ func (s *SelectFormatServer) ToPattern(ctx context.Context, req *pb.SelectFormat
 	return &pb.ToPatternResponse{Result: result}, nil
 }
 
-func (s *SelectFormatServer) ToString(ctx context.Context, req *pb.SelectFormatToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SelectFormatServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4957,6 +5068,20 @@ func (s *CollationKeyServer) CompareTo1_1(ctx context.Context, req *pb.CompareTo
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
+}
+
+func (s *CollationKeyServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CollationKey{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // RuleBasedCollatorServer implements pb.RuleBasedCollatorServiceServer.
@@ -5794,6 +5919,20 @@ func (s *RuleBasedCollatorServer) CloneAsThawed0_2(ctx context.Context, req *pb.
 	return &pb.CloneAsThawed0_2Response{Result: handle}, nil
 }
 
+func (s *RuleBasedCollatorServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.RuleBasedCollator{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // DecimalFormatServer implements pb.DecimalFormatServiceServer.
 type DecimalFormatServer struct {
 	pb.UnimplementedDecimalFormatServiceServer
@@ -6073,7 +6212,7 @@ func (s *DecimalFormatServer) SetParseMaxDigits(ctx context.Context, req *pb.Set
 	return &pb.SetParseMaxDigitsResponse{}, nil
 }
 
-func (s *DecimalFormatServer) ToString(ctx context.Context, req *pb.DecimalFormatToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DecimalFormatServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6274,7 +6413,7 @@ func (s *PluralFormatServer) ToPattern(ctx context.Context, req *pb.PluralFormat
 	return &pb.ToPatternResponse{Result: result}, nil
 }
 
-func (s *PluralFormatServer) ToString(ctx context.Context, req *pb.PluralFormatToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PluralFormatServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6892,6 +7031,20 @@ func (s *DateFormatSymbolsServer) SetZoneStrings(ctx context.Context, req *pb.Se
 	return &pb.SetZoneStringsResponse{}, nil
 }
 
+func (s *DateFormatSymbolsServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DateFormatSymbols{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *DateFormatSymbolsServer) GetAvailableLocales(ctx context.Context, req *pb.DateFormatSymbolsGetAvailableLocalesRequest) (*pb.GetAvailableLocalesResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -7501,6 +7654,20 @@ func (s *MessageFormatServer) UsesNamedArguments(ctx context.Context, req *pb.Us
 	return &pb.UsesNamedArgumentsResponse{Result: result}, nil
 }
 
+func (s *MessageFormatServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.MessageFormat{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *MessageFormatServer) AutoQuoteApostrophe(ctx context.Context, req *pb.AutoQuoteApostropheRequest) (*pb.AutoQuoteApostropheResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -7699,6 +7866,20 @@ func (s *CurrencyPluralInfoServer) SetPluralRules(ctx context.Context, req *pb.S
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPluralRulesResponse{}, nil
+}
+
+func (s *CurrencyPluralInfoServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.CurrencyPluralInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *CurrencyPluralInfoServer) GetInstance0(ctx context.Context, req *pb.CurrencyPluralInfoGetInstance0Request) (*pb.GetInstance0Response, error) {
@@ -8026,6 +8207,20 @@ func (s *DateIntervalInfoServer) CloneAsThawed0_1(ctx context.Context, req *pb.C
 	return &pb.CloneAsThawed0_1Response{Result: handle}, nil
 }
 
+func (s *DateIntervalInfoServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DateIntervalInfo{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // EditsServer implements pb.EditsServiceServer.
 type EditsServer struct {
 	pb.UnimplementedEditsServiceServer
@@ -8242,6 +8437,20 @@ func (s *EditsServer) Reset(ctx context.Context, req *pb.ResetRequest) (*pb.Rese
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetResponse{}, nil
+}
+
+func (s *EditsServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.Edits{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // DecimalFormatSymbolsServer implements pb.DecimalFormatSymbolsServiceServer.
@@ -9214,6 +9423,20 @@ func (s *DecimalFormatSymbolsServer) SetZeroDigit(ctx context.Context, req *pb.S
 	return &pb.SetZeroDigitResponse{}, nil
 }
 
+func (s *DecimalFormatSymbolsServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg.DecimalFormatSymbols{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *DecimalFormatSymbolsServer) ForNumberingSystem2(ctx context.Context, req *pb.ForNumberingSystem2Request) (*pb.ForNumberingSystem2Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -9551,7 +9774,7 @@ func (s *ConstrainedFieldPositionServer) SetState(ctx context.Context, req *pb.S
 	return &pb.SetStateResponse{}, nil
 }
 
-func (s *ConstrainedFieldPositionServer) ToString(ctx context.Context, req *pb.ConstrainedFieldPositionToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ConstrainedFieldPositionServer) ToString(ctx context.Context, req *pb.UnicodeSetIteratorToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -9938,6 +10161,20 @@ func (s *BoringLayoutServer) ReplaceOrMake10_2(ctx context.Context, req *pb.Repl
 	return &pb.ReplaceOrMake10_2Response{Result: handle}, nil
 }
 
+func (s *BoringLayoutServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.BoringLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 func (s *BoringLayoutServer) IsBoring2(ctx context.Context, req *pb.IsBoring2Request) (*pb.IsBoring2Response, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
@@ -10298,6 +10535,20 @@ func (s *DynamicLayoutServer) GetTopPadding(ctx context.Context, req *pb.GetTopP
 	return &pb.GetTopPaddingResponse{Result: result}, nil
 }
 
+func (s *DynamicLayoutServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.DynamicLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // WordSegmentFinderServer implements pb.WordSegmentFinderServiceServer.
 type WordSegmentFinderServer struct {
 	pb.UnimplementedWordSegmentFinderServiceServer
@@ -10374,6 +10625,20 @@ func (s *WordSegmentFinderServer) PreviousStartBoundary(ctx context.Context, req
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PreviousStartBoundaryResponse{Result: result}, nil
+}
+
+func (s *WordSegmentFinderServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.WordSegmentFinder{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // StaticLayoutServer implements pb.StaticLayoutServiceServer.
@@ -10598,6 +10863,20 @@ func (s *StaticLayoutServer) GetTopPadding(ctx context.Context, req *pb.GetTopPa
 	return &pb.GetTopPaddingResponse{Result: result}, nil
 }
 
+func (s *StaticLayoutServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.StaticLayout{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // SpannedStringServer implements pb.SpannedStringServiceServer.
 type SpannedStringServer struct {
 	pb.UnimplementedSpannedStringServiceServer
@@ -10768,7 +11047,7 @@ func (s *SpannedStringServer) SubSequence(ctx context.Context, req *pb.SpannedSt
 	return &pb.SubSequenceResponse{Result: handle}, nil
 }
 
-func (s *SpannedStringServer) ToString(ctx context.Context, req *pb.SpannedStringToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SpannedStringServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -10805,6 +11084,42 @@ func (s *SpannedStringServer) ValueOf(ctx context.Context, req *pb.SpannedString
 	return &pb.ValueOfResponse{Result: handle}, nil
 }
 
+// DirectionHeuristicsServer implements pb.DirectionHeuristicsServiceServer.
+type DirectionHeuristicsServer struct {
+	pb.UnimplementedDirectionHeuristicsServiceServer
+	Ctx     *app.Context
+	Handles *handlestore.HandleStore
+}
+
+func (s *DirectionHeuristicsServer) NewDirectionHeuristics(ctx context.Context, req *pb.NewDirectionHeuristicsRequest) (*pb.NewDirectionHeuristicsResponse, error) {
+	obj, err := jnipkg2.NewDirectionHeuristics(s.Ctx.VM)
+	if err != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
+	}
+	var handle int64
+	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		return nil
+	}); doErr != nil {
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
+	}
+	return &pb.NewDirectionHeuristicsResponse{Result: handle}, nil
+}
+
+func (s *DirectionHeuristicsServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.DirectionHeuristics{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AndroidCharacterServer implements pb.AndroidCharacterServiceServer.
 type AndroidCharacterServer struct {
 	pb.UnimplementedAndroidCharacterServiceServer
@@ -10825,6 +11140,20 @@ func (s *AndroidCharacterServer) NewAndroidCharacter(ctx context.Context, req *p
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAndroidCharacterResponse{Result: handle}, nil
+}
+
+func (s *AndroidCharacterServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.AndroidCharacter{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 func (s *AndroidCharacterServer) GetDirectionalities(ctx context.Context, req *pb.GetDirectionalitiesRequest) (*pb.GetDirectionalitiesResponse, error) {
@@ -11091,7 +11420,7 @@ func (s *SpannableStringServer) SubSequence(ctx context.Context, req *pb.Spanned
 	return &pb.SubSequenceResponse{Result: handle}, nil
 }
 
-func (s *SpannableStringServer) ToString(ctx context.Context, req *pb.SpannableStringToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SpannableStringServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -11175,6 +11504,20 @@ func (s *PaintServer) Set(ctx context.Context, req *pb.PaintSetRequest) (*pb.Set
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
+}
+
+func (s *PaintServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Paint{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }
 
 // SpannableStringBuilderServer implements pb.SpannableStringBuilderServiceServer.
@@ -11670,7 +12013,7 @@ func (s *SpannableStringBuilderServer) SubSequence(ctx context.Context, req *pb.
 	return &pb.SubSequenceResponse{Result: handle}, nil
 }
 
-func (s *SpannableStringBuilderServer) ToString(ctx context.Context, req *pb.SpannableStringBuilderToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SpannableStringBuilderServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -12038,6 +12381,20 @@ func (s *GraphemeClusterSegmentFinderServer) PreviousStartBoundary(ctx context.C
 	return &pb.PreviousStartBoundaryResponse{Result: result}, nil
 }
 
+func (s *GraphemeClusterSegmentFinderServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.GraphemeClusterSegmentFinder{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
+}
+
 // AnnotationServer implements pb.AnnotationServiceServer.
 type AnnotationServer struct {
 	pb.UnimplementedAnnotationServiceServer
@@ -12127,4 +12484,18 @@ func (s *AnnotationServer) WriteToParcel(ctx context.Context, req *pb.Annotation
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
+}
+
+func (s *AnnotationServer) ToString(ctx context.Context, req *pb.BoringLayoutToStringRequest) (*pb.ToStringResponse, error) {
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	if rawObj == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
+	}
+	mgr := &jnipkg2.Annotation{VM: s.Ctx.VM, Obj: rawObj}
+
+	result, err := mgr.ToString()
+	if err != nil {
+		return nil, jnistatus.FromError(err)
+	}
+	return &pb.ToStringResponse{Result: result}, nil
 }

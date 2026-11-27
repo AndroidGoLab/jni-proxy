@@ -339,6 +339,25 @@ var assistContentWriteToParcelCmd = &cobra.Command{
 	},
 }
 
+var assistContentToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewContentServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var assistStructureCmd = &cobra.Command{
 	Use:   "structure",
 	Short: "StructureService operations",
@@ -514,6 +533,25 @@ var assistStructureWriteToParcelCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.WriteToParcel(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var assistStructureToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructureServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1473,6 +1511,22 @@ var assistStructureViewNodeIsSelectedCmd = &cobra.Command{
 	},
 }
 
+var assistStructureViewNodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructureViewNodeServiceClient(grpcConn)
+		req := &pb.StructureViewNodeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var assistStructureWindowNodeCmd = &cobra.Command{
 	Use:   "structure-window-node",
 	Short: "StructureWindowNodeService operations",
@@ -1590,6 +1644,22 @@ var assistStructureWindowNodeGetWidthCmd = &cobra.Command{
 	},
 }
 
+var assistStructureWindowNodeToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewStructureWindowNodeServiceClient(grpcConn)
+		req := &pb.StructureWindowNodeToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 func init() {
 	assistContentCmd.AddCommand(assistContentNewContentCmd)
 	assistContentDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1629,6 +1699,8 @@ func init() {
 	assistContentWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	assistContentWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	assistContentCmd.AddCommand(assistContentWriteToParcelCmd)
+	assistContentToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	assistContentCmd.AddCommand(assistContentToStringCmd)
 	assistCmd.AddCommand(assistContentCmd)
 	assistStructureCmd.AddCommand(assistStructureNewStructureCmd)
 	assistStructureDescribeContentsCmd.Flags().Int64("handle", 0, "handle (int64)")
@@ -1650,6 +1722,8 @@ func init() {
 	assistStructureWriteToParcelCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	assistStructureWriteToParcelCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	assistStructureCmd.AddCommand(assistStructureWriteToParcelCmd)
+	assistStructureToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	assistStructureCmd.AddCommand(assistStructureToStringCmd)
 	assistCmd.AddCommand(assistStructureCmd)
 	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeGetAlphaCmd)
 	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeGetAutofillHintsCmd)
@@ -1711,6 +1785,7 @@ func init() {
 	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeIsLongClickableCmd)
 	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeIsOpaqueCmd)
 	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeIsSelectedCmd)
+	assistStructureViewNodeCmd.AddCommand(assistStructureViewNodeToStringCmd)
 	assistCmd.AddCommand(assistStructureViewNodeCmd)
 	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeGetDisplayIdCmd)
 	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeGetHeightCmd)
@@ -1719,6 +1794,7 @@ func init() {
 	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeGetTitleCmd)
 	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeGetTopCmd)
 	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeGetWidthCmd)
+	assistStructureWindowNodeCmd.AddCommand(assistStructureWindowNodeToStringCmd)
 	assistCmd.AddCommand(assistStructureWindowNodeCmd)
 	rootCmd.AddCommand(assistCmd)
 }

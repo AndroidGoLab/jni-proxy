@@ -78,6 +78,13 @@ message WriteToParcelRequest {
 message WriteToParcelResponse {
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message BuildRequest {
 }
 
@@ -144,6 +151,10 @@ message PageMatchBoundsWriteToParcelRequest {
   int32 arg1 = 3;
 }
 
+message PageMatchBoundsToStringRequest {
+  int64 handle = 1;
+}
+
 message NewListItemRequest {
   string arg0 = 1;
   bool arg1 = 2;
@@ -182,12 +193,8 @@ message IsSelectedResponse {
   bool result = 1;
 }
 
-message ToStringRequest {
+message ListItemToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message ListItemWriteToParcelRequest {
@@ -273,9 +280,6 @@ message IsReadOnlyResponse {
   bool result = 1;
 }
 
-message FormWidgetInfoToStringRequest {
-}
-
 message SetEditableTextRequest {
   bool arg0 = 1;
 }
@@ -335,6 +339,7 @@ service FormEditRecordService {
   rpc GetWidgetIndex (GetWidgetIndexRequest) returns (GetWidgetIndexResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service FormEditRecordBuilderService {
@@ -342,6 +347,7 @@ service FormEditRecordBuilderService {
   rpc SetClickPoint (SetClickPointRequest) returns (SetClickPointResponse);
   rpc SetSelectedIndices (SetSelectedIndicesRequest) returns (SetSelectedIndicesResponse);
   rpc SetText (SetTextRequest) returns (SetTextResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PageMatchBoundsService {
@@ -350,6 +356,7 @@ service PageMatchBoundsService {
   rpc GetBounds (GetBoundsRequest) returns (GetBoundsResponse);
   rpc GetTextStartIndex (GetTextStartIndexRequest) returns (GetTextStartIndexResponse);
   rpc WriteToParcel (PageMatchBoundsWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PageMatchBoundsToStringRequest) returns (ToStringResponse);
 }
 
 service ListItemService {
@@ -359,7 +366,7 @@ service ListItemService {
   rpc GetLabel (GetLabelRequest) returns (GetLabelResponse);
   rpc HashCode (ListItemHashCodeRequest) returns (HashCodeResponse);
   rpc IsSelected (IsSelectedRequest) returns (IsSelectedResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ListItemToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ListItemWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -379,7 +386,7 @@ service FormWidgetInfoService {
   rpc IsMultiLineText (IsMultiLineTextRequest) returns (IsMultiLineTextResponse);
   rpc IsMultiSelect (IsMultiSelectRequest) returns (IsMultiSelectResponse);
   rpc IsReadOnly (IsReadOnlyRequest) returns (IsReadOnlyResponse);
-  rpc ToString (FormWidgetInfoToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -391,4 +398,5 @@ service FormWidgetInfoBuilderService {
   rpc SetMultiLineText (SetMultiLineTextRequest) returns (SetMultiLineTextResponse);
   rpc SetMultiSelect (SetMultiSelectRequest) returns (SetMultiSelectResponse);
   rpc SetReadOnly (SetReadOnlyRequest) returns (SetReadOnlyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }

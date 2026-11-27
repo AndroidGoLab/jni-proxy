@@ -1719,6 +1719,25 @@ var playerMediaPlayerStopCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerServiceClient(grpcConn)
+		req := &pb.ToStringRequest{}
+		if v, err := cmd.Flags().GetInt64("handle"); err == nil {
+			req.Handle = v
+		}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerCreate2Cmd = &cobra.Command{
 	Use:   "create2",
 	Short: "Create2 RPC",
@@ -1883,6 +1902,64 @@ var playerMediaPlayerDrmInfoGetSupportedSchemesCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerDrmInfoToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerDrmInfoServiceClient(grpcConn)
+		req := &pb.MediaPlayerDrmInfoToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerMetricsConstantsCmd = &cobra.Command{
+	Use:   "media-player-metrics-constants",
+	Short: "MediaPlayerMetricsConstantsService operations",
+}
+
+var playerMediaPlayerMetricsConstantsToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerMetricsConstantsServiceClient(grpcConn)
+		req := &pb.MediaPlayerMetricsConstantsToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerNoDrmSchemeExceptionCmd = &cobra.Command{
+	Use:   "media-player-no-drm-scheme-exception",
+	Short: "MediaPlayerNoDrmSchemeExceptionService operations",
+}
+
+var playerMediaPlayerNoDrmSchemeExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerNoDrmSchemeExceptionServiceClient(grpcConn)
+		req := &pb.MediaPlayerNoDrmSchemeExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnBufferingUpdateListenerCmd = &cobra.Command{
 	Use:   "media-player-on-buffering-update-listener",
 	Short: "MediaPlayerOnBufferingUpdateListenerService operations",
@@ -1903,6 +1980,22 @@ var playerMediaPlayerOnBufferingUpdateListenerOnBufferingUpdateCmd = &cobra.Comm
 			req.Arg1 = v
 		}
 		resp, err := client.OnBufferingUpdate(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnBufferingUpdateListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnBufferingUpdateListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnBufferingUpdateListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1934,6 +2027,22 @@ var playerMediaPlayerOnCompletionListenerOnCompletionCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnCompletionListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnCompletionListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnCompletionListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnDrmConfigHelperCmd = &cobra.Command{
 	Use:   "media-player-on-drm-config-helper",
 	Short: "MediaPlayerOnDrmConfigHelperService operations",
@@ -1951,6 +2060,22 @@ var playerMediaPlayerOnDrmConfigHelperOnDrmConfigCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnDrmConfig(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnDrmConfigHelperToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnDrmConfigHelperServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnDrmConfigHelperToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -1985,6 +2110,22 @@ var playerMediaPlayerOnDrmInfoListenerOnDrmInfoCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnDrmInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnDrmInfoListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnDrmInfoListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnDrmPreparedListenerCmd = &cobra.Command{
 	Use:   "media-player-on-drm-prepared-listener",
 	Short: "MediaPlayerOnDrmPreparedListenerService operations",
@@ -2005,6 +2146,22 @@ var playerMediaPlayerOnDrmPreparedListenerOnDrmPreparedCmd = &cobra.Command{
 			req.Arg1 = v
 		}
 		resp, err := client.OnDrmPrepared(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnDrmPreparedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnDrmPreparedListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnDrmPreparedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2042,6 +2199,22 @@ var playerMediaPlayerOnErrorListenerOnErrorCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnErrorListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnErrorListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnErrorListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnInfoListenerCmd = &cobra.Command{
 	Use:   "media-player-on-info-listener",
 	Short: "MediaPlayerOnInfoListenerService operations",
@@ -2065,6 +2238,22 @@ var playerMediaPlayerOnInfoListenerOnInfoCmd = &cobra.Command{
 			req.Arg2 = v
 		}
 		resp, err := client.OnInfo(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnInfoListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnInfoListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnInfoListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2099,6 +2288,22 @@ var playerMediaPlayerOnMediaTimeDiscontinuityListenerOnMediaTimeDiscontinuityCmd
 	},
 }
 
+var playerMediaPlayerOnMediaTimeDiscontinuityListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnMediaTimeDiscontinuityListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnMediaTimeDiscontinuityListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnPreparedListenerCmd = &cobra.Command{
 	Use:   "media-player-on-prepared-listener",
 	Short: "MediaPlayerOnPreparedListenerService operations",
@@ -2123,6 +2328,22 @@ var playerMediaPlayerOnPreparedListenerOnPreparedCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnPreparedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnPreparedListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnPreparedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnSeekCompleteListenerCmd = &cobra.Command{
 	Use:   "media-player-on-seek-complete-listener",
 	Short: "MediaPlayerOnSeekCompleteListenerService operations",
@@ -2140,6 +2361,22 @@ var playerMediaPlayerOnSeekCompleteListenerOnSeekCompleteCmd = &cobra.Command{
 			req.Arg0 = v
 		}
 		resp, err := client.OnSeekComplete(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnSeekCompleteListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnSeekCompleteListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnSeekCompleteListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2174,6 +2411,22 @@ var playerMediaPlayerOnSubtitleDataListenerOnSubtitleDataCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnSubtitleDataListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnSubtitleDataListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnSubtitleDataListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnTimedMetaDataAvailableListenerCmd = &cobra.Command{
 	Use:   "media-player-on-timed-meta-data-available-listener",
 	Short: "MediaPlayerOnTimedMetaDataAvailableListenerService operations",
@@ -2194,6 +2447,22 @@ var playerMediaPlayerOnTimedMetaDataAvailableListenerOnTimedMetaDataAvailableCmd
 			req.Arg1 = v
 		}
 		resp, err := client.OnTimedMetaDataAvailable(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnTimedMetaDataAvailableListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnTimedMetaDataAvailableListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnTimedMetaDataAvailableListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2228,6 +2497,22 @@ var playerMediaPlayerOnTimedTextListenerOnTimedTextCmd = &cobra.Command{
 	},
 }
 
+var playerMediaPlayerOnTimedTextListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnTimedTextListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnTimedTextListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
 var playerMediaPlayerOnVideoSizeChangedListenerCmd = &cobra.Command{
 	Use:   "media-player-on-video-size-changed-listener",
 	Short: "MediaPlayerOnVideoSizeChangedListenerService operations",
@@ -2251,6 +2536,64 @@ var playerMediaPlayerOnVideoSizeChangedListenerOnVideoSizeChangedCmd = &cobra.Co
 			req.Arg2 = v
 		}
 		resp, err := client.OnVideoSizeChanged(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerOnVideoSizeChangedListenerToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerOnVideoSizeChangedListenerServiceClient(grpcConn)
+		req := &pb.MediaPlayerOnVideoSizeChangedListenerToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerProvisioningNetworkErrorExceptionCmd = &cobra.Command{
+	Use:   "media-player-provisioning-network-error-exception",
+	Short: "MediaPlayerProvisioningNetworkErrorExceptionService operations",
+}
+
+var playerMediaPlayerProvisioningNetworkErrorExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerProvisioningNetworkErrorExceptionServiceClient(grpcConn)
+		req := &pb.MediaPlayerProvisioningNetworkErrorExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
+		if err != nil {
+			return err
+		}
+		return printProtoMessage(resp)
+	},
+}
+
+var playerMediaPlayerProvisioningServerErrorExceptionCmd = &cobra.Command{
+	Use:   "media-player-provisioning-server-error-exception",
+	Short: "MediaPlayerProvisioningServerErrorExceptionService operations",
+}
+
+var playerMediaPlayerProvisioningServerErrorExceptionToStringCmd = &cobra.Command{
+	Use:   "to-string",
+	Short: "ToString RPC",
+	RunE: func(cmd *cobra.Command, args []string) error {
+		ctx, cancel := requestContext(cmd)
+		defer cancel()
+		client := pb.NewMediaPlayerProvisioningServerErrorExceptionServiceClient(grpcConn)
+		req := &pb.MediaPlayerProvisioningServerErrorExceptionToStringRequest{}
+		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
 		}
@@ -2334,7 +2677,7 @@ var playerMediaPlayerTrackInfoToStringCmd = &cobra.Command{
 		ctx, cancel := requestContext(cmd)
 		defer cancel()
 		client := pb.NewMediaPlayerTrackInfoServiceClient(grpcConn)
-		req := &pb.ToStringRequest{}
+		req := &pb.MediaPlayerTrackInfoToStringRequest{}
 		resp, err := client.ToString(ctx, req)
 		if err != nil {
 			return err
@@ -2591,6 +2934,8 @@ func init() {
 	playerMediaPlayerCmd.AddCommand(playerMediaPlayerStartCmd)
 	playerMediaPlayerStopCmd.Flags().Int64("handle", 0, "handle (int64)")
 	playerMediaPlayerCmd.AddCommand(playerMediaPlayerStopCmd)
+	playerMediaPlayerToStringCmd.Flags().Int64("handle", 0, "handle (int64)")
+	playerMediaPlayerCmd.AddCommand(playerMediaPlayerToStringCmd)
 	playerMediaPlayerCreate2Cmd.Flags().Int64("handle", 0, "handle (int64)")
 	playerMediaPlayerCreate2Cmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerCreate2Cmd.Flags().Int64("arg1", 0, "arg1 (int64)")
@@ -2619,62 +2964,85 @@ func init() {
 	playerMediaPlayerCmd.AddCommand(playerMediaPlayerCreate4_4Cmd)
 	playerCmd.AddCommand(playerMediaPlayerCmd)
 	playerMediaPlayerDrmInfoCmd.AddCommand(playerMediaPlayerDrmInfoGetSupportedSchemesCmd)
+	playerMediaPlayerDrmInfoCmd.AddCommand(playerMediaPlayerDrmInfoToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerDrmInfoCmd)
+	playerMediaPlayerMetricsConstantsCmd.AddCommand(playerMediaPlayerMetricsConstantsToStringCmd)
+	playerCmd.AddCommand(playerMediaPlayerMetricsConstantsCmd)
+	playerMediaPlayerNoDrmSchemeExceptionCmd.AddCommand(playerMediaPlayerNoDrmSchemeExceptionToStringCmd)
+	playerCmd.AddCommand(playerMediaPlayerNoDrmSchemeExceptionCmd)
 	playerMediaPlayerOnBufferingUpdateListenerOnBufferingUpdateCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnBufferingUpdateListenerOnBufferingUpdateCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	playerMediaPlayerOnBufferingUpdateListenerCmd.AddCommand(playerMediaPlayerOnBufferingUpdateListenerOnBufferingUpdateCmd)
+	playerMediaPlayerOnBufferingUpdateListenerCmd.AddCommand(playerMediaPlayerOnBufferingUpdateListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnBufferingUpdateListenerCmd)
 	playerMediaPlayerOnCompletionListenerOnCompletionCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnCompletionListenerCmd.AddCommand(playerMediaPlayerOnCompletionListenerOnCompletionCmd)
+	playerMediaPlayerOnCompletionListenerCmd.AddCommand(playerMediaPlayerOnCompletionListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnCompletionListenerCmd)
 	playerMediaPlayerOnDrmConfigHelperOnDrmConfigCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnDrmConfigHelperCmd.AddCommand(playerMediaPlayerOnDrmConfigHelperOnDrmConfigCmd)
+	playerMediaPlayerOnDrmConfigHelperCmd.AddCommand(playerMediaPlayerOnDrmConfigHelperToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnDrmConfigHelperCmd)
 	playerMediaPlayerOnDrmInfoListenerOnDrmInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnDrmInfoListenerOnDrmInfoCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	playerMediaPlayerOnDrmInfoListenerCmd.AddCommand(playerMediaPlayerOnDrmInfoListenerOnDrmInfoCmd)
+	playerMediaPlayerOnDrmInfoListenerCmd.AddCommand(playerMediaPlayerOnDrmInfoListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnDrmInfoListenerCmd)
 	playerMediaPlayerOnDrmPreparedListenerOnDrmPreparedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnDrmPreparedListenerOnDrmPreparedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	playerMediaPlayerOnDrmPreparedListenerCmd.AddCommand(playerMediaPlayerOnDrmPreparedListenerOnDrmPreparedCmd)
+	playerMediaPlayerOnDrmPreparedListenerCmd.AddCommand(playerMediaPlayerOnDrmPreparedListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnDrmPreparedListenerCmd)
 	playerMediaPlayerOnErrorListenerOnErrorCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnErrorListenerOnErrorCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	playerMediaPlayerOnErrorListenerOnErrorCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	playerMediaPlayerOnErrorListenerCmd.AddCommand(playerMediaPlayerOnErrorListenerOnErrorCmd)
+	playerMediaPlayerOnErrorListenerCmd.AddCommand(playerMediaPlayerOnErrorListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnErrorListenerCmd)
 	playerMediaPlayerOnInfoListenerOnInfoCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnInfoListenerOnInfoCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	playerMediaPlayerOnInfoListenerOnInfoCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	playerMediaPlayerOnInfoListenerCmd.AddCommand(playerMediaPlayerOnInfoListenerOnInfoCmd)
+	playerMediaPlayerOnInfoListenerCmd.AddCommand(playerMediaPlayerOnInfoListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnInfoListenerCmd)
 	playerMediaPlayerOnMediaTimeDiscontinuityListenerOnMediaTimeDiscontinuityCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnMediaTimeDiscontinuityListenerOnMediaTimeDiscontinuityCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	playerMediaPlayerOnMediaTimeDiscontinuityListenerCmd.AddCommand(playerMediaPlayerOnMediaTimeDiscontinuityListenerOnMediaTimeDiscontinuityCmd)
+	playerMediaPlayerOnMediaTimeDiscontinuityListenerCmd.AddCommand(playerMediaPlayerOnMediaTimeDiscontinuityListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnMediaTimeDiscontinuityListenerCmd)
 	playerMediaPlayerOnPreparedListenerOnPreparedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnPreparedListenerCmd.AddCommand(playerMediaPlayerOnPreparedListenerOnPreparedCmd)
+	playerMediaPlayerOnPreparedListenerCmd.AddCommand(playerMediaPlayerOnPreparedListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnPreparedListenerCmd)
 	playerMediaPlayerOnSeekCompleteListenerOnSeekCompleteCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnSeekCompleteListenerCmd.AddCommand(playerMediaPlayerOnSeekCompleteListenerOnSeekCompleteCmd)
+	playerMediaPlayerOnSeekCompleteListenerCmd.AddCommand(playerMediaPlayerOnSeekCompleteListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnSeekCompleteListenerCmd)
 	playerMediaPlayerOnSubtitleDataListenerOnSubtitleDataCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnSubtitleDataListenerOnSubtitleDataCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	playerMediaPlayerOnSubtitleDataListenerCmd.AddCommand(playerMediaPlayerOnSubtitleDataListenerOnSubtitleDataCmd)
+	playerMediaPlayerOnSubtitleDataListenerCmd.AddCommand(playerMediaPlayerOnSubtitleDataListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnSubtitleDataListenerCmd)
 	playerMediaPlayerOnTimedMetaDataAvailableListenerOnTimedMetaDataAvailableCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnTimedMetaDataAvailableListenerOnTimedMetaDataAvailableCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	playerMediaPlayerOnTimedMetaDataAvailableListenerCmd.AddCommand(playerMediaPlayerOnTimedMetaDataAvailableListenerOnTimedMetaDataAvailableCmd)
+	playerMediaPlayerOnTimedMetaDataAvailableListenerCmd.AddCommand(playerMediaPlayerOnTimedMetaDataAvailableListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnTimedMetaDataAvailableListenerCmd)
 	playerMediaPlayerOnTimedTextListenerOnTimedTextCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnTimedTextListenerOnTimedTextCmd.Flags().Int64("arg1", 0, "arg1 (int64)")
 	playerMediaPlayerOnTimedTextListenerCmd.AddCommand(playerMediaPlayerOnTimedTextListenerOnTimedTextCmd)
+	playerMediaPlayerOnTimedTextListenerCmd.AddCommand(playerMediaPlayerOnTimedTextListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnTimedTextListenerCmd)
 	playerMediaPlayerOnVideoSizeChangedListenerOnVideoSizeChangedCmd.Flags().Int64("arg0", 0, "arg0 (int64)")
 	playerMediaPlayerOnVideoSizeChangedListenerOnVideoSizeChangedCmd.Flags().Int32("arg1", 0, "arg1 (int32)")
 	playerMediaPlayerOnVideoSizeChangedListenerOnVideoSizeChangedCmd.Flags().Int32("arg2", 0, "arg2 (int32)")
 	playerMediaPlayerOnVideoSizeChangedListenerCmd.AddCommand(playerMediaPlayerOnVideoSizeChangedListenerOnVideoSizeChangedCmd)
+	playerMediaPlayerOnVideoSizeChangedListenerCmd.AddCommand(playerMediaPlayerOnVideoSizeChangedListenerToStringCmd)
 	playerCmd.AddCommand(playerMediaPlayerOnVideoSizeChangedListenerCmd)
+	playerMediaPlayerProvisioningNetworkErrorExceptionCmd.AddCommand(playerMediaPlayerProvisioningNetworkErrorExceptionToStringCmd)
+	playerCmd.AddCommand(playerMediaPlayerProvisioningNetworkErrorExceptionCmd)
+	playerMediaPlayerProvisioningServerErrorExceptionCmd.AddCommand(playerMediaPlayerProvisioningServerErrorExceptionToStringCmd)
+	playerCmd.AddCommand(playerMediaPlayerProvisioningServerErrorExceptionCmd)
 	playerMediaPlayerTrackInfoCmd.AddCommand(playerMediaPlayerTrackInfoDescribeContentsCmd)
 	playerMediaPlayerTrackInfoCmd.AddCommand(playerMediaPlayerTrackInfoGetFormatCmd)
 	playerMediaPlayerTrackInfoCmd.AddCommand(playerMediaPlayerTrackInfoGetLanguageCmd)

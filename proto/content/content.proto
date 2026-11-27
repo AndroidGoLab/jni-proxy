@@ -374,6 +374,13 @@ message Update4_1Response {
   int32 result = 1;
 }
 
+message ToStringRequest {
+}
+
+message ToStringResponse {
+  string result = 1;
+}
+
 message NewProviderResultRequest {
   int64 arg0 = 1;
 }
@@ -390,12 +397,8 @@ message DescribeContentsResponse {
   int32 result = 1;
 }
 
-message ToStringRequest {
+message ProviderResultToStringRequest {
   int64 handle = 1;
-}
-
-message ToStringResponse {
-  string result = 1;
 }
 
 message WriteToParcelRequest {
@@ -558,6 +561,10 @@ message DeliverResult1_1Request {
 message DeliverResult1_1Response {
 }
 
+message CursorLoaderToStringRequest {
+  int64 handle = 1;
+}
+
 message NewComponentNameRequest {
   int64 arg0 = 1;
   int64 arg1 = 2;
@@ -647,6 +654,10 @@ message ToShortStringRequest {
 
 message ToShortStringResponse {
   string result = 1;
+}
+
+message ComponentNameToStringRequest {
+  int64 handle = 1;
 }
 
 message WriteToParcel2_1Request {
@@ -964,6 +975,10 @@ message SizeResponse {
   int32 result = 1;
 }
 
+message ValuesToStringRequest {
+  int64 handle = 1;
+}
+
 message NewSyncAdapterTypeRequest {
   int64 arg0 = 1;
 }
@@ -1010,6 +1025,10 @@ message SupportsUploadingRequest {
 
 message SupportsUploadingResponse {
   bool result = 1;
+}
+
+message SyncAdapterTypeToStringRequest {
+  int64 handle = 1;
 }
 
 message NewKeyRequest {
@@ -1063,6 +1082,10 @@ message MatchDataRequest {
 
 message MatchDataResponse {
   bool result = 1;
+}
+
+message UriRelativeFilterToStringRequest {
+  int64 handle = 1;
 }
 
 message NewIntentFilterRequest {
@@ -1497,6 +1520,10 @@ message WriteToXmlRequest {
 message WriteToXmlResponse {
 }
 
+message IntentFilterToStringRequest {
+  int64 handle = 1;
+}
+
 message CreateRequest {
   int64 handle = 1;
   string arg0 = 2;
@@ -1690,6 +1717,10 @@ message SetExtrasRequest {
 message SetExtrasResponse {
 }
 
+message ClipDescriptionToStringRequest {
+  int64 handle = 1;
+}
+
 message CompareMimeTypesRequest {
   int64 handle = 1;
   string arg0 = 2;
@@ -1714,6 +1745,10 @@ message SetBaseContextRequest {
 }
 
 message SetBaseContextResponse {
+}
+
+message MutableContextWrapperToStringRequest {
+  int64 handle = 1;
 }
 
 message NewEntityRequest {
@@ -1749,6 +1784,10 @@ message GetSubValuesResponse {
   int64 result = 1;
 }
 
+message EntityToStringRequest {
+  int64 handle = 1;
+}
+
 message NewPeriodicSyncRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -1758,6 +1797,10 @@ message NewPeriodicSyncRequest {
 
 message NewPeriodicSyncResponse {
   int64 result = 1;
+}
+
+message PeriodicSyncToStringRequest {
+  int64 handle = 1;
 }
 
 message NewLoaderRequest {
@@ -1891,6 +1934,10 @@ message TakeContentChangedResponse {
   bool result = 1;
 }
 
+message LoaderToStringRequest {
+  int64 handle = 1;
+}
+
 message DeliverSelfNotificationsRequest {
 }
 
@@ -1915,6 +1962,10 @@ message NewLocusIdResponse {
 
 message LocusIdGetIdResponse {
   string result = 1;
+}
+
+message LocusIdToStringRequest {
+  int64 handle = 1;
 }
 
 message NewSyncResultRequest {
@@ -1964,6 +2015,10 @@ message ToDebugStringResponse {
   string result = 1;
 }
 
+message SyncResultToStringRequest {
+  int64 handle = 1;
+}
+
 message NewQueryMapRequest {
   int64 arg0 = 1;
   string arg1 = 2;
@@ -1988,6 +2043,10 @@ message SetKeepUpdatedRequest {
 }
 
 message SetKeepUpdatedResponse {
+}
+
+message QueryMapToStringRequest {
+  int64 handle = 1;
 }
 
 message IntentSenderDescribeContentsRequest {
@@ -2039,9 +2098,6 @@ message SendIntentRequest {
 }
 
 message SendIntentResponse {
-}
-
-message IntentSenderToStringRequest {
 }
 
 message IntentSenderWriteToParcelRequest {
@@ -2097,6 +2153,22 @@ message AddURIResponse {
 message UriMatcherMatchRequest {
   int64 handle = 1;
   int64 arg0 = 2;
+}
+
+message UriMatcherToStringRequest {
+  int64 handle = 1;
+}
+
+message NewReceiverCallNotAllowedExceptionRequest {
+  string arg0 = 1;
+}
+
+message NewReceiverCallNotAllowedExceptionResponse {
+  int64 result = 1;
+}
+
+message ReceiverCallNotAllowedExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message NewSearchRecentSuggestionsProviderRequest {
@@ -2161,11 +2233,19 @@ message UpdateResponse {
   int32 result = 1;
 }
 
+message SearchRecentSuggestionsProviderToStringRequest {
+  int64 handle = 1;
+}
+
 message NewUrisRequest {
 }
 
 message NewUrisResponse {
   int64 result = 1;
+}
+
+message UrisToStringRequest {
+  int64 handle = 1;
 }
 
 message AppendIdRequest {
@@ -2505,6 +2585,10 @@ message SetTypeRequest {
 message SetTypeResponse {
 }
 
+message RestrictionEntryToStringRequest {
+  int64 handle = 1;
+}
+
 message CreateBundleArrayEntryRequest {
   int64 handle = 1;
   string arg0 = 2;
@@ -2564,9 +2648,6 @@ message IsWritePermissionRequest {
 
 message IsWritePermissionResponse {
   bool result = 1;
-}
-
-message UriPermissionToStringRequest {
 }
 
 message UriPermissionWriteToParcelRequest {
@@ -3720,6 +3801,10 @@ message UpdateServiceGroupRequest {
 message UpdateServiceGroupResponse {
 }
 
+message ContextWrapperToStringRequest {
+  int64 handle = 1;
+}
+
 message CheckCallingUidRequest {
 }
 
@@ -3779,9 +3864,6 @@ message IsTrustedRequest {
 
 message IsTrustedResponse {
   bool result = 1;
-}
-
-message AttributionSourceToStringRequest {
 }
 
 message AttributionSourceWriteToParcelRequest {
@@ -3908,6 +3990,10 @@ message GetNumSuccessfulYieldPointsRequest {
 
 message GetNumSuccessfulYieldPointsResponse {
   int32 result = 1;
+}
+
+message OperationApplicationExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message NewResourcesRequest {
@@ -4411,6 +4497,10 @@ message UpdateConfigurationRequest {
 message UpdateConfigurationResponse {
 }
 
+message ResourcesToStringRequest {
+  int64 handle = 1;
+}
+
 message GetAttributeSetSourceResIdRequest {
   int64 handle = 1;
   int64 arg0 = 2;
@@ -4545,7 +4635,15 @@ message SetToRequest {
 message SetToResponse {
 }
 
-message ResourcesThemeToStringRequest {
+message NewActivityNotFoundExceptionRequest {
+}
+
+message NewActivityNotFoundExceptionResponse {
+  int64 result = 1;
+}
+
+message ActivityNotFoundExceptionToStringRequest {
+  int64 handle = 1;
 }
 
 message CancelOperationRequest {
@@ -4662,6 +4760,10 @@ message GetUriRelativeFiltersRequest {
 
 message GetUriRelativeFiltersResponse {
   int64 result = 1;
+}
+
+message UriRelativeFilterGroupToStringRequest {
+  int64 handle = 1;
 }
 
 message EntityIteratorResetRequest {
@@ -4878,9 +4980,6 @@ message ResolveValueBackReferencesResponse {
   int64 result = 1;
 }
 
-message ProviderOperationToStringRequest {
-}
-
 message ProviderOperationWriteToParcelRequest {
   int64 arg0 = 1;
   int32 arg1 = 2;
@@ -5065,6 +5164,10 @@ message NewSyncStatsRequest {
 
 message NewSyncStatsResponse {
   int64 result = 1;
+}
+
+message SyncStatsToStringRequest {
+  int64 handle = 1;
 }
 
 message AbortBroadcastRequest {
@@ -5289,6 +5392,10 @@ message GetBoundsResponse {
   int64 result = 1;
 }
 
+message PdfPageLinkContentToStringRequest {
+  int64 handle = 1;
+}
+
 message NewPdfPageImageContentRequest {
   string arg0 = 1;
 }
@@ -5374,6 +5481,9 @@ message PdfPageGotoLinkContentDestinationWriteToParcelRequest {
   int32 arg1 = 2;
 }
 
+message PdfPageGotoLinkContentDestinationToStringRequest {
+}
+
 service ProviderService {
   rpc AttachInfo (AttachInfoRequest) returns (AttachInfoResponse);
   rpc BulkInsert (BulkInsertRequest) returns (BulkInsertResponse);
@@ -5418,12 +5528,21 @@ service ProviderService {
   rpc Uncanonicalize (UncanonicalizeRequest) returns (UncanonicalizeResponse);
   rpc Update3 (Update3Request) returns (Update3Response);
   rpc Update4_1 (Update4_1Request) returns (Update4_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ProviderCallingIdentityService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ProviderPipeDataWriterService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProviderResultService {
   rpc NewProviderResult (NewProviderResultRequest) returns (NewProviderResultResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ProviderResultToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -5447,6 +5566,7 @@ service CursorLoaderService {
   rpc OnCanceled1_1 (OnCanceled1_1Request) returns (OnCanceled1_1Response);
   rpc LoadInBackground0_1 (LoadInBackground0_1Request) returns (LoadInBackground0_1Response);
   rpc DeliverResult1_1 (DeliverResult1_1Request) returns (DeliverResult1_1Response);
+  rpc ToString (CursorLoaderToStringRequest) returns (ToStringResponse);
 }
 
 service ComponentNameService {
@@ -5462,7 +5582,7 @@ service ComponentNameService {
   rpc GetShortClassName (GetShortClassNameRequest) returns (GetShortClassNameResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc ToShortString (ToShortStringRequest) returns (ToShortStringResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ComponentNameToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel2_1 (WriteToParcel2_1Request) returns (WriteToParcel2_1Response);
   rpc Clone0_1 (Clone0_1Request) returns (Clone0_1Response);
   rpc CompareTo1_1 (CompareTo1_1Request) returns (CompareTo1_1Response);
@@ -5505,7 +5625,7 @@ service ValuesService {
   rpc PutNull (PutNullRequest) returns (PutNullResponse);
   rpc Remove (RemoveRequest) returns (RemoveResponse);
   rpc Size (SizeRequest) returns (SizeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ValuesToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -5519,7 +5639,7 @@ service SyncAdapterTypeService {
   rpc IsAlwaysSyncable (IsAlwaysSyncableRequest) returns (IsAlwaysSyncableResponse);
   rpc IsUserVisible (IsUserVisibleRequest) returns (IsUserVisibleResponse);
   rpc SupportsUploading (SupportsUploadingRequest) returns (SupportsUploadingResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SyncAdapterTypeToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc NewKey (NewKeyRequest) returns (NewKeyResponse);
 }
@@ -5532,7 +5652,7 @@ service UriRelativeFilterService {
   rpc GetUriPart (GetUriPartRequest) returns (GetUriPartResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc MatchData (MatchDataRequest) returns (MatchDataResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (UriRelativeFilterToStringRequest) returns (ToStringResponse);
 }
 
 service IntentFilterService {
@@ -5589,6 +5709,7 @@ service IntentFilterService {
   rpc TypesIterator (TypesIteratorRequest) returns (TypesIteratorResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc WriteToXml (WriteToXmlRequest) returns (WriteToXmlResponse);
+  rpc ToString (IntentFilterToStringRequest) returns (ToStringResponse);
   rpc Create (CreateRequest) returns (CreateResponse);
 }
 
@@ -5597,6 +5718,15 @@ service IntentFilterAuthorityEntryService {
   rpc GetHost (GetHostRequest) returns (GetHostResponse);
   rpc GetPort (GetPortRequest) returns (GetPortResponse);
   rpc Match (IntentFilterAuthorityEntryMatchRequest) returns (MatchResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service IntentFilterMalformedMimeTypeExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service QuickViewConstantsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RestrictionsManagerService {
@@ -5607,11 +5737,13 @@ service RestrictionsManagerService {
   rpc HasRestrictionsProvider (HasRestrictionsProviderRequest) returns (HasRestrictionsProviderResponse);
   rpc NotifyPermissionResponse (NotifyPermissionResponseRequest) returns (NotifyPermissionResponseResponse);
   rpc RequestPermission (RequestPermissionRequest) returns (RequestPermissionResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncInfoService {
   rpc DescribeContents (SyncInfoDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (SyncInfoWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ClipDescriptionService {
@@ -5628,7 +5760,7 @@ service ClipDescriptionService {
   rpc HasMimeType (HasMimeTypeRequest) returns (HasMimeTypeResponse);
   rpc IsStyledText (IsStyledTextRequest) returns (IsStyledTextResponse);
   rpc SetExtras (SetExtrasRequest) returns (SetExtrasResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (ClipDescriptionToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc CompareMimeTypes (CompareMimeTypesRequest) returns (CompareMimeTypesResponse);
 }
@@ -5636,6 +5768,7 @@ service ClipDescriptionService {
 service MutableContextWrapperService {
   rpc NewMutableContextWrapper (NewMutableContextWrapperRequest) returns (NewMutableContextWrapperResponse);
   rpc SetBaseContext (SetBaseContextRequest) returns (SetBaseContextResponse);
+  rpc ToString (MutableContextWrapperToStringRequest) returns (ToStringResponse);
 }
 
 service EntityService {
@@ -5643,6 +5776,10 @@ service EntityService {
   rpc AddSubValue (AddSubValueRequest) returns (AddSubValueResponse);
   rpc GetEntityValues (GetEntityValuesRequest) returns (GetEntityValuesResponse);
   rpc GetSubValues (GetSubValuesRequest) returns (GetSubValuesResponse);
+  rpc ToString (EntityToStringRequest) returns (ToStringResponse);
+}
+
+service EntityNamedContentValuesService {
   rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
@@ -5650,12 +5787,13 @@ service PeriodicSyncService {
   rpc NewPeriodicSync (NewPeriodicSyncRequest) returns (NewPeriodicSyncResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc Equals (EqualsRequest) returns (EqualsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (PeriodicSyncToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
 service ComponentCallbacks2Service {
   rpc OnTrimMemory (OnTrimMemoryRequest) returns (OnTrimMemoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LoaderService {
@@ -5677,12 +5815,21 @@ service LoaderService {
   rpc StartLoading (StartLoadingRequest) returns (StartLoadingResponse);
   rpc StopLoading (StopLoadingRequest) returns (StopLoadingResponse);
   rpc TakeContentChanged (TakeContentChangedRequest) returns (TakeContentChangedResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LoaderToStringRequest) returns (ToStringResponse);
 }
 
 service LoaderForceLoadContentObserverService {
   rpc DeliverSelfNotifications (DeliverSelfNotificationsRequest) returns (DeliverSelfNotificationsResponse);
   rpc OnChange (OnChangeRequest) returns (OnChangeResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service LoaderOnLoadCanceledListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service LoaderOnLoadCompleteListenerService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service LocusIdService {
@@ -5691,7 +5838,7 @@ service LocusIdService {
   rpc Equals (EqualsRequest) returns (EqualsResponse);
   rpc GetId (GetIdRequest) returns (LocusIdGetIdResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (LocusIdToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -5704,7 +5851,7 @@ service SyncResultService {
   rpc HasSoftError (HasSoftErrorRequest) returns (HasSoftErrorResponse);
   rpc MadeSomeProgress (MadeSomeProgressRequest) returns (MadeSomeProgressResponse);
   rpc ToDebugString (ToDebugStringRequest) returns (ToDebugStringResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SyncResultToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -5712,6 +5859,7 @@ service QueryMapService {
   rpc NewQueryMap (NewQueryMapRequest) returns (NewQueryMapResponse);
   rpc Requery (RequeryRequest) returns (RequeryResponse);
   rpc SetKeepUpdated (SetKeepUpdatedRequest) returns (SetKeepUpdatedResponse);
+  rpc ToString (QueryMapToStringRequest) returns (ToStringResponse);
 }
 
 service IntentSenderService {
@@ -5723,7 +5871,7 @@ service IntentSenderService {
   rpc GetTargetPackage (GetTargetPackageRequest) returns (GetTargetPackageResponse);
   rpc HashCode (IntentSenderHashCodeRequest) returns (HashCodeResponse);
   rpc SendIntent (SendIntentRequest) returns (SendIntentResponse);
-  rpc ToString (IntentSenderToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (IntentSenderWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc ReadIntentSenderOrNullFromParcel (ReadIntentSenderOrNullFromParcelRequest) returns (ReadIntentSenderOrNullFromParcelResponse);
   rpc WriteIntentSenderOrNullToParcel (WriteIntentSenderOrNullToParcelRequest) returns (WriteIntentSenderOrNullToParcelResponse);
@@ -5731,12 +5879,23 @@ service IntentSenderService {
 
 service IntentSenderOnFinishedService {
   rpc OnSendFinished (OnSendFinishedRequest) returns (OnSendFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service IntentSenderSendIntentExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UriMatcherService {
   rpc NewUriMatcher (NewUriMatcherRequest) returns (NewUriMatcherResponse);
   rpc AddURI (AddURIRequest) returns (AddURIResponse);
   rpc Match (UriMatcherMatchRequest) returns (MatchResponse);
+  rpc ToString (UriMatcherToStringRequest) returns (ToStringResponse);
+}
+
+service ReceiverCallNotAllowedExceptionService {
+  rpc NewReceiverCallNotAllowedException (NewReceiverCallNotAllowedExceptionRequest) returns (NewReceiverCallNotAllowedExceptionResponse);
+  rpc ToString (ReceiverCallNotAllowedExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service SearchRecentSuggestionsProviderService {
@@ -5747,10 +5906,12 @@ service SearchRecentSuggestionsProviderService {
   rpc OnCreate (SearchRecentSuggestionsProviderOnCreateRequest) returns (OnCreateResponse);
   rpc Query (QueryRequest) returns (QueryResponse);
   rpc Update (UpdateRequest) returns (UpdateResponse);
+  rpc ToString (SearchRecentSuggestionsProviderToStringRequest) returns (ToStringResponse);
 }
 
 service UrisService {
   rpc NewUris (NewUrisRequest) returns (NewUrisResponse);
+  rpc ToString (UrisToStringRequest) returns (ToStringResponse);
   rpc AppendId (AppendIdRequest) returns (AppendIdResponse);
   rpc ParseId (ParseIdRequest) returns (ParseIdResponse);
   rpc RemoveId (RemoveIdRequest) returns (RemoveIdResponse);
@@ -5760,30 +5921,37 @@ service UrisService {
 service DialogInterfaceService {
   rpc Cancel (CancelRequest) returns (CancelResponse);
   rpc Dismiss (DismissRequest) returns (DismissResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnCancelListenerService {
   rpc OnCancel (OnCancelRequest) returns (OnCancelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnClickListenerService {
   rpc OnClick (OnClickRequest) returns (OnClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnDismissListenerService {
   rpc OnDismiss (OnDismissRequest) returns (OnDismissResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnKeyListenerService {
   rpc OnKey (OnKeyRequest) returns (OnKeyResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnMultiChoiceClickListenerService {
   rpc OnClick (DialogInterfaceOnMultiChoiceClickListenerOnClickRequest) returns (OnClickResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service DialogInterfaceOnShowListenerService {
   rpc OnShow (OnShowRequest) returns (OnShowResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AbstractThreadedSyncAdapterService {
@@ -5794,6 +5962,7 @@ service AbstractThreadedSyncAdapterService {
   rpc OnSyncCanceled0 (OnSyncCanceled0Request) returns (OnSyncCanceled0Response);
   rpc OnSyncCanceled1_1 (OnSyncCanceled1_1Request) returns (OnSyncCanceled1_1Response);
   rpc OnUnsyncableAccount (OnUnsyncableAccountRequest) returns (OnUnsyncableAccountResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service RestrictionEntryService {
@@ -5824,7 +5993,7 @@ service RestrictionEntryService {
   rpc SetSelectedString (SetSelectedStringRequest) returns (SetSelectedStringResponse);
   rpc SetTitle (SetTitleRequest) returns (SetTitleResponse);
   rpc SetType (SetTypeRequest) returns (SetTypeResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (RestrictionEntryToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
   rpc CreateBundleArrayEntry (CreateBundleArrayEntryRequest) returns (CreateBundleArrayEntryResponse);
   rpc CreateBundleEntry (CreateBundleEntryRequest) returns (CreateBundleEntryResponse);
@@ -5833,6 +6002,7 @@ service RestrictionEntryService {
 service SyncContextService {
   rpc GetSyncContextBinder (GetSyncContextBinderRequest) returns (GetSyncContextBinderResponse);
   rpc OnFinished (OnFinishedRequest) returns (OnFinishedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UriPermissionService {
@@ -5841,7 +6011,7 @@ service UriPermissionService {
   rpc GetUri (UriPermissionGetUriRequest) returns (GetUriResponse);
   rpc IsReadPermission (IsReadPermissionRequest) returns (IsReadPermissionResponse);
   rpc IsWritePermission (IsWritePermissionRequest) returns (IsWritePermissionResponse);
-  rpc ToString (UriPermissionToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (UriPermissionWriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -5972,6 +6142,7 @@ service ContextWrapperService {
   rpc UnregisterDeviceIdChangeListener (UnregisterDeviceIdChangeListenerRequest) returns (UnregisterDeviceIdChangeListenerResponse);
   rpc UnregisterReceiver (UnregisterReceiverRequest) returns (UnregisterReceiverResponse);
   rpc UpdateServiceGroup (UpdateServiceGroupRequest) returns (UpdateServiceGroupResponse);
+  rpc ToString (ContextWrapperToStringRequest) returns (ToStringResponse);
 }
 
 service AttributionSourceService {
@@ -5987,7 +6158,7 @@ service AttributionSourceService {
   rpc GetUid (GetUidRequest) returns (GetUidResponse);
   rpc HashCode (AttributionSourceHashCodeRequest) returns (HashCodeResponse);
   rpc IsTrusted (IsTrustedRequest) returns (IsTrustedResponse);
-  rpc ToString (AttributionSourceToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (AttributionSourceWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc MyAttributionSource (MyAttributionSourceRequest) returns (MyAttributionSourceResponse);
 }
@@ -5999,6 +6170,7 @@ service AttributionSourceBuilderService {
   rpc SetNext (SetNextRequest) returns (SetNextResponse);
   rpc SetPackageName (SetPackageNameRequest) returns (SetPackageNameResponse);
   rpc SetPid (SetPidRequest) returns (SetPidResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProviderClientService {
@@ -6029,11 +6201,13 @@ service ProviderClientService {
   rpc Uncanonicalize (UncanonicalizeRequest) returns (UncanonicalizeResponse);
   rpc Update3 (Update3Request) returns (Update3Response);
   rpc Update4_1 (Update4_1Request) returns (Update4_1Response);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service OperationApplicationExceptionService {
   rpc NewOperationApplicationException (NewOperationApplicationExceptionRequest) returns (NewOperationApplicationExceptionResponse);
   rpc GetNumSuccessfulYieldPoints (GetNumSuccessfulYieldPointsRequest) returns (GetNumSuccessfulYieldPointsResponse);
+  rpc ToString (OperationApplicationExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service ResourcesService {
@@ -6092,9 +6266,14 @@ service ResourcesService {
   rpc ParseBundleExtras (ParseBundleExtrasRequest) returns (ParseBundleExtrasResponse);
   rpc RemoveLoaders (RemoveLoadersRequest) returns (RemoveLoadersResponse);
   rpc UpdateConfiguration (UpdateConfigurationRequest) returns (UpdateConfigurationResponse);
+  rpc ToString (ResourcesToStringRequest) returns (ToStringResponse);
   rpc GetAttributeSetSourceResId (GetAttributeSetSourceResIdRequest) returns (GetAttributeSetSourceResIdResponse);
   rpc GetSystem (GetSystemRequest) returns (GetSystemResponse);
   rpc RegisterResourcePaths (RegisterResourcePathsRequest) returns (RegisterResourcePathsResponse);
+}
+
+service ResourcesNotFoundExceptionService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ResourcesThemeService {
@@ -6113,7 +6292,12 @@ service ResourcesThemeService {
   rpc Rebase (RebaseRequest) returns (RebaseResponse);
   rpc ResolveAttribute (ResolveAttributeRequest) returns (ResolveAttributeResponse);
   rpc SetTo (SetToRequest) returns (SetToResponse);
-  rpc ToString (ResourcesThemeToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service ActivityNotFoundExceptionService {
+  rpc NewActivityNotFoundException (NewActivityNotFoundExceptionRequest) returns (NewActivityNotFoundExceptionResponse);
+  rpc ToString (ActivityNotFoundExceptionToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncQueryHandlerService {
@@ -6123,10 +6307,16 @@ service AsyncQueryHandlerService {
   rpc StartInsert (StartInsertRequest) returns (StartInsertResponse);
   rpc StartQuery (StartQueryRequest) returns (StartQueryResponse);
   rpc StartUpdate (StartUpdateRequest) returns (StartUpdateResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
+}
+
+service AsyncQueryHandlerWorkerArgsService {
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncQueryHandlerWorkerHandlerService {
   rpc HandleMessage (HandleMessageRequest) returns (HandleMessageResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service AsyncTaskLoaderService {
@@ -6134,6 +6324,7 @@ service AsyncTaskLoaderService {
   rpc Dump (AsyncTaskLoaderDumpRequest) returns (DumpResponse);
   rpc IsLoadInBackgroundCanceled (IsLoadInBackgroundCanceledRequest) returns (IsLoadInBackgroundCanceledResponse);
   rpc SetUpdateThrottle (SetUpdateThrottleRequest) returns (SetUpdateThrottleResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service UriRelativeFilterGroupService {
@@ -6144,17 +6335,19 @@ service UriRelativeFilterGroupService {
   rpc GetUriRelativeFilters (GetUriRelativeFiltersRequest) returns (GetUriRelativeFiltersResponse);
   rpc HashCode (HashCodeRequest) returns (HashCodeResponse);
   rpc MatchData (MatchDataRequest) returns (MatchDataResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (UriRelativeFilterGroupToStringRequest) returns (ToStringResponse);
 }
 
 service EntityIteratorService {
   rpc Close (CloseRequest) returns (CloseResponse);
   rpc Reset (EntityIteratorResetRequest) returns (ResetResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncRequestService {
   rpc DescribeContents (SyncRequestDescribeContentsRequest) returns (DescribeContentsResponse);
   rpc WriteToParcel (SyncRequestWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncRequestBuilderService {
@@ -6171,6 +6364,7 @@ service SyncRequestBuilderService {
   rpc SetSyncAdapter (SetSyncAdapterRequest) returns (SetSyncAdapterResponse);
   rpc SyncOnce (SyncOnceRequest) returns (SyncOnceResponse);
   rpc SyncPeriodic (SyncPeriodicRequest) returns (SyncPeriodicResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ProviderOperationService {
@@ -6189,7 +6383,7 @@ service ProviderOperationService {
   rpc ResolveExtrasBackReferences (ResolveExtrasBackReferencesRequest) returns (ResolveExtrasBackReferencesResponse);
   rpc ResolveSelectionArgsBackReferences (ResolveSelectionArgsBackReferencesRequest) returns (ResolveSelectionArgsBackReferencesResponse);
   rpc ResolveValueBackReferences (ResolveValueBackReferencesRequest) returns (ResolveValueBackReferencesResponse);
-  rpc ToString (ProviderOperationToStringRequest) returns (ToStringResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (ProviderOperationWriteToParcelRequest) returns (WriteToParcelResponse);
   rpc NewAssertQuery (NewAssertQueryRequest) returns (NewAssertQueryResponse);
   rpc NewCall (NewCallRequest) returns (NewCallResponse);
@@ -6215,18 +6409,20 @@ service ProviderOperationBuilderService {
   rpc WithValueBackReferences (WithValueBackReferencesRequest) returns (WithValueBackReferencesResponse);
   rpc WithValues (WithValuesRequest) returns (WithValuesResponse);
   rpc WithYieldAllowed (WithYieldAllowedRequest) returns (WithYieldAllowedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ComponentCallbacksService {
   rpc OnConfigurationChanged (OnConfigurationChangedRequest) returns (OnConfigurationChangedResponse);
   rpc OnLowMemory (OnLowMemoryRequest) returns (OnLowMemoryResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncStatsService {
   rpc NewSyncStats (NewSyncStatsRequest) returns (NewSyncStatsResponse);
   rpc Clear (ClearRequest) returns (ClearResponse);
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
-  rpc ToString (ToStringRequest) returns (ToStringResponse);
+  rpc ToString (SyncStatsToStringRequest) returns (ToStringResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
 }
 
@@ -6251,6 +6447,7 @@ service BroadcastReceiverService {
   rpc SetResultCode (SetResultCodeRequest) returns (SetResultCodeResponse);
   rpc SetResultData (SetResultDataRequest) returns (SetResultDataResponse);
   rpc SetResultExtras (SetResultExtrasRequest) returns (SetResultExtrasResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service BroadcastReceiverPendingResultService {
@@ -6265,21 +6462,25 @@ service BroadcastReceiverPendingResultService {
   rpc SetResultCode (SetResultCodeRequest) returns (SetResultCodeResponse);
   rpc SetResultData (SetResultDataRequest) returns (SetResultDataResponse);
   rpc SetResultExtras (SetResultExtrasRequest) returns (SetResultExtrasResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service SyncStatusObserverService {
   rpc OnStatusChanged (OnStatusChangedRequest) returns (OnStatusChangedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ServiceConnectionService {
   rpc OnServiceConnected (OnServiceConnectedRequest) returns (OnServiceConnectedResponse);
   rpc OnServiceDisconnected (OnServiceDisconnectedRequest) returns (OnServiceDisconnectedResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContextParamsService {
   rpc GetAttributionTag (ContextParamsGetAttributionTagRequest) returns (GetAttributionTagResponse);
   rpc GetNextAttributionSource (GetNextAttributionSourceRequest) returns (GetNextAttributionSourceResponse);
   rpc ShouldRegisterAttributionSource (ShouldRegisterAttributionSourceRequest) returns (ShouldRegisterAttributionSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service ContextParamsBuilderService {
@@ -6287,6 +6488,7 @@ service ContextParamsBuilderService {
   rpc SetAttributionTag (SetAttributionTagRequest) returns (SetAttributionTagResponse);
   rpc SetNextAttributionSource (SetNextAttributionSourceRequest) returns (SetNextAttributionSourceResponse);
   rpc SetShouldRegisterAttributionSource (SetShouldRegisterAttributionSourceRequest) returns (SetShouldRegisterAttributionSourceResponse);
+  rpc ToString (ToStringRequest) returns (ToStringResponse);
 }
 
 service PdfPageLinkContentService {
@@ -6295,6 +6497,7 @@ service PdfPageLinkContentService {
   rpc GetBounds (GetBoundsRequest) returns (GetBoundsResponse);
   rpc GetUri (GetUriRequest) returns (GetUriResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PdfPageLinkContentToStringRequest) returns (ToStringResponse);
 }
 
 service PdfPageImageContentService {
@@ -6302,6 +6505,7 @@ service PdfPageImageContentService {
   rpc DescribeContents (DescribeContentsRequest) returns (DescribeContentsResponse);
   rpc GetAltText (GetAltTextRequest) returns (GetAltTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PdfPageLinkContentToStringRequest) returns (ToStringResponse);
 }
 
 service PdfPageTextContentService {
@@ -6310,6 +6514,7 @@ service PdfPageTextContentService {
   rpc GetBounds (GetBoundsRequest) returns (GetBoundsResponse);
   rpc GetText (GetTextRequest) returns (GetTextResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PdfPageLinkContentToStringRequest) returns (ToStringResponse);
 }
 
 service PdfPageGotoLinkContentService {
@@ -6318,6 +6523,7 @@ service PdfPageGotoLinkContentService {
   rpc GetBounds (GetBoundsRequest) returns (GetBoundsResponse);
   rpc GetDestination (GetDestinationRequest) returns (GetDestinationResponse);
   rpc WriteToParcel (WriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PdfPageLinkContentToStringRequest) returns (ToStringResponse);
 }
 
 service PdfPageGotoLinkContentDestinationService {
@@ -6327,4 +6533,5 @@ service PdfPageGotoLinkContentDestinationService {
   rpc GetYCoordinate (GetYCoordinateRequest) returns (GetYCoordinateResponse);
   rpc GetZoom (GetZoomRequest) returns (GetZoomResponse);
   rpc WriteToParcel (PdfPageGotoLinkContentDestinationWriteToParcelRequest) returns (WriteToParcelResponse);
+  rpc ToString (PdfPageGotoLinkContentDestinationToStringRequest) returns (ToStringResponse);
 }
